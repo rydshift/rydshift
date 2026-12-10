@@ -4,6 +4,9 @@
 //! where each was kept, as the driver did.
 
 pub mod conformance;
+pub mod session;
+
+pub use session::PluginSession;
 
 use std::cell::RefCell;
 use std::io::{Read, Write};
@@ -63,6 +66,14 @@ pub struct Generate {
     pub links: Option<PathBuf>,
     pub linked: Vec<CrateKey>,
     pub items: Items,
+    /// When true, the crate's function bodies remain on disk in `links` and are restored inside
+    /// the plugin instead of serialized over the IPC pipe.
+    #[serde(default)]
+    pub restore_bodies: bool,
+    /// When set, the plugin writes generated files directly into this directory when no errors
+    /// were reported, and omits file contents from the IPC reply.
+    #[serde(default)]
+    pub output_dir: Option<PathBuf>,
 }
 
 /// Check the island at `path`, compiled for `target`, which holds the crates of `held`.
@@ -121,6 +132,15 @@ impl Reported {
 #[derive(Default)]
 struct Kept(RefCell<Vec<Reported>>);
 
+impl Kept {
+    fn has_errors(&self) -> bool {
+        self.0
+            .borrow()
+            .iter()
+            .any(|report| matches!(report, Reported::Error { .. } | Reported::Unplaced { .. }))
+    }
+}
+
 impl Diagnostics for Kept {
     fn error(&self, span: SpanId, message: String) {
         self.0.borrow_mut().push(Reported::Error { span, message });
@@ -145,10 +165,22 @@ fn answer(back_end: &dyn Codegen, request: Request) -> Result<Answer, String> {
                 links,
                 linked,
                 items,
+                restore_bodies,
+                output_dir,
             } = *generate;
             match &links {
-                Some(links) => krate.relink(links, &linked)?,
-                None if linked.is_empty() => {}
+                Some(links) => {
+                    krate.relink(links, &linked)?;
+                    if restore_bodies {
+                        crate::link::restore_bodies_for(
+                            links,
+                            krate.key,
+                            &mut krate.modules,
+                            &items,
+                        )?;
+                    }
+                }
+                None if linked.is_empty() && !restore_bodies => {}
                 None => {
                     return Err(
                         "rydshift: a crate that links others was handed over without where they are kept"
@@ -157,7 +189,21 @@ fn answer(back_end: &dyn Codegen, request: Request) -> Result<Answer, String> {
                 }
             }
             let kept = Kept::default();
-            let generated = back_end.transpile_crate(krate, &kept, &items)?;
+            let mut generated = back_end.transpile_crate(krate, &kept, &items)?;
+            if let Some(dir) = output_dir
+                && !kept.has_errors()
+            {
+                for file in &mut generated.files {
+                    let path = dir.join(&file.path);
+                    path.parent()
+                        .map_or(Ok(()), std::fs::create_dir_all)
+                        .and_then(|()| std::fs::write(&path, &file.code))
+                        .map_err(|error| {
+                            format!("rydshift: cannot write {}: {error}", path.display())
+                        })?;
+                    file.code.clear();
+                }
+            }
             Ok(Answer::Generated {
                 generated,
                 reported: kept.0.into_inner(),
@@ -188,7 +234,7 @@ fn answer(back_end: &dyn Codegen, request: Request) -> Result<Answer, String> {
 /// given no deadline: what it does is bounded by what it is handed, as what rustc compiles is.
 pub fn ask(path: &Path, envelope: &Envelope) -> Result<Answer, String> {
     // A proof the request holds in many places is written once, and read back shared.
-    let bytes = crate::shared::sharing(|| serde_json::to_vec(envelope))
+    let bytes = crate::shared::sharing(|| crate::wire::to_vec(envelope))
         .map_err(|error| format!("cannot write the request to the back end: {error}"))?;
     let mut child = Command::new(path)
         .stdin(Stdio::piped())
@@ -225,7 +271,7 @@ pub fn ask(path: &Path, envelope: &Envelope) -> Result<Answer, String> {
         ));
     }
     written.map_err(|error| format!("cannot write the request to the back end: {error}"))?;
-    match serde_json::from_slice(&output.stdout) {
+    match crate::wire::from_slice(&output.stdout) {
         Ok(Answer::Failed(message)) => Err(message),
         Ok(answer) => Ok(answer),
         Err(error) => Err(format!(
@@ -292,13 +338,21 @@ impl Installed {
 const STACK: usize = 1 << 30;
 
 /// Answers the request on standard input with the back end `make` makes for the build's options,
-/// on standard output, on a thread whose stack holds as deep a program as the IR nests.
-pub fn serve<B: Codegen>(make: impl FnOnce(Options) -> B + Send) -> ExitCode {
+/// on standard output, on a thread whose stack holds as deep a program as the IR nests. With
+/// `--serve`, serves length-prefixed binary frames in a loop until EOF.
+pub fn serve<B: Codegen>(make: impl Fn(Options) -> B + Send) -> ExitCode {
+    let persistent = std::env::args().skip(1).any(|arg| arg == "--serve");
     std::thread::scope(|scope| {
         let answering = std::thread::Builder::new()
             .name("back end".to_owned())
             .stack_size(STACK)
-            .spawn_scoped(scope, || answer_request(make));
+            .spawn_scoped(scope, move || {
+                if persistent {
+                    session::serve_loop(make)
+                } else {
+                    answer_request(make)
+                }
+            });
         match answering.map(|thread| thread.join()) {
             Ok(Ok(code)) => code,
             Ok(Err(_)) => {
@@ -320,7 +374,7 @@ fn answer_request<B: Codegen>(make: impl FnOnce(Options) -> B) -> ExitCode {
         eprintln!("error: cannot read the request: {error}");
         return ExitCode::FAILURE;
     }
-    let read = crate::shared::sharing(|| crate::json::from_slice::<Envelope>(&input));
+    let read = crate::shared::sharing(|| crate::wire::from_slice::<Envelope>(&input));
     let envelope = match read {
         Ok(envelope) => envelope,
         Err(error) => {
@@ -331,10 +385,18 @@ fn answer_request<B: Codegen>(make: impl FnOnce(Options) -> B) -> ExitCode {
     drop(input);
     let back_end = make(envelope.options);
     let answered = answer(&back_end, envelope.request).unwrap_or_else(Answer::Failed);
-    let mut output = std::io::BufWriter::new(std::io::stdout().lock());
-    let written = serde_json::to_writer(&mut output, &answered)
-        .map_err(|error| error.to_string())
-        .and_then(|()| output.flush().map_err(|error| error.to_string()));
+    let bytes = match crate::wire::to_vec(&answered) {
+        Ok(bytes) => bytes,
+        Err(error) => {
+            eprintln!("error: cannot write the answer: {error}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let mut output = std::io::stdout().lock();
+    let written = output
+        .write_all(&bytes)
+        .and_then(|()| output.flush())
+        .map_err(|error| error.to_string());
     match written {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {

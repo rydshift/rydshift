@@ -252,6 +252,9 @@ pub struct AssociatedTypeDeclaration {
     /// with the records they imply: the record of each of `bounds` an impl gives is made of the
     /// records of these, which a use of the type hands at the arguments it gives its parameters.
     pub own_bounds: Vec<TraitRef>,
+    /// What `own_bounds` fix their own associated types as: `Item = (Self::Id, T)` of
+    /// `where I: Iterator<Item = (Self::Id, T)>`.
+    pub own_projections: Vec<ProjectionEquality>,
     /// What its bounds fix their own associated types as: `Item = u8` of
     /// `type Bytes: Iterator<Item = u8>`.
     pub projections: Vec<ProjectionEquality>,

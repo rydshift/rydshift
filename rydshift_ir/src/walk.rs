@@ -2,6 +2,10 @@
 //! lowers before it generates. A const argument a call hands that generic code computes is code
 //! too, as is the body the module keeps of it, and both are walked.
 
+pub use crate::walk_ref::{
+    visit_expression, visit_expression_shallow, visit_function, visit_item, visit_module,
+};
+
 use crate::Module;
 use crate::body::{Block, Statement};
 use crate::call::ConstArgument;

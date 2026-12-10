@@ -2,13 +2,15 @@
 //! items as its own generated code has them. The session that analysed the crate writes it; the
 //! session of each crate that depends on it reads it.
 
+mod header;
 mod held;
 mod store;
 
 use serde::{Deserialize, Serialize};
 
 pub use held::{
-    BodyWriter, bodies_file_name, read_crate, read_library, restore_bodies, write_library,
+    BodyWriter, bodies_file_name, read_crate, read_crate_declarations, read_library,
+    restore_bodies, restore_bodies_for, write_library,
 };
 pub use store::{Extras, ItemEntry, LinkedItems, ModuleEntry};
 
@@ -422,5 +424,5 @@ pub struct LibraryRef<'ir> {
 /// The file the crate `key` is kept in: two crates of one name, of two versions, never share
 /// one.
 pub fn file_name(key: CrateKey) -> String {
-    format!("lib-{:016x}.json", key.0)
+    format!("lib-{:016x}.ir", key.0)
 }

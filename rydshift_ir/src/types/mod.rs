@@ -10,6 +10,7 @@ use super::host::HostType;
 use super::std_item::{StdTrait, StdType};
 use super::symbol::SymbolId;
 
+pub mod flags;
 pub mod folded;
 mod interned;
 mod made;
@@ -18,6 +19,7 @@ mod queries;
 mod replace;
 pub mod tried;
 
+pub use flags::TypeFlags;
 pub use interned::{Ty, Tys};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]

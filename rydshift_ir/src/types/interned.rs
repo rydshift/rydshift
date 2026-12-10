@@ -5,17 +5,19 @@
 //! a type hashes in the same steps in every run: a hash of where a node is would order a table of
 //! types otherwise each time.
 
+use std::cell::RefCell;
 use std::collections::HashMap;
-use std::collections::hash_map::DefaultHasher;
 use std::fmt;
-use std::hash::{Hash, Hasher};
+use std::hash::{BuildHasher, Hash, Hasher};
 use std::ops::Deref;
 use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 
+use rustc_hash::FxHasher;
 use serde::de::Error as _;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-use super::Type;
+use super::flags::TypeFlags;
+use super::{FloatType, IntType, Type};
 use crate::shared::{Entry, Kind, Value, read_shared, write_shared};
 
 /// A type, interned.
@@ -28,56 +30,195 @@ pub struct Tys(Arc<Node<Box<[Type]>>>);
 
 struct Node<Held> {
     hash: u64,
+    flags: TypeFlags,
     held: Held,
 }
 
+/// Identity hasher for pre-hashed `u64` keys so the interner maps do not re-hash hashes.
+#[derive(Default, Clone, Copy)]
+struct IdentityBuildHasher;
+
+#[derive(Default)]
+struct IdentityHasher(u64);
+
+impl Hasher for IdentityHasher {
+    fn finish(&self) -> u64 {
+        self.0
+    }
+
+    fn write(&mut self, bytes: &[u8]) {
+        let mut hasher = FxHasher::default();
+        hasher.write(bytes);
+        self.0 = hasher.finish();
+    }
+
+    fn write_u64(&mut self, value: u64) {
+        self.0 = value;
+    }
+}
+
+impl BuildHasher for IdentityBuildHasher {
+    type Hasher = IdentityHasher;
+
+    fn build_hasher(&self) -> Self::Hasher {
+        IdentityHasher(0)
+    }
+}
+
+type BucketMap<Handle> = HashMap<u64, Vec<Handle>, IdentityBuildHasher>;
+
 /// The nodes made so far, by the hash of what each holds. Nodes live as long as the process, as
 /// rustc's live as long as its session.
-type Interner<Handle> = LazyLock<Mutex<HashMap<u64, Vec<Handle>>>>;
+type Interner<Handle> = LazyLock<Mutex<BucketMap<Handle>>>;
 
-static TYPES: Interner<Ty> = LazyLock::new(|| Mutex::new(HashMap::new()));
-static LISTS: Interner<Tys> = LazyLock::new(|| Mutex::new(HashMap::new()));
+static TYPES: Interner<Ty> = LazyLock::new(|| Mutex::new(BucketMap::default()));
+static LISTS: Interner<Tys> = LazyLock::new(|| Mutex::new(BucketMap::default()));
+
+static EMPTY_LIST: LazyLock<Tys> = LazyLock::new(|| Tys::intern_owned(Vec::new()));
+
+struct Primitives {
+    unit: Ty,
+    never: Ty,
+    bool_ty: Ty,
+    char_ty: Ty,
+    str_ty: Ty,
+    i8_ty: Ty,
+    i16_ty: Ty,
+    i32_ty: Ty,
+    i64_ty: Ty,
+    i128_ty: Ty,
+    isize_ty: Ty,
+    u8_ty: Ty,
+    u16_ty: Ty,
+    u32_ty: Ty,
+    u64_ty: Ty,
+    u128_ty: Ty,
+    usize_ty: Ty,
+    f32_ty: Ty,
+    f64_ty: Ty,
+}
+
+static PRIMITIVES: LazyLock<Primitives> = LazyLock::new(|| Primitives {
+    unit: Ty::intern_owned(Type::Unit),
+    never: Ty::intern_owned(Type::Never),
+    bool_ty: Ty::intern_owned(Type::Bool),
+    char_ty: Ty::intern_owned(Type::Char),
+    str_ty: Ty::intern_owned(Type::Str),
+    i8_ty: Ty::intern_owned(Type::Int(IntType::I8)),
+    i16_ty: Ty::intern_owned(Type::Int(IntType::I16)),
+    i32_ty: Ty::intern_owned(Type::Int(IntType::I32)),
+    i64_ty: Ty::intern_owned(Type::Int(IntType::I64)),
+    i128_ty: Ty::intern_owned(Type::Int(IntType::I128)),
+    isize_ty: Ty::intern_owned(Type::Int(IntType::Isize)),
+    u8_ty: Ty::intern_owned(Type::Int(IntType::U8)),
+    u16_ty: Ty::intern_owned(Type::Int(IntType::U16)),
+    u32_ty: Ty::intern_owned(Type::Int(IntType::U32)),
+    u64_ty: Ty::intern_owned(Type::Int(IntType::U64)),
+    u128_ty: Ty::intern_owned(Type::Int(IntType::U128)),
+    usize_ty: Ty::intern_owned(Type::Int(IntType::Usize)),
+    f32_ty: Ty::intern_owned(Type::Float(FloatType::F32)),
+    f64_ty: Ty::intern_owned(Type::Float(FloatType::F64)),
+});
+
+thread_local! {
+    static LOCAL_TYPES: RefCell<BucketMap<Ty>> = RefCell::new(BucketMap::default());
+    static LOCAL_LISTS: RefCell<BucketMap<Tys>> = RefCell::new(BucketMap::default());
+}
 
 /// The hash of `held`, with the same keys in every run.
 fn hash_of<Held: Hash + ?Sized>(held: &Held) -> u64 {
-    let mut hasher = DefaultHasher::new();
+    let mut hasher = FxHasher::default();
     held.hash(&mut hasher);
     hasher.finish()
 }
 
-/// The node of `held` in `interner`, made where none is: `same` says whether a node holds it, and
-/// `made` makes the handle of a new one. A poisoned interner holds only whole nodes, as a node is
-/// made before it is added, so its nodes are taken as they are.
-fn interned<Held: Hash + ?Sized, Handle: Clone>(
+/// The node of `held` in `interner`, checked first in the thread-local cache `local`, and made
+/// where none is: `same` says whether a node holds it, and `made` consumes `held` to make a new
+/// handle without cloning. A poisoned interner holds only whole nodes, as a node is made before it
+/// is added, so its nodes are taken as they are.
+fn interned<Held, Key: Hash + ?Sized, Handle: Clone>(
+    local: &'static std::thread::LocalKey<RefCell<BucketMap<Handle>>>,
     interner: &Interner<Handle>,
-    held: &Held,
-    same: impl Fn(&Handle) -> bool,
-    made: impl FnOnce(u64) -> Handle,
+    held: Held,
+    key: impl Fn(&Held) -> &Key,
+    same: impl Fn(&Handle, &Held) -> bool,
+    made: impl FnOnce(u64, Held) -> Handle,
 ) -> Handle {
-    let hash = hash_of(held);
-    let mut nodes = interner.lock().unwrap_or_else(PoisonError::into_inner);
-    let bucket = nodes.entry(hash).or_default();
-    if let Some(found) = bucket.iter().find(|handle| same(handle)) {
-        return found.clone();
+    let hash = hash_of(key(&held));
+    if let Some(found) = local.with_borrow(|cache| {
+        cache
+            .get(&hash)
+            .and_then(|bucket| bucket.iter().find(|handle| same(handle, &held)))
+            .cloned()
+    }) {
+        return found;
     }
-    let handle = made(hash);
-    bucket.push(handle.clone());
+    let handle = {
+        let mut nodes = interner.lock().unwrap_or_else(PoisonError::into_inner);
+        let bucket = nodes.entry(hash).or_default();
+        if let Some(found) = bucket.iter().find(|handle| same(handle, &held)) {
+            found.clone()
+        } else {
+            let handle = made(hash, held);
+            bucket.push(handle.clone());
+            handle
+        }
+    };
+    local.with_borrow_mut(|cache| {
+        cache.entry(hash).or_default().push(handle.clone());
+    });
     handle
 }
 
 impl Ty {
     pub fn new(ty: Type) -> Self {
+        match &ty {
+            Type::Unit => return PRIMITIVES.unit.clone(),
+            Type::Never => return PRIMITIVES.never.clone(),
+            Type::Bool => return PRIMITIVES.bool_ty.clone(),
+            Type::Char => return PRIMITIVES.char_ty.clone(),
+            Type::Str => return PRIMITIVES.str_ty.clone(),
+            Type::Int(int_ty) => {
+                let prim = match int_ty {
+                    IntType::I8 => &PRIMITIVES.i8_ty,
+                    IntType::I16 => &PRIMITIVES.i16_ty,
+                    IntType::I32 => &PRIMITIVES.i32_ty,
+                    IntType::I64 => &PRIMITIVES.i64_ty,
+                    IntType::I128 => &PRIMITIVES.i128_ty,
+                    IntType::Isize => &PRIMITIVES.isize_ty,
+                    IntType::U8 => &PRIMITIVES.u8_ty,
+                    IntType::U16 => &PRIMITIVES.u16_ty,
+                    IntType::U32 => &PRIMITIVES.u32_ty,
+                    IntType::U64 => &PRIMITIVES.u64_ty,
+                    IntType::U128 => &PRIMITIVES.u128_ty,
+                    IntType::Usize => &PRIMITIVES.usize_ty,
+                };
+                return prim.clone();
+            }
+            Type::Float(FloatType::F32) => return PRIMITIVES.f32_ty.clone(),
+            Type::Float(FloatType::F64) => return PRIMITIVES.f64_ty.clone(),
+            _ => {}
+        }
+        Self::intern_owned(ty)
+    }
+
+    fn intern_owned(ty: Type) -> Self {
         interned(
+            &LOCAL_TYPES,
             &TYPES,
-            &ty,
-            |found| found.0.held == ty,
-            |hash| {
-                Ty(Arc::new(Node {
-                    hash,
-                    held: ty.clone(),
-                }))
+            ty,
+            |held| held,
+            |found, held| found.0.held == *held,
+            |hash, held| {
+                let flags = TypeFlags::of_type(&held);
+                Ty(Arc::new(Node { hash, flags, held }))
             },
         )
+    }
+
+    /// Precomputed summary flags of this interned type.
+    pub fn flags(&self) -> TypeFlags {
+        self.0.flags
     }
 
     /// Where the node is, which every handle of the type shares.
@@ -93,21 +234,37 @@ impl Ty {
 
 impl Tys {
     pub fn new(types: Vec<Type>) -> Self {
+        if types.is_empty() {
+            return EMPTY_LIST.clone();
+        }
+        Self::intern_owned(types)
+    }
+
+    fn intern_owned(types: Vec<Type>) -> Self {
         interned(
+            &LOCAL_LISTS,
             &LISTS,
-            types.as_slice(),
-            |found| *found.0.held == *types,
-            |hash| {
+            types,
+            Vec::as_slice,
+            |found, held| *found.0.held == *held.as_slice(),
+            |hash, held| {
+                let flags = TypeFlags::of_slice(&held);
                 Tys(Arc::new(Node {
                     hash,
-                    held: types.clone().into_boxed_slice(),
+                    flags,
+                    held: held.into_boxed_slice(),
                 }))
             },
         )
     }
 
     pub fn empty() -> Self {
-        Tys::new(Vec::new())
+        EMPTY_LIST.clone()
+    }
+
+    /// Precomputed summary flags across all types in this list.
+    pub fn flags(&self) -> TypeFlags {
+        self.0.flags
     }
 
     pub fn as_slice(&self) -> &[Type] {
@@ -262,7 +419,9 @@ impl Serialize for Ty {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         write_shared(
             serializer,
-            Value::Type(self.clone()),
+            Kind::Type,
+            self.place(),
+            || Value::Type(self.clone()),
             &Entry::Type(&self.0.held),
             |serializer| Whole::Type(&self.0.held).serialize(serializer),
             |serializer, number| Whole::<Type>::Seen(number).serialize(serializer),
@@ -288,7 +447,9 @@ impl Serialize for Tys {
         let held: &[Type] = &self.0.held;
         write_shared(
             serializer,
-            Value::List(self.clone()),
+            Kind::List,
+            self.place(),
+            || Value::List(self.clone()),
             &Entry::List(held),
             |serializer| Whole::Type(held).serialize(serializer),
             |serializer, number| Whole::<[Type]>::Seen(number).serialize(serializer),

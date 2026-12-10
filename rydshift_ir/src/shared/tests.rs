@@ -18,18 +18,18 @@ fn pair() -> Type {
 }
 
 /// Writes each of `values` as a record of a pool in `directory`, and gives where each is and the
-/// text of each.
+/// encoded bytes of each.
 fn written(
     directory: &std::path::Path,
     values: &[Type],
-) -> Result<Vec<(super::RecordPlace, String)>, String> {
+) -> Result<Vec<(super::RecordPlace, Vec<u8>)>, String> {
     let pool = Pool::create(&directory.join("records"), &directory.join("places"))?;
     let (places, pool) = pooled(pool, || {
         values
             .iter()
             .map(|value| {
-                let text = serde_json::to_string(value).map_err(|error| error.to_string())?;
-                Ok((record(text.as_bytes())?, text))
+                let bytes = crate::wire::to_vec(value).map_err(|error| error.to_string())?;
+                Ok((record(&bytes)?, bytes))
             })
             .collect::<Result<Vec<_>, String>>()
     });
@@ -48,9 +48,11 @@ fn a_type_pooled_is_read_back_where_its_record_is_read() -> Result<(), String> {
         },
     ];
     let places = written(&directory, &values)?;
-    // The values a record holds are numbers, and what they number is in the pool once.
-    let texts: Vec<&str> = places.iter().map(|(_, text)| text.as_str()).collect();
-    assert!(texts.iter().all(|text| !text.contains("Char")), "{texts:?}");
+    // The values a record holds are pooled numbers, so each record is just a few bytes.
+    assert!(
+        places.iter().all(|(_, bytes)| bytes.len() <= 8),
+        "{places:?}"
+    );
     let reader = Rc::new(PoolReader::open(
         &directory.join("records"),
         &directory.join("places"),

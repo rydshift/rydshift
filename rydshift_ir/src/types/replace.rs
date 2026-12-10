@@ -1,78 +1,179 @@
 //! A type with parts of it replaced: the one walk every substitution of a back end goes through,
 //! so that a projection, a function's or a trait object's types are substituted as the rest are.
 
+mod arguments;
+
 use crate::call::ConstArgument;
-use crate::expression::Literal;
 use crate::generics::{GenericArgument, GenericParamId, TraitRef};
 
-use super::{ArrayLength, Captures, ComputedLength, TraitObject, Ty, Type, Tys};
+use super::{Captures, TraitObject, Ty, Type, TypeFlags, Tys};
+
+/// Maps `parts` with `f`, returning `None` when every element is unchanged (structural sharing).
+fn try_map_tys(parts: &Tys, f: &impl Fn(&Type) -> Option<Type>) -> Option<Tys> {
+    let slice = parts.as_slice();
+    for (index, part) in slice.iter().enumerate() {
+        if let Some(first_changed) = f(part) {
+            let mut out = Vec::with_capacity(slice.len());
+            out.extend(slice.iter().take(index).cloned());
+            out.push(first_changed);
+            for rest in slice.iter().skip(index.saturating_add(1)) {
+                out.push(f(rest).unwrap_or_else(|| rest.clone()));
+            }
+            return Some(Tys::new(out));
+        }
+    }
+    None
+}
+
+fn try_map_generic_args(
+    arguments: &[GenericArgument],
+    map_ty: &impl Fn(&Type) -> Option<Type>,
+    map_const: &impl Fn(&ConstArgument) -> Option<ConstArgument>,
+) -> Option<Vec<GenericArgument>> {
+    for (index, argument) in arguments.iter().enumerate() {
+        let changed = match argument {
+            GenericArgument::Type(ty) => map_ty(ty).map(GenericArgument::Type),
+            GenericArgument::Const(constant) => map_const(constant).map(GenericArgument::Const),
+        };
+        if let Some(first_changed) = changed {
+            let mut out = Vec::with_capacity(arguments.len());
+            out.extend(arguments.iter().take(index).cloned());
+            out.push(first_changed);
+            for rest in arguments.iter().skip(index.saturating_add(1)) {
+                out.push(match rest {
+                    GenericArgument::Type(ty) => {
+                        GenericArgument::Type(map_ty(ty).unwrap_or_else(|| ty.clone()))
+                    }
+                    GenericArgument::Const(constant) => GenericArgument::Const(
+                        map_const(constant).unwrap_or_else(|| constant.clone()),
+                    ),
+                });
+            }
+            return Some(out);
+        }
+    }
+    None
+}
+
+fn try_map_associated(
+    associated: &[(super::AssociatedTypeId, Type)],
+    map_ty: &impl Fn(&Type) -> Option<Type>,
+) -> Option<Vec<(super::AssociatedTypeId, Type)>> {
+    for (index, (id, ty)) in associated.iter().enumerate() {
+        if let Some(first_changed) = map_ty(ty) {
+            let mut out = Vec::with_capacity(associated.len());
+            out.extend(associated.iter().take(index).cloned());
+            out.push((id.clone(), first_changed));
+            for (rest_id, rest_ty) in associated.iter().skip(index.saturating_add(1)) {
+                out.push((
+                    rest_id.clone(),
+                    map_ty(rest_ty).unwrap_or_else(|| rest_ty.clone()),
+                ));
+            }
+            return Some(out);
+        }
+    }
+    None
+}
 
 impl Type {
-    /// The type with each part of it that `replace` gives a replacement for replaced, outermost
-    /// first: a part replaced is not walked again.
-    pub fn replaced(&self, replace: &impl Fn(&Type) -> Option<Type>) -> Type {
+    /// Summary flags of this type (O(1) for interned children).
+    pub fn flags(&self) -> TypeFlags {
+        TypeFlags::of_type(self)
+    }
+
+    /// Structural-sharing helper for `replaced`: returns `None` when nothing changed.
+    fn try_replaced(&self, replace: &impl Fn(&Type) -> Option<Type>) -> Option<Type> {
         if let Some(replaced) = replace(self) {
-            return replaced;
+            return Some(replaced);
         }
-        let each = |parts: &[Type]| -> Vec<Type> {
-            parts.iter().map(|part| part.replaced(replace)).collect()
-        };
+        let step = |part: &Type| part.try_replaced(replace);
         match self {
-            Type::Reference { mutable, pointee } => Type::Reference {
-                mutable: *mutable,
-                pointee: Ty::new(pointee.replaced(replace)),
-            },
-            Type::Tuple(parts) => Type::Tuple(Tys::new(each(parts))),
-            Type::Array { element, length } => Type::Array {
-                element: Ty::new(element.replaced(replace)),
-                length: length.clone(),
-            },
-            Type::Slice(element) => Type::Slice(Ty::new(element.replaced(replace))),
+            Type::Reference { mutable, pointee } => {
+                pointee
+                    .try_replaced(replace)
+                    .map(|new_pointee| Type::Reference {
+                        mutable: *mutable,
+                        pointee: Ty::new(new_pointee),
+                    })
+            }
+            Type::Tuple(parts) => try_map_tys(parts, &step).map(Type::Tuple),
+            Type::Array { element, length } => {
+                element.try_replaced(replace).map(|new_el| Type::Array {
+                    element: Ty::new(new_el),
+                    length: length.clone(),
+                })
+            }
+            Type::Slice(element) => element
+                .try_replaced(replace)
+                .map(|new_el| Type::Slice(Ty::new(new_el))),
             Type::Function {
                 params,
                 output,
                 captures,
                 cloning,
                 caller,
-            } => Type::Function {
-                params: Tys::new(each(params)),
-                output: Ty::new(output.replaced(replace)),
-                captures: match captures {
-                    Captures::Owned(owned) => Captures::Owned(Tys::new(each(owned))),
-                    Captures::None => Captures::None,
-                    Captures::Pointer => Captures::Pointer,
-                    Captures::Unknown => Captures::Unknown,
-                },
-                cloning: *cloning,
-                caller: *caller,
-            },
-            Type::TraitObject(object) => Type::TraitObject(Box::new(TraitObject {
-                trait_id: object.trait_id,
-                arguments: object
-                    .arguments
-                    .iter()
-                    .map(|argument| argument.map_type(|ty| ty.replaced(replace)))
-                    .collect(),
-                associated: object
-                    .associated
-                    .iter()
-                    .map(|(id, ty)| (id.clone(), ty.replaced(replace)))
-                    .collect(),
-            })),
-            Type::Adt(symbol, parts, consts) => {
-                Type::Adt(*symbol, Tys::new(each(parts)), consts.clone())
+            } => {
+                let new_params = try_map_tys(params, &step);
+                let new_output = output.try_replaced(replace);
+                let new_captures = match captures {
+                    Captures::Owned(owned) => try_map_tys(owned, &step).map(Captures::Owned),
+                    Captures::None | Captures::Pointer | Captures::Unknown => None,
+                };
+                if new_params.is_none() && new_output.is_none() && new_captures.is_none() {
+                    return None;
+                }
+                Some(Type::Function {
+                    params: new_params.unwrap_or_else(|| params.clone()),
+                    output: new_output.map_or_else(|| output.clone(), Ty::new),
+                    captures: new_captures.unwrap_or_else(|| captures.clone()),
+                    cloning: *cloning,
+                    caller: *caller,
+                })
             }
-            Type::Std(std_type, parts) => Type::Std(*std_type, Tys::new(each(parts))),
+            Type::TraitObject(object) => {
+                let new_args = try_map_generic_args(&object.arguments, &step, &|_| None);
+                let new_assoc = try_map_associated(&object.associated, &step);
+                if new_args.is_none() && new_assoc.is_none() {
+                    return None;
+                }
+                Some(Type::TraitObject(Box::new(TraitObject {
+                    trait_id: object.trait_id,
+                    arguments: new_args.unwrap_or_else(|| object.arguments.clone()),
+                    associated: new_assoc.unwrap_or_else(|| object.associated.clone()),
+                })))
+            }
+            Type::Adt(symbol, parts, consts) => try_map_tys(parts, &step)
+                .map(|new_parts| Type::Adt(*symbol, new_parts, consts.clone())),
+            Type::Std(std_type, parts) => {
+                try_map_tys(parts, &step).map(|new_parts| Type::Std(*std_type, new_parts))
+            }
             Type::Projection {
                 trait_ref,
                 associated,
-            } => Type::Projection {
-                trait_ref: Box::new(trait_ref.map_types(|part| part.replaced(replace))),
-                associated: associated.clone(),
-            },
-            Type::Host(host) => Type::Host(Box::new(
-                host.map_arguments(|argument| argument.replaced(replace)),
-            )),
+            } => {
+                let new_self = trait_ref.self_ty.try_replaced(replace);
+                let new_args = try_map_generic_args(&trait_ref.arguments, &step, &|_| None);
+                if new_self.is_none() && new_args.is_none() {
+                    return None;
+                }
+                Some(Type::Projection {
+                    trait_ref: Box::new(TraitRef {
+                        trait_id: trait_ref.trait_id,
+                        self_ty: new_self.unwrap_or_else(|| trait_ref.self_ty.clone()),
+                        arguments: new_args.unwrap_or_else(|| trait_ref.arguments.clone()),
+                    }),
+                    associated: associated.clone(),
+                })
+            }
+            Type::Host(host) => {
+                if host.arguments().is_empty() {
+                    return None;
+                }
+                Some(Type::Host(Box::new(
+                    host.map_arguments(|argument| argument.replaced(replace)),
+                )))
+            }
             Type::Parameter(_)
             | Type::Unit
             | Type::Never
@@ -80,252 +181,162 @@ impl Type {
             | Type::Char
             | Type::Str
             | Type::Int(_)
-            | Type::Float(_) => self.clone(),
+            | Type::Float(_) => None,
         }
+    }
+
+    /// The type with each part of it that `replace` gives a replacement for replaced, outermost
+    /// first: a part replaced is not walked again.
+    pub fn replaced(&self, replace: &impl Fn(&Type) -> Option<Type>) -> Type {
+        self.try_replaced(replace).unwrap_or_else(|| self.clone())
     }
 
     /// The type with each type parameter that `replace` gives a type for replaced by it.
     pub fn with_parameters(&self, replace: &impl Fn(&GenericParamId) -> Option<Type>) -> Type {
-        self.replaced(&|part| match part {
-            Type::Parameter(parameter) => replace(parameter),
-            Type::Reference { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Adt(..)
-            | Type::Std(..)
-            | Type::Projection { .. }
-            | Type::Host(_)
-            | Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_) => None,
-        })
+        self.try_with_parameters(replace)
+            .unwrap_or_else(|| self.clone())
     }
-}
 
-impl Type {
-    /// The type with each parameter that `replace` gives an argument for replaced by it: a type
-    /// parameter by a type, and a const parameter by a constant wherever a type names one, as an
-    /// argument of a projection, of a type of the crate's or of a trait object, or as an array's
-    /// length.
-    pub fn with_arguments(
+    fn try_with_parameters(
         &self,
-        replace: &impl Fn(&GenericParamId) -> Option<GenericArgument>,
-    ) -> Type {
-        self.replaced(&|part| match part {
-            Type::Parameter(parameter) => match replace(parameter)? {
-                GenericArgument::Type(ty) => Some(ty),
-                GenericArgument::Const(_) => None,
-            },
+        replace: &impl Fn(&GenericParamId) -> Option<Type>,
+    ) -> Option<Type> {
+        if !self.flags().has_type_param() {
+            return None;
+        }
+        let step = |part: &Type| part.try_with_parameters(replace);
+        match self {
+            Type::Parameter(parameter) => replace(parameter),
+            Type::Reference { mutable, pointee } => {
+                if !pointee.flags().has_type_param() {
+                    return None;
+                }
+                pointee
+                    .try_with_parameters(replace)
+                    .map(|new_pointee| Type::Reference {
+                        mutable: *mutable,
+                        pointee: Ty::new(new_pointee),
+                    })
+            }
+            Type::Tuple(parts) => {
+                if !parts.flags().has_type_param() {
+                    return None;
+                }
+                try_map_tys(parts, &step).map(Type::Tuple)
+            }
+            Type::Array { element, length } => {
+                if !element.flags().has_type_param() {
+                    return None;
+                }
+                element
+                    .try_with_parameters(replace)
+                    .map(|new_el| Type::Array {
+                        element: Ty::new(new_el),
+                        length: length.clone(),
+                    })
+            }
+            Type::Slice(element) => {
+                if !element.flags().has_type_param() {
+                    return None;
+                }
+                element
+                    .try_with_parameters(replace)
+                    .map(|new_el| Type::Slice(Ty::new(new_el)))
+            }
+            Type::Function {
+                params,
+                output,
+                captures,
+                cloning,
+                caller,
+            } => {
+                let new_params = params
+                    .flags()
+                    .has_type_param()
+                    .then(|| try_map_tys(params, &step))
+                    .flatten();
+                let new_output = output
+                    .flags()
+                    .has_type_param()
+                    .then(|| output.try_with_parameters(replace))
+                    .flatten();
+                let new_captures = match captures {
+                    Captures::Owned(owned) if owned.flags().has_type_param() => {
+                        try_map_tys(owned, &step).map(Captures::Owned)
+                    }
+                    Captures::Owned(_) | Captures::None | Captures::Pointer | Captures::Unknown => {
+                        None
+                    }
+                };
+                if new_params.is_none() && new_output.is_none() && new_captures.is_none() {
+                    return None;
+                }
+                Some(Type::Function {
+                    params: new_params.unwrap_or_else(|| params.clone()),
+                    output: new_output.map_or_else(|| output.clone(), Ty::new),
+                    captures: new_captures.unwrap_or_else(|| captures.clone()),
+                    cloning: *cloning,
+                    caller: *caller,
+                })
+            }
+            Type::TraitObject(object) => {
+                let new_args = try_map_generic_args(&object.arguments, &step, &|_| None);
+                let new_assoc = try_map_associated(&object.associated, &step);
+                if new_args.is_none() && new_assoc.is_none() {
+                    return None;
+                }
+                Some(Type::TraitObject(Box::new(TraitObject {
+                    trait_id: object.trait_id,
+                    arguments: new_args.unwrap_or_else(|| object.arguments.clone()),
+                    associated: new_assoc.unwrap_or_else(|| object.associated.clone()),
+                })))
+            }
+            Type::Adt(symbol, parts, consts) => {
+                if !parts.flags().has_type_param() {
+                    return None;
+                }
+                try_map_tys(parts, &step)
+                    .map(|new_parts| Type::Adt(*symbol, new_parts, consts.clone()))
+            }
+            Type::Std(std_type, parts) => {
+                if !parts.flags().has_type_param() {
+                    return None;
+                }
+                try_map_tys(parts, &step).map(|new_parts| Type::Std(*std_type, new_parts))
+            }
             Type::Projection {
                 trait_ref,
                 associated,
-            } => Some(Type::Projection {
-                trait_ref: Box::new(trait_ref.with_arguments(replace)),
-                associated: associated.clone(),
-            }),
-            Type::Adt(symbol, parts, consts) => Some(Type::Adt(
-                *symbol,
-                parts
-                    .iter()
-                    .map(|part| part.with_arguments(replace))
-                    .collect(),
-                Box::new(
-                    consts
-                        .iter()
-                        .map(|constant| constant.with_arguments(replace))
-                        .collect(),
-                ),
-            )),
-            Type::Array { element, length } => Some(Type::Array {
-                element: Ty::new(element.with_arguments(replace)),
-                length: length.with_arguments(replace),
-            }),
-            Type::TraitObject(object) => Some(Type::TraitObject(Box::new(TraitObject {
-                trait_id: object.trait_id,
-                arguments: arguments_with(&object.arguments, replace),
-                associated: object
-                    .associated
-                    .iter()
-                    .map(|(id, ty)| (id.clone(), ty.with_arguments(replace)))
-                    .collect(),
-            }))),
-            Type::Reference { .. }
-            | Type::Tuple(_)
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::Std(..)
-            | Type::Host(_)
-            | Type::Unit
+            } => {
+                let new_self = trait_ref.self_ty.try_with_parameters(replace);
+                let new_args = try_map_generic_args(&trait_ref.arguments, &step, &|_| None);
+                if new_self.is_none() && new_args.is_none() {
+                    return None;
+                }
+                Some(Type::Projection {
+                    trait_ref: Box::new(TraitRef {
+                        trait_id: trait_ref.trait_id,
+                        self_ty: new_self.unwrap_or_else(|| trait_ref.self_ty.clone()),
+                        arguments: new_args.unwrap_or_else(|| trait_ref.arguments.clone()),
+                    }),
+                    associated: associated.clone(),
+                })
+            }
+            Type::Host(host) => {
+                Some(Type::Host(Box::new(host.map_arguments(|argument| {
+                    argument.with_parameters(replace)
+                }))))
+            }
+            Type::Unit
             | Type::Never
             | Type::Bool
             | Type::Char
             | Type::Str
             | Type::Int(_)
             | Type::Float(_) => None,
-        })
-    }
-}
-
-impl TraitRef {
-    /// The trait reference with each parameter `replace` gives an argument for replaced by it, in
-    /// its type and its arguments (`Type::with_arguments`).
-    pub fn with_arguments(
-        &self,
-        replace: &impl Fn(&GenericParamId) -> Option<GenericArgument>,
-    ) -> Self {
-        Self {
-            trait_id: self.trait_id,
-            self_ty: self.self_ty.with_arguments(replace),
-            arguments: arguments_with(&self.arguments, replace),
-        }
-    }
-}
-
-fn arguments_with(
-    arguments: &[GenericArgument],
-    replace: &impl Fn(&GenericParamId) -> Option<GenericArgument>,
-) -> Vec<GenericArgument> {
-    arguments
-        .iter()
-        .map(|argument| match argument {
-            GenericArgument::Type(ty) => GenericArgument::Type(ty.with_arguments(replace)),
-            GenericArgument::Const(constant) => {
-                GenericArgument::Const(constant.with_arguments(replace))
-            }
-        })
-        .collect()
-}
-
-impl ConstArgument {
-    /// The constant, where it is a const parameter `replace` gives a constant for, that constant.
-    /// One computed of parameters keeps them, as rustc's spelling of it identifies it.
-    pub fn with_arguments(
-        &self,
-        replace: &impl Fn(&GenericParamId) -> Option<GenericArgument>,
-    ) -> Self {
-        match self {
-            Self::Parameter(parameter) => match replace(parameter) {
-                Some(GenericArgument::Const(constant)) => constant,
-                Some(GenericArgument::Type(_)) | None => self.clone(),
-            },
-            Self::Value { .. } | Self::Built { .. } => self.clone(),
-        }
-    }
-}
-
-impl ArrayLength {
-    /// The length, where it is a const parameter `replace` gives a constant for, that constant.
-    pub fn with_arguments(
-        &self,
-        replace: &impl Fn(&GenericParamId) -> Option<GenericArgument>,
-    ) -> Self {
-        let Self::Parameter(parameter) = self else {
-            return self.clone();
-        };
-        match replace(parameter) {
-            Some(GenericArgument::Const(ConstArgument::Parameter(other))) => Self::Parameter(other),
-            Some(GenericArgument::Const(ConstArgument::Value {
-                value:
-                    Literal::Int {
-                        magnitude,
-                        negative: false,
-                    },
-                ..
-            })) => u64::try_from(magnitude).map_or_else(|_| self.clone(), Self::Constant),
-            Some(GenericArgument::Const(ConstArgument::Built { expression, key })) => {
-                Self::Computed(ComputedLength { expression, key })
-            }
-            Some(
-                GenericArgument::Const(ConstArgument::Value { .. }) | GenericArgument::Type(_),
-            )
-            | None => self.clone(),
         }
     }
 }
 
 #[cfg(test)]
-mod tests {
-    use crate::call::TraitId;
-    use crate::generics::{GenericParamId, ParamOwner, TraitRef};
-    use crate::std_item::StdTrait;
-    use crate::symbol::{CrateKey, SymbolId};
-
-    use super::super::{AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Type, Tys};
-
-    fn parameter(name: &str) -> Type {
-        Type::Parameter(GenericParamId {
-            index: 0,
-            name: name.to_owned(),
-            is_self: false,
-            owner: ParamOwner::Item(SymbolId {
-                krate: CrateKey(0),
-                index: 0,
-            }),
-        })
-    }
-
-    fn item_of(ty: Type) -> Type {
-        Type::Projection {
-            trait_ref: Box::new(TraitRef {
-                trait_id: TraitId::Std(StdTrait::Iterator),
-                self_ty: ty,
-                arguments: Vec::new(),
-            }),
-            associated: AssociatedTypeId::Std(StdAssociatedType::Item),
-        }
-    }
-
-    fn iterator_of(item: Type) -> Type {
-        Type::TraitObject(Box::new(TraitObject {
-            trait_id: TraitId::Std(StdTrait::Iterator),
-            arguments: Vec::new(),
-            associated: vec![(AssociatedTypeId::Std(StdAssociatedType::Item), item)],
-        }))
-    }
-
-    fn bytes(parameter: &GenericParamId) -> Option<Type> {
-        (parameter.name == "S").then_some(Type::Int(IntType::U8))
-    }
-
-    #[test]
-    fn a_parameter_a_projection_is_of_is_replaced() {
-        let projected = Type::Tuple(Tys::new(vec![
-            item_of(item_of(parameter("S"))),
-            parameter("T"),
-        ]));
-        assert_eq!(
-            projected.with_parameters(&bytes),
-            Type::Tuple(Tys::new(vec![
-                item_of(item_of(Type::Int(IntType::U8))),
-                parameter("T")
-            ]))
-        );
-    }
-
-    #[test]
-    fn a_parameter_a_trait_object_fixes_is_replaced() {
-        assert_eq!(
-            iterator_of(parameter("S")).with_parameters(&bytes),
-            iterator_of(Type::Int(IntType::U8))
-        );
-    }
-
-    #[test]
-    fn a_part_replaced_is_not_walked_again() {
-        let replaced = item_of(parameter("S")).replaced(&|part| {
-            if matches!(part, Type::Projection { .. }) {
-                Some(item_of(item_of(parameter("S"))))
-            } else {
-                matches!(part, Type::Parameter(_)).then_some(Type::Unit)
-            }
-        });
-        assert_eq!(replaced, item_of(item_of(parameter("S"))));
-    }
-}
+mod tests;

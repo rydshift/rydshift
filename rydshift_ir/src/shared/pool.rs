@@ -4,18 +4,18 @@
 //! read where a session names it (`link::store`).
 
 use std::cell::RefCell;
-use std::collections::HashMap;
 use std::fs::File;
-use std::io::{BufWriter, Read, Seek, SeekFrom, Write};
+use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
+use rustc_hash::FxHashMap;
 use serde::Deserialize;
 
 use super::{EntryRead, Kind, Value, reading_pooled};
 
 /// The bytes of where one entry is: its offset in the records, then its length.
-const PLACE_WIDTH: u64 = 12;
+const PLACE_WIDTH: usize = 12;
 
 /// The longest record a reader takes: what is longer is not a record this crate wrote.
 const LONGEST_RECORD: u32 = 1 << 30;
@@ -34,7 +34,7 @@ pub(crate) struct Pool {
     records_path: PathBuf,
     /// Where the next record starts.
     end: u64,
-    numbers: HashMap<(Kind, usize), u32>,
+    numbers: FxHashMap<(Kind, usize), u32>,
 }
 
 impl Pool {
@@ -49,7 +49,7 @@ impl Pool {
             places: created(places)?,
             records_path: records.to_path_buf(),
             end: 0,
-            numbers: HashMap::new(),
+            numbers: FxHashMap::default(),
         })
     }
 
@@ -111,63 +111,77 @@ impl std::fmt::Debug for PoolReader {
     }
 }
 
-/// A pool being read: each value decoded where a number names it, the first time.
+/// A pool being read: both files are read once into memory and each value is decoded on demand the
+/// first time a number names it.
 pub(crate) struct PoolReader {
-    records: RefCell<File>,
-    places: RefCell<File>,
+    records: Vec<u8>,
+    places: Vec<u8>,
     records_path: PathBuf,
-    decoded: RefCell<HashMap<u32, Value>>,
+    decoded: RefCell<Vec<Option<Value>>>,
 }
 
 impl PoolReader {
     pub(crate) fn open(records: &Path, places: &Path) -> Result<Self, String> {
-        let opened = |path: &Path| {
-            File::open(path)
-                .map(RefCell::new)
-                .map_err(|error| format!("cannot read {}: {error}", path.display()))
+        let read_all = |path: &Path| {
+            std::fs::read(path).map_err(|error| format!("cannot read {}: {error}", path.display()))
         };
+        let records_bytes = read_all(records)?;
+        let places_bytes = read_all(places)?;
+        let count = places_bytes.len().checked_div(PLACE_WIDTH).unwrap_or(0);
         Ok(Self {
-            records: opened(records)?,
-            places: opened(places)?,
+            records: records_bytes,
+            places: places_bytes,
             records_path: records.to_path_buf(),
-            decoded: RefCell::new(HashMap::new()),
+            decoded: RefCell::new(vec![None; count]),
         })
     }
 
     /// The value pooled as `number`.
     pub(super) fn value(reader: &Rc<Self>, number: u32) -> Result<Value, String> {
-        if let Some(value) = reader.decoded.borrow().get(&number) {
+        let at = usize::try_from(number).map_err(|_| {
+            format!(
+                "the pool of {} holds no value {number}",
+                reader.records_path.display()
+            )
+        })?;
+        if let Some(value) = reader.decoded.borrow().get(at).and_then(Option::as_ref) {
             return Ok(value.clone());
         }
         let place = reader.place(number)?;
         let bytes = reader.record(place)?;
         // What the entry holds is read from the pool as it is met, with nothing borrowed here.
         let value = reading_pooled(reader, || {
-            crate::json::from_slice::<EntryRead>(&bytes).map(EntryRead::value)
+            crate::wire::from_slice::<EntryRead>(bytes).map(EntryRead::value)
         })
         .map_err(|error| format!("cannot read {}: {error}", reader.records_path.display()))?;
-        reader.decoded.borrow_mut().insert(number, value.clone());
+        if let Some(slot) = reader.decoded.borrow_mut().get_mut(at) {
+            *slot = Some(value.clone());
+        }
         Ok(value)
     }
 
     /// How many values have been decoded.
     #[cfg(test)]
     pub(super) fn decoded_count(&self) -> usize {
-        self.decoded.borrow().len()
+        self.decoded
+            .borrow()
+            .iter()
+            .filter(|entry| entry.is_some())
+            .count()
     }
 
     /// Where the entry of `number` is.
     fn place(&self, number: u32) -> Result<RecordPlace, String> {
-        let mut written = [0u8; 12];
-        let mut places = self.places.borrow_mut();
-        places
-            .seek(SeekFrom::Start(
-                u64::from(number).saturating_mul(PLACE_WIDTH),
-            ))
-            .and_then(|_| places.read_exact(&mut written))
-            .map_err(|error| {
+        let start = usize::try_from(number)
+            .ok()
+            .and_then(|index| index.checked_mul(PLACE_WIDTH));
+        let end = start.and_then(|start| start.checked_add(PLACE_WIDTH));
+        let written = start
+            .zip(end)
+            .and_then(|(start, end)| self.places.get(start..end))
+            .ok_or_else(|| {
                 format!(
-                    "the pool of {} holds no value {number}: {error}",
+                    "the pool of {} holds no value {number}",
                     self.records_path.display()
                 )
             })?;
@@ -182,22 +196,23 @@ impl PoolReader {
     }
 
     /// The bytes of the record at `place`.
-    pub(crate) fn record(&self, place: RecordPlace) -> Result<Vec<u8>, String> {
+    pub(crate) fn record(&self, place: RecordPlace) -> Result<&[u8], String> {
         if place.length > LONGEST_RECORD {
             return Err(format!(
                 "a record of {} is too long",
                 self.records_path.display()
             ));
         }
+        let start = usize::try_from(place.offset)
+            .map_err(|_| format!("cannot read {}", self.records_path.display()))?;
         let length = usize::try_from(place.length)
             .map_err(|_| format!("a record of {} is too long", self.records_path.display()))?;
-        let mut bytes = vec![0u8; length];
-        let mut records = self.records.borrow_mut();
-        records
-            .seek(SeekFrom::Start(place.offset))
-            .and_then(|_| records.read_exact(&mut bytes))
-            .map_err(|error| format!("cannot read {}: {error}", self.records_path.display()))?;
-        Ok(bytes)
+        let end = start
+            .checked_add(length)
+            .ok_or_else(|| format!("cannot read {}", self.records_path.display()))?;
+        self.records
+            .get(start..end)
+            .ok_or_else(|| format!("cannot read {}", self.records_path.display()))
     }
 
     /// The record at `place`, read with the values it names taken from the pool.
@@ -206,7 +221,7 @@ impl PoolReader {
         place: RecordPlace,
     ) -> Result<Record, String> {
         let bytes = reader.record(place)?;
-        reading_pooled(reader, || crate::json::from_slice::<Record>(&bytes))
+        reading_pooled(reader, || crate::wire::from_slice::<Record>(bytes))
             .map_err(|error| format!("cannot read {}: {error}", reader.records_path.display()))
     }
 }

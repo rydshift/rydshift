@@ -5,8 +5,9 @@
 //! the items of the crates it links by all of them, reads them all at once (`LinkedItems::load`).
 
 use std::cell::{OnceCell, RefCell};
-use std::collections::HashMap;
 use std::rc::Rc;
+
+use rustc_hash::FxHashMap;
 
 use crate::item::Item;
 use crate::link::{PortableNeed, PortableType};
@@ -47,11 +48,11 @@ pub struct LinkedItems {
     reader: Rc<PoolReader>,
     modules: Vec<ModuleEntry>,
     /// The module and the place among its items of the item each symbol is declared by.
-    declared: HashMap<SymbolId, (usize, usize)>,
+    declared: FxHashMap<SymbolId, (usize, usize)>,
     /// Each item read so far, by its module and its place among the module's items.
     read: Vec<Vec<OnceCell<Box<Item>>>>,
-    extras: HashMap<SymbolId, RecordPlace>,
-    read_extras: RefCell<HashMap<SymbolId, Rc<Extras>>>,
+    extras: FxHashMap<SymbolId, RecordPlace>,
+    read_extras: RefCell<FxHashMap<SymbolId, Rc<Extras>>>,
     /// Every module with every item, once a back end reads them all.
     loaded: OnceCell<Vec<Module>>,
 }
@@ -71,7 +72,7 @@ impl LinkedItems {
         modules: Vec<ModuleEntry>,
         extras: Vec<(SymbolId, RecordPlace)>,
     ) -> Self {
-        let mut declared = HashMap::new();
+        let mut declared = FxHashMap::default();
         for (module_index, module) in modules.iter().enumerate() {
             for (item_index, item) in module.items.iter().enumerate() {
                 for symbol in &item.symbols {
@@ -91,7 +92,7 @@ impl LinkedItems {
             declared,
             read,
             extras: extras.into_iter().collect(),
-            read_extras: RefCell::new(HashMap::new()),
+            read_extras: RefCell::new(FxHashMap::default()),
             loaded: OnceCell::new(),
         }
     }

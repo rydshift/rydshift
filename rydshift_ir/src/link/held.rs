@@ -7,7 +7,7 @@
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::fs::File;
-use std::io::{BufReader, BufWriter, ErrorKind, Write};
+use std::io::{BufWriter, ErrorKind, Write};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
@@ -15,18 +15,16 @@ use serde::de::Error as _;
 use serde::ser::Error as _;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-use super::{
-    ItemEntry, Library, LibraryRef, LinkedItems, ModuleEntry, PortableNeed, PortableType, file_name,
-};
+use super::header::{ExtrasRef, Header, StoredHeader};
+use super::{ItemEntry, Library, LibraryRef, LinkedItems, ModuleEntry, file_name};
 use crate::Module;
 use crate::adt::Representation;
+use crate::backend::Items;
 use crate::body::Body;
 use crate::call::Proof;
 use crate::island::home::{Island, island_symbols};
 use crate::item::{Code, Item, Param};
-use crate::shared::{
-    self, Pool, PoolReader, RecordPlace, pooled, reading_pooled, sharing, writing_within,
-};
+use crate::shared::{self, Pool, PoolReader, RecordPlace, pooled, reading_pooled, sharing};
 use crate::symbol::{CrateKey, SymbolId};
 
 thread_local! {
@@ -39,7 +37,7 @@ thread_local! {
 
 /// The file beside `file_name`'s that the crate `key`'s bodies are kept in.
 pub fn bodies_file_name(key: CrateKey) -> String {
-    format!("lib-{:016x}.bodies.json", key.0)
+    format!("lib-{:016x}.bodies.bin", key.0)
 }
 
 /// The file of the records of the crate `key`'s items and of the values they share.
@@ -52,14 +50,12 @@ fn places_file_name(key: CrateKey) -> String {
     format!("lib-{:016x}.places", key.0)
 }
 
-/// The bodies of a crate written so far, a JSON array as it is written: by its session as it
-/// resolves each item (`held::HeldItems`), and by `write_library` of a body still held then.
+/// The bodies of a crate written as length-prefixed self-contained binary frames, so unreached
+/// bodies can be skipped in O(1) without decoding.
 pub struct BodyWriter {
     out: BufWriter<File>,
     path: PathBuf,
     count: u32,
-    /// The number each value written among the bodies was written as.
-    written: shared::Written,
 }
 
 impl BodyWriter {
@@ -74,55 +70,34 @@ impl BodyWriter {
             out: BufWriter::new(file),
             path,
             count: 0,
-            written: shared::Written::default(),
         })
     }
 
-    /// Writes `body` as the next of the bodies, and gives the index it is at.
+    /// Writes `body` as the next length-prefixed binary frame, and gives the index it is at.
     pub fn write(&mut self, body: &Body) -> Result<u32, String> {
         let index = self.count;
-        let separator: &[u8] = if index == 0 { b"[" } else { b"," };
-        let Self { out, written, .. } = self;
-        out.write_all(separator)
-            .map_err(|error| error.to_string())
-            .and_then(|()| {
-                writing_within(written, || serde_json::to_writer(&mut *out, body))
-                    .map_err(|error| error.to_string())
-            })
-            .map_err(|error| format!("cannot write {}: {error}", self.path.display()))?;
+        let out = &mut self.out;
+        shared::with_scratch(|bytes| {
+            sharing(|| crate::wire::to_buf(body, bytes)).map_err(|error| error.to_string())?;
+            let length = u32::try_from(bytes.len())
+                .map_err(|_| "a body frame exceeds u32::MAX bytes".to_string())?;
+            out.write_all(&length.to_le_bytes())
+                .and_then(|()| out.write_all(bytes))
+                .map_err(|error| error.to_string())
+        })
+        .map_err(|error| format!("cannot write {}: {error}", self.path.display()))?;
         self.count = index
             .checked_add(1)
             .ok_or("more bodies than can be numbered")?;
         Ok(index)
     }
 
-    /// Closes the array and writes out what is left of it.
+    /// Flushes all written body frames.
     pub fn finish(mut self) -> Result<(), String> {
-        let end: &[u8] = if self.count == 0 { b"[]" } else { b"]" };
         self.out
-            .write_all(end)
-            .and_then(|()| self.out.flush())
+            .flush()
             .map_err(|error| format!("cannot write {}: {error}", self.path.display()))
     }
-}
-
-/// What the crates that call an item read of it beside the item, as written.
-#[derive(Serialize, Default)]
-struct ExtrasRef<'ir> {
-    needs: &'ir [PortableNeed],
-    requirements: &'ir [PortableNeed],
-    codec_needs: &'ir [PortableType],
-}
-
-/// A library's file: what `LibraryRef` says of it, and where the records of its items are.
-#[derive(Serialize)]
-struct Header<'ir, 'library> {
-    #[serde(flatten)]
-    library: &'library LibraryRef<'ir>,
-    modules: Vec<ModuleEntry>,
-    extras: Vec<(SymbolId, RecordPlace)>,
-    island_symbols: Vec<SymbolId>,
-    opaque: Vec<SymbolId>,
 }
 
 /// Keeps `library`, the crate `key`, in `directory`: what a crate that links it reads first in
@@ -207,27 +182,27 @@ fn write_header(path: &Path, library: &LibraryRef<'_>) -> Result<(), String> {
             })
             .collect(),
     };
-    let file =
-        File::create(path).map_err(|error| format!("cannot write {}: {error}", path.display()))?;
-    let mut out = BufWriter::new(file);
-    serde_json::to_writer(&mut out, &header)
-        .map_err(|error| error.to_string())
-        .and_then(|()| out.flush().map_err(|error| error.to_string()))
-        .map_err(|error| format!("cannot write {}: {error}", path.display()))
+    shared::with_scratch(|bytes| {
+        crate::wire::to_buf(&header, bytes).map_err(|error| error.to_string())?;
+        std::fs::write(path, bytes).map_err(|error| error.to_string())
+    })
+    .map_err(|error| format!("cannot write {}: {error}", path.display()))
 }
 
 /// Writes `value` as the next record of the library being written, and gives where it is.
 fn written_record(value: &impl Serialize) -> Result<RecordPlace, String> {
-    let bytes = serde_json::to_vec(value).map_err(|error| error.to_string())?;
-    shared::record(&bytes)
+    shared::with_scratch(|bytes| {
+        crate::wire::to_buf(value, bytes).map_err(|error| error.to_string())?;
+        shared::record(bytes)
+    })
 }
 
 /// The library `key` as a crate that links it reads it, when it was kept in `directory`: its
 /// items are read where they are named (`LinkedItems`).
 pub fn read_library(directory: &Path, key: CrateKey) -> Result<Option<Library>, String> {
     let path = directory.join(file_name(key));
-    let file = match File::open(&path) {
-        Ok(file) => file,
+    let bytes = match std::fs::read(&path) {
+        Ok(bytes) => bytes,
         Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
         Err(error) => return Err(format!("cannot read {}: {error}", path.display())),
     };
@@ -235,11 +210,27 @@ pub fn read_library(directory: &Path, key: CrateKey) -> Result<Option<Library>, 
         &directory.join(records_file_name(key)),
         &directory.join(places_file_name(key)),
     )?);
-    let mut library: Library =
-        reading_pooled(&reader, || crate::json::from_reader(BufReader::new(file)))
-            .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
-    library.pool = Some(reader);
-    Ok(Some(library))
+    let stored: StoredHeader = reading_pooled(&reader, || crate::wire::from_slice(&bytes))
+        .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
+    Ok(Some(stored.into_library(reader)))
+}
+
+/// The crate `key` as declarations with `Code::Declared { held: Some(index) }` references to its
+/// bodies file, without reading the bodies into memory.
+pub fn read_crate_declarations(
+    directory: &Path,
+    key: CrateKey,
+) -> Result<Option<(Library, Vec<Module>)>, String> {
+    let Some(mut library) = read_library(directory, key)? else {
+        return Ok(None);
+    };
+    let pool = library
+        .pool
+        .clone()
+        .ok_or_else(|| "a library was read without its pool".to_string())?;
+    let items = LinkedItems::new(pool, std::mem::take(&mut library.modules), Vec::new());
+    let modules = items.into_modules()?;
+    Ok(Some((library, modules)))
 }
 
 /// The crate `key` as its own generation reads it, when it was kept in `directory`: the library,
@@ -269,24 +260,49 @@ pub fn restore_bodies(
     key: CrateKey,
     modules: &mut [Module],
 ) -> Result<(), String> {
-    let mut bodies = read_bodies(directory, key)?;
-    let mut missing = None;
+    restore_bodies_for(directory, key, modules, &Items::All)
+}
+
+/// Restores held function bodies only for items included in `items`, skipping unreached frames in
+/// O(1) without decoding them.
+pub fn restore_bodies_for(
+    directory: &Path,
+    key: CrateKey,
+    modules: &mut [Module],
+    items: &Items,
+) -> Result<(), String> {
+    let path = directory.join(bodies_file_name(key));
+    let bytes =
+        std::fs::read(&path).map_err(|error| format!("cannot read {}: {error}", path.display()))?;
+    let frames = split_body_frames(&bytes, &path)?;
+    let mut failure: Option<String> = None;
     for module in modules.iter_mut() {
         for item in &mut module.items {
+            if !items.includes(item.symbol()) {
+                continue;
+            }
             item.functions_mut(&mut |function| {
+                if failure.is_some() {
+                    return;
+                }
                 let Code::Declared {
                     held: Some(index), ..
                 } = function.code
                 else {
                     return;
                 };
-                let body = usize::try_from(index)
-                    .ok()
-                    .and_then(|at| bodies.get_mut(at))
-                    .and_then(Option::take);
-                let Some(body) = body else {
-                    missing = Some(index);
+                let Some(frame) = usize::try_from(index).ok().and_then(|at| frames.get(at)) else {
+                    failure = Some(format!(
+                        "the bodies of the crate hold no body {index} among them"
+                    ));
                     return;
+                };
+                let body = match sharing(|| crate::wire::from_slice::<Box<Body>>(frame)) {
+                    Ok(body) => body,
+                    Err(error) => {
+                        failure = Some(format!("cannot read {}: {error}", path.display()));
+                        return;
+                    }
                 };
                 if let Code::Declared { params, .. } = std::mem::replace(
                     &mut function.code,
@@ -301,21 +317,51 @@ pub fn restore_bodies(
             });
         }
     }
-    match missing {
-        Some(index) => Err(format!(
-            "the bodies of the crate hold no body {index} among them"
-        )),
+    match failure {
+        Some(message) => Err(message),
         None => Ok(()),
     }
 }
 
+fn split_body_frames<'a>(bytes: &'a [u8], path: &Path) -> Result<Vec<&'a [u8]>, String> {
+    let mut frames = Vec::new();
+    let mut rest = bytes;
+    while !rest.is_empty() {
+        let Some((len_bytes, tail)) = rest.split_at_checked(4) else {
+            return Err(format!(
+                "cannot read {}: truncated frame length",
+                path.display()
+            ));
+        };
+        let len_arr = <[u8; 4]>::try_from(len_bytes)
+            .map_err(|_| format!("cannot read {}: malformed frame length", path.display()))?;
+        let length = usize::try_from(u32::from_le_bytes(len_arr))
+            .map_err(|_| format!("cannot read {}: frame length exceeds usize", path.display()))?;
+        let Some((frame, after)) = tail.split_at_checked(length) else {
+            return Err(format!(
+                "cannot read {}: truncated body frame",
+                path.display()
+            ));
+        };
+        frames.push(frame);
+        rest = after;
+    }
+    Ok(frames)
+}
+
 fn read_bodies(directory: &Path, key: CrateKey) -> Result<Vec<Option<Box<Body>>>, String> {
     let path = directory.join(bodies_file_name(key));
-    let file =
-        File::open(&path).map_err(|error| format!("cannot read {}: {error}", path.display()))?;
-    sharing(|| crate::json::from_reader::<Vec<Box<Body>>>(BufReader::new(file)))
-        .map(|bodies| bodies.into_iter().map(Some).collect())
-        .map_err(|error| format!("cannot read {}: {error}", path.display()))
+    let bytes =
+        std::fs::read(&path).map_err(|error| format!("cannot read {}: {error}", path.display()))?;
+    let frames = split_body_frames(&bytes, &path)?;
+    frames
+        .into_iter()
+        .map(|frame| {
+            sharing(|| crate::wire::from_slice::<Box<Body>>(frame))
+                .map(Some)
+                .map_err(|error| format!("cannot read {}: {error}", path.display()))
+        })
+        .collect()
 }
 
 /// `Code` as written: a body is written among the library's bodies where a library is written,

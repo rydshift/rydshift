@@ -67,6 +67,8 @@ pub mod symbol;
 pub mod translation;
 pub mod types;
 pub mod walk;
+pub mod walk_ref;
+pub mod wire;
 
 use std::collections::BTreeMap;
 

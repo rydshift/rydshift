@@ -1,7 +1,7 @@
 //! Algebraic data types declared by the crate.
 
 use super::call::ConstArgument;
-use super::generics::{GenericArgument, GenericParam, GenericParamKind};
+use super::generics::{GenericArgument, GenericParamKind};
 use super::symbol::SymbolId;
 use super::types::{IntType, Type};
 
@@ -111,34 +111,45 @@ impl Adt {
         arguments: &[Type],
         constants: &[ConstArgument],
     ) -> Type {
-        let count = self.type_argument_count();
-        let projected = declared.replaced(&|part| {
-            let position = self.projections.iter().position(|known| known == part)?;
-            arguments.get(count.saturating_add(position)).cloned()
-        });
-        let types: Vec<&GenericParam> = self
-            .generics
-            .params
-            .iter()
-            .filter(|param| matches!(param.kind, GenericParamKind::Type))
-            .collect();
-        let consts: Vec<&GenericParam> = self
-            .generics
-            .params
-            .iter()
-            .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
-            .collect();
+        if self.projections.is_empty() && self.generics.params.is_empty() {
+            return declared.clone();
+        }
+        let projected = if self.projections.is_empty() || !declared.flags().has_projection() {
+            std::borrow::Cow::Borrowed(declared)
+        } else {
+            let count = self.type_argument_count();
+            std::borrow::Cow::Owned(declared.replaced(&|part| {
+                let position = self.projections.iter().position(|known| known == part)?;
+                arguments.get(count.saturating_add(position)).cloned()
+            }))
+        };
+        if self.generics.params.is_empty() || !projected.flags().has_any_param() {
+            return projected.into_owned();
+        }
         // A const parameter is its argument wherever the field names it, as an array's length.
         projected.with_arguments(&|parameter| {
-            if let Some(position) = types.iter().position(|param| param.id == *parameter) {
-                return arguments.get(position).cloned().map(GenericArgument::Type);
+            let mut type_pos: usize = 0;
+            let mut const_pos: usize = 0;
+            for param in &self.generics.params {
+                match param.kind {
+                    GenericParamKind::Type => {
+                        if param.id == *parameter {
+                            return arguments.get(type_pos).cloned().map(GenericArgument::Type);
+                        }
+                        type_pos = type_pos.saturating_add(1);
+                    }
+                    GenericParamKind::Const(_) => {
+                        if param.id == *parameter {
+                            return constants
+                                .get(const_pos)
+                                .cloned()
+                                .map(GenericArgument::Const);
+                        }
+                        const_pos = const_pos.saturating_add(1);
+                    }
+                }
             }
-            consts
-                .iter()
-                .position(|param| param.id == *parameter)
-                .and_then(|position| constants.get(position))
-                .cloned()
-                .map(GenericArgument::Const)
+            None
         })
     }
 }

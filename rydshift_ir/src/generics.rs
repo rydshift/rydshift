@@ -135,19 +135,13 @@ impl TraitRef {
     /// does, or a const parameter among its arguments: generic code is then handed what proves
     /// it, which only its caller can choose.
     pub fn mentions_parameters(&self) -> bool {
-        let mut mentioned = Vec::new();
-        self.self_ty.collect_parameters(&mut mentioned);
-        for argument in &self.arguments {
-            match argument {
-                GenericArgument::Type(ty) => ty.collect_parameters(&mut mentioned),
-                GenericArgument::Const(constant) => {
-                    if constant.mentions_parameters() {
-                        return true;
-                    }
-                }
-            }
+        if self.self_ty.mentions_parameters() {
+            return true;
         }
-        !mentioned.is_empty()
+        self.arguments.iter().any(|argument| match argument {
+            GenericArgument::Type(ty) => ty.mentions_parameters(),
+            GenericArgument::Const(constant) => constant.mentions_parameters(),
+        })
     }
 
     pub fn map_types(&self, replace: impl Fn(&Type) -> Type) -> Self {

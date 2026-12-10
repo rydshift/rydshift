@@ -7,8 +7,16 @@ use crate::std_item::StdType;
 use super::{ArrayLength, Captures, Type};
 
 impl Type {
+    /// Whether the type mentions any type parameter anywhere inside it.
+    pub fn mentions_parameters(&self) -> bool {
+        self.flags().has_type_param()
+    }
+
     /// The type parameters the type mentions, in the order it mentions them, after `found`.
     pub fn collect_parameters(&self, found: &mut Vec<GenericParamId>) {
+        if !self.flags().has_type_param() {
+            return;
+        }
         match self {
             Type::Parameter(parameter) => {
                 if !found.contains(parameter) {
@@ -67,30 +75,14 @@ impl Type {
         }
     }
 
-    /// The type of the items of a standard iterator that says what it yields.
     /// Whether `self` is one type whatever generic code it is in: no type parameter or associated
     /// type names part of it, and no closure, each of which is a type of its own.
     pub fn is_one_type(&self) -> bool {
-        match self {
-            Type::Parameter(_) | Type::Projection { .. } | Type::Function { .. } => false,
-            Type::Reference { pointee, .. } | Type::Slice(pointee) => pointee.is_one_type(),
-            Type::Array { element, .. } => element.is_one_type(),
-            Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
-                parts.iter().all(Type::is_one_type)
-            }
-            Type::TraitObject(object) => {
-                object.types().all(Type::is_one_type)
-                    && object.associated.iter().all(|(_, ty)| ty.is_one_type())
-            }
-            Type::Host(host) => host.arguments().iter().all(Type::is_one_type),
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_) => true,
-        }
+        !self.flags().intersects(
+            super::TypeFlags::HAS_TYPE_PARAM
+                .union(super::TypeFlags::HAS_PROJECTION)
+                .union(super::TypeFlags::HAS_FUNCTION),
+        )
     }
 
     pub fn iterator_item(&self) -> Option<&Type> {
@@ -379,33 +371,7 @@ impl Type {
     }
 
     pub fn contains_trait_object(&self) -> bool {
-        match self {
-            Type::TraitObject(_) => true,
-            Type::Projection { trait_ref, .. } => {
-                trait_ref.self_ty.contains_trait_object()
-                    || trait_ref.types().any(Type::contains_trait_object)
-            }
-            Type::Reference { pointee, .. } | Type::Slice(pointee) => {
-                pointee.contains_trait_object()
-            }
-            Type::Tuple(fields) => fields.iter().any(Type::contains_trait_object),
-            Type::Array { element, .. } => element.contains_trait_object(),
-            Type::Function { params, output, .. } => {
-                params.iter().any(Type::contains_trait_object) || output.contains_trait_object()
-            }
-            Type::Adt(_, arguments, _) | Type::Std(_, arguments) => {
-                arguments.iter().any(Type::contains_trait_object)
-            }
-            Type::Host(host) => host.arguments().iter().any(Type::contains_trait_object),
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Parameter(_) => false,
-        }
+        self.flags().has_trait_object()
     }
 
     /// Whether a poll of a future of this type reaches the future it forwards to through

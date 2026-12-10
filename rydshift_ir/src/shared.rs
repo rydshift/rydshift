@@ -9,9 +9,9 @@
 mod pool;
 
 use std::cell::RefCell;
-use std::collections::HashMap;
 use std::rc::Rc;
 
+use rustc_hash::FxHashMap;
 use serde::de::Error as _;
 use serde::ser::Error as _;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
@@ -27,14 +27,14 @@ use crate::types::{Ty, Type, Tys};
 /// written within may drop a value once that is written.
 #[derive(Default)]
 pub(crate) struct Written {
-    proofs: HashMap<usize, u32>,
-    types: HashMap<usize, u32>,
-    lists: HashMap<usize, u32>,
+    proofs: FxHashMap<usize, u32>,
+    types: FxHashMap<usize, u32>,
+    lists: FxHashMap<usize, u32>,
     held: Vec<Value>,
 }
 
 impl Written {
-    fn table(&mut self, kind: Kind) -> &mut HashMap<usize, u32> {
+    fn table(&mut self, kind: Kind) -> &mut FxHashMap<usize, u32> {
         match kind {
             Kind::Proof => &mut self.proofs,
             Kind::Type => &mut self.types,
@@ -124,6 +124,20 @@ enum Reading {
 thread_local! {
     static WRITING: RefCell<Option<Writing>> = const { RefCell::new(None) };
     static READING: RefCell<Option<Reading>> = const { RefCell::new(None) };
+    static SCRATCH: RefCell<Vec<Vec<u8>>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Runs `body` with a reusable byte buffer, safe under arbitrary re-entrancy.
+pub(crate) fn with_scratch<ResultValue>(
+    body: impl FnOnce(&mut Vec<u8>) -> ResultValue,
+) -> ResultValue {
+    let mut buffer = SCRATCH.with_borrow_mut(Vec::pop).unwrap_or_default();
+    buffer.clear();
+    let result = body(&mut buffer);
+    if buffer.capacity() <= (1 << 20) {
+        SCRATCH.with_borrow_mut(|stack| stack.push(buffer));
+    }
+    result
 }
 
 /// What `body` makes, with each proof and type it serializes or deserializes shared. A value
@@ -135,18 +149,6 @@ pub fn sharing<Made>(body: impl FnOnce() -> Made) -> Made {
     let made = body();
     WRITING.replace(written);
     READING.replace(read);
-    made
-}
-
-/// What `body` makes, with each value it serializes shared within `written`, which it goes on
-/// filling, in place of the scope around it: a value written to a file of its own, a piece at a
-/// time, inside the writing of another.
-pub(crate) fn writing_within<Made>(written: &mut Written, body: impl FnOnce() -> Made) -> Made {
-    let outer = WRITING.replace(Some(Writing::Inline(std::mem::take(written))));
-    let made = body();
-    if let Some(Writing::Inline(filled)) = WRITING.replace(outer) {
-        *written = filled;
-    }
     made
 }
 
@@ -213,12 +215,14 @@ pub(crate) fn wrote(value: Value) -> Result<(), String> {
 /// Writes the value of `kind` at `place`, which holds `entry`, to the pool, and gives its number.
 /// What it holds is written first, the values it holds among it.
 pub(crate) fn pool(kind: Kind, place: usize, entry: &Entry<'_>) -> Result<u32, String> {
-    let bytes = serde_json::to_vec(entry).map_err(|error| error.to_string())?;
-    WRITING.with_borrow_mut(|writing| match writing {
-        Some(Writing::Pooled(pool)) => pool.add(kind, place, &bytes),
-        Some(Writing::Inline(_)) | None => {
-            Err("values stopped being pooled while one was written".to_string())
-        }
+    with_scratch(|bytes| {
+        crate::wire::to_buf(entry, bytes).map_err(|error| error.to_string())?;
+        WRITING.with_borrow_mut(|writing| match writing {
+            Some(Writing::Pooled(pool)) => pool.add(kind, place, bytes),
+            Some(Writing::Inline(_)) | None => {
+                Err("values stopped being pooled while one was written".to_string())
+            }
+        })
     })
 }
 
@@ -283,21 +287,23 @@ pub(crate) fn read_seen(kind: Kind, number: u32) -> Result<Value, String> {
     }
 }
 
-/// Writes `value`, which holds `entry`, as `sharing_of` says: `whole` writes it whole and `seen`
-/// as a number.
+/// Writes the value of `kind` at `place`, which holds `entry`, as `sharing_of` says: `whole`
+/// writes it whole and `seen` as a number. `value` is only constructed on `Sharing::First`, so
+/// already-seen, unshared, and pooled values pay no `Arc::clone`.
 pub(crate) fn write_shared<S: Serializer>(
     serializer: S,
-    value: Value,
+    kind: Kind,
+    place: usize,
+    value: impl FnOnce() -> Value,
     entry: &Entry<'_>,
     whole: impl FnOnce(S) -> Result<S::Ok, S::Error>,
     seen: impl FnOnce(S, u32) -> Result<S::Ok, S::Error>,
 ) -> Result<S::Ok, S::Error> {
-    let (kind, place) = (value.kind(), value.place());
     match sharing_of(kind, place) {
         Sharing::Seen(number) => seen(serializer, number),
         Sharing::First => {
             let done = whole(serializer)?;
-            wrote(value).map_err(S::Error::custom)?;
+            wrote(value()).map_err(S::Error::custom)?;
             Ok(done)
         }
         Sharing::Unshared => whole(serializer),

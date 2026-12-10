@@ -1,6 +1,6 @@
 //! A proof with the types it names replaced, each proof it shares mapped once.
 
-use std::collections::HashMap;
+use rustc_hash::FxHashMap;
 
 use super::super::{Proof, ProofNode, ProofSource};
 use crate::types::Type;
@@ -8,12 +8,12 @@ use crate::types::Type;
 impl Proof {
     /// The proof with each type it names, and each its nested proofs name, as `replace` makes it.
     pub fn map_types(&self, replace: &impl Fn(&Type) -> Type) -> Self {
-        self.mapped(replace, &mut HashMap::new())
+        self.mapped(replace, &mut FxHashMap::default())
     }
 
     /// `map_types` remembering what each proof it met became: a proof met again inside others is
     /// the same proof, so mapping it each time would grow with the power of how deep it nests.
-    fn mapped(&self, replace: &impl Fn(&Type) -> Type, done: &mut HashMap<usize, Proof>) -> Self {
+    fn mapped(&self, replace: &impl Fn(&Type) -> Type, done: &mut FxHashMap<usize, Proof>) -> Self {
         if let Some(mapped) = done.get(&self.place()) {
             return mapped.clone();
         }
@@ -70,7 +70,15 @@ impl Proof {
                 .asserted
                 .as_ref()
                 .map(|asserted| Box::new(asserted.mapped(replace, done))),
-            ..(**self).clone()
+            const_arguments: self.const_arguments.clone(),
+            members: self.members.clone(),
+            objects: self.objects.clone(),
+            overflow: self.overflow,
+            layouts: self.layouts,
+            eq: self.eq,
+            trusted: self.trusted,
+            object_copy: self.object_copy.clone(),
+            recurrence: self.recurrence,
         });
         done.insert(self.place(), mapped.clone());
         mapped
