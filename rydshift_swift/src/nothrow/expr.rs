@@ -180,7 +180,7 @@ pub(super) fn expr_is_nothrow(
                     .all(|(_, field)| expr_is_nothrow(field, overflow, index, nothrow))
                 && base
                     .as_ref()
-                    .is_none_or(|b| expr_is_nothrow(b, overflow, index, nothrow))
+                    .is_none_or(|base_expr| expr_is_nothrow(base_expr, overflow, index, nothrow))
         }
         ExpressionKind::StdAdt {
             constructor,

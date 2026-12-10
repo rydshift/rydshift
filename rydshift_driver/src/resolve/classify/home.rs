@@ -60,7 +60,8 @@ fn module_end(tcx: TyCtxt<'_>, module: LocalDefId) -> Result<Place, CannotCross>
     let source = tcx.sess.source_map().lookup_source_file(brace);
     let text = source.src.as_ref().ok_or(CannotCross::ModuleWithoutFile)?;
     let start = usize::try_from(source.relative_position(brace).0)
-        .map_err(|_| CannotCross::ModuleWithoutFile)?;
+        .ok()
+        .ok_or(CannotCross::ModuleWithoutFile)?;
     let closing = text.get(start..).ok_or(CannotCross::ModuleFromMacro)?;
     let after = closing
         .strip_prefix('}')
@@ -162,7 +163,8 @@ fn written(tcx: TyCtxt<'_>, span: Span) -> Result<String, CannotCross> {
         .sess
         .source_map()
         .span_to_snippet(span)
-        .map_err(|_| CannotCross::ImplFromMacro)?;
+        .ok()
+        .ok_or(CannotCross::ImplFromMacro)?;
     rebased(&source)
 }
 

@@ -104,6 +104,14 @@ dbg_macro = "deny"
 allow_attributes = "deny"
 allow_attributes_without_reason = "deny"
 undocumented_unsafe_blocks = "deny"
+wildcard_imports = "deny"
+let_underscore_must_use = "deny"
+let_underscore_future = "deny"
+unused_result_ok = "deny"
+map_err_ignore = "deny"
+min_ident_chars = "deny"
+match_wildcard_for_single_variants = "deny"
+string_slice = "deny"
 
 # Optimize third-party dependencies in dev builds so compiler tooling (`serde_json`, `oxc_*`,
 # `rustc-hash`, etc.) runs fast while workspace crates remain quick to recompile.

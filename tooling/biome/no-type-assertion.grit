@@ -1,0 +1,14 @@
+language js
+
+// A type assertion tells the compiler to stop checking. `as const` narrows
+// instead, so it stays. Both the `as` and the angle-bracket form are caught;
+// the node match keeps `import { a as b }` renames out.
+or {
+    TsAsExpression() as $cast where { $cast <: `$value as $type`, not $type <: r"^const$" },
+    TsTypeAssertionExpression()
+} as $assertion where {
+    register_diagnostic(
+        span = $assertion,
+        message = "Type assertions are banned: narrow the value or give it a typed binding."
+    )
+}

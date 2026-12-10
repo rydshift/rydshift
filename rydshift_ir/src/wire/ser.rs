@@ -34,7 +34,8 @@ impl WireSerializer<'_> {
     }
 
     fn write_usize(&mut self, value: usize) -> Result<(), WireError> {
-        let wide = u64::try_from(value).map_err(|_| WireError::new("length exceeds u64"))?;
+        let wide = u64::try_from(value)
+            .map_err(|error| WireError::new(format!("length exceeds u64: {error}")))?;
         self.write_varint_u64(wide);
         Ok(())
     }

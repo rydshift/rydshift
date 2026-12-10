@@ -62,7 +62,7 @@ export function promiseResult<P, T, E>(operation: () => PromiseLike<P>, convert:
 }
 
 /** Whether an operation gave its promise: an engine that predates the promise gives nothing. */
-function gave<P>(given: PromiseLike<P> | void): given is PromiseLike<P> {
+function gave<P>(given: PromiseLike<P> | undefined): given is PromiseLike<P> {
 	return given !== undefined;
 }
 
@@ -70,7 +70,7 @@ function gave<P>(given: PromiseLike<P> | void): given is PromiseLike<P> {
  * The future of a promise only some engines give: `make` makes it of what the operation gave,
  * where it gave one, and an engine that predates the promise gives `null`, `None` of it.
  */
-export function optionalPromise<P, F>(operation: () => PromiseLike<P> | void, make: (given: () => PromiseLike<P>) => F): F | null {
+export function optionalPromise<P, F>(operation: () => PromiseLike<P> | undefined, make: (given: () => PromiseLike<P>) => F): F | null {
 	const given = operation();
 	return gave(given) ? make(() => given) : null;
 }

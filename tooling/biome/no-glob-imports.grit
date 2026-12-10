@@ -1,0 +1,41 @@
+language js
+
+// An import names what it takes. The one namespace that passes is a module
+// bundle named by its own index (`export * as Vec from './namespaces/vec.ts'`).
+// Grit binds regex capture groups to variables, so the patterns here have none.
+or {
+    `import * as $name from $source` where {
+        register_diagnostic(
+            span = $name,
+            message = "A namespace import: name what is used, or import a bundle by the name its index gives it."
+        )
+    },
+    `import type * as $name from $source` where {
+        register_diagnostic(
+            span = $name,
+            message = "A namespace import: name what is used, or import a bundle by the name its index gives it."
+        )
+    },
+    `export * from $source` where {
+        register_diagnostic(
+            span = $source,
+            message = "A whole module re-exported: name each export."
+        )
+    },
+    `export type * from $source` where {
+        register_diagnostic(
+            span = $source,
+            message = "A whole module re-exported: name each export."
+        )
+    },
+    `export * as $name from $source` where {
+        or {
+            not $filename <: r".*/index(?:\.d)?\.[jt]s$",
+            not $name <: r"^[A-Z][A-Za-z0-9]*$"
+        },
+        register_diagnostic(
+            span = $name,
+            message = "A namespace re-export: only an index module names its namespace bundle this way."
+        )
+    }
+}

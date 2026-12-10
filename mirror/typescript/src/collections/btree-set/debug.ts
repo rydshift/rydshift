@@ -86,7 +86,7 @@ function merged<T>(item: Debug<T>): Debug<Merge<T>> {
 	return {
 		fmt: (merge, formatter) => {
 			const elements = sliceIter(item);
-			const tuple = fieldDebugTuple(fieldDebugTuple(debugTuple(formatter, "MergeIterInner"), merge.a, elements), merge.b, elements);
+			const tuple = fieldDebugTuple(fieldDebugTuple(debugTuple(formatter, "MergeIterInner"), merge.first, elements), merge.second, elements);
 			const peeked = merge.peeked === null ? null : some(merge.peeked);
 			return finishDebugTuple(fieldDebugTuple(tuple, peeked, DebugOption(side)));
 		},

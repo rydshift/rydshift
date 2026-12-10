@@ -31,8 +31,10 @@ pub(super) struct NativeRuns {
 
 /// `held`, or why it cannot be had: a thread that held it panicked.
 fn held<Value>(held: &Mutex<Value>) -> Result<MutexGuard<'_, Value>, RunnerError> {
-    held.lock().map_err(|_| {
-        RunnerError::Message("a run panicked holding what the run did natively".to_owned())
+    held.lock().map_err(|error| {
+        RunnerError::Message(format!(
+            "a run panicked holding what the run did natively: {error}"
+        ))
     })
 }
 

@@ -29,7 +29,7 @@ macro_rules! actions {
             impl ActionTarget {
                 #[cfg_attr(rydshift, rydshift_tool::apple(init = "init(_:)", callback = "main"))]
                 pub(super) fn new(main: MainThread, action: Box<dyn FnMut()>) -> ActionTarget {
-                    let _ = action;
+                    drop(action);
                     main.never()
                 }
 

@@ -105,8 +105,6 @@ function texts(values: Slice<string | RustString>): string[] {
 	return result;
 }
 
-export function concat(values: Slice<string>): RustString;
-export function concat(values: Slice<RustString>): RustString;
 export function concat(values: Slice<string | RustString>): RustString { return joined(values, ""); }
 export function concatBorrowed<T>(
 	values: Slice<T>, borrowing: { borrow: (value: T) => string },
@@ -115,8 +113,6 @@ export function concatBorrowed<T>(
 	for (const value of values) borrowed.push(borrowing.borrow(value));
 	return joined(borrowed, "");
 }
-export function join(values: Slice<string>, separator: string): RustString;
-export function join(values: Slice<RustString>, separator: string): RustString;
 export function join(values: Slice<string | RustString>, separator: string): RustString {
 	return joined(values, separator);
 }

@@ -268,9 +268,9 @@ fn link_dependencies(
         let source = fs::canonicalize(&source).map_err(|error| {
             RunnerError::io(format!("failed to resolve {}", source.display()), error)
         })?;
-        let relative = source.strip_prefix(root).map_err(|_| {
+        let relative = source.strip_prefix(root).map_err(|error| {
             RunnerError::Message(format!(
-                "path dependency {} is outside the workspace",
+                "path dependency {} is outside the workspace: {error}",
                 source.display()
             ))
         })?;

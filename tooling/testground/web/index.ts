@@ -26,7 +26,7 @@ const FILES = new Map<string, { path: string; contentType: string }>([
 	["/generated/testground_web.wasm", { path: "generated/testground_web.wasm", contentType: "application/wasm" }],
 ]);
 
-Deno.serve({ port: PORT }, async (request) => {
+Deno.serve({ port: PORT }, (request) => {
 	const { pathname } = new URL(request.url);
 	if (pathname === "/api/test") {
 		return Response.json({ status: "ok", message: "API is working" });

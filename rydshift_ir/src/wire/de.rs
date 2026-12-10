@@ -64,7 +64,8 @@ impl<'de> WireDeserializer<'de> {
 
     fn read_usize(&mut self) -> Result<usize, WireError> {
         let wide = self.read_varint_u64()?;
-        usize::try_from(wide).map_err(|_| WireError::new("length exceeds usize"))
+        usize::try_from(wide)
+            .map_err(|error| WireError::new(format!("length exceeds usize: {error}")))
     }
 }
 
@@ -106,13 +107,15 @@ impl<'de> Deserializer<'de> for &mut WireDeserializer<'de> {
 
     fn deserialize_i16<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireError> {
         let raw = unzigzag_i64(self.read_varint_u64()?);
-        let value = i16::try_from(raw).map_err(|_| WireError::new("i16 out of range"))?;
+        let value = i16::try_from(raw)
+            .map_err(|error| WireError::new(format!("i16 out of range: {error}")))?;
         visitor.visit_i16(value)
     }
 
     fn deserialize_i32<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireError> {
         let raw = unzigzag_i64(self.read_varint_u64()?);
-        let value = i32::try_from(raw).map_err(|_| WireError::new("i32 out of range"))?;
+        let value = i32::try_from(raw)
+            .map_err(|error| WireError::new(format!("i32 out of range: {error}")))?;
         visitor.visit_i32(value)
     }
 
@@ -130,13 +133,15 @@ impl<'de> Deserializer<'de> for &mut WireDeserializer<'de> {
 
     fn deserialize_u16<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireError> {
         let raw = self.read_varint_u64()?;
-        let value = u16::try_from(raw).map_err(|_| WireError::new("u16 out of range"))?;
+        let value = u16::try_from(raw)
+            .map_err(|error| WireError::new(format!("u16 out of range: {error}")))?;
         visitor.visit_u16(value)
     }
 
     fn deserialize_u32<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireError> {
         let raw = self.read_varint_u64()?;
-        let value = u32::try_from(raw).map_err(|_| WireError::new("u32 out of range"))?;
+        let value = u32::try_from(raw)
+            .map_err(|error| WireError::new(format!("u32 out of range: {error}")))?;
         visitor.visit_u32(value)
     }
 
@@ -150,13 +155,15 @@ impl<'de> Deserializer<'de> for &mut WireDeserializer<'de> {
 
     fn deserialize_f32<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireError> {
         let bytes = self.read_slice(4)?;
-        let array = <[u8; 4]>::try_from(bytes).map_err(|_| WireError::new("invalid f32 bytes"))?;
+        let array = <[u8; 4]>::try_from(bytes)
+            .map_err(|error| WireError::new(format!("invalid f32 bytes: {error}")))?;
         visitor.visit_f32(f32::from_le_bytes(array))
     }
 
     fn deserialize_f64<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireError> {
         let bytes = self.read_slice(8)?;
-        let array = <[u8; 8]>::try_from(bytes).map_err(|_| WireError::new("invalid f64 bytes"))?;
+        let array = <[u8; 8]>::try_from(bytes)
+            .map_err(|error| WireError::new(format!("invalid f64 bytes: {error}")))?;
         visitor.visit_f64(f64::from_le_bytes(array))
     }
 
@@ -172,7 +179,8 @@ impl<'de> Deserializer<'de> for &mut WireDeserializer<'de> {
     fn deserialize_str<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireError> {
         let len = self.read_usize()?;
         let bytes = self.read_slice(len)?;
-        let text = std::str::from_utf8(bytes).map_err(|_| WireError::new("invalid UTF-8"))?;
+        let text = std::str::from_utf8(bytes)
+            .map_err(|error| WireError::new(format!("invalid UTF-8: {error}")))?;
         visitor.visit_borrowed_str(text)
     }
 
@@ -355,7 +363,7 @@ impl<'de> EnumAccess<'de> for WireEnum<'_, 'de> {
     ) -> Result<(V::Value, Self::Variant), WireError> {
         let variant_index = self.de.read_varint_u64()?;
         let index = u32::try_from(variant_index)
-            .map_err(|_| WireError::new("enum variant out of range"))?;
+            .map_err(|error| WireError::new(format!("enum variant out of range: {error}")))?;
         let val = seed.deserialize(VariantIndex(index))?;
         Ok((val, self))
     }

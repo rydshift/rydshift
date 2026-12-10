@@ -18,28 +18,28 @@ import { type IoError, kind, writeAllEof } from "./error.ts";
 
 const OK: Result<undefined, IoError> = Object.freeze({ ok: true, value: undefined });
 
-/** `IoSlice::advance`: the buffer moved past `n` bytes, which it must hold. */
-export function advance(buffer: Ref<Slice<number>>, n: number): undefined {
-	if (length(buffer.v) < n) {
+/** `IoSlice::advance`: the buffer moved past `count` bytes, which it must hold. */
+export function advance(buffer: Ref<Slice<number>>, count: number): undefined {
+	if (length(buffer.v) < count) {
 		return panic("advancing IoSlice beyond its length", LITERAL, "report", stdAt(IO_SLICE_ADVANCE));
 	}
-	buffer.v = slice(buffer.v, n, length(buffer.v));
+	buffer.v = slice(buffer.v, count, length(buffer.v));
 	return undefined;
 }
 
-/** `IoSliceMut::advance`: the buffer, still a view of what it borrows, moved past `n` bytes. */
-export function advanceMut(buffer: Ref<MutSlice<number>>, n: number): undefined {
-	if (length(buffer.v) < n) {
+/** `IoSliceMut::advance`: the buffer, still a view of what it borrows, moved past `count` bytes. */
+export function advanceMut(buffer: Ref<MutSlice<number>>, count: number): undefined {
+	if (length(buffer.v) < count) {
 		return panic("advancing IoSliceMut beyond its length", LITERAL, "report", stdAt(IO_SLICE_MUT_ADVANCE));
 	}
-	buffer.v = sliceMut(buffer.v, n, length(buffer.v));
+	buffer.v = sliceMut(buffer.v, count, length(buffer.v));
 	return undefined;
 }
 
-/** How many of `buffers` `n` bytes pass whole, and what is left of `n` past them. */
-function passed(buffers: readonly Slice<number>[], n: number): [number, number] {
+/** How many of `buffers` `count` bytes pass whole, and what is left of `count` past them. */
+function passed(buffers: readonly Slice<number>[], count: number): [number, number] {
 	let remove = 0;
-	let left = n;
+	let left = count;
 	for (const buffer of buffers) {
 		if (left < length(buffer)) break;
 		left -= length(buffer);
@@ -48,10 +48,10 @@ function passed(buffers: readonly Slice<number>[], n: number): [number, number] 
 	return [remove, left];
 }
 
-/** `IoSlice::advance_slices`: the buffers `n` bytes pass dropped from the front of the run the place
- * holds, and the first left moved past what is left of `n`. */
-export function advanceSlices(buffers: Ref<MutSlice<Slice<number>>>, n: number): undefined {
-	const [remove, left] = passed(arrayOf(buffers.v), n);
+/** `IoSlice::advance_slices`: the buffers `count` bytes pass dropped from the front of the run the place
+ * holds, and the first left moved past what is left of `count`. */
+export function advanceSlices(buffers: Ref<MutSlice<Slice<number>>>, count: number): undefined {
+	const [remove, left] = passed(arrayOf(buffers.v), count);
 	buffers.v = sliceMut(buffers.v, remove, length(buffers.v));
 	if (length(buffers.v) === 0) {
 		if (left !== 0) {
@@ -65,8 +65,8 @@ export function advanceSlices(buffers: Ref<MutSlice<Slice<number>>>, n: number):
 }
 
 /** `IoSliceMut::advance_slices`, each buffer left a view of what it borrows. */
-export function advanceSlicesMut(buffers: Ref<MutSlice<MutSlice<number>>>, n: number): undefined {
-	const [remove, left] = passed(arrayOf(buffers.v), n);
+export function advanceSlicesMut(buffers: Ref<MutSlice<MutSlice<number>>>, count: number): undefined {
+	const [remove, left] = passed(arrayOf(buffers.v), count);
 	buffers.v = sliceMut(buffers.v, remove, length(buffers.v));
 	if (length(buffers.v) === 0) {
 		if (left !== 0) {

@@ -29,9 +29,9 @@ export const hashRecord: Hash<Ordering> = {
   hash: (value, state) => writeI8Hasher(state, value === "Less" ? -1 : value === "Equal" ? 0 : 1),
 };
 
-export const LESS: "Less" = "Less";
-export const EQUAL: "Equal" = "Equal";
-export const GREATER: "Greater" = "Greater";
+export const LESS = "Less" as const;
+export const EQUAL = "Equal" as const;
+export const GREATER = "Greater" as const;
 
 export function reverse(value: Ordering): Ordering {
     return value === "Less"

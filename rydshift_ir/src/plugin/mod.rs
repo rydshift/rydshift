@@ -259,9 +259,10 @@ pub fn ask(path: &Path, envelope: &Envelope) -> Result<Answer, String> {
             path.display()
         )
     })?;
-    let written = writer
-        .join()
-        .map_err(|_| "rydshift: the request to the back end was not written".to_owned())?;
+    let written = writer.join().map_err(|payload| {
+        drop(payload);
+        "rydshift: the request to the back end was not written".to_owned()
+    })?;
     if !output.status.success() {
         return Err(format!(
             "rydshift: the back end at {} failed ({}): {}",

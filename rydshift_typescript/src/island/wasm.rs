@@ -82,7 +82,7 @@ impl<'bytes> Reader<'bytes> {
     }
 
     fn take(&mut self, length: u64) -> Result<&'bytes [u8], Malformed> {
-        let length = usize::try_from(length).map_err(|_| Malformed::Truncated)?;
+        let length = usize::try_from(length).ok().ok_or(Malformed::Truncated)?;
         let (taken, rest) = self
             .bytes
             .split_at_checked(length)
@@ -112,7 +112,8 @@ impl<'bytes> Reader<'bytes> {
         let bytes = self.take(length)?;
         std::str::from_utf8(bytes)
             .map(str::to_owned)
-            .map_err(|_| Malformed::Name)
+            .ok()
+            .ok_or(Malformed::Name)
     }
 
     /// A value type or a reference type, which is one byte unless it names what it refers to.

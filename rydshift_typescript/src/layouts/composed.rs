@@ -105,8 +105,8 @@ impl<'a> TsCodegen<'_, 'a> {
 
     fn repr(&self, repr: &AggregateRepr, span: SpanId) -> Option<JsExpression<'a>> {
         let mut fields = Vec::new();
-        if repr.c {
-            fields.push((SortLayoutField::C.key(), self.js.bool(true)));
+        if repr.repr_c {
+            fields.push((SortLayoutField::ReprC.key(), self.js.bool(true)));
         }
         if let Some(int) = repr.int {
             let bytes: u64 = match int.width {

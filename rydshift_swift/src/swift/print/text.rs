@@ -1,7 +1,5 @@
 //! Names, types and literals as Swift writes them.
 
-use std::fmt::Write as _;
-
 use super::super::{Case, Generic, Literal, Param, Relation, Requirement, Throws, Type};
 
 /// Whether `name` is a word Swift reserves, which a name takes in backticks.
@@ -333,7 +331,7 @@ pub(super) fn write_literal(out: &mut String, literal: &Literal) {
             if *negative {
                 out.push('-');
             }
-            let _ = write!(out, "{magnitude}");
+            out.push_str(&magnitude.to_string());
         }
         Literal::Float(text) => out.push_str(text),
         Literal::String(text) => {
@@ -361,7 +359,7 @@ fn escape(character: char, quoted: &mut String) {
         '\r' => quoted.push_str("\\r"),
         '\t' => quoted.push_str("\\t"),
         character if character.is_control() || !character.is_ascii() => {
-            let _ = write!(quoted, "\\u{{{:x}}}", u32::from(character));
+            quoted.push_str(&format!("\\u{{{:x}}}", u32::from(character)));
         }
         character => quoted.push(character),
     }

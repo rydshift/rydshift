@@ -46,8 +46,11 @@ pub(super) fn linked_place(tcx: TyCtxt<'_>, item: DefId) -> Result<Place, Cannot
     }
     let source = tcx.sess.source_map().lookup_source_file(declaration.lo());
     let start = usize::try_from(source.original_relative_byte_pos(declaration.lo()).0)
-        .map_err(|_| CannotCross::ModuleWithoutFile)?;
-    let text = std::fs::read_to_string(&file).map_err(|_| CannotCross::ModuleWithoutFile)?;
+        .ok()
+        .ok_or(CannotCross::ModuleWithoutFile)?;
+    let text = std::fs::read_to_string(&file)
+        .ok()
+        .ok_or(CannotCross::ModuleWithoutFile)?;
     let brace = closing_brace(&text, start).ok_or(CannotCross::ModuleFromMacro)?;
     let after = text
         .get(brace.saturating_add(1)..)
@@ -59,7 +62,9 @@ pub(super) fn linked_place(tcx: TyCtxt<'_>, item: DefId) -> Result<Place, Cannot
     Ok(Place {
         file,
         position: Position::Brace(
-            u64::try_from(brace).map_err(|_| CannotCross::ModuleWithoutFile)?,
+            u64::try_from(brace)
+                .ok()
+                .ok_or(CannotCross::ModuleWithoutFile)?,
         ),
     })
 }

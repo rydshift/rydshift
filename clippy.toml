@@ -1,3 +1,8 @@
+# The lint otherwise allows `pub use` globs, prelude globs, and `use super::*` in tests.
+warn-on-all-wildcard-imports = true
+# Every binding gets a name that says what it holds.
+min-ident-chars-threshold = 1
+allowed-idents-below-min-chars = []
 # A test states what must hold, and fails by panicking where it does not.
 allow-unwrap-in-tests = true
 allow-expect-in-tests = true

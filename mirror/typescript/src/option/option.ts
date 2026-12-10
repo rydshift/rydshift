@@ -34,8 +34,10 @@ export type Payload<O> = O extends Some<infer T> ? T : Exclude<O, null>;
 /** `T` as a payload read out of an option. A bare `null` argument infers `T` as `null`, and has no payload. */
 export type Present<T> = [T] extends [null] ? never : T;
 
+const SOME_BRAND: unique symbol = Symbol("rydshift.some");
+
 export class Some<T> {
-	readonly #some = true;
+	readonly [SOME_BRAND] = true;
 	readonly value: T;
 	constructor(value: T) {
 		this.value = value;

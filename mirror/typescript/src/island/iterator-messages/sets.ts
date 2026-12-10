@@ -106,8 +106,8 @@ function merge<T>(element: Wire<T>, set: Wire<BTreeSet<T>>): Wire<Merge<T>> {
 	return {
 		encode(writer, value) {
 			set.encode(writer, value.set);
-			elements.encode(writer, value.a);
-			elements.encode(writer, value.b);
+			elements.encode(writer, value.first);
+			elements.encode(writer, value.second);
 			const held = value.peeked;
 			writeU8(writer, held === null ? 0 : 1);
 			if (held !== null) {
@@ -117,8 +117,8 @@ function merge<T>(element: Wire<T>, set: Wire<BTreeSet<T>>): Wire<Merge<T>> {
 		},
 		decode(reader) {
 			const compared = set.decode(reader);
-			const a = elements.decode(reader);
-			const made = new Merge(compared, a, elements.decode(reader));
+			const first = elements.decode(reader);
+			const made = new Merge(compared, first, elements.decode(reader));
 			if (readU8(reader) === 1) {
 				const side = SIDES.decode(reader);
 				made.peeked = { side, value: element.decode(reader) };

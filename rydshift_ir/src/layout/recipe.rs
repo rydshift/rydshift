@@ -83,7 +83,7 @@ pub enum AggregateKind {
 /// A type's `#[repr]`, as far as its layout follows from it.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct AggregateRepr {
-    pub c: bool,
+    pub repr_c: bool,
     /// The integer of an enum's discriminant a `repr` names.
     pub int: Option<ReprInteger>,
     pub pack: Option<u64>,

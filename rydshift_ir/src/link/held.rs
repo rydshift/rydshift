@@ -80,7 +80,7 @@ impl BodyWriter {
         shared::with_scratch(|bytes| {
             sharing(|| crate::wire::to_buf(body, bytes)).map_err(|error| error.to_string())?;
             let length = u32::try_from(bytes.len())
-                .map_err(|_| "a body frame exceeds u32::MAX bytes".to_string())?;
+                .map_err(|error| format!("a body frame exceeds u32::MAX bytes: {error}"))?;
             out.write_all(&length.to_le_bytes())
                 .and_then(|()| out.write_all(bytes))
                 .map_err(|error| error.to_string())
@@ -333,10 +333,18 @@ fn split_body_frames<'a>(bytes: &'a [u8], path: &Path) -> Result<Vec<&'a [u8]>, 
                 path.display()
             ));
         };
-        let len_arr = <[u8; 4]>::try_from(len_bytes)
-            .map_err(|_| format!("cannot read {}: malformed frame length", path.display()))?;
-        let length = usize::try_from(u32::from_le_bytes(len_arr))
-            .map_err(|_| format!("cannot read {}: frame length exceeds usize", path.display()))?;
+        let len_arr = <[u8; 4]>::try_from(len_bytes).map_err(|error| {
+            format!(
+                "cannot read {}: malformed frame length: {error}",
+                path.display()
+            )
+        })?;
+        let length = usize::try_from(u32::from_le_bytes(len_arr)).map_err(|error| {
+            format!(
+                "cannot read {}: frame length exceeds usize: {error}",
+                path.display()
+            )
+        })?;
         let Some((frame, after)) = tail.split_at_checked(length) else {
             return Err(format!(
                 "cannot read {}: truncated body frame",

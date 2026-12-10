@@ -363,13 +363,13 @@ export const randomState: Wire<RandomState> = {
 
 /** A `BuildHasherDefault<H>`, which holds nothing. */
 export const buildHasherDefault: Wire<BuildHasherDefault> = {
-  encode() {},
+  encode() { return; },
   decode: () => new BuildHasherDefault(),
 };
 
 /** A `RangeFull`, which holds nothing. */
 export const rangeFull: Wire<RangeFull> = {
-  encode() {},
+  encode() { return; },
   decode: () => newRangeFull(),
 };
 

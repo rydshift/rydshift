@@ -95,7 +95,7 @@ function flagged(reader: Reader): boolean {
 
 /** A value made anew on the other side, which holds nothing of its own. */
 function made<T>(make: () => T): Wire<T> {
-  return { encode() {}, decode: make };
+  return { encode() { return; }, decode: make };
 }
 
 /** A value that cannot be made, which no message ever holds. */

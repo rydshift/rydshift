@@ -120,7 +120,9 @@ pub fn inject(mut text: String, injections: &[Injection]) -> Result<String, Misp
     }
     // From the last to the first, so that an offset is still where it was when it is used.
     for (offset, source) in braces.into_iter().rev() {
-        let index = usize::try_from(offset).map_err(|_| Misplaced::Brace { offset })?;
+        let index = usize::try_from(offset)
+            .ok()
+            .ok_or(Misplaced::Brace { offset })?;
         if text.as_bytes().get(index) != Some(&b'}') {
             return Err(Misplaced::Brace { offset });
         }

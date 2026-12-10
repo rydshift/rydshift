@@ -186,7 +186,7 @@ fn generate_all(
                     );
                     let mut guard = results
                         .lock()
-                        .map_err(|_| "worker state was poisoned".to_owned())?;
+                        .map_err(|error| format!("worker state was poisoned: {error}"))?;
                     if let Some(slot) = guard.get_mut(index) {
                         *slot = Some(outcome);
                     }
@@ -205,7 +205,7 @@ fn generate_all(
     })?;
     let slots = results
         .into_inner()
-        .map_err(|_| "worker state was poisoned".to_owned())?;
+        .map_err(|error| format!("worker state was poisoned: {error}"))?;
     let mut outcomes = Vec::with_capacity(tasks.len());
     for slot in slots {
         let outcome = slot.ok_or_else(|| "the back end's thread panicked".to_owned())??;

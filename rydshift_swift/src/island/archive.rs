@@ -130,8 +130,8 @@ impl<'bytes> Reader<'bytes> {
         let too_large = |_| "a symbol table's offset is larger than memory".to_owned();
         match width {
             Width::Narrow => {
-                let bytes =
-                    <[u8; 4]>::try_from(self.take(4)?).map_err(|_| "it is cut short".to_owned())?;
+                let bytes = <[u8; 4]>::try_from(self.take(4)?)
+                    .map_err(|error| format!("it is cut short: {error}"))?;
                 let word = match order {
                     Order::Little => u32::from_le_bytes(bytes),
                     Order::Big => u32::from_be_bytes(bytes),
@@ -139,8 +139,8 @@ impl<'bytes> Reader<'bytes> {
                 usize::try_from(word).map_err(too_large)
             }
             Width::Wide => {
-                let bytes =
-                    <[u8; 8]>::try_from(self.take(8)?).map_err(|_| "it is cut short".to_owned())?;
+                let bytes = <[u8; 8]>::try_from(self.take(8)?)
+                    .map_err(|error| format!("it is cut short: {error}"))?;
                 let word = match order {
                     Order::Little => u64::from_le_bytes(bytes),
                     Order::Big => u64::from_be_bytes(bytes),
@@ -153,7 +153,7 @@ impl<'bytes> Reader<'bytes> {
 
 /// A field of a header as text.
 fn text(field: &[u8]) -> Result<&str, String> {
-    std::str::from_utf8(field).map_err(|_| "a member's header is not text".to_owned())
+    std::str::from_utf8(field).map_err(|error| format!("a member's header is not text: {error}"))
 }
 
 /// A decimal field of a header, padded with spaces.
@@ -161,7 +161,7 @@ fn number(field: &[u8]) -> Result<usize, String> {
     let written = text(field)?.trim();
     written
         .parse()
-        .map_err(|_| format!("a member's header has `{written}` for a length"))
+        .map_err(|error| format!("a member's header has `{written}` for a length: {error}"))
 }
 
 #[cfg(test)]

@@ -23,5 +23,34 @@ appkit = ["foundation"]
 uikit = ["foundation"]
 web = []
 
-[lints]
-workspace = true
+# Generated platform bindings keep upstream Apple SDK and WebIDL parameter and field names
+# (such as `a`, `b`, `c`, `d` and `x`, `y`, `w`, `h`) and emit `let _ = (...)` stubs for
+# callback parameters, so this crate keeps every workspace lint except `min_ident_chars` and
+# `let_underscore_must_use`.
+[lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(rydshift)"] }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "deny"
+cast_possible_truncation = "deny"
+cast_possible_wrap = "deny"
+cast_sign_loss = "deny"
+cast_precision_loss = "deny"
+cast_lossless = "deny"
+arithmetic_side_effects = "deny"
+dbg_macro = "deny"
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+undocumented_unsafe_blocks = "deny"
+wildcard_imports = "deny"
+let_underscore_future = "deny"
+unused_result_ok = "deny"
+map_err_ignore = "deny"
+match_wildcard_for_single_variants = "deny"
+string_slice = "deny"

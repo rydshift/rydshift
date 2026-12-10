@@ -1,25 +1,25 @@
 import { panic } from "../lang/panic.ts";
 
-/** `f(value)`: a conversion written where `value` types `f`. */
-export function mapped<T, U>(value: T, f: (value: T) => U): U {
-	return f(value);
+/** `convert(value)`: a conversion written where `value` types `convert`. */
+export function mapped<T, U>(value: T, convert: (value: T) => U): U {
+	return convert(value);
 }
 
 /** `Option<T>` as the platform's nullable value, and back: it gives `undefined` for nothing too. */
-export function optional<T, U>(value: T | null | undefined, f: (value: T) => U): U | null {
-	return value === null || value === undefined ? null : f(value);
+export function optional<T, U>(value: T | null | undefined, convert: (value: T) => U): U | null {
+	return value === null || value === undefined ? null : convert(value);
 }
 
 /** A sequence the platform takes. */
-export function toSequence<T, U>(values: readonly T[], f: (value: T) => U): U[] {
-	return values.map(f);
+export function toSequence<T, U>(values: readonly T[], convert: (value: T) => U): U[] {
+	return values.map(convert);
 }
 
 /** A sequence the platform gives, copied, so that changing it changes nothing the platform holds. */
 export function fromSequence<T>(values: Iterable<T> | ArrayLike<T>): T[];
-export function fromSequence<T, U>(values: Iterable<T> | ArrayLike<T>, f: (value: T) => U): U[];
-export function fromSequence<T, U>(values: Iterable<T> | ArrayLike<T>, f?: (value: T) => U): (T | U)[] {
-	return f === undefined ? Array.from(values) : Array.from(values, f);
+export function fromSequence<T, U>(values: Iterable<T> | ArrayLike<T>, convert: (value: T) => U): U[];
+export function fromSequence<T, U>(values: Iterable<T> | ArrayLike<T>, convert?: (value: T) => U): (T | U)[] {
+	return convert === undefined ? Array.from(values) : Array.from(values, convert);
 }
 
 /** Whether a value the platform gives is a buffer: an `ArrayBuffer` or a view of one. */
@@ -45,9 +45,9 @@ export function fromBytes(buffer: ArrayBufferLike | ArrayBufferView): number[] {
 
 /** Pairs of a string and a value as the platform's record: an object of those keys, in order. */
 export function toRecord<T>(entries: readonly (readonly [string, T])[]): Record<string, T>;
-export function toRecord<T, U>(entries: readonly (readonly [string, T])[], f: (value: T) => U): Record<string, U>;
-export function toRecord<T, U>(entries: readonly (readonly [string, T])[], f?: (value: T) => U): Record<string, T | U> {
-	return Object.fromEntries(entries.map(([key, value]) => [key, f === undefined ? value : f(value)]));
+export function toRecord<T, U>(entries: readonly (readonly [string, T])[], convert: (value: T) => U): Record<string, U>;
+export function toRecord<T, U>(entries: readonly (readonly [string, T])[], convert?: (value: T) => U): Record<string, T | U> {
+	return Object.fromEntries(entries.map(([key, value]) => [key, convert === undefined ? value : convert(value)]));
 }
 
 /**
@@ -55,10 +55,10 @@ export function toRecord<T, U>(entries: readonly (readonly [string, T])[], f?: (
  * the iterator of an iterable's `entries()`.
  */
 export function fromRecord<T>(record: Iterable<readonly [string, T]> | Readonly<Record<string, T>>): [string, T][];
-export function fromRecord<T, U>(record: Iterable<readonly [string, T]> | Readonly<Record<string, T>>, f: (value: T) => U): [string, U][];
-export function fromRecord<T, U>(record: Iterable<readonly [string, T]> | Readonly<Record<string, T>>, f?: (value: T) => U): [string, T | U][] {
+export function fromRecord<T, U>(record: Iterable<readonly [string, T]> | Readonly<Record<string, T>>, convert: (value: T) => U): [string, U][];
+export function fromRecord<T, U>(record: Iterable<readonly [string, T]> | Readonly<Record<string, T>>, convert?: (value: T) => U): [string, T | U][] {
 	const pairs = isIterable(record) ? Array.from(record) : Object.entries(record);
-	return pairs.map(([key, value]) => [key, f === undefined ? value : f(value)]);
+	return pairs.map(([key, value]) => [key, convert === undefined ? value : convert(value)]);
 }
 
 function isIterable<T>(value: Iterable<T> | object): value is Iterable<T> {

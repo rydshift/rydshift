@@ -175,8 +175,7 @@ export const record: HasherRecord<Hasher, number | bigint> = {
 };
 
 /** The program's value inside a runtime hasher, or an unwrapped value unchanged. */
-export function original<T>(value: Hasher): T;
-export function original<T>(value: T | ForwardingHasher<T, number | bigint>): T;
+export function original<T>(value: T | Hasher | ForwardingHasher<T, number | bigint>): T;
 export function original<T>(value: T | Hasher): T | unknown {
 	return value instanceof ForwardingHasher ? value.target : value;
 }

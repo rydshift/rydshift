@@ -75,7 +75,8 @@ pub(crate) fn infer(
     if candidates.is_empty() {
         return FxHashSet::default();
     }
-    let mut nothrow: FxHashSet<SymbolId> = candidates.iter().map(|f| f.symbol).collect();
+    let mut nothrow: FxHashSet<SymbolId> =
+        candidates.iter().map(|function| function.symbol).collect();
     loop {
         let mut changed = false;
         for function in &candidates {

@@ -59,7 +59,7 @@ export function renderImpl(owner: string, functions: readonly RustFunction[], co
 
 /** A function of a module, such as a namespace's. */
 export function renderFree(functions: readonly RustFunction[]): string {
-	return functions.map((function_) => renderFunction(function_).replace(/^    /gm, "")).join("\n");
+	return functions.map((function_) => renderFunction(function_).replace(/^ {4}/gm, "")).join("\n");
 }
 
 function renderFunction(function_: RustFunction): string {

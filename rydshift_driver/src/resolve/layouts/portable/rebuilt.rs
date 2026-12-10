@@ -310,7 +310,7 @@ fn rebuild_const<'tcx>(
         PortableConst::Value(bits) => {
             let size = tcx
                 .layout_of(TypingEnv::fully_monomorphized().as_query_input(ty))
-                .map_err(|_| format!("a constant of `{ty}`"))?
+                .map_err(|error| format!("a constant of `{ty}`: {error}"))?
                 .size;
             let scalar = ty::ScalarInt::try_from_uint(*bits, size)
                 .ok_or_else(|| format!("the constant {bits} of `{ty}`"))?;

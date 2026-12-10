@@ -55,7 +55,8 @@ pub(super) fn panic_flags(
     let encoded = match (encoded, plain) {
         (Some(value), _) => value,
         (None, Some(value)) => {
-            let text = value.into_string().map_err(|_| {
+            let text = value.into_string().map_err(|non_utf8| {
+                drop(non_utf8);
                 "rydshift: RUSTFLAGS is not text, which cargo reads it as".to_owned()
             })?;
             OsString::from(text.split_whitespace().collect::<Vec<_>>().join("\u{1f}"))

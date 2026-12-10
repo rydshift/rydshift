@@ -33,7 +33,7 @@ describe("a formatter lent to an island", () => {
 			.toBe("Corner { x: \u{E9}\u{E9}1, y: \u{E9}-2 }");
 	});
 
-	it("refuses a width no Rust formatter has", async () => {
+	it("refuses a width no Rust formatter has", () => {
 		const writer = begin();
 		expect(() => formatter.encode(writer, new Formatter({ ...PLAIN, width: 65536 })))
 			.toThrow("a width or a precision of 65536 is more than a formatter can be told");

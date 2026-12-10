@@ -190,8 +190,8 @@ export class Merge<T> {
   peeked: { side: "a" | "b"; value: T } | null = null;
   constructor(
     readonly set: BTreeSet<T>,
-    readonly a: Elements<T>,
-    readonly b: Elements<T>,
+    readonly first: Elements<T>,
+    readonly second: Elements<T>,
   ) {}
 
   nexts(): [Option<T>, Option<T>] {
@@ -201,13 +201,13 @@ export class Merge<T> {
     this.peeked = null;
     if (peeked?.side === "a") {
       aNext = some(peeked.value);
-      bNext = this.b.next();
+      bNext = this.second.next();
     } else if (peeked?.side === "b") {
       bNext = some(peeked.value);
-      aNext = this.a.next();
+      aNext = this.first.next();
     } else {
-      aNext = this.a.next();
-      bNext = this.b.next();
+      aNext = this.first.next();
+      bNext = this.second.next();
     }
     if (isPresent(aNext) && isPresent(bNext)) {
       const ordering = cmp(this.set, unwrapSome<T>(aNext), unwrapSome<T>(bNext));
@@ -223,9 +223,9 @@ export class Merge<T> {
   }
 
   lens(): [number, number] {
-    const a = this.a.len() + (this.peeked?.side === "a" ? 1 : 0);
-    const b = this.b.len() + (this.peeked?.side === "b" ? 1 : 0);
-    return [a, b];
+    const firstLen = this.first.len() + (this.peeked?.side === "a" ? 1 : 0);
+    const secondLen = this.second.len() + (this.peeked?.side === "b" ? 1 : 0);
+    return [firstLen, secondLen];
   }
 }
 
@@ -234,12 +234,12 @@ export class Union<T> extends Iter<T> {
     super();
   }
   next(): Option<T> {
-    const [a, b] = this.merge.nexts();
-    return isPresent(a) ? a : b;
+    const [first, second] = this.merge.nexts();
+    return isPresent(first) ? first : second;
   }
   override sizeHint(): [number, Option<number>] {
-    const [a, b] = this.merge.lens();
-    return [Math.max(a, b), some(a + b)];
+    const [first, second] = this.merge.lens();
+    return [Math.max(first, second), some(first + second)];
   }
 }
 
@@ -253,13 +253,13 @@ export class SymmetricDifference<T> extends Iter<T> {
   }
   next(): Option<T> {
     for (;;) {
-      const [a, b] = this.merge.nexts();
-      if (!isPresent(a) || !isPresent(b)) return isPresent(a) ? a : b;
+      const [first, second] = this.merge.nexts();
+      if (!isPresent(first) || !isPresent(second)) return isPresent(first) ? first : second;
     }
   }
   override sizeHint(): [number, Option<number>] {
-    const [a, b] = this.merge.lens();
-    return [0, some(a + b)];
+    const [first, second] = this.merge.lens();
+    return [0, some(first + second)];
   }
 }
 
@@ -318,7 +318,7 @@ function cloneElements<T>(elements: Elements<T>): Elements<T> {
 }
 
 function cloneMerge<T>(merge: Merge<T>): Merge<T> {
-  const made = new Merge(merge.set, cloneElements(merge.a), cloneElements(merge.b));
+  const made = new Merge(merge.set, cloneElements(merge.first), cloneElements(merge.second));
   made.peeked = merge.peeked;
   return made;
 }

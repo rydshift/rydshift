@@ -4,13 +4,13 @@
 
 import { hasElement } from "../../../vec/element.ts";
 
-export const B = 6;
-export const CAPACITY = 2 * B - 1;
+export const BRANCHING = 6;
+export const CAPACITY = 2 * BRANCHING - 1;
 /** The fewest pairs a node other than the root holds. */
-export const MIN_LEN = B - 1;
-const KV_IDX_CENTER = B - 1;
-const EDGE_IDX_LEFT_OF_CENTER = B - 1;
-const EDGE_IDX_RIGHT_OF_CENTER = B;
+export const MIN_LEN = BRANCHING - 1;
+const KV_IDX_CENTER = BRANCHING - 1;
+const EDGE_IDX_LEFT_OF_CENTER = BRANCHING - 1;
+const EDGE_IDX_RIGHT_OF_CENTER = BRANCHING;
 
 /** The entry at `index` of a node, which a B-tree reads only where it holds one. */
 export function at<T>(values: readonly T[], index: number): T {

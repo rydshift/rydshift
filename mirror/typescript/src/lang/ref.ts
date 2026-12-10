@@ -96,10 +96,8 @@ export function cell<T>(value: T): Ref<T> {
 
 export function assignInPlace<T extends object>(target: T, source: T): undefined {
 	if (target === source) return;
-	const targetRecord = target as Record<PropertyKey, unknown>;
-	const sourceRecord = source as Record<PropertyKey, unknown>;
 	for (const key of Reflect.ownKeys(target)) {
-		if (!Object.prototype.hasOwnProperty.call(source, key)) {
+		if (!Object.hasOwn(source, key)) {
 			if (!Reflect.deleteProperty(target, key) && key !== "length") {
 				throw new Error(`cannot delete property ${String(key)} during in-place assignment`);
 			}
@@ -119,8 +117,7 @@ export function assignInPlace<T extends object>(target: T, source: T): undefined
 				existing === undefined ||
 				("value" in existing && existing.writable && existing.enumerable && existing.configurable)
 			) {
-				targetRecord[key] = sourceRecord[key];
-				continue;
+				if (Reflect.set(target, key, descriptor.value)) continue;
 			}
 		}
 		if (!Reflect.defineProperty(target, key, descriptor)) {

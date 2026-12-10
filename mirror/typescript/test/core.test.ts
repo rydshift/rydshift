@@ -144,7 +144,10 @@ describe("records of a reference object", () => {
 	});
 	it("reads an object generic code holds a mutable borrow of as itself", () => {
 		const point = { x: 1 };
-		const record = RefRecord.partialEq<{ x: number }>({ eq: (a, b) => a.x === b.x, ne: (a, b) => a.x !== b.x });
+		const record = RefRecord.partialEq<{ x: number }>({
+			eq: (left, right) => left.x === right.x,
+			ne: (left, right) => left.x !== right.x,
+		});
 		expect(record.eq(point, cell({ x: 1 }))).toBe(true);
 		expect(record.eq(point, { x: 2 })).toBe(false);
 	});
@@ -157,13 +160,25 @@ describe("records of a reference object", () => {
 
 describe("dropping a future", () => {
 	const context = fromWakerContext(noopWaker());
+	const immediate = (step: () => number): (() => Generator<undefined, number, Context>) => () => {
+		const generator: Generator<undefined, number, Context> = {
+			next: () => ({ done: true, value: step() }),
+			return: (returned) => ({ done: true, value: returned }),
+			throw: (thrown) => {
+				throw thrown;
+			},
+			[Symbol.iterator]: () => generator,
+			[Symbol.dispose]: () => undefined,
+		};
+		return generator;
+	};
 
 	it("drops what a future took when it is dropped before its first poll", () => {
 		const events: string[] = [];
-		const future = fromCoroutineFuture(function* () {
+		const future = fromCoroutineFuture(immediate(() => {
 			events.push("body");
 			return 1;
-		}, () => events.push("unstarted"));
+		}), () => events.push("unstarted"));
 		dropFuture(future);
 		dropFuture(future);
 		expect(events).toEqual(["unstarted"]);
@@ -188,14 +203,12 @@ describe("dropping a future", () => {
 
 	it("has nothing to drop once it has finished or panicked", () => {
 		const events: string[] = [];
-		const finished = fromCoroutineFuture(function* () {
-			return 2;
-		}, () => events.push("unstarted"));
+		const finished = fromCoroutineFuture(immediate(() => 2), () => events.push("unstarted"));
 		expect(pollFuture(finished, context)).toEqual({ tag: "Ready", 0: 2 });
 		dropFuture(finished);
-		const panicked = fromCoroutineFuture<number>(function* () {
+		const panicked = fromCoroutineFuture<number>(immediate(() => {
 			throw new Error("boom");
-		}, () => events.push("unstarted"));
+		}), () => events.push("unstarted"));
 		expect(() => pollFuture(panicked, context)).toThrow("boom");
 		dropFuture(panicked);
 		expect(events).toEqual([]);
@@ -203,13 +216,13 @@ describe("dropping a future", () => {
 
 	it("panics as Rust's poisoned coroutine does when polled after its body panicked, and drops nothing", () => {
 		const events: string[] = [];
-		const panicked = fromCoroutineFuture<number>(function* () {
+		const panicked = fromCoroutineFuture<number>(immediate(() => {
 			try {
 				return panic("boom");
 			} finally {
 				events.push("local dropped");
 			}
-		}, () => events.push("unstarted"));
+		}), () => events.push("unstarted"));
 		expect(() => pollFuture(panicked, context)).toThrow(RustPanic);
 		expect(events).toEqual(["local dropped"]);
 		expect(() => pollFuture(panicked, context)).toThrow("`async fn` resumed after panicking");
@@ -219,9 +232,7 @@ describe("dropping a future", () => {
 	});
 
 	it("panics as Rust's does when polled after it was ready", () => {
-		const finished = fromCoroutineFuture(function* () {
-			return 3;
-		});
+		const finished = fromCoroutineFuture(immediate(() => 3));
 		expect(pollFuture(finished, context)).toEqual({ tag: "Ready", 0: 3 });
 		expect(() => pollFuture(finished, context)).toThrow("`async fn` resumed after completion");
 		const ready = readyFuture(4);

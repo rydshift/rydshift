@@ -1,0 +1,12 @@
+language js
+
+// A catch that holds nothing, or nothing but a comment, hides the failure it
+// caught. One that is meant to carry on still logs the cause. Grit binds regex
+// capture groups to variables, so the groups here must not capture.
+JsCatchClause() as $clause where {
+    $clause <: r"(?s)^catch\s*(?:\([^)]*\))?\s*\{(?:\s|//[^\n]*|/\*.*?\*/)*\}$",
+    register_diagnostic(
+        span = $clause,
+        message = "This catch swallows the failure: log the cause, or handle it."
+    )
+}

@@ -1,0 +1,12 @@
+language js
+
+// A binding's name says what it holds, and one letter says nothing. `_` is
+// left alone: it marks a position that is deliberately not read. Grit binds
+// regex capture groups to variables, so the pattern here has none.
+JsIdentifierBinding() as $name where {
+    $name <: r"^[A-Za-z$]$",
+    register_diagnostic(
+        span = $name,
+        message = "A single-letter name: say what it holds."
+    )
+}

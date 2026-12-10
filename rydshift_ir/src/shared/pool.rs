@@ -61,7 +61,7 @@ impl Pool {
     /// Pools `entry`, the value of `kind` at `place`, as the next number.
     pub(super) fn add(&mut self, kind: Kind, place: usize, entry: &[u8]) -> Result<u32, String> {
         let number = u32::try_from(self.numbers.len())
-            .map_err(|_| "more values than can be numbered".to_string())?;
+            .map_err(|error| format!("more values than can be numbered: {error}"))?;
         let at = self.record(entry)?;
         let mut written = [0u8; 12];
         let (offset, length) = written.split_at_mut(8);
@@ -138,9 +138,9 @@ impl PoolReader {
 
     /// The value pooled as `number`.
     pub(super) fn value(reader: &Rc<Self>, number: u32) -> Result<Value, String> {
-        let at = usize::try_from(number).map_err(|_| {
+        let at = usize::try_from(number).map_err(|error| {
             format!(
-                "the pool of {} holds no value {number}",
+                "the pool of {} holds no value {number}: {error}",
                 reader.records_path.display()
             )
         })?;
@@ -204,9 +204,13 @@ impl PoolReader {
             ));
         }
         let start = usize::try_from(place.offset)
-            .map_err(|_| format!("cannot read {}", self.records_path.display()))?;
-        let length = usize::try_from(place.length)
-            .map_err(|_| format!("a record of {} is too long", self.records_path.display()))?;
+            .map_err(|error| format!("cannot read {}: {error}", self.records_path.display()))?;
+        let length = usize::try_from(place.length).map_err(|error| {
+            format!(
+                "a record of {} is too long: {error}",
+                self.records_path.display()
+            )
+        })?;
         let end = start
             .checked_add(length)
             .ok_or_else(|| format!("cannot read {}", self.records_path.display()))?;

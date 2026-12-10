@@ -144,8 +144,16 @@ export function fromCoroutine<T>(body: Coroutine<T>, dropUnstarted?: () => void)
 /** `future::ready`: ready with `value` when first polled, which a later poll panics at. */
 export function ready<T>(value: T, dropValue?: (value: T) => void): Future<T> {
 	return new Future(
-		function* (): Generator<undefined, T, Context> {
-			return value;
+		(): Generator<undefined, T, Context> => {
+			const immediate: Generator<undefined, T, Context> = {
+				next: () => ({ done: true, value }),
+				return: (returned) => ({ done: true, value: returned }),
+				throw: (thrown) => {
+					throw thrown;
+				},
+				[Symbol.iterator]: () => immediate,
+			};
+			return immediate;
 		},
 		dropValue === undefined ? undefined : () => dropValue(value),
 		"`Ready` polled after completion",

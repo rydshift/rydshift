@@ -207,7 +207,7 @@ function declarations(plan: Plan, model: Model): Declaration[] {
 
 function referenced(text: string, defined: ReadonlySet<string>, owners: ReadonlyMap<string, string>, file: string, prefix: string): string {
 	const byFile = new Map<string, string[]>();
-	for (const name of new Set(text.replace(/\/\*\*[^]*?\*\//g, "").match(/\b[A-Z][A-Za-z0-9_]*\b/g) ?? [])) {
+	for (const name of new Set(text.replace(/\/\*\*[\s\S]*?\*\//g, "").match(/\b[A-Z][A-Za-z0-9_]*\b/g) ?? [])) {
 		const owner = owners.get(name);
 		if (owner === undefined || owner === file || defined.has(name)) continue;
 		byFile.set(owner, [...(byFile.get(owner) ?? []), name]);

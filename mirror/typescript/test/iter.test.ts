@@ -44,10 +44,26 @@ const NumberOrd: Ord<number> & PartialEq<number> & PartialOrd<number> = {
 
 describe("Iter ownership", () => {
   it("extends every field of a tuple", () => {
+    const isRef = (value: unknown): value is Ref<unknown> =>
+      typeof value === "object" && value !== null && "v" in value;
     const target: unknown[] = [[], ""];
     const records = [
-      { extend: (value: unknown, items: unknown[]) => { (value as Ref<number[]>).v.push(items[0] as number); return undefined; } },
-      { extend: (value: unknown, items: unknown[]) => { (value as Ref<string>).v += items[0] as string; return undefined; } },
+      {
+        extend: (value: unknown, items: unknown[]) => {
+          if (isRef(value) && Array.isArray(value.v) && typeof items[0] === "number") {
+            value.v.push(items[0]);
+          }
+          return undefined;
+        },
+      },
+      {
+        extend: (value: unknown, items: unknown[]) => {
+          if (isRef(value) && typeof value.v === "string" && typeof items[0] === "string") {
+            value.v += items[0];
+          }
+          return undefined;
+        },
+      },
     ];
     extendTuple(of([[1, "a"], [2, "b"]]), target, records);
     expect(target).toEqual([[1, 2], "ab"]);

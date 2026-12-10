@@ -101,7 +101,7 @@ pub(super) fn rust_layout(memory: &MemoryLayout) -> Expression {
 /// The runtime's `LayoutRepr` of `repr`: `.rust` for `repr(Rust)`.
 fn repr(repr: &AggregateRepr) -> Expression {
     let mut arguments = Vec::new();
-    if repr.c {
+    if repr.repr_c {
         arguments.push(labelled("c", flag(true)));
     }
     if let Some(int) = repr.int {

@@ -29,14 +29,17 @@ import {
 import { err, type Result } from "../result/result.ts";
 import { madeBuffer } from "../vec/capacity.ts";
 
+const TOKEN_STREAM_BRAND: unique symbol = Symbol("rydshift.tokenStream");
+const EXPAND_ERROR_BRAND: unique symbol = Symbol("rydshift.expandError");
+
 /** `proc_macro::TokenStream`: the empty stream, the only one a program with no bridge has. */
 export class TokenStream {
-	private readonly kind = "TokenStream";
+	readonly [TOKEN_STREAM_BRAND] = true;
 }
 
 /** `proc_macro::ExpandError`, what `expand_expr` of an empty stream gives. */
 export class ExpandError {
-	private readonly kind = "ExpandError";
+	readonly [EXPAND_ERROR_BRAND] = true;
 }
 
 const EMPTY = new TokenStream();

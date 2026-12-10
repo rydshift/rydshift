@@ -8,16 +8,16 @@ use crate::generics::{GenericArgument, GenericParamId, TraitRef};
 
 use super::{Captures, TraitObject, Ty, Type, TypeFlags, Tys};
 
-/// Maps `parts` with `f`, returning `None` when every element is unchanged (structural sharing).
-fn try_map_tys(parts: &Tys, f: &impl Fn(&Type) -> Option<Type>) -> Option<Tys> {
+/// Maps `parts` with `map_ty`, returning `None` when every element is unchanged (structural sharing).
+fn try_map_tys(parts: &Tys, map_ty: &impl Fn(&Type) -> Option<Type>) -> Option<Tys> {
     let slice = parts.as_slice();
     for (index, part) in slice.iter().enumerate() {
-        if let Some(first_changed) = f(part) {
+        if let Some(first_changed) = map_ty(part) {
             let mut out = Vec::with_capacity(slice.len());
             out.extend(slice.iter().take(index).cloned());
             out.push(first_changed);
             for rest in slice.iter().skip(index.saturating_add(1)) {
-                out.push(f(rest).unwrap_or_else(|| rest.clone()));
+                out.push(map_ty(rest).unwrap_or_else(|| rest.clone()));
             }
             return Some(Tys::new(out));
         }

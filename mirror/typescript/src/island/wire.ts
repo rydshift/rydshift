@@ -267,13 +267,13 @@ export const rustString: Wire<RustString> = {
 
 /** A value of no bytes. */
 export const unit: Wire<undefined> = {
-  encode() {},
+  encode() { return; },
   decode: () => undefined,
 };
 
 /** What a set's map holds for each of its elements, which crosses as nothing. */
 export const present: Wire<true> = {
-  encode() {},
+  encode() { return; },
   decode: () => true,
 };
 

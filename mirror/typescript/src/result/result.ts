@@ -73,16 +73,6 @@ export function resultIterMut<T, E>(place: Ref<Result<T, E>>, boxed: boolean): A
 	}, (replacement) => { place.v = { ok: true, value: replacement }; }));
 }
 
-function resultOk<R extends Result<unknown, unknown>>(value: R): OptionType<OkPayload<R>>;
-function resultOk(value: Result<unknown, unknown>): OptionType<unknown> {
-	return value.ok ? some(value.value) : null;
-}
-
-function resultErr<R extends Result<unknown, unknown>>(value: R): OptionType<ErrPayload<R>>;
-function resultErr(value: Result<unknown, unknown>): OptionType<unknown> {
-	return value.ok ? null : some(value.error);
-}
-
 export function isOk<T, E>(value: Result<T, E>): boolean { return value.ok; }
 
 export function isErr<T, E>(value: Result<T, E>): boolean { return !value.ok; }

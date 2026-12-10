@@ -58,8 +58,11 @@ export class ReadDir extends Iter<Result<DirEntry, IoError>> {
 		if (stream === null) return undefined;
 		try {
 			stream.closeSync();
-		} catch (_unclosed) {
-			// Rust's `Dir` drop asserts nothing of what `closedir` reports but `EBADF`.
+		} catch (unclosed) {
+			// Rust's `Dir` drop asserts nothing of what `closedir` reports except `EBADF`.
+			if (typeof unclosed === "object" && unclosed !== null && "code" in unclosed && unclosed.code === "EBADF") {
+				throw unclosed;
+			}
 		}
 		return undefined;
 	}

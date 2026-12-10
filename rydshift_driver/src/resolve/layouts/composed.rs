@@ -117,7 +117,7 @@ impl<'tcx> Resolver<'tcx> {
                     discriminants,
                     kind,
                     repr: AggregateRepr {
-                        c: repr.c(),
+                        repr_c: repr.c(),
                         int: repr.int.map(|int| ReprInteger {
                             width: match rustc_abi::Integer::from_attr(&tcx, int) {
                                 rustc_abi::Integer::I8 => IntegerWidth::I8,
@@ -141,7 +141,7 @@ impl<'tcx> Resolver<'tcx> {
                     maybe_unsized: false,
                 },
                 repr: AggregateRepr {
-                    c: false,
+                    repr_c: false,
                     int: None,
                     pack: None,
                     align: None,

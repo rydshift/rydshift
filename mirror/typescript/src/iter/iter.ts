@@ -1066,9 +1066,6 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
  * A search by a closure owns it, which it drops with what it has left.
  */
 export class UncountedIter<T> extends ArrayIter<T> {
-  constructor(values: readonly T[], dropValue?: (value: T) => void) {
-    super(values, dropValue);
-  }
   override remade(values: readonly T[]): ArrayIter<T> {
     return new UncountedIter(values, this.dropValue);
   }
@@ -3165,11 +3162,11 @@ export class RevIter<T> extends Iter<T> {
  * each dropped once it ends. What each item holds (`holds`) chooses its hint, and an item that
  * holds at most one is read without holding its inner iterator.
  */
-export class Flattening<S, T> extends Iter<T> {
+export class Flattening<S, T, Source extends Iter<S> = Iter<S>> extends Iter<T> {
   front: Iter<T> | null = null;
   back: Iter<T> | null = null;
   constructor(
-    public source: Iter<S> | null,
+    public source: Source | null,
     /** Whether the source is dropped once it ends, as `Fuse` drops one that is not `FusedIterator`. */
     readonly end: FuseEnd,
     readonly into: (value: S) => Iterable<T>,
@@ -3528,18 +3525,7 @@ export class FlattenIter<S, T> extends Flattening<S, T> {}
  * `flat_map`: `flatten` of the program's closure mapped over the source, as Rust's is, and what
  * the closure gives made an iterator by `into`.
  */
-export class FlatMapIter<T, V, U> extends Flattening<V, U> {
-  declare source: MapIter<T, V> | null;
-  constructor(
-    source: MapIter<T, V> | null,
-    end: FuseEnd,
-    into: (value: V) => Iterable<U>,
-    dropInner?: (value: U) => void,
-    holds?: Holds,
-  ) {
-    super(source, end, into, dropInner, holds);
-  }
-}
+export class FlatMapIter<T, V, U> extends Flattening<V, U, MapIter<T, V>> {}
 
 /** `scan`: the source's items mapped by a closure that holds the state, until it gives `None`. */
 export class ScanIter<T, S, U, B> extends Iter<U> {

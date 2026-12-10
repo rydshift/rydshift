@@ -482,4 +482,13 @@ export function numericRangeFrom(
   );
 }
 
-export * from "./range_records.ts";
+export {
+	CloneRange, CloneRangeFrom, CloneRangeFull, CloneRangeInclusive, CloneRangeTo, CloneRangeToInclusive,
+	DebugRange, DebugRangeFrom, DebugRangeFull, DebugRangeInclusive, DebugRangeTo, DebugRangeToInclusive,
+	DefaultRange, DefaultRangeFull, HashRange, HashRangeFrom, HashRangeFull, HashRangeInclusive,
+	HashRangeTo, HashRangeToInclusive, PartialEqRange, PartialEqRangeFrom, PartialEqRangeFull,
+	PartialEqRangeInclusive, PartialEqRangeTo, PartialEqRangeToInclusive, boundsRange, boundsRangeFrom,
+	boundsRangeInclusive, charsRange, charsRangeFrom, charsRangeInclusive, contains, containsWith,
+	endRangeInclusive, intoInnerRangeInclusive, isEmpty, isEmptyWith, newRangeFull, newRangeTo,
+	newRangeToInclusive, startRangeInclusive,
+} from "./range_records.ts";

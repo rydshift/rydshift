@@ -94,7 +94,7 @@ impl Visible {
             visible: self,
             found: &mut found,
         };
-        let _ = value.visit_with(&mut visitor);
+        let _ = value.visit_with(&mut visitor).is_break();
         found
     }
 

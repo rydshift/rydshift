@@ -205,7 +205,7 @@ pub(crate) fn wrote(value: Value) -> Result<(), String> {
         };
         let table = written.table(value.kind());
         let number = u32::try_from(table.len())
-            .map_err(|_| "more values than can be numbered".to_string())?;
+            .map_err(|error| format!("more values than can be numbered: {error}"))?;
         table.insert(value.place(), number);
         written.held.push(value);
         Ok(())

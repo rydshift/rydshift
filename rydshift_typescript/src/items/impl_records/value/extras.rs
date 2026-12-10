@@ -296,7 +296,13 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             let Some(proof) = declaration
                 .supertraits
                 .get(index)
-                .and_then(|s| declaration.generics.bounds.iter().position(|b| b == s))
+                .and_then(|supertrait| {
+                    declaration
+                        .generics
+                        .bounds
+                        .iter()
+                        .position(|bound| bound == supertrait)
+                })
                 .and_then(|pos| implementation.trait_bounds.get(pos))
                 .and_then(Option::as_ref)
             else {
@@ -316,7 +322,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 record = self.checked_as(record, self.record_type(&proof.trait_ref));
             }
             if matches!(proof.source, ProofSource::Local(sym)
-                if self.krate.symbols.get(sym).is_some_and(|s| s.module != self.module.id))
+                if self.krate.symbols.get(sym).is_some_and(|symbol| symbol.module != self.module.id))
             {
                 getters.push((member, self.record_type(&proof.trait_ref), record));
             } else {

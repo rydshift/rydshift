@@ -184,7 +184,9 @@ describe("conversions", () => {
 describe("detection", () => {
 	class Picker {
 		static supported = true;
-		open(): undefined {}
+		open(): undefined {
+			return undefined;
+		}
 	}
 	const scope = { Picker };
 
@@ -311,7 +313,7 @@ describe("detectArgument", () => {
 
 describe("promise futures", () => {
 	it("are pending until the promise settles, wake their waker, and are ready once", async () => {
-		let resolve: (value: string) => void = () => {};
+		let resolve: (value: string) => void = () => undefined;
 		const future = promise(() => new Promise<string>((settle) => (resolve = settle)), (value) => value.length);
 		let woken = 0;
 		const context = new Context(new Waker(() => (woken += 1)));

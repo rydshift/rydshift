@@ -55,7 +55,6 @@ function nextWord(): number {
 
 const f64 = new Float64Array(sampleCount * 3);
 const f64Words = new Uint32Array(f64.buffer);
-const f64Bits = new BigUint64Array(f64.buffer);
 const f32 = new Float32Array(sampleCount * 3);
 const f32Words = new Uint32Array(f32.buffer);
 const resultF64 = new Float64Array(1);

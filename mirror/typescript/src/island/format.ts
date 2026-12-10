@@ -87,6 +87,6 @@ export function formatted(formatter: Formatter, text: string): FmtResult {
 
 /** `core::fmt::Error`, which carries nothing. */
 export const fmtError: Wire<FmtError> = {
-	encode() {},
+	encode() { return; },
 	decode: () => new FmtError(),
 };

@@ -90,7 +90,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     .krate
                     .symbols
                     .get(constant.symbol)
-                    .is_some_and(|s| s.name == "_") =>
+                    .is_some_and(|symbol| symbol.name == "_") =>
             {
                 Some(Vec::new())
             }

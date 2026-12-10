@@ -48,7 +48,9 @@ impl PluginSession {
             .ok_or("rydshift: the back end's input was not opened")?;
         let stderr = std::thread::spawn(move || {
             let mut bytes = Vec::new();
-            let _ = child_stderr.read_to_end(&mut bytes);
+            if let Err(error) = child_stderr.read_to_end(&mut bytes) {
+                eprintln!("rydshift: failed reading back end stderr: {error}");
+            }
             bytes
         });
         Ok(Self {
@@ -130,9 +132,13 @@ impl PluginSession {
 impl Drop for PluginSession {
     fn drop(&mut self) {
         self.stdin = None;
-        let _ = self.child.wait();
-        if let Some(handle) = self.stderr.take() {
-            let _ = handle.join();
+        if let Err(error) = self.child.wait() {
+            eprintln!("rydshift: failed waiting for back end: {error}");
+        }
+        if let Some(handle) = self.stderr.take()
+            && let Err(payload) = handle.join()
+        {
+            drop(payload);
         }
     }
 }
@@ -218,7 +224,7 @@ fn read_frame_header(reader: &mut impl Read, header: &mut [u8; 8]) -> std::io::R
                     "truncated request frame header",
                 ));
             }
-            Ok(n) => read = read.saturating_add(n),
+            Ok(bytes_read) => read = read.saturating_add(bytes_read),
             Err(error) if error.kind() == ErrorKind::Interrupted => {}
             Err(error) => return Err(error),
         }

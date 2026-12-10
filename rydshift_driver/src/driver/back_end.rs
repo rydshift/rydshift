@@ -43,10 +43,10 @@ pub(super) struct Plugin {
 
 impl Clone for Plugin {
     fn clone(&self) -> Self {
-        let capabilities = OnceLock::new();
-        if let Some(known) = self.capabilities.get() {
-            let _ = capabilities.set(known.clone());
-        }
+        let capabilities = match self.capabilities.get() {
+            Some(known) => OnceLock::from(known.clone()),
+            None => OnceLock::new(),
+        };
         Self {
             path: self.path.clone(),
             options: self.options,

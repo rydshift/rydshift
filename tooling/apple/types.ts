@@ -51,7 +51,7 @@ function tokens(fragments: readonly Fragment[]): Token[] {
 					const mark = MARKS.find((candidate) => rest.startsWith(candidate));
 					if (mark === undefined) {
 						// A name the graph spells as text (`AnyObject`) runs to the next mark.
-						const word = /^[^\s\[\]()<>?!,:.&=-]+/.exec(rest)?.[0] ?? rest;
+						const word = /^[^\s[\]()<>?!,:.&=-]+/.exec(rest)?.[0] ?? rest;
 						read.push({ kind: "word", spelling: word });
 						rest = rest.slice(word.length);
 						continue;

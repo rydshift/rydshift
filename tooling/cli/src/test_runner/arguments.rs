@@ -153,9 +153,9 @@ pub(super) fn parse_arguments(arguments: &[String]) -> Result<Arguments, RunnerE
                 let value = arguments
                     .next()
                     .ok_or_else(|| RunnerError::Message("--jobs needs a count".to_owned()))?;
-                let count = value
-                    .parse::<NonZeroUsize>()
-                    .map_err(|_| RunnerError::Message(format!("invalid --jobs count `{value}`")))?;
+                let count = value.parse::<NonZeroUsize>().map_err(|error| {
+                    RunnerError::Message(format!("invalid --jobs count `{value}`: {error}"))
+                })?;
                 jobs = Some(count.get());
             }
             "--suite" => requested_suites.push(

@@ -44,12 +44,12 @@ export const seekFrom: Wire<SeekFrom> = {
 };
 
 export const ioEmpty: Wire<Empty> = {
-	encode() {},
+	encode() { return; },
 	decode: () => new Empty(),
 };
 
 export const ioSink: Wire<Sink> = {
-	encode() {},
+	encode() { return; },
 	decode: () => new Sink(),
 };
 
