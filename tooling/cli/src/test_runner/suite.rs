@@ -118,9 +118,9 @@ pub(super) fn run_suite(
         ..
     } = selected;
     let generated_directory = output_directory(suite, variant, tools);
-    // A module another reaches through `crate::` is built and checked beside it, as one they
-    // share is, whether or not the run covers it.
-    let reached = reached_modules(root, suite, &modules)?;
+    // A module another reaches through `crate::`, or a binary through the library's paths, is
+    // built and checked beside it, as one they share is, whether or not the run covers it.
+    let reached = reached_modules(root, suite, &modules, &binary_names)?;
     let FixtureCompilation {
         modules: mut failures,
         binaries: mut binary_failures,

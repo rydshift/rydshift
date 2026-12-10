@@ -1,6 +1,6 @@
-//! The fixture modules a run's modules reach through `crate::` paths, and those the suite's
-//! `rydshift.toml` names, which a build of only some of a suite has to hold beside them, as it
-//! holds the private modules they share.
+//! The fixture modules a run's modules reach through `crate::` paths, those its binaries name
+//! through the library's, and those the suite's `rydshift.toml` names, which a build of only some
+//! of a suite has to hold beside them, as it holds the private modules they share.
 
 use std::collections::BTreeSet;
 use std::fs;
@@ -8,7 +8,7 @@ use std::path::Path;
 
 use super::arguments::RunnerError;
 use super::fixtures::declared_modules;
-use super::suites::Suite;
+use super::suites::{Run, Suite};
 
 /// The identifier `text` starts with, where it starts with one.
 fn leading_identifier(text: &str) -> Option<String> {
@@ -20,35 +20,24 @@ fn leading_identifier(text: &str) -> Option<String> {
     (!segment.is_empty()).then_some(segment)
 }
 
-/// The first segment of each path `settings` names after `<krate>::`, as `[island]` and
-/// `[translation.modules]` name the crate's items and modules.
-fn configured_paths(settings: &str, krate: &str) -> BTreeSet<String> {
-    let prefix = format!("{krate}::");
-    settings
-        .match_indices(&prefix)
-        .filter(|(found, _)| {
-            settings
-                .get(..*found)
-                .and_then(|before| before.chars().last())
-                .is_none_or(|character| !character.is_alphanumeric() && character != '_')
-        })
-        .filter_map(|(found, _)| {
-            settings
-                .get(found.saturating_add(prefix.len())..)
-                .and_then(leading_identifier)
-        })
-        .collect()
-}
-
-/// The first segment of each path `source` names after `crate::`, of a `use crate::{..}` group's
-/// each item too.
-fn crate_paths(source: &str) -> BTreeSet<String> {
+/// The first segment of each path `source` names after `<root>::`, of a `{..}` group's each item
+/// too: `crate::` in a module, the library's name in a binary and in the settings, which name the
+/// crate's items and modules in `[island]` and `[translation.modules]`. A longer name that ends
+/// in the root's is not it.
+fn root_paths(source: &str, root: &str) -> BTreeSet<String> {
+    let prefix = format!("{root}::");
     let mut named = BTreeSet::new();
-    let mut rest = source;
-    while let Some(found) = rest.find("crate::") {
-        rest = rest
-            .get(found.saturating_add("crate::".len())..)
-            .unwrap_or_default();
+    for (found, _) in source.match_indices(&prefix) {
+        let bounded = source
+            .get(..found)
+            .and_then(|before| before.chars().last())
+            .is_none_or(|character| !character.is_alphanumeric() && character != '_');
+        let Some(rest) = source.get(found.saturating_add(prefix.len())..) else {
+            continue;
+        };
+        if !bounded {
+            continue;
+        }
         let Some(group) = rest.strip_prefix('{') else {
             named.extend(leading_identifier(rest));
             continue;
@@ -106,15 +95,17 @@ fn module_sources(source: &Path, module: &str) -> Result<Vec<String>, RunnerErro
     Ok(sources)
 }
 
-/// The fixture modules of `suite` that `modules` reach through `crate::` paths, and those its
-/// settings name, which a build without them rejects, each module reached reaching on in turn,
-/// none of `modules` themselves.
+/// The fixture modules of `suite` that `modules` reach through `crate::` paths, those its
+/// `binaries` name through the library's paths, and those its settings name, which a build
+/// without them rejects, each module reached reaching on in turn, none of `modules` themselves.
 pub(super) fn reached_modules(
     root: &Path,
     suite: &Suite,
     modules: &[String],
+    binaries: &[String],
 ) -> Result<Vec<String>, RunnerError> {
-    if modules.is_empty() {
+    // A suite of binaries alone has no library whose modules they could name.
+    if suite.run == Run::Binaries || (modules.is_empty() && binaries.is_empty()) {
         return Ok(Vec::new());
     }
     let declared = declared_modules(root, suite)?;
@@ -129,18 +120,28 @@ pub(super) fn reached_modules(
             pending.push(named);
         }
     };
+    let krate = suite.package.replace('-', "_");
     let settings = root.join(suite.directory).join("rydshift.toml");
     if settings.is_file() {
         let text = fs::read_to_string(&settings).map_err(|error| {
             RunnerError::io(format!("failed to read {}", settings.display()), error)
         })?;
-        for named in configured_paths(&text, &suite.package.replace('-', "_")) {
+        for named in root_paths(&text, &krate) {
+            reach(named, &mut pending);
+        }
+    }
+    for binary in binaries {
+        let path = source.join("bin").join(format!("{binary}.rs"));
+        let text = fs::read_to_string(&path).map_err(|error| {
+            RunnerError::io(format!("failed to read {}", path.display()), error)
+        })?;
+        for named in root_paths(&text, &krate) {
             reach(named, &mut pending);
         }
     }
     while let Some(module) = pending.pop() {
         for text in module_sources(&source, &module)? {
-            for named in crate_paths(&text) {
+            for named in root_paths(&text, "crate") {
                 reach(named, &mut pending);
             }
         }
@@ -150,10 +151,10 @@ pub(super) fn reached_modules(
 
 #[cfg(test)]
 mod tests {
-    use super::{configured_paths, crate_paths};
+    use super::root_paths;
 
     fn named(source: &str) -> Vec<String> {
-        crate_paths(source).into_iter().collect()
+        root_paths(source, "crate").into_iter().collect()
     }
 
     #[test]
@@ -174,10 +175,19 @@ mod tests {
     fn settings_name_the_first_segment_of_the_crate_paths() {
         let settings = "[island]\nfunctions = [\"held::aside::checksum\", \"other_held::kept\"]\n\n[translation.modules.\"held::decisions::bounds\"]\n";
         assert_eq!(
-            configured_paths(settings, "held")
+            root_paths(settings, "held").into_iter().collect::<Vec<_>>(),
+            ["aside", "decisions"]
+        );
+    }
+
+    #[test]
+    fn a_binary_names_the_modules_of_the_library_it_uses() {
+        let binary = "use testground::kit::Loud;\nuse testground::{shapes::Shape, values};\nuse other_testground::gone;\n";
+        assert_eq!(
+            root_paths(binary, "testground")
                 .into_iter()
                 .collect::<Vec<_>>(),
-            ["aside", "decisions"]
+            ["kit", "shapes", "values"]
         );
     }
 
