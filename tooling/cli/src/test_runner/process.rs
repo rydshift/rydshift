@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 use rydshift_ir::plugin::conformance::Description;
 
 use super::arguments::RunnerError;
-use super::landed::Landed;
+use super::held::Held;
 
 pub(super) const RUN_TIMEOUT: Duration = Duration::from_secs(30);
 pub(super) const TOOL_TIMEOUT: Duration = Duration::from_secs(300);
@@ -116,8 +116,8 @@ pub(super) struct BackEnd {
     pub(super) name: String,
     plugin: PathBuf,
     pub(super) description: Description,
-    /// What the back end is held to while it lands.
-    pub(super) landed: Landed,
+    /// What `docs/capabilities/` holds the back end to.
+    pub(super) held: Held,
 }
 
 impl BackEnd {
@@ -138,11 +138,12 @@ impl BackEnd {
                 "the back end `{name}` described its output as what is not a description: {error}"
             ))
         })?;
+        let held = Held::of(root, name, &description)?;
         Ok(BackEnd {
             name: name.to_owned(),
             plugin,
             description,
-            landed: Landed::of(root, name)?,
+            held,
         })
     }
 

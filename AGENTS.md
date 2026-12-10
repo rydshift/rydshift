@@ -109,7 +109,10 @@ pixi run ./target/debug/test-runner --resume | [-v] [--no-run] [--jobs <count>] 
 The runner builds the testground's packages, or the suites and modules named, with each back
 end, runs every entry natively and through the back end, and compares output, exit status and
 panic message byte for byte. With no modules named it also checks reject fixtures, layouts,
-binaries, island identity and published builds, and runs the testground's projects. `tooling/fixtures/landed/<back end>.txt` lists what a back end that is still landing is held to.
+binaries, island identity and published builds, and runs the testground's projects. What each
+back end is held to, fixture by fixture, is the tables of `docs/capabilities/`, which the runner
+reads: it runs what they say is `held`, and refuses to run when they disagree with the tree or
+with what a back end builds.
 Each run records what failed, and `--failed` runs exactly that again (`docs/testing.md`).
 How the runner works, how fixtures are written and what each suite is for is `docs/testing.md`.
 
@@ -168,5 +171,6 @@ verified until it has run; another back end is verified by its own suites and pr
 - `docs/islands.md`: islands and what crosses to them.
 - `docs/multithreading.md`: threads in the TypeScript runtime.
 - `docs/panic-locations.md`: where a translated panic is reported.
+- `docs/capabilities/`: what each back end translates, fixture by fixture, as the runner holds it.
 - `docs/testing.md`: the conformance runner, fixtures, oracles and the testground's projects.
 - `docs/conventions.md`: the conventions above in full.

@@ -2,6 +2,8 @@
 
 mod arguments;
 mod binaries;
+#[path = "../capabilities.rs"]
+mod capabilities;
 mod check;
 mod compare;
 mod expected;
@@ -9,6 +11,7 @@ mod expected;
 mod fixture_modules;
 mod fixtures;
 mod generated;
+mod held;
 mod host;
 mod identity;
 mod landed;
@@ -37,7 +40,9 @@ use std::time::Instant;
 use rydshift_ir::plugin::conformance::StrategyRun;
 
 use arguments::{Arguments, Config, RunnerError, USAGE, command_line, parse_arguments};
+use capabilities::Status;
 use fixtures::{Entries, check_requests, declared_modules, list_entries, prepare, select_modules};
+use held::{module_key, published_key, rejection_key};
 use layouts::check_layouts;
 use natives::NativeRuns;
 use process::{BackEnd, Compiler, required_binary, workspace_root};
@@ -49,7 +54,7 @@ use record::{Part, Record};
 use rejections::check_rejections;
 use reports::print_reports;
 use selection::{Scope, Selected};
-use suite::{SuiteReport, Tools, landed_binaries, run_suite};
+use suite::{SuiteReport, Tools, held_binaries, run_suite};
 use suites::Suite;
 use suites::{Run, SUITES};
 
@@ -166,17 +171,24 @@ fn run_back_end(
                 .facilities
                 .iter()
                 .all(|facility| tools.back_end.description.facilities.contains(facility));
-        let (modules, unrun): (Vec<String>, Vec<String>) = select_modules(config, suite, entries)
-            .into_iter()
-            .partition(|module| built && tools.back_end.landed.module(suite.package, module));
+        let mut modules = Vec::new();
+        let mut unrun = Vec::new();
+        for module in select_modules(config, suite, entries) {
+            let key = module_key(suite.package, &module);
+            if tools.back_end.held.checked(&key, built)? == Status::Held {
+                modules.push(module);
+            } else {
+                unrun.push(module);
+            }
+        }
         // A module the command line names is run, or the run says why it is not.
         if !config.is_full() {
             for module in &unrun {
                 let reason = if built {
-                    format!(
-                        "`{module}` is not listed in tooling/fixtures/landed/{}.txt",
-                        tools.back_end.name
-                    )
+                    tools
+                        .back_end
+                        .held
+                        .unheld(&module_key(suite.package, module))
                 } else {
                     format!(
                         "`{module}` is of `{}`, a suite `{}` does not build",
@@ -201,7 +213,7 @@ fn run_back_end(
             continue;
         };
         let binaries = if config.names_suite(suite) {
-            landed_binaries(suite, tools)?
+            held_binaries(suite, tools)?
         } else {
             Vec::new()
         };
@@ -225,7 +237,11 @@ fn run_back_end(
         }
         if config.names_variant(PUBLISHED)
             && published::has_published(suite)
-            && tools.back_end.landed.published(suite.package)
+            && tools
+                .back_end
+                .held
+                .checked(&published_key(suite.package), true)?
+                == Status::Held
         {
             let part = Part::variant(suite.package, "published");
             if let Some(selected) = scope.variant(config, &part, modules.clone(), binaries.clone())
@@ -269,15 +285,9 @@ fn run_back_end(
         .map(|record| (&record.rejections, &record.layouts));
     // A reject fixture the command line names is checked, or the run says why it is not.
     for rejection in &config.requested_rejections {
-        if !tools.back_end.landed.rejection(rejection) {
-            report_unrun(
-                config,
-                tools,
-                format!(
-                    "`fail/{rejection}` is not listed in tooling/fixtures/landed/{}.txt",
-                    tools.back_end.name
-                ),
-            )?;
+        let key = rejection_key(rejection);
+        if tools.back_end.held.status(&key)? != Status::Held {
+            report_unrun(config, tools, tools.back_end.held.unheld(&key))?;
         }
     }
     let rejections = match scope.rejections(config) {

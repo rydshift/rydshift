@@ -11,6 +11,8 @@ use std::time::Duration;
 use rydshift_ir::host::HostPlatform;
 
 use super::arguments::{Config, RunnerError};
+use super::capabilities::Status;
+use super::held::project_key;
 use super::host;
 use super::process::{BackEnd, process_failure, run_command};
 use super::selection::Checks;
@@ -135,10 +137,13 @@ pub(super) fn run_projects(
     checks: &Checks<'_>,
 ) -> Result<Vec<ProjectReport>, RunnerError> {
     let mut reports = Vec::new();
-    for project in PROJECTS
-        .iter()
-        .filter(|project| reaches(back_end, project) && checks.covers(project.name))
-    {
+    for project in PROJECTS {
+        let status = back_end
+            .held
+            .checked(&project_key(project.name), reaches(back_end, project))?;
+        if status != Status::Held || !checks.covers(project.name) {
+            continue;
+        }
         if !host::runs(project.platform) {
             println!(
                 "project/{}: not run, as it runs on {}",

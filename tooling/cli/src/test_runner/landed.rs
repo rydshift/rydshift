@@ -1,7 +1,5 @@
-//! What a back end that is still landing is held to: `tooling/fixtures/landed/<back end>.txt` lists it,
-//! one per line, as `<package>::<module>`, `<package>::bin::<binary>`,
-//! `<package>::published`, `fail::<fixture>` and `crates::<crate>`. A back end with no such file
-//! is held to everything.
+//! The package a back end held to only some of a suite builds in place of the suite: the modules
+//! and binaries it is held to, and what they reach.
 
 use std::collections::BTreeSet;
 use std::fs;
@@ -10,60 +8,6 @@ use std::path::{Path, PathBuf};
 use super::arguments::RunnerError;
 use super::process::remove_directory;
 use super::suites::{Run, Suite};
-
-pub(super) enum Landed {
-    All,
-    Listed(BTreeSet<String>),
-}
-
-impl Landed {
-    /// What the back end `name` is held to.
-    pub(super) fn of(root: &Path, name: &str) -> Result<Landed, RunnerError> {
-        let path = root
-            .join("tooling/fixtures/landed")
-            .join(format!("{name}.txt"));
-        if !path.is_file() {
-            return Ok(Landed::All);
-        }
-        let text = std::fs::read_to_string(&path).map_err(|error| {
-            RunnerError::io(format!("failed to read {}", path.display()), error)
-        })?;
-        Ok(Landed::Listed(
-            text.lines()
-                .map(str::trim)
-                .filter(|line| !line.is_empty() && !line.starts_with('#'))
-                .map(str::to_owned)
-                .collect(),
-        ))
-    }
-
-    fn holds(&self, listed: &str) -> bool {
-        match self {
-            Landed::All => true,
-            Landed::Listed(names) => names.contains(listed),
-        }
-    }
-
-    pub(super) fn module(&self, package: &str, module: &str) -> bool {
-        self.holds(&format!("{package}::{module}"))
-    }
-
-    pub(super) fn binary(&self, package: &str, binary: &str) -> bool {
-        self.holds(&format!("{package}::bin::{binary}"))
-    }
-
-    pub(super) fn published(&self, package: &str) -> bool {
-        self.holds(&format!("{package}::published"))
-    }
-
-    pub(super) fn rejection(&self, fixture: &str) -> bool {
-        self.holds(&format!("fail::{fixture}"))
-    }
-
-    pub(super) fn layout(&self, krate: &str) -> bool {
-        self.holds(&format!("crates::{krate}"))
-    }
-}
 
 /// What a build of a suite covers: the modules and binaries a run checks, and the fixture modules
 /// those reach, which it builds beside them.
@@ -334,13 +278,9 @@ fn dependency_paths(manifest: &str) -> Vec<&Path> {
 
 #[cfg(test)]
 mod tests {
-    use std::collections::BTreeSet;
-
     use std::path::Path;
 
-    use super::{
-        Landed, dependency_paths, inherited_workspace_tables, kept_declarations, profiles_of,
-    };
+    use super::{dependency_paths, inherited_workspace_tables, kept_declarations, profiles_of};
 
     #[test]
     fn a_workspace_hands_on_its_profiles_alone() {
@@ -387,18 +327,5 @@ mod tests {
                 "mod shared;"
             ]
         );
-    }
-
-    #[test]
-    fn a_listed_back_end_is_held_to_what_is_listed() {
-        let landed = Landed::Listed(BTreeSet::from([
-            "fixtures::numerics".to_owned(),
-            "fail::union".to_owned(),
-        ]));
-        assert!(landed.module("fixtures", "numerics"));
-        assert!(!landed.module("fixtures", "strings"));
-        assert!(landed.rejection("union"));
-        assert!(!landed.layout("no_island"));
-        assert!(Landed::All.binary("fixtures", "tool"));
     }
 }

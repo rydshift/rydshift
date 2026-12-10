@@ -11,9 +11,11 @@ use super::binaries::{BinaryReport, list_binaries, native_binaries, run_binary};
 use super::selection::{Coverage, Selected};
 use rydshift_ir::plugin::conformance::CheckReport;
 
+use super::capabilities::Status;
 use super::check::{Checked, check};
 use super::compare::EntryRunner;
 use super::fixtures::{FixtureCompilation, compile_fixtures, shared_modules};
+use super::held::binary_key;
 use super::identity::check_islands_identity;
 use super::landed::Targets;
 use super::natives::NativeRuns;
@@ -73,12 +75,16 @@ impl SuiteReport {
     }
 }
 
-/// The binaries of `suite` the back end is held to.
-pub(super) fn landed_binaries(suite: &Suite, tools: &Tools) -> Result<Vec<String>, RunnerError> {
-    Ok(list_binaries(&tools.root, suite)?
-        .into_iter()
-        .filter(|binary| tools.back_end.landed.binary(suite.package, binary))
-        .collect())
+/// The binaries of `suite`, which the back end builds, that it is held to.
+pub(super) fn held_binaries(suite: &Suite, tools: &Tools) -> Result<Vec<String>, RunnerError> {
+    let mut held = Vec::new();
+    for binary in list_binaries(&tools.root, suite)? {
+        let key = binary_key(suite.package, &binary);
+        if tools.back_end.held.checked(&key, true)? == Status::Held {
+            held.push(binary);
+        }
+    }
+    Ok(held)
 }
 
 /// What a suite's output is named, among the back end's.

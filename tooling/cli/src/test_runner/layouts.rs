@@ -9,6 +9,8 @@ use std::path::Path;
 use rydshift_ir::plugin::conformance::written;
 
 use super::arguments::{Config, RunnerError};
+use super::capabilities::Status;
+use super::held::layout_key;
 use super::pool::run_in_pool;
 use super::process::{
     BUILD_TIMEOUT, BackEnd, Compiler, process_failure, remove_directory, run_command,
@@ -30,15 +32,19 @@ pub(super) fn check_layouts(
     config: &Config,
     checks: &Checks<'_>,
 ) -> Result<Vec<LayoutReport>, RunnerError> {
-    let crates: Vec<_> = list_fixtures(&root.join("tooling/fixtures/crates"))?
-        .into_iter()
-        .filter(|fixture| {
-            fixture.file_name().is_some_and(|name| {
-                let name = name.to_string_lossy();
-                back_end.landed.layout(&name) && checks.covers(&name)
-            })
-        })
-        .collect();
+    let mut crates = Vec::new();
+    for fixture in list_fixtures(&root.join("tooling/fixtures/crates"))? {
+        let Some(name) = fixture
+            .file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+        else {
+            continue;
+        };
+        if back_end.held.checked(&layout_key(&name), true)? == Status::Held && checks.covers(&name)
+        {
+            crates.push(fixture);
+        }
+    }
     run_in_pool(crates, config.jobs, |fixture| {
         let name = fixture
             .file_name()

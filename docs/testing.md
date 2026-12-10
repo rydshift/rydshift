@@ -203,10 +203,13 @@ ready, and the TypeScript back end's fixture driver (`rydshift_typescript/confor
 does the same through the runtime's `Future.drive`.
 `fail/` holds programs the compiler must reject, each a single file or a package directory.
 `crates/` holds packages that pin the output layout: each lists in its `layout/<back end>.txt`
-every file its build writes with that back end. `landed/<back end>.txt` lists what a back end
-that is still landing is held to (`test_runner/landed.rs`): only those modules, binaries,
-published runs, reject fixtures and layouts run for it (a module the command line names that a
-back end does not run, missing from its list or of a suite it does not build, is an error where
+every file its build writes with that back end. The tables of `docs/capabilities/` say what
+each back end is held to (`test_runner/held.rs`): only the modules, binaries, published runs,
+reject fixtures, layouts and projects whose row says `held` for it run for it. The runner
+refuses to start when a fixture has no row, a row names no fixture, a row's `n/a` disagrees with
+what the back end builds, or the README's table of what each back end declares disagrees with
+its plugin (a module the command line names that a back end does not run, not held or of a
+suite it does not build, is an error where
 `--backend` names that back end, and a note in a run of every back end), and its suites are built from a
 package of only the modules listed, whose sources are the suite's own, since one module a
 back end cannot translate leaves its whole crate unwritten: its private modules, which the

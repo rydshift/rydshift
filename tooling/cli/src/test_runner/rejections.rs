@@ -22,6 +22,8 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use super::arguments::{Config, RunnerError};
+use super::capabilities::Status;
+use super::held::rejection_key;
 use super::pool::run_in_pool;
 use super::process::{
     BUILD_TIMEOUT, BackEnd, Compiler, ProcessOutput, remove_directory, run_command, text,
@@ -92,6 +94,25 @@ fn rust_sources(directory: &Path, sources: &mut Vec<PathBuf>) -> Result<(), Runn
 /// Whether `back_end` is held to expectations a fixture says are `of` one back end, or of all.
 fn holds(of: Option<&str>, back_end: &BackEnd) -> bool {
     of.is_none_or(|name| name == back_end.name)
+}
+
+/// The back end the directives of `fixture` hold alone to it, if they name one.
+fn named_back_end(fixture: &Path) -> Result<Option<String>, RunnerError> {
+    if !fixture.is_dir() {
+        let located = fixture.file_name().map_or(fixture, Path::new);
+        let (directives, _) = read_program(fixture, located)?;
+        return Ok(directives.back_end);
+    }
+    let mut sources = Vec::new();
+    rust_sources(&fixture.join("src"), &mut sources)?;
+    sources.sort();
+    let mut named = None;
+    for source in sources {
+        let located = source.strip_prefix(fixture).unwrap_or(&source);
+        let (directives, _) = read_program(&source, located)?;
+        named = named.or(directives.back_end);
+    }
+    Ok(named)
 }
 
 /// How `fixture` is compiled and what it must report, or `None` when its expectations are
@@ -266,15 +287,21 @@ pub(super) fn check_rejections(
     config: &Config,
     checks: &Checks<'_>,
 ) -> Result<Vec<RejectReport>, RunnerError> {
-    let fixtures: Vec<_> = list_fixtures(&root.join("tooling/fixtures/fail"))?
-        .into_iter()
-        .filter(|fixture| {
-            fixture.file_stem().is_some_and(|name| {
-                let name = name.to_string_lossy();
-                back_end.landed.rejection(&name) && checks.covers(&name)
-            })
-        })
-        .collect();
+    let mut fixtures = Vec::new();
+    for fixture in list_fixtures(&root.join("tooling/fixtures/fail"))? {
+        let Some(name) = fixture
+            .file_stem()
+            .map(|name| name.to_string_lossy().into_owned())
+        else {
+            continue;
+        };
+        let builds = holds(named_back_end(&fixture)?.as_deref(), back_end);
+        if back_end.held.checked(&rejection_key(&name), builds)? == Status::Held
+            && checks.covers(&name)
+        {
+            fixtures.push(fixture);
+        }
+    }
     let judged = run_in_pool(fixtures, config.jobs, |fixture| {
         let Some(Rejection {
             name,

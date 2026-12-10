@@ -1,0 +1,64 @@
+# Capabilities
+
+What each back end translates, as the conformance runner checks it. These tables are what the
+runner reads: a fixture whose row says `held` for a back end is built, run and compared for it on
+every run, and a fixture whose row says anything else is not.
+
+- `held`: the runner checks it for the back end, and a failure fails the run.
+- `not held`: the back end builds the suite the fixture is in, but is not checked on it. Each is a
+  gap in the back end.
+- `n/a`: the back end does not build it. Its suite is of a platform the back end does not reach,
+  of a decision it does not declare or of a facility its output has no access to; or it is a
+  reject fixture that names another back end.
+
+The runner refuses to run when a fixture has no row, when a row names no fixture, and when a row
+says `n/a` for a back end that builds the fixture or anything else for one that does not. It also
+compares each back end's column of the table below with what the back end's plugin says of
+itself. `pixi run test:unit` checks the rows against the tree and the totals against the rows.
+
+Kotlin and C# are stubs: each refuses every crate, island and package, and the runner does not
+run them.
+
+## What each back end declares
+
+| Declared | TypeScript | Swift | Kotlin | C# |
+| --- | --- | --- | --- | --- |
+| Platforms | Web | Apple | none | none |
+| Needs expressed | LayoutQuery, RawPointer | LayoutQuery, Threads | none | none |
+| Facilities | none | FileLocks | none | none |
+| Decisions | f32, formatting, holding, imports, runtime, strings | deployment, platform | none | none |
+
+A need a back end does not express is set aside for an island, or rejected where islands are off
+(`docs/conventions.md`).
+
+## Held, by area
+
+Each cell is how many of the fixtures the back end builds it is held to.
+
+<!-- capabilities: held -->
+| Area | TypeScript | Swift | Kotlin | C# |
+| --- | --- | --- | --- | --- |
+| [Async](async.md) | 13 of 13 | 12 of 13 | 0 of 13 | 0 of 13 |
+| [Boxes, cells and copy-on-write](cells.md) | 9 of 9 | 9 of 9 | 0 of 9 | 0 of 9 |
+| [Closures and function values](closures.md) | 36 of 36 | 36 of 36 | 0 of 36 | 0 of 36 |
+| [Collections and slices](collections.md) | 62 of 62 | 60 of 62 | 0 of 62 | 0 of 62 |
+| [Crates, dependencies and layouts](crates.md) | 25 of 25 | 22 of 25 | 0 of 25 | 0 of 25 |
+| [Drops and ownership](drops.md) | 62 of 62 | 62 of 62 | 0 of 62 | 0 of 62 |
+| [Expressions, items and values](language.md) | 76 of 76 | 69 of 76 | 0 of 76 | 0 of 76 |
+| [Files, processes, I/O and the environment](system.md) | 27 of 27 | 27 of 27 | 0 of 27 | 0 of 27 |
+| [Formatting](formatting.md) | 21 of 21 | 21 of 21 | 0 of 21 | 0 of 21 |
+| [Integers and floats](numbers.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
+| [Islands](islands.md) | 100 of 100 | 90 of 100 | 0 of 100 | 0 of 100 |
+| [Iterators](iterators.md) | 63 of 63 | 62 of 63 | 0 of 63 | 0 of 63 |
+| [Memory, layouts and pointers](memory.md) | 28 of 28 | 28 of 28 | 0 of 28 | 0 of 28 |
+| [Panics, binaries and exit status](panics.md) | 64 of 64 | 64 of 64 | 0 of 64 | 0 of 64 |
+| [Patterns](patterns.md) | 18 of 18 | 16 of 18 | 0 of 18 | 0 of 18 |
+| [Platforms and projects](platforms.md) | 18 of 18 | 39 of 39 | n/a | n/a |
+| [Rejections](rejections.md) | 50 of 50 | 41 of 42 | 0 of 25 | 0 of 25 |
+| [Text](text.md) | 17 of 17 | 17 of 17 | 0 of 17 | 0 of 17 |
+| [Threads and atomics](threads.md) | 20 of 20 | 20 of 20 | 0 of 20 | 0 of 20 |
+| [Traits, generics and trait objects](traits.md) | 140 of 140 | 127 of 140 | 0 of 140 | 0 of 140 |
+| [Translation settings and decisions](settings.md) | 35 of 35 | 21 of 21 | 0 of 20 | 0 of 20 |
+| [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
+| Total | 945 of 945 | 904 of 944 | 0 of 887 | 0 of 887 |
+<!-- capabilities: end -->

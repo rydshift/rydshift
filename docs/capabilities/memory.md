@@ -1,0 +1,34 @@
+# Memory, layouts and pointers
+
+Sizes and layouts, `std::mem`, pointers, and identity. What each status means is in [the README](README.md).
+
+| Fixture | TypeScript | Swift | Kotlin | C# |
+| --- | --- | --- | --- | --- |
+| `fixtures::composed_layouts` | held | held | not held | not held |
+| `fixtures::fat_pointers` | held | held | not held | not held |
+| `fixtures::float_bits` | held | held | not held | not held |
+| `fixtures::layout_queries` | held | held | not held | not held |
+| `fixtures::maybe_uninit` | held | held | not held | not held |
+| `fixtures::mem_objects` | held | held | not held | not held |
+| `fixtures::mem_places` | held | held | not held | not held |
+| `fixtures::mem_runtime_objects` | held | held | not held | not held |
+| `fixtures::nested_bits` | held | held | not held | not held |
+| `fixtures::object_sizes` | held | held | not held | not held |
+| `fixtures::phantom_markers` | held | held | not held | not held |
+| `fixtures::phantom_names` | held | held | not held | not held |
+| `fixtures::pointer_format` | held | held | not held | not held |
+| `fixtures::pointer_identity` | held | held | not held | not held |
+| `fixtures::pointer_integers` | held | held | not held | not held |
+| `fixtures::tabled_layouts` | held | held | not held | not held |
+| `fixtures::trait_combined_layouts` | held | held | not held | not held |
+| `fixtures::trait_impl_sibling_layouts` | held | held | not held | not held |
+| `fixtures::trait_own_layouts` | held | held | not held | not held |
+| `fixtures::type_id_traits` | held | held | not held | not held |
+| `fixtures::unsafe_cells` | held | held | not held | not held |
+| `fixtures::usize_limits` | held | held | not held | not held |
+| `testground::deep_bits` | held | held | not held | not held |
+| `testground::layout_generics` | held | held | not held | not held |
+| `testground::layouts` | held | held | not held | not held |
+| `testground::object_layouts` | held | held | not held | not held |
+| `testground::pointers` | held | held | not held | not held |
+| `testground::wide_sizes` | held | held | not held | not held |
