@@ -34,7 +34,10 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return self.rejected(
                 span,
-                "rydshift: reference to an item that was not generated",
+                format!(
+                    "rydshift: reference to `{}`, an item that was not generated",
+                    self.symbol_name(id)
+                ),
             );
         };
         let binding = &name.binding;
@@ -67,7 +70,13 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn type_name(&self, id: SymbolId, span: SpanId) -> String {
         let (Some(symbol), Some(name)) = (self.krate.symbols.get(id), self.naming.symbols.get(&id))
         else {
-            self.error(span, "rydshift: reference to a type that was not generated");
+            self.error(
+                span,
+                format!(
+                    "rydshift: reference to `{}`, a type that was not generated",
+                    self.symbol_name(id)
+                ),
+            );
             return "never".to_string();
         };
         if symbol.module == self.module.id && !self.beside.get() {
@@ -120,5 +129,13 @@ impl<'a> TsCodegen<'_, 'a> {
             .entry((implementation, name))
             .or_insert_with_key(|(_, name)| self.names.borrow_mut().fresh(name))
             .clone()
+    }
+
+    /// The name `id` is written by, or the symbol's place where the crate has no such item.
+    fn symbol_name(&self, id: SymbolId) -> String {
+        self.krate.symbols.get(id).map_or_else(
+            || format!("symbol {}", id.index),
+            |symbol| symbol.name.clone(),
+        )
     }
 }
