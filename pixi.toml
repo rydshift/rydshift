@@ -2,7 +2,6 @@
 authors = ["rymskip <17lochinskij@protonmail.com>"]
 channels = [
     "conda-forge",
-    "https://prefix.dev/brads-forge",
     "https://prefix.dev/github-releases",
     "https://prefix.dev/rymskip/theedstow",
 ]
@@ -132,8 +131,8 @@ publish = { depends-on = ["publish:jsr", "publish:npm", "publish:swift", "publis
 "replay:gdb" = { cmd = "LD_LIBRARY_PATH=$(rustc --print sysroot)/lib gdb -batch -nx -ex 'set pagination off' -ex 'set follow-fork-mode child' -ex run -ex 'bt 60' -ex 'bt -25' --args $PIXI_PROJECT_ROOT/target/debug/rydshift-driver replay", depends-on = ["build:compiler"] }
 
 [dependencies]
-# Toolchain pinned in rust-toolchain.toml. brads-forge: not on conda-forge.
-rustup = "*"
+# Toolchain pinned in rust-toolchain.toml. Not on conda-forge.
+rustup = { version = "*", channel = "https://prefix.dev/rymskip/theedstow" }
 # npm: packs the runtime for the web testground, and runs Playwright and Vitest.
 nodejs = ">=24"
 # Runs generated fixtures and the TypeScript runtime tests.

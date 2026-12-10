@@ -15,7 +15,6 @@ environments:
   default:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
-    - url: https://prefix.dev/brads-forge/
     - url: https://prefix.dev/github-releases/
     - url: https://prefix.dev/rymskip/theedstow/
     packages:
@@ -101,8 +100,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/six-1.17.0-pyhe01879c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/sysroot_linux-64-2.28-h4ee821c_9.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-      - conda: https://prefix.dev/brads-forge/linux-64/rustup-1.29.3-gnu_h5dd57f1_5.conda
       - conda: https://prefix.dev/github-releases/linux-64/deno-2.9.8-hb0f4dca_0.conda
+      - conda: https://prefix.dev/rymskip/theedstow/linux-64/rustup-1.29.3-h41f06ac_0.conda
       - conda: https://prefix.dev/rymskip/theedstow/linux-64/swiftlint-0.65.1-hb0f4dca_0.conda
       osx-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.10.23-hbd8a1cb_0.conda
@@ -160,8 +159,8 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/sigtool-codesign-0.1.3-h8c25ef7_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/tapi-1600.0.11.8-h44950e2_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.5.7-hbc1a06c_7.conda
-      - conda: https://prefix.dev/brads-forge/osx-64/rustup-1.29.3-he0f4bc8_5.conda
       - conda: https://prefix.dev/github-releases/osx-64/deno-2.9.8-h0dc7051_0.conda
+      - conda: https://prefix.dev/rymskip/theedstow/osx-64/rustup-1.29.3-h0e3677f_0.conda
       - conda: https://prefix.dev/rymskip/theedstow/osx-64/swiftlint-0.65.1-he0379dc_0.conda
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
@@ -2100,22 +2099,6 @@ packages:
     - zstd >=1.5.7,<1.6.0a0
   size: 528228
   timestamp: 1786599702092
-- conda: https://prefix.dev/brads-forge/linux-64/rustup-1.29.3-gnu_h5dd57f1_5.conda
-  sha256: 30317b48575451d12d247624641b55192c25a0034fcf21bb32871eef077913d0
-  md5: ce49b67cd72a90ec13b889032be4a7e0
-  depends:
-  - __glibc >=2.17
-  license: MIT
-  run_exports: {}
-  size: 6759355
-  timestamp: 1793752709392
-- conda: https://prefix.dev/brads-forge/osx-64/rustup-1.29.3-he0f4bc8_5.conda
-  sha256: 385802484c40081d70ea74277222b95090d31887151acb74f2ca0daa30bfdb6e
-  md5: 206f7691d3be2f510e01bb4163732178
-  license: MIT
-  run_exports: {}
-  size: 4361374
-  timestamp: 1793752750208
 - conda: https://prefix.dev/github-releases/linux-64/deno-2.9.8-hb0f4dca_0.conda
   sha256: 5cc1e8513a1e782519763348a7c595c63d3b05ae2ff5f24d50c55b72e7e1096f
   md5: 6c19b0cd886562939b520ad0877a8c8b
@@ -2130,6 +2113,19 @@ packages:
   run_exports: {}
   size: 35876375
   timestamp: 1793111476491
+- conda: https://prefix.dev/rymskip/theedstow/linux-64/rustup-1.29.3-h41f06ac_0.conda
+  sha256: c2e32bd46a4a0de7926089e242108fdc44bf1c6b6422c55613fabbf163249197
+  md5: 77c9dd4c713d5cfb4504532f9b2a73e0
+  attestations_sha256: 084492d97dab6930734dfa95e677c6c35b313ea9383291a384dac0cc0bac428f
+  depends:
+  - libgcc >=16
+  - __glibc >=2.17,<3.0.a0
+  constrains:
+  - __glibc >=2.17
+  license: MIT OR Apache-2.0
+  run_exports: {}
+  size: 4555540
+  timestamp: 1793803741837
 - conda: https://prefix.dev/rymskip/theedstow/linux-64/swiftlint-0.65.1-hb0f4dca_0.conda
   sha256: 85373a03f6a2536cd5e8287aab539a68534bf88029f71f176f52c89b02b4e9b4
   md5: 4eb9ca0d81629b7c8b7193b37e25cb94
@@ -2138,6 +2134,18 @@ packages:
   run_exports: {}
   size: 29324154
   timestamp: 1796872755841
+- conda: https://prefix.dev/rymskip/theedstow/osx-64/rustup-1.29.3-h0e3677f_0.conda
+  sha256: 1f61f40acdd792e45f0bbd0bec9c7ef32d99e92510683e5047c1db5d31b6a328
+  md5: 4731573c595593f6af2282c3536d5962
+  attestations_sha256: 93cb3867399cfc3bd3ae17736f2970807683b59c64a4a3285fb9c51fd5d94997
+  depends:
+  - __osx >=11.0
+  constrains:
+  - __osx >=11.0
+  license: MIT OR Apache-2.0
+  run_exports: {}
+  size: 4386794
+  timestamp: 1793803772388
 - conda: https://prefix.dev/rymskip/theedstow/osx-64/swiftlint-0.65.1-he0379dc_0.conda
   sha256: 426daf83c90decc44eb92ebc9f526f910042643cfc6c104d4b326c0fdf3548f6
   md5: bfff252acca4bf35fd631fe7fed4f03e
