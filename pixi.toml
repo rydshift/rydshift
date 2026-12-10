@@ -61,7 +61,7 @@ publish = { depends-on = ["publish:jsr", "publish:npm", "publish:swift", "publis
 "apple:test:swiftui:ios" = { cmd = "deno run -A tooling/testground/apple/scripts/test.ts swiftui-ios", depends-on = ["apple:transpile:swiftui"] }
 "apple:test:swiftui:catalyst" = { cmd = "deno run -A tooling/testground/apple/scripts/test.ts swiftui-catalyst", depends-on = ["apple:transpile:swiftui"] }
 # The generator's rules on small samples of IDL and specification text.
-"test:generator" = "deno check tooling/bindings tooling/browser tooling/apple && npx vitest run --root tooling"
+"test:generator" = "deno check tooling/bindings tooling/browser tooling/apple && npx vitest run --root tooling bindings/ browser/ apple/"
 "build:mirror" = { cmd = "deno run -A npm:typescript@7.0.2/tsc -b mirror/typescript", depends-on = ["build:kernels"] }
 # Rust's own float functions the runtime's port is slowest at, compiled to WebAssembly and written
 # into the runtime, which a program built with WebAssembly calls in place of the port.
