@@ -5,11 +5,11 @@
 
 extension IslandCodecs {
     /// `BTreeMap<K, V>`, whose keys `Ordered` compares once the program holds it.
-    public static func btreeMap<K, V, Ordered: OrdWitness>(
-        _ key: IslandCodec<K>, _ value: IslandCodec<V>, _ ordered: Ordered.Type
-    ) -> IslandCodec<BTreeMap<K, V>> where Ordered.Value == K {
+    public static func btreeMap<Key, Payload, Ordered: OrdWitness>(
+        _ key: IslandCodec<Key>, _ value: IslandCodec<Payload>, _ ordered: Ordered.Type
+    ) -> IslandCodec<BTreeMap<Key, Payload>> where Ordered.Value == Key {
         IslandCodec(
-            encode: { (map: BTreeMap<K, V>, writer: inout IslandWriter) in
+            encode: { (map: BTreeMap<Key, Payload>, writer: inout IslandWriter) in
                 let pairs = map.pairs
                 writer.length(pairs.count)
                 for (held, paired) in pairs {
@@ -17,16 +17,16 @@ extension IslandCodecs {
                     value.encode(paired, &writer)
                 }
             },
-            decode: { (reader: inout IslandReader) -> BTreeMap<K, V> in
+            decode: { (reader: inout IslandReader) -> BTreeMap<Key, Payload> in
                 let length = reader.length()
-                var pairs: [(K, V)] = []
+                var pairs: [(Key, Payload)] = []
                 for _ in 0..<length {
                     let held = key.decode(&reader)
                     pairs.append((held, value.decode(&reader)))
                 }
-                let map = BTreeMap<K, V>.new(ordered)
+                let map = BTreeMap<Key, Payload>.new(ordered)
                 if pairs.isEmpty { return map }
-                let (root, count) = TreeNode<K, V>(height: 0).bulkPush(pairs)
+                let (root, count) = TreeNode<Key, Payload>(height: 0).bulkPush(pairs)
                 map.root = root
                 map.length = count
                 return map
@@ -34,20 +34,20 @@ extension IslandCodecs {
     }
 
     /// `BTreeSet<T>`, whose elements `Ordered` compares once the program holds it.
-    public static func btreeSet<T, Ordered: OrdWitness>(
-        _ element: IslandCodec<T>, _ ordered: Ordered.Type
-    ) -> IslandCodec<BTreeSet<T>> where Ordered.Value == T {
+    public static func btreeSet<Element, Ordered: OrdWitness>(
+        _ element: IslandCodec<Element>, _ ordered: Ordered.Type
+    ) -> IslandCodec<BTreeSet<Element>> where Ordered.Value == Element {
         IslandCodec(
-            encode: { (set: BTreeSet<T>, writer: inout IslandWriter) in
+            encode: { (set: BTreeSet<Element>, writer: inout IslandWriter) in
                 let pairs = set.map.pairs
                 writer.length(pairs.count)
                 for (held, _) in pairs { element.encode(held, &writer) }
             },
-            decode: { (reader: inout IslandReader) -> BTreeSet<T> in
+            decode: { (reader: inout IslandReader) -> BTreeSet<Element> in
                 let elements = IslandCodecs.repeated(element, reader.length(), &reader)
-                let set = BTreeSet<T>.new(ordered)
+                let set = BTreeSet<Element>.new(ordered)
                 if elements.isEmpty { return set }
-                let (root, count) = TreeNode<T, ()>(height: 0).bulkPush(elements.map { (held: T) in (held, ()) })
+                let (root, count) = TreeNode<Element, ()>(height: 0).bulkPush(elements.map { (held: Element) in (held, ()) })
                 set.map.root = root
                 set.map.length = count
                 return set

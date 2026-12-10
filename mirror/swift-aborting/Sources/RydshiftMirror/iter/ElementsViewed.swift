@@ -15,22 +15,22 @@ extension Elements {
 }
 
 /// `AsRef<[T]>` of a slice's `IterMut` of values the runtime lends by their places.
-public enum PlacesAsSlice<T>: AsRefWitness {
-    public typealias Value = Elements<MutRef<T>>
-    public typealias Target = ArraySlice<T>
+public enum PlacesAsSlice<Element>: AsRefWitness {
+    public typealias Value = Elements<MutRef<Element>>
+    public typealias Target = ArraySlice<Element>
 
-    public static func asRef(_ value: Elements<MutRef<T>>) -> ArraySlice<T> {
-        ArraySlice(value.elements[value.front..<value.back].map { (place: MutRef<T>) in place.value })
+    public static func asRef(_ value: Elements<MutRef<Element>>) -> ArraySlice<Element> {
+        ArraySlice(value.elements[value.front..<value.back].map { (place: MutRef<Element>) in place.value })
     }
 }
 
 /// `AsRef<[T]>` of a vector's `Drain`, which Swift holds as any iterator of the elements it takes.
-public enum HeldAsSlice<T>: AsRefWitness {
-    public typealias Value = Iter<T>
-    public typealias Target = ArraySlice<T>
+public enum HeldAsSlice<Element>: AsRefWitness {
+    public typealias Value = Iter<Element>
+    public typealias Target = ArraySlice<Element>
 
-    public static func asRef(_ value: Iter<T>) -> ArraySlice<T> {
-        guard let elements = value as? Elements<T> else {
+    public static func asRef(_ value: Iter<Element>) -> ArraySlice<Element> {
+        guard let elements = value as? Elements<Element> else {
             fatalError("rydshift: an iterator viewed as a slice that holds no elements")
         }
         return elements.elements[elements.front..<elements.back]

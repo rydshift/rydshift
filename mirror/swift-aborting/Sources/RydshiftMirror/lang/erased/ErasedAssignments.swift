@@ -17,7 +17,7 @@ extension ErasedAddAssign {
 func erasedAddAssign<Witness: AddAssignWitness, Value, Rhs>(
     _ witness: Witness.Type, _ target: MutRef<Value>, _ rhs: Rhs, _ location: Location
 ) {
-    Witness.addAssign(target.recast(Witness.Value.self), rhs as! Witness.Rhs, at: location)
+    Witness.addAssign(target.recast(Witness.Value.self), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location)
 }
 
 /// `SubAssign<Rhs>` of such a value.
@@ -34,7 +34,7 @@ extension ErasedSubAssign {
 func erasedSubAssign<Witness: SubAssignWitness, Value, Rhs>(
     _ witness: Witness.Type, _ target: MutRef<Value>, _ rhs: Rhs, _ location: Location
 ) {
-    Witness.subAssign(target.recast(Witness.Value.self), rhs as! Witness.Rhs, at: location)
+    Witness.subAssign(target.recast(Witness.Value.self), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location)
 }
 
 /// `MulAssign<Rhs>` of such a value.
@@ -51,7 +51,7 @@ extension ErasedMulAssign {
 func erasedMulAssign<Witness: MulAssignWitness, Value, Rhs>(
     _ witness: Witness.Type, _ target: MutRef<Value>, _ rhs: Rhs, _ location: Location
 ) {
-    Witness.mulAssign(target.recast(Witness.Value.self), rhs as! Witness.Rhs, at: location)
+    Witness.mulAssign(target.recast(Witness.Value.self), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location)
 }
 
 /// `DivAssign<Rhs>` of such a value.
@@ -68,7 +68,7 @@ extension ErasedDivAssign {
 func erasedDivAssign<Witness: DivAssignWitness, Value, Rhs>(
     _ witness: Witness.Type, _ target: MutRef<Value>, _ rhs: Rhs, _ location: Location
 ) {
-    Witness.divAssign(target.recast(Witness.Value.self), rhs as! Witness.Rhs, at: location)
+    Witness.divAssign(target.recast(Witness.Value.self), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location)
 }
 
 /// `RemAssign<Rhs>` of such a value.
@@ -85,7 +85,7 @@ extension ErasedRemAssign {
 func erasedRemAssign<Witness: RemAssignWitness, Value, Rhs>(
     _ witness: Witness.Type, _ target: MutRef<Value>, _ rhs: Rhs, _ location: Location
 ) {
-    Witness.remAssign(target.recast(Witness.Value.self), rhs as! Witness.Rhs, at: location)
+    Witness.remAssign(target.recast(Witness.Value.self), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location)
 }
 
 /// `BitAndAssign<Rhs>` of such a value.
@@ -102,7 +102,7 @@ extension ErasedBitAndAssign {
 func erasedBitAndAssign<Witness: BitAndAssignWitness, Value, Rhs>(
     _ witness: Witness.Type, _ target: MutRef<Value>, _ rhs: Rhs
 ) {
-    Witness.bitandAssign(target.recast(Witness.Value.self), rhs as! Witness.Rhs)
+    Witness.bitandAssign(target.recast(Witness.Value.self), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"))
 }
 
 /// `BitOrAssign<Rhs>` of such a value.
@@ -119,7 +119,7 @@ extension ErasedBitOrAssign {
 func erasedBitOrAssign<Witness: BitOrAssignWitness, Value, Rhs>(
     _ witness: Witness.Type, _ target: MutRef<Value>, _ rhs: Rhs
 ) {
-    Witness.bitorAssign(target.recast(Witness.Value.self), rhs as! Witness.Rhs)
+    Witness.bitorAssign(target.recast(Witness.Value.self), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"))
 }
 
 /// `BitXorAssign<Rhs>` of such a value.
@@ -136,7 +136,7 @@ extension ErasedBitXorAssign {
 func erasedBitXorAssign<Witness: BitXorAssignWitness, Value, Rhs>(
     _ witness: Witness.Type, _ target: MutRef<Value>, _ rhs: Rhs
 ) {
-    Witness.bitxorAssign(target.recast(Witness.Value.self), rhs as! Witness.Rhs)
+    Witness.bitxorAssign(target.recast(Witness.Value.self), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"))
 }
 
 /// `ShlAssign<Rhs>` of such a value.
@@ -153,7 +153,7 @@ extension ErasedShlAssign {
 func erasedShlAssign<Witness: ShlAssignWitness, Value, Rhs>(
     _ witness: Witness.Type, _ target: MutRef<Value>, _ rhs: Rhs, _ location: Location
 ) {
-    Witness.shlAssign(target.recast(Witness.Value.self), rhs as! Witness.Rhs, at: location)
+    Witness.shlAssign(target.recast(Witness.Value.self), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location)
 }
 
 /// `ShrAssign<Rhs>` of such a value.
@@ -170,5 +170,5 @@ extension ErasedShrAssign {
 func erasedShrAssign<Witness: ShrAssignWitness, Value, Rhs>(
     _ witness: Witness.Type, _ target: MutRef<Value>, _ rhs: Rhs, _ location: Location
 ) {
-    Witness.shrAssign(target.recast(Witness.Value.self), rhs as! Witness.Rhs, at: location)
+    Witness.shrAssign(target.recast(Witness.Value.self), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location)
 }

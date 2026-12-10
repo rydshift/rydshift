@@ -34,7 +34,10 @@ extension Optional {
     /// `Option::unwrap_unchecked`: the value, which the caller has made sure of, so where it
     /// is called reports nothing.
     public func unwrapUnchecked(at location: Location) -> Wrapped {
-        self!
+        guard let payload = self else {
+            fatalError("rydshift: Option::unwrap_unchecked called on None")
+        }
+        return payload
     }
 
     /// `Option::inspect`: the option, after `operation` has seen its value.
@@ -142,27 +145,27 @@ extension Optional {
 
 /// The methods of an `Option` that change it in place, through a `&mut` of it.
 extension MutRef {
-    public func take<Payload>() -> Payload? where T == Payload? {
+    public func take<Payload>() -> Payload? where Element == Payload? {
         let taken = value
         value = nil
         return taken
     }
 
     public func takeIf<Payload>(_ predicate: (MutRef<Payload>) -> Swift.Bool)
-        -> Payload? where T == Payload?
+        -> Payload? where Element == Payload?
     {
         guard value != nil, predicate(payload()) else { return nil }
         return take()
     }
 
-    public func replace<Payload>(_ replacement: Payload) -> Payload? where T == Payload? {
+    public func replace<Payload>(_ replacement: Payload) -> Payload? where Element == Payload? {
         let taken = value
         value = replacement
         return taken
     }
 
     /// The place of the payload, which `insert` and `get_or_insert_with` lend.
-    public func payload<Payload>() -> MutRef<Payload> where T == Payload? {
+    public func payload<Payload>() -> MutRef<Payload> where Element == Payload? {
         MutRef<Payload>(
             get: {
                 guard let payload = self.value else { fatalError("the payload of a `None` borrowed") }
@@ -171,7 +174,7 @@ extension MutRef {
             set: { written in self.value = written })
     }
 
-    public func insert<Payload>(_ inserted: Payload) -> MutRef<Payload> where T == Payload? {
+    public func insert<Payload>(_ inserted: Payload) -> MutRef<Payload> where Element == Payload? {
         value = inserted
         return payload()
     }
@@ -180,7 +183,7 @@ extension MutRef {
     /// the already-made replacement is written even when that drop panics.
     public func insert<Payload>(
         _ inserted: Payload, _ dropPayload: @escaping (Payload) -> Void
-    ) -> MutRef<Payload> where T == Payload? {
+    ) -> MutRef<Payload> where Element == Payload? {
         let previous = value
         value = nil
         do {
@@ -190,7 +193,7 @@ extension MutRef {
         return payload()
     }
 
-    public func getOrInsert<Payload>(_ inserted: Payload) -> MutRef<Payload> where T == Payload? {
+    public func getOrInsert<Payload>(_ inserted: Payload) -> MutRef<Payload> where Element == Payload? {
         if value == nil { value = inserted }
         return payload()
     }
@@ -199,7 +202,7 @@ extension MutRef {
     /// of the existing payload is returned.
     public func getOrInsert<Payload>(
         _ inserted: Payload, _ dropInserted: @escaping (Payload) -> Void
-    ) -> MutRef<Payload> where T == Payload? {
+    ) -> MutRef<Payload> where Element == Payload? {
         if value == nil {
             value = inserted
         } else {
@@ -209,28 +212,28 @@ extension MutRef {
     }
 
     public func getOrInsertWith<Payload>(_ operation: () -> Payload) -> MutRef<Payload>
-    where T == Payload? {
+    where Element == Payload? {
         if value == nil { value = operation() }
         return payload()
     }
 
     /// `get_or_insert_default`: the payload, the default of its type inserted where there is none.
     public func getOrInsertDefault<Payload, Made: DefaultWitness>(_ witness: Made.Type)
-        -> MutRef<Payload> where T == Payload?, Made.Value == Payload
+        -> MutRef<Payload> where Element == Payload?, Made.Value == Payload
     {
         if value == nil { value = Made.default() }
         return payload()
     }
 
     /// `as_mut`: the place of the payload, where there is one.
-    public func asMut<Payload>() -> MutRef<Payload>? where T == Payload? {
+    public func asMut<Payload>() -> MutRef<Payload>? where Element == Payload? {
         value == nil ? nil : payload()
     }
 
     /// Maps the place of a present payload, preserving writes into this option.
     public func mapPayload<Payload, Lent>(
         _ operation: (MutRef<Payload>) -> Lent
-    ) -> Lent? where T == Payload? {
+    ) -> Lent? where Element == Payload? {
         guard value != nil else { return nil }
         return operation(payload())
     }

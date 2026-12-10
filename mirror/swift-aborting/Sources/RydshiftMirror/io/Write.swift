@@ -388,7 +388,7 @@ public enum BoxIoWrite<Held: IoWriteWitness>: IoWriteWitness {
 extension MutRef {
     /// A `&mut` of an object of the runtime's that is changed in place: the object, which no
     /// write replaces.
-    public static func of(_ object: T) -> MutRef<T> {
+    public static func of(_ object: Element) -> MutRef<Element> {
         MutRef(get: { object }, set: { _ in })
     }
 }

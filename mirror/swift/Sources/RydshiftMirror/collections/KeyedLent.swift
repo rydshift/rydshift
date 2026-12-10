@@ -8,18 +8,18 @@ extension HashMap {
     /// The copy lent mutably to the side that holds its keys as `keyEach` makes them and its values
     /// as `valueEach` does, which keeps the table it was made of.
     public func lentKeyed<LentKey, Lent>(
-        _ keyEach: @escaping (K) -> LentKey, _ keyBack: @escaping (LentKey) -> K,
-        _ valueEach: @escaping (V) -> Lent, _ valueBack: @escaping (Lent) -> V
-    ) -> HashMap<LentKey, Lent, S> {
+        _ keyEach: @escaping (MapKey) -> LentKey, _ keyBack: @escaping (LentKey) -> MapKey,
+        _ valueEach: @escaping (Payload) -> Lent, _ valueBack: @escaping (Lent) -> Payload
+    ) -> HashMap<LentKey, Lent, Hasher> {
         let hashOf = hashOf
         let keyEq = keyEq
-        return HashMap<LentKey, Lent, S>(
+        return HashMap<LentKey, Lent, Hasher>(
             state,
             { (key: LentKey) throws(Panic) -> UInt64 in try hashOf(keyBack(key)) },
             { (key: LentKey, other: LentKey, location: Location) throws(Panic) -> Swift.Bool in
                 try keyEq(keyBack(key), keyBack(other), location)
             },
-            table.lent { (entry: (key: K, value: V)) -> (key: LentKey, value: Lent) in
+            table.lent { (entry: (key: MapKey, value: Payload)) -> (key: LentKey, value: Lent) in
                 (key: keyEach(entry.key), value: valueEach(entry.value))
             })
     }
@@ -27,9 +27,9 @@ extension HashMap {
     /// Takes back what `lent`, its copy, holds once the borrow ends, each key and value crossed
     /// back, in the buckets it left them in.
     public func takeBackKeyed<LentKey, Lent>(
-        _ lent: HashMap<LentKey, Lent, S>, _ keyBack: (LentKey) -> K, _ valueBack: (Lent) -> V
+        _ lent: HashMap<LentKey, Lent, Hasher>, _ keyBack: (LentKey) -> MapKey, _ valueBack: (Lent) -> Payload
     ) {
-        table.takeBack(lent.table) { (entry: (key: LentKey, value: Lent)) -> (key: K, value: V) in
+        table.takeBack(lent.table) { (entry: (key: LentKey, value: Lent)) -> (key: MapKey, value: Payload) in
             (key: keyBack(entry.key), value: valueBack(entry.value))
         }
         wrote()
@@ -39,20 +39,20 @@ extension HashMap {
 extension HashEntry {
     /// The entry of the same bucket of a copy of its table, each key and value crossed.
     public func lentKeyed<LentKey, Lent>(
-        _ keyEach: @escaping (K) -> LentKey, _ keyBack: @escaping (LentKey) -> K,
-        _ valueEach: @escaping (V) -> Lent, _ valueBack: @escaping (Lent) -> V
+        _ keyEach: @escaping (Key) -> LentKey, _ keyBack: @escaping (LentKey) -> Key,
+        _ valueEach: @escaping (Payload) -> Lent, _ valueBack: @escaping (Lent) -> Payload
     ) -> HashEntry<LentKey, Lent> {
         HashEntry<LentKey, Lent>(
-            table.lent { (entry: (key: K, value: V)) -> (key: LentKey, value: Lent) in
+            table.lent { (entry: (key: Key, value: Payload)) -> (key: LentKey, value: Lent) in
                 (key: keyEach(entry.key), value: valueEach(entry.value))
             },
             keyEach(given), hash, index)
     }
 
     public func takeBackKeyed<LentKey, Lent>(
-        _ lent: HashEntry<LentKey, Lent>, _ keyBack: (LentKey) -> K, _ valueBack: (Lent) -> V
+        _ lent: HashEntry<LentKey, Lent>, _ keyBack: (LentKey) -> Key, _ valueBack: (Lent) -> Payload
     ) {
-        table.takeBack(lent.table) { (entry: (key: LentKey, value: Lent)) -> (key: K, value: V) in
+        table.takeBack(lent.table) { (entry: (key: LentKey, value: Lent)) -> (key: Key, value: Payload) in
             (key: keyBack(entry.key), value: valueBack(entry.value))
         }
         changed?()
@@ -61,7 +61,7 @@ extension HashEntry {
     /// The entry of the same bucket of the table this one's copy was made of, its key crossed back
     /// by `keyBack`, which generic code gives back.
     public func givenBackKeyed<TakenKey, Taken>(
-        _ keyBack: (K) -> TakenKey, _ taken: Taken.Type
+        _ keyBack: (Key) -> TakenKey, _ taken: Taken.Type
     ) -> HashEntry<TakenKey, Taken> {
         guard let origin = table.origin as? RawTable<(key: TakenKey, value: Taken)> else {
             fatalError("rydshift: an entry given back of a table that was lent of none")
@@ -74,14 +74,14 @@ extension BTreeMap {
     /// A copy of the tree, each key and value crossed, comparing and dropping what it holds
     /// crossed back, which keeps the map it was made of.
     public func lentKeyed<LentKey, Lent>(
-        _ keyEach: @escaping (K) -> LentKey, _ keyBack: @escaping (LentKey) -> K,
-        _ valueEach: @escaping (V) -> Lent, _ valueBack: @escaping (Lent) -> V
+        _ keyEach: @escaping (MapKey) -> LentKey, _ keyBack: @escaping (LentKey) -> MapKey,
+        _ valueEach: @escaping (Payload) -> Lent, _ valueBack: @escaping (Lent) -> Payload
     ) -> BTreeMap<LentKey, Lent> {
         let compare = compare
         let copy = BTreeMap<LentKey, Lent>(
             { (key: LentKey, other: LentKey) throws(Panic) in try compare(keyBack(key), keyBack(other)) },
             EntryDrops(key: crossedDrop(drops.key, keyBack), value: crossedDrop(drops.value, valueBack)))
-        copy.root = root.map { (tree: TreeNode<K, V>) in tree.crossedPairs(keyEach, valueEach, parent: nil) }
+        copy.root = root.map { (tree: TreeNode<MapKey, Payload>) in tree.crossedPairs(keyEach, valueEach, parent: nil) }
         copy.length = length
         copy.origin = self
         return copy
@@ -90,7 +90,7 @@ extension BTreeMap {
     /// Takes the tree `lent`, its copy, holds, each key and value crossed back, in the shape the
     /// code left it, and points each entry the code gave back of the copy at this tree.
     public func takeBackKeyed<LentKey, Lent>(
-        _ lent: BTreeMap<LentKey, Lent>, _ keyBack: (LentKey) -> K, _ valueBack: (Lent) -> V
+        _ lent: BTreeMap<LentKey, Lent>, _ keyBack: (LentKey) -> MapKey, _ valueBack: (Lent) -> Payload
     ) {
         defer { wrote() }
         root = lent.root.map { (tree: TreeNode<LentKey, Lent>) in
@@ -106,7 +106,7 @@ extension BTreeMap {
 extension TreeNode {
     /// This node and those under it, each key and value crossed, under `parent`.
     func crossedPairs<OtherKey, Other>(
-        _ keyEach: (K) -> OtherKey, _ valueEach: (V) -> Other, parent: TreeNode<OtherKey, Other>?
+        _ keyEach: (Key) -> OtherKey, _ valueEach: (Payload) -> Other, parent: TreeNode<OtherKey, Other>?
     ) -> TreeNode<OtherKey, Other> {
         let made = TreeNode<OtherKey, Other>(height: height)
         made.keys = keys.map(keyEach)
@@ -127,8 +127,8 @@ extension TreeNode {
 extension BTreeEntry {
     /// The entry of the same pair or edge of a copy of its tree, each key and value crossed.
     public func lentKeyed<LentKey, Lent>(
-        _ keyEach: @escaping (K) -> LentKey, _ keyBack: @escaping (LentKey) -> K,
-        _ valueEach: @escaping (V) -> Lent, _ valueBack: @escaping (Lent) -> V
+        _ keyEach: @escaping (Key) -> LentKey, _ keyBack: @escaping (LentKey) -> Key,
+        _ valueEach: @escaping (Payload) -> Lent, _ valueBack: @escaping (Lent) -> Payload
     ) -> BTreeEntry<LentKey, Lent> {
         let copy = map.lentKeyed(keyEach, keyBack, valueEach, valueBack)
         let pair = kv.map(TreePath.init)
@@ -140,7 +140,7 @@ extension BTreeEntry {
     }
 
     public func takeBackKeyed<LentKey, Lent>(
-        _ lent: BTreeEntry<LentKey, Lent>, _ keyBack: (LentKey) -> K, _ valueBack: (Lent) -> V
+        _ lent: BTreeEntry<LentKey, Lent>, _ keyBack: (LentKey) -> Key, _ valueBack: (Lent) -> Payload
     ) {
         map.takeBackKeyed(lent.map, keyBack, valueBack)
     }
@@ -148,7 +148,7 @@ extension BTreeEntry {
     /// The entry of the same pair or edge of the map this one's copy was made of, its key crossed
     /// back by `keyBack`: pointed at it once the map takes the copy back, as the call ends.
     public func givenBackKeyed<TakenKey, Taken>(
-        _ keyBack: (K) -> TakenKey, _ taken: Taken.Type
+        _ keyBack: (Key) -> TakenKey, _ taken: Taken.Type
     ) -> BTreeEntry<TakenKey, Taken> {
         guard let origin = map.origin as? BTreeMap<TakenKey, Taken> else {
             fatalError("rydshift: an entry given back of a tree that was lent of none")

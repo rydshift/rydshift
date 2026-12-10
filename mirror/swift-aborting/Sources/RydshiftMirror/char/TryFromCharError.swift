@@ -33,8 +33,8 @@ public struct TryFromCharError: Equatable {
 extension Integer {
     /// `TryFrom<char>` for an integer type.
     @inlinable
-    public static func tryFrom(_ value: Unicode.Scalar) -> RustResult<T, TryFromCharError> {
-        guard let converted = T(exactly: value.value) else { return .err(TryFromCharError()) }
+    public static func tryFrom(_ value: Unicode.Scalar) -> RustResult<Number, TryFromCharError> {
+        guard let converted = Number(exactly: value.value) else { return .err(TryFromCharError()) }
         return .ok(converted)
     }
 }

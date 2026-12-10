@@ -125,19 +125,19 @@ public enum SocketAddr: Sendable, Hashable, Comparable {
 }
 
 /// The setters of the socket addresses, through the `&mut` that borrows one.
-extension MutRef where T == SocketAddrV4 {
+extension MutRef where Element == SocketAddrV4 {
     public func setIp(_ ip: Ipv4Addr) { value.address = ip }
     public func setPort(_ port: UInt16) { value.portNumber = port }
 }
 
-extension MutRef where T == SocketAddrV6 {
+extension MutRef where Element == SocketAddrV6 {
     public func setIp(_ ip: Ipv6Addr) { value.address = ip }
     public func setPort(_ port: UInt16) { value.portNumber = port }
     public func setFlowinfo(_ flowinfo: UInt32) { value.flow = flowinfo }
     public func setScopeId(_ scopeId: UInt32) { value.scope = scopeId }
 }
 
-extension MutRef where T == SocketAddr {
+extension MutRef where Element == SocketAddr {
     /// `SocketAddr::set_ip`: an address of the other version makes it anew, keeping its port.
     public func setIp(_ ip: IpAddr) {
         switch (value, ip) {

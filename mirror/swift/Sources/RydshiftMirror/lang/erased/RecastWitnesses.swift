@@ -54,19 +54,19 @@ public enum HandedTry<Handed: TryWitness, Target>: TryWitness {
     public typealias Residual = Handed.Residual
 
     public static func fromOutput(_ output: Output) throws(Panic) -> Target {
-        try Handed.fromOutput(output) as! Target
+        castOrAbort(try Handed.fromOutput(output), Target.self, "Target")
     }
 
     public static func branch(_ value: Target) throws(Panic) -> RustResult<Output, Residual> {
-        try Handed.branch(value as! Handed.Value)
+        try Handed.branch(castOrAbort(value, Handed.Value.self, "Handed.Value"))
     }
 
     public static func fromResidual(_ residual: Residual) throws(Panic) -> Target {
-        try Handed.fromResidual(residual) as! Target
+        castOrAbort(try Handed.fromResidual(residual), Target.self, "Target")
     }
 
     public static func fromResidual(_ residual: Residual, at location: Location) throws(Panic) -> Target {
-        try Handed.fromResidual(residual, at: location) as! Target
+        castOrAbort(try Handed.fromResidual(residual, at: location), Target.self, "Target")
     }
 }
 
@@ -79,7 +79,7 @@ public enum HandedIntoIterator<Handed: IntoIteratorWitness, Target>: IntoIterato
     public typealias IntoIterBound0 = Handed.IntoIterBound0
 
     public static func intoIter(_ value: Target) throws(Panic) -> IntoIter {
-        try Handed.intoIter(value as! Handed.Value)
+        try Handed.intoIter(castOrAbort(value, Handed.Value.self, "Handed.Value"))
     }
 
     public static func _dropIntoIter(_ iterator: IntoIter) throws(Panic) {
@@ -87,7 +87,7 @@ public enum HandedIntoIterator<Handed: IntoIteratorWitness, Target>: IntoIterato
     }
 
     public static func _dropValue(_ iterable: Target) throws(Panic) {
-        try Handed._dropValue(iterable as! Handed.Value)
+        try Handed._dropValue(castOrAbort(iterable, Handed.Value.self, "Handed.Value"))
     }
 }
 
@@ -113,33 +113,33 @@ public enum RecastIntoIteratorItems<Handed: IntoIteratorWitness, Item>: IntoIter
 
 /// `Handed`'s `FromIterator`, made of items `A` holds as another type: the iterable it is made of
 /// read as one of `Handed`'s items.
-public enum RecastFromIterator<Handed: FromIteratorWitness, A>: FromIteratorWitness {
+public enum RecastFromIterator<Handed: FromIteratorWitness, Item>: FromIteratorWitness {
     public typealias Value = Handed.Value
 
-    public static func fromIter<I, Witness0: IntoIteratorWitness>(
-        _ iterable: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
-        try Handed.fromIter(iterable, RecastIntoIteratorItems<Witness0, Handed.A>.self, at: location)
+    public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(
+        _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) -> Value where Witness0.Value == Iterable, Witness0.Item == Item {
+        try Handed.fromIter(iterable, RecastIntoIteratorItems<Witness0, Handed.Item>.self, at: location)
     }
 }
 
 /// `Handed`'s `Extend`, taking in items `A` holds as another type.
-public enum RecastExtend<Handed: ExtendWitness, A>: ExtendWitness {
+public enum RecastExtend<Handed: ExtendWitness, Item>: ExtendWitness {
     public typealias Value = Handed.Value
 
-    public static func extend<I, Witness0: IntoIteratorWitness>(
-        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) where Witness0.Value == I, Witness0.Item == A {
-        try Handed.extend(value, iterable, RecastIntoIteratorItems<Witness0, Handed.A>.self, at: location)
+    public static func extend<Iterable, Witness0: IntoIteratorWitness>(
+        _ value: MutRef<Value>, _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) where Witness0.Value == Iterable, Witness0.Item == Item {
+        try Handed.extend(value, iterable, RecastIntoIteratorItems<Witness0, Handed.Item>.self, at: location)
     }
 
     public static func extendOne(
-        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) throws(Panic) -> Void)?, at location: Location
+        _ value: MutRef<Value>, _ item: Item, _ dropItem: ((Item) throws(Panic) -> Void)?, at location: Location
     ) throws(Panic) {
         guard let dropItem else {
-            return try Handed.extendOne(value, item as! Handed.A, nil, at: location)
+            return try Handed.extendOne(value, castOrAbort(item, Handed.Item.self, "Handed.Item"), nil, at: location)
         }
-        try Handed.extendOne(value, item as! Handed.A, recastDrop(dropItem, Handed.A.self), at: location)
+        try Handed.extendOne(value, castOrAbort(item, Handed.Item.self, "Handed.Item"), recastDrop(dropItem, Handed.Item.self), at: location)
     }
 
     public static func extendReserve(_ value: MutRef<Value>, _ additional: Swift.UInt, at location: Location) throws(Panic) {
@@ -151,27 +151,27 @@ public enum RecastExtend<Handed: ExtendWitness, A>: ExtendWitness {
 func recastDrop<Item, Held>(
     _ drop: @escaping (Item) throws(Panic) -> Void, _ held: Held.Type
 ) -> (Held) throws(Panic) -> Void {
-    { (item: Held) throws(Panic) -> Void in try drop(item as! Item) }
+    { (item: Held) throws(Panic) -> Void in try drop(castOrAbort(item, Item.self, "Item")) }
 }
 
 /// `Handed`'s `Sum`, made of items `A` holds as another type.
-public enum RecastSum<Handed: SumWitness, A>: SumWitness {
+public enum RecastSum<Handed: SumWitness, Item>: SumWitness {
     public typealias Value = Handed.Value
 
-    public static func sum<I, Witness0: IteratorWitness>(
-        _ iterator: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
-        try Handed.sum(iterator, RecastItems<Witness0, Handed.A>.self, at: location)
+    public static func sum<Iterator, Witness0: IteratorWitness>(
+        _ iterator: Iterator, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) -> Value where Witness0.Value == Iterator, Witness0.Item == Item {
+        try Handed.sum(iterator, RecastItems<Witness0, Handed.Item>.self, at: location)
     }
 }
 
 /// `Handed`'s `Product`, made of items `A` holds as another type.
-public enum RecastProduct<Handed: ProductWitness, A>: ProductWitness {
+public enum RecastProduct<Handed: ProductWitness, Item>: ProductWitness {
     public typealias Value = Handed.Value
 
-    public static func product<I, Witness0: IteratorWitness>(
-        _ iterator: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
-        try Handed.product(iterator, RecastItems<Witness0, Handed.A>.self, at: location)
+    public static func product<Iterator, Witness0: IteratorWitness>(
+        _ iterator: Iterator, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) -> Value where Witness0.Value == Iterator, Witness0.Item == Item {
+        try Handed.product(iterator, RecastItems<Witness0, Handed.Item>.self, at: location)
     }
 }

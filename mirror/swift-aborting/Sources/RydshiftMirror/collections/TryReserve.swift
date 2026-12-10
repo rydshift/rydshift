@@ -130,7 +130,7 @@ extension VecDeque {
 
 extension HashMap {
     /// `try_reserve`: room as `reserve` makes it, or a `TryReserveError` and the map as it was.
-    public func tryReserve(_ additional: Swift.UInt, _ drops: EntryDrops<K, V> = .none)
+    public func tryReserve(_ additional: Swift.UInt, _ drops: EntryDrops<MapKey, Payload> = .none)
         -> RustResult<(), TryReserveError>
     {
         TryReserveError.reservation(table.tryReserve(additional, rehash, entryDrop(drops)))
@@ -138,7 +138,7 @@ extension HashMap {
 }
 
 extension HashSet {
-    public func tryReserve(_ additional: Swift.UInt, _ drops: EntryDrops<T, ()> = .none)
+    public func tryReserve(_ additional: Swift.UInt, _ drops: EntryDrops<Held, ()> = .none)
         -> RustResult<(), TryReserveError>
     {
         map.tryReserve(additional, drops)

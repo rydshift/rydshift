@@ -66,7 +66,7 @@ extension RustLayout {
     ) -> RustLayout {
         let (discriminantType, signed) = repr.discriminant
         let necessary = zip(variants, discriminants).filter { (fields, _) in
-            repr.c || fields.allSatisfy { (field: RustLayout) in !field.uninhabited }
+            repr.cRepr || fields.allSatisfy { (field: RustLayout) in !field.uninhabited }
         }.map { (_, value) in value }
         var minNegative: Int128 = 0
         var maxPositive: UInt128 = 0
@@ -84,7 +84,7 @@ extension RustLayout {
         }
         let minimal = tagInteger(minNegative, maxPositive, repr)
         var prefixAlign = minimal.bytes
-        if repr.c {
+        if repr.cRepr {
             for fields in variants {
                 for field in fields { prefixAlign = Swift.max(prefixAlign, field.align) }
             }
@@ -104,7 +104,7 @@ extension RustLayout {
         }
         size = aligned(size, to: align)
         var tag = minimal
-        if !(repr.c || repr.int != nil), let widened = LayoutInteger.aligned(to: startAlign), widened > minimal {
+        if !(repr.cRepr || repr.int != nil), let widened = LayoutInteger.aligned(to: startAlign), widened > minimal {
             tag = widened
         }
         let tagMax = LayoutNiche.maxValue(tag.bytes)
@@ -125,7 +125,7 @@ extension RustLayout {
             LayoutInteger.fitting(signed: minNegative),
             LayoutInteger.fitting(signed: Int128(bitPattern: maxPositive)))
         if let (integer, _) = repr.int { return integer }
-        let atLeast: LayoutInteger = repr.c ? .i32 : .i8
+        let atLeast: LayoutInteger = repr.cRepr ? .i32 : .i8
         return Swift.max(unsignedFit <= signedFit ? unsignedFit : signedFit, atLeast)
     }
 

@@ -1,29 +1,29 @@
 /// `btree_map::Entry`: made by one search, which every operation on the entry builds on, so an
 /// entry compares its key with the map's keys once, as Rust's does.
-public final class BTreeEntry<K, V> {
-    let map: BTreeMap<K, V>
-    let given: K
+public final class BTreeEntry<Key, Payload> {
+    let map: BTreeMap<Key, Payload>
+    let given: Key
     /// The pair of an occupied entry, which a vacant one's `insert_entry` makes.
-    var kv: TreeHandle<K, V>?
+    var kv: TreeHandle<Key, Payload>?
     /// Where a vacant entry inserts; nil where the map has no tree yet.
-    var edge: TreeHandle<K, V>?
+    var edge: TreeHandle<Key, Payload>?
 
-    init(_ map: BTreeMap<K, V>, _ given: K, _ kv: TreeHandle<K, V>?, _ edge: TreeHandle<K, V>?) {
+    init(_ map: BTreeMap<Key, Payload>, _ given: Key, _ kv: TreeHandle<Key, Payload>?, _ edge: TreeHandle<Key, Payload>?) {
         self.map = map
         self.given = given
         self.kv = kv
         self.edge = edge
     }
 
-    public var key: K { kv?.key ?? given }
+    public var key: Key { kv?.key ?? given }
 
-    func inserted(_ value: V) -> MutRef<V> {
+    func inserted(_ value: Payload) -> MutRef<Payload> {
         defer { map.wrote() }
         return map.place(map.insert(at: edge, given, value))
     }
 
     /// The entry's value, or `value` inserted; an occupied entry drops `value`.
-    public func orInsert(_ value: V) throws(Panic) -> MutRef<V> {
+    public func orInsert(_ value: Payload) throws(Panic) -> MutRef<Payload> {
         guard let kv else { return inserted(value) }
         try map.drops.dropValue(value)
         return map.place(kv)
@@ -35,7 +35,7 @@ public final class BTreeEntry<K, V> {
     }
 
     /// What `make` gives a vacant entry; a panic of it drops the key, as the entry unwinds.
-    func making(_ make: () throws(Panic) -> V) throws(Panic) -> V {
+    func making(_ make: () throws(Panic) -> Payload) throws(Panic) -> Payload {
         do {
             return try make()
         } catch let panic {
@@ -44,28 +44,28 @@ public final class BTreeEntry<K, V> {
         }
     }
 
-    public func orInsertWith(_ make: () throws(Panic) -> V) throws(Panic) -> MutRef<V> {
+    public func orInsertWith(_ make: () throws(Panic) -> Payload) throws(Panic) -> MutRef<Payload> {
         guard let kv else { return inserted(try making(make)) }
         return map.place(kv)
     }
 
-    public func orInsertWithKey(_ make: (K) throws(Panic) -> V) throws(Panic) -> MutRef<V> {
+    public func orInsertWithKey(_ make: (Key) throws(Panic) -> Payload) throws(Panic) -> MutRef<Payload> {
         guard let kv else { return inserted(try making { () throws(Panic) in try make(given) }) }
         return map.place(kv)
     }
 
-    public func orDefault<Making: DefaultWitness>(_ making: Making.Type) throws(Panic) -> MutRef<V>
-    where Making.Value == V {
+    public func orDefault<Making: DefaultWitness>(_ making: Making.Type) throws(Panic) -> MutRef<Payload>
+    where Making.Value == Payload {
         try orInsertWith { () throws(Panic) in try Making.default() }
     }
 
-    public func andModify(_ modify: (MutRef<V>) throws(Panic) -> Void) throws(Panic) -> BTreeEntry<K, V> {
+    public func andModify(_ modify: (MutRef<Payload>) throws(Panic) -> Void) throws(Panic) -> BTreeEntry<Key, Payload> {
         if let kv { try modify(map.place(kv)) }
         return self
     }
 
     /// `and_modify` of a value that is an object, which a `&mut` of is the object.
-    public func andModifyObject(_ modify: (V) throws(Panic) -> Void) throws(Panic) -> BTreeEntry<K, V> {
+    public func andModifyObject(_ modify: (Payload) throws(Panic) -> Void) throws(Panic) -> BTreeEntry<Key, Payload> {
         if let kv { try modify(kv.value) }
         return self
     }
@@ -78,19 +78,19 @@ extension BTreeEntry {
     public var isOccupied: Swift.Bool { kv != nil }
 
     /// The pair of an occupied entry, which only an occupied entry's methods read.
-    var pair: TreeHandle<K, V> {
+    var pair: TreeHandle<Key, Payload> {
         guard let kv else { preconditionFailure("a vacant entry holds no pair") }
         return kv
     }
 
     /// `OccupiedEntry::get`.
-    public func get() -> V { pair.value }
+    public func get() -> Payload { pair.value }
 
     /// `OccupiedEntry::get_mut` and `into_mut`.
-    public func getMut() -> MutRef<V> { map.place(pair) }
+    public func getMut() -> MutRef<Payload> { map.place(pair) }
 
     /// `OccupiedEntry::insert`: the value replaced, given back.
-    public func insert(_ value: V) -> V {
+    public func insert(_ value: Payload) -> Payload {
         defer { map.wrote() }
         let held = pair
         let previous = held.value
@@ -99,14 +99,14 @@ extension BTreeEntry {
     }
 
     /// `OccupiedEntry::remove_entry`: the pair, taken out of the tree.
-    public func removeEntry() -> (K, V) {
+    public func removeEntry() -> (Key, Payload) {
         defer { map.wrote() }
         let removed = map.remove(at: pair)
         return (removed.key, removed.value)
     }
 
     /// `OccupiedEntry::remove`: the value, taken out with its key, which the map drops.
-    public func remove() throws(Panic) -> V {
+    public func remove() throws(Panic) -> Payload {
         let (key, value) = removeEntry()
         try map.drops.dropKey(key)
         return value
@@ -114,7 +114,7 @@ extension BTreeEntry {
 
     /// `insert_entry`: a vacant entry inserts `value`; an occupied one holds it in place of its
     /// value, which the map drops.
-    public func insertEntry(_ value: V) throws(Panic) -> BTreeEntry<K, V> {
+    public func insertEntry(_ value: Payload) throws(Panic) -> BTreeEntry<Key, Payload> {
         if kv == nil {
             kv = map.insert(at: edge, given, value)
             map.wrote()
@@ -128,7 +128,7 @@ extension BTreeEntry {
 
 extension BTreeMap {
     /// The entry of `key`: an occupied one drops `key`, as does a comparison that panics.
-    public func entry(_ key: K) throws(Panic) -> BTreeEntry<K, V> {
+    public func entry(_ key: MapKey) throws(Panic) -> BTreeEntry<MapKey, Payload> {
         let found = try searching(key) { () throws(Panic) in try drops.dropKey(key) }
         switch found {
         case .kv(let kv):
@@ -143,18 +143,18 @@ extension BTreeMap {
     /// iterator, sorted stably by key, then taken in order, of equal keys the last
     /// (`bulk_build_from_sorted_iter`), and pushed into the tree in order, which shapes it.
     public static func gathered<Ordered: OrdWitness, Comparing: PartialEqWitness>(
-        _ items: Iter<(K, V)>, _ ordered: Ordered.Type, _ comparing: Comparing.Type, _ layout: SortLayout,
-        _ drops: EntryDrops<K, V> = .none
-    ) throws(Panic) -> BTreeMap<K, V> where Ordered.Value == K, Comparing.Value == K, Comparing.Other == K {
+        _ items: Iter<(MapKey, Payload)>, _ ordered: Ordered.Type, _ comparing: Comparing.Type, _ layout: SortLayout,
+        _ drops: EntryDrops<MapKey, Payload> = .none
+    ) throws(Panic) -> BTreeMap<MapKey, Payload> where Ordered.Value == MapKey, Comparing.Value == MapKey, Comparing.Other == MapKey {
         let pairs = try items.collectVec(.unknown).elements
         let map = new(ordered, drops)
         let kept = try sortedDistinct(
             pairs,
-            { (left: (K, V), right: (K, V)) throws(Panic) in try Ordered.cmp(left.0, right.0) == .Less },
-            { (left: (K, V), right: (K, V)) throws(Panic) in try Comparing.ne(left.0, right.0) },
-            layout, { (pair: (K, V)) throws(Panic) in try drops.dropPair(pair.0, pair.1) })
+            { (left: (MapKey, Payload), right: (MapKey, Payload)) throws(Panic) in try Ordered.cmp(left.0, right.0) == .Less },
+            { (left: (MapKey, Payload), right: (MapKey, Payload)) throws(Panic) in try Comparing.ne(left.0, right.0) },
+            layout, { (pair: (MapKey, Payload)) throws(Panic) in try drops.dropPair(pair.0, pair.1) })
         if kept.isEmpty { return map }
-        let (root, length) = TreeNode<K, V>(height: 0).bulkPush(kept)
+        let (root, length) = TreeNode<MapKey, Payload>(height: 0).bulkPush(kept)
         map.root = root
         map.length = length
         return map
@@ -164,7 +164,7 @@ extension BTreeMap {
     /// through this map once, comparing its next key with each key of `other` in turn, and
     /// inserts before it or, for an equal key, takes the new value and drops the old, keeping its
     /// own key.
-    public func append(_ other: BTreeMap<K, V>) throws(Panic) {
+    public func append(_ other: BTreeMap<MapKey, Payload>) throws(Panic) {
         if other.length == 0 { return }
         defer { wrote() }
         guard let tree = root, length > 0 else {
@@ -179,18 +179,18 @@ extension BTreeMap {
 
 /// An `append` under way: the pairs merged in, and the first key merged, a local of the whole
 /// merge, which is kept to the end when it equals a key of the map.
-final class Appending<K, V> {
-    let map: BTreeMap<K, V>
-    let taken: [(K, V)]
-    var firstKey: K? = nil
+final class Appending<Key, Payload> {
+    let map: BTreeMap<Key, Payload>
+    let taken: [(Key, Payload)]
+    var firstKey: Key? = nil
     var index = 0
 
-    init(_ map: BTreeMap<K, V>, _ taken: [(K, V)]) {
+    init(_ map: BTreeMap<Key, Payload>, _ taken: [(Key, Payload)]) {
         self.map = map
         self.taken = taken
     }
 
-    var drops: EntryDrops<K, V> { map.drops }
+    var drops: EntryDrops<Key, Payload> { map.drops }
 
     /// Drops the pairs not merged from `from` on and the first key: a panic while the first pair
     /// is merged drops it before the pairs not merged; one in the loop over the others drops them
@@ -223,7 +223,7 @@ final class Appending<K, V> {
         }
     }
 
-    func merged(_ tree: TreeNode<K, V>) throws(Panic) {
+    func merged(_ tree: TreeNode<Key, Payload>) throws(Panic) {
         let compare = map.compare
         var cursor = try comparing { () throws(Panic) in try tree.lowerBound(.included(taken[0].0), compare) }
         while index < taken.count {
@@ -298,10 +298,10 @@ final class Appending<K, V> {
 /// not yet looked at, then the one it peeked at, and leaks those already kept, as Rust's
 /// unfinished tree does. A drop of one passed over that panics drops those not yet looked at,
 /// then the one peeked at, as the peekable iterator's fields drop.
-func sortedDistinct<T>(
-    _ values: [T], _ isLess: @escaping (T, T) throws(Panic) -> Swift.Bool,
-    _ differ: (T, T) throws(Panic) -> Swift.Bool, _ layout: SortLayout, _ dropValue: (T) throws(Panic) -> Void
-) throws(Panic) -> [T] {
+func sortedDistinct<Element>(
+    _ values: [Element], _ isLess: @escaping (Element, Element) throws(Panic) -> Swift.Bool,
+    _ differ: (Element, Element) throws(Panic) -> Swift.Bool, _ layout: SortLayout, _ dropValue: (Element) throws(Panic) -> Void
+) throws(Panic) -> [Element] {
     var sorted = values
     do {
         try stableSort(&sorted, 0, sorted.count, isLess, layout)
@@ -310,7 +310,7 @@ func sortedDistinct<T>(
         Panics.unwinding(panic) { () throws(Panic) in try Panics.dropAll(left, dropValue) }
         throw panic
     }
-    var kept: [T] = []
+    var kept: [Element] = []
     for index in sorted.indices {
         let next = sorted[index]
         if index + 1 == sorted.count {

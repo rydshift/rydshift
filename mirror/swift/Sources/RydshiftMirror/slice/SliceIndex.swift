@@ -25,7 +25,7 @@ public protocol PositionRange {
     func text(_ text: Str, at location: Location) throws(Panic) -> Str
 }
 
-extension RustRange: PositionRange where T == Swift.UInt {
+extension RustRange: PositionRange where Subject == Swift.UInt {
     public func tried(_ length: Swift.Int) -> Swift.Range<Swift.Int>? {
         start <= end && end <= Swift.UInt(length) ? Swift.Int(start)..<Swift.Int(end) : nil
     }
@@ -39,7 +39,7 @@ extension RustRange: PositionRange where T == Swift.UInt {
     public func text(_ text: Str, at location: Location) throws(Panic) -> Str { try text.range(start, end, at: location) }
 }
 
-extension RustRangeFrom: PositionRange where T == Swift.UInt {
+extension RustRangeFrom: PositionRange where Subject == Swift.UInt {
     public func tried(_ length: Swift.Int) -> Swift.Range<Swift.Int>? {
         start <= Swift.UInt(length) ? Swift.Int(start)..<length : nil
     }
@@ -53,7 +53,7 @@ extension RustRangeFrom: PositionRange where T == Swift.UInt {
     public func text(_ text: Str, at location: Location) throws(Panic) -> Str { try text.from(start, at: location) }
 }
 
-extension RustRangeTo: PositionRange where T == Swift.UInt {
+extension RustRangeTo: PositionRange where Element == Swift.UInt {
     public func tried(_ length: Swift.Int) -> Swift.Range<Swift.Int>? {
         end <= Swift.UInt(length) ? 0..<Swift.Int(end) : nil
     }
@@ -72,7 +72,7 @@ func textOverflow(at location: Location) throws(Panic) -> Never {
     try Panics.raise("attempted to index str up to maximum usize", at: location)
 }
 
-extension RustRangeInclusive: PositionRange where T == Swift.UInt {
+extension RustRangeInclusive: PositionRange where Subject == Swift.UInt {
     public func tried(_ length: Swift.Int) -> Swift.Range<Swift.Int>? {
         guard end < Swift.UInt(length) else { return nil }
         let first = exhausted ? end + 1 : start
@@ -93,7 +93,7 @@ extension RustRangeInclusive: PositionRange where T == Swift.UInt {
     }
 }
 
-extension RustRangeToInclusive: PositionRange where T == Swift.UInt {
+extension RustRangeToInclusive: PositionRange where Element == Swift.UInt {
     public func tried(_ length: Swift.Int) -> Swift.Range<Swift.Int>? {
         end < Swift.UInt(length) ? 0..<Swift.Int(end + 1) : nil
     }
@@ -120,16 +120,16 @@ extension RustRangeFull: PositionRange {
 extension Slices {
     /// `SliceIndex<[T]>` of a position, whose element is lent by its place.
     public enum ByPosition: SliceIndexWitness {
-        public static func get(_ index: Swift.UInt, _ container: ArraySlice<T>) -> T? { Slices.get(container, index) }
+        public static func get(_ index: Swift.UInt, _ container: ArraySlice<Held>) -> Held? { Slices.get(container, index) }
 
-        public static func getMut(_ index: Swift.UInt, _ container: MutSlice<T>) -> MutRef<T>? { container.getMut(index) }
+        public static func getMut(_ index: Swift.UInt, _ container: MutSlice<Held>) -> MutRef<Held>? { container.getMut(index) }
 
-        public static func index(_ index: Swift.UInt, _ container: ArraySlice<T>, at location: Location) throws(Panic) -> T {
+        public static func index(_ index: Swift.UInt, _ container: ArraySlice<Held>, at location: Location) throws(Panic) -> Held {
             try Slices.element(container, index, at: location)
         }
 
-        public static func indexMut(_ index: Swift.UInt, _ container: MutSlice<T>, at location: Location) throws(Panic)
-            -> MutRef<T>
+        public static func indexMut(_ index: Swift.UInt, _ container: MutSlice<Held>, at location: Location) throws(Panic)
+            -> MutRef<Held>
         {
             _ = try Slices.element(container.shared, index, at: location)
             return container.place(Swift.Int(index))
@@ -138,37 +138,37 @@ extension Slices {
 
     /// `SliceIndex<[T]>` of a position, whose element is an object lent as itself.
     public enum ByPositionObject: SliceIndexWitness {
-        public static func get(_ index: Swift.UInt, _ container: ArraySlice<T>) -> T? { Slices.get(container, index) }
+        public static func get(_ index: Swift.UInt, _ container: ArraySlice<Held>) -> Held? { Slices.get(container, index) }
 
-        public static func getMut(_ index: Swift.UInt, _ container: MutSlice<T>) -> T? { Slices.get(container.shared, index) }
+        public static func getMut(_ index: Swift.UInt, _ container: MutSlice<Held>) -> Held? { Slices.get(container.shared, index) }
 
-        public static func index(_ index: Swift.UInt, _ container: ArraySlice<T>, at location: Location) throws(Panic) -> T {
+        public static func index(_ index: Swift.UInt, _ container: ArraySlice<Held>, at location: Location) throws(Panic) -> Held {
             try Slices.element(container, index, at: location)
         }
 
-        public static func indexMut(_ index: Swift.UInt, _ container: MutSlice<T>, at location: Location) throws(Panic) -> T {
+        public static func indexMut(_ index: Swift.UInt, _ container: MutSlice<Held>, at location: Location) throws(Panic) -> Held {
             try Slices.element(container.shared, index, at: location)
         }
     }
 
     /// `SliceIndex<[T]>` of a range of positions.
     public enum ByRange<Range: PositionRange>: SliceIndexWitness {
-        public static func get(_ index: Range, _ container: ArraySlice<T>) -> ArraySlice<T>? {
-            index.tried(container.count).map { Slices.part(container, $0) }
+        public static func get(_ index: Range, _ container: ArraySlice<Held>) -> ArraySlice<Held>? {
+            index.tried(container.count).map { value in Slices.part(container, value) }
         }
 
-        public static func getMut(_ index: Range, _ container: MutSlice<T>) -> MutSlice<T>? {
-            index.tried(container.count).map { container.window($0) }
+        public static func getMut(_ index: Range, _ container: MutSlice<Held>) -> MutSlice<Held>? {
+            index.tried(container.count).map { value in container.window(value) }
         }
 
-        public static func index(_ index: Range, _ container: ArraySlice<T>, at location: Location) throws(Panic)
-            -> ArraySlice<T>
+        public static func index(_ index: Range, _ container: ArraySlice<Held>, at location: Location) throws(Panic)
+            -> ArraySlice<Held>
         {
             Slices.part(container, try index.indexed(container.count, at: location))
         }
 
-        public static func indexMut(_ index: Range, _ container: MutSlice<T>, at location: Location) throws(Panic)
-            -> MutSlice<T>
+        public static func indexMut(_ index: Range, _ container: MutSlice<Held>, at location: Location) throws(Panic)
+            -> MutSlice<Held>
         {
             container.window(try index.indexed(container.count, at: location))
         }
@@ -178,22 +178,22 @@ extension Slices {
     public enum ByBounds: SliceIndexWitness {
         public typealias Value = (Bound<Swift.UInt>, Bound<Swift.UInt>)
 
-        public static func get(_ index: Value, _ container: ArraySlice<T>) -> ArraySlice<T>? {
-            SliceRange.tryBounded(index.0, index.1, container.count).map { Slices.part(container, $0) }
+        public static func get(_ index: Value, _ container: ArraySlice<Held>) -> ArraySlice<Held>? {
+            SliceRange.tryBounded(index.0, index.1, container.count).map { value in Slices.part(container, value) }
         }
 
-        public static func getMut(_ index: Value, _ container: MutSlice<T>) -> MutSlice<T>? {
-            SliceRange.tryBounded(index.0, index.1, container.count).map { container.window($0) }
+        public static func getMut(_ index: Value, _ container: MutSlice<Held>) -> MutSlice<Held>? {
+            SliceRange.tryBounded(index.0, index.1, container.count).map { value in container.window(value) }
         }
 
-        public static func index(_ index: Value, _ container: ArraySlice<T>, at location: Location) throws(Panic)
-            -> ArraySlice<T>
+        public static func index(_ index: Value, _ container: ArraySlice<Held>, at location: Location) throws(Panic)
+            -> ArraySlice<Held>
         {
             Slices.part(container, try SliceRange.bounded(index.0, index.1, container.count, at: location))
         }
 
-        public static func indexMut(_ index: Value, _ container: MutSlice<T>, at location: Location) throws(Panic)
-            -> MutSlice<T>
+        public static func indexMut(_ index: Value, _ container: MutSlice<Held>, at location: Location) throws(Panic)
+            -> MutSlice<Held>
         {
             try container.bounded(index.0, index.1, at: location)
         }
@@ -219,7 +219,7 @@ extension Str {
         public static func get(_ index: Range, _ container: Str) -> Str? { index.triedText(container) }
 
         public static func getMut(_ index: Range, _ container: MutRef<Str>) -> MutRef<Str>? {
-            index.triedText(container.value).map { Str.lent(container, $0) }
+            index.triedText(container.value).map { value in Str.lent(container, value) }
         }
 
         public static func index(_ index: Range, _ container: Str, at location: Location) throws(Panic) -> Str {
@@ -277,11 +277,11 @@ extension Str {
         }
 
         public static func get(_ index: Value, _ container: Str) -> Str? {
-            Str.bounded(index.0, index.1, container.length).flatMap { container.getRange($0.0, $0.1) }
+            Str.bounded(index.0, index.1, container.length).flatMap { value in container.getRange(value.0, value.1) }
         }
 
         public static func getMut(_ index: Value, _ container: MutRef<Str>) -> MutRef<Str>? {
-            get(index, container.value).map { Str.lent(container, $0) }
+            get(index, container.value).map { value in Str.lent(container, value) }
         }
 
         public static func index(_ index: Value, _ container: Str, at location: Location) throws(Panic) -> Str {
@@ -340,8 +340,8 @@ extension RustString {
 
 extension Slices {
     /// `Index<I> for [T]`, `I: SliceIndex<[T]>`: what `I` reaches.
-    public enum IndexBy<Indexing: SliceIndexWitness>: IndexWitness where Indexing.Container == ArraySlice<T> {
-        public static func index(_ value: ArraySlice<T>, _ index: Indexing.Value, at location: Location) throws(Panic)
+    public enum IndexBy<Indexing: SliceIndexWitness>: IndexWitness where Indexing.Container == ArraySlice<Held> {
+        public static func index(_ value: ArraySlice<Held>, _ index: Indexing.Value, at location: Location) throws(Panic)
             -> Indexing.Output
         {
             try Indexing.index(index, value, at: location)
@@ -349,10 +349,10 @@ extension Slices {
     }
 
     public enum IndexMutBy<Indexing: SliceIndexWitness>: IndexMutWitness
-    where Indexing.Container == ArraySlice<T>, Indexing.Lending == MutSlice<T> {
+    where Indexing.Container == ArraySlice<Held>, Indexing.Lending == MutSlice<Held> {
         public typealias Bound0 = IndexBy<Indexing>
 
-        public static func indexMut(_ value: MutRef<ArraySlice<T>>, _ index: Indexing.Value, at location: Location)
+        public static func indexMut(_ value: MutRef<ArraySlice<Held>>, _ index: Indexing.Value, at location: Location)
             throws(Panic) -> Indexing.Lent
         {
             try Indexing.indexMut(index, MutSlice(slice: value), at: location)
@@ -362,8 +362,8 @@ extension Slices {
 
 extension Vec {
     /// `Index<I> for Vec<T>`, `I: SliceIndex<[T]>`: what `I` reaches of its elements.
-    public enum IndexBy<Indexing: SliceIndexWitness>: IndexWitness where Indexing.Container == ArraySlice<T> {
-        public static func index(_ value: Vec<T>, _ index: Indexing.Value, at location: Location) throws(Panic)
+    public enum IndexBy<Indexing: SliceIndexWitness>: IndexWitness where Indexing.Container == ArraySlice<Held> {
+        public static func index(_ value: Vec<Held>, _ index: Indexing.Value, at location: Location) throws(Panic)
             -> Indexing.Output
         {
             try Indexing.index(index, value.elements[...], at: location)
@@ -371,10 +371,10 @@ extension Vec {
     }
 
     public enum IndexMutBy<Indexing: SliceIndexWitness>: IndexMutWitness
-    where Indexing.Container == ArraySlice<T>, Indexing.Lending == MutSlice<T> {
+    where Indexing.Container == ArraySlice<Held>, Indexing.Lending == MutSlice<Held> {
         public typealias Bound0 = IndexBy<Indexing>
 
-        public static func indexMut(_ value: MutRef<Vec<T>>, _ index: Indexing.Value, at location: Location)
+        public static func indexMut(_ value: MutRef<Vec<Held>>, _ index: Indexing.Value, at location: Location)
             throws(Panic) -> Indexing.Lent
         {
             try Indexing.indexMut(index, MutSlice(vector: value.value), at: location)

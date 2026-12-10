@@ -16,21 +16,21 @@ public enum Memory {
     }
 
     @inlinable
-    public static func swap<T>(_ left: inout T, _ right: inout T) {
+    public static func swap<Element>(_ left: inout Element, _ right: inout Element) {
         Swift.swap(&left, &right)
     }
 
     @inlinable
-    public static func replace<T>(_ place: inout T, _ replacement: T) -> T {
+    public static func replace<Element>(_ place: inout Element, _ replacement: Element) -> Element {
         let old = place
         place = replacement
         return old
     }
 
     @inlinable
-    public static func take<T, Made: DefaultWitness>(
-        _ place: inout T, _ making: Made.Type
-    ) -> T where Made.Value == T {
+    public static func take<Element, Made: DefaultWitness>(
+        _ place: inout Element, _ making: Made.Type
+    ) -> Element where Made.Value == Element {
         replace(&place, Made.default())
     }
 }

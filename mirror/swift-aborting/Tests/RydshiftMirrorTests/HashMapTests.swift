@@ -7,14 +7,14 @@ import Testing
 typealias Seen = BuildHasherDefault<DefaultHasher>
 typealias SeenBuilding = Seen.BuildHasher<DefaultHasher.Hasher, DefaultHasher.Default>
 
-func seenMap<K, V, Hashing: HashWitness, Comparing: PartialEqWitness>(
+func seenMap<Key, Payload, Hashing: HashWitness, Comparing: PartialEqWitness>(
     _ hashing: Hashing.Type, _ comparing: Comparing.Type, size: Swift.Int
-) throws -> HashMap<K, V, Seen> where Hashing.Value == K, Comparing.Value == K, Comparing.Other == K {
+) throws -> HashMap<Key, Payload, Seen> where Hashing.Value == Key, Comparing.Value == Key, Comparing.Other == Key {
     HashMap.withHasher(Seen(), hashing, comparing, SeenBuilding.self, size, .wide)
 }
 
-func keys<K, V, S>(_ map: HashMap<K, V, S>) throws -> [K] {
-    var keys: [K] = []
+func keys<Key, Payload, State>(_ map: HashMap<Key, Payload, State>) throws -> [Key] {
+    var keys: [Key] = []
     let iterator = map.keys()
     while let key = iterator.next() { keys.append(key) }
     return keys

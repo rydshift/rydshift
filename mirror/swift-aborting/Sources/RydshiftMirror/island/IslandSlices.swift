@@ -7,10 +7,10 @@ import Synchronization
 /// one borrows from being reached otherwise.
 extension Island {
     /// `&[T]`: the elements of a view, which are contiguous.
-    public static func lendSlice<T, Answer>(
-        _ slice: ArraySlice<T>, _ body: (UnsafePointer<T>?, Swift.UInt) -> Answer
+    public static func lendSlice<Element, Answer>(
+        _ slice: ArraySlice<Element>, _ body: (UnsafePointer<Element>?, Swift.UInt) -> Answer
     ) -> Answer {
-        slice.withUnsafeBufferPointer { (buffer: UnsafeBufferPointer<T>) -> Answer in
+        slice.withUnsafeBufferPointer { (buffer: UnsafeBufferPointer<Element>) -> Answer in
             body(buffer.baseAddress, Swift.UInt(buffer.count))
         }
     }
@@ -36,10 +36,10 @@ extension Island {
     }
 
     /// `&mut [T]`: the elements of what holds them, which the island changes in place.
-    public static func lendMutSlice<T, Answer>(
-        _ slice: MutSlice<T>, _ body: (UnsafeMutablePointer<T>?, Swift.UInt) -> Answer
+    public static func lendMutSlice<Element, Answer>(
+        _ slice: MutSlice<Element>, _ body: (UnsafeMutablePointer<Element>?, Swift.UInt) -> Answer
     ) -> Answer {
-        slice.inPlace { (buffer: UnsafeMutableBufferPointer<T>) -> Answer in
+        slice.inPlace { (buffer: UnsafeMutableBufferPointer<Element>) -> Answer in
             body(buffer.baseAddress, Swift.UInt(buffer.count))
         }
     }
@@ -63,19 +63,19 @@ extension MutSlice {
     /// Runs `body` on its elements where they are: in what holds them in a program of one thread,
     /// and otherwise in a copy written back under the elements' lock once `body` ends, as `body`
     /// runs the program's code while another thread may reach other elements of what holds them.
-    func inPlace<Answer>(_ body: (UnsafeMutableBufferPointer<T>) -> Answer) -> Answer {
+    func inPlace<Answer>(_ body: (UnsafeMutableBufferPointer<Subject>) -> Answer) -> Answer {
         guard SharedElements.threaded.load(ordering: .acquiring) else {
             let bounds = start..<(start + count)
-            return update { (all: inout [T]) -> Answer in
+            return update { (all: inout [Subject]) -> Answer in
                 all.withUnsafeMutableBufferPointer {
-                    (buffer: inout UnsafeMutableBufferPointer<T>) -> Answer in
+                    (buffer: inout UnsafeMutableBufferPointer<Subject>) -> Answer in
                     body(UnsafeMutableBufferPointer(rebasing: buffer[bounds]))
                 }
             }
         }
-        return lend { (held: inout [T]) -> Answer in
+        return lend { (held: inout [Subject]) -> Answer in
             held.withUnsafeMutableBufferPointer {
-                (buffer: inout UnsafeMutableBufferPointer<T>) -> Answer in
+                (buffer: inout UnsafeMutableBufferPointer<Subject>) -> Answer in
                 body(buffer)
             }
         }

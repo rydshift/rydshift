@@ -28,7 +28,7 @@ func descriptorPath(_ fd: Int32) -> [UInt8]? {
     #if canImport(Darwin)
         var buffer = [CChar](repeating: 0, count: Swift.Int(PATH_MAX))
         if fcntl(fd, F_GETPATH, &buffer) == -1 { return nil }
-        return buffer.prefix { $0 != 0 }.map { (character: CChar) in UInt8(bitPattern: character) }
+        return buffer.prefix { value in value != 0 }.map { (character: CChar) in UInt8(bitPattern: character) }
     #else
         guard case .ok(let target) = Fs.readLink(OsStrs.made(Swift.Array("/proc/self/fd/\(fd)".utf8))) else { return nil }
         return target.elements
@@ -83,8 +83,8 @@ extension FsFile {
         public static func readVectored(_ reader: MutRef<FsFile>, _ buffers: MutSlice<MutSlice<UInt8>>) throws(Panic)
             -> RustResult<Swift.UInt, IoError>
         {
-            let held = (0..<Swift.min(buffers.count, RawStream.maxIov)).map { buffers[$0] }
-            let total = held.reduce(0) { $0 + $1.count }
+            let held = (0..<Swift.min(buffers.count, RawStream.maxIov)).map { value in buffers[value] }
+            let total = held.reduce(0) { value, other in value + other.count }
             let whole = Vec<UInt8>(elements: [UInt8](repeating: 0, count: total), growth: .bytes, cap: Swift.UInt(total))
             let read = reader.value.read(MutSlice(vector: whole))
             guard case .ok(let count) = read else { return read }

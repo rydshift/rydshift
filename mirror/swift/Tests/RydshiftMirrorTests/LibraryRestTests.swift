@@ -2,15 +2,15 @@ import Testing
 
 @testable import RydshiftMirror
 
-@Test func anRcUnwrapsWhereItIsTheOneStrongReference() {
+@Test func anRcUnwrapsWhereItIsTheOneStrongReference() throws {
     let first = Rc(Int32(5))
-    let second = try! Rc<Int32>.Clone.clone(first, at: testPanicLocation)
+    let second = try Rc<Int32>.Clone.clone(first, at: testPanicLocation)
     guard case .err(let kept) = Rc.tryUnwrap(first) else {
         Issue.record("a shared value was unwrapped")
         return
     }
     #expect(Rc.strongCount(kept) == 2)
-    try! kept.release()
+    try kept.release()
     guard case .ok(let value) = Rc.tryUnwrap(second) else {
         Issue.record("the last reference did not unwrap")
         return
@@ -122,7 +122,7 @@ import Testing
     #expect(vector.elements == [30, 10, 20])
     #expect(throws: Panic.self) { try slice.rotateRight(4) }
     let split = Slices<Int32>.splitFirst([1, 2, 3])
-    #expect(split?.0 == 1 && split.map { Swift.Array($0.1) } == [2, 3])
+    #expect(split?.0 == 1 && split.map { value in Swift.Array(value.1) } == [2, 3])
     #expect(Slices<Int32>.splitLast([])  == nil)
 }
 

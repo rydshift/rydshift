@@ -3,7 +3,7 @@
 
 extension TreeNode {
     /// A tree of empty nodes, one at each level, `height` levels above a leaf.
-    static func pillar(_ height: Swift.Int) -> TreeNode<K, V> {
+    static func pillar(_ height: Swift.Int) -> TreeNode<Key, Payload> {
         var root = TreeNode(height: 0)
         for _ in 0..<height { root = root.pushInternalLevel() }
         return root
@@ -12,7 +12,7 @@ extension TreeNode {
     /// Pushes `pairs`, sorted and distinct, onto the right border of the tree under this root,
     /// opening new nodes as the border fills, and steals into the border's last nodes after. The
     /// root, which grows a level when it fills, and how many pairs were pushed come back.
-    func bulkPush(_ pairs: [(K, V)]) -> (TreeNode<K, V>, Swift.Int) {
+    func bulkPush(_ pairs: [(Key, Payload)]) -> (TreeNode<Key, Payload>, Swift.Int) {
         var top = self
         var current = top.lastLeafEdge().node
         for (key, value) in pairs {
@@ -20,7 +20,7 @@ extension TreeNode {
                 current.push(key, value)
                 continue
             }
-            var open: TreeNode<K, V>? = nil
+            var open: TreeNode<Key, Payload>? = nil
             var tested = current
             while open == nil {
                 if let parent = tested.ascend() {
@@ -41,7 +41,7 @@ extension TreeNode {
 
 extension TreeHandle {
     /// Moves the pairs right of this edge, and the edges right of them, into the empty `right`.
-    func moveSuffix(_ right: TreeNode<K, V>) {
+    func moveSuffix(_ right: TreeNode<Key, Payload>) {
         let left = node
         let newRightLength = left.len - index
         if newRightLength == 0 { return }
@@ -59,12 +59,12 @@ extension TreeHandle {
 
 extension TreeNode {
     /// Splits the tree under this root at `key`: the keys from it on go to the second tree.
-    func splitOff(_ key: K, _ compare: TreeCompare<K>) throws(Panic) -> (TreeNode<K, V>, TreeNode<K, V>) {
+    func splitOff(_ key: Key, _ compare: TreeCompare<Key>) throws(Panic) -> (TreeNode<Key, Payload>, TreeNode<Key, Payload>) {
         let rightRoot = TreeNode.pillar(height)
         var leftNode = self
         var rightNode = rightRoot
         while true {
-            let splitEdge: TreeHandle<K, V>
+            let splitEdge: TreeHandle<Key, Payload>
             switch try leftNode.searchNode(key, compare) {
             case .kv(let kv): splitEdge = kv
             case .edge(let edge): splitEdge = edge

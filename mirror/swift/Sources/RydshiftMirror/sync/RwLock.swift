@@ -7,10 +7,10 @@ final class RwLockState {
     var poison = PoisonFlag()
 }
 
-public final class RwLock<T> {
-    private var held: T
-    private let place: MutRef<T>?
-    public internal(set) var value: T {
+public final class RwLock<Subject> {
+    private var held: Subject
+    private let place: MutRef<Subject>?
+    public internal(set) var value: Subject {
         get { place?.value ?? held }
         set {
             if let place { place.value = newValue } else { held = newValue }
@@ -34,13 +34,13 @@ public final class RwLock<T> {
     }
 
     /// `RwLock::new`.
-    public init(_ value: T) {
+    public init(_ value: Subject) {
         self.held = value
         self.place = nil
         self.state = RwLockState()
     }
 
-    init(placed place: MutRef<T>, state: RwLockState) {
+    init(placed place: MutRef<Subject>, state: RwLockState) {
         self.held = place.value
         self.place = place
         self.state = state
@@ -48,7 +48,7 @@ public final class RwLock<T> {
 
     /// `RwLock::read`: waits while another thread writes. Rust's never returns while the calling
     /// thread writes, and may panic, as this does.
-    public func read() throws(Panic) -> RustResult<RwLockReadGuard<T>, PoisonError<RwLockReadGuard<T>>> {
+    public func read() throws(Panic) -> RustResult<RwLockReadGuard<Subject>, PoisonError<RwLockReadGuard<Subject>>> {
         let caller = Threads.current().id
         let held = monitor.locked { () -> Swift.Bool in
             if writer == caller { return true }
@@ -63,7 +63,7 @@ public final class RwLock<T> {
     }
 
     /// `RwLock::try_read`.
-    public func tryRead() -> RustResult<RwLockReadGuard<T>, TryLockError<RwLockReadGuard<T>>> {
+    public func tryRead() -> RustResult<RwLockReadGuard<Subject>, TryLockError<RwLockReadGuard<Subject>>> {
         let caller = Threads.current().id
         let taken = monitor.locked { () -> Swift.Bool in
             if writer != nil { return false }
@@ -77,14 +77,14 @@ public final class RwLock<T> {
         }
     }
 
-    func reading(_ caller: ThreadId) -> RustResult<RwLockReadGuard<T>, PoisonError<RwLockReadGuard<T>>> {
+    func reading(_ caller: ThreadId) -> RustResult<RwLockReadGuard<Subject>, PoisonError<RwLockReadGuard<Subject>>> {
         let guarded = RwLockReadGuard(owner: self, reader: caller)
         return isPoisoned ? .err(PoisonError(guarded)) : .ok(guarded)
     }
 
     /// `RwLock::write`: waits while another thread reads or writes, and, as `read`, panics
     /// where Rust's never returns.
-    public func write() throws(Panic) -> RustResult<RwLockWriteGuard<T>, PoisonError<RwLockWriteGuard<T>>> {
+    public func write() throws(Panic) -> RustResult<RwLockWriteGuard<Subject>, PoisonError<RwLockWriteGuard<Subject>>> {
         let caller = Threads.current().id
         let held = monitor.locked { () -> Swift.Bool in
             if writer == caller || readers[caller] != nil { return true }
@@ -100,7 +100,7 @@ public final class RwLock<T> {
     }
 
     /// `RwLock::try_write`.
-    public func tryWrite() -> RustResult<RwLockWriteGuard<T>, TryLockError<RwLockWriteGuard<T>>> {
+    public func tryWrite() -> RustResult<RwLockWriteGuard<Subject>, TryLockError<RwLockWriteGuard<Subject>>> {
         let caller = Threads.current().id
         let taken = monitor.locked { () -> Swift.Bool in
             if writer != nil || !readers.isEmpty { return false }
@@ -123,18 +123,18 @@ public final class RwLock<T> {
     }
 
     /// `RwLock::into_inner`.
-    public func intoInner() -> RustResult<T, PoisonError<T>> {
+    public func intoInner() -> RustResult<Subject, PoisonError<Subject>> {
         isPoisoned ? .err(PoisonError(value)) : .ok(value)
     }
 
     /// `RwLock::get_mut`.
-    public func getMut() -> RustResult<MutRef<T>, PoisonError<MutRef<T>>> {
-        let place = MutRef(get: { self.value }, set: { self.value = $0 })
+    public func getMut() -> RustResult<MutRef<Subject>, PoisonError<MutRef<Subject>>> {
+        let place = MutRef(get: { self.value }, set: { element in self.value = element })
         return isPoisoned ? .err(PoisonError(place)) : .ok(place)
     }
 
     /// `get_mut` of a value an object of the runtime's, which its `&mut` is.
-    public func getMutObject() -> RustResult<T, PoisonError<T>> {
+    public func getMutObject() -> RustResult<Subject, PoisonError<Subject>> {
         isPoisoned ? .err(PoisonError(value)) : .ok(value)
     }
 
@@ -149,7 +149,7 @@ public final class RwLock<T> {
 
     /// The write given back as `released` drops, the lock poisoned where a panic began to unwind
     /// since the guard was given.
-    func endWrite(_ released: RwLockWriteGuard<T>) {
+    func endWrite(_ released: RwLockWriteGuard<Subject>) {
         monitor.locked {
             poison.done(released.panicking)
             writer = nil
@@ -159,10 +159,10 @@ public final class RwLock<T> {
 
     /// `Debug`: a struct of what it holds, read with `try_read`, or of `<locked>` while it is
     /// written, and whether it is poisoned.
-    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
-        public typealias Value = RwLock<T>
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == Subject {
+        public typealias Value = RwLock<Subject>
 
-        public static func fmt(_ value: RwLock<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: RwLock<Subject>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             let builder = try DebugStruct(formatter, Str("RwLock"))
             switch value.tryRead() {
             case .ok(let guarded):
@@ -181,57 +181,57 @@ public final class RwLock<T> {
     }
 
     /// `Default`: a lock of its value's default.
-    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
-        public typealias Value = RwLock<T>
+    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == Subject {
+        public typealias Value = RwLock<Subject>
 
-        public static func `default`() throws(Panic) -> RwLock<T> { RwLock(try Held.default()) }
+        public static func `default`() throws(Panic) -> RwLock<Subject> { RwLock(try Held.default()) }
     }
 }
 
 /// `sync::RwLockReadGuard<T>`: a shared read of an `RwLock`, which its drop gives back.
-public struct RwLockReadGuard<T> {
-    let owner: RwLock<T>
+public struct RwLockReadGuard<Element> {
+    let owner: RwLock<Element>
     /// The thread that reads, which is the one that drops it: a guard is not `Send`.
     let reader: ThreadId
 
     /// What it reads, which `Deref` reads.
-    public var value: T { owner.value }
+    public var value: Element { owner.value }
 
     /// The drop: one reader fewer.
     public func drop() {
         owner.endRead(reader)
     }
 
-    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
-        public typealias Value = RwLockReadGuard<T>
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == Element {
+        public typealias Value = RwLockReadGuard<Element>
 
-        public static func fmt(_ value: RwLockReadGuard<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: RwLockReadGuard<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Held.fmt(value.value, formatter)
         }
     }
 
-    public enum Display<Held: DisplayWitness>: DisplayWitness where Held.Value == T {
-        public typealias Value = RwLockReadGuard<T>
+    public enum Display<Held: DisplayWitness>: DisplayWitness where Held.Value == Element {
+        public typealias Value = RwLockReadGuard<Element>
 
-        public static func fmt(_ value: RwLockReadGuard<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: RwLockReadGuard<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Held.fmt(value.value, formatter)
         }
     }
 }
 
 /// `sync::RwLockWriteGuard<T>`: the write of an `RwLock`, which its drop gives back.
-public struct RwLockWriteGuard<T> {
-    let owner: RwLock<T>
+public struct RwLockWriteGuard<Element> {
+    let owner: RwLock<Element>
     /// Whether a panic was unwinding when it was given: the guard of Rust's poison flag.
     let panicking: Swift.Bool
 
     /// What it writes, which `Deref` reads.
-    public var value: T { owner.value }
+    public var value: Element { owner.value }
 
     /// The place it writes: `DerefMut`'s `&mut`.
-    public var place: MutRef<T> {
+    public var place: MutRef<Element> {
         let owner = owner
-        return MutRef(get: { owner.value }, set: { owner.value = $0 })
+        return MutRef(get: { owner.value }, set: { element in owner.value = element })
     }
 
     /// The drop: the lock poisoned where a panic began to unwind since it was given, and then no
@@ -240,18 +240,18 @@ public struct RwLockWriteGuard<T> {
         owner.endWrite(self)
     }
 
-    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
-        public typealias Value = RwLockWriteGuard<T>
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == Element {
+        public typealias Value = RwLockWriteGuard<Element>
 
-        public static func fmt(_ value: RwLockWriteGuard<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: RwLockWriteGuard<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Held.fmt(value.value, formatter)
         }
     }
 
-    public enum Display<Held: DisplayWitness>: DisplayWitness where Held.Value == T {
-        public typealias Value = RwLockWriteGuard<T>
+    public enum Display<Held: DisplayWitness>: DisplayWitness where Held.Value == Element {
+        public typealias Value = RwLockWriteGuard<Element>
 
-        public static func fmt(_ value: RwLockWriteGuard<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: RwLockWriteGuard<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Held.fmt(value.value, formatter)
         }
     }
@@ -260,7 +260,7 @@ public struct RwLockWriteGuard<T> {
 extension RwLock {
     /// `mem::replace` of the lock a `&mut` is, and an assignment through one: neither is held, and
     /// each poison flag moves with its value.
-    public func replace(with other: RwLock<T>) -> RwLock<T> {
+    public func replace(with other: RwLock<Subject>) -> RwLock<Subject> {
         let old = RwLock(value)
         old.poison = poison
         value = other.value
@@ -269,7 +269,7 @@ extension RwLock {
     }
 
     /// `mem::swap` of two locks, neither held.
-    public func swap(with other: RwLock<T>) {
+    public func swap(with other: RwLock<Subject>) {
         if self === other { return }
         Swift.swap(&value, &other.value)
         Swift.swap(&poison, &other.poison)

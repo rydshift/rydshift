@@ -8,10 +8,10 @@ extension Poll {
         isReady ? 0 : 1
     }
 
-    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
-        public typealias Value = Poll<T>
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == Element {
+        public typealias Value = Poll<Element>
 
-        public static func fmt(_ value: Poll<T>, _ formatter: Formatter) -> FmtResult {
+        public static func fmt(_ value: Poll<Element>, _ formatter: Formatter) -> FmtResult {
             switch value {
             case .ready(let held):
                 return Formatter.debugTuple(
@@ -23,10 +23,10 @@ extension Poll {
         }
     }
 
-    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
-        public typealias Value = Poll<T>
+    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == Element {
+        public typealias Value = Poll<Element>
 
-        public static func clone(_ value: Poll<T>, at location: Location) -> Poll<T> {
+        public static func clone(_ value: Poll<Element>, at location: Location) -> Poll<Element> {
             switch value {
             case .ready(let held):
                 return .ready(Held.clone(
@@ -36,10 +36,10 @@ extension Poll {
         }
     }
 
-    public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == T {
-        public typealias Value = Poll<T>
+    public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == Element {
+        public typealias Value = Poll<Element>
 
-        public static func copy(_ value: Poll<T>) -> Poll<T> {
+        public static func copy(_ value: Poll<Element>) -> Poll<Element> {
             switch value {
             case .ready(let held): .ready(Held.copy(held))
             case .pending: .pending
@@ -48,11 +48,11 @@ extension Poll {
     }
 
     /// The discriminants equal, and then what both hold.
-    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T {
-        public typealias Value = Poll<T>
+    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == Element {
+        public typealias Value = Poll<Element>
         public typealias Other = Poll<Held.Other>
 
-        public static func eq(_ value: Poll<T>, _ other: Poll<Held.Other>, at location: Location) -> Swift.Bool {
+        public static func eq(_ value: Poll<Element>, _ other: Poll<Held.Other>, at location: Location) -> Swift.Bool {
             guard value.discriminant == other.discriminant else { return false }
             guard case .ready(let held) = value, case .ready(let compared) = other else { return true }
             return Held.eq(held, compared, at: StdLocations.current.library.pollEqReady)
@@ -60,11 +60,11 @@ extension Poll {
     }
 
     /// What both hold where both are `Ready`, and otherwise their discriminants.
-    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == T {
-        public typealias Value = Poll<T>
+    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == Element {
+        public typealias Value = Poll<Element>
         public typealias Other = Poll<Held.Other>
 
-        public static func partialCmp(_ value: Poll<T>, _ other: Poll<Held.Other>, at location: Location) -> Ordering? {
+        public static func partialCmp(_ value: Poll<Element>, _ other: Poll<Held.Other>, at location: Location) -> Ordering? {
             guard case .ready(let held) = value, case .ready(let compared) = other else {
                 return Ordering.of(value.discriminant, other.discriminant)
             }
@@ -73,11 +73,11 @@ extension Poll {
         }
     }
 
-    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == T {
-        public typealias Value = Poll<T>
+    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == Element {
+        public typealias Value = Poll<Element>
         public typealias Comparing = PartialOrd<Held.Comparing>
 
-        public static func cmp(_ value: Poll<T>, _ other: Poll<T>) -> Ordering {
+        public static func cmp(_ value: Poll<Element>, _ other: Poll<Element>) -> Ordering {
             guard case .ready(let held) = value, case .ready(let compared) = other else {
                 return Ordering.of(value.discriminant, other.discriminant)
             }
@@ -86,11 +86,11 @@ extension Poll {
     }
 
     /// The discriminant, then what `Ready` holds.
-    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == T {
-        public typealias Value = Poll<T>
+    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == Element {
+        public typealias Value = Poll<Element>
 
         public static func hash<State, Hashing: HasherWitness>(
-            _ value: Poll<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+            _ value: Poll<Element>, _ state: MutRef<State>, _ hashing: Hashing.Type
         ) where Hashing.Value == State {
             Hashing.writeIsize(state, value.discriminant)
             if case .ready(let held) = value { Held.hash(held, state, hashing) }

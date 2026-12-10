@@ -4,16 +4,16 @@
 extension Slices {
     /// `starts_with`: as long as the needle, and `needle == &slice[..n]`.
     public static func startsWith<Compared: PartialEqWitness>(
-        _ slice: ArraySlice<T>, _ needle: ArraySlice<T>, _ witness: Compared.Type
-    ) -> Swift.Bool where Compared.Value == T, Compared.Other == T {
+        _ slice: ArraySlice<Held>, _ needle: ArraySlice<Held>, _ witness: Compared.Type
+    ) -> Swift.Bool where Compared.Value == Held, Compared.Other == Held {
         guard slice.count >= needle.count else { return false }
         return equal(needle, part(slice, 0..<needle.count), witness)
     }
 
     /// `ends_with`: as long as the needle, and `needle == &slice[m - n..]`.
     public static func endsWith<Compared: PartialEqWitness>(
-        _ slice: ArraySlice<T>, _ needle: ArraySlice<T>, _ witness: Compared.Type
-    ) -> Swift.Bool where Compared.Value == T, Compared.Other == T {
+        _ slice: ArraySlice<Held>, _ needle: ArraySlice<Held>, _ witness: Compared.Type
+    ) -> Swift.Bool where Compared.Value == Held, Compared.Other == Held {
         guard slice.count >= needle.count else { return false }
         return equal(needle, part(slice, (slice.count - needle.count)..<slice.count), witness)
     }
@@ -22,11 +22,11 @@ extension Slices {
     /// shorter than a chunk; otherwise every pair of a chunk of 33 is asked before the next,
     /// each chunk overlapping the last by one element, then those after the last whole chunk.
     public static func isSorted<Compared: PartialOrdWitness>(
-        _ slice: ArraySlice<T>, _ witness: Compared.Type
-    ) -> Swift.Bool where Compared.Value == T, Compared.Other == T {
+        _ slice: ArraySlice<Held>, _ witness: Compared.Type
+    ) -> Swift.Bool where Compared.Value == Held, Compared.Other == Held {
         let chunk = 33
         let elements = Array(slice)
-        let ordered = { (first: T, second: T) -> Swift.Bool in
+        let ordered = { (first: Held, second: Held) -> Swift.Bool in
             Compared.le(first, second, at: StdLocations.current.slices.sliceIsSortedCompare)
         }
         guard elements.count >= chunk else { return sortedFrom(elements, 0, ordered) }
@@ -45,14 +45,14 @@ extension Slices {
 
     /// `is_sorted_by`: `compare` of each pair, from the front, until one is not ordered.
     public static func isSortedBy(
-        _ slice: ArraySlice<T>, _ compare: (T, T) -> Swift.Bool
+        _ slice: ArraySlice<Held>, _ compare: (Held, Held) -> Swift.Bool
     ) -> Swift.Bool {
         sortedFrom(Array(slice), 0, compare)
     }
 
     /// Whether `ordered` holds of each pair of `elements` from `start`, until one does not.
     static func sortedFrom(
-        _ elements: [T], _ start: Swift.Int, _ ordered: (T, T) -> Swift.Bool
+        _ elements: [Held], _ start: Swift.Int, _ ordered: (Held, Held) -> Swift.Bool
     ) -> Swift.Bool {
         var index = start
         while index + 1 < elements.count {
@@ -65,9 +65,9 @@ extension Slices {
 
 extension MutSlice {
     /// `fill` with a value whose clone is a copy: every element the value.
-    public func fill(_ value: T) {
+    public func fill(_ value: Subject) {
         let bounds = start..<(start + count)
-        update { (held: inout [T]) in
+        update { (held: inout [Subject]) in
             for index in bounds { held[index] = value }
         }
     }
@@ -75,8 +75,8 @@ extension MutSlice {
     /// `fill` whose `clone_from` is its default: clone the value for every element but the last,
     /// then move the value into the last. Replaced elements and an unused value are dropped.
     public func fillCloned<Cloning: CloneWitness>(
-        _ value: T, _ cloning: Cloning.Type, _ dropping: ((T) -> Void)? = nil
-    ) where Cloning.Value == T {
+        _ value: Subject, _ cloning: Cloning.Type, _ dropping: ((Subject) -> Void)? = nil
+    ) where Cloning.Value == Subject {
         guard count > 0 else {
             dropping?(value)
             return
@@ -100,14 +100,14 @@ extension MutSlice {
     /// `fill` whose `clone_from` may be overridden: call it in place for every element but the
     /// last, then move the value into the last.
     public func fillFrom<Cloning: CloneWitness>(
-        _ value: T, _ cloning: Cloning.Type, _ dropping: ((T) -> Void)? = nil
-    ) where Cloning.Value == T {
+        _ value: Subject, _ cloning: Cloning.Type, _ dropping: ((Subject) -> Void)? = nil
+    ) where Cloning.Value == Subject {
         guard count > 0 else {
             dropping?(value)
             return
         }
         // A panic before the value moves into the last element drops it; once moved, it does not.
-        lend { (held: inout [T]) in
+        lend { (held: inout [Subject]) in
             do {
                 for position in 0..<(count - 1) {
                     Cloning.cloneFrom(
@@ -127,7 +127,7 @@ extension Slices {
     /// `repeat`: `count` copies of the slice's elements, one after another, in a vector made with
     /// room for them. A count whose elements a `usize` does not count panics at `repeat`'s
     /// `expect`, and one whose bytes pass `isize::MAX` as `with_capacity` does.
-    public static func `repeat`(_ slice: ArraySlice<T>, _ count: Swift.UInt, _ growth: VecGrowth)-> Vec<T>
+    public static func `repeat`(_ slice: ArraySlice<Held>, _ count: Swift.UInt, _ growth: VecGrowth)-> Vec<Held>
     {
         guard count > 0 else { return Vec(growth: growth) }
         let (capacity, overflowed) = Swift.UInt(slice.count).multipliedReportingOverflow(by: count)
@@ -135,7 +135,7 @@ extension Slices {
             Panics.raise(
                 "capacity overflow", at: StdLocations.current.slices.repeatCapacityOverflow)
         }
-        let vector = Vec<T>.withCapacity(capacity, growth)
+        let vector = Vec<Held>.withCapacity(capacity, growth)
         guard capacity > 0 else { return vector }
         for _ in 0..<count { vector.elements.append(contentsOf: slice) }
         return vector

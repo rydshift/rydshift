@@ -2,17 +2,17 @@
 /// `Box<T>`: a value the box alone holds. A move of a box shares the object, which Rust never
 /// reaches again through the place it moved from, so a `&mut` of a box is the box itself, and a
 /// type may hold itself through one, which a Swift value cannot.
-public final class Box<T> {
-    @usableFromInline var storedValue: T
+public final class Box<Subject> {
+    @usableFromInline var storedValue: Subject
     /// Where the box is a view of another's place (`placed`): what makes each of its changes
     /// that box's too, however the change ends. Any other box holds none, and a change of it
     /// costs only the test of this, which a loop of changes makes once (`Placing.swift`).
-    @usableFromInline let placing: Placing<Box<T>>?
+    @usableFromInline let placing: Placing<Box<Subject>>?
     /// Where the box is the source of views (`placed`): what makes each hold its value again as a
     /// change of it ends.
     @usableFromInline var viewers: Viewers? = nil
 
-    @inlinable public var value: T {
+    @inlinable public var value: Subject {
         _read { yield storedValue }
         _modify {
             defer { wrote() }
@@ -21,12 +21,12 @@ public final class Box<T> {
     }
 
     /// `Box::new`.
-    public init(_ value: T) {
+    public init(_ value: Subject) {
         storedValue = value
         placing = nil
     }
 
-    init(_ value: T, placing: Placing<Box<T>>) {
+    init(_ value: Subject, placing: Placing<Box<Subject>>) {
         storedValue = value
         self.placing = placing
     }
@@ -48,7 +48,7 @@ public final class Box<T> {
 
     /// The box as generic code on the other side of a call holds it, around what it holds made
     /// by `each`; a view of another's place crossed back is that box.
-    public func crossed<Other>(_ each: (T) -> Other) -> Box<Other> {
+    public func crossed<Other>(_ each: (Subject) -> Other) -> Box<Other> {
         if let source = placing?.source as? Box<Other> { return source }
         return Box<Other>(each(storedValue))
     }
@@ -56,7 +56,7 @@ public final class Box<T> {
     /// The box as the other side of a call holds it, where both reach it as one place: a view
     /// each of whose changes, made back by `back`, is made this box's too, in place, and which
     /// then holds what this one holds made `toward` again, as `Vec.placed` holds its elements.
-    public func placed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> Box<Other> {
+    public func placed<Other>(_ toward: @escaping (Subject) -> Other, _ back: @escaping (Other) -> Subject) -> Box<Other> {
         if let source = placing?.source as? Box<Other> { return source }
         let writing = Placing(source: self) { [self] (changed: Box<Other>) in
             value = back(changed.storedValue)
@@ -73,14 +73,14 @@ public final class Box<T> {
 
     /// `mem::replace` of the box a `&mut` is, and an assignment through one: it holds
     /// `other`'s value, and what it held is a box of its own.
-    public func replace(with other: Box<T>) -> Box<T> {
+    public func replace(with other: Box<Subject>) -> Box<Subject> {
         let old = Box(value)
         value = other.value
         return old
     }
 
     /// `mem::swap` of two boxes.
-    public func swap(with other: Box<T>) {
+    public func swap(with other: Box<Subject>) {
         if self === other { return }
         Swift.swap(&value, &other.value)
     }
@@ -88,37 +88,37 @@ public final class Box<T> {
 
 // Each impl of the standard library's for a box is its value's, as Rust's forward to it.
 extension Box {
-    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
-        public typealias Value = Box<T>
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == Subject {
+        public typealias Value = Box<Subject>
 
-        public static func fmt(_ value: Box<T>, _ formatter: Formatter) -> FmtResult {
+        public static func fmt(_ value: Box<Subject>, _ formatter: Formatter) -> FmtResult {
             Held.fmt(value.value, formatter)
         }
     }
 
-    public enum Display<Held: DisplayWitness>: DisplayWitness where Held.Value == T {
-        public typealias Value = Box<T>
+    public enum Display<Held: DisplayWitness>: DisplayWitness where Held.Value == Subject {
+        public typealias Value = Box<Subject>
 
-        public static func fmt(_ value: Box<T>, _ formatter: Formatter) -> FmtResult {
+        public static func fmt(_ value: Box<Subject>, _ formatter: Formatter) -> FmtResult {
             Held.fmt(value.value, formatter)
         }
     }
 
     /// `Clone` of a box: a box of its value's clone.
-    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
-        public typealias Value = Box<T>
+    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == Subject {
+        public typealias Value = Box<Subject>
 
-        public static func clone(_ value: Box<T>, at location: Location) -> Box<T> {
+        public static func clone(_ value: Box<Subject>, at location: Location) -> Box<Subject> {
             Box(Held.clone(value.value, at: StdLocations.current.library.boxCloneValue))
         }
     }
 
     /// `Clone` of a boxed slice: `to_vec` of its elements, boxed.
     public enum SliceClone<Element: CloneWitness>: CloneWitness
-    where T == ArraySlice<Element.Value> {
-        public typealias Value = Box<T>
+    where Subject == ArraySlice<Element.Value> {
+        public typealias Value = Box<Subject>
 
-        public static func clone(_ value: Box<T>, at location: Location) -> Box<T> {
+        public static func clone(_ value: Box<Subject>, at location: Location) -> Box<Subject> {
             Box(Vec<Element.Value>.clonedElements(
                 value.value, Element.self, at: StdLocations.current.collections.vecCloneElement)[...])
         }
@@ -127,10 +127,10 @@ extension Box {
     /// `Clone` of a boxed slice whose elements have glue: a clone that panics drops every
     /// element it made before the panic, as `to_vec`'s guard does.
     public enum SliceCloneDropping<Element: CloneWitness, Glue: DropGlue>: CloneWitness
-    where T == ArraySlice<Element.Value>, Glue.Value == Element.Value {
-        public typealias Value = Box<T>
+    where Subject == ArraySlice<Element.Value>, Glue.Value == Element.Value {
+        public typealias Value = Box<Subject>
 
-        public static func clone(_ value: Box<T>, at location: Location) -> Box<T> {
+        public static func clone(_ value: Box<Subject>, at location: Location) -> Box<Subject> {
             Box(Vec<Element.Value>.clonedElements(
                 value.value, Element.self, at: StdLocations.current.collections.vecCloneElement
             ) { (element: Element.Value) in
@@ -140,16 +140,16 @@ extension Box {
     }
 
     /// `Default` of a box: a box of its value's default.
-    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
-        public typealias Value = Box<T>
+    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == Subject {
+        public typealias Value = Box<Subject>
 
-        public static func `default`() -> Box<T> {
+        public static func `default`() -> Box<Subject> {
             Box(Held.default())
         }
     }
 
-    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T {
-        public typealias Value = Box<T>
+    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == Subject {
+        public typealias Value = Box<Subject>
         public typealias Other = Box<Held.Other>
 
         public static func eq(_ value: Value, _ other: Other, at location: Location) -> Swift.Bool {
@@ -161,8 +161,8 @@ extension Box {
         }
     }
 
-    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == T {
-        public typealias Value = Box<T>
+    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == Subject {
+        public typealias Value = Box<Subject>
         public typealias Other = Box<Held.Other>
 
         public static func partialCmp(_ value: Value, _ other: Other, at location: Location) -> Ordering? {
@@ -189,8 +189,8 @@ extension Box {
 
     /// `Ord` of a box: its value's `cmp`, and Rust's `max`, `min` and `clamp` by the box's
     /// comparisons, which are its value's.
-    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == T {
-        public typealias Value = Box<T>
+    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == Subject {
+        public typealias Value = Box<Subject>
         public typealias Comparing = PartialOrd<Held.Comparing>
 
         public static func cmp(_ value: Value, _ other: Value) -> Ordering {
@@ -204,27 +204,27 @@ extension Box {
     /// hands them to the impl of what the box holds, and the other methods Rust's defaults over
     /// them, which drop an item they pass over by `ItemGlue`.
     public enum Iterator<Held: IteratorWitness, ItemGlue: DropGlue>: IteratorImplWitness
-    where Held.Value == T, ItemGlue.Value == Held.Item {
-        public typealias Value = Box<T>
+    where Held.Value == Subject, ItemGlue.Value == Held.Item {
+        public typealias Value = Box<Subject>
         public typealias Item = Held.Item
 
-        static func place(_ boxed: Box<T>) -> MutRef<T> {
-            MutRef(get: { boxed.value }, set: { (written: T) in boxed.value = written })
+        static func place(_ boxed: Box<Subject>) -> MutRef<Subject> {
+            MutRef(get: { boxed.value }, set: { (written: Subject) in boxed.value = written })
         }
 
-        public static func next(_ iterator: MutRef<Box<T>>) -> Held.Item? {
+        public static func next(_ iterator: MutRef<Box<Subject>>) -> Held.Item? {
             Held.next(place(iterator.value))
         }
 
-        public static func sizeHint(_ iterator: Box<T>) -> SizeHint {
+        public static func sizeHint(_ iterator: Box<Subject>) -> SizeHint {
             Held.sizeHint(iterator.value)
         }
 
-        public static func nth(_ iterator: MutRef<Box<T>>, _ index: Swift.UInt) -> Held.Item? {
+        public static func nth(_ iterator: MutRef<Box<Subject>>, _ index: Swift.UInt) -> Held.Item? {
             Held.nth(place(iterator.value), index)
         }
 
-        public static func last(_ iterator: Box<T>) -> Held.Item? {
+        public static func last(_ iterator: Box<Subject>) -> Held.Item? {
             Held.last(iterator.value)
         }
 
@@ -232,7 +232,7 @@ extension Box {
             ItemGlue.drop(item)
         }
 
-        public static func _dropValue(_ iterator: Box<T>) {
+        public static func _dropValue(_ iterator: Box<Subject>) {
             Held._dropValue(iterator.value)
         }
     }
@@ -241,15 +241,15 @@ extension Box {
     /// and `try_rfold` Rust's defaults over them.
     public enum DoubleEndedIterator<Held: DoubleEndedIteratorWitness, ItemGlue: DropGlue>:
         DoubleEndedIteratorWitness
-    where Held.Value == T, ItemGlue.Value == Held.Bound0.Item {
-        public typealias Value = Box<T>
+    where Held.Value == Subject, ItemGlue.Value == Held.Bound0.Item {
+        public typealias Value = Box<Subject>
         public typealias Bound0 = Iterator<Held.Bound0, ItemGlue>
 
-        public static func nextBack(_ iterator: MutRef<Box<T>>) -> Held.Bound0.Item? {
+        public static func nextBack(_ iterator: MutRef<Box<Subject>>) -> Held.Bound0.Item? {
             Held.nextBack(Iterator<Held.Bound0, ItemGlue>.place(iterator.value))
         }
 
-        public static func nthBack(_ iterator: MutRef<Box<T>>, _ index: Swift.UInt) -> Held.Bound0.Item? {
+        public static func nthBack(_ iterator: MutRef<Box<Subject>>, _ index: Swift.UInt) -> Held.Bound0.Item? {
             Held.nthBack(Iterator<Held.Bound0, ItemGlue>.place(iterator.value), index)
         }
     }
@@ -257,11 +257,11 @@ extension Box {
     /// `impl ExactSizeIterator for Box<I>`: `len` is `Held`'s.
     public enum ExactSizeIterator<Held: ExactSizeIteratorWitness, ItemGlue: DropGlue>:
         ExactSizeIteratorWitness
-    where Held.Value == T, ItemGlue.Value == Held.Bound0.Item {
-        public typealias Value = Box<T>
+    where Held.Value == Subject, ItemGlue.Value == Held.Bound0.Item {
+        public typealias Value = Box<Subject>
         public typealias Bound0 = Iterator<Held.Bound0, ItemGlue>
 
-        public static func len(_ iterator: Box<T>) -> Swift.UInt {
+        public static func len(_ iterator: Box<Subject>) -> Swift.UInt {
             Held.len(iterator.value)
         }
     }

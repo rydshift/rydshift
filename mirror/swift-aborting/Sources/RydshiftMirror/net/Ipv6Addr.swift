@@ -132,7 +132,7 @@ public struct Ipv6Addr: Sendable, Hashable, Comparable {
             current.length += 1
             if current.length > longest.length { longest = current }
         }
-        let hex = { (run: ArraySlice<UInt16>) in run.map { Swift.String($0, radix: 16) }.joined(separator: ":") }
+        let hex = { (run: ArraySlice<UInt16>) in run.map { value in Swift.String(value, radix: 16) }.joined(separator: ":") }
         let written = longest.length > 1
             ? hex(parts[..<longest.start]) + "::" + hex(parts[(longest.start + longest.length)...])
             : hex(parts[...])

@@ -89,7 +89,7 @@ extension Process {
     ) -> MutRef<ProcessCommand>
     where Viewed.Value == Items.Item, Viewed.Target == Vec<UInt8>, Glue.Value == Items.Item {
         var iterator = Items.intoIter(items)
-        let place = MutRef(get: { iterator }, set: { iterator = $0 })
+        let place = MutRef(get: { iterator }, set: { value in iterator = value })
         Panics.withCleanup({ () in
             while let item = Items.IntoIterBound0.next(place) {
                 let argument = Panics.withCleanup({ () -> Vec<UInt8> in Viewed.asRef(item) }) {
@@ -120,7 +120,7 @@ extension Process {
         Glue.Value == Items.Item
     {
         var iterator = Items.intoIter(items)
-        let place = MutRef(get: { iterator }, set: { iterator = $0 })
+        let place = MutRef(get: { iterator }, set: { value in iterator = value })
         Panics.withCleanup({ () in
             while let item = Items.IntoIterBound0.next(place) {
                 let viewed = Panics.withCleanup({ () -> (Vec<UInt8>, Vec<UInt8>) in

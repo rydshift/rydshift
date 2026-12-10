@@ -1,25 +1,25 @@
 extension Integer {
     /// `LowerExp` of an integer: its digits as a coefficient below ten and a power of ten.
     public enum LowerExp: LowerExpWitness {
-        public typealias Value = T
+        public typealias Value = Number
 
-        public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: Number, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try exponent(value, formatter, 0x65)
         }
     }
 
     /// `UpperExp` of an integer: as `LowerExp`, with a capital `E`.
     public enum UpperExp: UpperExpWitness {
-        public typealias Value = T
+        public typealias Value = Number
 
-        public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: Number, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try exponent(value, formatter, 0x45)
         }
     }
 
     /// Rust's `exp_u64` and `exp_u128` (`core::fmt::num`): trailing zeros dropped without a
     /// precision, and a precision met by zeros or by rounding half to even.
-    static func exponent(_ value: T, _ formatter: Formatter, _ letter: UInt8) throws(Panic)
+    static func exponent(_ value: Number, _ formatter: Formatter, _ letter: UInt8) throws(Panic)
         -> FmtResult
     {
         let magnitude = value.magnitude
@@ -38,12 +38,12 @@ extension Integer {
         case .some(let precision):
             // Fewer digits than the value has: `fraction - precision` of them go, rounded half
             // to even, and a carry to ten moves the point.
-            var scale: T.Magnitude = 1
+            var scale: Number.Magnitude = 1
             for _ in 0..<(fraction - precision) { scale *= 10 }
             let floor = coefficient / scale
             let over = coefficient % scale
             let half = scale / 2
-            let roundUp: T.Magnitude = over < half ? 0 : over > half ? 1 : floor & 1
+            let roundUp: Number.Magnitude = over < half ? 0 : over > half ? 1 : floor & 1
             coefficient = floor + roundUp
             fraction = precision
             if roundUp != 0 && decimalLog(coefficient) > fraction {
@@ -70,7 +70,7 @@ extension Integer {
     }
 
     /// `checked_ilog10().unwrap_or(0)`: how many digits after the first `value` has.
-    static func decimalLog(_ value: T.Magnitude) -> Int {
+    static func decimalLog(_ value: Number.Magnitude) -> Int {
         var remaining = value
         var log = 0
         while remaining >= 10 {

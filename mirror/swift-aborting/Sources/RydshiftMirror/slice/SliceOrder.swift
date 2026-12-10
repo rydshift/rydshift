@@ -48,8 +48,8 @@ enum SliceOrder {
 extension Slices {
     /// `PartialOrd` of slices, whose every comparison is the slices' own: `lt` and `le` of the
     /// elements' `__chaining_less`, `gt` and `ge` of their `__chaining_greater`.
-    public enum PartialOrd<Element: PartialOrdWitness>: PartialOrdWitness where Element.Value == T {
-        public typealias Value = ArraySlice<T>
+    public enum PartialOrd<Element: PartialOrdWitness>: PartialOrdWitness where Element.Value == Held {
+        public typealias Value = ArraySlice<Held>
         public typealias Other = ArraySlice<Element.Other>
 
         public static func partialCmp(_ value: Value, _ other: Other, at location: Location) -> Ordering? {
@@ -81,8 +81,8 @@ extension Slices {
         }
     }
 
-    public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == T {
-        public typealias Value = ArraySlice<T>
+    public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == Held {
+        public typealias Value = ArraySlice<Held>
         public typealias Comparing = PartialOrd<Element.Comparing>
 
         public static func cmp(_ value: Value, _ other: Value) -> Ordering {
@@ -94,8 +94,8 @@ extension Slices {
 extension Vec {
     /// `PartialOrd` of vectors: only `partial_cmp`, the slices', and every other comparison
     /// Rust's default of it.
-    public enum PartialOrd<Element: PartialOrdWitness>: PartialOrdWitness where Element.Value == T {
-        public typealias Value = Vec<T>
+    public enum PartialOrd<Element: PartialOrdWitness>: PartialOrdWitness where Element.Value == Held {
+        public typealias Value = Vec<Held>
         public typealias Other = Vec<Element.Other>
 
         public static func partialCmp(_ value: Value, _ other: Other, at location: Location) -> Ordering? {
@@ -103,8 +103,8 @@ extension Vec {
         }
     }
 
-    public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == T {
-        public typealias Value = Vec<T>
+    public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == Held {
+        public typealias Value = Vec<Held>
         public typealias Comparing = PartialOrd<Element.Comparing>
 
         public static func cmp(_ value: Value, _ other: Value) -> Ordering {

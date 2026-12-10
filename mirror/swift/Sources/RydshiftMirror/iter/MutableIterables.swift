@@ -3,10 +3,10 @@
 
 extension Vec {
     public enum IntoIteratorMut: IntoIteratorWitness {
-        public typealias Value = Vec<T>
-        public typealias Item = MutRef<T>
-        public typealias IntoIter = Elements<MutRef<T>>
-        public typealias IntoIterBound0 = IteratingAs<MutRef<T>, Elements<MutRef<T>>>
+        public typealias Value = Vec<Held>
+        public typealias Item = MutRef<Held>
+        public typealias IntoIter = Elements<MutRef<Held>>
+        public typealias IntoIterBound0 = IteratingAs<MutRef<Held>, Elements<MutRef<Held>>>
         public static func intoIter(_ value: Value) throws(Panic) -> IntoIter {
             Elements(value.places(), .coercible)
         }
@@ -16,10 +16,10 @@ extension Vec {
 
 extension Arrays {
     public enum IntoIteratorMut: IntoIteratorWitness {
-        public typealias Value = MutRef<[T]>
-        public typealias Item = MutRef<T>
-        public typealias IntoIter = Elements<MutRef<T>>
-        public typealias IntoIterBound0 = IteratingAs<MutRef<T>, Elements<MutRef<T>>>
+        public typealias Value = MutRef<[Held]>
+        public typealias Item = MutRef<Held>
+        public typealias IntoIter = Elements<MutRef<Held>>
+        public typealias IntoIterBound0 = IteratingAs<MutRef<Held>, Elements<MutRef<Held>>>
         public static func intoIter(_ value: Value) throws(Panic) -> IntoIter {
             Elements(MutSlice(array: value).places(), .coercible)
         }
@@ -29,10 +29,10 @@ extension Arrays {
 
 extension Slices {
     public enum IntoIteratorMut: IntoIteratorWitness {
-        public typealias Value = MutSlice<T>
-        public typealias Item = MutRef<T>
-        public typealias IntoIter = Elements<MutRef<T>>
-        public typealias IntoIterBound0 = IteratingAs<MutRef<T>, Elements<MutRef<T>>>
+        public typealias Value = MutSlice<Held>
+        public typealias Item = MutRef<Held>
+        public typealias IntoIter = Elements<MutRef<Held>>
+        public typealias IntoIterBound0 = IteratingAs<MutRef<Held>, Elements<MutRef<Held>>>
         public static func intoIter(_ value: Value) throws(Panic) -> IntoIter {
             Elements(value.places(), .coercible)
         }
@@ -42,10 +42,10 @@ extension Slices {
 
 extension VecDeque {
     public enum IntoIteratorMut: IntoIteratorWitness {
-        public typealias Value = VecDeque<T>
-        public typealias Item = MutRef<T>
-        public typealias IntoIter = Elements<MutRef<T>>
-        public typealias IntoIterBound0 = IteratingAs<MutRef<T>, Elements<MutRef<T>>>
+        public typealias Value = VecDeque<Held>
+        public typealias Item = MutRef<Held>
+        public typealias IntoIter = Elements<MutRef<Held>>
+        public typealias IntoIterBound0 = IteratingAs<MutRef<Held>, Elements<MutRef<Held>>>
         public static func intoIter(_ value: Value) throws(Panic) -> IntoIter { value.iterMut() }
         public static func _dropValue(_ iterable: Value) throws(Panic) {}
     }
@@ -53,8 +53,8 @@ extension VecDeque {
 
 extension BTreeMap {
     public enum IntoIteratorMut: IntoIteratorWitness {
-        public typealias Value = BTreeMap<K, V>
-        public typealias Item = (K, MutRef<V>)
+        public typealias Value = BTreeMap<MapKey, Payload>
+        public typealias Item = (MapKey, MutRef<Payload>)
         public typealias IntoIter = Listed<Item>
         public typealias IntoIterBound0 = IteratingAs<Item, Listed<Item>>
         public static func intoIter(_ value: Value) throws(Panic) -> IntoIter { value.iterMut() }
@@ -64,8 +64,8 @@ extension BTreeMap {
 
 extension HashMap {
     public enum IntoIteratorMut: IntoIteratorWitness {
-        public typealias Value = HashMap<K, V, S>
-        public typealias Item = (K, MutRef<V>)
+        public typealias Value = HashMap<MapKey, Payload, Hasher>
+        public typealias Item = (MapKey, MutRef<Payload>)
         public typealias IntoIter = Listed<Item>
         public typealias IntoIterBound0 = IteratingAs<Item, Listed<Item>>
         public static func intoIter(_ value: Value) throws(Panic) -> IntoIter { value.iterMut() }
@@ -75,20 +75,20 @@ extension HashMap {
 
 extension Option {
     public enum IntoIteratorMut: IntoIteratorWitness {
-        public typealias Value = MutRef<T?>
-        public typealias Item = MutRef<T>
-        public typealias IntoIter = Elements<MutRef<T>>
-        public typealias IntoIterBound0 = IteratingAs<MutRef<T>, Elements<MutRef<T>>>
+        public typealias Value = MutRef<Subject?>
+        public typealias Item = MutRef<Subject>
+        public typealias IntoIter = Elements<MutRef<Subject>>
+        public typealias IntoIterBound0 = IteratingAs<MutRef<Subject>, Elements<MutRef<Subject>>>
         public static func intoIter(_ value: Value) throws(Panic) -> IntoIter {
             guard value.value != nil else { return Elements([], .coercible) }
-            let held = MutRef<T>(
+            let held = MutRef<Subject>(
                 get: {
                     guard case .some(let current) = value.value else {
                         fatalError("rydshift: invalidated Option mutable iterator reference")
                     }
                     return current
                 },
-                set: { value.value = $0 })
+                set: { element in value.value = element })
             return Elements([held], .coercible)
         }
         public static func _dropValue(_ iterable: Value) throws(Panic) {}
@@ -97,11 +97,11 @@ extension Option {
 
 extension RustResult {
     public enum IntoIterator<HeldGlue: DropGlue, FailureGlue: DropGlue>: IntoIteratorWitness
-    where HeldGlue.Value == T, FailureGlue.Value == E {
-        public typealias Value = RustResult<T, E>
-        public typealias Item = T
-        public typealias IntoIter = Elements<T>
-        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
+    where HeldGlue.Value == Element, FailureGlue.Value == FailureType {
+        public typealias Value = RustResult<Element, FailureType>
+        public typealias Item = Element
+        public typealias IntoIter = Elements<Element>
+        public typealias IntoIterBound0 = IteratingAs<Element, Elements<Element>>
         public static func intoIter(_ value: Value) throws(Panic) -> IntoIter {
             switch value {
             case .ok(let held): return Elements(optional: held).dropping(HeldGlue.drop)
@@ -119,10 +119,10 @@ extension RustResult {
     }
 
     public enum IntoIteratorShared: IntoIteratorWitness {
-        public typealias Value = RustResult<T, E>
-        public typealias Item = T
-        public typealias IntoIter = Elements<T>
-        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
+        public typealias Value = RustResult<Element, FailureType>
+        public typealias Item = Element
+        public typealias IntoIter = Elements<Element>
+        public typealias IntoIterBound0 = IteratingAs<Element, Elements<Element>>
         public static func intoIter(_ value: Value) throws(Panic) -> IntoIter {
             switch value {
             case .ok(let held): Elements(optional: held)
@@ -133,15 +133,15 @@ extension RustResult {
     }
 
     public enum IntoIteratorMut: IntoIteratorWitness {
-        public typealias Value = MutRef<RustResult<T, E>>
-        public typealias Item = MutRef<T>
-        public typealias IntoIter = Elements<MutRef<T>>
-        public typealias IntoIterBound0 = IteratingAs<MutRef<T>, Elements<MutRef<T>>>
+        public typealias Value = MutRef<RustResult<Element, FailureType>>
+        public typealias Item = MutRef<Element>
+        public typealias IntoIter = Elements<MutRef<Element>>
+        public typealias IntoIterBound0 = IteratingAs<MutRef<Element>, Elements<MutRef<Element>>>
         public static func intoIter(_ value: Value) throws(Panic) -> IntoIter {
             guard value.value.isOk else { return Elements([], .coercible) }
-            let held = MutRef<T>(
+            let held = MutRef<Element>(
                 get: { value.value.okValue },
-                set: { (written: T) in value.value = .ok(written) })
+                set: { (written: Element) in value.value = .ok(written) })
             return Elements([held], .coercible)
         }
         public static func _dropValue(_ iterable: Value) throws(Panic) {}
@@ -150,7 +150,7 @@ extension RustResult {
 
 extension Box {
     public enum SliceIntoIterator<Element, Glue: DropGlue>: IntoIteratorWitness
-    where T == ArraySlice<Element>, Glue.Value == Element {
+    where Subject == ArraySlice<Element>, Glue.Value == Element {
         public typealias Value = Box<ArraySlice<Element>>
         public typealias Item = Element
         public typealias IntoIter = Elements<Element>
@@ -166,7 +166,7 @@ extension Box {
         }
     }
 
-    public enum SliceIntoIteratorShared<Element>: IntoIteratorWitness where T == ArraySlice<Element> {
+    public enum SliceIntoIteratorShared<Element>: IntoIteratorWitness where Subject == ArraySlice<Element> {
         public typealias Value = Box<ArraySlice<Element>>
         public typealias Item = Element
         public typealias IntoIter = Elements<Element>
@@ -177,7 +177,7 @@ extension Box {
         public static func _dropValue(_ iterable: Value) throws(Panic) {}
     }
 
-    public enum SliceIntoIteratorMut<Element>: IntoIteratorWitness where T == ArraySlice<Element> {
+    public enum SliceIntoIteratorMut<Element>: IntoIteratorWitness where Subject == ArraySlice<Element> {
         public typealias Value = Box<ArraySlice<Element>>
         public typealias Item = MutRef<Element>
         public typealias IntoIter = Elements<MutRef<Element>>

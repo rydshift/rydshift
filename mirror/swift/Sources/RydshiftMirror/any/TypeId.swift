@@ -187,18 +187,18 @@ public struct DynAny: DynamicLayout {
 
     /// `downcast_ref::<T>`, and `downcast_mut` of a `T` that changes in place: a borrow of the
     /// value is the value.
-    public func downcastRef<T>(_ identity: TypeId, _ held: T.Type) -> T? {
+    public func downcastRef<Element>(_ identity: TypeId, _ held: Element.Type) -> Element? {
         holds(identity) ? DynAny.held(read(), held) : nil
     }
 
     /// `downcast_mut::<T>`: the place the object was made of.
-    public func downcastMut<T>(_ identity: TypeId, _ held: T.Type) -> MutRef<T>? {
+    public func downcastMut<Element>(_ identity: TypeId, _ held: Element.Type) -> MutRef<Element>? {
         guard holds(identity) else { return nil }
         guard let write else {
             fatalError("rydshift: a `dyn Any` lent mutably that was made of no place")
         }
         let read = self.read
-        return MutRef(get: { DynAny.held(read(), held) }, set: { (written: T) in write(written) })
+        return MutRef(get: { DynAny.held(read(), held) }, set: { (written: Element) in write(written) })
     }
 
     /// Drops the value it was made of, where it owns it.
@@ -207,8 +207,8 @@ public struct DynAny: DynamicLayout {
     }
 
     /// `value` as the type its identity names, which it is.
-    static func held<T>(_ value: Any, _ held: T.Type) -> T {
-        guard let typed = value as? T else {
+    static func held<Element>(_ value: Any, _ held: Element.Type) -> Element {
+        guard let typed = value as? Element else {
             fatalError("rydshift: a `dyn Any` whose value is not of the type its identity names")
         }
         return typed
@@ -240,7 +240,7 @@ extension DynAny {
     }
 }
 
-extension Box where T == DynAny {
+extension Box where Subject == DynAny {
     /// `Box::<dyn Any>::downcast::<Held>`: a box of the value where it is a `Held`, which the
     /// object no longer drops, or the box itself.
     public func downcast<Held>(_ identity: TypeId, _ held: Held.Type) -> RustResult<Box<Held>, Box<DynAny>> {

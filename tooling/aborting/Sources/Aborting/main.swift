@@ -108,7 +108,7 @@ func scopedFilesFor(module: String, from files: Set<String>) -> Set<String> {
     for file in files {
         if file.hasPrefix(prefix) {
             matched.insert(String(file.dropFirst(prefix.count)))
-        } else if !Module.all.contains(where: { file.hasPrefix("\($0.name)/") }) {
+        } else if !Module.all.contains(where: { value in file.hasPrefix("\(value.name)/") }) {
             matched.insert(file)
         }
     }
@@ -172,13 +172,18 @@ func write(
     for file in files {
         let existingPath = target.appending(path: file)
         if let scopedFiles, !scopedFiles.contains(file),
-            FileManager.default.fileExists(atPath: existingPath.path),
-            let existing = try? String(contentsOf: existingPath, encoding: .utf8),
-            let stripped = stripHeader(existing)
+            FileManager.default.fileExists(atPath: existingPath.path)
         {
-            try store(stripped, sources, file)
-            seededCount += 1
-            continue
+            do {
+                let existing = try String(contentsOf: existingPath, encoding: .utf8)
+                if let stripped = stripHeader(existing) {
+                    try store(stripped, sources, file)
+                    seededCount += 1
+                    continue
+                }
+            } catch {
+                print("aborting: \(existingPath.path) could not be read (\(error)); rewriting it")
+            }
         }
         let text = try String(contentsOf: source.appending(path: file), encoding: .utf8)
         let tree = Parser.parse(source: text)
@@ -316,12 +321,12 @@ func writeTests(root: URL, scopedFiles: Set<String>?) throws {
         }
         for file in files {
             let existingURL = target.appending(path: file)
-            if !scopedFiles.contains(file),
-                FileManager.default.fileExists(atPath: existingURL.path),
-                let existing = try? String(contentsOf: existingURL, encoding: .utf8),
-                existing.hasPrefix(header)
-            {
-                continue
+            if !scopedFiles.contains(file), FileManager.default.fileExists(atPath: existingURL.path) {
+                do {
+                    if try String(contentsOf: existingURL, encoding: .utf8).hasPrefix(header) { continue }
+                } catch {
+                    print("aborting: \(existingURL.path) could not be read (\(error)); rewriting it")
+                }
             }
             if let tree = trees[file] {
                 let kept = ObservingRemover(observing).rewrite(tree)
@@ -376,7 +381,7 @@ func settle(_ label: String, paths: [String], checked: () throws -> Set<Diagnost
     let pathSet = Set(paths)
     for round in 1...rounds {
         let reported = try checked()
-        let diagnostics = reported.sorted { $0.described < $1.described }
+        let diagnostics = reported.sorted { value, other in value.described < other.described }
         if diagnostics.isEmpty {
             print("aborting: \(label) settled in \(round) rounds")
             return

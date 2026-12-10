@@ -1,10 +1,10 @@
 /// The standard library's impls for `Option<T>`, which Swift holds as `T?`.
-public enum Option<T> {
+public enum Option<Subject> {
     /// `None`, or `Some` and its payload's `Debug`, as a tuple struct.
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = T?
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Subject {
+        public typealias Value = Subject?
 
-        public static func fmt(_ value: T?, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: Subject?, _ formatter: Formatter) throws(Panic) -> FmtResult {
             guard let payload = value else { return try formatter.written("None") }
             return try Formatter.debugTuple(
                 formatter, Str("Some"),
@@ -12,10 +12,10 @@ public enum Option<T> {
         }
     }
 
-    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
-        public typealias Value = T?
+    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == Subject {
+        public typealias Value = Subject?
 
-        public static func clone(_ value: T?, at location: Location) throws(Panic) -> T? {
+        public static func clone(_ value: Subject?, at location: Location) throws(Panic) -> Subject? {
             guard let payload = value else { return nil }
             return try Element.clone(
                 payload, at: StdLocations.current.library.optionCloneValue)
@@ -24,26 +24,26 @@ public enum Option<T> {
 
     /// `None`.
     public enum Default: DefaultWitness {
-        public typealias Value = T?
+        public typealias Value = Subject?
 
-        public static func `default`() throws(Panic) -> T? { nil }
+        public static func `default`() throws(Panic) -> Subject? { nil }
     }
 
-    public enum Copy<Element: CopyWitness>: CopyWitness where Element.Value == T {
-        public typealias Value = T?
+    public enum Copy<Element: CopyWitness>: CopyWitness where Element.Value == Subject {
+        public typealias Value = Subject?
 
-        public static func copy(_ value: T?) -> T? {
+        public static func copy(_ value: Subject?) -> Subject? {
             guard let held = value else { return nil }
             return Element.copy(held)
         }
     }
 
     /// Equal where both are `None`, or both `Some` of equal payloads.
-    public enum PartialEq<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {
-        public typealias Value = T?
+    public enum PartialEq<Element: PartialEqWitness>: PartialEqWitness where Element.Value == Subject {
+        public typealias Value = Subject?
         public typealias Other = Element.Other?
 
-        public static func eq(_ value: T?, _ other: Element.Other?, at location: Location) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: Subject?, _ other: Element.Other?, at location: Location) throws(Panic) -> Swift.Bool {
             switch (value, other) {
             case (let left?, let right?):
                 return try Element.eq(
@@ -55,11 +55,11 @@ public enum Option<T> {
     }
 
     /// `None` before every `Some`, which compare by their payloads.
-    public enum PartialOrd<Element: PartialOrdWitness>: PartialOrdWitness where Element.Value == T {
-        public typealias Value = T?
+    public enum PartialOrd<Element: PartialOrdWitness>: PartialOrdWitness where Element.Value == Subject {
+        public typealias Value = Subject?
         public typealias Other = Element.Other?
 
-        public static func partialCmp(_ value: T?, _ other: Element.Other?, at location: Location) throws(Panic)
+        public static func partialCmp(_ value: Subject?, _ other: Element.Other?, at location: Location) throws(Panic)
             -> Ordering?
         {
             switch (value, other) {
@@ -73,11 +73,11 @@ public enum Option<T> {
         }
     }
 
-    public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == T {
-        public typealias Value = T?
-        public typealias Comparing = Option<T>.PartialOrd<Element.Comparing>
+    public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == Subject {
+        public typealias Value = Subject?
+        public typealias Comparing = Option<Subject>.PartialOrd<Element.Comparing>
 
-        public static func cmp(_ value: T?, _ other: T?) throws(Panic) -> Ordering {
+        public static func cmp(_ value: Subject?, _ other: Subject?) throws(Panic) -> Ordering {
             switch (value, other) {
             case (let left?, let right?): return try Element.cmp(left, right)
             case (_?, nil): return .Greater

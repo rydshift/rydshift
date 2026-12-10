@@ -1,5 +1,5 @@
 /// The methods of `u8` that read a byte as ASCII, as the standard library classifies it.
-extension Integer where T == UInt8 {
+extension Integer where Number == UInt8 {
     @inlinable
     public static func isAscii(_ byte: UInt8) -> Swift.Bool { byte < 0x80 }
 

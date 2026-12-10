@@ -2,24 +2,24 @@
 /// `start..`, its own iterator: each item the start, which then steps on by `Step::forward`, so
 /// the step past the type's last value panics, or for an integer wraps where the program does
 /// not check overflow.
-public final class RustRangeFrom<T: RustStep>: Iter<T> {
-    public var start: T
+public final class RustRangeFrom<Subject: RustStep>: Iter<Subject> {
+    public var start: Subject
     let checks: OverflowChecks
 
-    public init(_ start: T, _ checks: OverflowChecks) {
+    public init(_ start: Subject, _ checks: OverflowChecks) {
         self.start = start
         self.checks = checks
     }
 
-    override func nextImpl() -> T? {
-        let after = T.forward(start, 1, checks)
+    override func nextImpl() -> Subject? {
+        let after = Subject.forward(start, 1, checks)
         defer { start = after }
         return start
     }
 
-    override func nthImpl(_ index: Swift.UInt) -> T? {
-        let reached = T.forward(start, index, checks)
-        start = T.forward(reached, 1, checks)
+    override func nthImpl(_ index: Swift.UInt) -> Subject? {
+        let reached = Subject.forward(start, index, checks)
+        start = Subject.forward(reached, 1, checks)
         return reached
     }
 
@@ -27,23 +27,23 @@ public final class RustRangeFrom<T: RustStep>: Iter<T> {
 
     override var trustedLenImpl: Swift.Bool { true }
 
-    public func contains(_ value: T) -> Swift.Bool {
+    public func contains(_ value: Subject) -> Swift.Bool {
         start <= value
     }
 
     /// `RangeFrom` derives `Clone`: where it is, stepped on as the program checks overflow.
     public enum Clone: CloneWitness {
-        public typealias Value = RustRangeFrom<T>
+        public typealias Value = RustRangeFrom<Subject>
 
-        public static func clone(_ value: RustRangeFrom<T>, at location: Location) -> RustRangeFrom<T> {
+        public static func clone(_ value: RustRangeFrom<Subject>, at location: Location) -> RustRangeFrom<Subject> {
             RustRangeFrom(value.start, value.checks)
         }
     }
 
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = RustRangeFrom<T>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Subject {
+        public typealias Value = RustRangeFrom<Subject>
 
-        public static func fmt(_ value: RustRangeFrom<T>, _ formatter: Formatter) -> FmtResult {
+        public static func fmt(_ value: RustRangeFrom<Subject>, _ formatter: Formatter) -> FmtResult {
             if case .err(let error) = Element.fmt(value.start, formatter) { return .err(error) }
             return formatter.written(Array("..".utf8))
         }
@@ -51,19 +51,19 @@ public final class RustRangeFrom<T: RustStep>: Iter<T> {
 
     /// The derived `PartialEq`: the starts.
     public enum PartialEq: PartialEqWitness {
-        public typealias Value = RustRangeFrom<T>
-        public typealias Other = RustRangeFrom<T>
+        public typealias Value = RustRangeFrom<Subject>
+        public typealias Other = RustRangeFrom<Subject>
 
-        public static func eq(_ value: RustRangeFrom<T>, _ other: RustRangeFrom<T>, at location: Location) -> Swift.Bool {
+        public static func eq(_ value: RustRangeFrom<Subject>, _ other: RustRangeFrom<Subject>, at location: Location) -> Swift.Bool {
             value.start == other.start
         }
     }
 
-    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == T {
-        public typealias Value = RustRangeFrom<T>
+    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == Subject {
+        public typealias Value = RustRangeFrom<Subject>
 
         public static func hash<State, Hashing: HasherWitness>(
-            _ value: RustRangeFrom<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+            _ value: RustRangeFrom<Subject>, _ state: MutRef<State>, _ hashing: Hashing.Type
         ) where Hashing.Value == State {
             Held.hash(value.start, state, hashing)
         }

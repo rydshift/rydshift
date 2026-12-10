@@ -5,10 +5,10 @@
 extension Slices {
     /// `[V]::join(&T)` where `V: Borrow<[T]>`.
     public static func joinBorrowed<Element, Borrowing: BorrowWitness, Cloned: CloneWitness>(
-        _ parts: ArraySlice<T>, _ separator: Element, _ borrowing: Borrowing.Type,
+        _ parts: ArraySlice<Held>, _ separator: Element, _ borrowing: Borrowing.Type,
         _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where Borrowing.Value == T,
+    ) throws(Panic) -> Vec<Element> where Borrowing.Value == Held,
         Borrowing.Borrowed == ArraySlice<Element>, Cloned.Value == Element
     {
         var borrowed: [ArraySlice<Element>] = []
@@ -22,10 +22,10 @@ extension Slices {
     public static func joinBorrowedSlice<
         Element, Borrowing: BorrowWitness, Cloned: CloneWitness
     >(
-        _ parts: ArraySlice<T>, _ separator: ArraySlice<Element>, _ borrowing: Borrowing.Type,
+        _ parts: ArraySlice<Held>, _ separator: ArraySlice<Element>, _ borrowing: Borrowing.Type,
         _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where Borrowing.Value == T,
+    ) throws(Panic) -> Vec<Element> where Borrowing.Value == Held,
         Borrowing.Borrowed == ArraySlice<Element>, Cloned.Value == Element
     {
         var borrowed: [ArraySlice<Element>] = []
@@ -39,7 +39,7 @@ extension Slices {
     public static func join<Element, Cloned: CloneWitness>(
         _ parts: ArraySlice<Vec<Element>>, _ separator: Element, _ witness: Cloned.Type,
         _ growth: VecGrowth, _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where T == Vec<Element>, Cloned.Value == Element {
+    ) throws(Panic) -> Vec<Element> where Held == Vec<Element>, Cloned.Value == Element {
         try joined(
             parts.map { (part: Vec<Element>) in part.elements[...] }, [separator], witness, growth,
             dropping, at: StdLocations.current.slices.sliceJoinSeparatorClone)
@@ -49,7 +49,7 @@ extension Slices {
     public static func join<Element, Cloned: CloneWitness>(
         _ parts: ArraySlice<ArraySlice<Element>>, _ separator: Element, _ witness: Cloned.Type,
         _ growth: VecGrowth, _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where T == ArraySlice<Element>, Cloned.Value == Element {
+    ) throws(Panic) -> Vec<Element> where Held == ArraySlice<Element>, Cloned.Value == Element {
         try joined(
             Array(parts), [separator], witness, growth,
             dropping, at: StdLocations.current.slices.sliceJoinSeparatorClone)
@@ -59,7 +59,7 @@ extension Slices {
     public static func join<Element, Cloned: CloneWitness>(
         _ parts: ArraySlice<[Element]>, _ separator: Element, _ witness: Cloned.Type,
         _ growth: VecGrowth, _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where T == [Element], Cloned.Value == Element {
+    ) throws(Panic) -> Vec<Element> where Held == [Element], Cloned.Value == Element {
         try joined(
             parts.map { (part: [Element]) in part[...] }, [separator], witness, growth,
             dropping, at: StdLocations.current.slices.sliceJoinSeparatorClone)
@@ -69,7 +69,7 @@ extension Slices {
     public static func joinSlice<Element, Cloned: CloneWitness>(
         _ parts: ArraySlice<Vec<Element>>, _ separator: ArraySlice<Element>, _ witness: Cloned.Type,
         _ growth: VecGrowth, _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where T == Vec<Element>, Cloned.Value == Element {
+    ) throws(Panic) -> Vec<Element> where Held == Vec<Element>, Cloned.Value == Element {
         try joined(
             parts.map { (part: Vec<Element>) in part.elements[...] }, separator, witness, growth,
             dropping, at: StdLocations.current.slices.sliceExtendFromSliceClone)
@@ -80,7 +80,7 @@ extension Slices {
         _ parts: ArraySlice<[Element]>, _ separator: ArraySlice<Element>,
         _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where T == [Element], Cloned.Value == Element {
+    ) throws(Panic) -> Vec<Element> where Held == [Element], Cloned.Value == Element {
         try joined(
             parts.map { (part: [Element]) in part[...] }, separator, witness, growth,
             dropping, at: StdLocations.current.slices.sliceExtendFromSliceClone)
@@ -91,7 +91,7 @@ extension Slices {
         _ parts: ArraySlice<ArraySlice<Element>>, _ separator: ArraySlice<Element>,
         _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where T == ArraySlice<Element>, Cloned.Value == Element {
+    ) throws(Panic) -> Vec<Element> where Held == ArraySlice<Element>, Cloned.Value == Element {
         try joined(
             Array(parts), separator, witness, growth,
             dropping, at: StdLocations.current.slices.sliceExtendFromSliceClone)
@@ -145,9 +145,9 @@ extension Slices {
     public static func concatBorrowed<
         Element, Borrowing: BorrowWitness, Cloned: CloneWitness
     >(
-        _ parts: ArraySlice<T>, _ borrowing: Borrowing.Type, _ witness: Cloned.Type,
+        _ parts: ArraySlice<Held>, _ borrowing: Borrowing.Type, _ witness: Cloned.Type,
         _ growth: VecGrowth, _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where Borrowing.Value == T,
+    ) throws(Panic) -> Vec<Element> where Borrowing.Value == Held,
         Borrowing.Borrowed == ArraySlice<Element>, Cloned.Value == Element
     {
         var elements: [Element] = []
@@ -159,7 +159,7 @@ extension Slices {
     public static func concat<Element, Cloned: CloneWitness>(
         _ parts: ArraySlice<Vec<Element>>, _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where T == Vec<Element>, Cloned.Value == Element {
+    ) throws(Panic) -> Vec<Element> where Held == Vec<Element>, Cloned.Value == Element {
         try cloned(
             parts.flatMap { (part: Vec<Element>) in part.elements }, witness, growth, dropping)
     }
@@ -168,7 +168,7 @@ extension Slices {
     public static func concat<Element, Cloned: CloneWitness>(
         _ parts: ArraySlice<[Element]>, _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where T == [Element], Cloned.Value == Element {
+    ) throws(Panic) -> Vec<Element> where Held == [Element], Cloned.Value == Element {
         try cloned(parts.flatMap { (part: [Element]) in part }, witness, growth, dropping)
     }
 
@@ -176,7 +176,7 @@ extension Slices {
     public static func concat<Element, Cloned: CloneWitness>(
         _ parts: ArraySlice<ArraySlice<Element>>, _ witness: Cloned.Type, _ growth: VecGrowth,
         _ dropping: ((Element) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> Vec<Element> where T == ArraySlice<Element>, Cloned.Value == Element {
+    ) throws(Panic) -> Vec<Element> where Held == ArraySlice<Element>, Cloned.Value == Element {
         try cloned(
             parts.flatMap { (part: ArraySlice<Element>) in part }, witness, growth, dropping)
     }

@@ -99,7 +99,7 @@ extension IoBufReadWitness {
                 return .err(error)
             }
             let found = available.firstIndex(of: byte)
-            let used = found.map { $0 - available.startIndex + 1 } ?? available.count
+            let used = found.map { value in value - available.startIndex + 1 } ?? available.count
             try buf.reserve(Swift.UInt(used))
             buf.elements.append(contentsOf: available.prefix(used))
             try consume(reader, Swift.UInt(used))
@@ -121,7 +121,7 @@ extension IoBufReadWitness {
                 return .err(error)
             }
             let found = available.firstIndex(of: byte)
-            let used = found.map { $0 - available.startIndex + 1 } ?? available.count
+            let used = found.map { value in value - available.startIndex + 1 } ?? available.count
             try consume(reader, Swift.UInt(used))
             read += Swift.UInt(used)
             if found != nil || used == 0 { return .ok(read) }
@@ -286,7 +286,7 @@ public enum IoReads {
         let startLen = buf.elements.count
         let startCap = buf.capacity
         var maxReadSize =
-            sizeHint.map { (($0 + 1024 + defaultBufSize - 1) / defaultBufSize) * defaultBufSize }
+            sizeHint.map { value in ((value + 1024 + defaultBufSize - 1) / defaultBufSize) * defaultBufSize }
             ?? defaultBufSize
         // The spare room's bytes past the length up to `init_until`.
         var initialized: [UInt8] = []

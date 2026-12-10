@@ -44,8 +44,8 @@ extension Integer {
     /// `TryFrom` of another integer type: the value where it fits, and otherwise which end of
     /// this type it passed.
     @inlinable
-    public static func tryFrom<Source: BinaryInteger>(_ value: Source) -> RustResult<T, TryFromIntError> {
-        if let converted = T(exactly: value) { return .ok(converted) }
+    public static func tryFrom<Source: BinaryInteger>(_ value: Source) -> RustResult<Number, TryFromIntError> {
+        if let converted = Number(exactly: value) { return .ok(converted) }
         return .err(TryFromIntError(value < 0 ? .negOverflow : .posOverflow))
     }
 }

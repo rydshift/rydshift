@@ -1,7 +1,7 @@
 /// `Result<T, E>`. Swift's own asks its error to be an `Error`, which Rust's need not be.
-public enum RustResult<T, E> {
-    case ok(T)
-    case err(E)
+public enum RustResult<Element, FailureType> {
+    case ok(Element)
+    case err(FailureType)
 
     /// Whether it is `Ok`, as a pattern of it asks.
     public var isOk: Bool {
@@ -11,7 +11,7 @@ public enum RustResult<T, E> {
 
     /// What `Ok` holds, which a pattern reads, and a mutable binding of it writes, once it has
     /// seen the value is `Ok`.
-    public var okValue: T {
+    public var okValue: Element {
         get {
             guard case .ok(let value) = self else {
                 fatalError("rydshift: the value of an `Ok` read from an `Err`")
@@ -25,7 +25,7 @@ public enum RustResult<T, E> {
 
     /// What `Err` holds, which a pattern reads, and a mutable binding of it writes, once it has
     /// seen the value is `Err`.
-    public var errValue: E {
+    public var errValue: FailureType {
         get {
             guard case .err(let error) = self else {
                 fatalError("rydshift: the error of an `Err` read from an `Ok`")
@@ -42,10 +42,10 @@ extension RustResult {
     /// A `ControlFlow` this result holds: `Continue` or `Break` and what it holds, as a tuple
     /// struct, its first case `Continue` as the type's first variant.
     public enum ControlFlowDebug<Held: DebugWitness, Failure: DebugWitness>: DebugWitness
-    where Held.Value == T, Failure.Value == E {
-        public typealias Value = RustResult<T, E>
+    where Held.Value == Element, Failure.Value == FailureType {
+        public typealias Value = RustResult<Element, FailureType>
 
-        public static func fmt(_ value: RustResult<T, E>, _ formatter: Formatter) throws(Panic)
+        public static func fmt(_ value: RustResult<Element, FailureType>, _ formatter: Formatter) throws(Panic)
             -> FmtResult
         {
             switch value {
@@ -63,10 +63,10 @@ extension RustResult {
 
     /// `Ok` or `Err` and what it holds, as a tuple struct.
     public enum Debug<Held: DebugWitness, Failure: DebugWitness>: DebugWitness
-    where Held.Value == T, Failure.Value == E {
-        public typealias Value = RustResult<T, E>
+    where Held.Value == Element, Failure.Value == FailureType {
+        public typealias Value = RustResult<Element, FailureType>
 
-        public static func fmt(_ value: RustResult<T, E>, _ formatter: Formatter) throws(Panic)
+        public static func fmt(_ value: RustResult<Element, FailureType>, _ formatter: Formatter) throws(Panic)
             -> FmtResult
         {
             switch value {
@@ -83,10 +83,10 @@ extension RustResult {
     }
 
     public enum Clone<Held: CloneWitness, Failure: CloneWitness>: CloneWitness
-    where Held.Value == T, Failure.Value == E {
-        public typealias Value = RustResult<T, E>
+    where Held.Value == Element, Failure.Value == FailureType {
+        public typealias Value = RustResult<Element, FailureType>
 
-        public static func clone(_ value: RustResult<T, E>, at location: Location) throws(Panic) -> RustResult<T, E> {
+        public static func clone(_ value: RustResult<Element, FailureType>, at location: Location) throws(Panic) -> RustResult<Element, FailureType> {
             switch value {
             case .ok(let held):
                 return .ok(try Held.clone(
@@ -99,10 +99,10 @@ extension RustResult {
     }
 
     public enum Copy<Held: CopyWitness, Failure: CopyWitness>: CopyWitness
-    where Held.Value == T, Failure.Value == E {
-        public typealias Value = RustResult<T, E>
+    where Held.Value == Element, Failure.Value == FailureType {
+        public typealias Value = RustResult<Element, FailureType>
 
-        public static func copy(_ value: RustResult<T, E>) -> RustResult<T, E> {
+        public static func copy(_ value: RustResult<Element, FailureType>) -> RustResult<Element, FailureType> {
             switch value {
             case .ok(let held): .ok(Held.copy(held))
             case .err(let failure): .err(Failure.copy(failure))
@@ -112,11 +112,11 @@ extension RustResult {
 
     /// Equal where both are `Ok` of equal values, or both `Err` of equal errors.
     public enum PartialEq<Held: PartialEqWitness, Failure: PartialEqWitness>: PartialEqWitness
-    where Held.Value == T, Failure.Value == E {
-        public typealias Value = RustResult<T, E>
+    where Held.Value == Element, Failure.Value == FailureType {
+        public typealias Value = RustResult<Element, FailureType>
         public typealias Other = RustResult<Held.Other, Failure.Other>
 
-        public static func eq(_ value: RustResult<T, E>, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: RustResult<Element, FailureType>, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
             switch (value, other) {
             case (.ok(let left), .ok(let right)):
                 return try Held.eq(left, right, at: StdLocations.current.library.resultEqOk)
@@ -128,8 +128,8 @@ extension RustResult {
     }
 
     public enum PartialOrd<Held: PartialOrdWitness, Failure: PartialOrdWitness>: PartialOrdWitness
-    where Held.Value == T, Failure.Value == E {
-        public typealias Value = RustResult<T, E>
+    where Held.Value == Element, Failure.Value == FailureType {
+        public typealias Value = RustResult<Element, FailureType>
         public typealias Other = RustResult<Held.Other, Failure.Other>
 
         public static func partialCmp(
@@ -149,8 +149,8 @@ extension RustResult {
     }
 
     public enum Ord<Held: OrdWitness, Failure: OrdWitness>: OrdWitness
-    where Held.Value == T, Failure.Value == E {
-        public typealias Value = RustResult<T, E>
+    where Held.Value == Element, Failure.Value == FailureType {
+        public typealias Value = RustResult<Element, FailureType>
         public typealias Comparing = PartialOrd<Held.Comparing, Failure.Comparing>
 
         public static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering {
@@ -167,7 +167,7 @@ extension RustResult {
 extension RustResult {
     /// `Result::transpose`: `Ok(Some(x))` is `Some(Ok(x))`, `Ok(None)` is `None`, and `Err(e)` is
     /// `Some(Err(e))`.
-    public func transpose<Held>() -> RustResult<Held, E>? where T == Held? {
+    public func transpose<Held>() -> RustResult<Held, FailureType>? where Element == Held? {
         switch self {
         case .ok(let held?): .ok(held)
         case .ok(nil): nil
@@ -176,4 +176,4 @@ extension RustResult {
     }
 }
 
-extension RustResult: Equatable where T: Equatable, E: Equatable {}
+extension RustResult: Equatable where Element: Equatable, FailureType: Equatable {}

@@ -23,7 +23,7 @@ private enum TilesGlue: DropGlue {
 private enum TilesClone: CloneWitness {
     typealias Value = Vec<Tile>
     static func clone(_ value: Vec<Tile>, at location: Location) -> Vec<Tile> {
-        Vec(elements: value.elements.map { Tile(mark: $0.mark + 1) })
+        Vec(elements: value.elements.map { value in Tile(mark: value.mark + 1) })
     }
 }
 
@@ -69,11 +69,11 @@ private enum TilesOrd: OrdWitness {
 }
 
 private func marks(_ vector: Vec<Any>) -> [Int32] {
-    vector.elements.map { ($0 as! Tile).mark }
+    vector.elements.map { value in (castOrAbort(value, Tile.self, "Tile")).mark }
 }
 
 private func erased(_ marks: [Int32]) -> Vec<Any> {
-    Vec(elements: marks.map { Tile(mark: $0) as Any })
+    Vec(elements: marks.map { value in Tile(mark: value) as Any })
 }
 
 @Test func aRecasterOfAVectorMakesEachElementAndBack() {
@@ -99,7 +99,11 @@ private func erased(_ marks: [Int32]) -> Vec<Any> {
 
 @Test func aRecasterOfOptionalsArraysAndBoxesMakesWhatTheyHold() {
     #expect(OptionalRecaster<Erased>.back(nil) == nil)
-    #expect(marks(OptionalRecaster<Erased>.made(Vec(elements: [Tile(mark: 7)]))!) == [7])
+    guard let made = OptionalRecaster<Erased>.made(Vec(elements: [Tile(mark: 7)])) else {
+        Issue.record("an optional recaster made nothing")
+        return
+    }
+    #expect(marks(made) == [7])
     #expect(ArrayRecaster<CastRecaster<Tile, Any>>.back([Tile(mark: 8) as Any]) == [Tile(mark: 8)])
     #expect(marks(BoxRecaster<Erased>.made(Box(Vec(elements: [Tile(mark: 9)]))).value) == [9])
 }

@@ -1,8 +1,8 @@
 /// `io::BufReader<R>`: a reader read through a buffer of its own, as Rust's reads it. The buffer is
 /// one array the reader keeps for its life, and whether it is initialized is kept as Rust keeps it,
 /// so a reader of the program's sees zeros or what an earlier fill left in it, as it does in Rust.
-public final class BufReader<R> {
-    public var inner: R
+public final class BufReader<Reader> {
+    public var inner: Reader
     var buf: [UInt8]
     /// The bytes read ahead and not yet consumed are `buf[pos..<filled]`.
     var pos = 0
@@ -10,7 +10,7 @@ public final class BufReader<R> {
     /// Whether a read has initialized the whole buffer.
     var initialized = false
 
-    init(_ inner: R, _ buf: [UInt8], pos: Swift.Int, filled: Swift.Int, initialized: Swift.Bool) {
+    init(_ inner: Reader, _ buf: [UInt8], pos: Swift.Int, filled: Swift.Int, initialized: Swift.Bool) {
         self.inner = inner
         self.buf = buf
         self.pos = pos
@@ -18,17 +18,17 @@ public final class BufReader<R> {
         self.initialized = initialized
     }
 
-    public static func new(_ inner: R) -> BufReader<R> { withCapacity(8 * 1024, inner) }
+    public static func new(_ inner: Reader) -> BufReader<Reader> { withCapacity(8 * 1024, inner) }
 
-    public static func withCapacity(_ capacity: Swift.UInt, _ inner: R) -> BufReader<R> {
+    public static func withCapacity(_ capacity: Swift.UInt, _ inner: Reader) -> BufReader<Reader> {
         BufReader(inner, [UInt8](repeating: 0, count: Swift.Int(capacity)), pos: 0, filled: 0, initialized: false)
     }
 
-    public func getRef() -> R { inner }
-    public func intoInner() -> R { inner }
+    public func getRef() -> Reader { inner }
+    public func intoInner() -> Reader { inner }
 
     /// `get_mut` of a reader of what is no object: the place of what it holds.
-    public func getMut() -> MutRef<R> { MutRef(get: { self.inner }, set: { self.inner = $0 }) }
+    public func getMut() -> MutRef<Reader> { MutRef(get: { self.inner }, set: { value in self.inner = value }) }
 
     /// What is read ahead and not yet consumed.
     public func buffer() -> ArraySlice<UInt8> { buf[pos..<filled] }
@@ -43,16 +43,16 @@ public final class BufReader<R> {
         pos = Swift.min(pos + Swift.Int(clamping: amount), filled)
     }
 
-    var innerPlace: MutRef<R> { MutRef(get: { self.inner }, set: { self.inner = $0 }) }
+    var innerPlace: MutRef<Reader> { MutRef(get: { self.inner }, set: { value in self.inner = value }) }
 
     /// `Buffer::fill_buf`: where every byte read ahead is consumed, the buffer read into again.
     func fill<Reading: IoReadWitness>(_ reading: Reading.Type) throws(Panic) -> RustResult<ArraySlice<UInt8>, IoError>
-    where Reading.Value == R {
+    where Reading.Value == Reader {
         if pos >= filled {
             var held = buf
             let cursor = ReadCursor(initialized)
             let read = try Reading.readBuf(
-                innerPlace, MutSlice(array: MutRef(get: { held }, set: { held = $0 })), cursor)
+                innerPlace, MutSlice(array: MutRef(get: { held }, set: { value in held = value })), cursor)
             buf = held
             pos = 0
             initialized = cursor.initialized
@@ -66,16 +66,16 @@ public final class BufReader<R> {
         return .ok(buffer())
     }
 
-    /// `peek`: the next `n` bytes, read until the buffer holds them, what is read ahead moved to the
-    /// buffer's start before each read, as `Buffer::read_more` reads; what it holds once the reader
-    /// gives nothing more.
-    public func peek<Reading: IoReadWitness>(_ n: Swift.UInt, _ reading: Reading.Type) throws(Panic)
+    /// `peek`: the next `count` bytes, read until the buffer holds them, what is read ahead moved
+    /// to the buffer's start before each read, as `Buffer::read_more` reads; what it holds once
+    /// the reader gives nothing more.
+    public func peek<Reading: IoReadWitness>(_ count: Swift.UInt, _ reading: Reading.Type) throws(Panic)
         -> RustResult<ArraySlice<UInt8>, IoError>
-    where Reading.Value == R {
-        guard n <= Swift.UInt(buf.count) else {
+    where Reading.Value == Reader {
+        guard count <= Swift.UInt(buf.count) else {
             try Panics.raise("assertion failed: n <= self.capacity()", at: StdLocations.current.text.bufReaderPeekCapacity)
         }
-        let wanted = Swift.Int(n)
+        let wanted = Swift.Int(count)
         while wanted > filled - pos {
             if pos > 0 {
                 buf.replaceSubrange(0..<(filled - pos), with: buf[pos..<filled])
@@ -85,7 +85,7 @@ public final class BufReader<R> {
             var held = buf
             let cursor = ReadCursor(initialized)
             let read = try Reading.readBuf(
-                innerPlace, MutSlice(array: MutRef(get: { held }, set: { held = $0 })).window(filled..<held.count), cursor)
+                innerPlace, MutSlice(array: MutRef(get: { held }, set: { value in held = value })).window(filled..<held.count), cursor)
             buf = held
             switch read {
             case .err(let error): return .err(error)
@@ -99,14 +99,14 @@ public final class BufReader<R> {
     }
 
     /// `mem::replace` of the reader a `&mut` is, and an assignment through one.
-    public func replace(with other: BufReader<R>) -> BufReader<R> {
+    public func replace(with other: BufReader<Reader>) -> BufReader<Reader> {
         let old = BufReader(inner, buf, pos: pos, filled: filled, initialized: initialized)
         (inner, buf, pos, filled, initialized) = (other.inner, other.buf, other.pos, other.filled, other.initialized)
         return old
     }
 
     /// `mem::swap` of two readers.
-    public func swap(with other: BufReader<R>) {
+    public func swap(with other: BufReader<Reader>) {
         if self === other { return }
         Swift.swap(&inner, &other.inner)
         Swift.swap(&buf, &other.buf)
@@ -118,7 +118,7 @@ public final class BufReader<R> {
     /// `seek_relative`: within what is read ahead, moved there; past it, a seek of the inner reader.
     public func seekRelative<Seeking: IoSeekWitness>(_ offset: Swift.Int64, _ seeking: Seeking.Type) throws(Panic)
         -> RustResult<(), IoError>
-    where Seeking.Value == R {
+    where Seeking.Value == Reader {
         if offset < 0 {
             if Swift.Int64(pos) >= -offset {
                 pos -= Swift.Int(-offset)
@@ -177,7 +177,7 @@ public enum BufReaderRead<Inner: IoReadWitness>: IoReadWitness {
         -> RustResult<Swift.UInt, IoError>
     {
         let held = reader.value
-        let total = (0..<buffers.count).reduce(0) { $0 + buffers[$1].count }
+        let total = (0..<buffers.count).reduce(0) { value, other in value + buffers[other].count }
         if held.pos == held.filled && total >= held.buf.count {
             held.discardBuffer()
             return try Inner.readVectored(held.innerPlace, buffers)
@@ -186,7 +186,7 @@ public enum BufReaderRead<Inner: IoReadWitness>: IoReadWitness {
         case .err(let error): return .err(error)
         case .ok(let ahead):
             var rest = ahead
-            let place = MutRef(get: { rest }, set: { rest = $0 })
+            let place = MutRef(get: { rest }, set: { value in rest = value })
             guard case .ok(let read) = try SliceRead.readVectored(place, buffers) else { return .ok(0) }
             held.consumed(read)
             return .ok(read)

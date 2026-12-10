@@ -10,9 +10,9 @@
 /// waker that does nothing until it is ready, as a program that blocks on it polls it, the thread
 /// yielding between polls to any thread whose work it waits on.
 public enum BlockingEntries {
-    public static func awaited<T>(_ value: T) {}
+    public static func awaited<Element>(_ value: Element) {}
 
-    public static func awaited<T>(_ future: Future<T>) {
+    public static func awaited<Element>(_ future: Future<Element>) {
         let context = Context(fromWaker: Waker.noop)
         while future.poll(context).isPending {
             yieldThread()

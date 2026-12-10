@@ -3,19 +3,19 @@
 
 extension RustResult {
     /// `Result::is_ok_and`.
-    public func isOkAnd(_ predicate: (T) -> Swift.Bool) -> Swift.Bool {
+    public func isOkAnd(_ predicate: (Element) -> Swift.Bool) -> Swift.Bool {
         guard case .ok(let held) = self else { return false }
         return predicate(held)
     }
 
     /// `Result::is_err_and`.
-    public func isErrAnd(_ predicate: (E) -> Swift.Bool) -> Swift.Bool {
+    public func isErrAnd(_ predicate: (FailureType) -> Swift.Bool) -> Swift.Bool {
         guard case .err(let error) = self else { return false }
         return predicate(error)
     }
 
     /// `Result::map_or`.
-    public func mapOr<Mapped>(_ fallback: Mapped, _ operation: (T) -> Mapped)
+    public func mapOr<Mapped>(_ fallback: Mapped, _ operation: (Element) -> Mapped)
         -> Mapped
     {
         guard case .ok(let held) = self else { return fallback }
@@ -24,7 +24,7 @@ extension RustResult {
 
     /// `Result::map_or_else`.
     public func mapOrElse<Mapped>(
-        _ fallback: (E) -> Mapped, _ operation: (T) -> Mapped
+        _ fallback: (FailureType) -> Mapped, _ operation: (Element) -> Mapped
     ) -> Mapped {
         switch self {
         case .ok(let held): return operation(held)
@@ -33,19 +33,19 @@ extension RustResult {
     }
 
     /// `Result::inspect`: the result, after `operation` has seen what `Ok` holds.
-    public func inspect(_ operation: (T) -> Void) -> RustResult<T, E> {
+    public func inspect(_ operation: (Element) -> Void) -> RustResult<Element, FailureType> {
         if case .ok(let held) = self { operation(held) }
         return self
     }
 
     /// `Result::inspect_err`: the result, after `operation` has seen what `Err` holds.
-    public func inspectErr(_ operation: (E) -> Void) -> RustResult<T, E> {
+    public func inspectErr(_ operation: (FailureType) -> Void) -> RustResult<Element, FailureType> {
         if case .err(let error) = self { operation(error) }
         return self
     }
 
     /// `Result::and`: `other` where this holds a value, and this error otherwise.
-    public func and<Other>(_ other: RustResult<Other, E>) -> RustResult<Other, E> {
+    public func and<Other>(_ other: RustResult<Other, FailureType>) -> RustResult<Other, FailureType> {
         switch self {
         case .ok: return other
         case .err(let error): return .err(error)
@@ -53,7 +53,7 @@ extension RustResult {
     }
 
     /// `Result::or`: this value where it holds one, and `other` otherwise.
-    public func or<Failure>(_ other: RustResult<T, Failure>) -> RustResult<T, Failure> {
+    public func or<Failure>(_ other: RustResult<Element, Failure>) -> RustResult<Element, Failure> {
         switch self {
         case .ok(let held): return .ok(held)
         case .err: return other
@@ -62,18 +62,18 @@ extension RustResult {
 
     /// `Result::unwrap_unchecked`: what `Ok` holds, which the caller has made sure of, so where
     /// it is called reports nothing.
-    public func unwrapUnchecked(at location: Location) -> T {
+    public func unwrapUnchecked(at location: Location) -> Element {
         okValue
     }
 
     /// `Result::unwrap_err_unchecked`: what `Err` holds, which the caller has made sure of, so
     /// where it is called reports nothing.
-    public func unwrapErrUnchecked(at location: Location) -> E {
+    public func unwrapErrUnchecked(at location: Location) -> FailureType {
         errValue
     }
 
     /// `Result::flatten`: the result this holds as its value, or this error.
-    public func flatten<Held>() -> RustResult<Held, E> where T == RustResult<Held, E> {
+    public func flatten<Held>() -> RustResult<Held, FailureType> where Element == RustResult<Held, FailureType> {
         switch self {
         case .ok(let inner): return inner
         case .err(let error): return .err(error)

@@ -36,7 +36,7 @@
         static func split(_ bytes: [UInt8]) -> [[UInt8]] {
             bytes.split(separator: UInt8(ascii: "/"), omittingEmptySubsequences: true)
                 .map(Array.init)
-                .filter { $0 != [UInt8(ascii: ".")] }
+                .filter { value in value != [UInt8(ascii: ".")] }
         }
 
         mutating func push(_ bytes: [UInt8]) {
@@ -75,7 +75,7 @@
 
         /// `read_to_string`: what it holds, where it is UTF-8.
         var string: Swift.String? {
-            contents.flatMap { Swift.String(validating: $0, as: UTF8.self) }
+            contents.flatMap { value in Swift.String(validating: value, as: UTF8.self) }
         }
     }
 
@@ -150,8 +150,8 @@
         static func quotaV1(_ group: [UInt8]) -> Swift.UInt {
             var quota = unlimited
             let mounts: [([UInt8]) -> ([UInt8], [UInt8])?] = [
-                { (Array("/sys/fs/cgroup/cpu".utf8), $0) },
-                { (Array("/sys/fs/cgroup/cpu,cpuacct".utf8), $0) },
+                { value in (Array("/sys/fs/cgroup/cpu".utf8), value) },
+                { value in (Array("/sys/fs/cgroup/cpu,cpuacct".utf8), value) },
                 mountpoint,
             ]
             for mounted in mounts {
@@ -165,7 +165,7 @@
                         path.push(Array(name.utf8))
                         let text = path.string
                         path.pop()
-                        return text.flatMap { parseUsize(trimmed($0)) }
+                        return text.flatMap { value in parseUsize(trimmed(value)) }
                     }
                     let limit = parsed("cpu.cfs_quota_us")
                     let period = parsed("cpu.cfs_period_us")
@@ -224,7 +224,7 @@
             var held: [UInt8] = []
             var chunk = [UInt8](repeating: 0, count: 4096)
             while true {
-                let count = chunk.withUnsafeMutableBytes { Glibc.read(descriptor, $0.baseAddress, $0.count) }
+                let count = chunk.withUnsafeMutableBytes { value in Glibc.read(descriptor, value.baseAddress, value.count) }
                 if count < 0 {
                     if errno == EINTR { continue }
                     return nil
@@ -236,21 +236,23 @@
 
         /// `path` as the C string the system takes.
         static func terminated(_ path: [UInt8]) -> [CChar] {
-            path.map { CChar(bitPattern: $0) } + [0]
+            path.map { value in CChar(bitPattern: value) } + [0]
         }
 
         /// `str::lines`: each line, without its `\n` or `\r\n`.
         static func lines(_ text: Swift.String) -> [Swift.Substring] {
             var found = text.split(separator: "\n", omittingEmptySubsequences: false)
             if found.last == "" { found.removeLast() }
-            return found.map { $0.hasSuffix("\r") ? $0.dropLast() : $0 }
+            return found.map { value in value.hasSuffix("\r") ? value.dropLast() : value }
         }
 
         /// `str::trim`: without the whitespace Unicode names at either end.
         static func trimmed(_ text: Swift.String) -> Swift.String {
             let scalars = text.unicodeScalars
-            guard let start = scalars.firstIndex(where: { !$0.properties.isWhitespace }) else { return "" }
-            let end = scalars.lastIndex(where: { !$0.properties.isWhitespace })!
+            guard let start = scalars.firstIndex(where: { value in !value.properties.isWhitespace }) else { return "" }
+            guard let end = scalars.lastIndex(where: { value in !value.properties.isWhitespace }) else {
+                fatalError("rydshift: trim found a first non-whitespace scalar and no last")
+            }
             return Swift.String(scalars[start...end])
         }
 

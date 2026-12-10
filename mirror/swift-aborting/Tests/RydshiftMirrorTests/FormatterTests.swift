@@ -20,8 +20,8 @@ func placeholder(
             precision: precision))
 }
 
-func display<T: FixedWidthInteger>(_ value: T) -> Argument {
-    Argument { formatter in Integer<T>.Display.fmt(value, formatter) }
+func display<Number: FixedWidthInteger>(_ value: Number) -> Argument {
+    Argument { formatter in Integer<Number>.Display.fmt(value, formatter) }
 }
 
 @Test(.stdLocations) func integersArePaddedAsRustPadsThem() throws {

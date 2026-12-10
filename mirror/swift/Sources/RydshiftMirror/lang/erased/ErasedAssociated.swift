@@ -18,7 +18,7 @@ extension ErasedGlue {
 }
 
 func erasedDrop<Glue: DropGlue>(_ glue: Glue.Type, _ value: Any) throws(Panic) {
-    try Glue.drop(value as! Glue.Value)
+    try Glue.drop(castOrAbort(value, Glue.Value.self, "Glue.Value"))
 }
 
 /// `Held`'s glue of a value of `Target`, which holds a value of `Held`'s: what an erased witness
@@ -27,7 +27,7 @@ public enum RecastGlue<Held: DropGlue, Target>: DropGlue {
     public typealias Value = Target
 
     public static func drop(_ value: Target) throws(Panic) {
-        try Held.drop(value as! Held.Value)
+        try Held.drop(castOrAbort(value, Held.Value.self, "Held.Value"))
     }
 }
 
@@ -38,13 +38,13 @@ extension MutRef {
         let source = self
         guard let exchange else {
             return MutRef<Held>(
-                get: { source.value as! Held },
-                set: { (written: Held) in source.value = written as! T })
+                get: { castOrAbort(source.value, Held.self, "Held") },
+                set: { (written: Held) in source.value = castOrAbort(written, Element.self, "Element")})
         }
         return MutRef<Held>(
-            get: { source.value as! Held },
-            set: { (written: Held) in source.value = written as! T },
-            exchange: { (written: Held) in exchange(written as! T) as! Held })
+            get: { castOrAbort(source.value, Held.self, "Held") },
+            set: { (written: Held) in source.value = castOrAbort(written, Element.self, "Element")},
+            exchange: { (written: Held) in castOrAbort(exchange(castOrAbort(written, Element.self, "Element")), Held.self, "Held") })
     }
 }
 
@@ -70,22 +70,22 @@ extension ErasedClone {
 func erasedClone<Witness: CloneWitness, Value>(
     _ witness: Witness.Type, _ value: Value, _ location: Location
 ) throws(Panic) -> Value {
-    try Witness.clone(value as! Witness.Value, at: location) as! Value
+    castOrAbort(try Witness.clone(castOrAbort(value, Witness.Value.self, "Witness.Value"), at: location), Value.self, "Value")
 }
 
 /// The impl's `clone_from`, writing the target back however it ends.
 func erasedCloneFrom<Witness: CloneWitness, Value>(
     _ witness: Witness.Type, _ value: inout Value, _ source: Value, _ location: Location
 ) throws(Panic) {
-    var held = value as! Witness.Value
-    defer { value = held as! Value }
-    try Witness.cloneFrom(&held, source as! Witness.Value, at: location)
+    var held = castOrAbort(value, Witness.Value.self, "Witness.Value")
+    defer { value = castOrAbort(held, Value.self, "Value")}
+    try Witness.cloneFrom(&held, castOrAbort(source, Witness.Value.self, "Witness.Value"), at: location)
 }
 
 func erasedCloneFrom<Witness: CloneWitness, Value>(
     _ witness: Witness.Type, _ value: MutRef<Value>, _ source: Value, _ location: Location
 ) throws(Panic) {
-    try Witness.cloneFrom(value.recast(Witness.Value.self), source as! Witness.Value, at: location)
+    try Witness.cloneFrom(value.recast(Witness.Value.self), castOrAbort(source, Witness.Value.self, "Witness.Value"), at: location)
 }
 
 /// `Debug` of such a value.
@@ -104,7 +104,7 @@ extension ErasedDebug {
 func erasedDebug<Witness: DebugWitness, Value>(
     _ witness: Witness.Type, _ value: Value, _ formatter: Formatter
 ) throws(Panic) -> FmtResult {
-    try Witness.fmt(value as! Witness.Value, formatter)
+    try Witness.fmt(castOrAbort(value, Witness.Value.self, "Witness.Value"), formatter)
 }
 
 /// `Display` of such a value.
@@ -125,11 +125,11 @@ extension ErasedDisplay {
 func erasedDisplay<Witness: DisplayWitness, Value>(
     _ witness: Witness.Type, _ value: Value, _ formatter: Formatter
 ) throws(Panic) -> FmtResult {
-    try Witness.fmt(value as! Witness.Value, formatter)
+    try Witness.fmt(castOrAbort(value, Witness.Value.self, "Witness.Value"), formatter)
 }
 
 func erasedToString<Witness: DisplayWitness, Value>(_ witness: Witness.Type, _ value: Value) throws(Panic) -> RustString {
-    try Witness._toString(value as! Witness.Value)
+    try Witness._toString(castOrAbort(value, Witness.Value.self, "Witness.Value"))
 }
 
 /// `ToString` of such a value.
@@ -144,5 +144,5 @@ extension ErasedToString {
 }
 
 func erasedText<Witness: ToStringWitness, Value>(_ witness: Witness.Type, _ value: Value) throws(Panic) -> RustString {
-    try Witness.toString(value as! Witness.Value)
+    try Witness.toString(castOrAbort(value, Witness.Value.self, "Witness.Value"))
 }

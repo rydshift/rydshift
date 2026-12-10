@@ -11,14 +11,14 @@ public protocol RangeBoundsWitness {
     static func startBound(_ range: Value) -> Bound<Bounded>
     static func endBound(_ range: Value) -> Bound<Bounded>
     static func contains<
-        U, Start: PartialOrdWitness, StartEq: PartialEqWitness, Item: PartialOrdWitness,
+        Output, Start: PartialOrdWitness, StartEq: PartialEqWitness, Item: PartialOrdWitness,
         ItemEq: PartialEqWitness
     >(
-        _ range: Value, _ item: U, _ start: Start.Type, _ startEq: StartEq.Type,
+        _ range: Value, _ item: Output, _ start: Start.Type, _ startEq: StartEq.Type,
         _ ordering: Item.Type, _ itemEq: ItemEq.Type
     ) -> Swift.Bool
-    where Start.Value == Bounded, Start.Other == U, StartEq.Value == Bounded, StartEq.Other == U,
-        Item.Value == U, Item.Other == Bounded, ItemEq.Value == U, ItemEq.Other == Bounded
+    where Start.Value == Bounded, Start.Other == Output, StartEq.Value == Bounded, StartEq.Other == Output,
+        Item.Value == Output, Item.Other == Bounded, ItemEq.Value == Output, ItemEq.Other == Bounded
 }
 
 extension RangeBoundsWitness {
@@ -26,14 +26,14 @@ extension RangeBoundsWitness {
     /// the end, by `Item`, which compares it with the end: the end is not asked where the start
     /// is past the item.
     public static func contains<
-        U, Start: PartialOrdWitness, StartEq: PartialEqWitness, Item: PartialOrdWitness,
+        Output, Start: PartialOrdWitness, StartEq: PartialEqWitness, Item: PartialOrdWitness,
         ItemEq: PartialEqWitness
     >(
-        _ range: Value, _ item: U, _ start: Start.Type, _ startEq: StartEq.Type,
+        _ range: Value, _ item: Output, _ start: Start.Type, _ startEq: StartEq.Type,
         _ ordering: Item.Type, _ itemEq: ItemEq.Type
     ) -> Swift.Bool
-    where Start.Value == Bounded, Start.Other == U, StartEq.Value == Bounded, StartEq.Other == U,
-        Item.Value == U, Item.Other == Bounded, ItemEq.Value == U, ItemEq.Other == Bounded {
+    where Start.Value == Bounded, Start.Other == Output, StartEq.Value == Bounded, StartEq.Other == Output,
+        Item.Value == Output, Item.Other == Bounded, ItemEq.Value == Output, ItemEq.Other == Bounded {
         let after: Swift.Bool
         switch startBound(range) {
         case .Included(let low):
@@ -58,22 +58,22 @@ extension RangeBoundsWitness {
 }
 
 /// `RangeBounds` of `(Bound<T>, Bound<T>)` and of `(Bound<&T>, Bound<&T>)`: each bound as it is.
-public enum PairRangeBounds<T>: RangeBoundsWitness {
-    public typealias Value = (Bound<T>, Bound<T>)
-    public typealias Bounded = T
+public enum PairRangeBounds<Element>: RangeBoundsWitness {
+    public typealias Value = (Bound<Element>, Bound<Element>)
+    public typealias Bounded = Element
 
-    public static func startBound(_ range: (Bound<T>, Bound<T>)) -> Bound<T> { range.0 }
-    public static func endBound(_ range: (Bound<T>, Bound<T>)) -> Bound<T> { range.1 }
+    public static func startBound(_ range: (Bound<Element>, Bound<Element>)) -> Bound<Element> { range.0 }
+    public static func endBound(_ range: (Bound<Element>, Bound<Element>)) -> Bound<Element> { range.1 }
 }
 
 extension RustRange {
     /// `start..end`: from its start, up to and without its end.
     public enum RangeBounds: RangeBoundsWitness {
-        public typealias Value = RustRange<T>
-        public typealias Bounded = T
+        public typealias Value = RustRange<Subject>
+        public typealias Bounded = Subject
 
-        public static func startBound(_ range: RustRange<T>) -> Bound<T> { .Included(range.start) }
-        public static func endBound(_ range: RustRange<T>) -> Bound<T> { .Excluded(range.end) }
+        public static func startBound(_ range: RustRange<Subject>) -> Bound<Subject> { .Included(range.start) }
+        public static func endBound(_ range: RustRange<Subject>) -> Bound<Subject> { .Excluded(range.end) }
     }
 }
 
@@ -81,14 +81,14 @@ extension RustRangeInclusive {
     /// `start..=end`: from its start, up to and with its end, which an exhausted range no longer
     /// holds.
     public enum RangeBounds: RangeBoundsWitness {
-        public typealias Value = RustRangeInclusive<T>
-        public typealias Bounded = T
+        public typealias Value = RustRangeInclusive<Subject>
+        public typealias Bounded = Subject
 
-        public static func startBound(_ range: RustRangeInclusive<T>) -> Bound<T> {
+        public static func startBound(_ range: RustRangeInclusive<Subject>) -> Bound<Subject> {
             .Included(range.start)
         }
 
-        public static func endBound(_ range: RustRangeInclusive<T>) -> Bound<T> {
+        public static func endBound(_ range: RustRangeInclusive<Subject>) -> Bound<Subject> {
             range.exhausted ? .Excluded(range.end) : .Included(range.end)
         }
     }
@@ -97,35 +97,35 @@ extension RustRangeInclusive {
 extension RustRangeFrom {
     /// `start..`: from its start, with no end.
     public enum RangeBounds: RangeBoundsWitness {
-        public typealias Value = RustRangeFrom<T>
-        public typealias Bounded = T
+        public typealias Value = RustRangeFrom<Subject>
+        public typealias Bounded = Subject
 
-        public static func startBound(_ range: RustRangeFrom<T>) -> Bound<T> { .Included(range.start) }
-        public static func endBound(_ range: RustRangeFrom<T>) -> Bound<T> { .Unbounded }
+        public static func startBound(_ range: RustRangeFrom<Subject>) -> Bound<Subject> { .Included(range.start) }
+        public static func endBound(_ range: RustRangeFrom<Subject>) -> Bound<Subject> { .Unbounded }
     }
 }
 
 extension ValueRange {
     public enum RangeBounds: RangeBoundsWitness {
-        public typealias Value = ValueRange<T>
-        public typealias Bounded = T
+        public typealias Value = ValueRange<Element>
+        public typealias Bounded = Element
 
-        public static func startBound(_ range: ValueRange<T>) -> Bound<T> { .Included(range.start) }
-        public static func endBound(_ range: ValueRange<T>) -> Bound<T> { .Excluded(range.end) }
+        public static func startBound(_ range: ValueRange<Element>) -> Bound<Element> { .Included(range.start) }
+        public static func endBound(_ range: ValueRange<Element>) -> Bound<Element> { .Excluded(range.end) }
     }
 }
 
 extension ValueRangeInclusive {
     /// One an iterator exhausted holds its end no longer.
     public enum RangeBounds: RangeBoundsWitness {
-        public typealias Value = ValueRangeInclusive<T>
-        public typealias Bounded = T
+        public typealias Value = ValueRangeInclusive<Element>
+        public typealias Bounded = Element
 
-        public static func startBound(_ range: ValueRangeInclusive<T>) -> Bound<T> {
+        public static func startBound(_ range: ValueRangeInclusive<Element>) -> Bound<Element> {
             .Included(range.start)
         }
 
-        public static func endBound(_ range: ValueRangeInclusive<T>) -> Bound<T> {
+        public static func endBound(_ range: ValueRangeInclusive<Element>) -> Bound<Element> {
             range.exhausted ? .Excluded(range.end) : .Included(range.end)
         }
     }
@@ -133,43 +133,43 @@ extension ValueRangeInclusive {
 
 extension ValueRangeFrom {
     public enum RangeBounds: RangeBoundsWitness {
-        public typealias Value = ValueRangeFrom<T>
-        public typealias Bounded = T
+        public typealias Value = ValueRangeFrom<Element>
+        public typealias Bounded = Element
 
-        public static func startBound(_ range: ValueRangeFrom<T>) -> Bound<T> { .Included(range.start) }
-        public static func endBound(_ range: ValueRangeFrom<T>) -> Bound<T> { .Unbounded }
+        public static func startBound(_ range: ValueRangeFrom<Element>) -> Bound<Element> { .Included(range.start) }
+        public static func endBound(_ range: ValueRangeFrom<Element>) -> Bound<Element> { .Unbounded }
     }
 }
 
 extension RustRangeTo {
     /// `..end`: with no start, up to and without its end.
     public enum RangeBounds: RangeBoundsWitness {
-        public typealias Value = RustRangeTo<T>
-        public typealias Bounded = T
+        public typealias Value = RustRangeTo<Element>
+        public typealias Bounded = Element
 
-        public static func startBound(_ range: RustRangeTo<T>) -> Bound<T> { .Unbounded }
-        public static func endBound(_ range: RustRangeTo<T>) -> Bound<T> { .Excluded(range.end) }
+        public static func startBound(_ range: RustRangeTo<Element>) -> Bound<Element> { .Unbounded }
+        public static func endBound(_ range: RustRangeTo<Element>) -> Bound<Element> { .Excluded(range.end) }
     }
 }
 
 extension RustRangeToInclusive {
     /// `..=end`: with no start, up to and with its end.
     public enum RangeBounds: RangeBoundsWitness {
-        public typealias Value = RustRangeToInclusive<T>
-        public typealias Bounded = T
+        public typealias Value = RustRangeToInclusive<Element>
+        public typealias Bounded = Element
 
-        public static func startBound(_ range: RustRangeToInclusive<T>) -> Bound<T> { .Unbounded }
-        public static func endBound(_ range: RustRangeToInclusive<T>) -> Bound<T> { .Included(range.end) }
+        public static func startBound(_ range: RustRangeToInclusive<Element>) -> Bound<Element> { .Unbounded }
+        public static func endBound(_ range: RustRangeToInclusive<Element>) -> Bound<Element> { .Included(range.end) }
     }
 }
 
 extension RustRangeFull {
     /// `..`: `RangeBounds<T>` for every `T`, with neither end.
-    public enum RangeBounds<T>: RangeBoundsWitness {
+    public enum RangeBounds<Element>: RangeBoundsWitness {
         public typealias Value = RustRangeFull
-        public typealias Bounded = T
+        public typealias Bounded = Element
 
-        public static func startBound(_ range: RustRangeFull) -> Bound<T> { .Unbounded }
-        public static func endBound(_ range: RustRangeFull) -> Bound<T> { .Unbounded }
+        public static func startBound(_ range: RustRangeFull) -> Bound<Element> { .Unbounded }
+        public static func endBound(_ range: RustRangeFull) -> Bound<Element> { .Unbounded }
     }
 }

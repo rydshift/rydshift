@@ -154,7 +154,7 @@ public enum CowOfElements<Read: ElementsRead>: FromWitness {
 /// `From<[T; N]>` of a map, a set, a deque or a heap, and `From<Vec<T>>` of a deque or a heap:
 /// the collection gathered from what the source gives up, as a call of `from` gathers it.
 public enum FromByGathering<Gathering: FromIteratorWitness, Given: IntoIteratorWitness>: FromWitness
-where Gathering.A == Given.Item {
+where Gathering.Item == Given.Item {
     public typealias Value = Gathering.Value
     public typealias Source = Given.Value
 

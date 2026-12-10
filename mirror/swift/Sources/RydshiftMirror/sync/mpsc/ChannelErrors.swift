@@ -1,71 +1,71 @@
 /// `mpsc::SendError<T>`: a send to a channel whose receiver is gone, holding what was sent.
-public struct SendError<T> {
-    public var _0: T
+public struct SendError<Element> {
+    public var _0: Element
 
-    public init(_ value: T) {
+    public init(_ value: Element) {
         _0 = value
     }
 
     /// Rust's writes none of what it holds.
     public enum Debug: DebugWitness {
-        public typealias Value = SendError<T>
+        public typealias Value = SendError<Element>
 
-        public static func fmt(_ value: SendError<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: SendError<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try DebugStruct(formatter, Str("SendError")).finishNonExhaustive()
         }
     }
 
     public enum Display: DisplayWitness {
-        public typealias Value = SendError<T>
+        public typealias Value = SendError<Element>
 
-        public static func fmt(_ value: SendError<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: SendError<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try formatter.pad(Str("sending on a closed channel"))
         }
     }
 
-    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
-        public typealias Value = SendError<T>
+    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == Element {
+        public typealias Value = SendError<Element>
 
-        public static func clone(_ value: SendError<T>, at location: Location) throws(Panic) -> SendError<T> {
+        public static func clone(_ value: SendError<Element>, at location: Location) throws(Panic) -> SendError<Element> {
             SendError(try Held.clone(
                 value._0, at: StdLocations.current.library.sendErrorCloneValue))
         }
     }
 
-    public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == T {
-        public typealias Value = SendError<T>
+    public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == Element {
+        public typealias Value = SendError<Element>
 
-        public static func copy(_ value: SendError<T>) -> SendError<T> {
+        public static func copy(_ value: SendError<Element>) -> SendError<Element> {
             SendError(Held.copy(value._0))
         }
     }
 
     /// Derived: what each holds compared by `eq`.
-    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T, Held.Other == T {
-        public typealias Value = SendError<T>
-        public typealias Other = SendError<T>
+    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == Element, Held.Other == Element {
+        public typealias Value = SendError<Element>
+        public typealias Other = SendError<Element>
 
-        public static func eq(_ value: SendError<T>, _ other: SendError<T>, at location: Location) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: SendError<Element>, _ other: SendError<Element>, at location: Location) throws(Panic) -> Swift.Bool {
             try Held.eq(value._0, other._0, at: StdLocations.current.library.sendErrorEqValue)
         }
     }
 }
 
 /// `mpsc::TrySendError<T>`: a `try_send` that could not send, holding what was sent.
-public enum TrySendError<T> {
-    case Full(T)
-    case Disconnected(T)
+public enum TrySendError<Element> {
+    case Full(Element)
+    case Disconnected(Element)
 
     /// `From<SendError<T>>`: a send to a channel whose receiver is gone.
-    public static func from(_ error: SendError<T>) -> TrySendError<T> {
+    public static func from(_ error: SendError<Element>) -> TrySendError<Element> {
         .Disconnected(error._0)
     }
 
     /// Rust's writes the variant's path and none of what it holds.
     public enum Debug: DebugWitness {
-        public typealias Value = TrySendError<T>
+        public typealias Value = TrySendError<Element>
 
-        public static func fmt(_ value: TrySendError<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: TrySendError<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             switch value {
             case .Full: return try DebugTuple(formatter, Str("TrySendError::Full")).finishNonExhaustive()
             case .Disconnected:
@@ -75,9 +75,9 @@ public enum TrySendError<T> {
     }
 
     public enum Display: DisplayWitness {
-        public typealias Value = TrySendError<T>
+        public typealias Value = TrySendError<Element>
 
-        public static func fmt(_ value: TrySendError<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: TrySendError<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             switch value {
             case .Full: return try formatter.pad(Str("sending on a full channel"))
             case .Disconnected: return try formatter.pad(Str("sending on a closed channel"))
@@ -85,10 +85,10 @@ public enum TrySendError<T> {
         }
     }
 
-    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
-        public typealias Value = TrySendError<T>
+    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == Element {
+        public typealias Value = TrySendError<Element>
 
-        public static func clone(_ value: TrySendError<T>, at location: Location) throws(Panic) -> TrySendError<T> {
+        public static func clone(_ value: TrySendError<Element>, at location: Location) throws(Panic) -> TrySendError<Element> {
             switch value {
             case .Full(let held):
                 return .Full(try Held.clone(
@@ -100,10 +100,10 @@ public enum TrySendError<T> {
         }
     }
 
-    public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == T {
-        public typealias Value = TrySendError<T>
+    public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == Element {
+        public typealias Value = TrySendError<Element>
 
-        public static func copy(_ value: TrySendError<T>) -> TrySendError<T> {
+        public static func copy(_ value: TrySendError<Element>) -> TrySendError<Element> {
             switch value {
             case .Full(let held): .Full(Held.copy(held))
             case .Disconnected(let held): .Disconnected(Held.copy(held))
@@ -112,11 +112,11 @@ public enum TrySendError<T> {
     }
 
     /// Derived: equal where both are the same variant and what they hold is equal by `eq`.
-    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T, Held.Other == T {
-        public typealias Value = TrySendError<T>
-        public typealias Other = TrySendError<T>
+    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == Element, Held.Other == Element {
+        public typealias Value = TrySendError<Element>
+        public typealias Other = TrySendError<Element>
 
-        public static func eq(_ value: TrySendError<T>, _ other: TrySendError<T>, at location: Location) throws(Panic) -> Swift.Bool {
+        public static func eq(_ value: TrySendError<Element>, _ other: TrySendError<Element>, at location: Location) throws(Panic) -> Swift.Bool {
             switch (value, other) {
             case (.Full(let held), .Full(let compared)), (.Disconnected(let held), .Disconnected(let compared)):
                 return try Held.eq(
@@ -232,14 +232,14 @@ public enum RecvTimeoutError: Equatable, Sendable {
 
 extension SendError {
     /// `SendError<T>` as generic code that holds the message otherwise holds it.
-    public func crossed<Other, Failure: Swift.Error>(_ crossing: (T) throws(Failure) -> Other) throws(Failure) -> SendError<Other> {
+    public func crossed<Other, Failure: Swift.Error>(_ crossing: (Element) throws(Failure) -> Other) throws(Failure) -> SendError<Other> {
         SendError<Other>(try crossing(_0))
     }
 }
 
 extension TrySendError {
     /// `TrySendError<T>` as generic code that holds the message otherwise holds it.
-    public func crossed<Other, Failure: Swift.Error>(_ crossing: (T) throws(Failure) -> Other) throws(Failure) -> TrySendError<Other> {
+    public func crossed<Other, Failure: Swift.Error>(_ crossing: (Element) throws(Failure) -> Other) throws(Failure) -> TrySendError<Other> {
         switch self {
         case .Full(let message): .Full(try crossing(message))
         case .Disconnected(let message): .Disconnected(try crossing(message))

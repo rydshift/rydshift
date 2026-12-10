@@ -300,7 +300,7 @@ extension Panics {
 
     /// The value of a constant or a static, which Rust evaluated as it compiled, so that it
     /// never panics where it runs.
-    public static func evaluated<T>(_ initializer: () throws(Panic) -> T) -> T {
+    public static func evaluated<Element>(_ initializer: () throws(Panic) -> Element) -> Element {
         do {
             return try initializer()
         } catch {

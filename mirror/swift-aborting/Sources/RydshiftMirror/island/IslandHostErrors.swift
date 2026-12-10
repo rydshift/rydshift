@@ -73,8 +73,8 @@ final class IslandHostErrors: @unchecked Sendable {
         }
         formatter.alternate = IslandCodecs.bool.decode(&reader)
         formatter.zeroPad = IslandCodecs.bool.decode(&reader)
-        formatter.width = IslandCodecs.option(IslandCodecs.u16).decode(&reader).map { Swift.Int($0) }
-        formatter.precision = IslandCodecs.option(IslandCodecs.u16).decode(&reader).map { Swift.Int($0) }
+        formatter.width = IslandCodecs.option(IslandCodecs.u16).decode(&reader).map { value in Swift.Int(value) }
+        formatter.precision = IslandCodecs.option(IslandCodecs.u16).decode(&reader).map { value in Swift.Int(value) }
         switch reader.number(UInt8.self) {
         case 0: formatter.debugHex = nil
         case 1: formatter.debugHex = .lower

@@ -6,15 +6,15 @@
 let iterPerformanceTippingSizeDiff: Swift.UInt = 16
 
 extension BTreeSet {
-    func cmp(_ left: T, _ right: T) throws(Panic) -> Ordering { try map.compare(left, right) }
+    func cmp(_ left: Held, _ right: Held) throws(Panic) -> Ordering { try map.compare(left, right) }
 
     /// The set's first and last elements.
-    var ends: (T, T)? {
+    var ends: (Held, Held)? {
         guard let low = first(), let high = last() else { return nil }
         return (low, high)
     }
 
-    public func difference(_ other: BTreeSet<T>) throws(Panic) -> SetDifference<T> {
+    public func difference(_ other: BTreeSet<Held>) throws(Panic) -> SetDifference<Held> {
         guard let selfEnds = ends, let otherEnds = other.ends else {
             return SetDifference(.iterate, iter(), other, Listed([]))
         }
@@ -39,7 +39,7 @@ extension BTreeSet {
         return SetDifference(.stitch, iter(), other, other.iter())
     }
 
-    public func intersection(_ other: BTreeSet<T>) throws(Panic) -> SetIntersection<T> {
+    public func intersection(_ other: BTreeSet<Held>) throws(Panic) -> SetIntersection<Held> {
         guard let selfEnds = ends, let otherEnds = other.ends else {
             return SetIntersection(.answer, nil, Listed([]), self, Listed([]))
         }
@@ -59,19 +59,19 @@ extension BTreeSet {
         return SetIntersection(.stitch, nil, iter(), self, other.iter())
     }
 
-    public func union(_ other: BTreeSet<T>) -> SetUnion<T> {
+    public func union(_ other: BTreeSet<Held>) -> SetUnion<Held> {
         SetUnion(SetMerge(self, iter(), other.iter()))
     }
 
-    public func symmetricDifference(_ other: BTreeSet<T>) -> SetSymmetricDifference<T> {
+    public func symmetricDifference(_ other: BTreeSet<Held>) -> SetSymmetricDifference<Held> {
         SetSymmetricDifference(SetMerge(self, iter(), other.iter()))
     }
 
-    public func isDisjoint(_ other: BTreeSet<T>) throws(Panic) -> Swift.Bool {
+    public func isDisjoint(_ other: BTreeSet<Held>) throws(Panic) -> Swift.Bool {
         try intersection(other).next() == nil
     }
 
-    public func isSubset(_ other: BTreeSet<T>) throws(Panic) -> Swift.Bool {
+    public func isSubset(_ other: BTreeSet<Held>) throws(Panic) -> Swift.Bool {
         if len > other.len { return false }
         guard let selfEnds = ends else { return true }
         guard let otherEnds = other.ends else { return false }
@@ -106,7 +106,7 @@ extension BTreeSet {
         return true
     }
 
-    public func isSuperset(_ other: BTreeSet<T>) throws(Panic) -> Swift.Bool {
+    public func isSuperset(_ other: BTreeSet<Held>) throws(Panic) -> Swift.Bool {
         try other.isSubset(self)
     }
 }
@@ -119,30 +119,30 @@ enum DifferenceKind {
     case stitch
 }
 
-public final class SetDifference<T>: Iter<T> {
+public final class SetDifference<Held>: Iter<Held> {
     let kind: DifferenceKind
-    let own: Listed<T>
-    let other: BTreeSet<T>
-    let others: Listed<T>
+    let own: Listed<Held>
+    let other: BTreeSet<Held>
+    let others: Listed<Held>
     /// The other set's next element, kept until it is passed: nil where none is peeked, and an
     /// absent element where the other set has ended.
-    var peeked: T??
+    var peeked: Held??
 
-    init(_ kind: DifferenceKind, _ own: Listed<T>, _ other: BTreeSet<T>, _ others: Listed<T>) {
+    init(_ kind: DifferenceKind, _ own: Listed<Held>, _ other: BTreeSet<Held>, _ others: Listed<Held>) {
         self.kind = kind
         self.own = own
         self.other = other
         self.others = others
     }
 
-    func peekOther() throws(Panic) -> T? {
+    func peekOther() throws(Panic) -> Held? {
         if let held = peeked { return held }
         let next = try others.next()
         peeked = .some(next)
         return next
     }
 
-    override func nextImpl() throws(Panic) -> T? {
+    override func nextImpl() throws(Panic) -> Held? {
         switch kind {
         case .iterate:
             return try own.next()
@@ -154,7 +154,7 @@ public final class SetDifference<T>: Iter<T> {
         case .stitch:
             guard var next = try own.next() else { return nil }
             while true {
-                let ordering = try peekOther().map { (held: T) throws(Panic) in try other.cmp(next, held) } ?? .Less
+                let ordering = try peekOther().map { (held: Held) throws(Panic) in try other.cmp(next, held) } ?? .Less
                 if ordering == .Less { return next }
                 if ordering == .Equal {
                     guard let following = try own.next() else { return nil }
@@ -179,11 +179,11 @@ public final class SetDifference<T>: Iter<T> {
     }
 
     public enum Clone: CloneWitness {
-        public typealias Value = SetDifference<T>
+        public typealias Value = SetDifference<Held>
 
         public static func clone(_ value: Value, at location: Location) throws(Panic) -> Value {
-            let own = try Listed<T>.Clone.clone(value.own, at: location)
-            let others = try Listed<T>.Clone.clone(value.others, at: location)
+            let own = try Listed<Held>.Clone.clone(value.own, at: location)
+            let others = try Listed<Held>.Clone.clone(value.others, at: location)
             let made = SetDifference(value.kind, own, value.other, others)
             made.peeked = value.peeked
             return made.dropsAs(value)
@@ -199,14 +199,14 @@ enum IntersectionKind {
     case stitch
 }
 
-public final class SetIntersection<T>: Iter<T> {
+public final class SetIntersection<Held>: Iter<Held> {
     let kind: IntersectionKind
-    var answer: T?
-    let small: Listed<T>
-    let large: BTreeSet<T>
-    let others: Listed<T>
+    var answer: Held?
+    let small: Listed<Held>
+    let large: BTreeSet<Held>
+    let others: Listed<Held>
 
-    init(_ kind: IntersectionKind, _ answer: T?, _ small: Listed<T>, _ large: BTreeSet<T>, _ others: Listed<T>) {
+    init(_ kind: IntersectionKind, _ answer: Held?, _ small: Listed<Held>, _ large: BTreeSet<Held>, _ others: Listed<Held>) {
         self.kind = kind
         self.answer = answer
         self.small = small
@@ -214,7 +214,7 @@ public final class SetIntersection<T>: Iter<T> {
         self.others = others
     }
 
-    override func nextImpl() throws(Panic) -> T? {
+    override func nextImpl() throws(Panic) -> Held? {
         switch kind {
         case .answer:
             defer { answer = nil }
@@ -249,37 +249,37 @@ public final class SetIntersection<T>: Iter<T> {
     }
 
     public enum Clone: CloneWitness {
-        public typealias Value = SetIntersection<T>
+        public typealias Value = SetIntersection<Held>
 
         public static func clone(_ value: Value, at location: Location) throws(Panic) -> Value {
             SetIntersection(
                 value.kind,
                 value.answer,
-                try Listed<T>.Clone.clone(value.small, at: location),
+                try Listed<Held>.Clone.clone(value.small, at: location),
                 value.large,
-                try Listed<T>.Clone.clone(value.others, at: location)
+                try Listed<Held>.Clone.clone(value.others, at: location)
             ).dropsAs(value)
         }
     }
 }
 
 /// Two sorted iterators taken in step (`MergeIterInner`): the one behind is held back.
-final class SetMerge<T> {
-    let set: BTreeSet<T>
-    let first: Listed<T>
-    let second: Listed<T>
+final class SetMerge<Held> {
+    let set: BTreeSet<Held>
+    let first: Listed<Held>
+    let second: Listed<Held>
     /// The element held back, and whether it is the first iterator's.
-    var peeked: (T, Swift.Bool)? = nil
+    var peeked: (Held, Swift.Bool)? = nil
 
-    init(_ set: BTreeSet<T>, _ first: Listed<T>, _ second: Listed<T>) {
+    init(_ set: BTreeSet<Held>, _ first: Listed<Held>, _ second: Listed<Held>) {
         self.set = set
         self.first = first
         self.second = second
     }
 
-    func nexts() throws(Panic) -> (T?, T?) {
-        var firstNext: T?
-        var secondNext: T?
+    func nexts() throws(Panic) -> (Held?, Held?) {
+        var firstNext: Held?
+        var secondNext: Held?
         let held = peeked
         peeked = nil
         if let held {
@@ -310,30 +310,30 @@ final class SetMerge<T> {
     }
 
     func lens() throws(Panic) -> (Swift.UInt, Swift.UInt) {
-        let heldFirst: Swift.UInt = peeked.map { (held: (T, Swift.Bool)) in held.1 ? 1 : 0 } ?? 0
-        let heldSecond: Swift.UInt = peeked.map { (held: (T, Swift.Bool)) in held.1 ? 0 : 1 } ?? 0
+        let heldFirst: Swift.UInt = peeked.map { (held: (Held, Swift.Bool)) in held.1 ? 1 : 0 } ?? 0
+        let heldSecond: Swift.UInt = peeked.map { (held: (Held, Swift.Bool)) in held.1 ? 0 : 1 } ?? 0
         return (try first.len() + heldFirst, try second.len() + heldSecond)
     }
 
-    func cloned(at location: Location) throws(Panic) -> SetMerge<T> {
+    func cloned(at location: Location) throws(Panic) -> SetMerge<Held> {
         let made = SetMerge(
             set,
-            try Listed<T>.Clone.clone(first, at: location),
-            try Listed<T>.Clone.clone(second, at: location)
+            try Listed<Held>.Clone.clone(first, at: location),
+            try Listed<Held>.Clone.clone(second, at: location)
         )
         made.peeked = peeked
         return made
     }
 }
 
-public final class SetUnion<T>: Iter<T> {
-    let merge: SetMerge<T>
+public final class SetUnion<Held>: Iter<Held> {
+    let merge: SetMerge<Held>
 
-    init(_ merge: SetMerge<T>) {
+    init(_ merge: SetMerge<Held>) {
         self.merge = merge
     }
 
-    override func nextImpl() throws(Panic) -> T? {
+    override func nextImpl() throws(Panic) -> Held? {
         let (first, second) = try merge.nexts()
         return first ?? second
     }
@@ -344,7 +344,7 @@ public final class SetUnion<T>: Iter<T> {
     }
 
     public enum Clone: CloneWitness {
-        public typealias Value = SetUnion<T>
+        public typealias Value = SetUnion<Held>
 
         public static func clone(_ value: Value, at location: Location) throws(Panic) -> Value {
             try SetUnion(value.merge.cloned(at: location)).dropsAs(value)
@@ -352,14 +352,14 @@ public final class SetUnion<T>: Iter<T> {
     }
 }
 
-public final class SetSymmetricDifference<T>: Iter<T> {
-    let merge: SetMerge<T>
+public final class SetSymmetricDifference<Held>: Iter<Held> {
+    let merge: SetMerge<Held>
 
-    init(_ merge: SetMerge<T>) {
+    init(_ merge: SetMerge<Held>) {
         self.merge = merge
     }
 
-    override func nextImpl() throws(Panic) -> T? {
+    override func nextImpl() throws(Panic) -> Held? {
         while true {
             let (first, second) = try merge.nexts()
             if first == nil || second == nil { return first ?? second }
@@ -372,7 +372,7 @@ public final class SetSymmetricDifference<T>: Iter<T> {
     }
 
     public enum Clone: CloneWitness {
-        public typealias Value = SetSymmetricDifference<T>
+        public typealias Value = SetSymmetricDifference<Held>
 
         public static func clone(_ value: Value, at location: Location) throws(Panic) -> Value {
             try SetSymmetricDifference(value.merge.cloned(at: location)).dropsAs(value)

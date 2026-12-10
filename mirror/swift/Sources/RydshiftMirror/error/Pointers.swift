@@ -18,32 +18,32 @@ public enum SharedError<Held: ErrorWitness>: ErrorWitness {
 }
 
 extension Box {
-    public enum Error<Held: ErrorWitness>: ErrorWitness where Held.Value == T {
-        public typealias Value = Box<T>
-        public typealias Bound0 = Box<T>.Debug<Held.Bound0>
-        public typealias Bound1 = Box<T>.Display<Held.Bound1>
+    public enum Error<Held: ErrorWitness>: ErrorWitness where Held.Value == Subject {
+        public typealias Value = Box<Subject>
+        public typealias Bound0 = Box<Subject>.Debug<Held.Bound0>
+        public typealias Bound1 = Box<Subject>.Display<Held.Bound1>
 
-        public static func source(_ value: Box<T>) throws(Panic) -> DynError? {
+        public static func source(_ value: Box<Subject>) throws(Panic) -> DynError? {
             try Held.source(value.value)
         }
 
-        public static func cause(_ value: Box<T>) throws(Panic) -> DynError? {
+        public static func cause(_ value: Box<Subject>) throws(Panic) -> DynError? {
             try Held.cause(value.value)
         }
     }
 }
 
 extension Rc {
-    public enum Error<Held: ErrorWitness>: ErrorWitness where Held.Value == T {
-        public typealias Value = Rc<T>
-        public typealias Bound0 = Rc<T>.Debug<Held.Bound0>
-        public typealias Bound1 = Rc<T>.Display<Held.Bound1>
+    public enum Error<Held: ErrorWitness>: ErrorWitness where Held.Value == Subject {
+        public typealias Value = Rc<Subject>
+        public typealias Bound0 = Rc<Subject>.Debug<Held.Bound0>
+        public typealias Bound1 = Rc<Subject>.Display<Held.Bound1>
 
-        public static func source(_ value: Rc<T>) throws(Panic) -> DynError? {
+        public static func source(_ value: Rc<Subject>) throws(Panic) -> DynError? {
             try Held.source(value.value)
         }
 
-        public static func cause(_ value: Rc<T>) throws(Panic) -> DynError? {
+        public static func cause(_ value: Rc<Subject>) throws(Panic) -> DynError? {
             try Held.cause(value.value)
         }
     }

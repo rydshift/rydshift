@@ -3,8 +3,8 @@ import Testing
 @testable import RydshiftMirror
 
 /// How Rust's `Debug` names the outcome of parsing `text` as a `NonZero` of `T`.
-private func nonZeroParsed<T: FixedWidthInteger>(_ text: StaticString, _ type: T.Type) -> Swift.String {
-    switch Integer<T>.nonZeroFromStr(Str(text)) {
+private func nonZeroParsed<Number: FixedWidthInteger>(_ text: StaticString, _ type: Number.Type) -> Swift.String {
+    switch Integer<Number>.nonZeroFromStr(Str(text)) {
     case .ok(let value): return "Ok(\(value))"
     case .err(let error): return "Err(\(error.kind.name))"
     }
@@ -45,10 +45,10 @@ private func nonZeroParsed<T: FixedWidthInteger>(_ text: StaticString, _ type: T
 }
 
 /// How Rust's `Debug` names the outcome of parsing `text` in `radix` as a `NonZero` of `T`.
-private func nonZeroRadixParsed<T: FixedWidthInteger>(
-    _ text: StaticString, _ radix: UInt32, _ type: T.Type
+private func nonZeroRadixParsed<Number: FixedWidthInteger>(
+    _ text: StaticString, _ radix: UInt32, _ type: Number.Type
 ) throws -> Swift.String {
-    switch try Integer<T>.nonZeroFromStrRadix(Str(text), radix) {
+    switch try Integer<Number>.nonZeroFromStrRadix(Str(text), radix) {
     case .ok(let value): return "Ok(\(value))"
     case .err(let error): return "Err(\(error.kind.name))"
     }

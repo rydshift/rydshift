@@ -2,46 +2,46 @@
 extension MutSlice {
     /// `AsRef<[T]>`, `Borrow<[T]>` and `Deref` of `&mut [T]`: its elements, borrowed to read.
     public enum Shared: AsRefWitness, BorrowWitness, DerefWitness {
-        public typealias Value = MutSlice<T>
-        public typealias Borrowed = ArraySlice<T>
-        public typealias Target = ArraySlice<T>
+        public typealias Value = MutSlice<Subject>
+        public typealias Borrowed = ArraySlice<Subject>
+        public typealias Target = ArraySlice<Subject>
 
-        public static func asRef(_ value: MutSlice<T>) -> ArraySlice<T> { value.shared }
-        public static func borrow(_ value: MutSlice<T>) -> ArraySlice<T> { value.shared }
-        public static func deref(_ value: MutSlice<T>) -> ArraySlice<T> { value.shared }
+        public static func asRef(_ value: MutSlice<Subject>) -> ArraySlice<Subject> { value.shared }
+        public static func borrow(_ value: MutSlice<Subject>) -> ArraySlice<Subject> { value.shared }
+        public static func deref(_ value: MutSlice<Subject>) -> ArraySlice<Subject> { value.shared }
     }
 
     /// `AsMut<[T]>` and `BorrowMut<[T]>` of `&mut [T]`: the window it is, reborrowed.
     public enum Lent: AsMutWitness, BorrowMutWitness {
-        public typealias Value = MutSlice<T>
-        public typealias Lent = MutSlice<T>
+        public typealias Value = MutSlice<Subject>
+        public typealias Lent = MutSlice<Subject>
         public typealias Bound0 = Shared
 
-        public static func asMut(_ value: MutRef<MutSlice<T>>) -> MutSlice<T> { value.value }
-        public static func borrowMut(_ value: MutRef<MutSlice<T>>) -> MutSlice<T> { value.value }
+        public static func asMut(_ value: MutRef<MutSlice<Subject>>) -> MutSlice<Subject> { value.value }
+        public static func borrowMut(_ value: MutRef<MutSlice<Subject>>) -> MutSlice<Subject> { value.value }
     }
 
     /// `AsMut<[T]>` and `BorrowMut<[T]>` when generic code names the target as `U`, whose
     /// `&mut U` representation is a `MutRef<U>`.
     public enum GenericLent: AsMutWitness, BorrowMutWitness {
-        public typealias Value = MutSlice<T>
-        public typealias Lent = MutRef<ArraySlice<T>>
+        public typealias Value = MutSlice<Subject>
+        public typealias Lent = MutRef<ArraySlice<Subject>>
         public typealias Bound0 = Shared
 
-        public static func asMut(_ value: MutRef<MutSlice<T>>) -> MutRef<ArraySlice<T>> {
+        public static func asMut(_ value: MutRef<MutSlice<Subject>>) -> MutRef<ArraySlice<Subject>> {
             value.value.genericPlace
         }
 
-        public static func borrowMut(_ value: MutRef<MutSlice<T>>) -> MutRef<ArraySlice<T>> {
+        public static func borrowMut(_ value: MutRef<MutSlice<Subject>>) -> MutRef<ArraySlice<Subject>> {
             value.value.genericPlace
         }
     }
 
     /// `Debug` of `&mut [T]`: its elements', by the impl of `[T]`.
-    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == ArraySlice<T> {
-        public typealias Value = MutSlice<T>
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == ArraySlice<Subject> {
+        public typealias Value = MutSlice<Subject>
 
-        public static func fmt(_ value: MutSlice<T>, _ formatter: Formatter) -> FmtResult {
+        public static func fmt(_ value: MutSlice<Subject>, _ formatter: Formatter) -> FmtResult {
             Held.fmt(value.shared, formatter)
         }
     }
@@ -49,7 +49,7 @@ extension MutSlice {
 
 extension Box {
     /// `AsMut<[T]>` and `BorrowMut<[T]>` of a boxed slice: a window of every element it holds.
-    public enum AsMutSlice<Element>: AsMutWitness, BorrowMutWitness where T == ArraySlice<Element> {
+    public enum AsMutSlice<Element>: AsMutWitness, BorrowMutWitness where Subject == ArraySlice<Element> {
         public typealias Value = Box<ArraySlice<Element>>
         public typealias Lent = MutSlice<Element>
         public typealias Bound0 = Contents
@@ -65,25 +65,25 @@ extension Box {
 
     /// `AsMut<T>` and `BorrowMut<T>` of a box of a value Swift holds in a place: the box's.
     public enum AsMutPlace: AsMutWitness, BorrowMutWitness {
-        public typealias Value = Box<T>
-        public typealias Lent = MutRef<T>
+        public typealias Value = Box<Subject>
+        public typealias Lent = MutRef<Subject>
         public typealias Bound0 = Contents
 
-        public static func asMut(_ value: MutRef<Box<T>>) -> MutRef<T> { place(value.value) }
-        public static func borrowMut(_ value: MutRef<Box<T>>) -> MutRef<T> { place(value.value) }
+        public static func asMut(_ value: MutRef<Box<Subject>>) -> MutRef<Subject> { place(value.value) }
+        public static func borrowMut(_ value: MutRef<Box<Subject>>) -> MutRef<Subject> { place(value.value) }
 
-        static func place(_ boxed: Box<T>) -> MutRef<T> {
-            MutRef(get: { boxed.value }, set: { (written: T) in boxed.value = written })
+        static func place(_ boxed: Box<Subject>) -> MutRef<Subject> {
+            MutRef(get: { boxed.value }, set: { (written: Subject) in boxed.value = written })
         }
     }
 
     /// `AsMut<T>` and `BorrowMut<T>` of a box of an object of the runtime's, which a `&mut` of is.
     public enum AsMutHeld: AsMutWitness, BorrowMutWitness {
-        public typealias Value = Box<T>
-        public typealias Lent = T
+        public typealias Value = Box<Subject>
+        public typealias Lent = Subject
         public typealias Bound0 = Contents
 
-        public static func asMut(_ value: MutRef<Box<T>>) -> T { value.value.value }
-        public static func borrowMut(_ value: MutRef<Box<T>>) -> T { value.value.value }
+        public static func asMut(_ value: MutRef<Box<Subject>>) -> Subject { value.value.value }
+        public static func borrowMut(_ value: MutRef<Box<Subject>>) -> Subject { value.value.value }
     }
 }

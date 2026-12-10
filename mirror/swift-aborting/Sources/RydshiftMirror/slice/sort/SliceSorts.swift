@@ -2,44 +2,44 @@
 /// The sorts and selection of a mutable slice: each sorts the elements the slice views, in their
 /// place, as the same sort of an array sorts its own.
 extension Sorts {
-    public static func sort<T, Ordered: PartialOrdWitness>(
-        _ values: MutSlice<T>, _ ordering: Ordered.Type, _ layout: SortLayout
-    ) where Ordered.Value == T, Ordered.Other == T {
-        values.lend { (held: inout [T]) in sort(&held, ordering, layout) }
+    public static func sort<Element, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<Element>, _ ordering: Ordered.Type, _ layout: SortLayout
+    ) where Ordered.Value == Element, Ordered.Other == Element {
+        values.lend { (held: inout [Element]) in sort(&held, ordering, layout) }
     }
 
-    public static func sortBy<T>(
-        _ values: MutSlice<T>, _ compare: @escaping (T, T) -> Ordering,
+    public static func sortBy<Element>(
+        _ values: MutSlice<Element>, _ compare: @escaping (Element, Element) -> Ordering,
         _ layout: SortLayout
     ) {
-        values.lend { (held: inout [T]) in sortBy(&held, compare, layout) }
+        values.lend { (held: inout [Element]) in sortBy(&held, compare, layout) }
     }
 
-    public static func sortByKey<T, K, Ordered: PartialOrdWitness>(
-        _ values: MutSlice<T>, _ key: @escaping (T) -> K, _ ordering: Ordered.Type,
-        _ layout: SortLayout, _ dropKey: ((K) -> Void)? = nil
-    ) where Ordered.Value == K, Ordered.Other == K {
-        values.lend { (held: inout [T]) in sortByKey(&held, key, ordering, layout, dropKey) }
+    public static func sortByKey<Element, Key, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<Element>, _ key: @escaping (Element) -> Key, _ ordering: Ordered.Type,
+        _ layout: SortLayout, _ dropKey: ((Key) -> Void)? = nil
+    ) where Ordered.Value == Key, Ordered.Other == Key {
+        values.lend { (held: inout [Element]) in sortByKey(&held, key, ordering, layout, dropKey) }
     }
 
-    public static func sortUnstable<T, Ordered: PartialOrdWitness>(
-        _ values: MutSlice<T>, _ ordering: Ordered.Type, _ layout: SortLayout
-    ) where Ordered.Value == T, Ordered.Other == T {
-        values.lend { (held: inout [T]) in sortUnstable(&held, ordering, layout) }
+    public static func sortUnstable<Element, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<Element>, _ ordering: Ordered.Type, _ layout: SortLayout
+    ) where Ordered.Value == Element, Ordered.Other == Element {
+        values.lend { (held: inout [Element]) in sortUnstable(&held, ordering, layout) }
     }
 
-    public static func sortUnstableBy<T>(
-        _ values: MutSlice<T>, _ compare: @escaping (T, T) -> Ordering,
+    public static func sortUnstableBy<Element>(
+        _ values: MutSlice<Element>, _ compare: @escaping (Element, Element) -> Ordering,
         _ layout: SortLayout
     ) {
-        values.lend { (held: inout [T]) in sortUnstableBy(&held, compare, layout) }
+        values.lend { (held: inout [Element]) in sortUnstableBy(&held, compare, layout) }
     }
 
-    public static func sortUnstableByKey<T, K, Ordered: PartialOrdWitness>(
-        _ values: MutSlice<T>, _ key: @escaping (T) -> K, _ ordering: Ordered.Type,
-        _ layout: SortLayout, _ dropKey: ((K) -> Void)? = nil
-    ) where Ordered.Value == K, Ordered.Other == K {
-        values.lend { (held: inout [T]) in
+    public static func sortUnstableByKey<Element, Key, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<Element>, _ key: @escaping (Element) -> Key, _ ordering: Ordered.Type,
+        _ layout: SortLayout, _ dropKey: ((Key) -> Void)? = nil
+    ) where Ordered.Value == Key, Ordered.Other == Key {
+        values.lend { (held: inout [Element]) in
             sortUnstableByKey(&held, key, ordering, layout, dropKey)
         }
     }
@@ -47,9 +47,9 @@ extension Sorts {
     /// `select_nth_unstable`: what is before the element that belongs at `index`, its place, and
     /// what is after it.
     @discardableResult
-    public static func selectNthUnstable<T, Ordered: PartialOrdWitness>(
-        _ values: MutSlice<T>, _ index: Swift.UInt, _ ordering: Ordered.Type, _ layout: SortLayout
-    ) -> (MutSlice<T>, MutRef<T>, MutSlice<T>) where Ordered.Value == T, Ordered.Other == T {
+    public static func selectNthUnstable<Element, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<Element>, _ index: Swift.UInt, _ ordering: Ordered.Type, _ layout: SortLayout
+    ) -> (MutSlice<Element>, MutRef<Element>, MutSlice<Element>) where Ordered.Value == Element, Ordered.Other == Element {
         selected(
             values, index,
             ordered(ordering, at: StdLocations.current.slices.sliceSelectNthUnstableCompare),
@@ -58,19 +58,19 @@ extension Sorts {
 
     /// `select_nth_unstable_by`: by the closure giving `Less`.
     @discardableResult
-    public static func selectNthUnstableBy<T>(
-        _ values: MutSlice<T>, _ index: Swift.UInt, _ compare: @escaping (T, T) -> Ordering,
+    public static func selectNthUnstableBy<Element>(
+        _ values: MutSlice<Element>, _ index: Swift.UInt, _ compare: @escaping (Element, Element) -> Ordering,
         _ layout: SortLayout
-    ) -> (MutSlice<T>, MutRef<T>, MutSlice<T>) {
+    ) -> (MutSlice<Element>, MutRef<Element>, MutSlice<Element>) {
         selected(values, index, byOrdering(compare), layout)
     }
 
     /// `select_nth_unstable_by_key`: by `lt` of two keys, made for every comparison.
     @discardableResult
-    public static func selectNthUnstableByKey<T, K, Ordered: PartialOrdWitness>(
-        _ values: MutSlice<T>, _ index: Swift.UInt, _ key: @escaping (T) -> K,
-        _ ordering: Ordered.Type, _ layout: SortLayout, _ dropKey: ((K) -> Void)? = nil
-    ) -> (MutSlice<T>, MutRef<T>, MutSlice<T>) where Ordered.Value == K, Ordered.Other == K {
+    public static func selectNthUnstableByKey<Element, Key, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<Element>, _ index: Swift.UInt, _ key: @escaping (Element) -> Key,
+        _ ordering: Ordered.Type, _ layout: SortLayout, _ dropKey: ((Key) -> Void)? = nil
+    ) -> (MutSlice<Element>, MutRef<Element>, MutSlice<Element>) where Ordered.Value == Key, Ordered.Other == Key {
         selected(
             values, index,
             byKey(
@@ -81,22 +81,22 @@ extension Sorts {
 
     /// The elements the slice views partitioned at `index` by `isLess`, in their place: what is
     /// before it, its place, and what is after it.
-    static func selected<T>(
-        _ values: MutSlice<T>, _ index: Swift.UInt, _ isLess: IsLess<T>, _ layout: SortLayout
-    ) -> (MutSlice<T>, MutRef<T>, MutSlice<T>) {
-        values.lend { (held: inout [T]) in
+    static func selected<Element>(
+        _ values: MutSlice<Element>, _ index: Swift.UInt, _ isLess: IsLess<Element>, _ layout: SortLayout
+    ) -> (MutSlice<Element>, MutRef<Element>, MutSlice<Element>) {
+        values.lend { (held: inout [Element]) in
             partitionAtIndex(&held, 0, held.count, Swift.Int(clamping: index), isLess, layout)
         }
         let position = Swift.Int(index)
         return (values.window(0..<position), values.place(position), values.window((position + 1)..<values.count))
     }
 
-    public static func sortByCachedKey<T, K, Ordered: PartialOrdWitness>(
-        _ values: MutSlice<T>, _ key: (T) -> K, _ ordering: Ordered.Type, _ narrow: SortLayout,
-        _ wide: SortLayout, _ dropKey: ((K) -> Void)? = nil,
+    public static func sortByCachedKey<Element, Key, Ordered: PartialOrdWitness>(
+        _ values: MutSlice<Element>, _ key: (Element) -> Key, _ ordering: Ordered.Type, _ narrow: SortLayout,
+        _ wide: SortLayout, _ dropKey: ((Key) -> Void)? = nil,
         _ dropKeyer: (() -> Void)? = nil
-    ) where Ordered.Value == K, Ordered.Other == K {
-        values.lend { (held: inout [T]) in
+    ) where Ordered.Value == Key, Ordered.Other == Key {
+        values.lend { (held: inout [Element]) in
             sortByCachedKey(&held, key, ordering, narrow, wide, dropKey, dropKeyer)
         }
     }

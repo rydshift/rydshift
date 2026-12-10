@@ -13,11 +13,11 @@ func debugOperation(
 }
 
 extension SetDifference {
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = SetDifference<T>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = SetDifference<Held>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
-            let elements = TupleListedDebug<T, Element>.self
+            let elements = TupleListedDebug<Held, Element>.self
             return debugOperation("Difference", formatter) { (inner: Formatter) -> FmtResult in
                 switch value.kind {
                 case .stitch:
@@ -26,7 +26,7 @@ extension SetDifference {
                             written, Str("Peekable"),
                             [
                                 (Str("iter"), debugValue(value.others, elements)),
-                                (Str("peeked"), debugValue(value.peeked, Option<T?>.Debug<Option<T>.Debug<Element>>.self)),
+                                (Str("peeked"), debugValue(value.peeked, Option<Held?>.Debug<Option<Held>.Debug<Element>>.self)),
                             ])
                     }
                     return Formatter.debugStruct(
@@ -38,7 +38,7 @@ extension SetDifference {
                         inner, Str("Search"),
                         [
                             (Str("self_iter"), debugValue(value.own, elements)),
-                            (Str("other_iter"), debugValue(value.other, BTreeSet<T>.Debug<Element>.self)),
+                            (Str("other_iter"), debugValue(value.other, BTreeSet<Held>.Debug<Element>.self)),
                         ])
                 case .iterate:
                     let tuple = DebugTuple(inner, Str("Iterate"))
@@ -51,11 +51,11 @@ extension SetDifference {
 }
 
 extension SetIntersection {
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = SetIntersection<T>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = SetIntersection<Held>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
-            let elements = TupleListedDebug<T, Element>.self
+            let elements = TupleListedDebug<Held, Element>.self
             return debugOperation("Intersection", formatter) { (inner: Formatter) -> FmtResult in
                 switch value.kind {
                 case .stitch:
@@ -67,11 +67,11 @@ extension SetIntersection {
                         inner, Str("Search"),
                         [
                             (Str("small_iter"), debugValue(value.small, elements)),
-                            (Str("large_set"), debugValue(value.large, BTreeSet<T>.Debug<Element>.self)),
+                            (Str("large_set"), debugValue(value.large, BTreeSet<Held>.Debug<Element>.self)),
                         ])
                 case .answer:
                     let tuple = DebugTuple(inner, Str("Answer"))
-                    tuple.field(debugValue(value.answer, Option<T>.Debug<Element>.self))
+                    tuple.field(debugValue(value.answer, Option<Held>.Debug<Element>.self))
                     return tuple.finish()
                 }
             }
@@ -82,8 +82,8 @@ extension SetIntersection {
 extension SetMerge {
     /// `MergeIterInner(a, b, peeked)`, where `peeked` is the item held back and which side it is of.
     func debug<Element: DebugWitness>(_ formatter: Formatter, _ element: Element.Type) -> FmtResult
-    where Element.Value == T {
-        let elements = TupleListedDebug<T, Element>.self
+    where Element.Value == Held {
+        let elements = TupleListedDebug<Held, Element>.self
         let tuple = DebugTuple(formatter, Str("MergeIterInner"))
         tuple.field(debugValue(first, elements))
         tuple.field(debugValue(second, elements))
@@ -103,8 +103,8 @@ extension SetMerge {
 }
 
 extension SetUnion {
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = SetUnion<T>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = SetUnion<Held>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             debugOperation("Union", formatter) { (inner: Formatter) -> FmtResult in
@@ -115,8 +115,8 @@ extension SetUnion {
 }
 
 extension SetSymmetricDifference {
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = SetSymmetricDifference<T>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = SetSymmetricDifference<Held>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             debugOperation("SymmetricDifference", formatter) { (inner: Formatter) -> FmtResult in

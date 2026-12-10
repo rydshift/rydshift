@@ -131,29 +131,29 @@ public enum FloatFromFloat<Source: BinaryFloatingPoint, Target: BinaryFloatingPo
 extension Integer {
     /// `FromStr` of an integer: decimal digits.
     public enum FromStr: FromStrWitness {
-        public typealias Value = T
+        public typealias Value = Number
         public typealias Err = ParseIntError
 
         /// Its error owns nothing with a destructor.
         public static func _dropErr(_ err: ParseIntError) throws(Panic) {}
 
-        public static func fromStr(_ text: Str) throws(Panic) -> RustResult<T, ParseIntError> {
-            Integer<T>.fromStr(text)
+        public static func fromStr(_ text: Str) throws(Panic) -> RustResult<Number, ParseIntError> {
+            Integer<Number>.fromStr(text)
         }
     }
 }
 
-extension Floating where T: RustFloat {
+extension Floating where Number: RustFloat {
     /// `FromStr` of a float, as `str::parse` reads one.
     public enum FromStr: FromStrWitness {
-        public typealias Value = T
+        public typealias Value = Number
         public typealias Err = ParseFloatError
 
         /// Its error owns nothing with a destructor.
         public static func _dropErr(_ err: ParseFloatError) throws(Panic) {}
 
-        public static func fromStr(_ text: Str) throws(Panic) -> RustResult<T, ParseFloatError> {
-            Floating<T>.fromStr(text)
+        public static func fromStr(_ text: Str) throws(Panic) -> RustResult<Number, ParseFloatError> {
+            Floating<Number>.fromStr(text)
         }
     }
 }

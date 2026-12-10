@@ -4,18 +4,18 @@
 
 extension SliceRuns {
     /// What is left of the slice.
-    func left() -> ArraySlice<T> {
+    func left() -> ArraySlice<Held> {
         ArraySlice((start..<end).map(element))
     }
 
     /// `name { v, finished }`.
     func debugAs<Element: DebugWitness>(
         _ name: StaticString, _ formatter: Formatter, _ element: Element.Type
-    ) -> FmtResult where Element.Value == T {
+    ) -> FmtResult where Element.Value == Held {
         Formatter.debugStruct(
             formatter, Str(name),
             [
-                (Str("v"), debugValue(left(), Slices<T>.Debug<Element>.self)),
+                (Str("v"), debugValue(left(), Slices<Held>.Debug<Element>.self)),
                 (Str("finished"), debugValue(finished, Boolean.Debug.self)),
             ])
     }
@@ -36,8 +36,8 @@ extension SliceRuns {
 extension SlicePieces {
     /// `Split`, `SplitInclusive` and `RSplit` write their runs; `SplitN` and `RSplitN` the
     /// `GenericSplitN` of the runs and the count left.
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = SlicePieces<T, Piece>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = SlicePieces<Held, Piece>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             let runs = value.runs
@@ -66,19 +66,19 @@ extension SlicePieces {
 }
 
 /// `name { v, chunk_size }`, or `name { v, rem, chunk_size }` where it leaves a remainder.
-func debugChunks<T, Element: DebugWitness>(
-    _ name: StaticString, _ formatter: Formatter, _ left: ArraySlice<T>, _ rem: ArraySlice<T>?,
+func debugChunks<Held, Element: DebugWitness>(
+    _ name: StaticString, _ formatter: Formatter, _ left: ArraySlice<Held>, _ rem: ArraySlice<Held>?,
     _ size: Swift.Int, _ element: Element.Type
-) -> FmtResult where Element.Value == T {
-    var fields = [(Str("v"), debugValue(left, Slices<T>.Debug<Element>.self))]
-    if let rem { fields.append((Str("rem"), debugValue(rem, Slices<T>.Debug<Element>.self))) }
+) -> FmtResult where Element.Value == Held {
+    var fields = [(Str("v"), debugValue(left, Slices<Held>.Debug<Element>.self))]
+    if let rem { fields.append((Str("rem"), debugValue(rem, Slices<Held>.Debug<Element>.self))) }
     fields.append((Str("chunk_size"), debugValue(Swift.UInt(size), Integer<Swift.UInt>.Debug.self)))
     return Formatter.debugStruct(formatter, Str(name), fields)
 }
 
 extension Chunks {
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = Chunks<T>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = Chunks<Held>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             debugChunks("Chunks", formatter, value.slice, nil, value.size, Element.self)
@@ -87,8 +87,8 @@ extension Chunks {
 }
 
 extension ChunksExact {
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = ChunksExact<T>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = ChunksExact<Held>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             debugChunks("ChunksExact", formatter, value.slice, value.rem, value.size, Element.self)
@@ -97,8 +97,8 @@ extension ChunksExact {
 }
 
 extension RChunks {
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = RChunks<T>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = RChunks<Held>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             debugChunks("RChunks", formatter, value.slice, nil, value.size, Element.self)
@@ -107,8 +107,8 @@ extension RChunks {
 }
 
 extension RChunksExact {
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = RChunksExact<T>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = RChunksExact<Held>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             debugChunks("RChunksExact", formatter, value.slice, value.rem, value.size, Element.self)
@@ -118,14 +118,14 @@ extension RChunksExact {
 
 extension Windows {
     /// `Windows { v, size }`.
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = Windows<T>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = Windows<Held>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             Formatter.debugStruct(
                 formatter, Str("Windows"),
                 [
-                    (Str("v"), debugValue(value.slice, Slices<T>.Debug<Element>.self)),
+                    (Str("v"), debugValue(value.slice, Slices<Held>.Debug<Element>.self)),
                     (Str("size"), debugValue(Swift.UInt(value.size), Integer<Swift.UInt>.Debug.self)),
                 ])
         }

@@ -50,7 +50,7 @@ extension Vec {
     /// a change puts in the view is made back a value of this vector's, and the view then holds
     /// one made `toward` of it, as of each it held: an object of the runtime's the view's caller
     /// puts in it and changes after is a view of this one's too.
-    public func placed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> Vec<Other> {
+    public func placed<Other>(_ toward: @escaping (Held) -> Other, _ back: @escaping (Other) -> Held) -> Vec<Other> {
         if let source = placing?.source as? Vec<Other> { return source }
         let writing = Placing(source: self) { [self] (changed: Vec<Other>) in
             take(changed.storedElements.map(back), changed.storedGrowth, changed.storedCap)
@@ -70,7 +70,7 @@ extension Vec {
     }
 
     /// What a view of the vector's place holds, as one change of it.
-    func take(_ elements: [T], _ growth: VecGrowth, _ cap: Cap) {
+    func take(_ elements: [Held], _ growth: VecGrowth, _ cap: Cap) {
         storedElements = elements
         storedGrowth = growth
         storedCap = cap
@@ -83,7 +83,7 @@ extension VecDeque {
     /// each of whose changes, made back by `back`, is made this deque's too, in place, each
     /// element in the same slot of a ring of the same capacity, and which then holds this one's
     /// elements made `toward` again, as `Vec.placed` holds its elements.
-    public func placed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> VecDeque<Other> {
+    public func placed<Other>(_ toward: @escaping (Held) -> Other, _ back: @escaping (Other) -> Held) -> VecDeque<Other> {
         if let source = placing?.source as? VecDeque<Other> { return source }
         let writing = Placing(source: self) { [self] (changed: VecDeque<Other>) in
             storedRing = changed.storedRing.map { (slot: Other?) in slot.map(back) }
@@ -95,12 +95,12 @@ extension VecDeque {
             wrote()
         }
         let made = VecDeque<Other>(
-            ring: storedRing.map { (slot: T?) in slot.map(toward) }, head: storedHead,
+            ring: storedRing.map { (slot: Held?) in slot.map(toward) }, head: storedHead,
             count: storedCount, growth: storedGrowth, cap: storedCap, placing: writing)
         made.storedZeroHead = storedZeroHead
         viewing.add { [weak self, weak made] () -> Swift.Bool in
             guard let self, let made else { return false }
-            made.storedRing = storedRing.map { (slot: T?) in slot.map(toward) }
+            made.storedRing = storedRing.map { (slot: Held?) in slot.map(toward) }
             made.storedHead = storedHead
             made.storedCount = storedCount
             made.storedGrowth = storedGrowth

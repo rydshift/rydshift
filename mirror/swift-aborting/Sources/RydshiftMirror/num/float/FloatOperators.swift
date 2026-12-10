@@ -4,58 +4,58 @@
 
 extension Floating {
     public enum Add: AddWitness {
-        public typealias Value = T
-        public typealias Rhs = T
-        public typealias Output = T
+        public typealias Value = Number
+        public typealias Rhs = Number
+        public typealias Output = Number
 
         @inlinable
-        public static func add(_ value: T, _ rhs: T, at location: Location) -> T { value + rhs }
+        public static func add(_ value: Number, _ rhs: Number, at location: Location) -> Number { value + rhs }
     }
 
     public enum Sub: SubWitness {
-        public typealias Value = T
-        public typealias Rhs = T
-        public typealias Output = T
+        public typealias Value = Number
+        public typealias Rhs = Number
+        public typealias Output = Number
 
         @inlinable
-        public static func sub(_ value: T, _ rhs: T, at location: Location) -> T { value - rhs }
+        public static func sub(_ value: Number, _ rhs: Number, at location: Location) -> Number { value - rhs }
     }
 
     public enum Mul: MulWitness {
-        public typealias Value = T
-        public typealias Rhs = T
-        public typealias Output = T
+        public typealias Value = Number
+        public typealias Rhs = Number
+        public typealias Output = Number
 
         @inlinable
-        public static func mul(_ value: T, _ rhs: T, at location: Location) -> T { value * rhs }
+        public static func mul(_ value: Number, _ rhs: Number, at location: Location) -> Number { value * rhs }
     }
 
     public enum Div: DivWitness {
-        public typealias Value = T
-        public typealias Rhs = T
-        public typealias Output = T
+        public typealias Value = Number
+        public typealias Rhs = Number
+        public typealias Output = Number
 
         @inlinable
-        public static func div(_ value: T, _ rhs: T, at location: Location) -> T { value / rhs }
+        public static func div(_ value: Number, _ rhs: Number, at location: Location) -> Number { value / rhs }
     }
 
     public enum Rem: RemWitness {
-        public typealias Value = T
-        public typealias Rhs = T
-        public typealias Output = T
+        public typealias Value = Number
+        public typealias Rhs = Number
+        public typealias Output = Number
 
         @inlinable
-        public static func rem(_ value: T, _ rhs: T, at location: Location) -> T {
+        public static func rem(_ value: Number, _ rhs: Number, at location: Location) -> Number {
             value.truncatingRemainder(dividingBy: rhs)
         }
     }
 
     public enum Neg: NegWitness {
-        public typealias Value = T
-        public typealias Output = T
+        public typealias Value = Number
+        public typealias Output = Number
 
         @inlinable
-        public static func neg(_ value: T, at location: Location) -> T { -value }
+        public static func neg(_ value: Number, at location: Location) -> Number { -value }
     }
 
     public typealias AddAssign = AddAssigning<Add>

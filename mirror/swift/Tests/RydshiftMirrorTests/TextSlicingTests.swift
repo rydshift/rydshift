@@ -3,7 +3,7 @@ import Testing
 @testable import RydshiftMirror
 
 func words(_ text: Str?) -> Swift.String? {
-    text.map { Swift.String(decoding: $0.bytes, as: UTF8.self) }
+    text.map { value in Swift.String(decoding: value.bytes, as: UTF8.self) }
 }
 
 @Test(.stdLocations) func textIsSlicedAtCharBoundariesAsRustSlicesIt() throws {

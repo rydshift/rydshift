@@ -6,14 +6,14 @@ extension Integer {
     /// An integer is written by the method of its width and sign; a slice of them is one write of
     /// all their bytes, as Rust's `hash_slice` of an integer is.
     public enum Hash: HashWitness {
-        public typealias Value = T
+        public typealias Value = Number
 
         public static func hash<State, Hashing: HasherWitness>(
-            _ value: T, _ state: MutRef<State>, _ hashing: Hashing.Type
+            _ value: Number, _ state: MutRef<State>, _ hashing: Hashing.Type
         ) where Hashing.Value == State {
-            if T.self == Swift.Int.self { return Hashing.writeIsize(state, Swift.Int(truncatingIfNeeded: value)) }
-            if T.self == Swift.UInt.self { return Hashing.writeUsize(state, Swift.UInt(truncatingIfNeeded: value)) }
-            switch (T.isSigned, T.bitWidth) {
+            if Number.self == Swift.Int.self { return Hashing.writeIsize(state, Swift.Int(truncatingIfNeeded: value)) }
+            if Number.self == Swift.UInt.self { return Hashing.writeUsize(state, Swift.UInt(truncatingIfNeeded: value)) }
+            switch (Number.isSigned, Number.bitWidth) {
             case (false, 8): Hashing.writeU8(state, UInt8(truncatingIfNeeded: value))
             case (false, 16): Hashing.writeU16(state, UInt16(truncatingIfNeeded: value))
             case (false, 32): Hashing.writeU32(state, UInt32(truncatingIfNeeded: value))
@@ -28,7 +28,7 @@ extension Integer {
         }
 
         public static func hashSlice<State, Hashing: HasherWitness>(
-            _ values: ArraySlice<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+            _ values: ArraySlice<Number>, _ state: MutRef<State>, _ hashing: Hashing.Type
         ) where Hashing.Value == State {
             Hashing.write(state, values.flatMap(littleEndian)[...])
         }
@@ -95,11 +95,11 @@ extension RustString {
 
 extension Option {
     /// The discriminant as an `isize`, then the payload, as the derive writes them.
-    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == T {
-        public typealias Value = T?
+    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == Subject {
+        public typealias Value = Subject?
 
         public static func hash<State, Hashing: HasherWitness>(
-            _ value: T?, _ state: MutRef<State>, _ hashing: Hashing.Type
+            _ value: Subject?, _ state: MutRef<State>, _ hashing: Hashing.Type
         ) where Hashing.Value == State {
             Hashing.writeIsize(state, value == nil ? 0 : 1)
             if let payload = value { Held.hash(payload, state, hashing) }
@@ -109,11 +109,11 @@ extension Option {
 
 extension Slices {
     /// The length, then the elements by their `hash_slice`.
-    public enum Hash<Element: HashWitness>: HashWitness where Element.Value == T {
-        public typealias Value = ArraySlice<T>
+    public enum Hash<Element: HashWitness>: HashWitness where Element.Value == Held {
+        public typealias Value = ArraySlice<Held>
 
         public static func hash<State, Hashing: HasherWitness>(
-            _ value: ArraySlice<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+            _ value: ArraySlice<Held>, _ state: MutRef<State>, _ hashing: Hashing.Type
         ) where Hashing.Value == State {
             Hashing.writeLengthPrefix(state, Swift.UInt(value.count))
             Element.hashSlice(value, state, hashing)
@@ -123,36 +123,36 @@ extension Slices {
 
 extension Vec {
     /// A vector is hashed as the slice of its elements.
-    public enum Hash<Element: HashWitness>: HashWitness where Element.Value == T {
-        public typealias Value = Vec<T>
+    public enum Hash<Element: HashWitness>: HashWitness where Element.Value == Held {
+        public typealias Value = Vec<Held>
 
         public static func hash<State, Hashing: HasherWitness>(
-            _ value: Vec<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+            _ value: Vec<Held>, _ state: MutRef<State>, _ hashing: Hashing.Type
         ) where Hashing.Value == State {
-            Slices<T>.Hash<Element>.hash(value.elements[...], state, hashing)
+            Slices<Held>.Hash<Element>.hash(value.elements[...], state, hashing)
         }
     }
 }
 
 extension Arrays {
     /// An array is hashed as the slice of its elements.
-    public enum Hash<Element: HashWitness>: HashWitness where Element.Value == T {
-        public typealias Value = [T]
+    public enum Hash<Element: HashWitness>: HashWitness where Element.Value == Held {
+        public typealias Value = [Held]
 
         public static func hash<State, Hashing: HasherWitness>(
-            _ value: [T], _ state: MutRef<State>, _ hashing: Hashing.Type
+            _ value: [Held], _ state: MutRef<State>, _ hashing: Hashing.Type
         ) where Hashing.Value == State {
-            Slices<T>.Hash<Element>.hash(value[...], state, hashing)
+            Slices<Held>.Hash<Element>.hash(value[...], state, hashing)
         }
     }
 }
 
 extension Box {
-    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == T {
-        public typealias Value = Box<T>
+    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == Subject {
+        public typealias Value = Box<Subject>
 
         public static func hash<State, Hashing: HasherWitness>(
-            _ value: Box<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+            _ value: Box<Subject>, _ state: MutRef<State>, _ hashing: Hashing.Type
         ) where Hashing.Value == State {
             Held.hash(value.value, state, hashing)
         }
@@ -175,11 +175,11 @@ public struct TupleHash<each Field: HashWitness>: HashWitness {
 extension RustResult {
     /// The discriminant as an `isize`, then the payload, as the derive writes them.
     public enum Hash<Held: HashWitness, Failure: HashWitness>: HashWitness
-    where Held.Value == T, Failure.Value == E {
-        public typealias Value = RustResult<T, E>
+    where Held.Value == Element, Failure.Value == FailureType {
+        public typealias Value = RustResult<Element, FailureType>
 
         public static func hash<State, Hashing: HasherWitness>(
-            _ value: RustResult<T, E>, _ state: MutRef<State>, _ hashing: Hashing.Type
+            _ value: RustResult<Element, FailureType>, _ state: MutRef<State>, _ hashing: Hashing.Type
         ) where Hashing.Value == State {
             switch value {
             case .ok(let held):

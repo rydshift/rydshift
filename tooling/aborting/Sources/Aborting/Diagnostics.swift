@@ -80,7 +80,7 @@ func typeChecked(_ arguments: [String]) throws -> [Diagnostic] {
     process.waitUntilExit()
     let text = plain(String(decoding: data, as: UTF8.self))
     let diagnostics = parsed(lines: text)
-    if process.terminationStatus != 0 && !diagnostics.contains(where: { $0.severity == "error" }) {
+    if process.terminationStatus != 0 && !diagnostics.contains(where: { value in value.severity == "error" }) {
         throw Failure("swiftc failed without a diagnostic of a file:\n\(text)")
     }
     return diagnostics
@@ -160,7 +160,7 @@ func built(_ package: URL, scratch: URL) throws -> Set<Diagnostic> {
     process.waitUntilExit()
     let text = plain(String(decoding: data, as: UTF8.self))
     let diagnostics = Set(parsed(lines: text))
-    if process.terminationStatus != 0 && !diagnostics.contains(where: { $0.severity == "error" }) {
+    if process.terminationStatus != 0 && !diagnostics.contains(where: { value in value.severity == "error" }) {
         throw Failure("the build failed without a diagnostic of a file:\n\(text)")
     }
     return diagnostics

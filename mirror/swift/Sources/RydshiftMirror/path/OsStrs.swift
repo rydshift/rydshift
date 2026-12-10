@@ -124,7 +124,7 @@ public enum OsStrs {
         try RustString.fromUtf8Lossy(bytes.elements[...])
     }
 
-    public static func isAscii(_ bytes: Vec<UInt8>) -> Swift.Bool { bytes.elements.allSatisfy { $0 < 0x80 } }
+    public static func isAscii(_ bytes: Vec<UInt8>) -> Swift.Bool { bytes.elements.allSatisfy { value in value < 0x80 } }
 
     static func lower(_ byte: UInt8) -> UInt8 { (0x41...0x5A).contains(byte) ? byte | 0x20 : byte }
     static func upper(_ byte: UInt8) -> UInt8 { (0x61...0x7A).contains(byte) ? byte & ~0x20 : byte }
@@ -143,7 +143,7 @@ public enum OsStrs {
 
     public static func eqIgnoreAsciiCase(_ bytes: Vec<UInt8>, _ other: Vec<UInt8>) -> Swift.Bool {
         bytes.elements.count == other.elements.count
-            && zip(bytes.elements, other.elements).allSatisfy { lower($0) == lower($1) }
+            && zip(bytes.elements, other.elements).allSatisfy { value, other in lower(value) == lower(other) }
     }
 
     /// `Slice::try_check_public_boundary`: at either end, beside an ASCII byte, or where UTF-8

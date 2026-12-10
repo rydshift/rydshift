@@ -21,9 +21,9 @@ extension ErasedFrom {
 func erasedFrom<Witness: FromWitness, Source, Value>(
     _ witness: Witness.Type, _ value: Source, _ made: Value.Type, _ location: Location?
 ) -> Value {
-    let source = value as! Witness.Source
-    guard let location else { return Witness.from(source) as! Value }
-    return Witness.from(source, at: location) as! Value
+    let source = castOrAbort(value, Witness.Source.self, "Witness.Source")
+    guard let location else { return castOrAbort(Witness.from(source), Value.self, "Value") }
+    return castOrAbort(Witness.from(source, at: location), Value.self, "Value")
 }
 
 /// `Into<Target>` of such a value.
@@ -44,9 +44,9 @@ extension ErasedInto {
 func erasedInto<Witness: IntoWitness, Value, Target>(
     _ witness: Witness.Type, _ value: Value, _ made: Target.Type, _ location: Location?
 ) -> Target {
-    let held = value as! Witness.Value
-    guard let location else { return Witness.into(held) as! Target }
-    return Witness.into(held, at: location) as! Target
+    let held = castOrAbort(value, Witness.Value.self, "Witness.Value")
+    guard let location else { return castOrAbort(Witness.into(held), Target.self, "Target") }
+    return castOrAbort(Witness.into(held, at: location), Target.self, "Target")
 }
 
 /// A result of the impl's types as one of the enum's.
@@ -54,8 +54,8 @@ func recastResult<Made, Failure, Value, Error>(
     _ result: RustResult<Made, Failure>, _ value: Value.Type, _ error: Error.Type
 ) -> RustResult<Value, Error> {
     switch result {
-    case .ok(let made): return .ok(made as! Value)
-    case .err(let failure): return .err(failure as! Error)
+    case .ok(let made): return .ok(castOrAbort(made, Value.self, "Value"))
+    case .err(let failure): return .err(castOrAbort(failure, Error.self, "Error"))
     }
 }
 
@@ -84,7 +84,7 @@ func erasedTryFrom<Witness: TryFromWitness, Source, Value, Failure>(
     _ witness: Witness.Type, _ value: Source, _ made: Value.Type, _ failure: Failure.Type,
     _ location: Location?
 ) -> RustResult<Value, Failure> {
-    let source = value as! Witness.Source
+    let source = castOrAbort(value, Witness.Source.self, "Witness.Source")
     let result: RustResult<Witness.Value, Witness.Error>
     if let location {
         result = Witness.tryFrom(source, at: location)
@@ -97,7 +97,7 @@ func erasedTryFrom<Witness: TryFromWitness, Source, Value, Failure>(
 func erasedTryFromDrop<Witness: TryFromWitness, Failure>(
     _ witness: Witness.Type, _ error: Failure
 ) {
-    Witness._dropError(error as! Witness.Error)
+    Witness._dropError(castOrAbort(error, Witness.Error.self, "Witness.Error"))
 }
 
 /// `TryInto<Target>` of such a value.
@@ -125,7 +125,7 @@ func erasedTryInto<Witness: TryIntoWitness, Value, Target, Failure>(
     _ witness: Witness.Type, _ value: Value, _ made: Target.Type, _ failure: Failure.Type,
     _ location: Location?
 ) -> RustResult<Target, Failure> {
-    let held = value as! Witness.Value
+    let held = castOrAbort(value, Witness.Value.self, "Witness.Value")
     let result: RustResult<Witness.Target, Witness.Error>
     if let location {
         result = Witness.tryInto(held, at: location)
@@ -138,7 +138,7 @@ func erasedTryInto<Witness: TryIntoWitness, Value, Target, Failure>(
 func erasedTryIntoDrop<Witness: TryIntoWitness, Failure>(
     _ witness: Witness.Type, _ error: Failure
 ) {
-    Witness._dropError(error as! Witness.Error)
+    Witness._dropError(castOrAbort(error, Witness.Error.self, "Witness.Error"))
 }
 
 /// `FromStr` of such a value.
@@ -166,5 +166,5 @@ func erasedFromStr<Witness: FromStrWitness, Value, Failure>(
 func erasedFromStrDrop<Witness: FromStrWitness, Failure>(
     _ witness: Witness.Type, _ err: Failure
 ) {
-    Witness._dropErr(err as! Witness.Err)
+    Witness._dropErr(castOrAbort(err, Witness.Err.self, "Witness.Err"))
 }

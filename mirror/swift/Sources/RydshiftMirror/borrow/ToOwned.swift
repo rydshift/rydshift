@@ -50,25 +50,25 @@ public enum OwnedClone<Cloning: CloneWitness>: ToOwnedWitness {
 
 /// `impl<T: Clone> ToOwned for [T]`: `to_vec`, a vector of each element's clone, which a borrow
 /// of is its elements.
-public enum OwnedSlice<T, Cloning: CloneWitness, Items: TableItemsKind>: ToOwnedWitness
-where Cloning.Value == T {
-    public typealias Value = ArraySlice<T>
-    public typealias Owned = Vec<T>
+public enum OwnedSlice<Element, Cloning: CloneWitness, Items: TableItemsKind>: ToOwnedWitness
+where Cloning.Value == Element {
+    public typealias Value = ArraySlice<Element>
+    public typealias Owned = Vec<Element>
 
-    public static func toOwned(_ value: ArraySlice<T>) throws(Panic) -> Vec<T> {
+    public static func toOwned(_ value: ArraySlice<Element>) throws(Panic) -> Vec<Element> {
         try toOwned(value, nil)
     }
 
     /// A clone that panics drops those made before it, each as a vector of it drops it.
     public static func toOwned(
-        _ value: ArraySlice<T>, _ dropping: ((Vec<T>) throws(Panic) -> Void)?
-    ) throws(Panic) -> Vec<T> {
+        _ value: ArraySlice<Element>, _ dropping: ((Vec<Element>) throws(Panic) -> Void)?
+    ) throws(Panic) -> Vec<Element> {
         let growth = VecGrowth(Items.self)
-        guard let dropping else { return try Vec<T>.cloned(value, Cloning.self, growth) }
-        return try Vec<T>.cloned(value, Cloning.self, growth) { (element: T) throws(Panic) in
+        guard let dropping else { return try Vec<Element>.cloned(value, Cloning.self, growth) }
+        return try Vec<Element>.cloned(value, Cloning.self, growth) { (element: Element) throws(Panic) in
             try dropping(Vec(elements: [element], growth: growth))
         }
     }
 
-    public static func borrow(_ owned: Vec<T>) -> ArraySlice<T> { owned.elements[...] }
+    public static func borrow(_ owned: Vec<Element>) -> ArraySlice<Element> { owned.elements[...] }
 }

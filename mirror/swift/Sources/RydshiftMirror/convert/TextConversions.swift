@@ -100,9 +100,9 @@ public enum CowOfText<Read: TextRead>: FromWitness {
 }
 
 /// `From<String>` of `Cow<str>` and `From<Vec<T>>` of `Cow<[T]>`: what it owns.
-public enum CowOfOwned<B, O>: FromWitness {
-    public typealias Value = Cow<B, O>
-    public typealias Source = O
+public enum CowOfOwned<Borrow, Owner>: FromWitness {
+    public typealias Value = Cow<Borrow, Owner>
+    public typealias Source = Owner
 
-    public static func from(_ value: O) throws(Panic) -> Cow<B, O> { .Owned(value) }
+    public static func from(_ value: Owner) throws(Panic) -> Cow<Borrow, Owner> { .Owned(value) }
 }

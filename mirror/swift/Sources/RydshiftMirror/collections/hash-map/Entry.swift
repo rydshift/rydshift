@@ -1,8 +1,8 @@
 /// `hash_map::Entry`: made by one hash of its key and one search, which every operation on it
 /// builds on, as Rust's does. A vacant entry has made room for itself.
-public final class HashEntry<K, V> {
-    let table: RawTable<(key: K, value: V)>
-    let given: K
+public final class HashEntry<Key, Payload> {
+    let table: RawTable<(key: Key, value: Payload)>
+    let given: Key
     let hash: UInt64
     /// The bucket of an occupied entry.
     var index: Swift.Int?
@@ -11,7 +11,7 @@ public final class HashEntry<K, V> {
     let changed: (() -> Void)?
 
     init(
-        _ table: RawTable<(key: K, value: V)>, _ given: K, _ hash: UInt64, _ index: Swift.Int?,
+        _ table: RawTable<(key: Key, value: Payload)>, _ given: Key, _ hash: UInt64, _ index: Swift.Int?,
         _ changed: (() -> Void)? = nil
     ) {
         self.table = table
@@ -22,11 +22,11 @@ public final class HashEntry<K, V> {
     }
 
     /// The key an occupied entry holds, or the one a vacant entry was given.
-    public var key: K {
+    public var key: Key {
         index.map { (index: Swift.Int) in table.item(index).key } ?? given
     }
 
-    func inserted(_ value: V) -> MutRef<V> {
+    func inserted(_ value: Payload) -> MutRef<Payload> {
         let made = table.insertNoGrow(hash, (given, value))
         index = made
         changed?()
@@ -34,7 +34,7 @@ public final class HashEntry<K, V> {
     }
 
     /// The entry's value, or `value` inserted; an occupied entry drops `value` by `dropValue`.
-    public func orInsert(_ value: V, _ dropValue: ((V) throws(Panic) -> Void)? = nil) throws(Panic) -> MutRef<V> {
+    public func orInsert(_ value: Payload, _ dropValue: ((Payload) throws(Panic) -> Void)? = nil) throws(Panic) -> MutRef<Payload> {
         guard let index else { return inserted(value) }
         try dropValue?(value)
         return valuePlace(table, index, changed)
@@ -42,14 +42,14 @@ public final class HashEntry<K, V> {
 
     /// The drop of the entry: a vacant one drops the key it was given, which an occupied one
     /// dropped as it was made.
-    public func drop(_ dropKey: (K) throws(Panic) -> Void) throws(Panic) {
+    public func drop(_ dropKey: (Key) throws(Panic) -> Void) throws(Panic) {
         if index == nil { try dropKey(given) }
     }
 
     /// What `make` gives, inserted: a panic of it drops the vacant entry, and so its key by
     /// `dropKey`, as it unwinds.
-    func insertMade(_ make: () throws(Panic) -> V, _ dropKey: ((K) throws(Panic) -> Void)?) throws(Panic) -> MutRef<V> {
-        let value: V
+    func insertMade(_ make: () throws(Panic) -> Payload, _ dropKey: ((Key) throws(Panic) -> Void)?) throws(Panic) -> MutRef<Payload> {
+        let value: Payload
         do {
             value = try make()
         } catch let panic {
@@ -60,8 +60,8 @@ public final class HashEntry<K, V> {
     }
 
     public func orInsertWith(
-        _ make: () throws(Panic) -> V, _ dropKey: ((K) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> MutRef<V> {
+        _ make: () throws(Panic) -> Payload, _ dropKey: ((Key) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> MutRef<Payload> {
         guard let index else { return try insertMade(make, dropKey) }
         return valuePlace(table, index, changed)
     }
@@ -69,8 +69,8 @@ public final class HashEntry<K, V> {
     /// `or_insert_with` of a closure with captures that Rust drops after its one call, or without
     /// calling it where the entry is occupied.
     public func orInsertWith(
-        _ make: Owning<V>, _ dropKey: ((K) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> MutRef<V> {
+        _ make: Owning<Payload>, _ dropKey: ((Key) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> MutRef<Payload> {
         guard let index else {
             return try insertMade({ () throws(Panic) in
                 try Panics.withCleanup(
@@ -84,27 +84,27 @@ public final class HashEntry<K, V> {
     }
 
     public func orInsertWithKey(
-        _ make: (K) throws(Panic) -> V, _ dropKey: ((K) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> MutRef<V> {
+        _ make: (Key) throws(Panic) -> Payload, _ dropKey: ((Key) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> MutRef<Payload> {
         guard let index else { return try insertMade({ () throws(Panic) in try make(given) }, dropKey) }
         return valuePlace(table, index, changed)
     }
 
     public func orDefault<Making: DefaultWitness>(
-        _ making: Making.Type, _ dropKey: ((K) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> MutRef<V>
-    where Making.Value == V {
+        _ making: Making.Type, _ dropKey: ((Key) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> MutRef<Payload>
+    where Making.Value == Payload {
         try orInsertWith({ () throws(Panic) in try Making.default() }, dropKey)
     }
 
     /// The entry, its value changed by `modify` where it is occupied.
-    public func andModify(_ modify: (MutRef<V>) throws(Panic) -> Void) throws(Panic) -> HashEntry<K, V> {
+    public func andModify(_ modify: (MutRef<Payload>) throws(Panic) -> Void) throws(Panic) -> HashEntry<Key, Payload> {
         if let index { try modify(valuePlace(table, index, changed)) }
         return self
     }
 
     /// `and_modify` of a value that is an object, which a `&mut` of is the object.
-    public func andModifyObject(_ modify: (V) throws(Panic) -> Void) throws(Panic) -> HashEntry<K, V> {
+    public func andModifyObject(_ modify: (Payload) throws(Panic) -> Void) throws(Panic) -> HashEntry<Key, Payload> {
         if let index { try modify(table.item(index).value) }
         return self
     }
@@ -123,13 +123,13 @@ extension HashEntry {
     }
 
     /// `OccupiedEntry::get`.
-    public func get() -> V { table.item(bucket).value }
+    public func get() -> Payload { table.item(bucket).value }
 
     /// `OccupiedEntry::get_mut` and `into_mut`.
-    public func getMut() -> MutRef<V> { valuePlace(table, bucket, changed) }
+    public func getMut() -> MutRef<Payload> { valuePlace(table, bucket, changed) }
 
     /// `OccupiedEntry::insert`: the value replaced, given back.
-    public func insert(_ value: V) -> V {
+    public func insert(_ value: Payload) -> Payload {
         let held = table.item(bucket)
         table.slots[bucket] = (held.key, value)
         changed?()
@@ -137,14 +137,14 @@ extension HashEntry {
     }
 
     /// `OccupiedEntry::remove_entry`: the pair, taken out of the table.
-    public func removeEntry() -> (K, V) {
+    public func removeEntry() -> (Key, Payload) {
         let removed = table.erase(bucket)
         changed?()
         return (removed.key, removed.value)
     }
 
     /// `OccupiedEntry::remove`: the value, taken out with its key, which `dropKey` drops.
-    public func remove(_ dropKey: ((K) throws(Panic) -> Void)? = nil) throws(Panic) -> V {
+    public func remove(_ dropKey: ((Key) throws(Panic) -> Void)? = nil) throws(Panic) -> Payload {
         let (key, value) = removeEntry()
         try dropKey?(key)
         return value
@@ -152,7 +152,7 @@ extension HashEntry {
 
     /// `insert_entry`: a vacant entry inserts `value`; an occupied one holds it in place of its
     /// value, which `dropValue` drops.
-    public func insertEntry(_ value: V, _ dropValue: ((V) throws(Panic) -> Void)? = nil) throws(Panic) -> HashEntry<K, V> {
+    public func insertEntry(_ value: Payload, _ dropValue: ((Payload) throws(Panic) -> Void)? = nil) throws(Panic) -> HashEntry<Key, Payload> {
         if index == nil {
             _ = inserted(value)
         } else {

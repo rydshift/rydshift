@@ -3,18 +3,18 @@
 /// each found from either end as it is asked for, the predicate handed each pair of neighbours in
 /// the order Rust's hands them. `Piece` is what a run is: a shared slice or a window changed in
 /// place.
-public final class ChunkBy<T, Piece>: Iter<Piece> {
-    let element: (Swift.Int) -> T
+public final class ChunkBy<Held, Piece>: Iter<Piece> {
+    let element: (Swift.Int) -> Held
     let piece: (Swift.Int, Swift.Int) -> Piece
-    let joins: SlicePredicate<T, T>
-    let lending: SliceRuns<T, Piece>.Lending
+    let joins: SlicePredicate<Held, Held>
+    let lending: SliceRuns<Held, Piece>.Lending
     var start: Swift.Int
     var end: Swift.Int
 
     init(
-        count: Swift.Int, element: @escaping (Swift.Int) -> T,
-        piece: @escaping (Swift.Int, Swift.Int) -> Piece, joins: SlicePredicate<T, T>,
-        lending: SliceRuns<T, Piece>.Lending
+        count: Swift.Int, element: @escaping (Swift.Int) -> Held,
+        piece: @escaping (Swift.Int, Swift.Int) -> Piece, joins: SlicePredicate<Held, Held>,
+        lending: SliceRuns<Held, Piece>.Lending
     ) {
         self.element = element
         self.piece = piece
@@ -61,7 +61,7 @@ public final class ChunkBy<T, Piece>: Iter<Piece> {
 
     /// `Clone` of `ChunkBy`: where it is, with a clone of its predicate.
     public enum Clone: CloneWitness {
-        public typealias Value = ChunkBy<T, Piece>
+        public typealias Value = ChunkBy<Held, Piece>
 
         public static func clone(_ value: Value, at location: Location) -> Value {
             let copy = ChunkBy(
@@ -74,8 +74,8 @@ public final class ChunkBy<T, Piece>: Iter<Piece> {
     }
 
     /// `ChunkBy { slice }`, or `ChunkByMut`: what it has left of the slice.
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = ChunkBy<T, Piece>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = ChunkBy<Held, Piece>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             let name: StaticString =
@@ -85,15 +85,15 @@ public final class ChunkBy<T, Piece>: Iter<Piece> {
                 }
             let left = ArraySlice((value.start..<value.end).map(value.element))
             return Formatter.debugStruct(
-                formatter, Str(name), [(Str("slice"), debugValue(left, Slices<T>.Debug<Element>.self))])
+                formatter, Str(name), [(Str("slice"), debugValue(left, Slices<Held>.Debug<Element>.self))])
         }
     }
 }
 
 extension Slices {
     public static func chunkBy(
-        _ slice: ArraySlice<T>, _ joins: SlicePredicate<T, T>
-    ) -> ChunkBy<T, ArraySlice<T>> {
+        _ slice: ArraySlice<Held>, _ joins: SlicePredicate<Held, Held>
+    ) -> ChunkBy<Held, ArraySlice<Held>> {
         let base = slice.startIndex
         return ChunkBy(
             count: slice.count, element: { (index: Swift.Int) in slice[base + index] },
@@ -103,7 +103,7 @@ extension Slices {
 }
 
 extension MutSlice {
-    public func chunkByMut(_ joins: SlicePredicate<T, T>) -> ChunkBy<T, MutSlice<T>> {
+    public func chunkByMut(_ joins: SlicePredicate<Subject, Subject>) -> ChunkBy<Subject, MutSlice<Subject>> {
         ChunkBy(
             count: count, element: { (index: Swift.Int) in self[index] },
             piece: { (from: Swift.Int, to: Swift.Int) in self.window(from..<to) }, joins: joins, lending: .mutable)

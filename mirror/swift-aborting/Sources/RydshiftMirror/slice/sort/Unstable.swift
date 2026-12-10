@@ -3,8 +3,8 @@
 // heapsort, with a partition and a small sort chosen by the element type's layout.
 
 /// `slice::sort::unstable::sort`.
-func unstableSort<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<T>, _ layout: SortLayout
+func unstableSort<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<Element>, _ layout: SortLayout
 ) {
     if layout.size == 0 || length < 2 { return }
     if length <= alwaysInsertionSortLength {
@@ -20,15 +20,15 @@ func unstableSort<T>(
 }
 
 /// The small sort of the unstable quicksort, for a run no longer than its threshold.
-func unstableSmallSortRun<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<T>, _ layout: SortLayout
+func unstableSmallSortRun<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<Element>, _ layout: SortLayout
 ) {
     switch SmallSort.unstable(layout) {
     case .network:
         smallSortNetwork(&values, start, length, isLess)
     case .general:
         guard length >= 2 else { return }
-        var scratch = [T](repeating: values[start], count: smallSortGeneralScratchLength)
+        var scratch = [Element](repeating: values[start], count: smallSortGeneralScratchLength)
         smallSortGeneral(&values, start, length, &scratch, isLess, layout)
     case .insertion:
         if length >= 2 { insertionSortShiftLeft(&values, start, length, 1, isLess) }
@@ -36,9 +36,9 @@ func unstableSmallSortRun<T>(
 }
 
 /// `unstable::quicksort::quicksort`: past `limit` bad pivots, heapsort.
-func unstableQuicksort<T>(
-    _ values: inout [T], _ initialStart: Swift.Int, _ initialLength: Swift.Int, _ initialAncestor: T?,
-    _ initialLimit: Swift.Int, _ isLess: IsLess<T>, _ layout: SortLayout
+func unstableQuicksort<Element>(
+    _ values: inout [Element], _ initialStart: Swift.Int, _ initialLength: Swift.Int, _ initialAncestor: Element?,
+    _ initialLimit: Swift.Int, _ isLess: IsLess<Element>, _ layout: SortLayout
 ) {
     var start = initialStart
     var length = initialLength
@@ -60,7 +60,7 @@ func unstableQuicksort<T>(
         if let previous = ancestor, !(isLess(previous, values[start + pivotPosition])) {
             let numLt = partition(
                 &values, start, length, pivotPosition,
-                { (left: T, right: T) in !(isLess(right, left)) }, layout)
+                { (left: Element, right: Element) in !(isLess(right, left)) }, layout)
             start += numLt + 1
             length -= numLt + 1
             ancestor = nil
@@ -77,9 +77,9 @@ func unstableQuicksort<T>(
 
 /// `partition`: the elements less than the one at `pivotPosition` to its left, the rest to its
 /// right, and the count of the first.
-func partition<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ pivotPosition: Swift.Int,
-    _ isLess: IsLess<T>, _ layout: SortLayout
+func partition<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ pivotPosition: Swift.Int,
+    _ isLess: IsLess<Element>, _ layout: SortLayout
 ) -> Swift.Int {
     if length == 0 { return 0 }
     precondition(pivotPosition < length, "a partition around no element")
@@ -99,8 +99,8 @@ func partition<T>(
 /// `partition_lomuto_branchless_cyclic`: the first element is held out, leaving a gap that each
 /// step moves to the element it looked at, and that the held element fills at the end, or when a
 /// comparison panics.
-func partitionLomuto<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ pivot: T, _ isLess: IsLess<T>
+func partitionLomuto<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ pivot: Element, _ isLess: IsLess<Element>
 ) -> Swift.Int {
     if length == 0 { return 0 }
     let held = values[start]
@@ -126,13 +126,13 @@ func partitionLomuto<T>(
 }
 
 /// `partition_hoare_branchy_cyclic`, for types over 96 bytes.
-func partitionHoare<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ pivot: T, _ isLess: IsLess<T>
+func partitionHoare<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ pivot: Element, _ isLess: IsLess<Element>
 ) -> Swift.Int {
     if length == 0 { return 0 }
     var left = start
     var right = start + length
-    var gap: (position: Swift.Int, value: T)? = nil
+    var gap: (position: Swift.Int, value: Element)? = nil
     defer { if let gap { values[gap.position] = gap.value } }
     while true {
         while left < right, isLess(values[left], pivot) { left += 1 }
@@ -155,8 +155,8 @@ func partitionHoare<T>(
 }
 
 /// `heapsort`, which never compares an element with one it has not looked at.
-func heapsort<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<T>
+func heapsort<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<Element>
 ) {
     var index = length + length / 2 - 1
     while index >= 0 {
@@ -170,8 +170,8 @@ func heapsort<T>(
     }
 }
 
-func siftDown<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ initialNode: Swift.Int, _ isLess: IsLess<T>
+func siftDown<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ initialNode: Swift.Int, _ isLess: IsLess<Element>
 ) {
     var node = initialNode
     while true {

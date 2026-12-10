@@ -60,7 +60,7 @@ import Testing
 @Test(.stdLocations) func aLentViewTakesBackWhatTheImplWrites() throws {
     var view: Iter<Int64> = Elements<Int32>([1], .sequential).crossedItems(
         { (item: Int32) -> Int64 in Int64(item) }, { (item: Int64) -> Int32 in Int32(item) })
-    let place = MutRef<Iter<Int64>>(get: { view }, set: { view = $0 })
+    let place = MutRef<Iter<Int64>>(get: { view }, set: { value in view = value })
     let (lent, restore) = CrossedViews.lent(place, Elements<Int32>.self, as: Elements<Int32>.self)
     let replacement = Elements<Int32>([5, 6], .sequential)
     lent.value = replacement

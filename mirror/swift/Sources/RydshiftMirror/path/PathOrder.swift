@@ -65,7 +65,7 @@ enum PathOrder {
                 break
             }
             if difference == shared && length == otherLength { return .Equal }
-            if let separator = (0..<difference).last(where: { ours.path[ours.start + $0] == PathComponents.separator }) {
+            if let separator = (0..<difference).last(where: { value in ours.path[ours.start + value] == PathComponents.separator }) {
                 ours.start += separator + 1
                 ours.front = .body
                 theirs.start += separator + 1

@@ -165,7 +165,7 @@ extension Vec {
 
     /// `into_iter`: an iterator that gives up its elements and holds its buffer, which a
     /// `collect` of it may reuse.
-    public func intoIter(_ reading: Access) -> Elements<T> {
+    public func intoIter(_ reading: Access) -> Elements<Held> {
         let iterator = Elements(elements, reading)
         iterator.buffer = VecBuffer(growth: growth, cap: cap)
         return iterator

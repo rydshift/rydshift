@@ -8,7 +8,7 @@ extension LinkedList {
     /// of whose changes, each element made back by `back`, is made this list's too, and which holds
     /// this one's elements made `toward` again as a change of this one ends, in its own nodes where
     /// it holds as many, so a place it lent reaches the same element.
-    public func placed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> LinkedList<Other> {
+    public func placed<Other>(_ toward: @escaping (Held) -> Other, _ back: @escaping (Other) -> Held) -> LinkedList<Other> {
         if let source = placing?.source as? LinkedList<Other> { return source }
         let writing = Placing(source: self) { [self] (changed: LinkedList<Other>) in
             hold(changed, back)
@@ -27,7 +27,7 @@ extension LinkedList {
 
     /// Holds `other`'s elements, each made by `each`: in its own nodes where it holds as many, and
     /// in new ones otherwise.
-    func hold<Other>(_ other: LinkedList<Other>, _ each: (Other) -> T) {
+    func hold<Other>(_ other: LinkedList<Other>, _ each: (Other) -> Held) {
         if len == other.len {
             var node = head
             var theirs = other.head

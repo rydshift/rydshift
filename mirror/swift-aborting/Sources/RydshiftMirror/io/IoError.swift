@@ -78,7 +78,7 @@ public struct IoError: @unchecked Sendable {
     /// `get_mut`: the place of the custom error, in the box the error holds it in.
     public static func getMut(_ error: MutRef<IoError>) -> MutRef<DynError>? {
         guard case .custom(_, let inner) = error.value.repr else { return nil }
-        return MutRef(get: { inner.value }, set: { inner.value = $0 })
+        return MutRef(get: { inner.value }, set: { element in inner.value = element })
     }
 
     public static func intoInner(_ error: IoError) -> Box<DynError>? {

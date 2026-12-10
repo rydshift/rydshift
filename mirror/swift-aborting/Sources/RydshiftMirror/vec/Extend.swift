@@ -21,12 +21,12 @@ extension Vec {
     /// other as `extend_desugared` takes it, reserving one more than its hint says is left
     /// wherever the vector is full. The iterator is dropped once it is done, and as a panic
     /// unwinds, which leaves what was pushed.
-    public func extend(_ items: Iter<T>) {
+    public func extend(_ items: Iter<Held>) {
         items.owning { () in
             if items.trustedLen {
                 guard let upper = items.sizeHint().1 else { Vec.capacityOverflow() }
                 reserve(upper)
-                items.forEach { (item: T) in elements.append(item) }
+                items.forEach { (item: Held) in elements.append(item) }
                 return
             }
             extendDesugared(items)
@@ -36,7 +36,7 @@ extension Vec {
 
     /// `extend_desugared`: each item pushed, one more than the iterator's hint says is left
     /// reserved first wherever the vector is full.
-    func extendDesugared(_ items: Iter<T>) {
+    func extendDesugared(_ items: Iter<Held>) {
         while let item = items.next(at: StdLocations.current.iterators.vecExtendNext) {
             if isFull {
                 items.guarding(item) { () in
@@ -59,7 +59,7 @@ extension Vec {
     /// panics leaves those pushed before it.
     public func extendFromSlice<Cloned: CloneWitness, Others: Collection>(
         _ other: Others, _ witness: Cloned.Type
-    ) where Cloned.Value == T, Others.Element == T {
+    ) where Cloned.Value == Held, Others.Element == Held {
         reserve(Swift.UInt(other.count))
         for element in other {
             elements.append(Cloned.clone(

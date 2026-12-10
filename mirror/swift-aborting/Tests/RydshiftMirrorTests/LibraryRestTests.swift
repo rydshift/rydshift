@@ -3,7 +3,7 @@ import Testing
 
 @testable import RydshiftMirror
 
-@Test func anRcUnwrapsWhereItIsTheOneStrongReference() {
+@Test func anRcUnwrapsWhereItIsTheOneStrongReference() throws {
     let first = Rc(Int32(5))
     let second = Rc<Int32>.Clone.clone(first, at: testPanicLocation)
     guard case .err(let kept) = Rc.tryUnwrap(first) else {

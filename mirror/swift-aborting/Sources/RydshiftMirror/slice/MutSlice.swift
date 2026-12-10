@@ -2,15 +2,15 @@
 /// `&mut [T]`: `count` of the elements a place holds, from `start`, read and written where they
 /// are, so what the program writes through it is the owner's. A copy views the same elements, as
 /// a reborrow does; Rust keeps anything else from reaching them while they are borrowed.
-public struct MutSlice<T> {
+public struct MutSlice<Subject> {
     /// What holds the elements: a vector, a run of the slots of a deque's ring, a boxed slice,
     /// or the place of an array, through its `MutRef`.
     enum Storage {
-        case vector(Vec<T>)
-        case deque(VecDeque<T>, Range<Swift.Int>)
-        case boxed(Box<ArraySlice<T>>)
-        case array(MutRef<[T]>)
-        case slice(MutRef<ArraySlice<T>>)
+        case vector(Vec<Subject>)
+        case deque(VecDeque<Subject>, Range<Swift.Int>)
+        case boxed(Box<ArraySlice<Subject>>)
+        case array(MutRef<[Subject]>)
+        case slice(MutRef<ArraySlice<Subject>>)
     }
 
     let storage: Storage
@@ -24,45 +24,45 @@ public struct MutSlice<T> {
     }
 
     /// A vector's `DerefMut`: every element it holds.
-    public init(vector: Vec<T>) {
+    public init(vector: Vec<Subject>) {
         self.init(.vector(vector), 0, vector.elements.count)
     }
 
     /// The elements in the slots `slots` of a deque's ring.
-    public init(deque: VecDeque<T>, _ slots: Range<Swift.Int>) {
+    public init(deque: VecDeque<Subject>, _ slots: Range<Swift.Int>) {
         self.init(.deque(deque, slots), 0, slots.count)
     }
 
     /// A boxed slice's owned elements.
-    public init(boxed: Box<ArraySlice<T>>) {
+    public init(boxed: Box<ArraySlice<Subject>>) {
         self.init(.boxed(boxed), 0, boxed.value.count)
     }
 
     /// A `&mut [T; N]` unsized: every element of the array its reference reaches.
-    public init(array: MutRef<[T]>) {
+    public init(array: MutRef<[Subject]>) {
         self.init(.array(array), 0, array.value.count)
     }
 
     /// A mutable slice stored in a generic place.
-    public init(slice: MutRef<ArraySlice<T>>) {
+    public init(slice: MutRef<ArraySlice<Subject>>) {
         self.init(.slice(slice), 0, slice.value.count)
     }
 
     /// `Default` of `&mut [T]`: an empty mutable slice.
     public enum Default: DefaultWitness {
-        public typealias Value = MutSlice<T>
+        public typealias Value = MutSlice<Subject>
 
-        public static func `default`() -> MutSlice<T> {
-            var empty: [T] = []
+        public static func `default`() -> MutSlice<Subject> {
+            var empty: [Subject] = []
             return MutSlice(array: MutRef(
                 get: { empty },
-                set: { (written: [T]) in empty = written }))
+                set: { (written: [Subject]) in empty = written }))
         }
     }
 
     /// Every element of what holds them.
-    var elements: [T] {
-        SharedElements.guarded { () -> [T] in
+    var elements: [Subject] {
+        SharedElements.guarded { () -> [Subject] in
             switch storage {
             case .vector(let vector): vector.elements
             case .deque(let deque, let slots): slots.map(deque.held)
@@ -77,7 +77,7 @@ public struct MutSlice<T> {
     /// array's place holds what `change` left once it ends, however it ends. `change` runs no code
     /// of the program's, as it may run under the elements' lock.
     func update<Changed, Failure: Error>(
-        _ change: (inout [T]) throws(Failure) -> Changed
+        _ change: (inout [Subject]) throws(Failure) -> Changed
     ) throws(Failure) -> Changed {
         try SharedElements.guarded { () throws(Failure) -> Changed in
             switch storage {
@@ -107,7 +107,7 @@ public struct MutSlice<T> {
     /// they are once it ends, however it ends: the elements of what holds them where it views
     /// them all in a program of one thread, and otherwise a copy, written back under the lock.
     func lend<Changed, Failure: Error>(
-        _ change: (inout [T]) throws(Failure) -> Changed
+        _ change: (inout [Subject]) throws(Failure) -> Changed
     ) throws(Failure) -> Changed {
         if start == 0 && count == elements.count
             && !SharedElements.threaded.load(ordering: .acquiring)
@@ -117,7 +117,7 @@ public struct MutSlice<T> {
         var held = Swift.Array(shared)
         defer {
             let bounds = start..<(start + count)
-            update { (all: inout [T]) in all.replaceSubrange(bounds, with: held) }
+            update { (all: inout [Subject]) in all.replaceSubrange(bounds, with: held) }
         }
         return try change(&held)
     }
@@ -129,26 +129,26 @@ public struct MutSlice<T> {
     public var endIndex: Swift.Int { count }
 
     /// The element at `position`, which is in bounds, read and written in place.
-    public subscript(position: Swift.Int) -> T {
+    public subscript(position: Swift.Int) -> Subject {
         get { elements[start + position] }
         nonmutating set {
             let index = start + position
-            update { (held: inout [T]) in held[index] = newValue }
+            update { (held: inout [Subject]) in held[index] = newValue }
         }
     }
 
     /// `&*slice`: its elements, borrowed to read.
-    public var shared: ArraySlice<T> {
+    public var shared: ArraySlice<Subject> {
         elements[start..<(start + count)]
     }
 
     /// This window as the generic mutable place a trait requirement lends.
-    public var lent: MutRef<ArraySlice<T>> {
+    public var lent: MutRef<ArraySlice<Subject>> {
         MutRef(
             get: { self.shared },
-            set: { (written: ArraySlice<T>) in
+            set: { (written: ArraySlice<Subject>) in
                 let bounds = self.start..<(self.start + self.count)
-                self.update { (all: inout [T]) in
+                self.update { (all: inout [Subject]) in
                     all.replaceSubrange(bounds, with: written)
                 }
             }
@@ -156,104 +156,104 @@ public struct MutSlice<T> {
     }
 
     /// This slice as the place a generic `&mut U` parameter takes when `U` is `[T]`.
-    public var genericPlace: MutRef<ArraySlice<T>> {
+    public var genericPlace: MutRef<ArraySlice<Subject>> {
         MutRef(
             get: { shared },
-            set: { (written: ArraySlice<T>) in
+            set: { (written: ArraySlice<Subject>) in
                 let bounds = start..<(start + count)
-                update { (all: inout [T]) in all.replaceSubrange(bounds, with: written) }
+                update { (all: inout [Subject]) in all.replaceSubrange(bounds, with: written) }
             }
         )
     }
 
     /// The elements at `bounds`, positions of this slice.
-    func window(_ bounds: Swift.Range<Swift.Int>) -> MutSlice<T> {
+    func window(_ bounds: Swift.Range<Swift.Int>) -> MutSlice<Subject> {
         MutSlice(storage, start + bounds.lowerBound, bounds.count)
     }
 
     /// `&mut slice[start..end]`.
-    public func range(_ start: Swift.UInt, _ end: Swift.UInt, at location: Location) -> MutSlice<T> {
+    public func range(_ start: Swift.UInt, _ end: Swift.UInt, at location: Location) -> MutSlice<Subject> {
         window(SliceRange.range(start, end, count, at: location))
     }
 
     /// `&mut slice[start..]`.
-    public func from(_ start: Swift.UInt, at location: Location) -> MutSlice<T> {
+    public func from(_ start: Swift.UInt, at location: Location) -> MutSlice<Subject> {
         window(SliceRange.from(start, count, at: location))
     }
 
     /// `&mut slice[..end]`.
-    public func to(_ end: Swift.UInt, at location: Location) -> MutSlice<T> {
+    public func to(_ end: Swift.UInt, at location: Location) -> MutSlice<Subject> {
         range(0, end, at: location)
     }
 
     /// `&mut slice[start..=end]`.
-    public func through(_ start: Swift.UInt, _ end: Swift.UInt, at location: Location) -> MutSlice<T> {
+    public func through(_ start: Swift.UInt, _ end: Swift.UInt, at location: Location) -> MutSlice<Subject> {
         window(SliceRange.inclusive(start, end, false, count, at: location))
     }
 
     /// `&mut slice[range]`, of a range held as a value.
-    public func within(_ range: RustRange<Swift.UInt>, at location: Location) -> MutSlice<T> {
+    public func within(_ range: RustRange<Swift.UInt>, at location: Location) -> MutSlice<Subject> {
         self.range(range.start, range.end, at: location)
     }
 
     /// `&mut slice[range]`, of an inclusive range held as a value, which names nothing once spent.
-    public func inclusive(_ range: RustRangeInclusive<Swift.UInt>, at location: Location) -> MutSlice<T> {
+    public func inclusive(_ range: RustRangeInclusive<Swift.UInt>, at location: Location) -> MutSlice<Subject> {
         window(SliceRange.inclusive(range.start, range.end, range.exhausted, count, at: location))
     }
 
     /// `&mut slice[(start, end)]`, of a pair of `Bound`s.
-    public func bounded(_ start: Bound<Swift.UInt>, _ end: Bound<Swift.UInt>, at location: Location) -> MutSlice<T> {
+    public func bounded(_ start: Bound<Swift.UInt>, _ end: Bound<Swift.UInt>, at location: Location) -> MutSlice<Subject> {
         window(SliceRange.bounded(start, end, count, at: location))
     }
 
     /// What the rest of a slice pattern lends: the elements past the first `prefix` and before
     /// the last `suffix`, which the pattern has checked there are.
-    public func rest(_ prefix: Swift.Int, _ suffix: Swift.Int) -> MutSlice<T> {
+    public func rest(_ prefix: Swift.Int, _ suffix: Swift.Int) -> MutSlice<Subject> {
         window(prefix..<(count - suffix))
     }
 
     /// The place of the element at `position`, which is in bounds: what a `&mut` of it is.
-    public func place(_ position: Swift.Int) -> MutRef<T> {
-        MutRef(get: { self[position] }, set: { (written: T) in self[position] = written })
+    public func place(_ position: Swift.Int) -> MutRef<Subject> {
+        MutRef(get: { self[position] }, set: { (written: Subject) in self[position] = written })
     }
 
     /// The place of each element: what `iter_mut` yields.
-    public func places() -> [MutRef<T>] {
+    public func places() -> [MutRef<Subject>] {
         (0..<count).map(place)
     }
 
     /// `first_mut`.
-    public func firstMut() -> MutRef<T>? {
+    public func firstMut() -> MutRef<Subject>? {
         count > 0 ? place(0) : nil
     }
 
     /// `last_mut`.
-    public func lastMut() -> MutRef<T>? {
+    public func lastMut() -> MutRef<Subject>? {
         count > 0 ? place(count - 1) : nil
     }
 
     /// `split_first_mut`: the place of the first element, and the elements after it.
-    public func splitFirstMut() -> (MutRef<T>, MutSlice<T>)? {
+    public func splitFirstMut() -> (MutRef<Subject>, MutSlice<Subject>)? {
         count > 0 ? (place(0), window(1..<count)) : nil
     }
 
     /// `split_first_mut` of objects of the runtime's, which a `&mut` of is the object.
-    public func splitFirstObject() -> (T, MutSlice<T>)? {
+    public func splitFirstObject() -> (Subject, MutSlice<Subject>)? {
         count > 0 ? (self[0], window(1..<count)) : nil
     }
 
     /// `split_last_mut`: the place of the last element, and the elements before it.
-    public func splitLastMut() -> (MutRef<T>, MutSlice<T>)? {
+    public func splitLastMut() -> (MutRef<Subject>, MutSlice<Subject>)? {
         count > 0 ? (place(count - 1), window(0..<(count - 1))) : nil
     }
 
     /// `split_last_mut` of objects of the runtime's.
-    public func splitLastObject() -> (T, MutSlice<T>)? {
+    public func splitLastObject() -> (Subject, MutSlice<Subject>)? {
         count > 0 ? (self[count - 1], window(0..<(count - 1))) : nil
     }
 
     /// `get_mut` of a position.
-    public func getMut(_ index: Swift.UInt) -> MutRef<T>? {
+    public func getMut(_ index: Swift.UInt) -> MutRef<Subject>? {
         index < Swift.UInt(count) ? place(Swift.Int(index)) : nil
     }
 
@@ -262,11 +262,11 @@ public struct MutSlice<T> {
     public func swap(_ first: Swift.UInt, _ second: Swift.UInt, at location: Location) {
         let left = start + Bounds.checked(first, count, at: location)
         let right = start + Bounds.checked(second, count, at: location)
-        update { (held: inout [T]) in held.swapAt(left, right) }
+        update { (held: inout [Subject]) in held.swapAt(left, right) }
     }
 
     /// `split_at_mut`: the elements before `middle`, and those from it.
-    public func splitAtMut(_ middle: Swift.UInt, at location: Location) -> (MutSlice<T>, MutSlice<T>) {
+    public func splitAtMut(_ middle: Swift.UInt, at location: Location) -> (MutSlice<Subject>, MutSlice<Subject>) {
         guard middle <= Swift.UInt(count) else { Panics.raise("mid > len", at: location) }
         let split = Swift.Int(middle)
         return (window(0..<split), window(split..<count))
@@ -274,7 +274,7 @@ public struct MutSlice<T> {
 
     /// `reverse`: each element swapped with its mirror, from the ends in.
     public func reverse() {
-        update { (held: inout [T]) in
+        update { (held: inout [Subject]) in
             var low = start
             var high = start + count - 1
             while low < high {
@@ -293,7 +293,7 @@ public struct MutSlice<T> {
         }
         let split = start + Swift.Int(middle)
         let bounds = start..<(start + count)
-        update { (held: inout [T]) in
+        update { (held: inout [Subject]) in
             let rotated = Swift.Array(held[split..<bounds.upperBound]) + Swift.Array(held[bounds.lowerBound..<split])
             held.replaceSubrange(bounds, with: rotated)
         }
@@ -301,13 +301,13 @@ public struct MutSlice<T> {
 
     /// The `&mut [T; N]` the rest of an array's pattern lends: the elements of the array `array`
     /// reaches past the first `prefix` and before the last `suffix`, written back in their place.
-    public static func arrayRest(_ array: MutRef<[T]>, _ prefix: Swift.Int, _ suffix: Swift.Int) -> MutRef<[T]> {
+    public static func arrayRest(_ array: MutRef<[Subject]>, _ prefix: Swift.Int, _ suffix: Swift.Int) -> MutRef<[Subject]> {
         MutRef(
             get: {
                 let held = array.value
                 return Swift.Array(held[prefix..<(held.count - suffix)])
             },
-            set: { (written: [T]) in
+            set: { (written: [Subject]) in
                 let length = array.value.count
                 array.value.replaceSubrange(prefix..<(length - suffix), with: written)
             }

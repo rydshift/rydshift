@@ -3,16 +3,16 @@ import Testing
 @testable import RydshiftMirror
 
 /// How Rust's `Debug` names the outcome of parsing `text` as `T`.
-func integerParse<T: FixedWidthInteger>(_ text: StaticString, _ type: T.Type) -> Swift.String {
-    switch Integer<T>.fromStr(Str(text)) {
+func integerParse<Number: FixedWidthInteger>(_ text: StaticString, _ type: Number.Type) -> Swift.String {
+    switch Integer<Number>.fromStr(Str(text)) {
     case .ok(let value): return "Ok(\(value))"
     case .err(let error): return "Err(\(error.kind.name))"
     }
 }
 
 /// The bits a float parse gives, or the kind of its error.
-func floatParse<T: RustFloat>(_ text: StaticString, _ type: T.Type) -> Swift.String {
-    switch Floating<T>.fromStr(Str(text)) {
+func floatParse<Element: RustFloat>(_ text: StaticString, _ type: Element.Type) -> Swift.String {
+    switch Floating<Element>.fromStr(Str(text)) {
     case .ok(let value): return "Ok(\(value.bits))"
     case .err(let error): return error.kind == .empty ? "Err(Empty)" : "Err(Invalid)"
     }

@@ -10,12 +10,12 @@ let kvIndexCenter = treeB - 1
 let edgeIndexLeftOfCenter = treeB - 1
 let edgeIndexRightOfCenter = treeB
 
-final class TreeNode<K, V> {
-    var keys: [K] = []
-    var values: [V] = []
+final class TreeNode<Key, Payload> {
+    var keys: [Key] = []
+    var values: [Payload] = []
     /// The children of an internal node, one more than its pairs; nil for a leaf.
-    var edges: [TreeNode<K, V>]?
-    weak var parent: TreeNode<K, V>?
+    var edges: [TreeNode<Key, Payload>]?
+    weak var parent: TreeNode<Key, Payload>?
     var parentIndex = 0
     let height: Swift.Int
 
@@ -26,7 +26,7 @@ final class TreeNode<K, V> {
 
     var len: Swift.Int { keys.count }
 
-    func child(_ index: Swift.Int) -> TreeNode<K, V> {
+    func child(_ index: Swift.Int) -> TreeNode<Key, Payload> {
         guard let edges else { preconditionFailure("a leaf of a B-tree has no children") }
         return edges[index]
     }
@@ -41,8 +41,8 @@ final class TreeNode<K, V> {
 
     /// The pairs of the tree under the node in the order Rust's map drops them (`drop_tree`):
     /// each child's subtree in turn, then the node's own pairs.
-    func pairsInDropOrder() -> [(K, V)] {
-        var pairs: [(K, V)] = []
+    func pairsInDropOrder() -> [(Key, Payload)] {
+        var pairs: [(Key, Payload)] = []
         for edge in edges ?? [] { pairs.append(contentsOf: edge.pairsInDropOrder()) }
         for index in 0..<len { pairs.append((keys[index], values[index])) }
         return pairs
@@ -50,26 +50,26 @@ final class TreeNode<K, V> {
 
     /// How many pairs the tree under the node holds.
     func countPairs() -> Swift.Int {
-        len + (edges ?? []).reduce(0) { (counted: Swift.Int, edge: TreeNode<K, V>) in counted + edge.countPairs() }
+        len + (edges ?? []).reduce(0) { (counted: Swift.Int, edge: TreeNode<Key, Payload>) in counted + edge.countPairs() }
     }
 }
 
 /// A position in a node: an edge, between two pairs, or a pair.
-struct TreeHandle<K, V> {
-    let node: TreeNode<K, V>
+struct TreeHandle<Key, Payload> {
+    let node: TreeNode<Key, Payload>
     let index: Swift.Int
 
-    var key: K { node.keys[index] }
-    var value: V { node.values[index] }
+    var key: Key { node.keys[index] }
+    var value: Payload { node.values[index] }
 
-    func same(_ other: TreeHandle<K, V>) -> Swift.Bool {
+    func same(_ other: TreeHandle<Key, Payload>) -> Swift.Bool {
         node === other.node && index == other.index
     }
 
-    func descend() -> TreeNode<K, V> { node.child(index) }
+    func descend() -> TreeNode<Key, Payload> { node.child(index) }
 
     /// The pair right of this edge, or nil past the last.
-    func nextKv() -> TreeHandle<K, V>? {
+    func nextKv() -> TreeHandle<Key, Payload>? {
         var current = self
         while true {
             if current.index < current.node.len { return current }
@@ -79,7 +79,7 @@ struct TreeHandle<K, V> {
     }
 
     /// The pair left of this edge, or nil before the first.
-    func nextBackKv() -> TreeHandle<K, V>? {
+    func nextBackKv() -> TreeHandle<Key, Payload>? {
         var current = self
         while true {
             if current.index > 0 { return TreeHandle(node: current.node, index: current.index - 1) }
@@ -89,19 +89,19 @@ struct TreeHandle<K, V> {
     }
 
     /// The leaf edge right after this pair.
-    func nextLeafEdge() -> TreeHandle<K, V> {
+    func nextLeafEdge() -> TreeHandle<Key, Payload> {
         if node.edges == nil { return TreeHandle(node: node, index: index + 1) }
         return node.child(index + 1).firstLeafEdge()
     }
 
     /// The leaf edge right before this pair.
-    func nextBackLeafEdge() -> TreeHandle<K, V> {
+    func nextBackLeafEdge() -> TreeHandle<Key, Payload> {
         if node.edges == nil { return self }
         return node.child(index).lastLeafEdge()
     }
 
     @discardableResult
-    func replaceKv(_ key: K, _ value: V) -> (K, V) {
+    func replaceKv(_ key: Key, _ value: Payload) -> (Key, Payload) {
         let old = (self.key, self.value)
         node.keys[index] = key
         node.values[index] = value
@@ -110,24 +110,24 @@ struct TreeHandle<K, V> {
 }
 
 extension TreeNode {
-    func ascend() -> TreeHandle<K, V>? {
-        parent.map { (above: TreeNode<K, V>) in TreeHandle(node: above, index: parentIndex) }
+    func ascend() -> TreeHandle<Key, Payload>? {
+        parent.map { (above: TreeNode<Key, Payload>) in TreeHandle(node: above, index: parentIndex) }
     }
 
-    func firstLeafEdge() -> TreeHandle<K, V> {
+    func firstLeafEdge() -> TreeHandle<Key, Payload> {
         var current = self
         while current.edges != nil { current = current.child(0) }
         return TreeHandle(node: current, index: 0)
     }
 
-    func lastLeafEdge() -> TreeHandle<K, V> {
+    func lastLeafEdge() -> TreeHandle<Key, Payload> {
         var current = self
         while current.edges != nil { current = current.child(current.len) }
         return TreeHandle(node: current, index: current.len)
     }
 
     /// A new root above this one, whose only child it is.
-    func pushInternalLevel() -> TreeNode<K, V> {
+    func pushInternalLevel() -> TreeNode<Key, Payload> {
         let level = TreeNode(height: height + 1)
         level.edges = [self]
         level.correctLinks(0, 1)
@@ -135,7 +135,7 @@ extension TreeNode {
     }
 
     /// The only child of this root, an internal node with no pairs left, as the new root.
-    func popInternalLevel() -> TreeNode<K, V> {
+    func popInternalLevel() -> TreeNode<Key, Payload> {
         let lower = child(0)
         lower.parent = nil
         lower.parentIndex = 0
@@ -144,7 +144,7 @@ extension TreeNode {
 
     /// Appends a pair to a leaf, or a pair and the edge right of it to an internal node.
     @discardableResult
-    func push(_ key: K, _ value: V, _ edge: TreeNode<K, V>? = nil) -> TreeHandle<K, V> {
+    func push(_ key: Key, _ value: Payload, _ edge: TreeNode<Key, Payload>? = nil) -> TreeHandle<Key, Payload> {
         let index = len
         keys.append(key)
         values.append(value)
@@ -158,16 +158,16 @@ extension TreeNode {
 }
 
 /// A node split in two at a pair, which goes up.
-struct TreeSplit<K, V> {
-    let left: TreeNode<K, V>
-    let key: K
-    let value: V
-    let right: TreeNode<K, V>
+struct TreeSplit<Key, Payload> {
+    let left: TreeNode<Key, Payload>
+    let key: Key
+    let value: Payload
+    let right: TreeNode<Key, Payload>
 }
 
 extension TreeNode {
     /// Splits a full node at the pair `middle`, which goes up.
-    func split(_ middle: Swift.Int) -> TreeSplit<K, V> {
+    func split(_ middle: Swift.Int) -> TreeSplit<Key, Payload> {
         let right = TreeNode(height: height)
         let key = keys[middle]
         let value = values[middle]
@@ -183,7 +183,7 @@ extension TreeNode {
         return TreeSplit(left: self, key: key, value: value, right: right)
     }
 
-    func insertFit(_ index: Swift.Int, _ key: K, _ value: V, _ right: TreeNode<K, V>?) -> TreeHandle<K, V> {
+    func insertFit(_ index: Swift.Int, _ key: Key, _ value: Payload, _ right: TreeNode<Key, Payload>?) -> TreeHandle<Key, Payload> {
         keys.insert(key, at: index)
         values.insert(value, at: index)
         if edges != nil {
@@ -206,7 +206,7 @@ func splitpoint(_ edge: Swift.Int) -> (Swift.Int, Swift.Bool, Swift.Int) {
 
 extension TreeHandle {
     /// Inserts at this edge, splitting the node when it is full.
-    func insert(_ key: K, _ value: V, _ right: TreeNode<K, V>?) -> (TreeSplit<K, V>?, TreeHandle<K, V>) {
+    func insert(_ key: Key, _ value: Payload, _ right: TreeNode<Key, Payload>?) -> (TreeSplit<Key, Payload>?, TreeHandle<Key, Payload>) {
         if node.len < treeCapacity { return (nil, node.insertFit(index, key, value, right)) }
         let (middle, left, at) = splitpoint(index)
         let result = node.split(middle)
@@ -216,7 +216,7 @@ extension TreeHandle {
 
     /// Inserts a pair at this leaf edge, splitting nodes up the tree as they fill. `splitRoot`
     /// is handed what the root split into. The pair's handle comes back.
-    func insertRecursing(_ key: K, _ value: V, _ splitRoot: (TreeSplit<K, V>) -> Void) -> TreeHandle<K, V> {
+    func insertRecursing(_ key: Key, _ value: Payload, _ splitRoot: (TreeSplit<Key, Payload>) -> Void) -> TreeHandle<Key, Payload> {
         let (first, handle) = insert(key, value, nil)
         var split = first
         while let made = split {

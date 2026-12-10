@@ -200,9 +200,9 @@ extension IslandCodecs {
     /// `Rc<T>` or `Arc<T>`, an allocation the program shares with `entries`' island, whose value
     /// crosses by `value`. A reference written while the writer lends is the program's again once
     /// the call is over.
-    public static func shared<T>(_ entries: IslandEntries, _ value: IslandCodec<T>) -> IslandCodec<Rc<T>> {
+    public static func shared<Element>(_ entries: IslandEntries, _ value: IslandCodec<Element>) -> IslandCodec<Rc<Element>> {
         IslandCodec(
-            encode: { (handed: Rc<T>, writer: inout IslandWriter) throws(Panic) in
+            encode: { (handed: Rc<Element>, writer: inout IslandWriter) throws(Panic) in
                 let counts = handed.allocation.counts
                 let made = counts.link.load() == nil
                 let link = IslandLink.of(counts, entries)
@@ -216,7 +216,7 @@ extension IslandCodecs {
                 if writer.lending == 0 { _ = counts.strongCount.wrappingSubtract(1, ordering: .relaxed) }
                 try value.encode(handed.allocation.value, &writer)
             },
-            decode: { (reader: inout IslandReader) throws(Panic) -> Rc<T> in
+            decode: { (reader: inout IslandReader) throws(Panic) -> Rc<Element> in
                 let id = try reader.number(UInt64.self)
                 let read = try value.decode(&reader)
                 // One shown by a shared reference is read through it, and none of it is the
@@ -227,7 +227,7 @@ extension IslandCodecs {
                     read, counts: RcCounts(linked: IslandLink(entries: entries, id: id), strong: made))
                 let held = IslandLinks.held(key, id, SharedAllocation(allocation))
                 guard held.allocation !== allocation else { return Rc(allocation: allocation) }
-                guard let found = held.allocation as? RcAllocation<T>, found.counts.link.load()?.key == key
+                guard let found = held.allocation as? RcAllocation<Element>, found.counts.link.load()?.key == key
                 else {
                     fatalError("rydshift: an island gave an allocation of a type its link was not made at")
                 }

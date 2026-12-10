@@ -337,13 +337,13 @@ public struct ProgramExactSizeIterator<Own: ExactSizeIteratorWitness, Access: Pr
 /// The `Extend` of the program's value a function generic code holds was made of.
 public struct ProgramExtend<Own: ExtendWitness, Held: ProgramHolder>: ExtendWitness {
     public typealias Value = Held
-    public typealias A = Own.A
+    public typealias Item = Own.Item
 
-    public static func extend<I, Witness0: IntoIteratorWitness>(_ value: MutRef<Held>, _ iterable: I, _ witness0: Witness0.Type, at location: Location) throws(Panic) where Witness0.Value == I, Witness0.Item == A {
+    public static func extend<Iterable, Witness0: IntoIteratorWitness>(_ value: MutRef<Held>, _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location) throws(Panic) where Witness0.Value == Iterable, Witness0.Item == Item {
         try Own.extend(value.value.programPlace(Own.Value.self), iterable, witness0, at: location)
     }
 
-    public static func extendOne(_ value: MutRef<Held>, _ item: A, _ dropItem: ((A) throws(Panic) -> Void)?, at location: Location) throws(Panic) {
+    public static func extendOne(_ value: MutRef<Held>, _ item: Item, _ dropItem: ((Item) throws(Panic) -> Void)?, at location: Location) throws(Panic) {
         try Own.extendOne(value.value.programPlace(Own.Value.self), item, dropItem, at: location)
     }
 

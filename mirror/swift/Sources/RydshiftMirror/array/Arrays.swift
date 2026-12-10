@@ -1,14 +1,14 @@
 /// The standard library's impls for `[T; N]`, which Swift holds as an `Array` of `N` elements.
-public enum Arrays<T> {
+public enum Arrays<Held> {
     /// `Default` of an array: each element's default in order, as the array expression Rust's is
     /// makes them, which drops those already made, last first, if a later one panics.
     public enum Default<
         Element: DefaultWitness, Glue: DropGlue, Length: ConstValue
-    >: DefaultWitness where Element.Value == T, Glue.Value == T, Length.Value == Swift.UInt {
-        public typealias Value = [T]
+    >: DefaultWitness where Element.Value == Held, Glue.Value == Held, Length.Value == Swift.UInt {
+        public typealias Value = [Held]
 
-        public static func `default`() throws(Panic) -> [T] {
-            var made: [T] = []
+        public static func `default`() throws(Panic) -> [Held] {
+            var made: [Held] = []
             made.reserveCapacity(Swift.Int(clamping: Length.value()))
             do {
                 for _ in 0..<Length.value() { made.append(try Element.default()) }
@@ -24,25 +24,25 @@ public enum Arrays<T> {
 
     /// `Default` of `[T; 0]`, which Rust asks of no element.
     public enum DefaultEmpty: DefaultWitness {
-        public typealias Value = [T]
+        public typealias Value = [Held]
 
-        public static func `default`() throws(Panic) -> [T] { [] }
+        public static func `default`() throws(Panic) -> [Held] { [] }
     }
 
     /// A list of its elements' `Debug`.
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = [T]
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = [Held]
 
-        public static func fmt(_ value: [T], _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: [Held], _ formatter: Formatter) throws(Panic) -> FmtResult {
             try DebugList.entries(formatter, value, Element.self)
         }
     }
 
-    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
-        public typealias Value = [T]
+    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == Held {
+        public typealias Value = [Held]
 
-        public static func clone(_ value: [T], at location: Location) throws(Panic) -> [T] {
-            var elements: [T] = []
+        public static func clone(_ value: [Held], at location: Location) throws(Panic) -> [Held] {
+            var elements: [Held] = []
             elements.reserveCapacity(value.count)
             for element in value {
                 elements.append(try Element.clone(
@@ -52,18 +52,18 @@ public enum Arrays<T> {
         }
     }
 
-    public enum Copy<Element: CopyWitness>: CopyWitness where Element.Value == T {
-        public typealias Value = [T]
+    public enum Copy<Element: CopyWitness>: CopyWitness where Element.Value == Held {
+        public typealias Value = [Held]
 
-        public static func copy(_ value: [T]) -> [T] {
-            value.map { (element: T) -> T in Element.copy(element) }
+        public static func copy(_ value: [Held]) -> [Held] {
+            value.map { (element: Held) -> Held in Element.copy(element) }
         }
     }
 
     /// No element unequal to the other's at its position, as Rust's slices compare by each
     /// element's `ne`.
-    public enum PartialEq<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {
-        public typealias Value = [T]
+    public enum PartialEq<Element: PartialEqWitness>: PartialEqWitness where Element.Value == Held {
+        public typealias Value = [Held]
         public typealias Other = [Element.Other]
 
         public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
@@ -72,8 +72,8 @@ public enum Arrays<T> {
     }
 
     /// An array against a slice: unequal to one of another length.
-    public enum PartialEqSlice<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {
-        public typealias Value = [T]
+    public enum PartialEqSlice<Element: PartialEqWitness>: PartialEqWitness where Element.Value == Held {
+        public typealias Value = [Held]
         public typealias Other = ArraySlice<Element.Other>
 
         public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
@@ -82,8 +82,8 @@ public enum Arrays<T> {
     }
 
     /// An array against a vector.
-    public enum PartialEqVec<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T {
-        public typealias Value = [T]
+    public enum PartialEqVec<Element: PartialEqWitness>: PartialEqWitness where Element.Value == Held {
+        public typealias Value = [Held]
         public typealias Other = Vec<Element.Other>
 
         public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
@@ -95,47 +95,47 @@ public enum Arrays<T> {
 extension Arrays {
     /// `PartialOrd` of arrays, each comparison the slices' own.
     public enum PartialOrd<Element: PartialOrdWitness>: PartialOrdWitness
-    where Element.Value == T, Element.Other == T {
-        public typealias Value = [T]
-        public typealias Other = [T]
-        typealias Sliced = Slices<T>.PartialOrd<Element>
+    where Element.Value == Held, Element.Other == Held {
+        public typealias Value = [Held]
+        public typealias Other = [Held]
+        typealias Sliced = Slices<Held>.PartialOrd<Element>
 
-        public static func partialCmp(_ value: [T], _ other: [T], at location: Location) throws(Panic) -> Ordering? {
+        public static func partialCmp(_ value: [Held], _ other: [Held], at location: Location) throws(Panic) -> Ordering? {
             try Sliced.partialCmp(value[...], other[...], at: location)
         }
 
-        public static func chainingLess(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool? {
+        public static func chainingLess(_ value: [Held], _ other: [Held]) throws(Panic) -> Swift.Bool? {
             try Sliced.chainingLess(value[...], other[...])
         }
 
-        public static func chainingGreater(_ value: [T], _ other: [T]) throws(Panic) -> Swift.Bool? {
+        public static func chainingGreater(_ value: [Held], _ other: [Held]) throws(Panic) -> Swift.Bool? {
             try Sliced.chainingGreater(value[...], other[...])
         }
 
-        public static func lt(_ value: [T], _ other: [T], at location: Location) throws(Panic) -> Swift.Bool {
+        public static func lt(_ value: [Held], _ other: [Held], at location: Location) throws(Panic) -> Swift.Bool {
             try Sliced.lt(value[...], other[...], at: location)
         }
 
-        public static func le(_ value: [T], _ other: [T], at location: Location) throws(Panic) -> Swift.Bool {
+        public static func le(_ value: [Held], _ other: [Held], at location: Location) throws(Panic) -> Swift.Bool {
             try Sliced.le(value[...], other[...], at: location)
         }
 
-        public static func gt(_ value: [T], _ other: [T], at location: Location) throws(Panic) -> Swift.Bool {
+        public static func gt(_ value: [Held], _ other: [Held], at location: Location) throws(Panic) -> Swift.Bool {
             try Sliced.gt(value[...], other[...], at: location)
         }
 
-        public static func ge(_ value: [T], _ other: [T], at location: Location) throws(Panic) -> Swift.Bool {
+        public static func ge(_ value: [Held], _ other: [Held], at location: Location) throws(Panic) -> Swift.Bool {
             try Sliced.ge(value[...], other[...], at: location)
         }
     }
 
     /// `Ord` of arrays: the slices' `cmp`, and every other method Rust's default of it.
-    public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == T {
-        public typealias Value = [T]
+    public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == Held {
+        public typealias Value = [Held]
         public typealias Comparing = PartialOrd<Element.Comparing>
 
-        public static func cmp(_ value: [T], _ other: [T]) throws(Panic) -> Ordering {
-            try Slices<T>.Ord<Element>.cmp(value[...], other[...])
+        public static func cmp(_ value: [Held], _ other: [Held]) throws(Panic) -> Ordering {
+            try Slices<Held>.Ord<Element>.cmp(value[...], other[...])
         }
     }
 }
@@ -144,8 +144,8 @@ extension Arrays {
     /// `array::map`: input elements move into `map` in order. A panic drops the outputs already
     /// made, then the input elements not yet moved, as the destination and source guards unwind.
     public static func map<Mapped>(
-        _ values: [T], _ mapper: (T) throws(Panic) -> Mapped,
-        _ dropInput: ((T) throws(Panic) -> Void)? = nil,
+        _ values: [Held], _ mapper: (Held) throws(Panic) -> Mapped,
+        _ dropInput: ((Held) throws(Panic) -> Void)? = nil,
         _ dropOutput: ((Mapped) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> [Mapped] {
         var made: [Mapped] = []
@@ -175,10 +175,10 @@ extension Arrays {
     /// elements' glue, where they have any: a call that panics drops the elements made before it,
     /// in order, as the guard of `from_fn` does.
     public static func fromFn(
-        _ count: Swift.UInt, _ make: (Swift.UInt) throws(Panic) -> T,
-        _ dropping: ((T) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> [T] {
-        var made: [T] = []
+        _ count: Swift.UInt, _ make: (Swift.UInt) throws(Panic) -> Held,
+        _ dropping: ((Held) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> [Held] {
+        var made: [Held] = []
         made.reserveCapacity(Swift.Int(clamping: count))
         var index: Swift.UInt = 0
         while index < count {

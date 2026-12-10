@@ -5,8 +5,8 @@
 
 extension Cursor {
     /// `#[derive(Debug)]`: `Cursor { inner: .., pos: .. }`.
-    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
-        public typealias Value = Cursor<T>
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == Element {
+        public typealias Value = Cursor<Element>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             Formatter.debugStruct(
@@ -20,8 +20,8 @@ extension Cursor {
 
     /// A cursor of a clone of what it holds, at the same place; `clone_from` clones what it holds
     /// from the source's, in place.
-    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
-        public typealias Value = Cursor<T>
+    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == Element {
+        public typealias Value = Cursor<Element>
 
         public static func clone(_ value: Value, at location: Location) -> Value {
             Cursor(Held.clone(value.inner, at: StdLocations.current.library.cursorCloneInner), pos: value.pos)
@@ -39,9 +39,9 @@ extension Cursor {
     }
 
     /// `#[derive(PartialEq, Eq)]`: what they hold, then their places.
-    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T, Held.Other == T {
-        public typealias Value = Cursor<T>
-        public typealias Other = Cursor<T>
+    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == Element, Held.Other == Element {
+        public typealias Value = Cursor<Element>
+        public typealias Other = Cursor<Element>
 
         public static var isEq: Swift.Bool { Held.isEq }
 
@@ -52,8 +52,8 @@ extension Cursor {
     }
 
     /// `#[derive(Default)]`: a cursor at the start of its type's default.
-    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
-        public typealias Value = Cursor<T>
+    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == Element {
+        public typealias Value = Cursor<Element>
 
         public static func `default`() -> Value { Cursor(Held.default()) }
     }
@@ -163,8 +163,8 @@ extension IoRepeat {
 
 extension IoTake {
     /// `#[derive(Debug)]`: `Take { inner: .., len: .., limit: .. }`.
-    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
-        public typealias Value = IoTake<T>
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == Element {
+        public typealias Value = IoTake<Element>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             Formatter.debugStruct(
@@ -181,8 +181,8 @@ extension IoTake {
 extension IoChain {
     /// `#[derive(Debug)]`: `Chain { first: .., second: .., done_first: .. }`.
     public enum Debug<First: DebugWitness, Second: DebugWitness>: DebugWitness
-    where First.Value == T, Second.Value == U {
-        public typealias Value = IoChain<T, U>
+    where First.Value == Element, Second.Value == Output {
+        public typealias Value = IoChain<Element, Output>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             Formatter.debugStruct(

@@ -9,12 +9,12 @@ import Testing
 private func widened(_ value: Int32) -> Int64 { Int64(value) }
 private func narrowed(_ value: Int64) -> Int32 { Int32(truncatingIfNeeded: value) }
 
-private func hashed<V>() throws -> HashMap<UInt32, V, Seen> {
+private func hashed<Payload>() throws -> HashMap<UInt32, Payload, Seen> {
     try seenMap(Integer<UInt32>.Hash.self, Primitive<UInt32>.self, size: 8)
 }
 
-private func pairs<K, V, S>(_ map: HashMap<K, V, S>) -> [(K, V)] {
-    map.entries.map { (entry: (key: K, value: V)) in (entry.key, entry.value) }
+private func pairs<Key, Payload, State>(_ map: HashMap<Key, Payload, State>) -> [(Key, Payload)] {
+    map.entries.map { (entry: (key: Key, value: Payload)) in (entry.key, entry.value) }
 }
 
 @Test(.stdLocations) func aPlacedHashMapMakesEachOfItsChangesTheSourcesInTheSameBuckets() throws {

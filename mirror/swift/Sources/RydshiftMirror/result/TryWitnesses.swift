@@ -39,37 +39,37 @@ public protocol ResidualWitness {
 }
 
 /// `Try` of `Option<T>`, whose residual is `None`.
-public enum TryOption<T>: TryWitness {
-    public typealias Value = T?
-    public typealias Output = T
+public enum TryOption<Element>: TryWitness {
+    public typealias Value = Element?
+    public typealias Output = Element
     public typealias Residual = Swift.Never?
 
-    public static func fromOutput(_ output: T) throws(Panic) -> T? { .some(output) }
+    public static func fromOutput(_ output: Element) throws(Panic) -> Element? { .some(output) }
 
-    public static func branch(_ value: T?) throws(Panic) -> RustResult<T, Swift.Never?> {
+    public static func branch(_ value: Element?) throws(Panic) -> RustResult<Element, Swift.Never?> {
         guard let held = value else { return .err(nil) }
         return .ok(held)
     }
 
-    public static func fromResidual(_ residual: Swift.Never?) throws(Panic) -> T? { nil }
+    public static func fromResidual(_ residual: Swift.Never?) throws(Panic) -> Element? { nil }
 }
 
 /// `Try` of `Result<T, E>`, or of `ControlFlow<E, T>`, held alike, whose residual is the error.
-public enum TryResult<T, E>: TryWitness {
-    public typealias Value = RustResult<T, E>
-    public typealias Output = T
-    public typealias Residual = RustResult<Swift.Never, E>
+public enum TryResult<Element, Failure>: TryWitness {
+    public typealias Value = RustResult<Element, Failure>
+    public typealias Output = Element
+    public typealias Residual = RustResult<Swift.Never, Failure>
 
-    public static func fromOutput(_ output: T) throws(Panic) -> RustResult<T, E> { .ok(output) }
+    public static func fromOutput(_ output: Element) throws(Panic) -> RustResult<Element, Failure> { .ok(output) }
 
-    public static func branch(_ value: RustResult<T, E>) throws(Panic) -> RustResult<T, RustResult<Swift.Never, E>> {
+    public static func branch(_ value: RustResult<Element, Failure>) throws(Panic) -> RustResult<Element, RustResult<Swift.Never, Failure>> {
         switch value {
         case .ok(let held): return .ok(held)
         case .err(let failure): return .err(.err(failure))
         }
     }
 
-    public static func fromResidual(_ residual: RustResult<Swift.Never, E>) throws(Panic) -> RustResult<T, E> {
+    public static func fromResidual(_ residual: RustResult<Swift.Never, Failure>) throws(Panic) -> RustResult<Element, Failure> {
         switch residual {
         case .ok(let never): switch never {}
         case .err(let failure): return .err(failure)
@@ -78,19 +78,19 @@ public enum TryResult<T, E>: TryWitness {
 }
 
 /// `Try` of `Poll<Result<T, E>>`, which goes on with the poll of the value.
-public enum TryPollResult<T, E>: TryWitness {
-    public typealias Value = Poll<RustResult<T, E>>
-    public typealias Output = Poll<T>
-    public typealias Residual = RustResult<Swift.Never, E>
+public enum TryPollResult<Element, Failure>: TryWitness {
+    public typealias Value = Poll<RustResult<Element, Failure>>
+    public typealias Output = Poll<Element>
+    public typealias Residual = RustResult<Swift.Never, Failure>
 
-    public static func fromOutput(_ output: Poll<T>) throws(Panic) -> Poll<RustResult<T, E>> {
+    public static func fromOutput(_ output: Poll<Element>) throws(Panic) -> Poll<RustResult<Element, Failure>> {
         switch output {
         case .ready(let held): return .ready(.ok(held))
         case .pending: return .pending
         }
     }
 
-    public static func branch(_ value: Poll<RustResult<T, E>>) throws(Panic) -> RustResult<Poll<T>, RustResult<Swift.Never, E>> {
+    public static func branch(_ value: Poll<RustResult<Element, Failure>>) throws(Panic) -> RustResult<Poll<Element>, RustResult<Swift.Never, Failure>> {
         switch value {
         case .ready(.ok(let held)): return .ok(.ready(held))
         case .ready(.err(let failure)): return .err(.err(failure))
@@ -98,18 +98,18 @@ public enum TryPollResult<T, E>: TryWitness {
         }
     }
 
-    public static func fromResidual(_ residual: RustResult<Swift.Never, E>) throws(Panic) -> Poll<RustResult<T, E>> {
-        .ready(try TryResult<T, E>.fromResidual(residual))
+    public static func fromResidual(_ residual: RustResult<Swift.Never, Failure>) throws(Panic) -> Poll<RustResult<Element, Failure>> {
+        .ready(try TryResult<Element, Failure>.fromResidual(residual))
     }
 }
 
 /// `Try` of `Poll<Option<Result<T, E>>>`, which goes on with the poll of the optional value.
-public enum TryPollOptionResult<T, E>: TryWitness {
-    public typealias Value = Poll<RustResult<T, E>?>
-    public typealias Output = Poll<T?>
-    public typealias Residual = RustResult<Swift.Never, E>
+public enum TryPollOptionResult<Element, Failure>: TryWitness {
+    public typealias Value = Poll<RustResult<Element, Failure>?>
+    public typealias Output = Poll<Element?>
+    public typealias Residual = RustResult<Swift.Never, Failure>
 
-    public static func fromOutput(_ output: Poll<T?>) throws(Panic) -> Poll<RustResult<T, E>?> {
+    public static func fromOutput(_ output: Poll<Element?>) throws(Panic) -> Poll<RustResult<Element, Failure>?> {
         switch output {
         case .ready(.some(let held)): return .ready(.some(.ok(held)))
         case .ready(.none): return .ready(nil)
@@ -117,7 +117,7 @@ public enum TryPollOptionResult<T, E>: TryWitness {
         }
     }
 
-    public static func branch(_ value: Poll<RustResult<T, E>?>) throws(Panic) -> RustResult<Poll<T?>, RustResult<Swift.Never, E>> {
+    public static func branch(_ value: Poll<RustResult<Element, Failure>?>) throws(Panic) -> RustResult<Poll<Element?>, RustResult<Swift.Never, Failure>> {
         switch value {
         case .ready(.some(.ok(let held))): return .ok(.ready(.some(held)))
         case .ready(.some(.err(let failure))): return .err(.err(failure))
@@ -126,23 +126,23 @@ public enum TryPollOptionResult<T, E>: TryWitness {
         }
     }
 
-    public static func fromResidual(_ residual: RustResult<Swift.Never, E>) throws(Panic) -> Poll<RustResult<T, E>?> {
-        .ready(.some(try TryResult<T, E>.fromResidual(residual)))
+    public static func fromResidual(_ residual: RustResult<Swift.Never, Failure>) throws(Panic) -> Poll<RustResult<Element, Failure>?> {
+        .ready(.some(try TryResult<Element, Failure>.fromResidual(residual)))
     }
 }
 
 /// `FromResidual<Option<Infallible>>` of `Option<T>`: `None`.
-public enum FromResidualOption<T>: FromResidualWitness {
-    public typealias Value = T?
+public enum FromResidualOption<Element>: FromResidualWitness {
+    public typealias Value = Element?
     public typealias Residual = Swift.Never?
 
-    public static func fromResidual(_ residual: Swift.Never?) throws(Panic) -> T? { nil }
+    public static func fromResidual(_ residual: Swift.Never?) throws(Panic) -> Element? { nil }
 }
 
 /// `FromResidual<Result<Infallible, E>>` of `Result<T, F>`, of `ControlFlow<F, T>` too: the error,
 /// as `Converting`, `F`'s `From<E>`, makes it.
-public enum FromResidualResult<T, Converting: FromWitness>: FromResidualWitness {
-    public typealias Value = RustResult<T, Converting.Value>
+public enum FromResidualResult<Element, Converting: FromWitness>: FromResidualWitness {
+    public typealias Value = RustResult<Element, Converting.Value>
     public typealias Residual = RustResult<Swift.Never, Converting.Source>
 
     public static func fromResidual(_ residual: Residual) throws(Panic) -> Value {
@@ -161,46 +161,46 @@ public enum FromResidualResult<T, Converting: FromWitness>: FromResidualWitness 
 }
 
 /// `FromResidual<Result<Infallible, E>>` of `Poll<Result<T, F>>`: the error, ready.
-public enum FromResidualPollResult<T, Converting: FromWitness>: FromResidualWitness {
-    public typealias Value = Poll<RustResult<T, Converting.Value>>
+public enum FromResidualPollResult<Element, Converting: FromWitness>: FromResidualWitness {
+    public typealias Value = Poll<RustResult<Element, Converting.Value>>
     public typealias Residual = RustResult<Swift.Never, Converting.Source>
 
     public static func fromResidual(_ residual: Residual) throws(Panic) -> Value {
-        .ready(try FromResidualResult<T, Converting>.fromResidual(residual))
+        .ready(try FromResidualResult<Element, Converting>.fromResidual(residual))
     }
 
     public static func fromResidual(_ residual: Residual, at location: Location) throws(Panic) -> Value {
-        .ready(try FromResidualResult<T, Converting>.fromResidual(residual, at: location))
+        .ready(try FromResidualResult<Element, Converting>.fromResidual(residual, at: location))
     }
 }
 
 /// `FromResidual<Result<Infallible, E>>` of `Poll<Option<Result<T, F>>>`: the error, ready.
-public enum FromResidualPollOptionResult<T, Converting: FromWitness>: FromResidualWitness {
-    public typealias Value = Poll<RustResult<T, Converting.Value>?>
+public enum FromResidualPollOptionResult<Element, Converting: FromWitness>: FromResidualWitness {
+    public typealias Value = Poll<RustResult<Element, Converting.Value>?>
     public typealias Residual = RustResult<Swift.Never, Converting.Source>
 
     public static func fromResidual(_ residual: Residual) throws(Panic) -> Value {
-        .ready(.some(try FromResidualResult<T, Converting>.fromResidual(residual)))
+        .ready(.some(try FromResidualResult<Element, Converting>.fromResidual(residual)))
     }
 
     public static func fromResidual(_ residual: Residual, at location: Location) throws(Panic) -> Value {
-        .ready(.some(try FromResidualResult<T, Converting>.fromResidual(residual, at: location)))
+        .ready(.some(try FromResidualResult<Element, Converting>.fromResidual(residual, at: location)))
     }
 }
 
 /// `Residual<O>` of `Option<Infallible>`: `Option<O>`.
-public enum ResidualOption<O>: ResidualWitness {
+public enum ResidualOption<Success>: ResidualWitness {
     public typealias Value = Swift.Never?
-    public typealias Output = O
-    public typealias TryType = O?
-    public typealias TryTypeBound0 = TryOption<O>
+    public typealias Output = Success
+    public typealias TryType = Success?
+    public typealias TryTypeBound0 = TryOption<Success>
 }
 
 /// `Residual<O>` of `Result<Infallible, E>`, and of `ControlFlow<E, Infallible>`, held alike:
 /// `Result<O, E>`.
-public enum ResidualResult<E, O>: ResidualWitness {
-    public typealias Value = RustResult<Swift.Never, E>
-    public typealias Output = O
-    public typealias TryType = RustResult<O, E>
-    public typealias TryTypeBound0 = TryResult<O, E>
+public enum ResidualResult<Failure, Success>: ResidualWitness {
+    public typealias Value = RustResult<Swift.Never, Failure>
+    public typealias Output = Success
+    public typealias TryType = RustResult<Success, Failure>
+    public typealias TryTypeBound0 = TryResult<Success, Failure>
 }

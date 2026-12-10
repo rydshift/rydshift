@@ -1,20 +1,20 @@
 /// `Index<&Q>` of `HashMap<K, V, S>`, using the impl's borrowed-key proofs.
 public enum HashMapIndex<
-    K, V, S, Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+    Key, Payload, State, Query, Borrowing: BorrowWitness, Hashing: HashWitness,
     Comparing: PartialEqWitness, Building: BuildHasherWitness
 >: IndexWitness
-where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
-    Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+where Borrowing.Value == Key, Borrowing.Borrowed == Query, Hashing.Value == Query,
+    Comparing.Value == Query, Comparing.Other == Query, Building.Value == State
 {
-    public typealias Value = HashMap<K, V, S>
-    public typealias Idx = Q
-    public typealias Output = V
+    public typealias Value = HashMap<Key, Payload, State>
+    public typealias Idx = Query
+    public typealias Output = Payload
 
     public static func index(
-        _ value: HashMap<K, V, S>, _ key: Q, at location: Location
-    ) throws(Panic) -> V {
+        _ value: HashMap<Key, Payload, State>, _ key: Query, at location: Location
+    ) throws(Panic) -> Payload {
         let hash = try Building.hashOne(value.state, key, Hashing.self)
-        let found = try value.table.find(hash) { (entry: (key: K, value: V)) throws(Panic) in
+        let found = try value.table.find(hash) { (entry: (key: Key, value: Payload)) throws(Panic) in
             try Comparing.eq(
                 key, try Borrowing.borrow(entry.key),
                 at: StdLocations.current.collections.hashMapEquivalentKey)
@@ -26,18 +26,18 @@ where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
 
 /// `Index<&Q>` of `BTreeMap<K, V>`, searching the tree with the impl's borrowed-key ordering.
 public enum BTreeMapIndex<
-    K, V, Q, Borrowing: BorrowWitness, Ordered: OrdWitness
+    Key, Payload, Query, Borrowing: BorrowWitness, Ordered: OrdWitness
 >: IndexWitness
-where Borrowing.Value == K, Borrowing.Borrowed == Q, Ordered.Value == Q {
-    public typealias Value = BTreeMap<K, V>
-    public typealias Idx = Q
-    public typealias Output = V
+where Borrowing.Value == Key, Borrowing.Borrowed == Query, Ordered.Value == Query {
+    public typealias Value = BTreeMap<Key, Payload>
+    public typealias Idx = Query
+    public typealias Output = Payload
 
     public static func index(
-        _ value: BTreeMap<K, V>, _ key: Q, at location: Location
-    ) throws(Panic) -> V {
+        _ value: BTreeMap<Key, Payload>, _ key: Query, at location: Location
+    ) throws(Panic) -> Payload {
         let found = try value.root?.searchBorrowedTree(key) {
-            (sought: Q, stored: K) throws(Panic) -> Ordering in
+            (sought: Query, stored: Key) throws(Panic) -> Ordering in
             try Ordered.cmp(sought, try Borrowing.borrow(stored))
         }
         guard case .kv(let pair) = found else {

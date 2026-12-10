@@ -1,15 +1,15 @@
 /// `&mut T`: a place the program changes through it. It reads and writes the place by the
 /// closures it was made with, which capture the variable the place is in, so the place itself
 /// is what changes. Rust keeps anything else from reaching the place while it is borrowed.
-public struct MutRef<T> {
-    @usableFromInline let read: () -> T
-    @usableFromInline let write: (T) -> Void
+public struct MutRef<Element> {
+    @usableFromInline let read: () -> Element
+    @usableFromInline let write: (Element) -> Void
     /// Where the place is an object of the runtime's, which keeps its identity as it changes:
     /// what makes it take a value in place and gives back its old contents as an object of their
     /// own, which reading it cannot.
-    @usableFromInline let exchange: ((T) -> T)?
+    @usableFromInline let exchange: ((Element) -> Element)?
 
-    @inlinable public init(get read: @escaping () -> T, set write: @escaping (T) -> Void) {
+    @inlinable public init(get read: @escaping () -> Element, set write: @escaping (Element) -> Void) {
         self.read = read
         self.write = write
         self.exchange = nil
@@ -17,8 +17,8 @@ public struct MutRef<T> {
 
     /// A `&mut` of an object of the runtime's, which `exchange` makes take a value in place.
     @inlinable public init(
-        get read: @escaping () -> T, set write: @escaping (T) -> Void,
-        exchange: @escaping (T) -> T
+        get read: @escaping () -> Element, set write: @escaping (Element) -> Void,
+        exchange: @escaping (Element) -> Element
     ) {
         self.read = read
         self.write = write
@@ -26,14 +26,14 @@ public struct MutRef<T> {
     }
 
     /// The value in the place, which assigning to replaces.
-    @inlinable public var value: T {
+    @inlinable public var value: Element {
         get { read() }
         nonmutating set { write(newValue) }
     }
 
     /// `mem::replace` through the reference: the place holds `other`, and what it held is given
     /// back.
-    @inlinable public func replace(with other: T) -> T {
+    @inlinable public func replace(with other: Element) -> Element {
         if let exchange { return exchange(other) }
         let previous = value
         value = other
@@ -41,7 +41,7 @@ public struct MutRef<T> {
     }
 
     /// `mem::swap` of two referred-to places.
-    @inlinable public func swap(with other: MutRef<T>) {
+    @inlinable public func swap(with other: MutRef<Element>) {
         let given = other.value
         let previous = replace(with: given)
         // An object that exchanges its contents with the one it takes gives that one back,
@@ -53,35 +53,35 @@ public struct MutRef<T> {
 
 extension MutRef {
     /// `impl<W: fmt::Write> fmt::Write for &mut W` forwards through the borrowed place.
-    public enum FmtWrite<Inner: FmtWriteWitness>: FmtWriteWitness where Inner.Value == T {
-        public typealias Value = MutRef<T>
+    public enum FmtWrite<Inner: FmtWriteWitness>: FmtWriteWitness where Inner.Value == Element {
+        public typealias Value = MutRef<Element>
 
         public static func writeStr(
-            _ writer: MutRef<MutRef<T>>, _ text: Str
+            _ writer: MutRef<MutRef<Element>>, _ text: Str
         ) throws(Panic) -> FmtResult {
             try Inner.writeStr(writer.value, text)
         }
 
         public static func writeChar(
-            _ writer: MutRef<MutRef<T>>, _ character: Unicode.Scalar
+            _ writer: MutRef<MutRef<Element>>, _ character: Unicode.Scalar
         ) throws(Panic) -> FmtResult {
             try Inner.writeChar(writer.value, character)
         }
 
         public static func writeFmt(
-            _ writer: MutRef<MutRef<T>>, _ arguments: Arguments
+            _ writer: MutRef<MutRef<Element>>, _ arguments: Arguments
         ) throws(Panic) -> FmtResult {
             try Inner.writeFmt(writer.value, arguments)
         }
     }
 
     /// An independent place holding the default of `T`.
-    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
 
-        public static func `default`() throws(Panic) -> MutRef<T> {
+        public static func `default`() throws(Panic) -> MutRef<Element> {
             var held = try Held.default()
-            return MutRef(get: { held }, set: { (written: T) in held = written })
+            return MutRef(get: { held }, set: { (written: Element) in held = written })
         }
     }
 }
@@ -91,80 +91,80 @@ extension MutRef {
     /// `&mut F`: it reads what `read` makes of the place. Rust assigns no value to an unsized
     /// place, so nothing writes through it.
     public static func unsized<Source>(
-        _ source: MutRef<Source>, _ read: @escaping (Source) -> T
-    ) -> MutRef<T> {
+        _ source: MutRef<Source>, _ read: @escaping (Source) -> Element
+    ) -> MutRef<Element> {
         MutRef(get: { read(source.value) }, set: { _ in })
     }
 }
 
 /// What `&mut T` is formatted, compared and hashed by: `T`'s impls, of the value in the place.
 extension MutRef {
-    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
 
-        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: MutRef<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Held.fmt(value.value, formatter)
         }
     }
 
-    public enum Display<Held: DisplayWitness>: DisplayWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum Display<Held: DisplayWitness>: DisplayWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
 
-        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: MutRef<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Held.fmt(value.value, formatter)
         }
     }
 
-    public enum Octal<Held: OctalWitness>: OctalWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum Octal<Held: OctalWitness>: OctalWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
 
-        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: MutRef<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Held.fmt(value.value, formatter)
         }
     }
 
-    public enum LowerHex<Held: LowerHexWitness>: LowerHexWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum LowerHex<Held: LowerHexWitness>: LowerHexWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
 
-        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: MutRef<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Held.fmt(value.value, formatter)
         }
     }
 
-    public enum UpperHex<Held: UpperHexWitness>: UpperHexWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum UpperHex<Held: UpperHexWitness>: UpperHexWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
 
-        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: MutRef<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Held.fmt(value.value, formatter)
         }
     }
 
-    public enum Binary<Held: BinaryWitness>: BinaryWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum Binary<Held: BinaryWitness>: BinaryWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
 
-        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: MutRef<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Held.fmt(value.value, formatter)
         }
     }
 
-    public enum LowerExp<Held: LowerExpWitness>: LowerExpWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum LowerExp<Held: LowerExpWitness>: LowerExpWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
 
-        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: MutRef<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Held.fmt(value.value, formatter)
         }
     }
 
-    public enum UpperExp<Held: UpperExpWitness>: UpperExpWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum UpperExp<Held: UpperExpWitness>: UpperExpWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
 
-        public static func fmt(_ value: MutRef<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: MutRef<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Held.fmt(value.value, formatter)
         }
     }
 
-    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
         public typealias Other = MutRef<Held.Other>
 
         public static func eq(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Swift.Bool {
@@ -176,8 +176,8 @@ extension MutRef {
         }
     }
 
-    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
         public typealias Other = MutRef<Held.Other>
 
         public static func partialCmp(_ value: Value, _ other: Other, at location: Location) throws(Panic) -> Ordering? {
@@ -212,8 +212,8 @@ extension MutRef {
 
     /// `Ord`: its value's `cmp`, and Rust's `max`, `min` and `clamp` by the reference's
     /// comparisons, which are its value's.
-    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
         public typealias Comparing = PartialOrd<Held.Comparing>
 
         public static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering {
@@ -221,11 +221,11 @@ extension MutRef {
         }
     }
 
-    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == T {
-        public typealias Value = MutRef<T>
+    public enum Hash<Held: HashWitness>: HashWitness where Held.Value == Element {
+        public typealias Value = MutRef<Element>
 
         public static func hash<State, Hashing: HasherWitness>(
-            _ value: MutRef<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+            _ value: MutRef<Element>, _ state: MutRef<State>, _ hashing: Hashing.Type
         ) throws(Panic) where Hashing.Value == State {
             try Held.hash(value.value, state, hashing)
         }
@@ -238,24 +238,24 @@ extension MutRef {
     /// other methods Rust's defaults over them, which drop an item they pass over by `ItemGlue`.
     /// A borrow drops nothing it borrows.
     public enum Iterator<Held: IteratorWitness, ItemGlue: DropGlue>: IteratorImplWitness
-    where Held.Value == T, ItemGlue.Value == Held.Item {
-        public typealias Value = MutRef<T>
+    where Held.Value == Element, ItemGlue.Value == Held.Item {
+        public typealias Value = MutRef<Element>
         public typealias Item = Held.Item
 
-        public static func next(_ iterator: MutRef<MutRef<T>>) throws(Panic) -> Held.Item? {
+        public static func next(_ iterator: MutRef<MutRef<Element>>) throws(Panic) -> Held.Item? {
             try Held.next(iterator.value)
         }
 
-        public static func sizeHint(_ iterator: MutRef<T>) throws(Panic) -> SizeHint {
+        public static func sizeHint(_ iterator: MutRef<Element>) throws(Panic) -> SizeHint {
             try Held.sizeHint(iterator.value)
         }
 
-        public static func nth(_ iterator: MutRef<MutRef<T>>, _ index: Swift.UInt) throws(Panic) -> Held.Item? {
+        public static func nth(_ iterator: MutRef<MutRef<Element>>, _ index: Swift.UInt) throws(Panic) -> Held.Item? {
             try Held.nth(iterator.value, index)
         }
 
         public static func fold<Accumulated>(
-            _ iterator: MutRef<T>, _ initial: Accumulated, _ folder: Owning<Accumulated, Held.Item, Accumulated>
+            _ iterator: MutRef<Element>, _ initial: Accumulated, _ folder: Owning<Accumulated, Held.Item, Accumulated>
         ) throws(Panic) -> Accumulated {
             folded(try Held.tryFold(iterator, initial) {
                 (accumulated: Accumulated, item: Held.Item) throws(Panic) -> Flow<Accumulated, Never> in
@@ -264,7 +264,7 @@ extension MutRef {
         }
 
         public static func tryFold<Accumulated, Stop>(
-            _ iterator: MutRef<MutRef<T>>, _ initial: Accumulated,
+            _ iterator: MutRef<MutRef<Element>>, _ initial: Accumulated,
             _ folder: (Accumulated, Held.Item) throws(Panic) -> Flow<Accumulated, Stop>
         ) throws(Panic) -> Flow<Accumulated, Stop> {
             try Held.tryFold(iterator.value, initial, folder)
@@ -274,27 +274,27 @@ extension MutRef {
             try ItemGlue.drop(item)
         }
 
-        public static func _dropValue(_ iterator: MutRef<T>) throws(Panic) {}
+        public static func _dropValue(_ iterator: MutRef<Element>) throws(Panic) {}
     }
 
     /// `impl DoubleEndedIterator for &mut I`: `next_back`, `nth_back` and `try_rfold` are `Held`'s,
     /// and `rfold` its `try_rfold`.
     public enum DoubleEndedIterator<Held: DoubleEndedIteratorWitness, ItemGlue: DropGlue>:
         DoubleEndedIteratorWitness
-    where Held.Value == T, ItemGlue.Value == Held.Bound0.Item {
-        public typealias Value = MutRef<T>
+    where Held.Value == Element, ItemGlue.Value == Held.Bound0.Item {
+        public typealias Value = MutRef<Element>
         public typealias Bound0 = Iterator<Held.Bound0, ItemGlue>
 
-        public static func nextBack(_ iterator: MutRef<MutRef<T>>) throws(Panic) -> Held.Bound0.Item? {
+        public static func nextBack(_ iterator: MutRef<MutRef<Element>>) throws(Panic) -> Held.Bound0.Item? {
             try Held.nextBack(iterator.value)
         }
 
-        public static func nthBack(_ iterator: MutRef<MutRef<T>>, _ index: Swift.UInt) throws(Panic) -> Held.Bound0.Item? {
+        public static func nthBack(_ iterator: MutRef<MutRef<Element>>, _ index: Swift.UInt) throws(Panic) -> Held.Bound0.Item? {
             try Held.nthBack(iterator.value, index)
         }
 
         public static func rfold<Accumulated>(
-            _ iterator: MutRef<T>, _ initial: Accumulated,
+            _ iterator: MutRef<Element>, _ initial: Accumulated,
             _ folder: Owning<Accumulated, Held.Bound0.Item, Accumulated>
         ) throws(Panic) -> Accumulated {
             folded(try Held.tryRfold(iterator, initial) {
@@ -304,7 +304,7 @@ extension MutRef {
         }
 
         public static func tryRfold<Accumulated, Stop>(
-            _ iterator: MutRef<MutRef<T>>, _ initial: Accumulated,
+            _ iterator: MutRef<MutRef<Element>>, _ initial: Accumulated,
             _ folder: (Accumulated, Held.Bound0.Item) throws(Panic) -> Flow<Accumulated, Stop>
         ) throws(Panic) -> Flow<Accumulated, Stop> {
             try Held.tryRfold(iterator.value, initial, folder)
@@ -314,11 +314,11 @@ extension MutRef {
     /// `impl ExactSizeIterator for &mut I`: `len` is `Held`'s.
     public enum ExactSizeIterator<Held: ExactSizeIteratorWitness, ItemGlue: DropGlue>:
         ExactSizeIteratorWitness
-    where Held.Value == T, ItemGlue.Value == Held.Bound0.Item {
-        public typealias Value = MutRef<T>
+    where Held.Value == Element, ItemGlue.Value == Held.Bound0.Item {
+        public typealias Value = MutRef<Element>
         public typealias Bound0 = Iterator<Held.Bound0, ItemGlue>
 
-        public static func len(_ iterator: MutRef<T>) throws(Panic) -> Swift.UInt {
+        public static func len(_ iterator: MutRef<Element>) throws(Panic) -> Swift.UInt {
             try Held.len(iterator.value)
         }
     }

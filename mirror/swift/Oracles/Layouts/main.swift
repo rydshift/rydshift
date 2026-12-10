@@ -72,13 +72,13 @@ struct Recipe {
 
     /// A `repr` from its flags: `c`, `p<pack>`, `a<align>`, `i:<integer>`.
     func repr(_ flags: String) -> LayoutRepr? {
-        var c = false
+        var cRepr = false
         var pack: Int?
         var align: Int?
         var int: (integer: LayoutInteger, signed: Bool)?
         for flag in flags.split(separator: "+") {
             if flag == "c" {
-                c = true
+                cRepr = true
             } else if flag.hasPrefix("p") {
                 pack = Int(flag.dropFirst())
             } else if flag.hasPrefix("a") {
@@ -92,7 +92,7 @@ struct Recipe {
                 return nil
             }
         }
-        return LayoutRepr(c: c, int: int, pack: pack, align: align)
+        return LayoutRepr(cRepr: cRepr, int: int, pack: pack, align: align)
     }
 
     mutating func layout() -> RustLayout? {

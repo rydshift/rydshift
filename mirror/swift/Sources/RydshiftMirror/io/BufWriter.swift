@@ -1,52 +1,52 @@
 /// `io::BufWriter<W>`: a writer written through a buffer of its own, as Rust's writes it, the writer
 /// it wraps reached by the witness it was made with, so its drop flushes what it buffered through
 /// it unless that writer panicked; and the errors a writer given back reports.
-public final class BufWriter<W> {
-    public var inner: W
+public final class BufWriter<Writer> {
+    public var inner: Writer
     var buf: Vec<UInt8>
     /// Whether the inner writer panicked in a write, which leaves the buffer to no flush.
     var panicked = false
-    var writeInner: (MutRef<W>, ArraySlice<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>
-    var writeAllInner: (MutRef<W>, ArraySlice<UInt8>) throws(Panic) -> RustResult<(), IoError>
-    var flushInner: (MutRef<W>) throws(Panic) -> RustResult<(), IoError>
-    var writeVectoredInner: (MutRef<W>, ArraySlice<ArraySlice<UInt8>>) throws(Panic) -> RustResult<Swift.UInt, IoError>
-    var isWriteVectoredInner: (W) -> Swift.Bool
+    var writeInner: (MutRef<Writer>, ArraySlice<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    var writeAllInner: (MutRef<Writer>, ArraySlice<UInt8>) throws(Panic) -> RustResult<(), IoError>
+    var flushInner: (MutRef<Writer>) throws(Panic) -> RustResult<(), IoError>
+    var writeVectoredInner: (MutRef<Writer>, ArraySlice<ArraySlice<UInt8>>) throws(Panic) -> RustResult<Swift.UInt, IoError>
+    var isWriteVectoredInner: (Writer) -> Swift.Bool
 
-    init<Writing: IoWriteWitness>(_ inner: W, _ buf: Vec<UInt8>, _ writing: Writing.Type) where Writing.Value == W {
+    init<Writing: IoWriteWitness>(_ inner: Writer, _ buf: Vec<UInt8>, _ writing: Writing.Type) where Writing.Value == Writer {
         self.inner = inner
         self.buf = buf
-        self.writeInner = { (place: MutRef<W>, bytes: ArraySlice<UInt8>) throws(Panic) in try Writing.write(place, bytes) }
-        self.writeAllInner = { (place: MutRef<W>, bytes: ArraySlice<UInt8>) throws(Panic) in try Writing.writeAll(place, bytes) }
-        self.flushInner = { (place: MutRef<W>) throws(Panic) in try Writing.flush(place) }
-        self.writeVectoredInner = { (place: MutRef<W>, buffers: ArraySlice<ArraySlice<UInt8>>) throws(Panic) in
+        self.writeInner = { (place: MutRef<Writer>, bytes: ArraySlice<UInt8>) throws(Panic) in try Writing.write(place, bytes) }
+        self.writeAllInner = { (place: MutRef<Writer>, bytes: ArraySlice<UInt8>) throws(Panic) in try Writing.writeAll(place, bytes) }
+        self.flushInner = { (place: MutRef<Writer>) throws(Panic) in try Writing.flush(place) }
+        self.writeVectoredInner = { (place: MutRef<Writer>, buffers: ArraySlice<ArraySlice<UInt8>>) throws(Panic) in
             try Writing.writeVectored(place, buffers)
         }
-        self.isWriteVectoredInner = { (held: W) in Writing.isWriteVectored(held) }
+        self.isWriteVectoredInner = { (held: Writer) in Writing.isWriteVectored(held) }
     }
 
     public static func withCapacity<Writing: IoWriteWitness>(
-        _ capacity: Swift.UInt, _ inner: W, _ writing: Writing.Type
-    ) throws(Panic) -> BufWriter<W> where Writing.Value == W {
+        _ capacity: Swift.UInt, _ inner: Writer, _ writing: Writing.Type
+    ) throws(Panic) -> BufWriter<Writer> where Writing.Value == Writer {
         BufWriter(inner, try Vec<UInt8>.withCapacity(capacity, .bytes), writing)
     }
 
-    public static func new<Writing: IoWriteWitness>(_ inner: W, _ writing: Writing.Type) throws(Panic)
-        -> BufWriter<W> where Writing.Value == W
+    public static func new<Writing: IoWriteWitness>(_ inner: Writer, _ writing: Writing.Type) throws(Panic)
+        -> BufWriter<Writer> where Writing.Value == Writer
     {
         try withCapacity(8 * 1024, inner, writing)
     }
 
-    var innerPlace: MutRef<W> { MutRef(get: { self.inner }, set: { self.inner = $0 }) }
+    var innerPlace: MutRef<Writer> { MutRef(get: { self.inner }, set: { value in self.inner = value }) }
 
     /// `mem::replace` of the writer a `&mut` is, and an assignment through one: it takes what
     /// `other` holds, which `other`, given back, holds its old contents in.
-    public func replace(with other: BufWriter<W>) -> BufWriter<W> {
+    public func replace(with other: BufWriter<Writer>) -> BufWriter<Writer> {
         swap(with: other)
         return other
     }
 
     /// `mem::swap` of two writers: what each holds, and how each writes the writer it wraps.
-    public func swap(with other: BufWriter<W>) {
+    public func swap(with other: BufWriter<Writer>) {
         if self === other { return }
         Swift.swap(&inner, &other.inner)
         Swift.swap(&buf, &other.buf)
@@ -60,13 +60,13 @@ public final class BufWriter<W> {
 
     /// A writer of `inner` that writes through what it is handed, with `buf` and its state.
     init(
-        inner: W, buf: Vec<UInt8>, panicked: Swift.Bool,
-        write: @escaping (MutRef<W>, ArraySlice<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>,
-        writeAll: @escaping (MutRef<W>, ArraySlice<UInt8>) throws(Panic) -> RustResult<(), IoError>,
-        flush: @escaping (MutRef<W>) throws(Panic) -> RustResult<(), IoError>,
-        writeVectored: @escaping (MutRef<W>, ArraySlice<ArraySlice<UInt8>>) throws(Panic)
+        inner: Writer, buf: Vec<UInt8>, panicked: Swift.Bool,
+        write: @escaping (MutRef<Writer>, ArraySlice<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>,
+        writeAll: @escaping (MutRef<Writer>, ArraySlice<UInt8>) throws(Panic) -> RustResult<(), IoError>,
+        flush: @escaping (MutRef<Writer>) throws(Panic) -> RustResult<(), IoError>,
+        writeVectored: @escaping (MutRef<Writer>, ArraySlice<ArraySlice<UInt8>>) throws(Panic)
             -> RustResult<Swift.UInt, IoError>,
-        isWriteVectored: @escaping (W) -> Swift.Bool
+        isWriteVectored: @escaping (Writer) -> Swift.Bool
     ) {
         self.inner = inner
         self.buf = buf
@@ -148,20 +148,20 @@ public final class BufWriter<W> {
         if !panicked { _ = try flushBuf() }
     }
 
-    public func getRef() -> W { inner }
-    public func getMut() -> MutRef<W> { innerPlace }
+    public func getRef() -> Writer { inner }
+    public func getMut() -> MutRef<Writer> { innerPlace }
     public func buffer() -> ArraySlice<UInt8> { buf.elements[...] }
     public func capacity() -> Swift.UInt { buf.capacity }
 
     /// `into_parts`: the writer, and what is buffered, or a `WriterPanicked` of it.
-    public func intoParts() -> (W, RustResult<Vec<UInt8>, WriterPanicked>) {
+    public func intoParts() -> (Writer, RustResult<Vec<UInt8>, WriterPanicked>) {
         let taken = buf
         buf = Vec<UInt8>(growth: .bytes)
         return (inner, panicked ? .err(WriterPanicked(taken)) : .ok(taken))
     }
 
     /// `into_inner`: what is buffered flushed, then the writer, or the error with this writer.
-    public func intoInner() throws(Panic) -> RustResult<W, IntoInnerError<BufWriter<W>>> {
+    public func intoInner() throws(Panic) -> RustResult<Writer, IntoInnerError<BufWriter<Writer>>> {
         switch try flushBuf() {
         case .err(let error): return .err(IntoInnerError(self, error))
         case .ok: return .ok(intoParts().0)
@@ -170,8 +170,8 @@ public final class BufWriter<W> {
 }
 
 /// The witness of `Write` of every `BufWriter`, which reaches its writer by the closures it holds.
-public enum BufWriterWrite<W>: IoWriteWitness {
-    public typealias Value = BufWriter<W>
+public enum BufWriterWrite<Writer>: IoWriteWitness {
+    public typealias Value = BufWriter<Writer>
 
     public static func write(_ writer: MutRef<Value>, _ bytes: ArraySlice<UInt8>) throws(Panic)
         -> RustResult<Swift.UInt, IoError>
@@ -228,7 +228,7 @@ public enum BufWriterWrite<W>: IoWriteWitness {
             for buffer in buffers { held.buf.elements.append(contentsOf: buffer) }
             return .ok(Swift.UInt(total))
         }
-        guard let first = buffers.firstIndex(where: { !$0.isEmpty }) else { return .ok(0) }
+        guard let first = buffers.firstIndex(where: { value in !value.isEmpty }) else { return .ok(0) }
         let buffer = buffers[first]
         if buffer.count > held.spare, case .err(let error) = try held.flushBuf() { return .err(error) }
         if buffer.count >= Swift.Int(held.buf.capacity) {
@@ -290,28 +290,28 @@ public struct WriterPanicked {
 }
 
 /// `IntoInnerError<W>`: the writer a flush failed in, and the error.
-public struct IntoInnerError<W> {
-    public let writer: W
+public struct IntoInnerError<Writer> {
+    public let writer: Writer
     let failure: IoError
 
-    init(_ writer: W, _ failure: IoError) {
+    init(_ writer: Writer, _ failure: IoError) {
         self.writer = writer
         self.failure = failure
     }
 
     public func error() -> IoError { failure }
-    public func intoInner() -> W { writer }
-    public func intoParts() -> (IoError, W) { (failure, writer) }
+    public func intoInner() -> Writer { writer }
+    public func intoParts() -> (IoError, Writer) { (failure, writer) }
 
     /// `into_error` and `From<IntoInnerError<W>> for io::Error`: the error, the writer dropped.
-    public func intoError<Glue: DropGlue>(_ dropWriter: Glue.Type) throws(Panic) -> IoError where Glue.Value == W {
+    public func intoError<Glue: DropGlue>(_ dropWriter: Glue.Type) throws(Panic) -> IoError where Glue.Value == Writer {
         try Glue.drop(writer)
         return failure
     }
 
     /// `Display`: the error's.
     public enum Display: DisplayWitness {
-        public typealias Value = IntoInnerError<W>
+        public typealias Value = IntoInnerError<Writer>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try IoError.Display.fmt(value.failure, formatter)

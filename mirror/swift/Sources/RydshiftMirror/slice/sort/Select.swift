@@ -4,8 +4,8 @@
 let selectInsertionSortThreshold = 16
 
 /// `partition_at_index`, which checks the index where Rust's does, inside the library.
-func partitionAtIndex<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ index: Swift.Int, _ isLess: IsLess<T>,
+func partitionAtIndex<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ index: Swift.Int, _ isLess: IsLess<Element>,
     _ layout: SortLayout
 ) throws(Panic) {
     if index >= length {
@@ -25,14 +25,14 @@ func partitionAtIndex<T>(
     }
 }
 
-func partitionAtIndexLoop<T>(
-    _ values: inout [T], _ initialStart: Swift.Int, _ initialLength: Swift.Int, _ initialIndex: Swift.Int,
-    _ isLess: IsLess<T>, _ layout: SortLayout
+func partitionAtIndexLoop<Element>(
+    _ values: inout [Element], _ initialStart: Swift.Int, _ initialLength: Swift.Int, _ initialIndex: Swift.Int,
+    _ isLess: IsLess<Element>, _ layout: SortLayout
 ) throws(Panic) {
     var start = initialStart
     var length = initialLength
     var index = initialIndex
-    var ancestor: T? = nil
+    var ancestor: Element? = nil
     var limit = 16
     while true {
         if length <= selectInsertionSortThreshold {
@@ -49,7 +49,7 @@ func partitionAtIndexLoop<T>(
             let middle =
                 try partition(
                     &values, start, length, pivotPosition,
-                    { (left: T, right: T) throws(Panic) in !(try isLess(right, left)) }, layout) + 1
+                    { (left: Element, right: Element) throws(Panic) in !(try isLess(right, left)) }, layout) + 1
             if middle > index { return }
             start += middle
             length -= middle
@@ -72,7 +72,7 @@ func partitionAtIndexLoop<T>(
 }
 
 /// The position of the first least element, as `reduce` finds it.
-func minIndex<T>(_ values: [T], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<T>) throws(Panic)
+func minIndex<Element>(_ values: [Element], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<Element>) throws(Panic)
     -> Swift.Int
 {
     var found = 0
@@ -81,7 +81,7 @@ func minIndex<T>(_ values: [T], _ start: Swift.Int, _ length: Swift.Int, _ isLes
 }
 
 /// The position of the last greatest element, as `reduce` finds it.
-func maxIndex<T>(_ values: [T], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<T>) throws(Panic)
+func maxIndex<Element>(_ values: [Element], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<Element>) throws(Panic)
     -> Swift.Int
 {
     var found = 0
@@ -89,9 +89,9 @@ func maxIndex<T>(_ values: [T], _ start: Swift.Int, _ length: Swift.Int, _ isLes
     return found
 }
 
-func medianOfMedians<T>(
-    _ values: inout [T], _ initialStart: Swift.Int, _ initialLength: Swift.Int, _ initialIndex: Swift.Int,
-    _ isLess: IsLess<T>, _ layout: SortLayout
+func medianOfMedians<Element>(
+    _ values: inout [Element], _ initialStart: Swift.Int, _ initialLength: Swift.Int, _ initialIndex: Swift.Int,
+    _ isLess: IsLess<Element>, _ layout: SortLayout
 ) throws(Panic) {
     var start = initialStart
     var length = initialLength
@@ -123,8 +123,8 @@ func medianOfMedians<T>(
     }
 }
 
-func medianOfNinthers<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<T>, _ layout: SortLayout
+func medianOfNinthers<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<Element>, _ layout: SortLayout
 ) throws(Panic) -> Swift.Int {
     let fraction = length <= 1024 ? length / 12 : length <= 128 * 1024 ? length / 64 : length / 1024
     let pivot = fraction / 2
@@ -145,8 +145,8 @@ func medianOfNinthers<T>(
 }
 
 /// `ninther`: puts the median of medians of the nine positions at the fifth.
-func ninther<T>(
-    _ values: inout [T], _ start: Swift.Int, _ isLess: IsLess<T>, _ positions: [Swift.Int]
+func ninther<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ isLess: IsLess<Element>, _ positions: [Swift.Int]
 ) throws(Panic) {
     func less(_ left: Swift.Int, _ right: Swift.Int) throws(Panic) -> Swift.Bool {
         try isLess(values[start + left], values[start + right])

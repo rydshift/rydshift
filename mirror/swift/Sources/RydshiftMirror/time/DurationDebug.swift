@@ -59,9 +59,9 @@ extension RustDuration {
                     if carry { whole = integer == .max ? nil : integer + 1 }
                 }
             }
-            let end = formatter.precision.map { Swift.min($0, 9) } ?? position
+            let end = formatter.precision.map { value in Swift.min(value, 9) } ?? position
             let shown = formatter.precision ?? position
-            let integral = whole.map { Array(Swift.String($0).utf8) } ?? Array("18446744073709551616".utf8)
+            let integral = whole.map { value in Array(Swift.String(value).utf8) } ?? Array("18446744073709551616".utf8)
             let unit = Array(postfix.utf8)
             func emit() throws(Panic) -> FmtResult {
                 if case .err(let error) = try formatter.written(prefix) { return .err(error) }
@@ -147,10 +147,10 @@ extension Iter {
 extension RustDuration {
     public enum Sum: SumWitness {
         public typealias Value = RustDuration
-        public typealias A = RustDuration
+        public typealias Item = RustDuration
 
-        public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)
-            throws(Panic) -> RustDuration where Witness0.Value == I, Witness0.Item == RustDuration
+        public static func sum<Iterator, Witness0: IteratorWitness>(_ iterator: Iterator, _ witness0: Witness0.Type, at location: Location)
+            throws(Panic) -> RustDuration where Witness0.Value == Iterator, Witness0.Item == RustDuration
         {
             try SteppedOwning<Witness0>(iterator, Witness0._dropValue).sumDurations()
         }

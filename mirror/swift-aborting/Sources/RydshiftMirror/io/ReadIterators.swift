@@ -44,7 +44,7 @@ public final class IoBytes<Reader>: Iter<RustResult<UInt8, IoError>> {
 
     override func nextImpl() -> RustResult<UInt8, IoError>? {
         let byte = Vec<UInt8>(elements: [0], growth: .bytes, cap: 1)
-        let place = MutRef(get: { self.reader }, set: { self.reader = $0 })
+        let place = MutRef(get: { self.reader }, set: { value in self.reader = value })
         while true {
             switch read(place, MutSlice(vector: byte)) {
             case .ok(let count): return count == 0 ? nil : .ok(byte.elements[0])
@@ -97,7 +97,7 @@ public final class IoLines<Reader>: Iter<RustResult<RustString, IoError>> {
 
     override func nextImpl() -> RustResult<RustString, IoError>? {
         let line = RustString(bytes: [], cap: 0)
-        let place = MutRef(get: { self.reader }, set: { self.reader = $0 })
+        let place = MutRef(get: { self.reader }, set: { value in self.reader = value })
         switch readLine(place, line) {
         case .ok(let count):
             if count == 0 { return nil }
@@ -158,7 +158,7 @@ public final class IoSplit<Reader>: Iter<RustResult<Vec<UInt8>, IoError>> {
 
     override func nextImpl() -> RustResult<Vec<UInt8>, IoError>? {
         let run = Vec<UInt8>(elements: [], growth: .bytes, cap: 0)
-        let place = MutRef(get: { self.reader }, set: { self.reader = $0 })
+        let place = MutRef(get: { self.reader }, set: { value in self.reader = value })
         switch readUntil(place, delimiter, run) {
         case .ok(let count):
             if count == 0 { return nil }
@@ -188,7 +188,7 @@ extension IoReads {
         _ reader: Reading.Value, _ reading: Reading.Type
     ) -> RustResult<RustString, IoError> {
         var held = reader
-        let place = MutRef(get: { held }, set: { held = $0 })
+        let place = MutRef(get: { held }, set: { value in held = value })
         let text = RustString(bytes: [], cap: 0)
         switch Reading.readToString(place, text) {
         case .ok: return .ok(text)

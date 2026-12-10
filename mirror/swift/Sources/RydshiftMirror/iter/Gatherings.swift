@@ -7,13 +7,13 @@ extension VecDeque {
     /// `FromIterator<T>` of a deque: a vector of the items, as a ring, which grows by the layout
     /// of its elements `Items` gives.
     public enum FromIterator<Items: TableItemsKind>: FromIteratorWitness {
-        public typealias Value = VecDeque<T>
-        public typealias A = T
+        public typealias Value = VecDeque<Held>
+        public typealias Item = Held
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
-            throws(Panic) -> VecDeque<T> where Witness0.Value == I, Witness0.Item == T
+        public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(_ iterable: Iterable, _ witness0: Witness0.Type, at location: Location)
+            throws(Panic) -> VecDeque<Held> where Witness0.Value == Iterable, Witness0.Item == Held
         {
-            try VecDeque<T>.gathered(try madeIterator(iterable, witness0), VecGrowth(Items.self))
+            try VecDeque<Held>.gathered(try madeIterator(iterable, witness0), VecGrowth(Items.self))
         }
     }
 }
@@ -23,13 +23,13 @@ extension BinaryHeap {
     public enum FromIterator<
         Ordered: PartialOrdWitness, Items: TableItemsKind, Glue: DropGlue
     >: FromIteratorWitness
-    where Ordered.Value == T, Ordered.Other == T, Glue.Value == T {
-        public typealias Value = BinaryHeap<T>
-        public typealias A = T
+    where Ordered.Value == Held, Ordered.Other == Held, Glue.Value == Held {
+        public typealias Value = BinaryHeap<Held>
+        public typealias Item = Held
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(
-            _ iterable: I, _ witness0: Witness0.Type, at location: Location
-        ) throws(Panic) -> BinaryHeap<T> where Witness0.Value == I, Witness0.Item == T {
+        public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(
+            _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location
+        ) throws(Panic) -> BinaryHeap<Held> where Witness0.Value == Iterable, Witness0.Item == Held {
             try BinaryHeap.from(
                 try madeIterator(iterable, witness0), Ordered.self, VecGrowth(Items.self), Glue.drop)
         }
@@ -40,14 +40,14 @@ extension BTreeSet {
     /// `FromIterator<T>` of a set of a tree: the items sorted by the layout `Layout` is.
     public enum FromIterator<Ordered: OrdWitness, Comparing: PartialEqWitness, Layout: SortLayoutKind>:
         FromIteratorWitness
-    where Ordered.Value == T, Comparing.Value == T, Comparing.Other == T {
-        public typealias Value = BTreeSet<T>
-        public typealias A = T
+    where Ordered.Value == Held, Comparing.Value == Held, Comparing.Other == Held {
+        public typealias Value = BTreeSet<Held>
+        public typealias Item = Held
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
-            throws(Panic) -> BTreeSet<T> where Witness0.Value == I, Witness0.Item == T
+        public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(_ iterable: Iterable, _ witness0: Witness0.Type, at location: Location)
+            throws(Panic) -> BTreeSet<Held> where Witness0.Value == Iterable, Witness0.Item == Held
         {
-            try BTreeSet<T>.gathered(try madeIterator(iterable, witness0), Ordered.self, Comparing.self, Layout.layout)
+            try BTreeSet<Held>.gathered(try madeIterator(iterable, witness0), Ordered.self, Comparing.self, Layout.layout)
         }
     }
 }
@@ -56,14 +56,14 @@ extension BTreeMap {
     /// `FromIterator<(K, V)>` of a map of a tree: the pairs sorted by the layout `Layout` is.
     public enum FromIterator<Ordered: OrdWitness, Comparing: PartialEqWitness, Layout: SortLayoutKind>:
         FromIteratorWitness
-    where Ordered.Value == K, Comparing.Value == K, Comparing.Other == K {
-        public typealias Value = BTreeMap<K, V>
-        public typealias A = (K, V)
+    where Ordered.Value == MapKey, Comparing.Value == MapKey, Comparing.Other == MapKey {
+        public typealias Value = BTreeMap<MapKey, Payload>
+        public typealias Item = (MapKey, Payload)
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
-            throws(Panic) -> BTreeMap<K, V> where Witness0.Value == I, Witness0.Item == (K, V)
+        public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(_ iterable: Iterable, _ witness0: Witness0.Type, at location: Location)
+            throws(Panic) -> BTreeMap<MapKey, Payload> where Witness0.Value == Iterable, Witness0.Item == (MapKey, Payload)
         {
-            try BTreeMap<K, V>.gathered(
+            try BTreeMap<MapKey, Payload>.gathered(
                 try madeIterator(iterable, witness0), Ordered.self, Comparing.self, Layout.layout)
         }
     }
@@ -78,25 +78,25 @@ extension HashSet {
         Items: TableItemsKind
     >: FromIteratorWitness
     where
-        Hashing.Value == T, Comparing.Value == T, Comparing.Other == T, Making.Value == S,
-        Building.Value == S, StateGlue.Value == S
+        Hashing.Value == Held, Comparing.Value == Held, Comparing.Other == Held, Making.Value == Hasher,
+        Building.Value == Hasher, StateGlue.Value == Hasher
     {
-        public typealias Value = HashSet<T, S>
-        public typealias A = T
+        public typealias Value = HashSet<Held, Hasher>
+        public typealias Item = Held
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
-            throws(Panic) -> HashSet<T, S> where Witness0.Value == I, Witness0.Item == T
+        public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(_ iterable: Iterable, _ witness0: Witness0.Type, at location: Location)
+            throws(Panic) -> HashSet<Held, Hasher> where Witness0.Value == Iterable, Witness0.Item == Held
         {
             let state = try Making.default()
-            let items: Iter<T>
+            let items: Iter<Held>
             do {
                 items = try madeIterator(iterable, witness0)
             } catch let panic {
                 Panics.unwinding(panic) { () throws(Panic) in try StateGlue.drop(state) }
                 throw panic
             }
-            return try HashSet<T, S>.gathered(
-                items, { () throws(Panic) -> S in state }, Hashing.self, Comparing.self, Building.self,
+            return try HashSet<Held, Hasher>.gathered(
+                items, { () throws(Panic) -> Hasher in state }, Hashing.self, Comparing.self, Building.self,
                 Items.itemSize, Group.group, .none, StateGlue.drop)
         }
     }
@@ -110,25 +110,25 @@ extension HashMap {
         Items: TableItemsKind
     >: FromIteratorWitness
     where
-        Hashing.Value == K, Comparing.Value == K, Comparing.Other == K, Making.Value == S,
-        Building.Value == S, StateGlue.Value == S
+        Hashing.Value == MapKey, Comparing.Value == MapKey, Comparing.Other == MapKey, Making.Value == Hasher,
+        Building.Value == Hasher, StateGlue.Value == Hasher
     {
-        public typealias Value = HashMap<K, V, S>
-        public typealias A = (K, V)
+        public typealias Value = HashMap<MapKey, Payload, Hasher>
+        public typealias Item = (MapKey, Payload)
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)
-            throws(Panic) -> HashMap<K, V, S> where Witness0.Value == I, Witness0.Item == (K, V)
+        public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(_ iterable: Iterable, _ witness0: Witness0.Type, at location: Location)
+            throws(Panic) -> HashMap<MapKey, Payload, Hasher> where Witness0.Value == Iterable, Witness0.Item == (MapKey, Payload)
         {
             let state = try Making.default()
-            let items: Iter<(K, V)>
+            let items: Iter<(MapKey, Payload)>
             do {
                 items = try madeIterator(iterable, witness0)
             } catch let panic {
                 Panics.unwinding(panic) { () throws(Panic) in try StateGlue.drop(state) }
                 throw panic
             }
-            return try HashMap<K, V, S>.gathered(
-                items, { () throws(Panic) -> S in state }, Hashing.self, Comparing.self, Building.self,
+            return try HashMap<MapKey, Payload, Hasher>.gathered(
+                items, { () throws(Panic) -> Hasher in state }, Hashing.self, Comparing.self, Building.self,
                 Items.itemSize, Group.group, .none, StateGlue.drop)
         }
     }
@@ -138,16 +138,16 @@ extension Option {
     /// `FromIterator<Option<A>>` of `Option<V>`, where `Inner` is `V`'s `FromIterator<A>`: what
     /// `Inner` builds of the payloads, until one is a `None`, when `Glue` drops what it built.
     public enum FromIterator<Inner: FromIteratorWitness, Glue: DropGlue>: FromIteratorWitness
-    where Inner.Value == T, Glue.Value == T {
-        public typealias Value = T?
-        public typealias A = Inner.A?
+    where Inner.Value == Subject, Glue.Value == Subject {
+        public typealias Value = Subject?
+        public typealias Item = Inner.Item?
 
         public static func fromIter<Given, Witness0: IntoIteratorWitness>(_ iterable: Given, _ witness0: Witness0.Type, at location: Location)
-            throws(Panic) -> T? where Witness0.Value == Given, Witness0.Item == Inner.A?
+            throws(Panic) -> Subject? where Witness0.Value == Given, Witness0.Item == Inner.Item?
         {
-            try madeIterator(iterable, witness0).collectOption({ (payloads: Iter<Inner.A>) throws(Panic) -> T in
-                try Inner.fromIter(payloads, Iterable<Iterating<Inner.A>>.self, at: StdLocations.current.iterators.collectFromIter)
-            }, { (made: T) throws(Panic) in try Glue.drop(made) })
+            try madeIterator(iterable, witness0).collectOption({ (payloads: Iter<Inner.Item>) throws(Panic) -> Subject in
+                try Inner.fromIter(payloads, Iterable<Iterating<Inner.Item>>.self, at: StdLocations.current.iterators.collectFromIter)
+            }, { (made: Subject) throws(Panic) in try Glue.drop(made) })
         }
     }
 }
@@ -156,16 +156,16 @@ extension RustResult {
     /// `FromIterator<Result<A, E>>` of `Result<V, E>`: what `Inner` builds of what is `Ok`, until
     /// one is an `Err`, when `Glue` drops what it built.
     public enum FromIterator<Inner: FromIteratorWitness, Glue: DropGlue>: FromIteratorWitness
-    where Inner.Value == T, Glue.Value == T {
-        public typealias Value = RustResult<T, E>
-        public typealias A = RustResult<Inner.A, E>
+    where Inner.Value == Element, Glue.Value == Element {
+        public typealias Value = RustResult<Element, FailureType>
+        public typealias Item = RustResult<Inner.Item, FailureType>
 
         public static func fromIter<Given, Witness0: IntoIteratorWitness>(_ iterable: Given, _ witness0: Witness0.Type, at location: Location)
-            throws(Panic) -> RustResult<T, E> where Witness0.Value == Given, Witness0.Item == RustResult<Inner.A, E>
+            throws(Panic) -> RustResult<Element, FailureType> where Witness0.Value == Given, Witness0.Item == RustResult<Inner.Item, FailureType>
         {
-            try madeIterator(iterable, witness0).collectResult({ (payloads: Iter<Inner.A>) throws(Panic) -> T in
-                try Inner.fromIter(payloads, Iterable<Iterating<Inner.A>>.self, at: StdLocations.current.iterators.collectFromIter)
-            }, { (made: T) throws(Panic) in try Glue.drop(made) })
+            try madeIterator(iterable, witness0).collectResult({ (payloads: Iter<Inner.Item>) throws(Panic) -> Element in
+                try Inner.fromIter(payloads, Iterable<Iterating<Inner.Item>>.self, at: StdLocations.current.iterators.collectFromIter)
+            }, { (made: Element) throws(Panic) in try Glue.drop(made) })
         }
     }
 }

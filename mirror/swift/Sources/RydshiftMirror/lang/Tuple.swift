@@ -1,67 +1,67 @@
 /// A tuple of one field, which Swift has no tuple for.
-public struct Tuple1<T> {
-    public var _0: T
+public struct Tuple1<Element> {
+    public var _0: Element
 
-    public init(_ value: T) {
+    public init(_ value: Element) {
         _0 = value
     }
 }
 
 extension Tuple1 {
     /// `Debug` of a tuple of one field: `(field,)`.
-    public enum Debug<Field: DebugWitness>: DebugWitness where Field.Value == T {
-        public typealias Value = Tuple1<T>
+    public enum Debug<Field: DebugWitness>: DebugWitness where Field.Value == Element {
+        public typealias Value = Tuple1<Element>
 
-        public static func fmt(_ value: Tuple1<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: Tuple1<Element>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Formatter.debugTuple(
                 formatter, Str(""),
                 [DynDebug { (inner: Formatter) throws(Panic) in try Field.fmt(value._0, inner) }])
         }
     }
 
-    public enum Clone<Field: CloneWitness>: CloneWitness where Field.Value == T {
-        public typealias Value = Tuple1<T>
+    public enum Clone<Field: CloneWitness>: CloneWitness where Field.Value == Element {
+        public typealias Value = Tuple1<Element>
 
-        public static func clone(_ value: Tuple1<T>, at location: Location) throws(Panic) -> Tuple1<T> {
+        public static func clone(_ value: Tuple1<Element>, at location: Location) throws(Panic) -> Tuple1<Element> {
             Tuple1(try Field.clone(value._0, at: StdLocations.current.library.tupleCloneField))
         }
     }
 
-    public enum Default<Field: DefaultWitness>: DefaultWitness where Field.Value == T {
-        public typealias Value = Tuple1<T>
+    public enum Default<Field: DefaultWitness>: DefaultWitness where Field.Value == Element {
+        public typealias Value = Tuple1<Element>
 
-        public static func `default`() throws(Panic) -> Tuple1<T> {
+        public static func `default`() throws(Panic) -> Tuple1<Element> {
             Tuple1(try Field.default())
         }
     }
 
-    public enum Copy<Field: CopyWitness>: CopyWitness where Field.Value == T {
-        public typealias Value = Tuple1<T>
+    public enum Copy<Field: CopyWitness>: CopyWitness where Field.Value == Element {
+        public typealias Value = Tuple1<Element>
 
-        public static func copy(_ value: Tuple1<T>) -> Tuple1<T> {
+        public static func copy(_ value: Tuple1<Element>) -> Tuple1<Element> {
             Tuple1(Field.copy(value._0))
         }
     }
 
-    public enum PartialEq<Field: PartialEqWitness>: PartialEqWitness where Field.Value == T {
-        public typealias Value = Tuple1<T>
+    public enum PartialEq<Field: PartialEqWitness>: PartialEqWitness where Field.Value == Element {
+        public typealias Value = Tuple1<Element>
         public typealias Other = Tuple1<Field.Other>
 
-        public static func eq(_ value: Tuple1<T>, _ other: Tuple1<Field.Other>, at location: Location) throws(Panic)
+        public static func eq(_ value: Tuple1<Element>, _ other: Tuple1<Field.Other>, at location: Location) throws(Panic)
             -> Swift.Bool
         {
             try Field.eq(value._0, other._0, at: StdLocations.current.library.tupleEqField)
         }
 
-        public static func ne(_ value: Tuple1<T>, _ other: Tuple1<Field.Other>) throws(Panic)
+        public static func ne(_ value: Tuple1<Element>, _ other: Tuple1<Field.Other>) throws(Panic)
             -> Swift.Bool
         {
             try Field.ne(value._0, other._0)
         }
     }
 
-    public enum PartialOrd<Field: PartialOrdWitness>: PartialOrdWitness where Field.Value == T {
-        public typealias Value = Tuple1<T>
+    public enum PartialOrd<Field: PartialOrdWitness>: PartialOrdWitness where Field.Value == Element {
+        public typealias Value = Tuple1<Element>
         public typealias Other = Tuple1<Field.Other>
 
         public static func partialCmp(
@@ -104,8 +104,8 @@ extension Tuple1 {
         }
     }
 
-    public enum Ord<Field: OrdWitness>: OrdWitness where Field.Value == T {
-        public typealias Value = Tuple1<T>
+    public enum Ord<Field: OrdWitness>: OrdWitness where Field.Value == Element {
+        public typealias Value = Tuple1<Element>
         public typealias Comparing = PartialOrd<Field.Comparing>
 
         public static func cmp(_ value: Value, _ other: Value) throws(Panic) -> Ordering {
@@ -113,8 +113,8 @@ extension Tuple1 {
         }
     }
 
-    public enum Hash<Field: HashWitness>: HashWitness where Field.Value == T {
-        public typealias Value = Tuple1<T>
+    public enum Hash<Field: HashWitness>: HashWitness where Field.Value == Element {
+        public typealias Value = Tuple1<Element>
 
         public static func hash<State, Hashing: HasherWitness>(
             _ value: Value, _ state: MutRef<State>, _ hashing: Hashing.Type

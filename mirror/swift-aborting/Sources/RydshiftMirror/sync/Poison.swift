@@ -10,40 +10,40 @@ struct PoisonFlag {
 }
 
 /// `sync::PoisonError<T>`: what a lock a panic poisoned gives, holding what it would have.
-public struct PoisonError<T> {
-    let guarded: T
+public struct PoisonError<Element> {
+    let guarded: Element
 
     /// `PoisonError::new`.
-    public init(_ guarded: T) {
+    public init(_ guarded: Element) {
         self.guarded = guarded
     }
 
     /// `PoisonError::into_inner`.
-    public func intoInner() -> T { guarded }
+    public func intoInner() -> Element { guarded }
 
     /// `PoisonError::get_ref`: a shared borrow of what it holds, which is what it holds.
-    public func getRef() -> T { guarded }
+    public func getRef() -> Element { guarded }
 
     public enum Debug: DebugWitness {
-        public typealias Value = PoisonError<T>
+        public typealias Value = PoisonError<Element>
 
-        public static func fmt(_ value: PoisonError<T>, _ formatter: Formatter) -> FmtResult {
+        public static func fmt(_ value: PoisonError<Element>, _ formatter: Formatter) -> FmtResult {
             DebugStruct(formatter, Str("PoisonError")).finishNonExhaustive()
         }
     }
 
     public enum Display: DisplayWitness {
-        public typealias Value = PoisonError<T>
+        public typealias Value = PoisonError<Element>
 
-        public static func fmt(_ value: PoisonError<T>, _ formatter: Formatter) -> FmtResult {
+        public static func fmt(_ value: PoisonError<Element>, _ formatter: Formatter) -> FmtResult {
             Str.Display.fmt(Str("poisoned lock: another task failed inside"), formatter)
         }
     }
 }
 
 /// `sync::TryLockError<T>`.
-public enum TryLockError<T> {
-    case poisoned(PoisonError<T>)
+public enum TryLockError<Element> {
+    case poisoned(PoisonError<Element>)
     case wouldBlock
 
     public var isPoisoned: Swift.Bool {
@@ -55,7 +55,7 @@ public enum TryLockError<T> {
 
     /// What a `Poisoned` holds, which a pattern reads once it matched one, and writes through a
     /// `ref mut` binding.
-    public var poisonedValue: PoisonError<T> {
+    public var poisonedValue: PoisonError<Element> {
         get {
             guard case .poisoned(let error) = self else {
                 fatalError("rydshift: the value of a `Poisoned` read from a `WouldBlock`")
@@ -72,9 +72,9 @@ public enum TryLockError<T> {
 
     /// Rust's writes the variant's name as a `str`'s `Debug` does.
     public enum Debug: DebugWitness {
-        public typealias Value = TryLockError<T>
+        public typealias Value = TryLockError<Element>
 
-        public static func fmt(_ value: TryLockError<T>, _ formatter: Formatter) -> FmtResult {
+        public static func fmt(_ value: TryLockError<Element>, _ formatter: Formatter) -> FmtResult {
             switch value {
             case .poisoned: return Str.Debug.fmt(Str("Poisoned(..)"), formatter)
             case .wouldBlock: return Str.Debug.fmt(Str("WouldBlock"), formatter)
@@ -83,9 +83,9 @@ public enum TryLockError<T> {
     }
 
     public enum Display: DisplayWitness {
-        public typealias Value = TryLockError<T>
+        public typealias Value = TryLockError<Element>
 
-        public static func fmt(_ value: TryLockError<T>, _ formatter: Formatter) -> FmtResult {
+        public static func fmt(_ value: TryLockError<Element>, _ formatter: Formatter) -> FmtResult {
             switch value {
             case .poisoned:
                 return Str.Display.fmt(Str("poisoned lock: another task failed inside"), formatter)
@@ -97,15 +97,15 @@ public enum TryLockError<T> {
     /// `Error` of it, which has no source, but whose deprecated cause is the `PoisonError` it holds,
     /// laid out as `Laid` says.
     public enum Error<Laid: TypeLayoutKind>: ErrorWitness {
-        public typealias Value = TryLockError<T>
-        public typealias Bound0 = TryLockError<T>.Debug
-        public typealias Bound1 = TryLockError<T>.Display
+        public typealias Value = TryLockError<Element>
+        public typealias Bound0 = TryLockError<Element>.Debug
+        public typealias Bound1 = TryLockError<Element>.Display
 
-        public static func cause(_ value: TryLockError<T>) -> DynError? {
+        public static func cause(_ value: TryLockError<Element>) -> DynError? {
             guard case .poisoned(let poisoned) = value else { return nil }
             return DynError.sourceless(
-                { (formatter: Formatter) -> FmtResult in PoisonError<T>.Display.fmt(poisoned, formatter) },
-                { (formatter: Formatter) -> FmtResult in PoisonError<T>.Debug.fmt(poisoned, formatter) },
+                { (formatter: Formatter) -> FmtResult in PoisonError<Element>.Display.fmt(poisoned, formatter) },
+                { (formatter: Formatter) -> FmtResult in PoisonError<Element>.Debug.fmt(poisoned, formatter) },
                 Laid.rust, .held(DynError.Held(Laid.id(), shared: poisoned)))
         }
     }
@@ -114,9 +114,9 @@ public enum TryLockError<T> {
 extension DebugStruct {
     /// The `data` field of a lock's `Debug`, written with `guarded` and `guarded` then dropped by
     /// `release`, as a panic of the field's unwinds too.
-    func lockedField<T, Held: DebugWitness>(
-        _ guarded: T, _ held: Held.Type, _ release: () -> Void
-    ) where Held.Value == T {
+    func lockedField<Element, Held: DebugWitness>(
+        _ guarded: Element, _ held: Held.Type, _ release: () -> Void
+    ) where Held.Value == Element {
         Panics.withCleanup(
             { () in
                 _ = field(Str("data"), DynDebug { (formatter: Formatter) in Held.fmt(guarded, formatter) })
@@ -127,14 +127,14 @@ extension DebugStruct {
 
 extension PoisonError {
     /// `PoisonError<T>` as generic code that holds what it holds otherwise holds it.
-    public func crossed<Other, Failure: Swift.Error>(_ crossing: (T) throws(Failure) -> Other) throws(Failure) -> PoisonError<Other> {
+    public func crossed<Other, Failure: Swift.Error>(_ crossing: (Element) throws(Failure) -> Other) throws(Failure) -> PoisonError<Other> {
         PoisonError<Other>(try crossing(guarded))
     }
 }
 
 extension TryLockError {
     /// `TryLockError<T>` as generic code that holds what its poison holds otherwise holds it.
-    public func crossed<Other, Failure: Swift.Error>(_ crossing: (T) throws(Failure) -> Other) throws(Failure) -> TryLockError<Other> {
+    public func crossed<Other, Failure: Swift.Error>(_ crossing: (Element) throws(Failure) -> Other) throws(Failure) -> TryLockError<Other> {
         switch self {
         case .poisoned(let error): .poisoned(try error.crossed(crossing))
         case .wouldBlock: .wouldBlock

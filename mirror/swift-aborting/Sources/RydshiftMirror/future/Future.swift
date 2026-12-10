@@ -206,11 +206,11 @@ open class Future<Output> {
     /// A future of `value`, of the program's, whose `Future` is `witness`'s, as an executor of the
     /// platform's polls it: each poll polls the value, which `dropping` drops once it is ready or
     /// as a poll panics, as the executor drops what it ran, or with the future.
-    public static func polling<W: FutureWitness>(
-        _ witness: W.Type,
-        _ value: W.Value,
-        dropping: @escaping (W.Value) -> Void
-    ) -> Future<Output> where W.Output == Output {
+    public static func polling<Witness: FutureWitness>(
+        _ witness: Witness.Type,
+        _ value: Witness.Value,
+        dropping: @escaping (Witness.Value) -> Void
+    ) -> Future<Output> where Witness.Output == Output {
         var held = value
         var live = true
         let place = MutRef(get: { held }, set: { written in held = written })
@@ -227,7 +227,7 @@ open class Future<Output> {
             }
             let polled: Poll<Output>
             do {
-                polled = W.poll(place, context)
+                polled = Witness.poll(place, context)
             }
             if polled.isReady {
                 drop()
@@ -239,11 +239,11 @@ open class Future<Output> {
     /// A future of `value`, of the program's, whose `Future` is `witness`'s, as a `Box<dyn Future>`
     /// holds it: each poll polls the value, whatever an earlier poll gave or panicked with, and
     /// `dropping` drops it with the future.
-    public static func boxing<W: FutureWitness>(
-        _ witness: W.Type,
-        _ value: W.Value,
-        dropping: @escaping (W.Value) -> Void
-    ) -> Future<Output> where W.Output == Output {
+    public static func boxing<Witness: FutureWitness>(
+        _ witness: Witness.Type,
+        _ value: Witness.Value,
+        dropping: @escaping (Witness.Value) -> Void
+    ) -> Future<Output> where Witness.Output == Output {
         var held = value
         let place = MutRef(get: { held }, set: { written in held = written })
         let drop = { () in dropping(held) }
@@ -253,7 +253,7 @@ open class Future<Output> {
                     drop()
                     return .pending
                 }
-                return W.poll(place, context)
+                return Witness.poll(place, context)
             },
             dropUnstarted: drop,
             afterCompletion: nil,
@@ -263,11 +263,11 @@ open class Future<Output> {
 
     /// A future in an `Rc`'s allocation, polled in its place there and dropped with the
     /// allocation, which the `Rc`s of it before and after the coercion share.
-    public static func placing<W: FutureWitness>(
-        _ witness: W.Type,
-        _ place: MutRef<W.Value>,
-        dropping: @escaping (W.Value) -> Void
-    ) -> Future<Output> where W.Output == Output {
+    public static func placing<Witness: FutureWitness>(
+        _ witness: Witness.Type,
+        _ place: MutRef<Witness.Value>,
+        dropping: @escaping (Witness.Value) -> Void
+    ) -> Future<Output> where Witness.Output == Output {
         let drop = { () in dropping(place.value) }
         return Future(
             { (resumed: Resumption) throws(Panic) -> Poll<Output> in
@@ -275,7 +275,7 @@ open class Future<Output> {
                     drop()
                     return .pending
                 }
-                return W.poll(place, context)
+                return Witness.poll(place, context)
             },
             dropUnstarted: drop,
             afterCompletion: nil,
@@ -284,14 +284,14 @@ open class Future<Output> {
     }
 
     /// A borrowed future, polled in its original place and never dropped by this view.
-    public static func lending<W: FutureWitness>(
-        _ witness: W.Type,
-        _ value: MutRef<W.Value>
-    ) -> Future<Output> where W.Output == Output {
+    public static func lending<Witness: FutureWitness>(
+        _ witness: Witness.Type,
+        _ value: MutRef<Witness.Value>
+    ) -> Future<Output> where Witness.Output == Output {
         Future(
             { (resumed: Resumption) throws(Panic) -> Poll<Output> in
                 guard case .polled(let context, _) = resumed else { return .pending }
-                return W.poll(value, context)
+                return Witness.poll(value, context)
             },
             dropUnstarted: nil,
             afterCompletion: nil,

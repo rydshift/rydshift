@@ -31,7 +31,7 @@ private func given(_ escape: AsciiEscape) throws -> [UInt8] {
     }
     #expect(padded == "\\t")
     _ = tab.next()
-    let left = try formatted { AsciiEscape.Display.fmt(tab, $0) }
+    let left = try formatted { value in AsciiEscape.Display.fmt(tab, value) }
     #expect(left == "t")
     #expect(try debugged(tab, AsciiEscape.Debug.self) == "EscapeDefault { .. }")
 }

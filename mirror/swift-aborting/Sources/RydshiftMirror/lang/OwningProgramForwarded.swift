@@ -260,7 +260,7 @@ public struct ProgramRangeBounds<Own: RangeBoundsWitness, Held: ProgramHolder>: 
         Own.endBound(range.programValue(Own.Value.self))
     }
 
-    public static func contains< U, Start: PartialOrdWitness, StartEq: PartialEqWitness, Item: PartialOrdWitness, ItemEq: PartialEqWitness >(_ range: Held, _ item: U, _ start: Start.Type, _ startEq: StartEq.Type, _ ordering: Item.Type, _ itemEq: ItemEq.Type) -> Swift.Bool where Start.Value == Bounded, Start.Other == U, StartEq.Value == Bounded, StartEq.Other == U, Item.Value == U, Item.Other == Bounded, ItemEq.Value == U, ItemEq.Other == Bounded {
+    public static func contains< Output, Start: PartialOrdWitness, StartEq: PartialEqWitness, Item: PartialOrdWitness, ItemEq: PartialEqWitness >(_ range: Held, _ item: Output, _ start: Start.Type, _ startEq: StartEq.Type, _ ordering: Item.Type, _ itemEq: ItemEq.Type) -> Swift.Bool where Start.Value == Bounded, Start.Other == Output, StartEq.Value == Bounded, StartEq.Other == Output, Item.Value == Output, Item.Other == Bounded, ItemEq.Value == Output, ItemEq.Other == Bounded {
         Own.contains(range.programValue(Own.Value.self), item, start, startEq, ordering, itemEq)
     }
 }

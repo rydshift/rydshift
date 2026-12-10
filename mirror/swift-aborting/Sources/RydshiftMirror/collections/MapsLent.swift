@@ -5,33 +5,33 @@
 // same of the original once it took the copy back.
 
 extension VecDeque {
-    public func lent<Lent>(_ each: (T) -> Lent, _ back: @escaping (Lent) -> T) -> VecDeque<Lent> {
+    public func lent<Lent>(_ each: (Held) -> Lent, _ back: @escaping (Lent) -> Held) -> VecDeque<Lent> {
         crossed(each)
     }
 
-    public func takeBack<Lent>(_ lent: VecDeque<Lent>, _ back: (Lent) -> T) {
+    public func takeBack<Lent>(_ lent: VecDeque<Lent>, _ back: (Lent) -> Held) {
         swap(with: lent.crossed(back))
     }
 }
 
 extension LinkedList {
-    public func lent<Lent>(_ each: (T) -> Lent, _ back: @escaping (Lent) -> T) -> LinkedList<Lent> {
+    public func lent<Lent>(_ each: (Held) -> Lent, _ back: @escaping (Lent) -> Held) -> LinkedList<Lent> {
         crossed(each)
     }
 
-    public func takeBack<Lent>(_ lent: LinkedList<Lent>, _ back: (Lent) -> T) {
+    public func takeBack<Lent>(_ lent: LinkedList<Lent>, _ back: (Lent) -> Held) {
         swap(with: lent.crossed(back))
     }
 }
 
 extension HashSet {
-    public func lent<Lent>(_ each: @escaping (T) -> Lent, _ back: @escaping (Lent) -> T) -> HashSet<Lent, S> {
+    public func lent<Lent>(_ each: @escaping (Held) -> Lent, _ back: @escaping (Lent) -> Held) -> HashSet<Lent, Hasher> {
         crossed(each, back)
     }
 
     /// Takes the keys `lent`, its copy, holds, each made by `back`, in the buckets it left them in.
-    public func takeBack<Lent>(_ lent: HashSet<Lent, S>, _ back: (Lent) -> T) {
-        map.table.takeBack(lent.map.table) { (entry: (key: Lent, value: ())) -> (key: T, value: ()) in
+    public func takeBack<Lent>(_ lent: HashSet<Lent, Hasher>, _ back: (Lent) -> Held) {
+        map.table.takeBack(lent.map.table) { (entry: (key: Lent, value: ())) -> (key: Held, value: ()) in
             (key: back(entry.key), value: ())
         }
         map.wrote()
@@ -39,12 +39,12 @@ extension HashSet {
 }
 
 extension BTreeSet {
-    public func lent<Lent>(_ each: @escaping (T) -> Lent, _ back: @escaping (Lent) -> T) -> BTreeSet<Lent> {
+    public func lent<Lent>(_ each: @escaping (Held) -> Lent, _ back: @escaping (Lent) -> Held) -> BTreeSet<Lent> {
         crossed(each, back)
     }
 
     /// Takes the keys `lent`, its copy, holds, each made by `back`, in the shape it left them.
-    public func takeBack<Lent>(_ lent: BTreeSet<Lent>, _ back: (Lent) -> T) {
+    public func takeBack<Lent>(_ lent: BTreeSet<Lent>, _ back: (Lent) -> Held) {
         map.root = lent.map.root.map { (tree: TreeNode<Lent, ()>) in tree.crossedKeys(back, parent: nil) }
         map.length = lent.map.length
         map.wrote()
@@ -54,7 +54,7 @@ extension BTreeSet {
 extension BTreeMap {
     /// A copy of the tree, each value made by `each`, which drops what it drops crossed back by
     /// `back` and keeps the map it was made of.
-    public func lent<Lent>(_ each: @escaping (V) -> Lent, _ back: @escaping (Lent) -> V) -> BTreeMap<K, Lent> {
+    public func lent<Lent>(_ each: @escaping (Payload) -> Lent, _ back: @escaping (Lent) -> Payload) -> BTreeMap<MapKey, Lent> {
         let copy = crossed(each, back)
         copy.origin = self
         return copy
@@ -62,9 +62,9 @@ extension BTreeMap {
 
     /// Takes the tree `lent`, its copy, holds, each value made by `back`, in the shape the code
     /// left it, and points each entry the code gave back of the copy at this tree.
-    public func takeBack<Lent>(_ lent: BTreeMap<K, Lent>, _ back: (Lent) -> V) {
+    public func takeBack<Lent>(_ lent: BTreeMap<MapKey, Lent>, _ back: (Lent) -> Payload) {
         defer { wrote() }
-        root = lent.root.map { (tree: TreeNode<K, Lent>) in tree.crossed(back, parent: nil) }
+        root = lent.root.map { (tree: TreeNode<MapKey, Lent>) in tree.crossed(back, parent: nil) }
         length = lent.length
         let repointed = lent.repointed
         lent.repointed = []
@@ -78,7 +78,7 @@ struct TreePath {
     let edges: [Swift.Int]
     let index: Swift.Int
 
-    init<K, V>(_ handle: TreeHandle<K, V>) {
+    init<Key, Payload>(_ handle: TreeHandle<Key, Payload>) {
         var edges: [Swift.Int] = []
         var node = handle.node
         while let parent = node.parent {
@@ -90,7 +90,7 @@ struct TreePath {
     }
 
     /// The handle at this path of the tree under `root`.
-    func handle<K, V>(in root: TreeNode<K, V>?) -> TreeHandle<K, V>? {
+    func handle<Key, Payload>(in root: TreeNode<Key, Payload>?) -> TreeHandle<Key, Payload>? {
         guard var node = root else { return nil }
         for edge in edges {
             guard let children = node.edges, children.indices.contains(edge) else { return nil }
@@ -103,14 +103,14 @@ struct TreePath {
 extension BinaryHeap {
     /// A copy of the heap, each element made by `each`, comparing what it holds crossed back by
     /// `back`, which keeps the heap it was made of.
-    public func lent<Lent>(_ each: @escaping (T) -> Lent, _ back: @escaping (Lent) -> T) -> BinaryHeap<Lent> {
+    public func lent<Lent>(_ each: @escaping (Held) -> Lent, _ back: @escaping (Lent) -> Held) -> BinaryHeap<Lent> {
         let copy = crossed(each, back)
         copy.origin = self
         return copy
     }
 
     /// Takes the elements `lent`, its copy, holds, each made by `back`, in the order it left them.
-    public func takeBack<Lent>(_ lent: BinaryHeap<Lent>, _ back: (Lent) -> T) {
+    public func takeBack<Lent>(_ lent: BinaryHeap<Lent>, _ back: (Lent) -> Held) {
         data.takeBack(lent.data, back)
     }
 }
@@ -119,12 +119,12 @@ extension PeekMut {
     /// `PeekMut<T>` given back by generic code that holds the heap's elements otherwise: the guard
     /// of the same heap where this one is of a copy lent of it, holding what this one set aside
     /// crossed back, or a view of this one.
-    public func givenBack<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> PeekMut<Other> {
+    public func givenBack<Other>(_ toward: @escaping (Element) -> Other, _ back: @escaping (Other) -> Element) -> PeekMut<Other> {
         guard viewed == nil, let origin = heap.origin as? BinaryHeap<Other> else {
             return crossed(toward, back)
         }
         let made = PeekMut<Other>(origin)
-        made.setAside = setAside.map { (whole: [T]) in whole.map(toward) }
+        made.setAside = setAside.map { (whole: [Element]) in whole.map(toward) }
         return made
     }
 }

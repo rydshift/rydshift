@@ -20,7 +20,7 @@ extension RustResult {
         try Panics.raise(bytes: message + Array(": ".utf8) + (try Formatter.debugged(value, shown)), at: location)
     }
 
-    public func unwrap<Failure: DebugWitness>(_ failure: Failure.Type, at location: Location) throws(Panic) -> T where Failure.Value == E {
+    public func unwrap<Failure: DebugWitness>(_ failure: Failure.Type, at location: Location) throws(Panic) -> Element where Failure.Value == FailureType {
         switch self {
         case .ok(let held): return held
         case .err(let error):
@@ -28,15 +28,15 @@ extension RustResult {
         }
     }
 
-    public func expect<Failure: DebugWitness>(_ message: Str, _ failure: Failure.Type, at location: Location) throws(Panic) -> T
-    where Failure.Value == E {
+    public func expect<Failure: DebugWitness>(_ message: Str, _ failure: Failure.Type, at location: Location) throws(Panic) -> Element
+    where Failure.Value == FailureType {
         switch self {
         case .ok(let held): return held
         case .err(let error): try Self.failed(Array(message.bytes), error, failure, at: location)
         }
     }
 
-    public func unwrapErr<Held: DebugWitness>(_ held: Held.Type, at location: Location) throws(Panic) -> E where Held.Value == T {
+    public func unwrapErr<Held: DebugWitness>(_ held: Held.Type, at location: Location) throws(Panic) -> FailureType where Held.Value == Element {
         switch self {
         case .ok(let value):
             try Self.failed(Array("called `Result::unwrap_err()` on an `Ok` value".utf8), value, held, at: location)
@@ -44,8 +44,8 @@ extension RustResult {
         }
     }
 
-    public func expectErr<Held: DebugWitness>(_ message: Str, _ held: Held.Type, at location: Location) throws(Panic) -> E
-    where Held.Value == T {
+    public func expectErr<Held: DebugWitness>(_ message: Str, _ held: Held.Type, at location: Location) throws(Panic) -> FailureType
+    where Held.Value == Element {
         switch self {
         case .ok(let value): try Self.failed(Array(message.bytes), value, held, at: location)
         case .err(let error): return error
@@ -68,9 +68,9 @@ extension RustResult {
 
     /// `unwrap` of a result whose error has glue, which `dropError` runs.
     public func unwrap<Failure: DebugWitness>(
-        _ failure: Failure.Type, _ dropError: (E) throws(Panic) -> Void, at location: Location
+        _ failure: Failure.Type, _ dropError: (FailureType) throws(Panic) -> Void, at location: Location
     )
-        throws(Panic) -> T where Failure.Value == E
+        throws(Panic) -> Element where Failure.Value == FailureType
     {
         switch self {
         case .ok(let held): return held
@@ -82,9 +82,9 @@ extension RustResult {
 
     /// `expect` of a result whose error has glue, which `dropError` runs.
     public func expect<Failure: DebugWitness>(
-        _ message: Str, _ failure: Failure.Type, _ dropError: (E) throws(Panic) -> Void,
+        _ message: Str, _ failure: Failure.Type, _ dropError: (FailureType) throws(Panic) -> Void,
         at location: Location
-    ) throws(Panic) -> T where Failure.Value == E {
+    ) throws(Panic) -> Element where Failure.Value == FailureType {
         switch self {
         case .ok(let held): return held
         case .err(let error): try Self.failed(Array(message.bytes), error, failure, dropError, at: location)
@@ -93,9 +93,9 @@ extension RustResult {
 
     /// `unwrap_err` of a result whose value has glue, which `dropValue` runs.
     public func unwrapErr<Held: DebugWitness>(
-        _ held: Held.Type, _ dropValue: (T) throws(Panic) -> Void, at location: Location
+        _ held: Held.Type, _ dropValue: (Element) throws(Panic) -> Void, at location: Location
     )
-        throws(Panic) -> E where Held.Value == T
+        throws(Panic) -> FailureType where Held.Value == Element
     {
         switch self {
         case .ok(let value):
@@ -107,9 +107,9 @@ extension RustResult {
 
     /// `expect_err` of a result whose value has glue, which `dropValue` runs.
     public func expectErr<Held: DebugWitness>(
-        _ message: Str, _ held: Held.Type, _ dropValue: (T) throws(Panic) -> Void,
+        _ message: Str, _ held: Held.Type, _ dropValue: (Element) throws(Panic) -> Void,
         at location: Location
-    ) throws(Panic) -> E where Held.Value == T {
+    ) throws(Panic) -> FailureType where Held.Value == Element {
         switch self {
         case .ok(let value): try Self.failed(Array(message.bytes), value, held, dropValue, at: location)
         case .err(let error): return error
@@ -118,32 +118,32 @@ extension RustResult {
 
     public var isErr: Swift.Bool { !isOk }
 
-    public func ok() -> T? {
+    public func ok() -> Element? {
         guard case .ok(let held) = self else { return nil }
         return held
     }
 
-    public func err() -> E? {
+    public func err() -> FailureType? {
         guard case .err(let error) = self else { return nil }
         return error
     }
 
-    public func map<Mapped, Failure: Swift.Error>(_ operation: (T) throws(Failure) -> Mapped) throws(Failure) -> RustResult<Mapped, E> {
+    public func map<Mapped, Failure: Swift.Error>(_ operation: (Element) throws(Failure) -> Mapped) throws(Failure) -> RustResult<Mapped, FailureType> {
         switch self {
         case .ok(let held): return .ok(try operation(held))
         case .err(let error): return .err(error)
         }
     }
 
-    public func mapErr<Mapped, Failure: Swift.Error>(_ operation: (E) throws(Failure) -> Mapped) throws(Failure) -> RustResult<T, Mapped> {
+    public func mapErr<Mapped, Failure: Swift.Error>(_ operation: (FailureType) throws(Failure) -> Mapped) throws(Failure) -> RustResult<Element, Mapped> {
         switch self {
         case .ok(let held): return .ok(held)
         case .err(let error): return .err(try operation(error))
         }
     }
 
-    public func andThen<Mapped>(_ operation: (T) throws(Panic) -> RustResult<Mapped, E>) throws(Panic)
-        -> RustResult<Mapped, E>
+    public func andThen<Mapped>(_ operation: (Element) throws(Panic) -> RustResult<Mapped, FailureType>) throws(Panic)
+        -> RustResult<Mapped, FailureType>
     {
         switch self {
         case .ok(let held): return try operation(held)
@@ -151,8 +151,8 @@ extension RustResult {
         }
     }
 
-    public func orElse<Mapped>(_ operation: (E) throws(Panic) -> RustResult<T, Mapped>) throws(Panic)
-        -> RustResult<T, Mapped>
+    public func orElse<Mapped>(_ operation: (FailureType) throws(Panic) -> RustResult<Element, Mapped>) throws(Panic)
+        -> RustResult<Element, Mapped>
     {
         switch self {
         case .ok(let held): return .ok(held)
@@ -160,20 +160,20 @@ extension RustResult {
         }
     }
 
-    public func unwrapOr(_ fallback: T) -> T {
+    public func unwrapOr(_ fallback: Element) -> Element {
         guard case .ok(let held) = self else { return fallback }
         return held
     }
 
-    public func unwrapOrElse(_ operation: (E) throws(Panic) -> T) throws(Panic) -> T {
+    public func unwrapOrElse(_ operation: (FailureType) throws(Panic) -> Element) throws(Panic) -> Element {
         switch self {
         case .ok(let held): return held
         case .err(let error): return try operation(error)
         }
     }
 
-    public func unwrapOrDefault<Defaulted: DefaultWitness>(_ defaulted: Defaulted.Type) throws(Panic) -> T
-    where Defaulted.Value == T {
+    public func unwrapOrDefault<Defaulted: DefaultWitness>(_ defaulted: Defaulted.Type) throws(Panic) -> Element
+    where Defaulted.Value == Element {
         guard case .ok(let held) = self else { return try Defaulted.default() }
         return held
     }
@@ -182,14 +182,14 @@ extension RustResult {
     /// made, then drops before the default is returned; a panic of that drop leaks the default,
     /// which is already Rust's return value.
     public func unwrapOrDefault<Defaulted: DefaultWitness>(
-        _ defaulted: Defaulted.Type, _ dropError: (E) throws(Panic) -> Void
-    ) throws(Panic) -> T where Defaulted.Value == T {
-        let error: E
+        _ defaulted: Defaulted.Type, _ dropError: (FailureType) throws(Panic) -> Void
+    ) throws(Panic) -> Element where Defaulted.Value == Element {
+        let error: FailureType
         switch self {
         case .ok(let held): return held
         case .err(let held): error = held
         }
-        let made: T
+        let made: Element
         do {
             made = try Defaulted.default()
         } catch let panic {
@@ -201,8 +201,8 @@ extension RustResult {
     }
 
     /// `cloned` of a `Result<&T, E>`, by `Cloning`.
-    public func cloned<Cloning: CloneWitness>(_ cloning: Cloning.Type) throws(Panic) -> RustResult<T, E>
-    where Cloning.Value == T {
+    public func cloned<Cloning: CloneWitness>(_ cloning: Cloning.Type) throws(Panic) -> RustResult<Element, FailureType>
+    where Cloning.Value == Element {
         switch self {
         case .ok(let held):
             return .ok(try Cloning.clone(
@@ -215,7 +215,7 @@ extension RustResult {
 extension MutRef {
     /// `Result::as_mut`: the place of what it holds, `Ok`'s or `Err`'s.
     public func asMut<Held, Failure>() -> RustResult<MutRef<Held>, MutRef<Failure>>
-    where T == RustResult<Held, Failure> {
+    where Element == RustResult<Held, Failure> {
         switch value {
         case .ok:
             return .ok(
@@ -229,13 +229,13 @@ extension MutRef {
 
     /// `Result::as_mut` where both variants hold reference-like runtime objects.
     public func asMutObjects<Held, Failure>() -> RustResult<Held, Failure>
-    where T == RustResult<Held, Failure> {
+    where Element == RustResult<Held, Failure> {
         value
     }
 
     /// `Result::as_mut` where only `Ok` holds a reference-like runtime object.
     public func asMutOkObject<Held, Failure>() -> RustResult<Held, MutRef<Failure>>
-    where T == RustResult<Held, Failure> {
+    where Element == RustResult<Held, Failure> {
         switch value {
         case .ok(let held): return .ok(held)
         case .err:
@@ -247,7 +247,7 @@ extension MutRef {
 
     /// `Result::as_mut` where only `Err` holds a reference-like runtime object.
     public func asMutErrObject<Held, Failure>() -> RustResult<MutRef<Held>, Failure>
-    where T == RustResult<Held, Failure> {
+    where Element == RustResult<Held, Failure> {
         switch value {
         case .ok:
             return .ok(MutRef<Held>(

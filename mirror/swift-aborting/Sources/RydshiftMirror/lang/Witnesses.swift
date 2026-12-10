@@ -216,22 +216,22 @@ where Asserting.Value == Held.Value {
 
 /// What a value of `T` is, cloned by Swift's own copy: a primitive, which holds nothing that
 /// is shared, or a `Copy` type a protocol of Swift's bounds.
-public enum Copied<T>: CloneWitness {
-    public typealias Value = T
+public enum Copied<Element>: CloneWitness {
+    public typealias Value = Element
 
     @inlinable
-    public static func clone(_ value: T, at location: Location) -> T {
+    public static func clone(_ value: Element, at location: Location) -> Element {
         value
     }
 }
 
 /// `PartialEq` of a primitive, which `==` compares.
-public enum Primitive<T: Equatable>: PartialEqWitness {
-    public typealias Value = T
-    public typealias Other = T
+public enum Primitive<Element: Equatable>: PartialEqWitness {
+    public typealias Value = Element
+    public typealias Other = Element
 
     @inlinable
-    public static func eq(_ value: T, _ other: T, at location: Location) -> Swift.Bool {
+    public static func eq(_ value: Element, _ other: Element, at location: Location) -> Swift.Bool {
         value == other
     }
 }
@@ -372,41 +372,41 @@ extension OrdWitness {
 }
 
 /// `PartialOrd` and `Ord` of what Swift orders as Rust does: an integer, a `bool`, a `char`.
-public enum Ordered<T: Comparable>: PartialOrdWitness, OrdWitness {
-    public typealias Value = T
-    public typealias Other = T
-    public typealias Comparing = Ordered<T>
+public enum Ordered<Element: Comparable>: PartialOrdWitness, OrdWitness {
+    public typealias Value = Element
+    public typealias Other = Element
+    public typealias Comparing = Ordered<Element>
 
     @inlinable
-    public static func partialCmp(_ value: T, _ other: T, at location: Location) -> Ordering? {
+    public static func partialCmp(_ value: Element, _ other: Element, at location: Location) -> Ordering? {
         Ordering.of(value, other)
     }
 
     @inlinable
-    public static func cmp(_ value: T, _ other: T) -> Ordering {
+    public static func cmp(_ value: Element, _ other: Element) -> Ordering {
         Ordering.of(value, other)
     }
 
     @inlinable
-    public static func lt(_ value: T, _ other: T, at location: Location) -> Swift.Bool { value < other }
+    public static func lt(_ value: Element, _ other: Element, at location: Location) -> Swift.Bool { value < other }
 
     @inlinable
-    public static func le(_ value: T, _ other: T, at location: Location) -> Swift.Bool { value <= other }
+    public static func le(_ value: Element, _ other: Element, at location: Location) -> Swift.Bool { value <= other }
 
     @inlinable
-    public static func gt(_ value: T, _ other: T, at location: Location) -> Swift.Bool { value > other }
+    public static func gt(_ value: Element, _ other: Element, at location: Location) -> Swift.Bool { value > other }
 
     @inlinable
-    public static func ge(_ value: T, _ other: T, at location: Location) -> Swift.Bool { value >= other }
+    public static func ge(_ value: Element, _ other: Element, at location: Location) -> Swift.Bool { value >= other }
 
     /// A primitive's own: equal, or else `<`.
     @inlinable
-    public static func chainingLess(_ value: T, _ other: T) -> Swift.Bool? {
+    public static func chainingLess(_ value: Element, _ other: Element) -> Swift.Bool? {
         value == other ? nil : value < other
     }
 
     @inlinable
-    public static func chainingGreater(_ value: T, _ other: T) -> Swift.Bool? {
+    public static func chainingGreater(_ value: Element, _ other: Element) -> Swift.Bool? {
         value == other ? nil : value > other
     }
 }

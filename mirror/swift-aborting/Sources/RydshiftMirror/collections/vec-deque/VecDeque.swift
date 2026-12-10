@@ -6,9 +6,9 @@
 /// as the runtime likes. Zero-sized elements take no room: they are held in order, and the head is
 /// kept as Rust keeps it in a capacity of `usize::MAX`, which the slices read. A move of a deque
 /// shares the object, so a `&mut` of a deque is the deque itself.
-public final class VecDeque<T> {
+public final class VecDeque<Held> {
     /// What the deque holds, each part changed through its own member (`DequeParts.swift`).
-    var storedRing: [T?]
+    var storedRing: [Held?]
     var storedHead: Swift.Int
     var storedCount: Swift.Int
     var storedGrowth: VecGrowth
@@ -17,14 +17,14 @@ public final class VecDeque<T> {
     /// Where the deque is a view of another's place (`placed`): what makes each of its changes
     /// that deque's too, however the change ends. Any other deque holds none, and a change of it
     /// costs only the test of this (`Placing.swift`).
-    @usableFromInline let placing: Placing<VecDeque<T>>?
+    @usableFromInline let placing: Placing<VecDeque<Held>>?
     /// Where the deque is the source of views (`placed`): what makes each hold its elements again
     /// as a change of it ends.
     @usableFromInline var viewers: Viewers? = nil
 
     init(
-        ring: [T?], head: Swift.Int, count: Swift.Int, growth: VecGrowth, cap: Cap,
-        placing: Placing<VecDeque<T>>? = nil
+        ring: [Held?], head: Swift.Int, count: Swift.Int, growth: VecGrowth, cap: Cap,
+        placing: Placing<VecDeque<Held>>? = nil
     ) {
         storedRing = ring
         storedHead = head
@@ -57,12 +57,12 @@ public final class VecDeque<T> {
 
     /// `elements` from `head` on, in a buffer of `cap`, as a vector's buffer or a deque's own
     /// becomes a deque's: a ring the size of the capacity where it is known.
-    convenience init(elements: [T], head: Swift.Int, growth: VecGrowth, cap: Cap) {
+    convenience init(elements: [Held], head: Swift.Int, growth: VecGrowth, cap: Cap) {
         let zeroSized = growth.element?.isZeroSized == true
-        let size = zeroSized ? elements.count : cap.map { Swift.Int($0) } ?? Swift.max(elements.count, head + elements.count)
-        var ring = [T?](repeating: nil, count: size)
+        let size = zeroSized ? elements.count : cap.map { value in Swift.Int(value) } ?? Swift.max(elements.count, head + elements.count)
+        var ring = [Held?](repeating: nil, count: size)
         if zeroSized {
-            ring = elements.map { (element: T) -> T? in element }
+            ring = elements.map { (element: Held) -> Held? in element }
         } else {
             for (offset, element) in elements.enumerated() {
                 let position = head + offset
@@ -75,7 +75,7 @@ public final class VecDeque<T> {
     /// The deque as generic code on the other side of a call holds it: each element as that
     /// side holds the element's type, in the same places of a ring of the same capacity.
     /// A view of another's place crossed back is that deque, which holds each of its changes.
-    public func crossed<Crossed, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Crossed) throws(Failure) -> VecDeque<Crossed> {
+    public func crossed<Crossed, Failure: Swift.Error>(_ each: (Held) throws(Failure) -> Crossed) throws(Failure) -> VecDeque<Crossed> {
         if let source = placing?.source as? VecDeque<Crossed> { return source }
         var ring: [Crossed?] = []
         ring.reserveCapacity(self.ring.count)
@@ -92,7 +92,7 @@ public final class VecDeque<T> {
     }
 
     /// `VecDeque::with_capacity`.
-    public static func withCapacity(_ capacity: Swift.UInt, _ growth: VecGrowth) -> VecDeque<T> {
+    public static func withCapacity(_ capacity: Swift.UInt, _ growth: VecGrowth) -> VecDeque<Held> {
         VecDeque(elements: [], head: 0, growth: growth, cap: growth.checked(capacity))
     }
 
@@ -100,8 +100,8 @@ public final class VecDeque<T> {
     /// deque's, become the deque in the buffer they hold, from where what they have left
     /// begins; any other iterator is gathered into a vector as `Vec`'s `FromIterator` gathers
     /// it, whose buffer the deque takes.
-    public static func gathered(_ items: Iter<T>, _ growth: VecGrowth) -> VecDeque<T> {
-        if let elements = items as? Elements<T> {
+    public static func gathered(_ items: Iter<Held>, _ growth: VecGrowth) -> VecDeque<Held> {
+        if let elements = items as? Elements<Held> {
             let held = Swift.Array(elements.elements[elements.front..<elements.back])
             if elements.direct, let buffer = elements.buffer {
                 let head = elements.front
@@ -126,7 +126,7 @@ public final class VecDeque<T> {
     }
 
     /// `Vec::from` of the deque: its elements, made contiguous, in its buffer.
-    public func intoVec() -> Vec<T> {
+    public func intoVec() -> Vec<Held> {
         let vector = Vec(elements: elements, growth: growth, cap: cap)
         forget()
         return vector
@@ -157,16 +157,16 @@ public final class VecDeque<T> {
     }
 
     /// The element in the slot `position`, which holds one.
-    func held(_ position: Swift.Int) -> T {
+    func held(_ position: Swift.Int) -> Held {
         guard let element = storedRing[position] else { preconditionFailure("rydshift: a deque's element is missing") }
         return element
     }
 
     /// The element `index` from the front, which there is.
-    func element(_ index: Swift.Int) -> T { held(slot(index)) }
+    func element(_ index: Swift.Int) -> Held { held(slot(index)) }
 
     /// The elements, front to back.
-    public var elements: [T] {
+    public var elements: [Held] {
         (0..<count).map(element)
     }
 
@@ -190,7 +190,7 @@ public final class VecDeque<T> {
     /// moves them.
     func capacityIncreased(from oldCapacity: Swift.Int, needed: Swift.Int) {
         guard !zeroSized else { return }
-        let size = cap.map { Swift.Int($0) } ?? Swift.max(needed, ring.count * 2, 4)
+        let size = cap.map { value in Swift.Int(value) } ?? Swift.max(needed, ring.count * 2, 4)
         guard size > ring.count else { return }
         ring.append(contentsOf: repeatElement(nil, count: size - ring.count))
         if head <= oldCapacity - count { return }
@@ -298,13 +298,13 @@ public final class VecDeque<T> {
     }
 
     /// `as_slices`: the elements before the ring's end, then those from its start.
-    public func asSlices() -> (ArraySlice<T>, ArraySlice<T>) {
+    public func asSlices() -> (ArraySlice<Held>, ArraySlice<Held>) {
         let (front, back) = sliceRanges(0, count)
         return (ArraySlice(front.map(held)), ArraySlice(back.map(held)))
     }
 
     /// `as_mut_slices`: the same slices, written where they are.
-    public func asMutSlices() -> (MutSlice<T>, MutSlice<T>) {
+    public func asMutSlices() -> (MutSlice<Held>, MutSlice<Held>) {
         let (front, back) = sliceRanges(0, count)
         return (MutSlice(deque: self, front), MutSlice(deque: self, back))
     }
@@ -331,7 +331,7 @@ public final class VecDeque<T> {
 
     /// `push_back`, `pop_back` and `pop_front` change the stored parts themselves, and a view's
     /// source once.
-    public func pushBack(_ value: T) {
+    public func pushBack(_ value: Held) {
         if isFull { grow() }
         defer { wrote() }
         if zeroSized {
@@ -342,7 +342,7 @@ public final class VecDeque<T> {
         storedCount += 1
     }
 
-    public func pushFront(_ value: T) {
+    public func pushFront(_ value: Held) {
         if isFull { grow() }
         if zeroSized {
             zeroHead = zeroWrapSub(zeroHead, 1)
@@ -354,7 +354,7 @@ public final class VecDeque<T> {
         count += 1
     }
 
-    public func popBack() -> T? {
+    public func popBack() -> Held? {
         guard storedCount > 0 else { return nil }
         defer { wrote() }
         storedCount -= 1
@@ -364,7 +364,7 @@ public final class VecDeque<T> {
         return storedRing[position]
     }
 
-    public func popFront() -> T? {
+    public func popFront() -> Held? {
         guard storedCount > 0 else { return nil }
         defer { wrote() }
         storedCount -= 1
@@ -378,27 +378,27 @@ public final class VecDeque<T> {
         return taken
     }
 
-    public func front() -> T? { count > 0 ? element(0) : nil }
-    public func back() -> T? { count > 0 ? element(count - 1) : nil }
+    public func front() -> Held? { count > 0 ? element(0) : nil }
+    public func back() -> Held? { count > 0 ? element(count - 1) : nil }
 
-    public func get(_ index: Swift.UInt) -> T? {
+    public func get(_ index: Swift.UInt) -> Held? {
         index < count ? element(Swift.Int(index)) : nil
     }
 
     /// The place of the element `index` from the front, which there is.
-    public func place(_ index: Swift.Int) -> MutRef<T> {
-        MutRef(get: { self.element(index) }, set: { (written: T) in self.ring[self.slot(index)] = written })
+    public func place(_ index: Swift.Int) -> MutRef<Held> {
+        MutRef(get: { self.element(index) }, set: { (written: Held) in self.ring[self.slot(index)] = written })
     }
 
-    public func getMut(_ index: Swift.UInt) -> MutRef<T>? {
+    public func getMut(_ index: Swift.UInt) -> MutRef<Held>? {
         index < count ? place(Swift.Int(index)) : nil
     }
 
-    public func frontMut() -> MutRef<T>? { getMut(0) }
-    public func backMut() -> MutRef<T>? { count > 0 ? place(count - 1) : nil }
+    public func frontMut() -> MutRef<Held>? { getMut(0) }
+    public func backMut() -> MutRef<Held>? { count > 0 ? place(count - 1) : nil }
 
     /// `Index`: the element `index` from the front, which there must be.
-    public func index(_ index: Swift.UInt, at location: Location) -> T {
+    public func index(_ index: Swift.UInt, at location: Location) -> Held {
         guard let held = get(index) else {
             Panics.raise("out of bounds access", at: location)
         }
@@ -406,7 +406,7 @@ public final class VecDeque<T> {
     }
 
     /// `IndexMut`: the place of the element `index` from the front, which there must be.
-    public func indexMut(_ index: Swift.UInt, at location: Location) -> MutRef<T> {
+    public func indexMut(_ index: Swift.UInt, at location: Location) -> MutRef<Held> {
         guard let held = getMut(index) else {
             Panics.raise("out of bounds access", at: location)
         }
@@ -421,24 +421,24 @@ public final class VecDeque<T> {
         return iterator
     }
 
-    public func iter() -> Elements<T> { dequeIterator(elements, 0, count) }
+    public func iter() -> Elements<Held> { dequeIterator(elements, 0, count) }
 
-    public func iterMut() -> Elements<MutRef<T>> { dequeIterator((0..<count).map(place), 0, count) }
+    public func iterMut() -> Elements<MutRef<Held>> { dequeIterator((0..<count).map(place), 0, count) }
 
     /// `range` and `range_mut`: the elements at the positions `bounds` names, which must be in it.
-    public func range<Bounds: SliceBounds>(_ bounds: Bounds) -> Elements<T> {
+    public func range<Bounds: SliceBounds>(_ bounds: Bounds) -> Elements<Held> {
         let positions = bounds.positions(count, at: StdLocations.current.collections.vecDequeSliceRanges)
         return dequeIterator(positions.map(element), positions.lowerBound, positions.upperBound)
     }
 
-    public func rangeMut<Bounds: SliceBounds>(_ bounds: Bounds) -> Elements<MutRef<T>> {
+    public func rangeMut<Bounds: SliceBounds>(_ bounds: Bounds) -> Elements<MutRef<Held>> {
         let positions = bounds.positions(count, at: StdLocations.current.collections.vecDequeSliceRanges)
         return dequeIterator(positions.map(place), positions.lowerBound, positions.upperBound)
     }
 
     /// `into_iter`: an iterator that holds the deque's buffer and where its elements begin, which
     /// a deque collected from it keeps.
-    public func intoIter() -> Elements<T> {
+    public func intoIter() -> Elements<Held> {
         let iterator = Elements(elements, .sequential)
         iterator.dequeBuffer = VecBuffer(growth: growth, cap: cap)
         iterator.dequeHead = zeroSized ? zeroHead : Swift.UInt(head)
@@ -446,8 +446,8 @@ public final class VecDeque<T> {
     }
 
     /// Whether an element is equal to `value`, each asked of the element, front to back.
-    public func contains<Comparing: PartialEqWitness>(_ value: T, _ comparing: Comparing.Type) -> Swift.Bool
-    where Comparing.Value == T, Comparing.Other == T {
+    public func contains<Comparing: PartialEqWitness>(_ value: Held, _ comparing: Comparing.Type) -> Swift.Bool
+    where Comparing.Value == Held, Comparing.Other == Held {
         for index in 0..<count where Comparing.eq(
             element(index), value, at: StdLocations.current.collections.vecDequeContainsElement)
         {
@@ -458,14 +458,14 @@ public final class VecDeque<T> {
 
     /// Forgets every element without dropping one, for what moved them elsewhere.
     func forget() {
-        ring = zeroSized ? [] : [T?](repeating: nil, count: ring.count)
+        ring = zeroSized ? [] : [Held?](repeating: nil, count: ring.count)
         head = 0
         zeroHead = 0
         count = 0
     }
 
     /// `mem::replace` of the deque a `&mut` is, and an assignment through one.
-    public func replace(with other: VecDeque<T>) -> VecDeque<T> {
+    public func replace(with other: VecDeque<Held>) -> VecDeque<Held> {
         let old = VecDeque(ring: ring, head: head, count: count, growth: growth, cap: cap)
         old.zeroHead = zeroHead
         ring = other.ring
@@ -478,7 +478,7 @@ public final class VecDeque<T> {
     }
 
     /// `mem::swap` of two deques.
-    public func swap(with other: VecDeque<T>) {
+    public func swap(with other: VecDeque<Held>) {
         if self === other { return }
         let held = replace(with: other)
         _ = other.replace(with: held)

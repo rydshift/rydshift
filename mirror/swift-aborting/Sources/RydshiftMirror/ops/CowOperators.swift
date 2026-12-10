@@ -2,7 +2,7 @@
 // The standard library's impls of the operator traits for `Cow<str>`, as witnesses: `+` takes the
 // left side and gives it back with the right side appended, as its `+=` appends it.
 
-extension Cow where B == Str, O == RustString {
+extension Cow where Borrow == Str, Owner == RustString {
     /// `AddAssign` of text, as Rust's: an empty left side becomes the right side; otherwise a
     /// borrow is first made a string with room for both, and the right side pushed onto what it
     /// owns.

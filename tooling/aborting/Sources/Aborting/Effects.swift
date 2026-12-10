@@ -45,7 +45,7 @@ private func cancels(_ node: Syntax) -> Bool {
             return names(Syntax(function.parameters), "Resumption")
         }
         if let closure = syntax.as(ClosureSignatureSyntax.self) {
-            return closure.parameterClause.map { names(Syntax($0), "Resumption") } ?? false
+            return closure.parameterClause.map { value in names(Syntax(value), "Resumption") } ?? false
         }
         if let signature = syntax.as(FunctionSignatureSyntax.self) {
             return names(Syntax(signature.parameterClause), "Resumption") || inResumption(syntax)

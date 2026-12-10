@@ -35,11 +35,11 @@ public struct Instant: Comparable, Sendable {
     public func saturatingDurationSince(_ earlier: Instant) -> RustDuration { durationSince(earlier) }
 
     public func checkedAdd(_ duration: RustDuration) -> Instant? {
-        time.adding(duration).map { Instant(time: $0) }
+        time.adding(duration).map { value in Instant(time: value) }
     }
 
     public func checkedSub(_ duration: RustDuration) -> Instant? {
-        time.subtracting(duration).map { Instant(time: $0) }
+        time.subtracting(duration).map { value in Instant(time: value) }
     }
 
     public typealias Clone = Copied<Instant>
@@ -134,11 +134,11 @@ public struct SystemTime: Comparable, Sendable {
     }
 
     public func checkedAdd(_ duration: RustDuration) -> SystemTime? {
-        time.adding(duration).map { SystemTime(time: $0) }
+        time.adding(duration).map { value in SystemTime(time: value) }
     }
 
     public func checkedSub(_ duration: RustDuration) -> SystemTime? {
-        time.subtracting(duration).map { SystemTime(time: $0) }
+        time.subtracting(duration).map { value in SystemTime(time: value) }
     }
 
     public typealias Clone = Copied<SystemTime>

@@ -3,18 +3,18 @@
 /// `Read`, `BufRead` and `Seek`.
 
 /// `io::Take<T>`: a reader read up to `limit` more bytes of the `len` it was made with.
-public final class IoTake<T> {
-    public var inner: T
+public final class IoTake<Element> {
+    public var inner: Element
     public var len: Swift.UInt64
     public var limit: Swift.UInt64
 
-    public init(_ inner: T, _ limit: Swift.UInt64) {
+    public init(_ inner: Element, _ limit: Swift.UInt64) {
         self.inner = inner
         len = limit
         self.limit = limit
     }
 
-    init(_ inner: T, len: Swift.UInt64, limit: Swift.UInt64) {
+    init(_ inner: Element, len: Swift.UInt64, limit: Swift.UInt64) {
         self.inner = inner
         self.len = len
         self.limit = limit
@@ -28,21 +28,21 @@ public final class IoTake<T> {
         self.limit = limit
     }
 
-    public func getRef() -> T { inner }
-    public func intoInner() -> T { inner }
+    public func getRef() -> Element { inner }
+    public func intoInner() -> Element { inner }
 
     /// `get_mut` of an adapter of what is no object: the place of what it holds.
-    public func getMut() -> MutRef<T> { MutRef(get: { self.inner }, set: { self.inner = $0 }) }
+    public func getMut() -> MutRef<Element> { MutRef(get: { self.inner }, set: { value in self.inner = value }) }
 
     /// `mem::replace` of the adapter a `&mut` is, and an assignment through one.
-    public func replace(with other: IoTake<T>) -> IoTake<T> {
+    public func replace(with other: IoTake<Element>) -> IoTake<Element> {
         let old = IoTake(inner, len: len, limit: limit)
         (inner, len, limit) = (other.inner, other.len, other.limit)
         return old
     }
 
     /// `mem::swap` of two adapters.
-    public func swap(with other: IoTake<T>) {
+    public func swap(with other: IoTake<Element>) {
         if self === other { return }
         Swift.swap(&inner, &other.inner)
         Swift.swap(&len, &other.len)
@@ -58,7 +58,7 @@ public enum TakeRead<Inner: IoReadWitness>: IoReadWitness {
     {
         let take = reader.value
         if take.limit == 0 { return .ok(0) }
-        let inner = MutRef(get: { take.inner }, set: { take.inner = $0 })
+        let inner = MutRef(get: { take.inner }, set: { value in take.inner = value })
         if take.limit >= Swift.UInt64(buf.count) {
             let read = Inner.readBuf(inner, buf, cursor)
             if case .ok(let count) = read { take.limit -= Swift.UInt64(count) }
@@ -84,7 +84,7 @@ public enum TakeRead<Inner: IoReadWitness>: IoReadWitness {
         let take = reader.value
         if take.limit == 0 { return .ok(0) }
         let max = take.limit < Swift.UInt64(buf.count) ? Swift.Int(take.limit) : buf.count
-        let inner = MutRef(get: { take.inner }, set: { take.inner = $0 })
+        let inner = MutRef(get: { take.inner }, set: { value in take.inner = value })
         let read = Inner.read(inner, buf.rest(0, buf.count - max))
         if case .ok(let count) = read {
             guard Swift.UInt64(count) <= take.limit else {
@@ -97,36 +97,36 @@ public enum TakeRead<Inner: IoReadWitness>: IoReadWitness {
 }
 
 /// `io::Chain<T, U>`: the first reader, then the second once the first has given everything.
-public final class IoChain<T, U> {
-    public var first: T
-    public var second: U
+public final class IoChain<Element, Output> {
+    public var first: Element
+    public var second: Output
     public var doneFirst: Swift.Bool
 
-    public init(_ first: T, _ second: U) {
+    public init(_ first: Element, _ second: Output) {
         self.first = first
         self.second = second
         doneFirst = false
     }
 
-    init(_ first: T, _ second: U, doneFirst: Swift.Bool) {
+    init(_ first: Element, _ second: Output, doneFirst: Swift.Bool) {
         self.first = first
         self.second = second
         self.doneFirst = doneFirst
     }
 
-    public func getRef() -> (T, U) { (first, second) }
-    public func intoInner() -> (T, U) { (first, second) }
+    public func getRef() -> (Element, Output) { (first, second) }
+    public func intoInner() -> (Element, Output) { (first, second) }
 
     /// `get_mut`: the place of each it holds, but where it is an object, which is its own place.
-    public func getMut() -> (MutRef<T>, MutRef<U>) { (firstPlace(), secondPlace()) }
-    public func getMutHeldFirst() -> (T, MutRef<U>) { (first, secondPlace()) }
-    public func getMutHeldSecond() -> (MutRef<T>, U) { (firstPlace(), second) }
+    public func getMut() -> (MutRef<Element>, MutRef<Output>) { (firstPlace(), secondPlace()) }
+    public func getMutHeldFirst() -> (Element, MutRef<Output>) { (first, secondPlace()) }
+    public func getMutHeldSecond() -> (MutRef<Element>, Output) { (firstPlace(), second) }
 
-    func firstPlace() -> MutRef<T> { MutRef(get: { self.first }, set: { self.first = $0 }) }
-    func secondPlace() -> MutRef<U> { MutRef(get: { self.second }, set: { self.second = $0 }) }
+    func firstPlace() -> MutRef<Element> { MutRef(get: { self.first }, set: { value in self.first = value }) }
+    func secondPlace() -> MutRef<Output> { MutRef(get: { self.second }, set: { value in self.second = value }) }
 
     /// `mem::replace` of the adapter a `&mut` is, and an assignment through one.
-    public func replace(with other: IoChain<T, U>) -> IoChain<T, U> {
+    public func replace(with other: IoChain<Element, Output>) -> IoChain<Element, Output> {
         let old = IoChain(first, second)
         old.doneFirst = doneFirst
         (first, second, doneFirst) = (other.first, other.second, other.doneFirst)
@@ -134,7 +134,7 @@ public final class IoChain<T, U> {
     }
 
     /// `mem::swap` of two adapters.
-    public func swap(with other: IoChain<T, U>) {
+    public func swap(with other: IoChain<Element, Output>) {
         if self === other { return }
         Swift.swap(&first, &other.first)
         Swift.swap(&second, &other.second)
@@ -150,7 +150,7 @@ public enum TakeBufRead<Inner: IoBufReadWitness>: IoBufReadWitness {
     public static func fillBuf(_ reader: MutRef<Value>) -> RustResult<ArraySlice<UInt8>, IoError> {
         let take = reader.value
         if take.limit == 0 { return .ok([]) }
-        let inner = MutRef(get: { take.inner }, set: { take.inner = $0 })
+        let inner = MutRef(get: { take.inner }, set: { value in take.inner = value })
         switch Inner.fillBuf(inner) {
         case .ok(let buf):
             let cap = take.limit < Swift.UInt64(buf.count) ? Swift.Int(take.limit) : buf.count
@@ -164,7 +164,7 @@ public enum TakeBufRead<Inner: IoBufReadWitness>: IoBufReadWitness {
         let take = reader.value
         let consumed = Swift.UInt64(amount) < take.limit ? Swift.UInt64(amount) : take.limit
         take.limit -= consumed
-        let inner = MutRef(get: { take.inner }, set: { take.inner = $0 })
+        let inner = MutRef(get: { take.inner }, set: { value in take.inner = value })
         Inner.consume(inner, Swift.UInt(consumed))
     }
 }
@@ -194,7 +194,7 @@ public enum TakeSeek<Inner: IoSeekWitness>: IoSeekWitness {
         case .End(let offset): wanted = added(take.len, offset)
         }
         guard let position = wanted, position <= take.len else { return .err(invalidInput) }
-        let inner = MutRef(get: { take.inner }, set: { take.inner = $0 })
+        let inner = MutRef(get: { take.inner }, set: { value in take.inner = value })
         while position != take.position() {
             let current = take.position()
             let difference = position > current ? position - current : current - position
@@ -223,7 +223,7 @@ public enum TakeSeek<Inner: IoSeekWitness>: IoSeekWitness {
     {
         let take = stream.value
         guard let position = added(take.position(), offset), position <= take.len else { return .err(invalidInput) }
-        let inner = MutRef(get: { take.inner }, set: { take.inner = $0 })
+        let inner = MutRef(get: { take.inner }, set: { value in take.inner = value })
         if case .err(let error) = Inner.seekRelative(inner, offset) { return .err(error) }
         take.limit = take.limit &- Swift.UInt64(bitPattern: offset)
         return .ok(())
@@ -241,12 +241,12 @@ public enum ChainRead<First: IoReadWitness, Second: IoReadWitness>: IoReadWitnes
         if buf.count == 0 { return .ok(0) }
         let chain = reader.value
         if !chain.doneFirst {
-            let first = MutRef(get: { chain.first }, set: { chain.first = $0 })
+            let first = MutRef(get: { chain.first }, set: { value in chain.first = value })
             let read = First.readBuf(first, buf, cursor)
             guard case .ok(0) = read else { return read }
             chain.doneFirst = true
         }
-        let second = MutRef(get: { chain.second }, set: { chain.second = $0 })
+        let second = MutRef(get: { chain.second }, set: { value in chain.second = value })
         return Second.readBuf(second, buf, cursor)
     }
 
@@ -255,7 +255,7 @@ public enum ChainRead<First: IoReadWitness, Second: IoReadWitness>: IoReadWitnes
     {
         let chain = reader.value
         if !chain.doneFirst {
-            let first = MutRef(get: { chain.first }, set: { chain.first = $0 })
+            let first = MutRef(get: { chain.first }, set: { value in chain.first = value })
             let read = First.read(first, buf)
             switch read {
             case .ok(let count):
@@ -263,7 +263,7 @@ public enum ChainRead<First: IoReadWitness, Second: IoReadWitness>: IoReadWitnes
             case .err: return read
             }
         }
-        let second = MutRef(get: { chain.second }, set: { chain.second = $0 })
+        let second = MutRef(get: { chain.second }, set: { value in chain.second = value })
         return Second.read(second, buf)
     }
 
@@ -273,16 +273,16 @@ public enum ChainRead<First: IoReadWitness, Second: IoReadWitness>: IoReadWitnes
     {
         let chain = reader.value
         if !chain.doneFirst {
-            let first = MutRef(get: { chain.first }, set: { chain.first = $0 })
+            let first = MutRef(get: { chain.first }, set: { value in chain.first = value })
             let read = First.readVectored(first, buffers)
             switch read {
             case .ok(let count):
-                let holding = (0..<buffers.count).contains { buffers[$0].count > 0 }
+                let holding = (0..<buffers.count).contains { value in buffers[value].count > 0 }
                 if count == 0 && holding { chain.doneFirst = true } else { return read }
             case .err: return read
             }
         }
-        let second = MutRef(get: { chain.second }, set: { chain.second = $0 })
+        let second = MutRef(get: { chain.second }, set: { value in chain.second = value })
         return Second.readVectored(second, buffers)
     }
 
@@ -296,14 +296,14 @@ public enum ChainRead<First: IoReadWitness, Second: IoReadWitness>: IoReadWitnes
         let chain = reader.value
         var read: Swift.UInt = 0
         if !chain.doneFirst {
-            let first = MutRef(get: { chain.first }, set: { chain.first = $0 })
+            let first = MutRef(get: { chain.first }, set: { value in chain.first = value })
             switch First.readToEnd(first, buf) {
             case .ok(let count): read += count
             case .err(let error): return .err(error)
             }
             chain.doneFirst = true
         }
-        let second = MutRef(get: { chain.second }, set: { chain.second = $0 })
+        let second = MutRef(get: { chain.second }, set: { value in chain.second = value })
         switch Second.readToEnd(second, buf) {
         case .ok(let count): return .ok(read + count)
         case .err(let error): return .err(error)
@@ -320,23 +320,23 @@ public enum ChainBufRead<First: IoBufReadWitness, Second: IoBufReadWitness>: IoB
     public static func fillBuf(_ reader: MutRef<Value>) -> RustResult<ArraySlice<UInt8>, IoError> {
         let chain = reader.value
         if !chain.doneFirst {
-            let first = MutRef(get: { chain.first }, set: { chain.first = $0 })
+            let first = MutRef(get: { chain.first }, set: { value in chain.first = value })
             switch First.fillBuf(first) {
             case .ok(let buf):
                 if buf.isEmpty { chain.doneFirst = true } else { return .ok(buf) }
             case .err(let error): return .err(error)
             }
         }
-        let second = MutRef(get: { chain.second }, set: { chain.second = $0 })
+        let second = MutRef(get: { chain.second }, set: { value in chain.second = value })
         return Second.fillBuf(second)
     }
 
     public static func consume(_ reader: MutRef<Value>, _ amount: Swift.UInt) {
         let chain = reader.value
         if !chain.doneFirst {
-            First.consume(MutRef(get: { chain.first }, set: { chain.first = $0 }), amount)
+            First.consume(MutRef(get: { chain.first }, set: { value in chain.first = value }), amount)
         } else {
-            Second.consume(MutRef(get: { chain.second }, set: { chain.second = $0 }), amount)
+            Second.consume(MutRef(get: { chain.second }, set: { value in chain.second = value }), amount)
         }
     }
 
@@ -346,7 +346,7 @@ public enum ChainBufRead<First: IoBufReadWitness, Second: IoBufReadWitness>: IoB
         let chain = reader.value
         var read: Swift.UInt = 0
         if !chain.doneFirst {
-            switch First.readUntil(MutRef(get: { chain.first }, set: { chain.first = $0 }), byte, buf) {
+            switch First.readUntil(MutRef(get: { chain.first }, set: { value in chain.first = value }), byte, buf) {
             case .ok(let count):
                 read += count
                 if buf.elements.last == byte && count != 0 { return .ok(read) }
@@ -354,7 +354,7 @@ public enum ChainBufRead<First: IoBufReadWitness, Second: IoBufReadWitness>: IoB
             case .err(let error): return .err(error)
             }
         }
-        switch Second.readUntil(MutRef(get: { chain.second }, set: { chain.second = $0 }), byte, buf) {
+        switch Second.readUntil(MutRef(get: { chain.second }, set: { value in chain.second = value }), byte, buf) {
         case .ok(let count): return .ok(read + count)
         case .err(let error): return .err(error)
         }

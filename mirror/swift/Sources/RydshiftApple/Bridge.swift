@@ -91,17 +91,17 @@ public enum Bridge {
     }
 
     /// A `Vec<T>` as an array of what `convert` makes of each element, in order.
-    public static func platformArray<T, U>(
-        _ values: Vec<T>, _ convert: (T) throws(Panic) -> U
-    ) throws(Panic) -> [U] {
+    public static func platformArray<Element, Output>(
+        _ values: Vec<Element>, _ convert: (Element) throws(Panic) -> Output
+    ) throws(Panic) -> [Output] {
         try platformArray(values.elements[...], convert)
     }
 
     /// A `&[T]` as an array of what `convert` makes of each element, in order.
-    public static func platformArray<T, U>(
-        _ values: ArraySlice<T>, _ convert: (T) throws(Panic) -> U
-    ) throws(Panic) -> [U] {
-        var converted: [U] = []
+    public static func platformArray<Element, Output>(
+        _ values: ArraySlice<Element>, _ convert: (Element) throws(Panic) -> Output
+    ) throws(Panic) -> [Output] {
+        var converted: [Output] = []
         converted.reserveCapacity(values.count)
         for value in values {
             converted.append(try convert(value))
@@ -110,10 +110,10 @@ public enum Bridge {
     }
 
     /// An array a framework gives, as a `Vec` of what `convert` makes of each element.
-    public static func rustVec<T, U>(
-        _ values: [T], _ growth: VecGrowth, _ convert: (T) throws(Panic) -> U
-    ) throws(Panic) -> Vec<U> {
-        var converted: [U] = []
+    public static func rustVec<Element, Output>(
+        _ values: [Element], _ growth: VecGrowth, _ convert: (Element) throws(Panic) -> Output
+    ) throws(Panic) -> Vec<Output> {
+        var converted: [Output] = []
         converted.reserveCapacity(values.count)
         for value in values {
             converted.append(try convert(value))
@@ -123,7 +123,7 @@ public enum Bridge {
 
     /// What a raw value the program hands a framework makes of its enum, which a value it has no
     /// case of does not: that panics where the binding is called.
-    public static func raw<T>(_ made: T?, of type: String, at location: Location) throws(Panic) -> T {
+    public static func raw<Element>(_ made: Element?, of type: String, at location: Location) throws(Panic) -> Element {
         guard let made else {
             try Panics.raise("no case of `\(type)` has this raw value", at: location)
         }
@@ -132,7 +132,7 @@ public enum Bridge {
 
     /// The same of a raw value Rust gives back to the platform calling into it, where no Rust
     /// frame is left to panic in: one of no case ends the process.
-    public static func raw<T>(entering made: T?, of type: String) -> T {
+    public static func raw<Element>(entering made: Element?, of type: String) -> Element {
         guard let made else {
             fatalError("rydshift: Rust gave the platform a raw value no case of `\(type)` has")
         }
@@ -159,10 +159,10 @@ public enum Bridge {
     /// What a call Swift awaits that throws gives, as `Result<T, Error>` of what `convert` makes
     /// of it, on the main actor its future's task runs on.
     @MainActor
-    public static func result<T, U>(
-        _ call: () async throws -> T, _ convert: (T) throws(Panic) -> U
-    ) async throws(Panic) -> RustResult<U, any Error> {
-        let given: T
+    public static func result<Element, Output>(
+        _ call: () async throws -> Element, _ convert: (Element) throws(Panic) -> Output
+    ) async throws(Panic) -> RustResult<Output, any Error> {
+        let given: Element
         do {
             given = try await call()
         } catch {
@@ -172,10 +172,10 @@ public enum Bridge {
     }
 
     /// What a call that throws gives, as `Result<T, Error>` of what `convert` makes of it.
-    public static func result<T, U>(
-        _ call: () throws -> T, _ convert: (T) throws(Panic) -> U
-    ) throws(Panic) -> RustResult<U, any Error> {
-        let given: T
+    public static func result<Element, Output>(
+        _ call: () throws -> Element, _ convert: (Element) throws(Panic) -> Output
+    ) throws(Panic) -> RustResult<Output, any Error> {
+        let given: Element
         do {
             given = try call()
         } catch {

@@ -5,7 +5,12 @@ enum UnicodeTable {
     /// The numbers of `text`: each in base 36, between commas. The generator writes only
     /// numbers that read back, so one that does not is a defect of the generator.
     static func numbers(_ text: Swift.String) -> [Int32] {
-        text.split(separator: ",").map { number in Int32(number, radix: 36)! }
+        text.split(separator: ",").map { number in
+            guard let parsed = Int32(number, radix: 36) else {
+                fatalError("rydshift: a unicode table number did not read back")
+            }
+            return parsed
+        }
     }
 
     /// Ranges written as the gap from the last range's end to each first, and each one's span.

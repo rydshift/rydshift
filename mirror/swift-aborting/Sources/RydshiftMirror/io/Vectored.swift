@@ -2,28 +2,28 @@
 /// Vectored io: `IoSlice`, the bytes it views as an `ArraySlice`, and `IoSliceMut`, a `MutSlice`
 /// of them, moved past what a read or a write took as Rust moves them.
 public enum IoSlices {
-    /// `IoSlice::advance`: the buffer moved past `n` bytes, which it must hold.
-    public static func advance(_ buffer: MutRef<ArraySlice<UInt8>>, _ n: Swift.UInt) {
+    /// `IoSlice::advance`: the buffer moved past `count` bytes, which it must hold.
+    public static func advance(_ buffer: MutRef<ArraySlice<UInt8>>, _ count: Swift.UInt) {
         let held = buffer.value
-        guard Swift.UInt(held.count) >= n else {
+        guard Swift.UInt(held.count) >= count else {
             Panics.raise("advancing IoSlice beyond its length", at: StdLocations.current.text.ioSliceAdvance)
         }
-        buffer.value = held.dropFirst(Swift.Int(n))
+        buffer.value = held.dropFirst(Swift.Int(count))
     }
 
-    /// `IoSliceMut::advance`: the buffer, still a view of what it borrows, moved past `n` bytes.
-    public static func advanceMut(_ buffer: MutRef<MutSlice<UInt8>>, _ n: Swift.UInt) {
+    /// `IoSliceMut::advance`: the buffer, still a view of what it borrows, moved past `count` bytes.
+    public static func advanceMut(_ buffer: MutRef<MutSlice<UInt8>>, _ count: Swift.UInt) {
         let held = buffer.value
-        guard Swift.UInt(held.count) >= n else {
+        guard Swift.UInt(held.count) >= count else {
             Panics.raise("advancing IoSliceMut beyond its length", at: StdLocations.current.text.ioSliceMutAdvance)
         }
-        buffer.value = held.window(Swift.Int(n)..<held.count)
+        buffer.value = held.window(Swift.Int(count)..<held.count)
     }
 
-    /// How many of `lengths` `n` bytes pass whole, and what is left of `n` past them.
-    static func passed(_ lengths: [Swift.Int], _ n: Swift.UInt) -> (Swift.Int, Swift.Int) {
+    /// How many of `lengths` `count` bytes pass whole, and what is left of `count` past them.
+    static func passed(_ lengths: [Swift.Int], _ count: Swift.UInt) -> (Swift.Int, Swift.Int) {
         var remove = 0
-        var left = n
+        var left = count
         for length in lengths {
             guard left >= Swift.UInt(length) else { break }
             left -= Swift.UInt(length)
@@ -32,11 +32,11 @@ public enum IoSlices {
         return (remove, Swift.Int(left))
     }
 
-    /// `IoSlice::advance_slices`: the buffers `n` bytes pass dropped from the front of the run the
-    /// place holds, and the first left moved past what is left of `n`.
-    public static func advanceSlices(_ buffers: MutRef<MutSlice<ArraySlice<UInt8>>>, _ n: Swift.UInt) {
+    /// `IoSlice::advance_slices`: the buffers `count` bytes pass dropped from the front of the run
+    /// the place holds, and the first left moved past what is left of `count`.
+    public static func advanceSlices(_ buffers: MutRef<MutSlice<ArraySlice<UInt8>>>, _ count: Swift.UInt) {
         let run = buffers.value
-        let (remove, left) = passed((0..<run.count).map { run[$0].count }, n)
+        let (remove, left) = passed((0..<run.count).map { value in run[value].count }, count)
         let rest = run.window(remove..<run.count)
         buffers.value = rest
         guard rest.count > 0 else {
@@ -49,9 +49,9 @@ public enum IoSlices {
     }
 
     /// `IoSliceMut::advance_slices`, each buffer left a view of what it borrows.
-    public static func advanceSlicesMut(_ buffers: MutRef<MutSlice<MutSlice<UInt8>>>, _ n: Swift.UInt) {
+    public static func advanceSlicesMut(_ buffers: MutRef<MutSlice<MutSlice<UInt8>>>, _ count: Swift.UInt) {
         let run = buffers.value
-        let (remove, left) = passed((0..<run.count).map { run[$0].count }, n)
+        let (remove, left) = passed((0..<run.count).map { value in run[value].count }, count)
         let rest = run.window(remove..<run.count)
         buffers.value = rest
         guard rest.count > 0 else {
@@ -66,7 +66,7 @@ public enum IoSlices {
 
     /// The bytes every buffer holds.
     static func total(_ buffers: ArraySlice<ArraySlice<UInt8>>) -> Swift.Int {
-        buffers.reduce(0) { $0 + $1.count }
+        buffers.reduce(0) { value, other in value + other.count }
     }
 
     /// `write_all_vectored` of a writer that writes each buffer once, failing where one is not taken
@@ -92,7 +92,7 @@ extension IoWriteWitness {
     public static func writeVectored(_ writer: MutRef<Value>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
         -> RustResult<Swift.UInt, IoError>
     {
-        write(writer, buffers.first { !$0.isEmpty } ?? [])
+        write(writer, buffers.first { value in !value.isEmpty } ?? [])
     }
 
     public static func isWriteVectored(_ writer: Value) -> Swift.Bool { false }
@@ -104,7 +104,7 @@ extension IoWriteWitness {
         -> RustResult<(), IoError>
     {
         var rest = buffers
-        let place = MutRef(get: { rest }, set: { rest = $0 })
+        let place = MutRef(get: { rest }, set: { value in rest = value })
         IoSlices.advanceSlices(place, 0)
         while rest.count > 0 {
             switch writeVectored(writer, rest.shared) {
@@ -124,7 +124,7 @@ extension IoReadWitness {
     public static func readVectored(_ reader: MutRef<Value>, _ buffers: MutSlice<MutSlice<UInt8>>)
         -> RustResult<Swift.UInt, IoError>
     {
-        let held = (0..<buffers.count).map { buffers[$0] }.first { $0.count > 0 }
+        let held = (0..<buffers.count).map { value in buffers[value] }.first { value in value.count > 0 }
         return read(reader, held ?? MutSlice(array: MutRef(get: { [] }, set: { _ in })))
     }
 

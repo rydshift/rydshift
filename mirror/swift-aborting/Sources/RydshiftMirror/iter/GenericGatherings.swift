@@ -9,7 +9,7 @@ extension Iter {
         _ extending: Extending.Type,
         _ dropOutput: ((Making.Value) -> Void)?
     ) -> (Making.Value, Making.Value)
-    where Extending.Value == Making.Value, Extending.A == Item {
+    where Extending.Value == Making.Value, Extending.Item == Item {
         var accepted = Making.default()
         var rejected: Making.Value
         do {
@@ -45,8 +45,8 @@ extension Iter {
         _ dropRightItem: ((Right) -> Void)?
     ) -> (LeftMaking.Value, RightMaking.Value)
     where Item == (Left, Right), LeftExtending.Value == LeftMaking.Value,
-        LeftExtending.A == Left, RightExtending.Value == RightMaking.Value,
-        RightExtending.A == Right
+        LeftExtending.Item == Left, RightExtending.Value == RightMaking.Value,
+        RightExtending.Item == Right
     {
         var left = LeftMaking.default()
         var right: RightMaking.Value

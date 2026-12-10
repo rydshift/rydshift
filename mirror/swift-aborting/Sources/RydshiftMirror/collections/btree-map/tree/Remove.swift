@@ -3,12 +3,12 @@
 // least `treeMinLength` long (`btree::remove`, `btree::fix`, and the balancing of `btree::node`).
 
 /// A pair of a parent and the children left and right of it.
-struct Balancing<K, V> {
-    let parent: TreeHandle<K, V>
-    let left: TreeNode<K, V>
-    let right: TreeNode<K, V>
+struct Balancing<Key, Payload> {
+    let parent: TreeHandle<Key, Payload>
+    let left: TreeNode<Key, Payload>
+    let right: TreeNode<Key, Payload>
 
-    init(_ kv: TreeHandle<K, V>) {
+    init(_ kv: TreeHandle<Key, Payload>) {
         parent = kv
         left = kv.node.child(kv.index)
         right = kv.node.child(kv.index + 1)
@@ -37,7 +37,7 @@ struct Balancing<K, V> {
     }
 
     /// The left child after a merge, and where in it the edge `index` of the side named is.
-    func mergeTrackingChildEdge(fromLeft: Swift.Bool, _ index: Swift.Int) -> TreeHandle<K, V> {
+    func mergeTrackingChildEdge(fromLeft: Swift.Bool, _ index: Swift.Int) -> TreeHandle<Key, Payload> {
         let oldLeftLength = left.len
         merge()
         return TreeHandle(node: left, index: fromLeft ? index : oldLeftLength + 1 + index)
@@ -86,7 +86,7 @@ struct Balancing<K, V> {
 extension TreeNode {
     /// The pair of this node's parent to its left, or else to its right, and whether it is the
     /// left one; nil for the root.
-    func chooseParentKv() -> (Swift.Bool, Balancing<K, V>)? {
+    func chooseParentKv() -> (Swift.Bool, Balancing<Key, Payload>)? {
         guard let edge = ascend() else { return nil }
         if edge.index > 0 { return (true, Balancing(TreeHandle(node: edge.node, index: edge.index - 1))) }
         precondition(edge.index < edge.node.len, "an internal node of a B-tree has no pairs")
@@ -95,15 +95,15 @@ extension TreeNode {
 }
 
 /// What fixing a node through its parent leaves.
-enum Fixed<K, V> {
+enum Fixed<Key, Payload> {
     case fixed
     case emptiedRoot
-    case parent(TreeNode<K, V>)
+    case parent(TreeNode<Key, Payload>)
 }
 
 extension TreeNode {
     /// Fixes this node through its parent when it is underfull; a merge hands back the parent.
-    func fixThroughParent() -> Fixed<K, V> {
+    func fixThroughParent() -> Fixed<Key, Payload> {
         let length = len
         if length >= treeMinLength { return .fixed }
         guard let chosen = chooseParentKv() else { return length > 0 ? .fixed : .emptiedRoot }
@@ -134,14 +134,14 @@ extension TreeNode {
 }
 
 /// A pair removed, and the leaf edge it leaves.
-struct TreeRemoved<K, V> {
-    let key: K
-    let value: V
-    let position: TreeHandle<K, V>
+struct TreeRemoved<Key, Payload> {
+    let key: Key
+    let value: Payload
+    let position: TreeHandle<Key, Payload>
 }
 
 extension TreeHandle {
-    func removeLeafKv(_ emptiedRoot: () -> Void) -> TreeRemoved<K, V> {
+    func removeLeafKv(_ emptiedRoot: () -> Void) -> TreeRemoved<Key, Payload> {
         let key = node.keys.remove(at: index)
         let value = node.values.remove(at: index)
         var position = self
@@ -167,7 +167,7 @@ extension TreeHandle {
         return TreeRemoved(key: key, value: value, position: position)
     }
 
-    func removeInternalKv(_ emptiedRoot: () -> Void) -> TreeRemoved<K, V> {
+    func removeInternalKv(_ emptiedRoot: () -> Void) -> TreeRemoved<Key, Payload> {
         let leftLeaf = node.child(index).lastLeafEdge()
         let left = TreeHandle(node: leftLeaf.node, index: leftLeaf.index - 1).removeLeafKv(emptiedRoot)
         guard let above = left.position.nextKv() else { preconditionFailure("a B-tree lost the pair it was removing") }
@@ -177,14 +177,14 @@ extension TreeHandle {
 
     /// Removes this pair, and says where the leaf edge it leaves is. `emptiedRoot` is called when
     /// the root is left an internal node with no pairs, which the map then pops.
-    func removeKvTracking(_ emptiedRoot: () -> Void) -> TreeRemoved<K, V> {
+    func removeKvTracking(_ emptiedRoot: () -> Void) -> TreeRemoved<Key, Payload> {
         node.edges == nil ? removeLeafKv(emptiedRoot) : removeInternalKv(emptiedRoot)
     }
 }
 
 extension TreeNode {
     /// Merges or steals into the left child of `kv` so that it is longer than the least.
-    static func fixLeftChild(_ kv: TreeHandle<K, V>) -> TreeNode<K, V> {
+    static func fixLeftChild(_ kv: TreeHandle<Key, Payload>) -> TreeNode<Key, Payload> {
         let context = Balancing(kv)
         if context.canMerge {
             context.merge()
@@ -195,7 +195,7 @@ extension TreeNode {
         return context.left
     }
 
-    static func fixRightChild(_ kv: TreeHandle<K, V>) -> TreeNode<K, V> {
+    static func fixRightChild(_ kv: TreeHandle<Key, Payload>) -> TreeNode<Key, Payload> {
         let context = Balancing(kv)
         if context.canMerge {
             context.merge()
@@ -207,7 +207,7 @@ extension TreeNode {
     }
 
     /// Pops the empty internal levels of this root.
-    func fixTop() -> TreeNode<K, V> {
+    func fixTop() -> TreeNode<Key, Payload> {
         var current = self
         while current.height > 0 && current.len == 0 {
             let lower = current.child(0)
@@ -218,7 +218,7 @@ extension TreeNode {
         return current
     }
 
-    func fixRightBorder() -> TreeNode<K, V> {
+    func fixRightBorder() -> TreeNode<Key, Payload> {
         var fixed = fixTop()
         if fixed.len > 0 {
             var kv = TreeHandle(node: fixed, index: fixed.len - 1)
@@ -231,7 +231,7 @@ extension TreeNode {
         return fixed
     }
 
-    func fixLeftBorder() -> TreeNode<K, V> {
+    func fixLeftBorder() -> TreeNode<Key, Payload> {
         var fixed = fixTop()
         if fixed.len > 0 {
             var kv = TreeHandle(node: fixed, index: 0)

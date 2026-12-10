@@ -58,12 +58,12 @@ public enum ProgramValuesInto<Gathered: IntoIteratorWitness, Glue: DropGlue>: In
 /// The `Sum` of values of the program's own type, of the program's value a function generic code
 /// holds was made of.
 public struct ProgramSumSelf<Own: SumWitness, Making: ProgramMaking, Glue: DropGlue>: SumWitness
-    where Own.A == Own.Value, Making.Program == Own.Value, Glue.Value == Own.Value
+    where Own.Item == Own.Value, Making.Program == Own.Value, Glue.Value == Own.Value
 {
     public typealias Value = Making.Held
-    public typealias A = Making.Held
+    public typealias Item = Making.Held
 
-    public static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)-> Making.Held where Witness0.Value == I, Witness0.Item == Making.Held
+    public static func sum<Iterator, Witness0: IteratorWitness>(_ iterator: Iterator, _ witness0: Witness0.Type, at location: Location)-> Making.Held where Witness0.Value == Iterator, Witness0.Item == Making.Held
     {
         Making.made(Own.sum(iterator, ProgramValues<Witness0, Glue>.self, at: location))
     }
@@ -72,12 +72,12 @@ public struct ProgramSumSelf<Own: SumWitness, Making: ProgramMaking, Glue: DropG
 /// The `Product` of values of the program's own type, of the program's value a function generic
 /// code holds was made of.
 public struct ProgramProductSelf<Own: ProductWitness, Making: ProgramMaking, Glue: DropGlue>: ProductWitness
-    where Own.A == Own.Value, Making.Program == Own.Value, Glue.Value == Own.Value
+    where Own.Item == Own.Value, Making.Program == Own.Value, Glue.Value == Own.Value
 {
     public typealias Value = Making.Held
-    public typealias A = Making.Held
+    public typealias Item = Making.Held
 
-    public static func product<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)-> Making.Held where Witness0.Value == I, Witness0.Item == Making.Held
+    public static func product<Iterator, Witness0: IteratorWitness>(_ iterator: Iterator, _ witness0: Witness0.Type, at location: Location)-> Making.Held where Witness0.Value == Iterator, Witness0.Item == Making.Held
     {
         Making.made(Own.product(iterator, ProgramValues<Witness0, Glue>.self, at: location))
     }
@@ -87,12 +87,12 @@ public struct ProgramProductSelf<Own: ProductWitness, Making: ProgramMaking, Glu
 /// generic code holds was made of.
 public struct ProgramFromIteratorSelf<Own: FromIteratorWitness, Making: ProgramMaking, Glue: DropGlue>:
     FromIteratorWitness
-    where Own.A == Own.Value, Making.Program == Own.Value, Glue.Value == Own.Value
+    where Own.Item == Own.Value, Making.Program == Own.Value, Glue.Value == Own.Value
 {
     public typealias Value = Making.Held
-    public typealias A = Making.Held
+    public typealias Item = Making.Held
 
-    public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> Making.Held where Witness0.Value == I, Witness0.Item == Making.Held
+    public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(_ iterable: Iterable, _ witness0: Witness0.Type, at location: Location)-> Making.Held where Witness0.Value == Iterable, Witness0.Item == Making.Held
     {
         Making.made(Own.fromIter(iterable, ProgramValuesInto<Witness0, Glue>.self, at: location))
     }
@@ -101,14 +101,14 @@ public struct ProgramFromIteratorSelf<Own: FromIteratorWitness, Making: ProgramM
 /// The `Extend` by values of the program's own type, of the program's value a function generic
 /// code holds was made of: each extending the place the function holds it in.
 public struct ProgramExtendSelf<Own: ExtendWitness, Held: ProgramHolder, Glue: DropGlue>: ExtendWitness
-    where Own.A == Own.Value, Glue.Value == Own.Value
+    where Own.Item == Own.Value, Glue.Value == Own.Value
 {
     public typealias Value = Held
-    public typealias A = Held
+    public typealias Item = Held
 
-    public static func extend<I, Witness0: IntoIteratorWitness>(
-        _ value: MutRef<Held>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
-    ) where Witness0.Value == I, Witness0.Item == Held {
+    public static func extend<Iterable, Witness0: IntoIteratorWitness>(
+        _ value: MutRef<Held>, _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location
+    ) where Witness0.Value == Iterable, Witness0.Item == Held {
         Own.extend(value.value.programPlace(Own.Value.self), iterable, ProgramValuesInto<Witness0, Glue>.self, at: location)
     }
 

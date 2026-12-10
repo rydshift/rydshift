@@ -3,13 +3,13 @@
 /// its ends are reached at once, a list is appended in place, and one is split by walking from the
 /// nearer end, as Rust's is. It drops its elements front to back, and where a drop panics goes on
 /// with the rest, as Rust's guard does.
-public final class LinkedList<T> {
+public final class LinkedList<Held> {
     final class Node {
-        var element: T
+        var element: Held
         var prev: Node?
         var next: Node?
 
-        init(_ element: T, prev: Node?, next: Node?) {
+        init(_ element: Held, prev: Node?, next: Node?) {
             self.element = element
             self.prev = prev
             self.next = next
@@ -21,7 +21,7 @@ public final class LinkedList<T> {
     public internal(set) var len: Swift.UInt = 0
     /// Where the list is a view of another's place (`placed`): what makes each of its changes that
     /// list's too, however the change ends. Any other list holds none (`Placing.swift`).
-    let placing: Placing<LinkedList<T>>?
+    let placing: Placing<LinkedList<Held>>?
     /// Where the list is the source of views: what makes each hold its elements again.
     var viewers: Viewers? = nil
 
@@ -29,13 +29,13 @@ public final class LinkedList<T> {
         placing = nil
     }
 
-    init(placing: Placing<LinkedList<T>>) {
+    init(placing: Placing<LinkedList<Held>>) {
         self.placing = placing
     }
 
     /// Each element, front to back.
-    public var elements: [T] {
-        var gathered: [T] = []
+    public var elements: [Held] {
+        var gathered: [Held] = []
         var node = head
         while let held = node {
             gathered.append(held.element)
@@ -46,25 +46,25 @@ public final class LinkedList<T> {
 
     public func isEmpty() -> Swift.Bool { head == nil }
 
-    public func front() -> T? { head?.element }
-    public func back() -> T? { tail?.element }
+    public func front() -> Held? { head?.element }
+    public func back() -> Held? { tail?.element }
 
     /// The place of `node`'s element, a write through which a view makes its source's.
-    func place(_ node: Node) -> MutRef<T> {
+    func place(_ node: Node) -> MutRef<Held> {
         guard placing != nil || viewers != nil else {
-            return MutRef(get: { node.element }, set: { node.element = $0 })
+            return MutRef(get: { node.element }, set: { value in node.element = value })
         }
-        return MutRef(get: { node.element }, set: { [self] in
-            node.element = $0
+        return MutRef(get: { node.element }, set: { [self] value in
+            node.element = value
             wrote()
         })
     }
 
     /// `front_mut` and `back_mut`: the place of an end's element.
-    public func frontMut() -> MutRef<T>? { head.map(place) }
-    public func backMut() -> MutRef<T>? { tail.map(place) }
+    public func frontMut() -> MutRef<Held>? { head.map(place) }
+    public func backMut() -> MutRef<Held>? { tail.map(place) }
 
-    public func pushFront(_ value: T) {
+    public func pushFront(_ value: Held) {
         defer { wrote() }
         let node = Node(value, prev: nil, next: head)
         if let first = head { first.prev = node } else { tail = node }
@@ -72,7 +72,7 @@ public final class LinkedList<T> {
         len += 1
     }
 
-    public func pushBack(_ value: T) {
+    public func pushBack(_ value: Held) {
         defer { wrote() }
         let node = Node(value, prev: tail, next: nil)
         if let last = tail { last.next = node } else { head = node }
@@ -80,7 +80,7 @@ public final class LinkedList<T> {
         len += 1
     }
 
-    public func popFront() -> T? {
+    public func popFront() -> Held? {
         defer { wrote() }
         guard let node = head else { return nil }
         head = node.next
@@ -89,7 +89,7 @@ public final class LinkedList<T> {
         return node.element
     }
 
-    public func popBack() -> T? {
+    public func popBack() -> Held? {
         defer { wrote() }
         guard let node = tail else { return nil }
         tail = node.prev
@@ -99,29 +99,29 @@ public final class LinkedList<T> {
     }
 
     /// The list emptied, what it held handed back as a list of its own.
-    func taken() -> LinkedList<T> {
+    func taken() -> LinkedList<Held> {
         defer { wrote() }
-        let whole = LinkedList<T>()
+        let whole = LinkedList<Held>()
         (whole.head, whole.tail, whole.len) = (head, tail, len)
         (head, tail, len) = (nil, nil, 0)
         return whole
     }
 
     /// The drop of a list: its elements front to back, the rest dropped where one panics.
-    public func drop(_ dropElement: ((T) -> Void)? = nil) {
+    public func drop(_ dropElement: ((Held) -> Void)? = nil) {
         let whole = taken()
         guard let dropElement else { return }
         Panics.dropAll(whole.elements, dropElement)
     }
 
     /// `clear`: what it held dropped as a list of its own is.
-    public func clear(_ dropElement: ((T) -> Void)? = nil) {
+    public func clear(_ dropElement: ((Held) -> Void)? = nil) {
         drop(dropElement)
     }
 
     /// `contains`: `iter().any(|e| e == x)`, front to back.
-    public func contains<Comparing: PartialEqWitness>(_ value: T, _ comparing: Comparing.Type)
-        -> Swift.Bool where Comparing.Value == T, Comparing.Other == T
+    public func contains<Comparing: PartialEqWitness>(_ value: Held, _ comparing: Comparing.Type)
+        -> Swift.Bool where Comparing.Value == Held, Comparing.Other == Held
     {
         var node = head
         while let held = node {
@@ -134,7 +134,7 @@ public final class LinkedList<T> {
     }
 
     /// `append`: `other`'s nodes moved behind this list's, `other` left empty.
-    public func append(_ other: LinkedList<T>) {
+    public func append(_ other: LinkedList<Held>) {
         defer { wrote() }
         let moved = other.taken()
         guard let last = tail else {
@@ -162,13 +162,13 @@ public final class LinkedList<T> {
 
     /// `split_off`: the elements from `at` on as a list of their own, walking to the node before
     /// them from the nearer end.
-    public func splitOff(_ at: Swift.UInt) -> LinkedList<T> {
+    public func splitOff(_ at: Swift.UInt) -> LinkedList<Held> {
         defer { wrote() }
         guard at <= len else {
             Panics.raise("Cannot split off at a nonexistent index", at: StdLocations.current.collections.linkedListSplitOff)
         }
         if at == 0 { return taken() }
-        let second = LinkedList<T>()
+        let second = LinkedList<Held>()
         guard let before = node(at: at - 1), let first = before.next else { return second }
         first.prev = nil
         (second.head, second.tail, second.len) = (first, tail, len - at)
@@ -179,7 +179,7 @@ public final class LinkedList<T> {
     }
 
     /// `remove` (unstable `linked_list_remove`): the element at `at`, unlinked.
-    public func remove(_ at: Swift.UInt) -> T {
+    public func remove(_ at: Swift.UInt) -> Held {
         defer { wrote() }
         guard at < len, let node = node(at: at) else {
             Panics.raise(
@@ -198,7 +198,7 @@ public final class LinkedList<T> {
     /// `retain` (unstable `linked_list_retain`), which lends each element mutably: each element the
     /// predicate rejects unlinked and dropped as it is met, front to back.
     public func retainMut(
-        _ keep: (MutRef<T>) -> Swift.Bool, _ dropElement: ((T) -> Void)? = nil
+        _ keep: (MutRef<Held>) -> Swift.Bool, _ dropElement: ((Held) -> Void)? = nil
     ) {
         defer { wrote() }
         var node = head
@@ -214,26 +214,26 @@ public final class LinkedList<T> {
 
     /// `retain` of elements a `&mut` of which is the element itself, an object of the runtime's.
     public func retain(
-        _ keep: (T) -> Swift.Bool, _ dropElement: ((T) -> Void)? = nil
+        _ keep: (Held) -> Swift.Bool, _ dropElement: ((Held) -> Void)? = nil
     ) {
-        retainMut({ (place: MutRef<T>) in keep(place.value) }, dropElement)
+        retainMut({ (place: MutRef<Held>) in keep(place.value) }, dropElement)
     }
 
     /// `extend`: each item pushed at the back.
     /// `extend`: each item pushed at the back by a `for_each`, which drops the iterator after.
-    public func extend(_ items: Iter<T>) {
+    public func extend(_ items: Iter<Held>) {
         items.owning { () in
-            items.forEach({ (item: T) in pushBack(item) }, at: StdLocations.current.iterators.linkedListExtendForEach)
+            items.forEach({ (item: Held) in pushBack(item) }, at: StdLocations.current.iterators.linkedListExtendForEach)
         }
         items.drop()
     }
 
     /// `FromIterator` and `From` of an array: an empty list extended; what the iterator panics
     /// in leaves dropped front to back.
-    public static func gathered(_ items: Iter<T>, _ dropElement: ((T) -> Void)? = nil)
-        -> LinkedList<T>
+    public static func gathered(_ items: Iter<Held>, _ dropElement: ((Held) -> Void)? = nil)
+        -> LinkedList<Held>
     {
-        let list = LinkedList<T>()
+        let list = LinkedList<Held>()
         do {
             list.extend(items)
         }
@@ -241,8 +241,8 @@ public final class LinkedList<T> {
     }
 
     /// The places of the elements, front to back, which `iter_mut` lends.
-    var places: [MutRef<T>] {
-        var lent: [MutRef<T>] = []
+    var places: [MutRef<Held>] {
+        var lent: [MutRef<Held>] = []
         var node = head
         while let held = node {
             lent.append(place(held))
@@ -251,14 +251,14 @@ public final class LinkedList<T> {
         return lent
     }
 
-    public func iter() -> Elements<T> { Elements(elements, .sequential) }
-    public func iterMut() -> Elements<MutRef<T>> { Elements(places, .sequential) }
+    public func iter() -> Elements<Held> { Elements(elements, .sequential) }
+    public func iterMut() -> Elements<MutRef<Held>> { Elements(places, .sequential) }
 
     /// `into_iter`: the elements given up, the list left empty.
-    public func intoIter() -> Elements<T> { Elements(taken().elements, .sequential) }
+    public func intoIter() -> Elements<Held> { Elements(taken().elements, .sequential) }
 
     /// `mem::replace` of the list a `&mut` is, and an assignment through one.
-    public func replace(with other: LinkedList<T>) -> LinkedList<T> {
+    public func replace(with other: LinkedList<Held>) -> LinkedList<Held> {
         defer { wrote() }
         let old = taken()
         let given = other.taken()
@@ -267,7 +267,7 @@ public final class LinkedList<T> {
     }
 
     /// `mem::swap` of two lists.
-    public func swap(with other: LinkedList<T>) {
+    public func swap(with other: LinkedList<Held>) {
         defer {
             wrote()
             other.wrote()

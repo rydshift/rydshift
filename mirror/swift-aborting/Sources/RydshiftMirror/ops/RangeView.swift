@@ -4,9 +4,9 @@
 // impl when the library reads them, as Rust's are.
 
 /// What the standard library takes as `impl RangeBounds<T>`, by the ends its impl gives.
-public struct RangeView<T> {
-    let start: () -> Bound<T>
-    let end: () -> Bound<T>
+public struct RangeView<Element> {
+    let start: () -> Bound<Element>
+    let end: () -> Bound<Element>
     let dropping: RangeViewDrop
 
     /// `range`, asked its ends by `Ranged`.
@@ -14,14 +14,14 @@ public struct RangeView<T> {
         _ range: Ranged.Value, _ ranged: Ranged.Type,
         _ dropRange: ((Ranged.Value) -> Void)? = nil
     )
-    where Ranged.Bounded == T {
-        start = { () -> Bound<T> in Ranged.startBound(range) }
-        end = { () -> Bound<T> in Ranged.endBound(range) }
+    where Ranged.Bounded == Element {
+        start = { () -> Bound<Element> in Ranged.startBound(range) }
+        end = { () -> Bound<Element> in Ranged.endBound(range) }
         dropping = RangeViewDrop { () in dropRange?(range) }
     }
 
     /// Reads both ends and then drops the range, before its consumer checks either end.
-    public func bounds() -> (Bound<T>, Bound<T>) {
+    public func bounds() -> (Bound<Element>, Bound<Element>) {
         Panics.withCleanup(
             { () in
                 let lower = start()
@@ -33,17 +33,17 @@ public struct RangeView<T> {
     }
 
     public enum RangeBounds: RangeBoundsWitness {
-        public typealias Value = RangeView<T>
-        public typealias Bounded = T
+        public typealias Value = RangeView<Element>
+        public typealias Bounded = Element
 
-        public static func startBound(_ range: RangeView<T>) -> Bound<T> { range.start() }
-        public static func endBound(_ range: RangeView<T>) -> Bound<T> { range.end() }
+        public static func startBound(_ range: RangeView<Element>) -> Bound<Element> { range.start() }
+        public static func endBound(_ range: RangeView<Element>) -> Bound<Element> { range.end() }
     }
 }
 
 /// What a `drain` names by the range: its start is asked first, then its end, as `slice::range`
 /// asks them, and the end is checked first.
-extension RangeView: SliceBounds where T == Swift.UInt {
+extension RangeView: SliceBounds where Element == Swift.UInt {
     public func positions(_ length: Swift.Int, at location: Location) -> Swift.Range<Swift.Int> {
         // `slice::range` takes the range by value and checks its ends in its tail, so the range
         // drops once they are checked, as the check's panic unwinds too.

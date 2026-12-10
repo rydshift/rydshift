@@ -3,15 +3,15 @@
 // comparison that panics leaves the slice exactly as Rust's guards leave it.
 
 /// A comparison as Rust's sorts take it: whether the first orders before the second.
-typealias IsLess<T> = (T, T) throws(Panic) -> Swift.Bool
+typealias IsLess<Element> = (Element, Element) throws(Panic) -> Swift.Bool
 
-func copyElements<T>(
-    _ source: [T], _ from: Swift.Int, _ target: inout [T], _ to: Swift.Int, _ count: Swift.Int
+func copyElements<Element>(
+    _ source: [Element], _ from: Swift.Int, _ target: inout [Element], _ to: Swift.Int, _ count: Swift.Int
 ) {
     for offset in 0..<count { target[to + offset] = source[from + offset] }
 }
 
-func reverseElements<T>(_ values: inout [T], _ start: Swift.Int, _ length: Swift.Int) {
+func reverseElements<Element>(_ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int) {
     var left = start
     var right = start + length - 1
     while left < right {
@@ -33,8 +33,8 @@ func panicOnOrdViolation() throws(Panic) -> Never {
 }
 
 /// `insert_tail`: sorts `begin...tail`, of which `begin..<tail` is sorted.
-func insertTail<T>(
-    _ values: inout [T], _ begin: Swift.Int, _ tail: Swift.Int, _ isLess: IsLess<T>
+func insertTail<Element>(
+    _ values: inout [Element], _ begin: Swift.Int, _ tail: Swift.Int, _ isLess: IsLess<Element>
 ) throws(Panic) {
     var sift = tail - 1
     if !(try isLess(values[tail], values[sift])) { return }
@@ -51,8 +51,8 @@ func insertTail<T>(
 }
 
 /// `insertion_sort_shift_left`: sorts the `length` elements, the first `offset` sorted.
-func insertionSortShiftLeft<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ offset: Swift.Int, _ isLess: IsLess<T>
+func insertionSortShiftLeft<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ offset: Swift.Int, _ isLess: IsLess<Element>
 ) throws(Panic) {
     precondition(offset != 0 && offset <= length, "an insertion sort past its slice")
     var tail = start + offset
@@ -63,8 +63,8 @@ func insertionSortShiftLeft<T>(
 }
 
 /// `find_existing_run`: how long the sorted run at the start is, and whether it descends.
-func findExistingRun<T>(
-    _ values: [T], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<T>
+func findExistingRun<Element>(
+    _ values: [Element], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<Element>
 ) throws(Panic) -> (Swift.Int, Swift.Bool) {
     if length < 2 { return (length, false) }
     var runLength = 2
@@ -84,8 +84,8 @@ func findExistingRun<T>(
 let pseudoMedianRecThreshold = 64
 
 /// `choose_pivot`: the position, from `start`, of a pseudomedian of the slice.
-func choosePivot<T>(
-    _ values: [T], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<T>
+func choosePivot<Element>(
+    _ values: [Element], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<Element>
 ) throws(Panic) -> Swift.Int {
     precondition(length >= 8, "a pivot chosen from fewer than eight elements")
     let eighth = length / 8
@@ -98,9 +98,9 @@ func choosePivot<T>(
     return try median3Rec(values, first, middle, last, eighth, isLess) - start
 }
 
-func median3Rec<T>(
-    _ values: [T], _ first: Swift.Int, _ middle: Swift.Int, _ last: Swift.Int, _ count: Swift.Int,
-    _ isLess: IsLess<T>
+func median3Rec<Element>(
+    _ values: [Element], _ first: Swift.Int, _ middle: Swift.Int, _ last: Swift.Int, _ count: Swift.Int,
+    _ isLess: IsLess<Element>
 ) throws(Panic) -> Swift.Int {
     if count * 8 < pseudoMedianRecThreshold { return try median3(values, first, middle, last, isLess) }
     let eighth = count / 8
@@ -112,8 +112,8 @@ func median3Rec<T>(
         isLess)
 }
 
-func median3<T>(
-    _ values: [T], _ first: Swift.Int, _ middle: Swift.Int, _ last: Swift.Int, _ isLess: IsLess<T>
+func median3<Element>(
+    _ values: [Element], _ first: Swift.Int, _ middle: Swift.Int, _ last: Swift.Int, _ isLess: IsLess<Element>
 ) throws(Panic) -> Swift.Int {
     let firstBelowMiddle = try isLess(values[first], values[middle])
     let firstBelowLast = try isLess(values[first], values[last])
@@ -125,8 +125,8 @@ func median3<T>(
 }
 
 /// `sort4_stable`: the four elements at `from`, sorted into `target` at `to`.
-func sort4Stable<T>(
-    _ source: [T], _ from: Swift.Int, _ target: inout [T], _ to: Swift.Int, _ isLess: IsLess<T>
+func sort4Stable<Element>(
+    _ source: [Element], _ from: Swift.Int, _ target: inout [Element], _ to: Swift.Int, _ isLess: IsLess<Element>
 ) throws(Panic) {
     // Two ordered pairs, then their least and greatest, then the two left between.
     let firstSwapped = try isLess(source[from + 1], source[from])
@@ -151,9 +151,9 @@ func sort4Stable<T>(
 }
 
 /// `sort8_stable`, through eight places of `scratch` from `scratchFrom`.
-func sort8Stable<T>(
-    _ source: [T], _ from: Swift.Int, _ target: inout [T], _ to: Swift.Int, _ scratchFrom: Swift.Int,
-    _ isLess: IsLess<T>
+func sort8Stable<Element>(
+    _ source: [Element], _ from: Swift.Int, _ target: inout [Element], _ to: Swift.Int, _ scratchFrom: Swift.Int,
+    _ isLess: IsLess<Element>
 ) throws(Panic) {
     try sort4Stable(source, from, &target, scratchFrom, isLess)
     try sort4Stable(source, from + 4, &target, scratchFrom + 4, isLess)
@@ -162,9 +162,9 @@ func sort8Stable<T>(
 }
 
 /// `bidirectional_merge`: merges both sorted halves of `source` from both ends into `target`.
-func bidirectionalMerge<T>(
-    _ source: [T], _ from: Swift.Int, _ length: Swift.Int, _ target: inout [T], _ to: Swift.Int,
-    _ isLess: IsLess<T>
+func bidirectionalMerge<Element>(
+    _ source: [Element], _ from: Swift.Int, _ length: Swift.Int, _ target: inout [Element], _ to: Swift.Int,
+    _ isLess: IsLess<Element>
 ) throws(Panic) {
     let half = length / 2
     var left = from
@@ -197,8 +197,8 @@ func bidirectionalMerge<T>(
 }
 
 /// `small_sort_general_with_scratch`, which needs sixteen places of `scratch` beyond `length`.
-func smallSortGeneral<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [T], _ isLess: IsLess<T>,
+func smallSortGeneral<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [Element], _ isLess: IsLess<Element>,
     _ layout: SortLayout
 ) throws(Panic) {
     if length < 2 { return }
@@ -250,8 +250,8 @@ let network13: [(Swift.Int, Swift.Int)] = [
 ]
 
 /// `sort9_optimal` and `sort13_optimal`: a sorting network over the region at `start`.
-func sortNetwork<T>(
-    _ values: inout [T], _ start: Swift.Int, _ network: [(Swift.Int, Swift.Int)], _ isLess: IsLess<T>
+func sortNetwork<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ network: [(Swift.Int, Swift.Int)], _ isLess: IsLess<Element>
 ) throws(Panic) {
     for (first, second) in network where try isLess(values[start + second], values[start + first]) {
         values.swapAt(start + first, start + second)
@@ -259,8 +259,8 @@ func sortNetwork<T>(
 }
 
 /// `small_sort_network`, for a `Copy` type of at most eight bytes.
-func smallSortNetwork<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<T>
+func smallSortNetwork<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<Element>
 ) throws(Panic) {
     if length < 2 { return }
     precondition(length <= 32, "a network sort of more than thirty-two elements")

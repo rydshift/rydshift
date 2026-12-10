@@ -112,22 +112,22 @@ public struct TupleDefault<each Field: DefaultWitness>: DefaultWitness {
 /// A field of a tuple an `Extend` extends, by its impl's witness, which drops its part of an item
 /// where the field before it panicked.
 public protocol TupleExtendField: ExtendWitness {
-    static func dropPart(_ part: A) throws(Panic)
+    static func dropPart(_ part: Item) throws(Panic)
 }
 
 /// The field `Field` extends, whose part of an item `Glue` drops.
-public enum ExtendedField<Field: ExtendWitness, Glue: DropGlue>: TupleExtendField where Glue.Value == Field.A {
+public enum ExtendedField<Field: ExtendWitness, Glue: DropGlue>: TupleExtendField where Glue.Value == Field.Item {
     public typealias Value = Field.Value
-    public typealias A = Field.A
+    public typealias Item = Field.Item
 
-    public static func extend<I, Witness0: IntoIteratorWitness>(
-        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) where Witness0.Value == I, Witness0.Item == A {
+    public static func extend<Iterable, Witness0: IntoIteratorWitness>(
+        _ value: MutRef<Value>, _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) where Witness0.Value == Iterable, Witness0.Item == Item {
         try Field.extend(value, iterable, witness0, at: location)
     }
 
     public static func extendOne(
-        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) throws(Panic) -> Void)?, at location: Location
+        _ value: MutRef<Value>, _ item: Item, _ dropItem: ((Item) throws(Panic) -> Void)?, at location: Location
     ) throws(Panic) {
         try Field.extendOne(value, item, dropItem, at: location)
     }
@@ -136,7 +136,7 @@ public enum ExtendedField<Field: ExtendWitness, Glue: DropGlue>: TupleExtendFiel
         try Field.extendReserve(value, additional, at: location)
     }
 
-    public static func dropPart(_ part: A) throws(Panic) {
+    public static func dropPart(_ part: Item) throws(Panic) {
         try Glue.drop(part)
     }
 }
@@ -148,20 +148,20 @@ public enum ExtendedField<Field: ExtendWitness, Glue: DropGlue>: TupleExtendFiel
 /// called where the tuple's impl calls it.
 public struct TupleExtend<each Field: TupleExtendField>: ExtendWitness {
     public typealias Value = (repeat (each Field).Value)
-    public typealias A = (repeat (each Field).A)
+    public typealias Item = (repeat (each Field).Item)
 
-    public static func extend<I, Witness0: IntoIteratorWitness>(
-        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) where Witness0.Value == I, Witness0.Item == A {
+    public static func extend<Iterable, Witness0: IntoIteratorWitness>(
+        _ value: MutRef<Value>, _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) where Witness0.Value == Iterable, Witness0.Item == Item {
         try extendIterator(value, try madeIterator(iterable, witness0))
     }
 
-    public static func extendIterator(_ value: MutRef<Value>, _ items: Iter<A>) throws(Panic) {
+    public static func extendIterator(_ value: MutRef<Value>, _ items: Iter<Item>) throws(Panic) {
         try items.owning { () throws(Panic) in
             let (lower, upper) = try items.sizeHint(at: StdLocations.current.iterators.tupleExtendSizeHint)
             if lower > 0 { try extendReserve(value, lower, at: StdLocations.current.iterators.tupleExtendReserve) }
             let site = items.trustedLen && upper != nil ? StdLocations.current.iterators.extendOneUncheckedExtendOne : StdLocations.current.iterators.tupleExtendOne
-            try items.forEach({ (item: A) throws(Panic) in
+            try items.forEach({ (item: Item) throws(Panic) in
                 var panicked: Panic? = nil
                 let current = value.value
                 value.value = (repeat extendedPart(each current, each item, (each Field).self, site, &panicked))
@@ -173,7 +173,7 @@ public struct TupleExtend<each Field: TupleExtendField>: ExtendWitness {
 
     /// Each field's `extend_one` of its part, as the tuple's own does.
     public static func extendOne(
-        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) throws(Panic) -> Void)?, at location: Location
+        _ value: MutRef<Value>, _ item: Item, _ dropItem: ((Item) throws(Panic) -> Void)?, at location: Location
     ) throws(Panic) {
         var panicked: Panic? = nil
         let current = value.value
@@ -192,7 +192,7 @@ public struct TupleExtend<each Field: TupleExtendField>: ExtendWitness {
     /// A field extended by its part, called at `location`, or, once a field before it panicked, its
     /// part dropped.
     private static func extendedPart<Witness: TupleExtendField>(
-        _ value: Witness.Value, _ item: Witness.A, _ witness: Witness.Type, _ location: Location,
+        _ value: Witness.Value, _ item: Witness.Item, _ witness: Witness.Type, _ location: Location,
         _ panicked: inout Panic?
     ) -> Witness.Value {
         if let panic = panicked {
@@ -200,7 +200,7 @@ public struct TupleExtend<each Field: TupleExtendField>: ExtendWitness {
             return value
         }
         var result = value
-        let place = MutRef(get: { result }, set: { result = $0 })
+        let place = MutRef(get: { result }, set: { value in result = value })
         do throws(Panic) {
             try Witness.extendOne(place, item, Witness.dropPart, at: location)
         } catch {
@@ -216,7 +216,7 @@ public struct TupleExtend<each Field: TupleExtendField>: ExtendWitness {
     ) -> Witness.Value {
         guard panicked == nil else { return value }
         var result = value
-        let place = MutRef(get: { result }, set: { result = $0 })
+        let place = MutRef(get: { result }, set: { value in result = value })
         do throws(Panic) {
             try Witness.extendReserve(place, additional, at: location)
         } catch {
@@ -230,23 +230,23 @@ public struct TupleExtend<each Field: TupleExtendField>: ExtendWitness {
 /// `extend` hands it an iterator of the items' parts.
 public enum SingleExtend<Field: ExtendWitness>: ExtendWitness {
     public typealias Value = Tuple1<Field.Value>
-    public typealias A = Tuple1<Field.A>
+    public typealias Item = Tuple1<Field.Item>
 
-    public static func extend<I, Witness0: IntoIteratorWitness>(
-        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) where Witness0.Value == I, Witness0.Item == A {
-        let parts = try madeIterator(iterable, witness0).map { (item: A) throws(Panic) -> Field.A in item._0 }
+    public static func extend<Iterator, Witness0: IntoIteratorWitness>(
+        _ value: MutRef<Value>, _ iterable: Iterator, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) where Witness0.Value == Iterator, Witness0.Item == Item {
+        let parts = try madeIterator(iterable, witness0).map { (item: Item) throws(Panic) -> Field.Item in item._0 }
         try Field.extend(
-            field(value), parts, Iterable<IteratingAs<Field.A, MapIter<A, Field.A>>>.self,
+            field(value), parts, Iterable<IteratingAs<Field.Item, MapIter<Item, Field.Item>>>.self,
             at: StdLocations.current.iterators.singleExtendExtend)
     }
 
     public static func extendOne(
-        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) throws(Panic) -> Void)?, at location: Location
+        _ value: MutRef<Value>, _ item: Item, _ dropItem: ((Item) throws(Panic) -> Void)?, at location: Location
     ) throws(Panic) {
-        var dropPart: ((Field.A) throws(Panic) -> Void)? = nil
+        var dropPart: ((Field.Item) throws(Panic) -> Void)? = nil
         if let dropItem {
-            dropPart = { (part: Field.A) throws(Panic) -> Void in try dropItem(Tuple1(part)) }
+            dropPart = { (part: Field.Item) throws(Panic) -> Void in try dropItem(Tuple1(part)) }
         }
         try Field.extendOne(field(value), item._0, dropPart, at: StdLocations.current.iterators.singleExtendOne)
     }
@@ -266,17 +266,17 @@ public enum SingleExtend<Field: ExtendWitness>: ExtendWitness {
 public enum SingleFromIterator<Making: DefaultWitness, Extending: ExtendWitness, Glue: DropGlue>: FromIteratorWitness
 where Making.Value == Extending.Value, Glue.Value == Making.Value {
     public typealias Value = Tuple1<Making.Value>
-    public typealias A = Tuple1<Extending.A>
+    public typealias Item = Tuple1<Extending.Item>
 
-    public static func fromIter<I, Witness0: IntoIteratorWitness>(
-        _ iterable: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
+    public static func fromIter<Iterator, Witness0: IntoIteratorWitness>(
+        _ iterable: Iterator, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) -> Value where Witness0.Value == Iterator, Witness0.Item == Item {
         var field = try Making.default()
         let place = MutRef(get: { field }, set: { (written: Making.Value) in field = written })
         do throws(Panic) {
-            let parts = try madeIterator(iterable, witness0).map { (item: A) throws(Panic) -> Extending.A in item._0 }
+            let parts = try madeIterator(iterable, witness0).map { (item: Item) throws(Panic) -> Extending.Item in item._0 }
             try Extending.extend(
-                place, parts, Iterable<IteratingAs<Extending.A, MapIter<A, Extending.A>>>.self,
+                place, parts, Iterable<IteratingAs<Extending.Item, MapIter<Item, Extending.Item>>>.self,
                 at: StdLocations.current.iterators.singleFromIterExtend)
         } catch let panic {
             Panics.unwinding(panic) { () throws(Panic) in try Glue.drop(field) }

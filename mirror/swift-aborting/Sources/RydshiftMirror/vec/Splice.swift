@@ -5,9 +5,9 @@ extension Vec {
     /// splice's drop. Its range is the drain's it makes, checked where that drain's is, before
     /// the replacements are made an iterator; a range that panics drops them as `unmade` does.
     public func splice<Bounds: SliceBounds>(
-        _ range: Bounds, _ replacing: () -> Iter<T>,
+        _ range: Bounds, _ replacing: () -> Iter<Held>,
         unmade: (() -> Void)? = nil
-    ) -> Splice<T> {
+    ) -> Splice<Held> {
         let positions: Swift.Range<Swift.Int>
         do {
             positions = range.positions(

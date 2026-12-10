@@ -24,7 +24,7 @@ public final class Condvar: @unchecked Sendable {
     public init() {}
 
     /// Rust's `verify`: a wait with another mutex than the first panics.
-    func verify<T>(_ owner: Mutex<T>) {
+    func verify<Element>(_ owner: Mutex<Element>) {
         let identity = ObjectIdentifier(owner)
         let other = monitor.locked { () -> Swift.Bool in
             guard let bound = mutex else {
@@ -41,7 +41,7 @@ public final class Condvar: @unchecked Sendable {
 
     /// What `body` gives, `held` dropped as a panic of `body` unwinds: the guard a wait was handed,
     /// which it owns.
-    static func dropping<T, Result>(_ held: MutexGuard<T>, _ body: () -> Result)
+    static func dropping<Element, Result>(_ held: MutexGuard<Element>, _ body: () -> Result)
         -> Result
     {
         do {
@@ -50,7 +50,7 @@ public final class Condvar: @unchecked Sendable {
     }
 
     /// Gives up `held`'s lock, waits with `wait`, and takes the lock again.
-    func waiting<T, Waited>(_ held: MutexGuard<T>, _ wait: () -> Waited) -> Waited {
+    func waiting<Element, Waited>(_ held: MutexGuard<Element>, _ wait: () -> Waited) -> Waited {
         Condvar.dropping(held) { () in verify(held.owner) }
         monitor.lock()
         held.owner.unlockForWait()
@@ -61,26 +61,26 @@ public final class Condvar: @unchecked Sendable {
     }
 
     /// `Condvar::wait`: the guard, poisoned as its mutex is once the wait ends.
-    public func wait<T>(_ held: MutexGuard<T>)
-        -> RustResult<MutexGuard<T>, PoisonError<MutexGuard<T>>>
+    public func wait<Element>(_ held: MutexGuard<Element>)
+        -> RustResult<MutexGuard<Element>, PoisonError<MutexGuard<Element>>>
     {
         waiting(held) { monitor.wait() }
         return held.owner.isPoisoned ? .err(PoisonError(held)) : .ok(held)
     }
 
     /// `Condvar::wait_while`, of a value its condition is handed a `MutRef` of.
-    public func waitWhile<T>(_ held: MutexGuard<T>, _ condition: (MutRef<T>) -> Swift.Bool)-> RustResult<MutexGuard<T>, PoisonError<MutexGuard<T>>>
+    public func waitWhile<Element>(_ held: MutexGuard<Element>, _ condition: (MutRef<Element>) -> Swift.Bool)-> RustResult<MutexGuard<Element>, PoisonError<MutexGuard<Element>>>
     {
-        waitWhileJudged(held) { (current: MutexGuard<T>) in condition(current.place) }
+        waitWhileJudged(held) { (current: MutexGuard<Element>) in condition(current.place) }
     }
 
     /// `Condvar::wait_while`, of an object of the runtime's, which a `&mut` of is.
-    public func waitWhileObject<T>(_ held: MutexGuard<T>, _ condition: (T) -> Swift.Bool)-> RustResult<MutexGuard<T>, PoisonError<MutexGuard<T>>>
+    public func waitWhileObject<Element>(_ held: MutexGuard<Element>, _ condition: (Element) -> Swift.Bool)-> RustResult<MutexGuard<Element>, PoisonError<MutexGuard<Element>>>
     {
-        waitWhileJudged(held) { (current: MutexGuard<T>) in condition(current.value) }
+        waitWhileJudged(held) { (current: MutexGuard<Element>) in condition(current.value) }
     }
 
-    func waitWhileJudged<T>(_ held: MutexGuard<T>, _ judge: (MutexGuard<T>) -> Swift.Bool)-> RustResult<MutexGuard<T>, PoisonError<MutexGuard<T>>>
+    func waitWhileJudged<Element>(_ held: MutexGuard<Element>, _ judge: (MutexGuard<Element>) -> Swift.Bool)-> RustResult<MutexGuard<Element>, PoisonError<MutexGuard<Element>>>
     {
         var current = held
         while Condvar.dropping(current, { () in judge(current) }) {
@@ -93,8 +93,8 @@ public final class Condvar: @unchecked Sendable {
     }
 
     /// `Condvar::wait_timeout`: the guard, and whether the wait ended for the time it took.
-    public func waitTimeout<T>(_ held: MutexGuard<T>, _ duration: RustDuration)
-        -> RustResult<(MutexGuard<T>, WaitTimeoutResult), PoisonError<(MutexGuard<T>, WaitTimeoutResult)>>
+    public func waitTimeout<Element>(_ held: MutexGuard<Element>, _ duration: RustDuration)
+        -> RustResult<(MutexGuard<Element>, WaitTimeoutResult), PoisonError<(MutexGuard<Element>, WaitTimeoutResult)>>
     {
         let woken = waiting(held) { monitor.wait(for: duration) }
         let result = WaitTimeoutResult(timedOut: !woken)
@@ -102,8 +102,8 @@ public final class Condvar: @unchecked Sendable {
     }
 
     /// `Condvar::wait_timeout_ms`: whether the wait ended before its time.
-    public func waitTimeoutMs<T>(_ held: MutexGuard<T>, _ millis: Swift.UInt32)
-        -> RustResult<(MutexGuard<T>, Swift.Bool), PoisonError<(MutexGuard<T>, Swift.Bool)>>
+    public func waitTimeoutMs<Element>(_ held: MutexGuard<Element>, _ millis: Swift.UInt32)
+        -> RustResult<(MutexGuard<Element>, Swift.Bool), PoisonError<(MutexGuard<Element>, Swift.Bool)>>
     {
         switch waitTimeout(held, RustDuration.fromMillis(Swift.UInt64(millis))) {
         case .ok(let (woken, result)): return .ok((woken, !result.timedOut()))
@@ -114,33 +114,33 @@ public final class Condvar: @unchecked Sendable {
     }
 
     /// `Condvar::wait_timeout_while`, of a value its condition is handed a `MutRef` of.
-    public func waitTimeoutWhile<T>(
-        _ held: MutexGuard<T>, _ duration: RustDuration, _ condition: (MutRef<T>) -> Swift.Bool
+    public func waitTimeoutWhile<Element>(
+        _ held: MutexGuard<Element>, _ duration: RustDuration, _ condition: (MutRef<Element>) -> Swift.Bool
     )
-        -> RustResult<(MutexGuard<T>, WaitTimeoutResult), PoisonError<(MutexGuard<T>, WaitTimeoutResult)>>
+        -> RustResult<(MutexGuard<Element>, WaitTimeoutResult), PoisonError<(MutexGuard<Element>, WaitTimeoutResult)>>
     {
-        waitTimeoutWhileJudged(held, duration) { (current: MutexGuard<T>) in
+        waitTimeoutWhileJudged(held, duration) { (current: MutexGuard<Element>) in
             condition(current.place)
         }
     }
 
     /// `Condvar::wait_timeout_while`, of an object of the runtime's, which a `&mut` of is.
-    public func waitTimeoutWhileObject<T>(
-        _ held: MutexGuard<T>, _ duration: RustDuration, _ condition: (T) -> Swift.Bool
+    public func waitTimeoutWhileObject<Element>(
+        _ held: MutexGuard<Element>, _ duration: RustDuration, _ condition: (Element) -> Swift.Bool
     )
-        -> RustResult<(MutexGuard<T>, WaitTimeoutResult), PoisonError<(MutexGuard<T>, WaitTimeoutResult)>>
+        -> RustResult<(MutexGuard<Element>, WaitTimeoutResult), PoisonError<(MutexGuard<Element>, WaitTimeoutResult)>>
     {
-        waitTimeoutWhileJudged(held, duration) { (current: MutexGuard<T>) in
+        waitTimeoutWhileJudged(held, duration) { (current: MutexGuard<Element>) in
             condition(current.value)
         }
     }
 
     /// Rust's loop: the condition asked first, then a wait for what is left of `duration` since
     /// the loop began, until the condition fails or no time is left.
-    func waitTimeoutWhileJudged<T>(
-        _ held: MutexGuard<T>, _ duration: RustDuration, _ judge: (MutexGuard<T>) -> Swift.Bool
+    func waitTimeoutWhileJudged<Element>(
+        _ held: MutexGuard<Element>, _ duration: RustDuration, _ judge: (MutexGuard<Element>) -> Swift.Bool
     )
-        -> RustResult<(MutexGuard<T>, WaitTimeoutResult), PoisonError<(MutexGuard<T>, WaitTimeoutResult)>>
+        -> RustResult<(MutexGuard<Element>, WaitTimeoutResult), PoisonError<(MutexGuard<Element>, WaitTimeoutResult)>>
     {
         let start = Condvar.dropping(held, { () in Instant.now() })
         var current = held

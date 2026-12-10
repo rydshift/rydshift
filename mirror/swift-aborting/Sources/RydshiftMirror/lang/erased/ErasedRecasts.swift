@@ -46,14 +46,14 @@ where Erased.Bound0.Item == Impl.Item {
     public static func rfold<Accumulated>(
         _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Impl.Item, Accumulated>
     ) -> Accumulated {
-        Erased.rfold(iterator as! Erased.Value, initial, folder)
+        Erased.rfold(castOrAbort(iterator, Erased.Value.self, "Erased.Value"), initial, folder)
     }
 
     public static func rfold<Accumulated>(
         _ iterator: Value, _ initial: Accumulated, _ folder: Owning<Accumulated, Impl.Item, Accumulated>,
         at location: Location
     ) -> Accumulated {
-        Erased.rfold(iterator as! Erased.Value, initial, folder, at: location)
+        Erased.rfold(castOrAbort(iterator, Erased.Value.self, "Erased.Value"), initial, folder, at: location)
     }
 
     public static func tryRfold<Accumulated, Stop>(
@@ -80,15 +80,15 @@ public enum RecastExactSize<Erased: ExactSizeIteratorWitness, Impl: IteratorWitn
     public static func owns(_ method: OwnedProvided) -> Swift.Bool { Erased.owns(method) }
 
     public static func isEmpty(_ param0: Value, _ caller: Location) -> Swift.Bool {
-        Erased.isEmpty(param0 as! Erased.Value, caller)
+        Erased.isEmpty(castOrAbort(param0, Erased.Value.self, "Erased.Value"), caller)
     }
 
     public static func len(_ iterator: Value) -> Swift.UInt {
-        Erased.len(iterator as! Erased.Value)
+        Erased.len(castOrAbort(iterator, Erased.Value.self, "Erased.Value"))
     }
 
     public static func len(_ iterator: Value, at location: Location) -> Swift.UInt {
-        Erased.len(iterator as! Erased.Value, at: location)
+        Erased.len(castOrAbort(iterator, Erased.Value.self, "Erased.Value"), at: location)
     }
 }
 
@@ -97,18 +97,18 @@ public enum RecastClone<Erased: CloneWitness, Target>: CloneWitness {
     public typealias Value = Target
 
     public static func clone(_ value: Target, at location: Location) -> Target {
-        Erased.clone(value as! Erased.Value, at: location) as! Target
+        castOrAbort(Erased.clone(castOrAbort(value, Erased.Value.self, "Erased.Value"), at: location), Target.self, "Target")
     }
 
     /// The erased witness's `clone_from`, the target written back however it ends.
     public static func cloneFrom(_ value: inout Target, _ source: Target, at location: Location) {
-        var held = value as! Erased.Value
-        defer { value = held as! Target }
-        Erased.cloneFrom(&held, source as! Erased.Value, at: location)
+        var held = castOrAbort(value, Erased.Value.self, "Erased.Value")
+        defer { value = castOrAbort(held, Target.self, "Target")}
+        Erased.cloneFrom(&held, castOrAbort(source, Erased.Value.self, "Erased.Value"), at: location)
     }
 
     public static func cloneFrom(_ value: MutRef<Target>, _ source: Target, at location: Location) {
-        Erased.cloneFrom(value.recast(Erased.Value.self), source as! Erased.Value, at: location)
+        Erased.cloneFrom(value.recast(Erased.Value.self), castOrAbort(source, Erased.Value.self, "Erased.Value"), at: location)
     }
 }
 
@@ -170,7 +170,7 @@ where Impl.Value == Handed.Value {
         _ folder: (Accumulated, Impl.Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
         Handed.tryRfold(iterator, initial) { (accumulated: Accumulated, item: Handed.Bound0.Item) in
-            folder(accumulated, item as! Impl.Item)
+            folder(accumulated, castOrAbort(item, Impl.Item.self, "Impl.Item"))
         }
     }
 
@@ -181,12 +181,12 @@ where Impl.Value == Handed.Value {
         Handed.tryRfold(
             iterator, initial,
             { (accumulated: Accumulated, item: Handed.Bound0.Item) in
-                folder(accumulated, item as! Impl.Item)
+                folder(accumulated, castOrAbort(item, Impl.Item.self, "Impl.Item"))
             }, at: location)
     }
 
     static func recastItem(_ item: Handed.Bound0.Item) -> Impl.Item {
-        item as! Impl.Item
+        castOrAbort(item, Impl.Item.self, "Impl.Item")
     }
 }
 
@@ -196,7 +196,7 @@ func recastPredicate<Item, Held>(
 ) -> Owning<Held, Location, Location, Swift.Bool> {
     predicate.adapted { (owning: Owning<Item, Location, Location, Swift.Bool>) in
         { (item: Held, first: Location, second: Location) -> Swift.Bool in
-            owning.call(item as! Item, first, second)
+            owning.call(castOrAbort(item, Item.self, "Item"), first, second)
         }
     }
 }
@@ -207,7 +207,7 @@ func recastFolder<Accumulated, Item, Held>(
 ) -> Owning<Accumulated, Held, Accumulated> {
     folder.adapted { (owning: Owning<Accumulated, Item, Accumulated>) in
         { (accumulated: Accumulated, item: Held) -> Accumulated in
-            owning.call(accumulated, item as! Item)
+            owning.call(accumulated, castOrAbort(item, Item.self, "Item"))
         }
     }
 }

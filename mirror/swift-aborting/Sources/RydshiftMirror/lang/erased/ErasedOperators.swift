@@ -21,11 +21,11 @@ extension ErasedAdd {
 func erasedAdd<Witness: AddWitness, Value, Rhs, Output>(
     _ witness: Witness.Type, _ value: Value, _ rhs: Rhs, _ location: Location
 ) -> Output {
-    Witness.add(value as! Witness.Value, rhs as! Witness.Rhs, at: location) as! Output
+    castOrAbort(Witness.add(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location), Output.self, "Output")
 }
 
 func erasedAddDrop<Witness: AddWitness, Output>(_ witness: Witness.Type, _ output: Output) {
-    Witness._dropOutput(output as! Witness.Output)
+    Witness._dropOutput(castOrAbort(output, Witness.Output.self, "Witness.Output"))
 }
 
 /// `Sub<Rhs>` of such a value.
@@ -46,11 +46,11 @@ extension ErasedSub {
 func erasedSub<Witness: SubWitness, Value, Rhs, Output>(
     _ witness: Witness.Type, _ value: Value, _ rhs: Rhs, _ location: Location
 ) -> Output {
-    Witness.sub(value as! Witness.Value, rhs as! Witness.Rhs, at: location) as! Output
+    castOrAbort(Witness.sub(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location), Output.self, "Output")
 }
 
 func erasedSubDrop<Witness: SubWitness, Output>(_ witness: Witness.Type, _ output: Output) {
-    Witness._dropOutput(output as! Witness.Output)
+    Witness._dropOutput(castOrAbort(output, Witness.Output.self, "Witness.Output"))
 }
 
 /// `Mul<Rhs>` of such a value.
@@ -71,11 +71,11 @@ extension ErasedMul {
 func erasedMul<Witness: MulWitness, Value, Rhs, Output>(
     _ witness: Witness.Type, _ value: Value, _ rhs: Rhs, _ location: Location
 ) -> Output {
-    Witness.mul(value as! Witness.Value, rhs as! Witness.Rhs, at: location) as! Output
+    castOrAbort(Witness.mul(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location), Output.self, "Output")
 }
 
 func erasedMulDrop<Witness: MulWitness, Output>(_ witness: Witness.Type, _ output: Output) {
-    Witness._dropOutput(output as! Witness.Output)
+    Witness._dropOutput(castOrAbort(output, Witness.Output.self, "Witness.Output"))
 }
 
 /// `Div<Rhs>` of such a value.
@@ -96,11 +96,11 @@ extension ErasedDiv {
 func erasedDiv<Witness: DivWitness, Value, Rhs, Output>(
     _ witness: Witness.Type, _ value: Value, _ rhs: Rhs, _ location: Location
 ) -> Output {
-    Witness.div(value as! Witness.Value, rhs as! Witness.Rhs, at: location) as! Output
+    castOrAbort(Witness.div(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location), Output.self, "Output")
 }
 
 func erasedDivDrop<Witness: DivWitness, Output>(_ witness: Witness.Type, _ output: Output) {
-    Witness._dropOutput(output as! Witness.Output)
+    Witness._dropOutput(castOrAbort(output, Witness.Output.self, "Witness.Output"))
 }
 
 /// `Rem<Rhs>` of such a value.
@@ -121,11 +121,11 @@ extension ErasedRem {
 func erasedRem<Witness: RemWitness, Value, Rhs, Output>(
     _ witness: Witness.Type, _ value: Value, _ rhs: Rhs, _ location: Location
 ) -> Output {
-    Witness.rem(value as! Witness.Value, rhs as! Witness.Rhs, at: location) as! Output
+    castOrAbort(Witness.rem(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location), Output.self, "Output")
 }
 
 func erasedRemDrop<Witness: RemWitness, Output>(_ witness: Witness.Type, _ output: Output) {
-    Witness._dropOutput(output as! Witness.Output)
+    Witness._dropOutput(castOrAbort(output, Witness.Output.self, "Witness.Output"))
 }
 
 /// `BitAnd<Rhs>` of such a value.
@@ -146,11 +146,11 @@ extension ErasedBitAnd {
 func erasedBitAnd<Witness: BitAndWitness, Value, Rhs, Output>(
     _ witness: Witness.Type, _ value: Value, _ rhs: Rhs
 ) -> Output {
-    Witness.bitand(value as! Witness.Value, rhs as! Witness.Rhs) as! Output
+    castOrAbort(Witness.bitand(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs")), Output.self, "Output")
 }
 
 func erasedBitAndDrop<Witness: BitAndWitness, Output>(_ witness: Witness.Type, _ output: Output) {
-    Witness._dropOutput(output as! Witness.Output)
+    Witness._dropOutput(castOrAbort(output, Witness.Output.self, "Witness.Output"))
 }
 
 /// `BitOr<Rhs>` of such a value.
@@ -171,11 +171,11 @@ extension ErasedBitOr {
 func erasedBitOr<Witness: BitOrWitness, Value, Rhs, Output>(
     _ witness: Witness.Type, _ value: Value, _ rhs: Rhs
 ) -> Output {
-    Witness.bitor(value as! Witness.Value, rhs as! Witness.Rhs) as! Output
+    castOrAbort(Witness.bitor(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs")), Output.self, "Output")
 }
 
 func erasedBitOrDrop<Witness: BitOrWitness, Output>(_ witness: Witness.Type, _ output: Output) {
-    Witness._dropOutput(output as! Witness.Output)
+    Witness._dropOutput(castOrAbort(output, Witness.Output.self, "Witness.Output"))
 }
 
 /// `BitXor<Rhs>` of such a value.
@@ -196,11 +196,11 @@ extension ErasedBitXor {
 func erasedBitXor<Witness: BitXorWitness, Value, Rhs, Output>(
     _ witness: Witness.Type, _ value: Value, _ rhs: Rhs
 ) -> Output {
-    Witness.bitxor(value as! Witness.Value, rhs as! Witness.Rhs) as! Output
+    castOrAbort(Witness.bitxor(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs")), Output.self, "Output")
 }
 
 func erasedBitXorDrop<Witness: BitXorWitness, Output>(_ witness: Witness.Type, _ output: Output) {
-    Witness._dropOutput(output as! Witness.Output)
+    Witness._dropOutput(castOrAbort(output, Witness.Output.self, "Witness.Output"))
 }
 
 /// `Shl<Rhs>` of such a value.
@@ -221,11 +221,11 @@ extension ErasedShl {
 func erasedShl<Witness: ShlWitness, Value, Rhs, Output>(
     _ witness: Witness.Type, _ value: Value, _ rhs: Rhs, _ location: Location
 ) -> Output {
-    Witness.shl(value as! Witness.Value, rhs as! Witness.Rhs, at: location) as! Output
+    castOrAbort(Witness.shl(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location), Output.self, "Output")
 }
 
 func erasedShlDrop<Witness: ShlWitness, Output>(_ witness: Witness.Type, _ output: Output) {
-    Witness._dropOutput(output as! Witness.Output)
+    Witness._dropOutput(castOrAbort(output, Witness.Output.self, "Witness.Output"))
 }
 
 /// `Shr<Rhs>` of such a value.
@@ -246,11 +246,11 @@ extension ErasedShr {
 func erasedShr<Witness: ShrWitness, Value, Rhs, Output>(
     _ witness: Witness.Type, _ value: Value, _ rhs: Rhs, _ location: Location
 ) -> Output {
-    Witness.shr(value as! Witness.Value, rhs as! Witness.Rhs, at: location) as! Output
+    castOrAbort(Witness.shr(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(rhs, Witness.Rhs.self, "Witness.Rhs"), at: location), Output.self, "Output")
 }
 
 func erasedShrDrop<Witness: ShrWitness, Output>(_ witness: Witness.Type, _ output: Output) {
-    Witness._dropOutput(output as! Witness.Output)
+    Witness._dropOutput(castOrAbort(output, Witness.Output.self, "Witness.Output"))
 }
 
 /// `Neg` of such a value.
@@ -271,11 +271,11 @@ extension ErasedNeg {
 func erasedNeg<Witness: NegWitness, Value, Output>(
     _ witness: Witness.Type, _ value: Value, _ location: Location
 ) -> Output {
-    Witness.neg(value as! Witness.Value, at: location) as! Output
+    castOrAbort(Witness.neg(castOrAbort(value, Witness.Value.self, "Witness.Value"), at: location), Output.self, "Output")
 }
 
 func erasedNegDrop<Witness: NegWitness, Output>(_ witness: Witness.Type, _ output: Output) {
-    Witness._dropOutput(output as! Witness.Output)
+    Witness._dropOutput(castOrAbort(output, Witness.Output.self, "Witness.Output"))
 }
 
 /// `Not` of such a value.
@@ -296,9 +296,9 @@ extension ErasedNot {
 func erasedNot<Witness: NotWitness, Value, Output>(
     _ witness: Witness.Type, _ value: Value
 ) -> Output {
-    Witness.not(value as! Witness.Value) as! Output
+    castOrAbort(Witness.not(castOrAbort(value, Witness.Value.self, "Witness.Value")), Output.self, "Output")
 }
 
 func erasedNotDrop<Witness: NotWitness, Output>(_ witness: Witness.Type, _ output: Output) {
-    Witness._dropOutput(output as! Witness.Output)
+    Witness._dropOutput(castOrAbort(output, Witness.Output.self, "Witness.Output"))
 }

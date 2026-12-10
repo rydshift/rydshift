@@ -11,29 +11,29 @@ extension HashMap {
     /// runtime's the view's caller puts in it and changes after is a view of this one's too. The
     /// view hashes and compares each key made back, so the keys' impls run as this map's would.
     public func placed<OtherKey, Other>(
-        _ keyToward: @escaping (K) -> OtherKey, _ keyBack: @escaping (OtherKey) -> K,
-        _ toward: @escaping (V) -> Other, _ back: @escaping (Other) -> V
-    ) -> HashMap<OtherKey, Other, S> {
-        if let source = placing?.source as? HashMap<OtherKey, Other, S> { return source }
-        let writing = Placing(source: self) { [self] (changed: HashMap<OtherKey, Other, S>) in
+        _ keyToward: @escaping (MapKey) -> OtherKey, _ keyBack: @escaping (OtherKey) -> MapKey,
+        _ toward: @escaping (Payload) -> Other, _ back: @escaping (Other) -> Payload
+    ) -> HashMap<OtherKey, Other, Hasher> {
+        if let source = placing?.source as? HashMap<OtherKey, Other, Hasher> { return source }
+        let writing = Placing(source: self) { [self] (changed: HashMap<OtherKey, Other, Hasher>) in
             state = changed.state
             if changed.rehashed {
                 changed.rehashed = false
                 let hashing = changed.hashOf
                 let comparing = changed.keyEq
-                hashOf = { (key: K) throws(Panic) -> UInt64 in try hashing(keyToward(key)) }
-                keyEq = { (key: K, other: K, location: Location) throws(Panic) -> Swift.Bool in
+                hashOf = { (key: MapKey) throws(Panic) -> UInt64 in try hashing(keyToward(key)) }
+                keyEq = { (key: MapKey, other: MapKey, location: Location) throws(Panic) -> Swift.Bool in
                     try comparing(keyToward(key), keyToward(other), location)
                 }
             }
-            table.takeBack(changed.table) { (entry: (key: OtherKey, value: Other)) -> (key: K, value: V) in
+            table.takeBack(changed.table) { (entry: (key: OtherKey, value: Other)) -> (key: MapKey, value: Payload) in
                 (key: keyBack(entry.key), value: back(entry.value))
             }
             wrote()
         }
-        let made = HashMap<OtherKey, Other, S>(
+        let made = HashMap<OtherKey, Other, Hasher>(
             state, viewHash(keyBack), viewEq(keyBack),
-            table.mapped { (entry: (key: K, value: V)) -> (key: OtherKey, value: Other) in
+            table.mapped { (entry: (key: MapKey, value: Payload)) -> (key: OtherKey, value: Other) in
                 (key: keyToward(entry.key), value: toward(entry.value))
             },
             placing: writing)
@@ -42,7 +42,7 @@ extension HashMap {
             made.state = state
             made.hashOf = viewHash(keyBack)
             made.keyEq = viewEq(keyBack)
-            made.table.takeBack(table) { (entry: (key: K, value: V)) -> (key: OtherKey, value: Other) in
+            made.table.takeBack(table) { (entry: (key: MapKey, value: Payload)) -> (key: OtherKey, value: Other) in
                 (key: keyToward(entry.key), value: toward(entry.value))
             }
             made.viewers?.refresh()
@@ -52,13 +52,13 @@ extension HashMap {
     }
 
     /// How a view whose keys `keyBack` makes this map's hashes a key: as this map does now.
-    func viewHash<OtherKey>(_ keyBack: @escaping (OtherKey) -> K) -> (OtherKey) throws(Panic) -> UInt64 {
+    func viewHash<OtherKey>(_ keyBack: @escaping (OtherKey) -> MapKey) -> (OtherKey) throws(Panic) -> UInt64 {
         { [unowned self] (key: OtherKey) throws(Panic) -> UInt64 in try hashOf(keyBack(key)) }
     }
 
     /// How a view whose keys `keyBack` makes this map's compares two keys: as this map does now.
     func viewEq<OtherKey>(
-        _ keyBack: @escaping (OtherKey) -> K
+        _ keyBack: @escaping (OtherKey) -> MapKey
     ) -> (OtherKey, OtherKey, Location) throws(Panic) -> Swift.Bool {
         { [unowned self] (key: OtherKey, other: OtherKey, location: Location) throws(Panic) -> Swift.Bool in
             try keyEq(keyBack(key), keyBack(other), location)
@@ -66,13 +66,13 @@ extension HashMap {
     }
 
     /// `placed` of a map whose keys both sides hold alike.
-    public func placed<Other>(_ toward: @escaping (V) -> Other, _ back: @escaping (Other) -> V) -> HashMap<K, Other, S> {
-        placed({ (key: K) in key }, { (key: K) in key }, toward, back)
+    public func placed<Other>(_ toward: @escaping (Payload) -> Other, _ back: @escaping (Other) -> Payload) -> HashMap<MapKey, Other, Hasher> {
+        placed({ (key: MapKey) in key }, { (key: MapKey) in key }, toward, back)
     }
 
     /// `mem::replace` of the map a `&mut` is, and an assignment through one: it holds `other`'s
     /// entries and state, and what it held is a map of its own.
-    public func replace(with other: HashMap<K, V, S>) -> HashMap<K, V, S> {
+    public func replace(with other: HashMap<MapKey, Payload, Hasher>) -> HashMap<MapKey, Payload, Hasher> {
         defer { wrote() }
         let old = HashMap(state, hashOf, keyEq, table)
         state = other.state
@@ -84,7 +84,7 @@ extension HashMap {
     }
 
     /// `mem::swap` of two maps.
-    public func swap(with other: HashMap<K, V, S>) {
+    public func swap(with other: HashMap<MapKey, Payload, Hasher>) {
         if self === other { return }
         let held = replace(with: other)
         _ = other.replace(with: held)
@@ -117,7 +117,7 @@ extension HashMap {
 extension HashSet {
     /// The set as the other side of a call holds it, where both reach it as one place: a set of a
     /// view of this one's map (`HashMap.placed`), each of whose changes is made this set's too.
-    public func placed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> HashSet<Other, S> {
-        HashSet<Other, S>(map.placed(toward, back, { () in () }, { () in () }))
+    public func placed<Other>(_ toward: @escaping (Held) -> Other, _ back: @escaping (Other) -> Held) -> HashSet<Other, Hasher> {
+        HashSet<Other, Hasher>(map.placed(toward, back, { () in () }, { () in () }))
     }
 }

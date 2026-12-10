@@ -36,11 +36,11 @@ private enum IntListDefault: DefaultWitness {
 
 private enum IntListExtend: ExtendWitness {
     typealias Value = [Int32]
-    typealias A = Int32
+    typealias Item = Int32
 
-    static func extend<I, Witness: IntoIteratorWitness>(
-        _ value: MutRef<[Int32]>, _ iterable: I, _ witness: Witness.Type, at location: Location
-    ) throws(Panic) where Witness.Value == I, Witness.Item == Int32 {
+    static func extend<Iterable, Witness: IntoIteratorWitness>(
+        _ value: MutRef<[Int32]>, _ iterable: Iterable, _ witness: Witness.Type, at location: Location
+    ) throws(Panic) where Witness.Value == Iterable, Witness.Item == Int32 {
         let items = try madeIterator(iterable, witness)
         while let item = try items.next() { value.value.append(item) }
     }
@@ -52,11 +52,11 @@ private enum CharListDefault: DefaultWitness {
 
 private enum CharListExtend: ExtendWitness {
     typealias Value = [Unicode.Scalar]
-    typealias A = Unicode.Scalar
+    typealias Item = Unicode.Scalar
 
-    static func extend<I, Witness: IntoIteratorWitness>(
-        _ value: MutRef<[Unicode.Scalar]>, _ iterable: I, _ witness: Witness.Type, at location: Location
-    ) throws(Panic) where Witness.Value == I, Witness.Item == Unicode.Scalar {
+    static func extend<Iterable, Witness: IntoIteratorWitness>(
+        _ value: MutRef<[Unicode.Scalar]>, _ iterable: Iterable, _ witness: Witness.Type, at location: Location
+    ) throws(Panic) where Witness.Value == Iterable, Witness.Item == Unicode.Scalar {
         let items = try madeIterator(iterable, witness)
         while let item = try items.next() { value.value.append(item) }
     }

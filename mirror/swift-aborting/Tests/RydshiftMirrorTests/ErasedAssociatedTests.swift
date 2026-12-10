@@ -228,9 +228,9 @@ private var long: Any { Span(start: 5, length: 1) }
 
 @Test func anErasedHashWritesWhatTheImplsWrites() throws {
     var erased = DefaultHasher()
-    ErasedSpanHash.hash(short, MutRef(get: { erased }, set: { erased = $0 }), DefaultHasher.Hasher.self)
+    ErasedSpanHash.hash(short, MutRef(get: { erased }, set: { value in erased = value }), DefaultHasher.Hasher.self)
     var direct = DefaultHasher()
-    SpanHash.hash(Span(start: 2, length: 0), MutRef(get: { direct }, set: { direct = $0 }), DefaultHasher.Hasher.self)
+    SpanHash.hash(Span(start: 2, length: 0), MutRef(get: { direct }, set: { value in direct = value }), DefaultHasher.Hasher.self)
     #expect(DefaultHasher.Hasher.finish(erased) == DefaultHasher.Hasher.finish(direct))
 }
 

@@ -1,40 +1,40 @@
 /// `cmp::max_by`, `min_by`, `max_by_key` and `min_by_key`: which of two values a comparison or
 /// a key chooses, as Rust's choose, the second's key made first.
 public enum Cmp {
-    public static func maxBy<T>(_ first: T, _ second: T, _ compare: (T, T) throws(Panic) -> Ordering)
-        throws(Panic) -> T
+    public static func maxBy<Element>(_ first: Element, _ second: Element, _ compare: (Element, Element) throws(Panic) -> Ordering)
+        throws(Panic) -> Element
     {
         try compare(first, second) == .Greater ? first : second
     }
 
-    public static func minBy<T>(_ first: T, _ second: T, _ compare: (T, T) throws(Panic) -> Ordering)
-        throws(Panic) -> T
+    public static func minBy<Element>(_ first: Element, _ second: Element, _ compare: (Element, Element) throws(Panic) -> Ordering)
+        throws(Panic) -> Element
     {
         try compare(first, second) != .Greater ? first : second
     }
 
     /// `if f(&v2) < f(&v1) { v1 } else { v2 }`, `<` the keys' `PartialOrd::lt`.
-    public static func maxByKey<T, K, Ordered: PartialOrdWitness>(
-        _ first: T, _ second: T, _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type
-    ) throws(Panic) -> T where Ordered.Value == K, Ordered.Other == K {
+    public static func maxByKey<Element, Key, Ordered: PartialOrdWitness>(
+        _ first: Element, _ second: Element, _ key: @escaping (Element) throws(Panic) -> Key, _ ordering: Ordered.Type
+    ) throws(Panic) -> Element where Ordered.Value == Key, Ordered.Other == Key {
         try maxByKey(first, second, key, ordering, nil, nil)
     }
 
-    public static func maxByKey<T, K, Ordered: PartialOrdWitness>(
-        _ first: T, _ second: T, _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
-        _ dropValue: @escaping (T) throws(Panic) -> Void
-    ) throws(Panic) -> T where Ordered.Value == K, Ordered.Other == K {
+    public static func maxByKey<Element, Key, Ordered: PartialOrdWitness>(
+        _ first: Element, _ second: Element, _ key: @escaping (Element) throws(Panic) -> Key, _ ordering: Ordered.Type,
+        _ dropValue: @escaping (Element) throws(Panic) -> Void
+    ) throws(Panic) -> Element where Ordered.Value == Key, Ordered.Other == Key {
         try maxByKey(first, second, key, ordering, nil, dropValue)
     }
 
-    public static func maxByKey<T, K, Ordered: PartialOrdWitness>(
-        _ first: T, _ second: T, _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
-        _ dropKey: ((K) throws(Panic) -> Void)?,
-        _ dropValue: ((T) throws(Panic) -> Void)?,
+    public static func maxByKey<Element, Key, Ordered: PartialOrdWitness>(
+        _ first: Element, _ second: Element, _ key: @escaping (Element) throws(Panic) -> Key, _ ordering: Ordered.Type,
+        _ dropKey: ((Key) throws(Panic) -> Void)?,
+        _ dropValue: ((Element) throws(Panic) -> Void)?,
         _ dropClosure: (() throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> T where Ordered.Value == K, Ordered.Other == K {
+    ) throws(Panic) -> Element where Ordered.Value == Key, Ordered.Other == Key {
         let chooses = { () throws(Panic) in
-            try compareKeys(first, second, key, dropKey) { (later: K, earlier: K) throws(Panic) in
+            try compareKeys(first, second, key, dropKey) { (later: Key, earlier: Key) throws(Panic) in
                 try Ordered.lt(later, earlier, at: StdLocations.current.library.maxByKeyCompare)
             }
         }
@@ -45,27 +45,27 @@ public enum Cmp {
     }
 
     /// `if f(&v2) < f(&v1) { v2 } else { v1 }`.
-    public static func minByKey<T, K, Ordered: PartialOrdWitness>(
-        _ first: T, _ second: T, _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type
-    ) throws(Panic) -> T where Ordered.Value == K, Ordered.Other == K {
+    public static func minByKey<Element, Key, Ordered: PartialOrdWitness>(
+        _ first: Element, _ second: Element, _ key: @escaping (Element) throws(Panic) -> Key, _ ordering: Ordered.Type
+    ) throws(Panic) -> Element where Ordered.Value == Key, Ordered.Other == Key {
         try minByKey(first, second, key, ordering, nil, nil)
     }
 
-    public static func minByKey<T, K, Ordered: PartialOrdWitness>(
-        _ first: T, _ second: T, _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
-        _ dropValue: @escaping (T) throws(Panic) -> Void
-    ) throws(Panic) -> T where Ordered.Value == K, Ordered.Other == K {
+    public static func minByKey<Element, Key, Ordered: PartialOrdWitness>(
+        _ first: Element, _ second: Element, _ key: @escaping (Element) throws(Panic) -> Key, _ ordering: Ordered.Type,
+        _ dropValue: @escaping (Element) throws(Panic) -> Void
+    ) throws(Panic) -> Element where Ordered.Value == Key, Ordered.Other == Key {
         try minByKey(first, second, key, ordering, nil, dropValue)
     }
 
-    public static func minByKey<T, K, Ordered: PartialOrdWitness>(
-        _ first: T, _ second: T, _ key: @escaping (T) throws(Panic) -> K, _ ordering: Ordered.Type,
-        _ dropKey: ((K) throws(Panic) -> Void)?,
-        _ dropValue: ((T) throws(Panic) -> Void)?,
+    public static func minByKey<Element, Key, Ordered: PartialOrdWitness>(
+        _ first: Element, _ second: Element, _ key: @escaping (Element) throws(Panic) -> Key, _ ordering: Ordered.Type,
+        _ dropKey: ((Key) throws(Panic) -> Void)?,
+        _ dropValue: ((Element) throws(Panic) -> Void)?,
         _ dropClosure: (() throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> T where Ordered.Value == K, Ordered.Other == K {
+    ) throws(Panic) -> Element where Ordered.Value == Key, Ordered.Other == Key {
         let chooses = { () throws(Panic) in
-            try compareKeys(first, second, key, dropKey) { (later: K, earlier: K) throws(Panic) in
+            try compareKeys(first, second, key, dropKey) { (later: Key, earlier: Key) throws(Panic) in
                 !(try Ordered.lt(later, earlier, at: StdLocations.current.library.minByKeyCompare))
             }
         }
@@ -77,13 +77,13 @@ public enum Cmp {
 
     /// Makes the second key, then the first, and drops them in reverse construction order after
     /// comparison or while a panic unwinds.
-    static func compareKeys<T, K>(
-        _ first: T, _ second: T, _ key: (T) throws(Panic) -> K,
-        _ dropKey: ((K) throws(Panic) -> Void)?,
-        _ compare: (K, K) throws(Panic) -> Swift.Bool
+    static func compareKeys<Element, Key>(
+        _ first: Element, _ second: Element, _ key: (Element) throws(Panic) -> Key,
+        _ dropKey: ((Key) throws(Panic) -> Void)?,
+        _ compare: (Key, Key) throws(Panic) -> Swift.Bool
     ) throws(Panic) -> Swift.Bool {
         let later = try key(second)
-        let earlier: K
+        let earlier: Key
         do throws(Panic) {
             earlier = try key(first)
         } catch let panic {
@@ -113,11 +113,11 @@ public enum Cmp {
 /// parameters in reverse.
 extension Cmp {
     /// `chosen` asked which of `first` and `second` to give, the other dropped.
-    static func chosen<T>(
-        _ first: T, _ second: T, _ dropValue: (T) throws(Panic) -> Void,
+    static func chosen<Element>(
+        _ first: Element, _ second: Element, _ dropValue: (Element) throws(Panic) -> Void,
         _ dropClosure: (() throws(Panic) -> Void)? = nil,
         _ chooses: () throws(Panic) -> Swift.Bool
-    ) throws(Panic) -> T {
+    ) throws(Panic) -> Element {
         let firstChosen: Swift.Bool
         do {
             firstChosen = try chooses()
@@ -134,18 +134,18 @@ extension Cmp {
         return firstChosen ? first : second
     }
 
-    public static func maxBy<T>(
-        _ first: T, _ second: T, _ compare: (T, T) throws(Panic) -> Ordering,
-        _ dropValue: (T) throws(Panic) -> Void
-    ) throws(Panic) -> T {
+    public static func maxBy<Element>(
+        _ first: Element, _ second: Element, _ compare: (Element, Element) throws(Panic) -> Ordering,
+        _ dropValue: (Element) throws(Panic) -> Void
+    ) throws(Panic) -> Element {
         try chosen(first, second, dropValue) { () throws(Panic) in try compare(first, second) == .Greater }
     }
 
-    public static func maxBy<T>(
-        _ first: T, _ second: T, _ compare: (T, T) throws(Panic) -> Ordering,
-        _ dropValue: ((T) throws(Panic) -> Void)?,
+    public static func maxBy<Element>(
+        _ first: Element, _ second: Element, _ compare: (Element, Element) throws(Panic) -> Ordering,
+        _ dropValue: ((Element) throws(Panic) -> Void)?,
         _ dropClosure: @escaping () throws(Panic) -> Void
-    ) throws(Panic) -> T {
+    ) throws(Panic) -> Element {
         if let dropValue {
             return try chosen(first, second, dropValue, dropClosure) {
                 () throws(Panic) in try compare(first, second) == .Greater
@@ -156,18 +156,18 @@ extension Cmp {
         return firstChosen ? first : second
     }
 
-    public static func minBy<T>(
-        _ first: T, _ second: T, _ compare: (T, T) throws(Panic) -> Ordering,
-        _ dropValue: (T) throws(Panic) -> Void
-    ) throws(Panic) -> T {
+    public static func minBy<Element>(
+        _ first: Element, _ second: Element, _ compare: (Element, Element) throws(Panic) -> Ordering,
+        _ dropValue: (Element) throws(Panic) -> Void
+    ) throws(Panic) -> Element {
         try chosen(first, second, dropValue) { () throws(Panic) in try compare(first, second) != .Greater }
     }
 
-    public static func minBy<T>(
-        _ first: T, _ second: T, _ compare: (T, T) throws(Panic) -> Ordering,
-        _ dropValue: ((T) throws(Panic) -> Void)?,
+    public static func minBy<Element>(
+        _ first: Element, _ second: Element, _ compare: (Element, Element) throws(Panic) -> Ordering,
+        _ dropValue: ((Element) throws(Panic) -> Void)?,
         _ dropClosure: @escaping () throws(Panic) -> Void
-    ) throws(Panic) -> T {
+    ) throws(Panic) -> Element {
         if let dropValue {
             return try chosen(first, second, dropValue, dropClosure) {
                 () throws(Panic) in try compare(first, second) != .Greater

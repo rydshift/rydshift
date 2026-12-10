@@ -85,19 +85,19 @@ public protocol IteratorProvidedWitness {
 
     static func stepBy(_ param0: Value, _ param1: Swift.UInt, _ caller: Location) -> StepByIter<Item>
 
-    static func chain<U, Witness2: IntoIteratorWitness, DropU: DropGlue, DropIntoIter2: DropGlue>(_ param0: Value, _ param1: U, _ witness2: Witness2.Type, _ dropU: DropU.Type, _ dropIntoIter2: DropIntoIter2.Type, _ caller: Location) -> ChainIter<Item> where Witness2.Value == U, Witness2.Item == Item, DropU.Value == U, DropIntoIter2.Value == Witness2.IntoIter
+    static func chain<Output, Witness2: IntoIteratorWitness, DropU: DropGlue, DropIntoIter2: DropGlue>(_ param0: Value, _ param1: Output, _ witness2: Witness2.Type, _ dropU: DropU.Type, _ dropIntoIter2: DropIntoIter2.Type, _ caller: Location) -> ChainIter<Item> where Witness2.Value == Output, Witness2.Item == Item, DropU.Value == Output, DropIntoIter2.Value == Witness2.IntoIter
 
-    static func zip<U, Witness2: IntoIteratorWitness, DropU: DropGlue, DropIntoIter2: DropGlue, DropItem2: DropGlue>(_ param0: Value, _ param1: U, _ witness2: Witness2.Type, _ dropU: DropU.Type, _ dropIntoIter2: DropIntoIter2.Type, _ dropItem2: DropItem2.Type, _ caller: Location) -> ZipIter<Item, Witness2.Item> where Witness2.Value == U, DropU.Value == U, DropIntoIter2.Value == Witness2.IntoIter, DropItem2.Value == Witness2.Item
+    static func zip<Output, Witness2: IntoIteratorWitness, DropU: DropGlue, DropIntoIter2: DropGlue, DropItem2: DropGlue>(_ param0: Value, _ param1: Output, _ witness2: Witness2.Type, _ dropU: DropU.Type, _ dropIntoIter2: DropIntoIter2.Type, _ dropItem2: DropItem2.Type, _ caller: Location) -> ZipIter<Item, Witness2.Item> where Witness2.Value == Output, DropU.Value == Output, DropIntoIter2.Value == Witness2.IntoIter, DropItem2.Value == Witness2.Item
 
     static func intersperse<Witness1: CloneWitness>(_ param0: Value, _ param1: Item, _ witness1: Witness1.Type, _ caller: Location) -> Iter<Item> where Witness1.Value == Item
 
     static func intersperseWith(_ param0: Value, _ param1: Owning<Location, Location, Item>, _ caller: Location) -> Iter<Item>
 
-    static func map<B, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, B>, _ dropB: DropB.Type, _ caller: Location) -> MapIter<Item, B> where DropB.Value == B
+    static func map<Mapped, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Mapped>, _ dropB: DropB.Type, _ caller: Location) -> MapIter<Item, Mapped> where DropB.Value == Mapped
 
     static func filter(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Bool>, _ caller: Location) -> FilterIter<Item>
 
-    static func filterMap<B, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Optional<B>>, _ dropB: DropB.Type, _ caller: Location) -> FilterMapIter<Item, B> where DropB.Value == B
+    static func filterMap<Mapped, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Optional<Mapped>>, _ dropB: DropB.Type, _ caller: Location) -> FilterMapIter<Item, Mapped> where DropB.Value == Mapped
 
     static func enumerate(_ param0: Value, _ caller: Location) -> EnumerateIter<Item>
 
@@ -107,15 +107,15 @@ public protocol IteratorProvidedWitness {
 
     static func takeWhile(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Bool>, _ caller: Location) -> TakeWhileIter<Item>
 
-    static func mapWhile<B, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Optional<B>>, _ dropB: DropB.Type, _ caller: Location) -> Iter<B> where DropB.Value == B
+    static func mapWhile<Mapped, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Optional<Mapped>>, _ dropB: DropB.Type, _ caller: Location) -> Iter<Mapped> where DropB.Value == Mapped
 
     static func skip(_ param0: Value, _ param1: Swift.UInt, _ caller: Location) -> SkipIter<Item>
 
     static func take(_ param0: Value, _ param1: Swift.UInt, _ caller: Location) -> TakeIter<Item>
 
-    static func scan<St, B, DropSt: DropGlue, DropB: DropGlue>(_ param0: Value, _ param1: St, _ param2: Owning<MutRef<St>, Item, Location, Location, Swift.Optional<B>>, _ dropSt: DropSt.Type, _ dropB: DropB.Type, _ caller: Location) -> Iter<B> where DropSt.Value == St, DropB.Value == B
+    static func scan<St, Mapped, DropSt: DropGlue, DropB: DropGlue>(_ param0: Value, _ param1: St, _ param2: Owning<MutRef<St>, Item, Location, Location, Swift.Optional<Mapped>>, _ dropSt: DropSt.Type, _ dropB: DropB.Type, _ caller: Location) -> Iter<Mapped> where DropSt.Value == St, DropB.Value == Mapped
 
-    static func flatMap<U, Witness3: IntoIteratorWitness, DropU: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, U>, _ witness3: Witness3.Type, _ dropU: DropU.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Iter<Witness3.Item> where Witness3.Value == U, DropU.Value == U, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
+    static func flatMap<Output, Witness3: IntoIteratorWitness, DropU: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Output>, _ witness3: Witness3.Type, _ dropU: DropU.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Iter<Witness3.Item> where Witness3.Value == Output, DropU.Value == Output, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
 
     static func flatten<Witness1: IntoIteratorWitness>(_ param0: Value, _ witness1: Witness1.Type, _ caller: Location) -> Iter<Witness1.Item> where Witness1.Value == Item
 
@@ -125,15 +125,15 @@ public protocol IteratorProvidedWitness {
 
     static func byRef(_ param0: MutRef<Value>, _ caller: Location) -> MutRef<Value>
 
-    static func collect<B, Witness1: FromIteratorWitness, DropB: DropGlue>(_ param0: Value, _ witness1: Witness1.Type, _ dropB: DropB.Type, _ caller: Location) -> B where Witness1.Value == B, Witness1.A == Item, DropB.Value == B
+    static func collect<Collected, Witness1: FromIteratorWitness, DropB: DropGlue>(_ param0: Value, _ witness1: Witness1.Type, _ dropB: DropB.Type, _ caller: Location) -> Collected where Witness1.Value == Collected, Witness1.Item == Item, DropB.Value == Collected
 
-    static func collectInto<E, Witness1: ExtendWitness, DropE: DropGlue>(_ param0: Value, _ param1: MutRef<E>, _ witness1: Witness1.Type, _ dropE: DropE.Type, _ caller: Location) -> MutRef<E> where Witness1.Value == E, Witness1.A == Item, DropE.Value == E
+    static func collectInto<Failure, Witness1: ExtendWitness, DropE: DropGlue>(_ param0: Value, _ param1: MutRef<Failure>, _ witness1: Witness1.Type, _ dropE: DropE.Type, _ caller: Location) -> MutRef<Failure> where Witness1.Value == Failure, Witness1.Item == Item, DropE.Value == Failure
 
-    static func tryCollect<B, Witness2: TryWitness, Witness3: ResidualWitness, Witness4: FromIteratorWitness, DropB: DropGlue>(_ param0: MutRef<Value>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> Witness3.TryType where Witness2.Value == Item, Witness3.Value == Witness2.Residual, Witness3.Output == B, Witness4.Value == B, Witness4.A == Witness2.Output, DropB.Value == B
+    static func tryCollect<Collected, Witness2: TryWitness, Witness3: ResidualWitness, Witness4: FromIteratorWitness, DropB: DropGlue>(_ param0: MutRef<Value>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> Witness3.TryType where Witness2.Value == Item, Witness3.Value == Witness2.Residual, Witness3.Output == Collected, Witness4.Value == Collected, Witness4.Item == Witness2.Output, DropB.Value == Collected
 
-    static func partition<B, Witness3: DefaultWitness, Witness4: ExtendWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> (B, B) where Witness3.Value == B, Witness4.Value == B, Witness4.A == Item, DropB.Value == B
+    static func partition<Mapped, Witness3: DefaultWitness, Witness4: ExtendWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> (Mapped, Mapped) where Witness3.Value == Mapped, Witness4.Value == Mapped, Witness4.Item == Item, DropB.Value == Mapped
 
-    static func partitionInPlace<T, Witness3: DoubleEndedIteratorWitness, Witness4: IteratorWitness, DropT: DropGlue>(_ param0: Value, _ param1: Owning<T, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropT: DropT.Type, _ caller: Location) -> Swift.UInt where Witness3.Value == Value, Witness3.Bound0 == Witness4, Witness4.Value == Value, Witness4.Item == Item, DropT.Value == T
+    static func partitionInPlace<Element, Witness3: DoubleEndedIteratorWitness, Witness4: IteratorWitness, DropT: DropGlue>(_ param0: Value, _ param1: Owning<Element, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropT: DropT.Type, _ caller: Location) -> Swift.UInt where Witness3.Value == Value, Witness3.Bound0 == Witness4, Witness4.Value == Value, Witness4.Item == Item, DropT.Value == Element
 
     static func isPartitioned(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Bool>, _ caller: Location) -> Swift.Bool
 
@@ -143,53 +143,53 @@ public protocol IteratorProvidedWitness {
 
     static func min<Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness>(_ param0: Value, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ caller: Location) -> Swift.Optional<Item> where Witness2.Value == Item, Witness3.Value == Item, Witness3.Other == Item, Witness4.Value == Item, Witness4.Other == Item
 
-    static func maxByKey<B, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, B>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> Swift.Optional<Item> where Witness2.Value == B, Witness3.Value == B, Witness3.Other == B, Witness4.Value == B, Witness4.Other == B, DropB.Value == B
+    static func maxByKey<Mapped, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Mapped>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> Swift.Optional<Item> where Witness2.Value == Mapped, Witness3.Value == Mapped, Witness3.Other == Mapped, Witness4.Value == Mapped, Witness4.Other == Mapped, DropB.Value == Mapped
 
-    static func minByKey<B, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, B>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> Swift.Optional<Item> where Witness2.Value == B, Witness3.Value == B, Witness3.Other == B, Witness4.Value == B, Witness4.Other == B, DropB.Value == B
+    static func minByKey<Mapped, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Mapped>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> Swift.Optional<Item> where Witness2.Value == Mapped, Witness3.Value == Mapped, Witness3.Other == Mapped, Witness4.Value == Mapped, Witness4.Other == Mapped, DropB.Value == Mapped
 
     static func rev<Witness1: DoubleEndedIteratorWitness, Witness2: IteratorWitness>(_ param0: Value, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ caller: Location) -> RevIter<Witness2.Item> where Witness1.Value == Value, Witness1.Bound0 == Witness2, Witness2.Value == Value, Witness2.Item == Item
 
-    static func unzip<A, B, FromA, FromB, Witness4: DefaultWitness, Witness5: ExtendWitness, Witness6: DefaultWitness, Witness7: ExtendWitness, Witness9: IteratorWitness, DropA: DropGlue, DropB: DropGlue, DropFromA: DropGlue, DropFromB: DropGlue>(_ param0: Value, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ witness7: Witness7.Type, _ witness9: Witness9.Type, _ dropA: DropA.Type, _ dropB: DropB.Type, _ dropFromA: DropFromA.Type, _ dropFromB: DropFromB.Type, _ caller: Location) -> (FromA, FromB) where Witness4.Value == FromA, Witness5.Value == FromA, Witness5.A == A, Witness6.Value == FromB, Witness7.Value == FromB, Witness7.A == B, Witness9.Value == Value, Witness9.Item == Item, DropA.Value == A, DropB.Value == B, DropFromA.Value == FromA, DropFromB.Value == FromB
+    static func unzip<Left, Right, FromA, FromB, Witness4: DefaultWitness, Witness5: ExtendWitness, Witness6: DefaultWitness, Witness7: ExtendWitness, Witness9: IteratorWitness, DropA: DropGlue, DropB: DropGlue, DropFromA: DropGlue, DropFromB: DropGlue>(_ param0: Value, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ witness7: Witness7.Type, _ witness9: Witness9.Type, _ dropA: DropA.Type, _ dropB: DropB.Type, _ dropFromA: DropFromA.Type, _ dropFromB: DropFromB.Type, _ caller: Location) -> (FromA, FromB) where Witness4.Value == FromA, Witness5.Value == FromA, Witness5.Item == Left, Witness6.Value == FromB, Witness7.Value == FromB, Witness7.Item == Right, Witness9.Value == Value, Witness9.Item == Item, DropA.Value == Left, DropB.Value == Right, DropFromA.Value == FromA, DropFromB.Value == FromB
 
-    static func copied<T, Witness1: CopyWitness, Witness2: CloneWitness, Witness4: IteratorWitness>(_ param0: Value, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness4: Witness4.Type, _ caller: Location) -> CopiedIter<T> where Witness1.Value == T, Witness2.Value == T, Witness4.Value == Value, Witness4.Item == Item
+    static func copied<Element, Witness1: CopyWitness, Witness2: CloneWitness, Witness4: IteratorWitness>(_ param0: Value, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness4: Witness4.Type, _ caller: Location) -> CopiedIter<Element> where Witness1.Value == Element, Witness2.Value == Element, Witness4.Value == Value, Witness4.Item == Item
 
-    static func cloned<T, Witness1: CloneWitness, Witness3: IteratorWitness, DropT: DropGlue>(_ param0: Value, _ witness1: Witness1.Type, _ witness3: Witness3.Type, _ dropT: DropT.Type, _ caller: Location) -> ClonedIter<T> where Witness1.Value == T, Witness3.Value == Value, Witness3.Item == Item, DropT.Value == T
+    static func cloned<Element, Witness1: CloneWitness, Witness3: IteratorWitness, DropT: DropGlue>(_ param0: Value, _ witness1: Witness1.Type, _ witness3: Witness3.Type, _ dropT: DropT.Type, _ caller: Location) -> ClonedIter<Element> where Witness1.Value == Element, Witness3.Value == Value, Witness3.Item == Item, DropT.Value == Element
 
     static func cycle<Witness1: CloneWitness>(_ param0: Value, _ witness1: Witness1.Type, _ caller: Location) -> Iter<Item> where Witness1.Value == Value
 
-    static func arrayChunks<ConstN: ConstValue>(_ param0: Value, _ n: ConstN.Type, _ caller: Location) -> Iter<Swift.Array<Item>> where ConstN.Value == Swift.UInt
+    static func arrayChunks<ConstN: ConstValue>(_ param0: Value, _ count: ConstN.Type, _ caller: Location) -> Iter<Swift.Array<Item>> where ConstN.Value == Swift.UInt
 
-    static func sum<S, Witness2: SumWitness, DropS: DropGlue>(_ param0: Value, _ witness2: Witness2.Type, _ dropS: DropS.Type, _ caller: Location) -> S where Witness2.Value == S, Witness2.A == Item, DropS.Value == S
+    static func sum<Sum, Witness2: SumWitness, DropS: DropGlue>(_ param0: Value, _ witness2: Witness2.Type, _ dropS: DropS.Type, _ caller: Location) -> Sum where Witness2.Value == Sum, Witness2.Item == Item, DropS.Value == Sum
 
-    static func product<P, Witness2: ProductWitness, DropP: DropGlue>(_ param0: Value, _ witness2: Witness2.Type, _ dropP: DropP.Type, _ caller: Location) -> P where Witness2.Value == P, Witness2.A == Item, DropP.Value == P
+    static func product<Product, Witness2: ProductWitness, DropP: DropGlue>(_ param0: Value, _ witness2: Witness2.Type, _ dropP: DropP.Type, _ caller: Location) -> Product where Witness2.Value == Product, Witness2.Item == Item, DropP.Value == Product
 
-    static func cmp<I, Witness1: IntoIteratorWitness, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ caller: Location) -> Ordering where Witness1.Value == I, Witness1.Item == Item, Witness2.Value == Item, Witness3.Value == Item, Witness3.Other == Item, Witness4.Value == Item, Witness4.Other == Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter
+    static func cmp<Iterable, Witness1: IntoIteratorWitness, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ caller: Location) -> Ordering where Witness1.Value == Iterable, Witness1.Item == Item, Witness2.Value == Item, Witness3.Value == Item, Witness3.Other == Item, Witness4.Value == Item, Witness4.Other == Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter
 
-    static func cmpBy<I, Witness3: IntoIteratorWitness, DropI: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: I, _ param2: Owning<Item, Witness3.Item, Location, Location, Ordering>, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Ordering where Witness3.Value == I, DropI.Value == I, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
+    static func cmpBy<Iterable, Witness3: IntoIteratorWitness, DropI: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: Iterable, _ param2: Owning<Item, Witness3.Item, Location, Location, Ordering>, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Ordering where Witness3.Value == Iterable, DropI.Value == Iterable, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
 
-    static func partialCmp<I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Optional<Ordering> where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
+    static func partialCmp<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Optional<Ordering> where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
 
-    static func partialCmpBy<I, Witness3: IntoIteratorWitness, DropI: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: I, _ param2: Owning<Item, Witness3.Item, Location, Location, Swift.Optional<Ordering>>, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Swift.Optional<Ordering> where Witness3.Value == I, DropI.Value == I, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
+    static func partialCmpBy<Iterable, Witness3: IntoIteratorWitness, DropI: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: Iterable, _ param2: Owning<Item, Witness3.Item, Location, Location, Swift.Optional<Ordering>>, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Swift.Optional<Ordering> where Witness3.Value == Iterable, DropI.Value == Iterable, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
 
-    static func eq<I, Witness1: IntoIteratorWitness, Witness2: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
+    static func eq<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
 
-    static func eqBy<I, Witness3: IntoIteratorWitness, DropI: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: I, _ param2: Owning<Item, Witness3.Item, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Swift.Bool where Witness3.Value == I, DropI.Value == I, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
+    static func eqBy<Iterable, Witness3: IntoIteratorWitness, DropI: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: Iterable, _ param2: Owning<Item, Witness3.Item, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Swift.Bool where Witness3.Value == Iterable, DropI.Value == Iterable, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
 
-    static func ne<I, Witness1: IntoIteratorWitness, Witness2: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
+    static func ne<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
 
-    static func lt<I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
+    static func lt<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
 
-    static func le<I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
+    static func le<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
 
-    static func gt<I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
+    static func gt<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
 
-    static func ge<I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
+    static func ge<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
 
     static func isSorted<Witness2: PartialOrdWitness, Witness3: PartialEqWitness>(_ param0: Value, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ caller: Location) -> Swift.Bool where Witness2.Value == Item, Witness2.Other == Item, Witness3.Value == Item, Witness3.Other == Item
 
     static func isSortedBy(_ param0: Value, _ param1: Owning<Item, Item, Location, Location, Swift.Bool>, _ caller: Location) -> Swift.Bool
 
-    static func isSortedByKey<K, Witness4: PartialOrdWitness, Witness5: PartialEqWitness, DropK: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, K>, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropK: DropK.Type, _ caller: Location) -> Swift.Bool where Witness4.Value == K, Witness4.Other == K, Witness5.Value == K, Witness5.Other == K, DropK.Value == K
+    static func isSortedByKey<Key, Witness4: PartialOrdWitness, Witness5: PartialEqWitness, DropK: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Key>, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropK: DropK.Type, _ caller: Location) -> Swift.Bool where Witness4.Value == Key, Witness4.Other == Key, Witness5.Value == Key, Witness5.Other == Key, DropK.Value == Key
 }
 
 extension IteratorProvidedWitness {
@@ -203,11 +203,11 @@ extension IteratorProvidedWitness {
         unmetProvided(.stepBy)
     }
 
-    public static func chain<U, Witness2: IntoIteratorWitness, DropU: DropGlue, DropIntoIter2: DropGlue>(_ param0: Value, _ param1: U, _ witness2: Witness2.Type, _ dropU: DropU.Type, _ dropIntoIter2: DropIntoIter2.Type, _ caller: Location) -> ChainIter<Item> where Witness2.Value == U, Witness2.Item == Item, DropU.Value == U, DropIntoIter2.Value == Witness2.IntoIter {
+    public static func chain<Output, Witness2: IntoIteratorWitness, DropU: DropGlue, DropIntoIter2: DropGlue>(_ param0: Value, _ param1: Output, _ witness2: Witness2.Type, _ dropU: DropU.Type, _ dropIntoIter2: DropIntoIter2.Type, _ caller: Location) -> ChainIter<Item> where Witness2.Value == Output, Witness2.Item == Item, DropU.Value == Output, DropIntoIter2.Value == Witness2.IntoIter {
         unmetProvided(.chain)
     }
 
-    public static func zip<U, Witness2: IntoIteratorWitness, DropU: DropGlue, DropIntoIter2: DropGlue, DropItem2: DropGlue>(_ param0: Value, _ param1: U, _ witness2: Witness2.Type, _ dropU: DropU.Type, _ dropIntoIter2: DropIntoIter2.Type, _ dropItem2: DropItem2.Type, _ caller: Location) -> ZipIter<Item, Witness2.Item> where Witness2.Value == U, DropU.Value == U, DropIntoIter2.Value == Witness2.IntoIter, DropItem2.Value == Witness2.Item {
+    public static func zip<Output, Witness2: IntoIteratorWitness, DropU: DropGlue, DropIntoIter2: DropGlue, DropItem2: DropGlue>(_ param0: Value, _ param1: Output, _ witness2: Witness2.Type, _ dropU: DropU.Type, _ dropIntoIter2: DropIntoIter2.Type, _ dropItem2: DropItem2.Type, _ caller: Location) -> ZipIter<Item, Witness2.Item> where Witness2.Value == Output, DropU.Value == Output, DropIntoIter2.Value == Witness2.IntoIter, DropItem2.Value == Witness2.Item {
         unmetProvided(.zip)
     }
 
@@ -219,7 +219,7 @@ extension IteratorProvidedWitness {
         unmetProvided(.intersperseWith)
     }
 
-    public static func map<B, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, B>, _ dropB: DropB.Type, _ caller: Location) -> MapIter<Item, B> where DropB.Value == B {
+    public static func map<Mapped, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Mapped>, _ dropB: DropB.Type, _ caller: Location) -> MapIter<Item, Mapped> where DropB.Value == Mapped {
         unmetProvided(.map)
     }
 
@@ -227,7 +227,7 @@ extension IteratorProvidedWitness {
         unmetProvided(.filter)
     }
 
-    public static func filterMap<B, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Optional<B>>, _ dropB: DropB.Type, _ caller: Location) -> FilterMapIter<Item, B> where DropB.Value == B {
+    public static func filterMap<Mapped, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Optional<Mapped>>, _ dropB: DropB.Type, _ caller: Location) -> FilterMapIter<Item, Mapped> where DropB.Value == Mapped {
         unmetProvided(.filterMap)
     }
 
@@ -247,7 +247,7 @@ extension IteratorProvidedWitness {
         unmetProvided(.takeWhile)
     }
 
-    public static func mapWhile<B, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Optional<B>>, _ dropB: DropB.Type, _ caller: Location) -> Iter<B> where DropB.Value == B {
+    public static func mapWhile<Mapped, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Optional<Mapped>>, _ dropB: DropB.Type, _ caller: Location) -> Iter<Mapped> where DropB.Value == Mapped {
         unmetProvided(.mapWhile)
     }
 
@@ -259,11 +259,11 @@ extension IteratorProvidedWitness {
         unmetProvided(.take)
     }
 
-    public static func scan<St, B, DropSt: DropGlue, DropB: DropGlue>(_ param0: Value, _ param1: St, _ param2: Owning<MutRef<St>, Item, Location, Location, Swift.Optional<B>>, _ dropSt: DropSt.Type, _ dropB: DropB.Type, _ caller: Location) -> Iter<B> where DropSt.Value == St, DropB.Value == B {
+    public static func scan<St, Mapped, DropSt: DropGlue, DropB: DropGlue>(_ param0: Value, _ param1: St, _ param2: Owning<MutRef<St>, Item, Location, Location, Swift.Optional<Mapped>>, _ dropSt: DropSt.Type, _ dropB: DropB.Type, _ caller: Location) -> Iter<Mapped> where DropSt.Value == St, DropB.Value == Mapped {
         unmetProvided(.scan)
     }
 
-    public static func flatMap<U, Witness3: IntoIteratorWitness, DropU: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, U>, _ witness3: Witness3.Type, _ dropU: DropU.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Iter<Witness3.Item> where Witness3.Value == U, DropU.Value == U, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+    public static func flatMap<Output, Witness3: IntoIteratorWitness, DropU: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Output>, _ witness3: Witness3.Type, _ dropU: DropU.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Iter<Witness3.Item> where Witness3.Value == Output, DropU.Value == Output, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
         unmetProvided(.flatMap)
     }
 
@@ -283,23 +283,23 @@ extension IteratorProvidedWitness {
         unmetProvided(.byRef)
     }
 
-    public static func collect<B, Witness1: FromIteratorWitness, DropB: DropGlue>(_ param0: Value, _ witness1: Witness1.Type, _ dropB: DropB.Type, _ caller: Location) -> B where Witness1.Value == B, Witness1.A == Item, DropB.Value == B {
+    public static func collect<Collected, Witness1: FromIteratorWitness, DropB: DropGlue>(_ param0: Value, _ witness1: Witness1.Type, _ dropB: DropB.Type, _ caller: Location) -> Collected where Witness1.Value == Collected, Witness1.Item == Item, DropB.Value == Collected {
         unmetProvided(.collect)
     }
 
-    public static func collectInto<E, Witness1: ExtendWitness, DropE: DropGlue>(_ param0: Value, _ param1: MutRef<E>, _ witness1: Witness1.Type, _ dropE: DropE.Type, _ caller: Location) -> MutRef<E> where Witness1.Value == E, Witness1.A == Item, DropE.Value == E {
+    public static func collectInto<Failure, Witness1: ExtendWitness, DropE: DropGlue>(_ param0: Value, _ param1: MutRef<Failure>, _ witness1: Witness1.Type, _ dropE: DropE.Type, _ caller: Location) -> MutRef<Failure> where Witness1.Value == Failure, Witness1.Item == Item, DropE.Value == Failure {
         unmetProvided(.collectInto)
     }
 
-    public static func tryCollect<B, Witness2: TryWitness, Witness3: ResidualWitness, Witness4: FromIteratorWitness, DropB: DropGlue>(_ param0: MutRef<Value>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> Witness3.TryType where Witness2.Value == Item, Witness3.Value == Witness2.Residual, Witness3.Output == B, Witness4.Value == B, Witness4.A == Witness2.Output, DropB.Value == B {
+    public static func tryCollect<Collected, Witness2: TryWitness, Witness3: ResidualWitness, Witness4: FromIteratorWitness, DropB: DropGlue>(_ param0: MutRef<Value>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> Witness3.TryType where Witness2.Value == Item, Witness3.Value == Witness2.Residual, Witness3.Output == Collected, Witness4.Value == Collected, Witness4.Item == Witness2.Output, DropB.Value == Collected {
         unmetProvided(.tryCollect)
     }
 
-    public static func partition<B, Witness3: DefaultWitness, Witness4: ExtendWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> (B, B) where Witness3.Value == B, Witness4.Value == B, Witness4.A == Item, DropB.Value == B {
+    public static func partition<Mapped, Witness3: DefaultWitness, Witness4: ExtendWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> (Mapped, Mapped) where Witness3.Value == Mapped, Witness4.Value == Mapped, Witness4.Item == Item, DropB.Value == Mapped {
         unmetProvided(.partition)
     }
 
-    public static func partitionInPlace<T, Witness3: DoubleEndedIteratorWitness, Witness4: IteratorWitness, DropT: DropGlue>(_ param0: Value, _ param1: Owning<T, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropT: DropT.Type, _ caller: Location) -> Swift.UInt where Witness3.Value == Value, Witness3.Bound0 == Witness4, Witness4.Value == Value, Witness4.Item == Item, DropT.Value == T {
+    public static func partitionInPlace<Element, Witness3: DoubleEndedIteratorWitness, Witness4: IteratorWitness, DropT: DropGlue>(_ param0: Value, _ param1: Owning<Element, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropT: DropT.Type, _ caller: Location) -> Swift.UInt where Witness3.Value == Value, Witness3.Bound0 == Witness4, Witness4.Value == Value, Witness4.Item == Item, DropT.Value == Element {
         unmetProvided(.partitionInPlace)
     }
 
@@ -319,11 +319,11 @@ extension IteratorProvidedWitness {
         unmetProvided(.min)
     }
 
-    public static func maxByKey<B, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, B>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> Swift.Optional<Item> where Witness2.Value == B, Witness3.Value == B, Witness3.Other == B, Witness4.Value == B, Witness4.Other == B, DropB.Value == B {
+    public static func maxByKey<Mapped, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Mapped>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> Swift.Optional<Item> where Witness2.Value == Mapped, Witness3.Value == Mapped, Witness3.Other == Mapped, Witness4.Value == Mapped, Witness4.Other == Mapped, DropB.Value == Mapped {
         unmetProvided(.maxByKey)
     }
 
-    public static func minByKey<B, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, B>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> Swift.Optional<Item> where Witness2.Value == B, Witness3.Value == B, Witness3.Other == B, Witness4.Value == B, Witness4.Other == B, DropB.Value == B {
+    public static func minByKey<Mapped, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropB: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Mapped>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ caller: Location) -> Swift.Optional<Item> where Witness2.Value == Mapped, Witness3.Value == Mapped, Witness3.Other == Mapped, Witness4.Value == Mapped, Witness4.Other == Mapped, DropB.Value == Mapped {
         unmetProvided(.minByKey)
     }
 
@@ -331,15 +331,15 @@ extension IteratorProvidedWitness {
         unmetProvided(.rev)
     }
 
-    public static func unzip<A, B, FromA, FromB, Witness4: DefaultWitness, Witness5: ExtendWitness, Witness6: DefaultWitness, Witness7: ExtendWitness, Witness9: IteratorWitness, DropA: DropGlue, DropB: DropGlue, DropFromA: DropGlue, DropFromB: DropGlue>(_ param0: Value, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ witness7: Witness7.Type, _ witness9: Witness9.Type, _ dropA: DropA.Type, _ dropB: DropB.Type, _ dropFromA: DropFromA.Type, _ dropFromB: DropFromB.Type, _ caller: Location) -> (FromA, FromB) where Witness4.Value == FromA, Witness5.Value == FromA, Witness5.A == A, Witness6.Value == FromB, Witness7.Value == FromB, Witness7.A == B, Witness9.Value == Value, Witness9.Item == Item, DropA.Value == A, DropB.Value == B, DropFromA.Value == FromA, DropFromB.Value == FromB {
+    public static func unzip<Left, Right, FromA, FromB, Witness4: DefaultWitness, Witness5: ExtendWitness, Witness6: DefaultWitness, Witness7: ExtendWitness, Witness9: IteratorWitness, DropA: DropGlue, DropB: DropGlue, DropFromA: DropGlue, DropFromB: DropGlue>(_ param0: Value, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ witness7: Witness7.Type, _ witness9: Witness9.Type, _ dropA: DropA.Type, _ dropB: DropB.Type, _ dropFromA: DropFromA.Type, _ dropFromB: DropFromB.Type, _ caller: Location) -> (FromA, FromB) where Witness4.Value == FromA, Witness5.Value == FromA, Witness5.Item == Left, Witness6.Value == FromB, Witness7.Value == FromB, Witness7.Item == Right, Witness9.Value == Value, Witness9.Item == Item, DropA.Value == Left, DropB.Value == Right, DropFromA.Value == FromA, DropFromB.Value == FromB {
         unmetProvided(.unzip)
     }
 
-    public static func copied<T, Witness1: CopyWitness, Witness2: CloneWitness, Witness4: IteratorWitness>(_ param0: Value, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness4: Witness4.Type, _ caller: Location) -> CopiedIter<T> where Witness1.Value == T, Witness2.Value == T, Witness4.Value == Value, Witness4.Item == Item {
+    public static func copied<Element, Witness1: CopyWitness, Witness2: CloneWitness, Witness4: IteratorWitness>(_ param0: Value, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness4: Witness4.Type, _ caller: Location) -> CopiedIter<Element> where Witness1.Value == Element, Witness2.Value == Element, Witness4.Value == Value, Witness4.Item == Item {
         unmetProvided(.copied)
     }
 
-    public static func cloned<T, Witness1: CloneWitness, Witness3: IteratorWitness, DropT: DropGlue>(_ param0: Value, _ witness1: Witness1.Type, _ witness3: Witness3.Type, _ dropT: DropT.Type, _ caller: Location) -> ClonedIter<T> where Witness1.Value == T, Witness3.Value == Value, Witness3.Item == Item, DropT.Value == T {
+    public static func cloned<Element, Witness1: CloneWitness, Witness3: IteratorWitness, DropT: DropGlue>(_ param0: Value, _ witness1: Witness1.Type, _ witness3: Witness3.Type, _ dropT: DropT.Type, _ caller: Location) -> ClonedIter<Element> where Witness1.Value == Element, Witness3.Value == Value, Witness3.Item == Item, DropT.Value == Element {
         unmetProvided(.cloned)
     }
 
@@ -347,59 +347,59 @@ extension IteratorProvidedWitness {
         unmetProvided(.cycle)
     }
 
-    public static func arrayChunks<ConstN: ConstValue>(_ param0: Value, _ n: ConstN.Type, _ caller: Location) -> Iter<Swift.Array<Item>> where ConstN.Value == Swift.UInt {
+    public static func arrayChunks<ConstN: ConstValue>(_ param0: Value, _ count: ConstN.Type, _ caller: Location) -> Iter<Swift.Array<Item>> where ConstN.Value == Swift.UInt {
         unmetProvided(.arrayChunks)
     }
 
-    public static func sum<S, Witness2: SumWitness, DropS: DropGlue>(_ param0: Value, _ witness2: Witness2.Type, _ dropS: DropS.Type, _ caller: Location) -> S where Witness2.Value == S, Witness2.A == Item, DropS.Value == S {
+    public static func sum<Sum, Witness2: SumWitness, DropS: DropGlue>(_ param0: Value, _ witness2: Witness2.Type, _ dropS: DropS.Type, _ caller: Location) -> Sum where Witness2.Value == Sum, Witness2.Item == Item, DropS.Value == Sum {
         unmetProvided(.sum)
     }
 
-    public static func product<P, Witness2: ProductWitness, DropP: DropGlue>(_ param0: Value, _ witness2: Witness2.Type, _ dropP: DropP.Type, _ caller: Location) -> P where Witness2.Value == P, Witness2.A == Item, DropP.Value == P {
+    public static func product<Product, Witness2: ProductWitness, DropP: DropGlue>(_ param0: Value, _ witness2: Witness2.Type, _ dropP: DropP.Type, _ caller: Location) -> Product where Witness2.Value == Product, Witness2.Item == Item, DropP.Value == Product {
         unmetProvided(.product)
     }
 
-    public static func cmp<I, Witness1: IntoIteratorWitness, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ caller: Location) -> Ordering where Witness1.Value == I, Witness1.Item == Item, Witness2.Value == Item, Witness3.Value == Item, Witness3.Other == Item, Witness4.Value == Item, Witness4.Other == Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter {
+    public static func cmp<Iterable, Witness1: IntoIteratorWitness, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ caller: Location) -> Ordering where Witness1.Value == Iterable, Witness1.Item == Item, Witness2.Value == Item, Witness3.Value == Item, Witness3.Other == Item, Witness4.Value == Item, Witness4.Other == Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter {
         unmetProvided(.cmp)
     }
 
-    public static func cmpBy<I, Witness3: IntoIteratorWitness, DropI: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: I, _ param2: Owning<Item, Witness3.Item, Location, Location, Ordering>, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Ordering where Witness3.Value == I, DropI.Value == I, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+    public static func cmpBy<Iterable, Witness3: IntoIteratorWitness, DropI: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: Iterable, _ param2: Owning<Item, Witness3.Item, Location, Location, Ordering>, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Ordering where Witness3.Value == Iterable, DropI.Value == Iterable, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
         unmetProvided(.cmpBy)
     }
 
-    public static func partialCmp<I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Optional<Ordering> where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+    public static func partialCmp<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Optional<Ordering> where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
         unmetProvided(.partialCmp)
     }
 
-    public static func partialCmpBy<I, Witness3: IntoIteratorWitness, DropI: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: I, _ param2: Owning<Item, Witness3.Item, Location, Location, Swift.Optional<Ordering>>, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Swift.Optional<Ordering> where Witness3.Value == I, DropI.Value == I, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+    public static func partialCmpBy<Iterable, Witness3: IntoIteratorWitness, DropI: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: Iterable, _ param2: Owning<Item, Witness3.Item, Location, Location, Swift.Optional<Ordering>>, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Swift.Optional<Ordering> where Witness3.Value == Iterable, DropI.Value == Iterable, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
         unmetProvided(.partialCmpBy)
     }
 
-    public static func eq<I, Witness1: IntoIteratorWitness, Witness2: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+    public static func eq<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
         unmetProvided(.eq)
     }
 
-    public static func eqBy<I, Witness3: IntoIteratorWitness, DropI: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: I, _ param2: Owning<Item, Witness3.Item, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Swift.Bool where Witness3.Value == I, DropI.Value == I, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+    public static func eqBy<Iterable, Witness3: IntoIteratorWitness, DropI: DropGlue, DropIntoIter3: DropGlue, DropItem3: DropGlue>(_ param0: Value, _ param1: Iterable, _ param2: Owning<Item, Witness3.Item, Location, Location, Swift.Bool>, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type, _ caller: Location) -> Swift.Bool where Witness3.Value == Iterable, DropI.Value == Iterable, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
         unmetProvided(.eqBy)
     }
 
-    public static func ne<I, Witness1: IntoIteratorWitness, Witness2: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+    public static func ne<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
         unmetProvided(.ne)
     }
 
-    public static func lt<I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+    public static func lt<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
         unmetProvided(.lt)
     }
 
-    public static func le<I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+    public static func le<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
         unmetProvided(.le)
     }
 
-    public static func gt<I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+    public static func gt<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
         unmetProvided(.gt)
     }
 
-    public static func ge<I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+    public static func ge<Iterable, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem1: DropGlue>(_ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location) -> Swift.Bool where Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item, Witness3.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
         unmetProvided(.ge)
     }
 
@@ -411,7 +411,7 @@ extension IteratorProvidedWitness {
         unmetProvided(.isSortedBy)
     }
 
-    public static func isSortedByKey<K, Witness4: PartialOrdWitness, Witness5: PartialEqWitness, DropK: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, K>, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropK: DropK.Type, _ caller: Location) -> Swift.Bool where Witness4.Value == K, Witness4.Other == K, Witness5.Value == K, Witness5.Other == K, DropK.Value == K {
+    public static func isSortedByKey<Key, Witness4: PartialOrdWitness, Witness5: PartialEqWitness, DropK: DropGlue>(_ param0: Value, _ param1: Owning<Item, Location, Location, Key>, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropK: DropK.Type, _ caller: Location) -> Swift.Bool where Witness4.Value == Key, Witness4.Other == Key, Witness5.Value == Key, Witness5.Other == Key, DropK.Value == Key {
         unmetProvided(.isSortedByKey)
     }
 }

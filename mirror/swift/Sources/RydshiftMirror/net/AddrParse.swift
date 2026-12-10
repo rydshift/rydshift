@@ -43,7 +43,7 @@ struct AddrParser {
     }
 
     /// `inner`, the position put back where it reads nothing.
-    mutating func atomically<T>(_ inner: (inout AddrParser) -> T?) -> T? {
+    mutating func atomically<Element>(_ inner: (inout AddrParser) -> Element?) -> Element? {
         let start = position
         let read = inner(&self)
         if read == nil { position = start }
@@ -106,7 +106,7 @@ struct AddrParser {
         }
     }
 
-    mutating func separated<T>(_ separator: UInt8, _ index: Swift.Int, _ inner: (inout AddrParser) -> T?) -> T? {
+    mutating func separated<Element>(_ separator: UInt8, _ index: Swift.Int, _ inner: (inout AddrParser) -> Element?) -> Element? {
         atomically { parser in
             if index > 0 && !parser.given(separator) { return nil }
             return inner(&parser)
@@ -159,7 +159,7 @@ struct AddrParser {
 
     mutating func ip() -> IpAddr? {
         if let four = ipv4() { return .v4(four) }
-        return ipv6().map { .v6($0) }
+        return ipv6().map { value in .v6(value) }
     }
 
     mutating func port() -> UInt16? {
@@ -194,11 +194,11 @@ struct AddrParser {
 
     mutating func socket() -> SocketAddr? {
         if let four = socketV4() { return .v4(four) }
-        return socketV6().map { .v6($0) }
+        return socketV6().map { value in .v6(value) }
     }
 
     /// What was read, where it read the whole text.
-    func whole<T>(_ read: T?, _ kind: AddrParseError.Kind) -> RustResult<T, AddrParseError> {
+    func whole<Element>(_ read: Element?, _ kind: AddrParseError.Kind) -> RustResult<Element, AddrParseError> {
         guard let read, position == bytes.endIndex else { return .err(AddrParseError(kind: kind)) }
         return .ok(read)
     }

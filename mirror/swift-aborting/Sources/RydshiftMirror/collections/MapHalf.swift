@@ -2,14 +2,14 @@
 /// A map's `IntoKeys` or `IntoValues`: its entries by value, each giving one half and dropping
 /// the other as it is taken, as Rust's maps the map's `IntoIter`. What it still holds drops with
 /// the entries' iterator.
-public final class MapHalf<K, V, Item>: Iter<Item> {
-    let entries: Iter<(K, V)>
-    let half: ((K, V)) -> Item
-    let dropOther: (((K, V)) -> Void)?
+public final class MapHalf<Key, Payload, Item>: Iter<Item> {
+    let entries: Iter<(Key, Payload)>
+    let half: ((Key, Payload)) -> Item
+    let dropOther: (((Key, Payload)) -> Void)?
 
     init(
-        _ entries: Iter<(K, V)>, _ half: @escaping ((K, V)) -> Item,
-        _ dropOther: (((K, V)) -> Void)?
+        _ entries: Iter<(Key, Payload)>, _ half: @escaping ((Key, Payload)) -> Item,
+        _ dropOther: (((Key, Payload)) -> Void)?
     ) {
         self.entries = entries
         self.half = half
@@ -18,7 +18,7 @@ public final class MapHalf<K, V, Item>: Iter<Item> {
 
     /// The half of `pair` it gives, once the other half is dropped. A panic there loses the half
     /// it was giving, which Rust's closure had moved into what it returns and no unwind drops.
-    func taken(_ pair: (K, V)) -> Item {
+    func taken(_ pair: (Key, Payload)) -> Item {
         dropOther?(pair)
         return half(pair)
     }
@@ -45,28 +45,28 @@ public final class MapHalf<K, V, Item>: Iter<Item> {
 /// How generated code makes a `MapHalf` of a map's entries.
 public enum MapHalves {
     /// `into_keys`: each key, its value dropped by `dropValue` as it is taken.
-    public static func keys<K, V>(
-        _ entries: Iter<(K, V)>, droppingValue dropValue: ((V) -> Void)?
-    ) -> MapHalf<K, V, K> {
-        MapHalf<K, V, K>(
-            entries, { (pair: (K, V)) in pair.0 },
-            dropping(dropValue) { (pair: (K, V)) in pair.1 })
+    public static func keys<Key, Payload>(
+        _ entries: Iter<(Key, Payload)>, droppingValue dropValue: ((Payload) -> Void)?
+    ) -> MapHalf<Key, Payload, Key> {
+        MapHalf<Key, Payload, Key>(
+            entries, { (pair: (Key, Payload)) in pair.0 },
+            dropping(dropValue) { (pair: (Key, Payload)) in pair.1 })
     }
 
     /// `into_values`: each value, its key dropped by `dropKey` as it is taken.
-    public static func values<K, V>(
-        _ entries: Iter<(K, V)>, droppingKey dropKey: ((K) -> Void)?
-    ) -> MapHalf<K, V, V> {
-        MapHalf<K, V, V>(
-            entries, { (pair: (K, V)) in pair.1 },
-            dropping(dropKey) { (pair: (K, V)) in pair.0 })
+    public static func values<Key, Payload>(
+        _ entries: Iter<(Key, Payload)>, droppingKey dropKey: ((Key) -> Void)?
+    ) -> MapHalf<Key, Payload, Payload> {
+        MapHalf<Key, Payload, Payload>(
+            entries, { (pair: (Key, Payload)) in pair.1 },
+            dropping(dropKey) { (pair: (Key, Payload)) in pair.0 })
     }
 
     /// The drop of the half of an entry `part` gives, by `drop`, where it has one.
-    static func dropping<K, V, Part>(
-        _ drop: ((Part) -> Void)?, _ part: @escaping ((K, V)) -> Part
-    ) -> (((K, V)) -> Void)? {
+    static func dropping<Key, Payload, Part>(
+        _ drop: ((Part) -> Void)?, _ part: @escaping ((Key, Payload)) -> Part
+    ) -> (((Key, Payload)) -> Void)? {
         guard let drop else { return nil }
-        return { (pair: (K, V)) in drop(part(pair)) }
+        return { (pair: (Key, Payload)) in drop(part(pair)) }
     }
 }

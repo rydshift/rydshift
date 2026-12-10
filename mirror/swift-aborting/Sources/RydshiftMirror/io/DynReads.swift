@@ -6,13 +6,13 @@
 /// The place a trait object reads through: what a `&mut` it was made from reaches, a place of its
 /// own for a shared one, or what its box holds.
 enum ObjectPlace {
-    static func shared<T>(_ value: T) -> MutRef<T> {
+    static func shared<Element>(_ value: Element) -> MutRef<Element> {
         var held = value
-        return MutRef(get: { held }, set: { (written: T) in held = written })
+        return MutRef(get: { held }, set: { (written: Element) in held = written })
     }
 
-    static func boxed<T>(_ value: Box<T>) -> MutRef<T> {
-        MutRef(get: { value.value }, set: { (written: T) in value.value = written })
+    static func boxed<Element>(_ value: Box<Element>) -> MutRef<Element> {
+        MutRef(get: { value.value }, set: { (written: Element) in value.value = written })
     }
 }
 

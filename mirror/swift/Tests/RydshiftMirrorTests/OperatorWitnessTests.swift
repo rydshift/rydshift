@@ -14,7 +14,7 @@ func increased<Witness: AddAssignWitness>(
     _ place: Witness.Value, _ value: Witness.Rhs, _ witness: Witness.Type
 ) throws(Panic) -> Witness.Value {
     var held = place
-    try Witness.addAssign(MutRef(get: { held }, set: { held = $0 }), value, at: testPanicLocation)
+    try Witness.addAssign(MutRef(get: { held }, set: { value in held = value }), value, at: testPanicLocation)
     return held
 }
 
@@ -52,7 +52,7 @@ func increased<Witness: AddAssignWitness>(
     #expect(try increased(3, 4, Integer<Int32>.AddAssign.self) == 7)
     #expect(try increased(UInt8.max, 2, Integer<UInt8>.WrappingAddAssign.self) == 1)
     var held: Int8 = .max
-    let place = MutRef(get: { held }, set: { held = $0 })
+    let place = MutRef(get: { held }, set: { value in held = value })
     #expect(panicMessage { () throws(Panic) in try Integer<Int8>.AddAssign.addAssign(place, 1, at: testPanicLocation) } == "attempt to add with overflow")
     #expect(held == .max)
     #expect(try increased(1.5, 2.0, Floating<Double>.AddAssign.self) == 3.5)

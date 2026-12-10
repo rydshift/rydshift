@@ -145,60 +145,60 @@ public enum IteratingValue<Valued: IteratorValue>: IteratorWitness {
     }
 }
 
-extension ValueRange where T: RustStep {
+extension ValueRange where Element: RustStep {
     /// A range of what the runtime steps, stepped as its `RustRange`.
     public enum Steps: IteratorValue {
-        public typealias Value = ValueRange<T>
-        public typealias Item = T
-        public typealias Source = RustRange<T>
+        public typealias Value = ValueRange<Element>
+        public typealias Item = Element
+        public typealias Source = RustRange<Element>
 
-        public static func iterator(_ value: ValueRange<T>) -> RustRange<T> { RustRange(valued: value) }
-        public static func value(_ iterator: RustRange<T>) -> ValueRange<T> { iterator.valued() }
+        public static func iterator(_ value: ValueRange<Element>) -> RustRange<Element> { RustRange(valued: value) }
+        public static func value(_ iterator: RustRange<Element>) -> ValueRange<Element> { iterator.valued() }
     }
 }
 
-extension ValueRangeInclusive where T: RustStep {
+extension ValueRangeInclusive where Element: RustStep {
     /// An inclusive range of what the runtime steps, stepped as its `RustRangeInclusive`.
     public enum Steps: IteratorValue {
-        public typealias Value = ValueRangeInclusive<T>
-        public typealias Item = T
-        public typealias Source = RustRangeInclusive<T>
+        public typealias Value = ValueRangeInclusive<Element>
+        public typealias Item = Element
+        public typealias Source = RustRangeInclusive<Element>
 
-        public static func iterator(_ value: ValueRangeInclusive<T>) -> RustRangeInclusive<T> {
+        public static func iterator(_ value: ValueRangeInclusive<Element>) -> RustRangeInclusive<Element> {
             RustRangeInclusive(valued: value)
         }
 
-        public static func value(_ iterator: RustRangeInclusive<T>) -> ValueRangeInclusive<T> {
+        public static func value(_ iterator: RustRangeInclusive<Element>) -> ValueRangeInclusive<Element> {
             iterator.valued()
         }
     }
 }
 
-extension ValueRangeFrom where T: RustStep {
+extension ValueRangeFrom where Element: RustStep {
     /// An unbounded range of what the runtime steps, stepped as its `RustRangeFrom`, which panics
     /// where a step overflows.
     public enum StepsChecked: IteratorValue {
-        public typealias Value = ValueRangeFrom<T>
-        public typealias Item = T
-        public typealias Source = RustRangeFrom<T>
+        public typealias Value = ValueRangeFrom<Element>
+        public typealias Item = Element
+        public typealias Source = RustRangeFrom<Element>
 
-        public static func iterator(_ value: ValueRangeFrom<T>) -> RustRangeFrom<T> {
+        public static func iterator(_ value: ValueRangeFrom<Element>) -> RustRangeFrom<Element> {
             RustRangeFrom(valued: value, .checked)
         }
 
-        public static func value(_ iterator: RustRangeFrom<T>) -> ValueRangeFrom<T> { iterator.valued() }
+        public static func value(_ iterator: RustRangeFrom<Element>) -> ValueRangeFrom<Element> { iterator.valued() }
     }
 
     /// The same, wrapping where a step overflows.
     public enum StepsWrapping: IteratorValue {
-        public typealias Value = ValueRangeFrom<T>
-        public typealias Item = T
-        public typealias Source = RustRangeFrom<T>
+        public typealias Value = ValueRangeFrom<Element>
+        public typealias Item = Element
+        public typealias Source = RustRangeFrom<Element>
 
-        public static func iterator(_ value: ValueRangeFrom<T>) -> RustRangeFrom<T> {
+        public static func iterator(_ value: ValueRangeFrom<Element>) -> RustRangeFrom<Element> {
             RustRangeFrom(valued: value, .wrapping)
         }
 
-        public static func value(_ iterator: RustRangeFrom<T>) -> ValueRangeFrom<T> { iterator.valued() }
+        public static func value(_ iterator: RustRangeFrom<Element>) -> ValueRangeFrom<Element> { iterator.valued() }
     }
 }

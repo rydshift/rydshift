@@ -43,11 +43,13 @@ func sync(_ target: URL, with work: URL, files: [String]) throws -> Int {
     for file in files {
         let desired = try String(contentsOf: work.appending(path: file), encoding: .utf8)
         let destination = target.appending(path: file)
-        if FileManager.default.fileExists(atPath: destination.path),
-            let current = try? String(contentsOf: destination, encoding: .utf8),
-            current == desired
-        {
-            continue
+        if FileManager.default.fileExists(atPath: destination.path) {
+            do {
+                if try String(contentsOf: destination, encoding: .utf8) == desired { continue }
+            } catch {
+                // A destination that is there but cannot be read is rewritten.
+                print("aborting: \(destination.path) could not be read (\(error)); rewriting it")
+            }
         }
         try store(desired, target, file)
         updated += 1

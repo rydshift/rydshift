@@ -101,7 +101,7 @@ fn adapted_witness(
             )
         }
         "FromIteratorWitness" | "ExtendWitness" | "SumWitness" | "ProductWitness"
-            if of_items("A") =>
+            if of_items("Item") =>
         {
             let name = conforms.trim_end_matches("Witness");
             made(format!("Recast{name}<{generic}, {item}>"), Vec::new())

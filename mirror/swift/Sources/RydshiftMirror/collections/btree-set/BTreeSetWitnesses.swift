@@ -1,8 +1,8 @@
 extension BTreeSet {
-    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == T {
-        public typealias Value = BTreeSet<T>
+    public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Held {
+        public typealias Value = BTreeSet<Held>
 
-        public static func fmt(_ value: BTreeSet<T>, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: BTreeSet<Held>, _ formatter: Formatter) throws(Panic) -> FmtResult {
             let set = try DebugList(formatter, open: "{", close: "}", entries: StdLocations.current.iterators.debugSetEntriesNext)
             for (element, _) in value.map.pairs {
                 try set.entry(DynDebug { (inner) throws(Panic) -> FmtResult in try Element.fmt(element, inner) })
@@ -12,22 +12,22 @@ extension BTreeSet {
     }
 
     /// Equal lengths, then each element equal to the other's in its place, as the map's `eq` is.
-    public enum PartialEq<Element: PartialEqWitness>: PartialEqWitness where Element.Value == T, Element.Other == T {
-        public typealias Value = BTreeSet<T>
-        public typealias Other = BTreeSet<T>
+    public enum PartialEq<Element: PartialEqWitness>: PartialEqWitness where Element.Value == Held, Element.Other == Held {
+        public typealias Value = BTreeSet<Held>
+        public typealias Other = BTreeSet<Held>
 
-        public static func eq(_ value: BTreeSet<T>, _ other: BTreeSet<T>, at location: Location) throws(Panic) -> Swift.Bool {
-            try BTreeMap<T, ()>.PartialEq<Element, Unit.PartialEq>.eq(
+        public static func eq(_ value: BTreeSet<Held>, _ other: BTreeSet<Held>, at location: Location) throws(Panic) -> Swift.Bool {
+            try BTreeMap<Held, ()>.PartialEq<Element, Unit.PartialEq>.eq(
                 value.map, other.map, at: StdLocations.current.collections.btreeMapEqElement)
         }
     }
 
     /// The elements compared in order, then the lengths.
-    public enum PartialOrd<Element: PartialOrdWitness>: PartialOrdWitness where Element.Value == T, Element.Other == T {
-        public typealias Value = BTreeSet<T>
-        public typealias Other = BTreeSet<T>
+    public enum PartialOrd<Element: PartialOrdWitness>: PartialOrdWitness where Element.Value == Held, Element.Other == Held {
+        public typealias Value = BTreeSet<Held>
+        public typealias Other = BTreeSet<Held>
 
-        public static func partialCmp(_ value: BTreeSet<T>, _ other: BTreeSet<T>, at location: Location) throws(Panic) -> Ordering? {
+        public static func partialCmp(_ value: BTreeSet<Held>, _ other: BTreeSet<Held>, at location: Location) throws(Panic) -> Ordering? {
             let left = value.map.pairs
             let right = other.map.pairs
             for (mine, theirs) in zip(left, right) {
@@ -39,11 +39,11 @@ extension BTreeSet {
         }
     }
 
-    public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == T {
-        public typealias Value = BTreeSet<T>
+    public enum Ord<Element: OrdWitness>: OrdWitness where Element.Value == Held {
+        public typealias Value = BTreeSet<Held>
         public typealias Comparing = PartialOrd<Element.Comparing>
 
-        public static func cmp(_ value: BTreeSet<T>, _ other: BTreeSet<T>) throws(Panic) -> Ordering {
+        public static func cmp(_ value: BTreeSet<Held>, _ other: BTreeSet<Held>) throws(Panic) -> Ordering {
             let left = value.map.pairs
             let right = other.map.pairs
             for (mine, theirs) in zip(left, right) {
@@ -55,11 +55,11 @@ extension BTreeSet {
     }
 
     /// Its length, then each element, in order.
-    public enum Hash<Element: HashWitness>: HashWitness where Element.Value == T {
-        public typealias Value = BTreeSet<T>
+    public enum Hash<Element: HashWitness>: HashWitness where Element.Value == Held {
+        public typealias Value = BTreeSet<Held>
 
         public static func hash<State, Hashing: HasherWitness>(
-            _ value: BTreeSet<T>, _ state: MutRef<State>, _ hashing: Hashing.Type
+            _ value: BTreeSet<Held>, _ state: MutRef<State>, _ hashing: Hashing.Type
         ) throws(Panic) where Hashing.Value == State {
             try Hashing.writeLengthPrefix(state, value.len)
             for (element, _) in value.map.pairs { try Element.hash(element, state, hashing) }
@@ -67,20 +67,20 @@ extension BTreeSet {
     }
 
     /// A set of the same shape, its elements cloned in order.
-    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == T {
-        public typealias Value = BTreeSet<T>
+    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == Held {
+        public typealias Value = BTreeSet<Held>
 
-        public static func clone(_ value: BTreeSet<T>, at location: Location) throws(Panic) -> BTreeSet<T> {
-            BTreeSet(try BTreeMap<T, ()>.Clone<Element, Copied<()>>.clone(
+        public static func clone(_ value: BTreeSet<Held>, at location: Location) throws(Panic) -> BTreeSet<Held> {
+            BTreeSet(try BTreeMap<Held, ()>.Clone<Element, Copied<()>>.clone(
                 value.map, at: StdLocations.current.collections.btreeMapCloneLeafKey))
         }
     }
 
     public enum Default<Ordered: OrdWitness, Glue: DropGlue>: DefaultWitness
-    where Ordered.Value == T, Glue.Value == T {
-        public typealias Value = BTreeSet<T>
+    where Ordered.Value == Held, Glue.Value == Held {
+        public typealias Value = BTreeSet<Held>
 
-        public static func `default`() throws(Panic) -> BTreeSet<T> {
+        public static func `default`() throws(Panic) -> BTreeSet<Held> {
             BTreeSet.new(Ordered.self, EntryDrops(key: Glue.drop, value: nil))
         }
     }

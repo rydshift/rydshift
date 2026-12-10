@@ -8,18 +8,18 @@ enum ChannelWait {
 /// crosses a call to generic code holding its messages otherwise, the caller's end, each message
 /// crossed back as it is sent and crossed as it is received. The counts and the messages the
 /// channel drops stay the core's.
-struct ChannelEnd<T> {
-    let send: (T, ChannelWait) -> Sent<T>
-    let receive: (ChannelWait) -> Received<T>
-    let receiveUntil: (Instant) throws(Panic) -> Received<T>
+struct ChannelEnd<Element> {
+    let send: (Element, ChannelWait) -> Sent<Element>
+    let receive: (ChannelWait) -> Received<Element>
+    let receiveUntil: (Instant) throws(Panic) -> Received<Element>
     let acquireSender: () -> Void
     let releaseSender: () -> Void
     let releaseReceiver: () throws(Panic) -> Void
 
     init(
-        send: @escaping (T, ChannelWait) -> Sent<T>,
-        receive: @escaping (ChannelWait) -> Received<T>,
-        receiveUntil: @escaping (Instant) throws(Panic) -> Received<T>,
+        send: @escaping (Element, ChannelWait) -> Sent<Element>,
+        receive: @escaping (ChannelWait) -> Received<Element>,
+        receiveUntil: @escaping (Instant) throws(Panic) -> Received<Element>,
         acquireSender: @escaping () -> Void,
         releaseSender: @escaping () -> Void,
         releaseReceiver: @escaping () throws(Panic) -> Void
@@ -33,21 +33,21 @@ struct ChannelEnd<T> {
     }
 
     /// The end of `core`'s channel.
-    init(_ core: ChannelCore<T>) {
+    init(_ core: ChannelCore<Element>) {
         self.init(
-            send: { (message: T, wait: ChannelWait) -> Sent<T> in
+            send: { (message: Element, wait: ChannelWait) -> Sent<Element> in
                 switch wait {
                 case .never: core.send(message, core.waitNever)
                 case .forever: core.send(message, core.waitForever)
                 }
             },
-            receive: { (wait: ChannelWait) -> Received<T> in
+            receive: { (wait: ChannelWait) -> Received<Element> in
                 switch wait {
                 case .never: core.receive(core.waitNever)
                 case .forever: core.receive(core.waitForever)
                 }
             },
-            receiveUntil: { (deadline: Instant) throws(Panic) -> Received<T> in
+            receiveUntil: { (deadline: Instant) throws(Panic) -> Received<Element> in
                 try core.receive({ () throws(Panic) -> Swift.Bool in try core.waitUntil(deadline) })
             },
             acquireSender: core.acquireSender,
@@ -57,7 +57,7 @@ struct ChannelEnd<T> {
 
     /// This end as the other side of a generic call holds it: what it sends crossed back by
     /// `back`, and what it receives or is given back crossed by `toward`.
-    func crossed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> ChannelEnd<Other> {
+    func crossed<Other>(_ toward: @escaping (Element) -> Other, _ back: @escaping (Other) -> Element) -> ChannelEnd<Other> {
         let original = self
         return ChannelEnd<Other>(
             send: { (message: Other, wait: ChannelWait) -> Sent<Other> in
@@ -75,7 +75,7 @@ struct ChannelEnd<T> {
 
 extension Sent {
     /// The message given back, crossed by `toward`.
-    func crossed<Other>(_ toward: (T) -> Other) -> Sent<Other> {
+    func crossed<Other>(_ toward: (Element) -> Other) -> Sent<Other> {
         switch self {
         case .sent: .sent
         case .disconnected(let message): .disconnected(toward(message))
@@ -86,7 +86,7 @@ extension Sent {
 
 extension Received {
     /// The message received, crossed by `toward`.
-    func crossed<Other>(_ toward: (T) -> Other) -> Received<Other> {
+    func crossed<Other>(_ toward: (Element) -> Other) -> Received<Other> {
         switch self {
         case .received(let message): .received(toward(message))
         case .disconnected: .disconnected
@@ -98,14 +98,14 @@ extension Received {
 extension Sender {
     /// `Sender<T>` as generic code that holds its messages otherwise holds it: a sender of the
     /// same channel, which counts as this one, and sends each message crossed back by `back`.
-    public func crossed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> Sender<Other> {
+    public func crossed<Other>(_ toward: @escaping (Element) -> Other, _ back: @escaping (Other) -> Element) -> Sender<Other> {
         Sender<Other>(end.crossed(toward, back))
     }
 }
 
 extension SyncSender {
     /// `SyncSender<T>` as generic code that holds its messages otherwise holds it.
-    public func crossed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> SyncSender<Other> {
+    public func crossed<Other>(_ toward: @escaping (Element) -> Other, _ back: @escaping (Other) -> Element) -> SyncSender<Other> {
         SyncSender<Other>(end.crossed(toward, back))
     }
 }
@@ -113,7 +113,7 @@ extension SyncSender {
 extension Receiver {
     /// `Receiver<T>` as generic code that holds its messages otherwise holds it: the receiver of
     /// the same channel, each message it receives crossed by `toward`.
-    public func crossed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> Receiver<Other> {
+    public func crossed<Other>(_ toward: @escaping (Element) -> Other, _ back: @escaping (Other) -> Element) -> Receiver<Other> {
         Receiver<Other>(end.crossed(toward, back))
     }
 }

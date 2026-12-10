@@ -19,12 +19,12 @@ func formatted(_ write: (Formatter) throws -> FmtResult) throws -> Swift.String 
 @Test func standardRuntimeValuesCarryTheirWitnesses() throws {
     let arguments = Arguments(text: Str("fixed"))
     #expect(try debugged(arguments, Arguments.Debug.self) == "fixed")
-    let displayed = try formatted { try Arguments.Display.fmt(arguments, $0) }
+    let displayed = try formatted { value in try Arguments.Display.fmt(arguments, value) }
     #expect(displayed == "fixed")
 
     let location = Location(file: "source.rs", line: 4, column: 9)
     #expect(try debugged(location, Location.Debug.self) == "Location { file: \"source.rs\", line: 4, column: 9 }")
-    let shown = try formatted { try Location.Display.fmt(location, $0) }
+    let shown = try formatted { value in try Location.Display.fmt(location, value) }
     #expect(shown == "source.rs:4:9")
 
     // A clone of the no-op waker has no data, and the library's own vtable, another allocation
@@ -35,9 +35,9 @@ func formatted(_ write: (Formatter) throws -> FmtResult) throws -> Swift.String 
 }
 
 @Test func pointersAreWrittenAsRustWritesThem() throws {
-    let null = try formatted { try $0.pointer(0) }
+    let null = try formatted { value in try value.pointer(0) }
     #expect(null == "0x0")
-    let plain = try formatted { try $0.pointer(0xbeef) }
+    let plain = try formatted { value in try value.pointer(0xbeef) }
     #expect(plain == "0xbeef")
     let padded = try formatted { formatter in
         formatter.alternate = true
@@ -60,24 +60,24 @@ func formatted(_ write: (Formatter) throws -> FmtResult) throws -> Swift.String 
 
 @Test func aMutableReferencesFormattingIsItsValues() throws {
     var integer = Int32(255)
-    let integerReference = MutRef(get: { integer }, set: { integer = $0 })
-    let octal = try formatted { try MutRef<Int32>.Octal<Integer<Int32>.Octal>.fmt(integerReference, $0) }
+    let integerReference = MutRef(get: { integer }, set: { value in integer = value })
+    let octal = try formatted { value in try MutRef<Int32>.Octal<Integer<Int32>.Octal>.fmt(integerReference, value) }
     #expect(octal == "377")
-    let lowerHex = try formatted { try MutRef<Int32>.LowerHex<Integer<Int32>.LowerHex>.fmt(integerReference, $0) }
+    let lowerHex = try formatted { value in try MutRef<Int32>.LowerHex<Integer<Int32>.LowerHex>.fmt(integerReference, value) }
     #expect(lowerHex == "ff")
-    let upperHex = try formatted { try MutRef<Int32>.UpperHex<Integer<Int32>.UpperHex>.fmt(integerReference, $0) }
+    let upperHex = try formatted { value in try MutRef<Int32>.UpperHex<Integer<Int32>.UpperHex>.fmt(integerReference, value) }
     #expect(upperHex == "FF")
-    let binary = try formatted { try MutRef<Int32>.Binary<Integer<Int32>.Binary>.fmt(integerReference, $0) }
+    let binary = try formatted { value in try MutRef<Int32>.Binary<Integer<Int32>.Binary>.fmt(integerReference, value) }
     #expect(binary == "11111111")
 
     var floating = 12.5
-    let floatingReference = MutRef(get: { floating }, set: { floating = $0 })
-    let lowerExp = try formatted {
-        try MutRef<Swift.Double>.LowerExp<Floating<Swift.Double>.LowerExp>.fmt(floatingReference, $0)
+    let floatingReference = MutRef(get: { floating }, set: { value in floating = value })
+    let lowerExp = try formatted {value in 
+        try MutRef<Swift.Double>.LowerExp<Floating<Swift.Double>.LowerExp>.fmt(floatingReference, value)
     }
     #expect(lowerExp == "1.25e1")
-    let upperExp = try formatted {
-        try MutRef<Swift.Double>.UpperExp<Floating<Swift.Double>.UpperExp>.fmt(floatingReference, $0)
+    let upperExp = try formatted {value in 
+        try MutRef<Swift.Double>.UpperExp<Floating<Swift.Double>.UpperExp>.fmt(floatingReference, value)
     }
     #expect(upperExp == "1.25E1")
 }

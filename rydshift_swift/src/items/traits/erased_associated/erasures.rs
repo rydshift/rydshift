@@ -103,8 +103,8 @@ const EXACT_SIZE: Erasure = beside_iterator(
     "erasedIteratorOfExact",
 );
 
-/// A trait made of, or that takes in, the items of an iterator, `A`, which its bound names.
-const ITEMS: Erasure = of(&["A"]);
+/// A trait made of, or that takes in, the items of an iterator, `Item`, which its bound names.
+const ITEMS: Erasure = of(&["Item"]);
 
 /// The erasure of a bound by `trait_id`, where the runtime has one: none for a trait of the
 /// crate's, whose forwarding enum the module writes, and for one of the standard library's whose

@@ -20,7 +20,7 @@ private func ran(_ output: RustResult<ProcessOutput, IoError>) -> ProcessOutput?
 @Test func aWaitStatusIsShownAsRustsUnixLibraryShowsIt() throws {
     #if canImport(Darwin)
         let shown = try [0, 256, 0x8b, 0x117f, 0x137f].map { (raw: Int32) in
-            try formatted { ProcessExitStatus.Display.fmt(Process.exitStatusFromRaw(raw), $0) }
+            try formatted { value in ProcessExitStatus.Display.fmt(Process.exitStatusFromRaw(raw), value) }
         }
         #expect(
             shown == [
@@ -34,7 +34,7 @@ private func ran(_ output: RustResult<ProcessOutput, IoError>) -> ProcessOutput?
         #expect(Process.exitStatusContinued(ProcessExitStatus(raw: 0x137f)))
     #else
         let shown = try [0, 256, 0x8b, 0x137f, 0xffff, -1].map { (raw: Int32) in
-            try formatted { try ProcessExitStatus.Display.fmt(Process.exitStatusFromRaw(raw), $0) }
+            try formatted { value in try ProcessExitStatus.Display.fmt(Process.exitStatusFromRaw(raw), value) }
         }
         #expect(
             shown == [
@@ -47,7 +47,7 @@ private func ran(_ output: RustResult<ProcessOutput, IoError>) -> ProcessOutput?
             ])
         #expect(Process.exitStatusStoppedSignal(ProcessExitStatus(raw: 0x137f)) == 19)
     #endif
-    let debugged = try formatted { ProcessExitStatus.Debug.fmt(ProcessExitStatus(raw: 256), $0) }
+    let debugged = try formatted { value in ProcessExitStatus.Debug.fmt(ProcessExitStatus(raw: 256), value) }
     #expect(debugged == "ExitStatus(unix_wait_status(256))")
     #expect(Process.exitStatusCode(ProcessExitStatus(raw: 768)) == 3)
     #expect(Process.exitStatusSignal(ProcessExitStatus(raw: 15)) == 15)

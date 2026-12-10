@@ -13,8 +13,8 @@ extension BTreeMap {
     /// entry the view lent before reaches the same pair. The view compares each key made back, so
     /// the keys' `cmp` runs as this map's would, and drops what it drops as this map would.
     public func placed<OtherKey, Other>(
-        _ keyToward: @escaping (K) -> OtherKey, _ keyBack: @escaping (OtherKey) -> K,
-        _ toward: @escaping (V) -> Other, _ back: @escaping (Other) -> V
+        _ keyToward: @escaping (MapKey) -> OtherKey, _ keyBack: @escaping (OtherKey) -> MapKey,
+        _ toward: @escaping (Payload) -> Other, _ back: @escaping (Other) -> Payload
     ) -> BTreeMap<OtherKey, Other> {
         if let source = placing?.source as? BTreeMap<OtherKey, Other> { return source }
         let writing = Placing(source: self) { [self] (changed: BTreeMap<OtherKey, Other>) in
@@ -29,7 +29,7 @@ extension BTreeMap {
             { (key: OtherKey, other: OtherKey) in compare(keyBack(key), keyBack(other)) },
             EntryDrops(key: crossedDrop(drops.key, keyBack), value: crossedDrop(drops.value, back)),
             placing: writing)
-        made.root = root.map { (tree: TreeNode<K, V>) in tree.crossedPairs(keyToward, toward, parent: nil) }
+        made.root = root.map { (tree: TreeNode<MapKey, Payload>) in tree.crossedPairs(keyToward, toward, parent: nil) }
         made.length = length
         viewing.add { [weak self, weak made] () -> Swift.Bool in
             guard let self, let made else { return false }
@@ -37,7 +37,7 @@ extension BTreeMap {
             if let view = made.root, let tree = root, view.sameShape(tree) {
                 view.refresh(tree, toward)
             } else {
-                made.root = root.map { (tree: TreeNode<K, V>) in tree.crossedPairs(keyToward, toward, parent: nil) }
+                made.root = root.map { (tree: TreeNode<MapKey, Payload>) in tree.crossedPairs(keyToward, toward, parent: nil) }
             }
             made.length = length
             made.viewers?.refresh()
@@ -62,8 +62,8 @@ extension BTreeMap {
     }
 
     /// `placed` of a map whose keys both sides hold alike.
-    public func placed<Other>(_ toward: @escaping (V) -> Other, _ back: @escaping (Other) -> V) -> BTreeMap<K, Other> {
-        placed({ (key: K) in key }, { (key: K) in key }, toward, back)
+    public func placed<Other>(_ toward: @escaping (Payload) -> Other, _ back: @escaping (Other) -> Payload) -> BTreeMap<MapKey, Other> {
+        placed({ (key: MapKey) in key }, { (key: MapKey) in key }, toward, back)
     }
 }
 
@@ -75,7 +75,7 @@ extension TreeNode {
         case (nil, nil): return true
         case (let mine?, let theirs?):
             return mine.count == theirs.count
-                && zip(mine, theirs).allSatisfy { (pair: (TreeNode<K, V>, TreeNode<OtherKey, OtherValue>)) in
+                && zip(mine, theirs).allSatisfy { (pair: (TreeNode<Key, Payload>, TreeNode<OtherKey, OtherValue>)) in
                     pair.0.sameShape(pair.1)
                 }
         default: return false
@@ -85,7 +85,7 @@ extension TreeNode {
     /// Holds the values of `source`, a tree of this one's shape, each made by `toward`, in this
     /// node and each under it, which stay the nodes they are.
     func refresh<SourceKey, SourceValue>(
-        _ source: TreeNode<SourceKey, SourceValue>, _ toward: (SourceValue) -> V
+        _ source: TreeNode<SourceKey, SourceValue>, _ toward: (SourceValue) -> Payload
     ) {
         values = source.values.map(toward)
         guard let edges, let sources = source.edges else { return }
@@ -96,7 +96,7 @@ extension TreeNode {
 extension BTreeSet {
     /// The set as the other side of a call holds it, where both reach it as one place: a set of a
     /// view of this one's map (`BTreeMap.placed`), each of whose changes is made this set's too.
-    public func placed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> BTreeSet<Other> {
+    public func placed<Other>(_ toward: @escaping (Held) -> Other, _ back: @escaping (Other) -> Held) -> BTreeSet<Other> {
         BTreeSet<Other>(map.placed(toward, back, { () in () }, { () in () }))
     }
 }

@@ -3,7 +3,7 @@
 
 /// Vectors the tests make where they read their elements and not their capacity.
 extension Vec {
-    convenience init(elements: [T]) {
+    convenience init(elements: [Held]) {
         self.init(elements: elements, growth: .unknown)
     }
 

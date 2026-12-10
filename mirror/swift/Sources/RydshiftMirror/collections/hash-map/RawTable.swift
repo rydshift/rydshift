@@ -1,7 +1,7 @@
 /// hashbrown's `RawTable`, byte for byte: its control bytes, the buckets they describe, how a
 /// hash probes them, where an item goes, when the table grows or rehashes in place, and the order
 /// it iterates in, which is a map's.
-final class RawTable<T> {
+final class RawTable<Element> {
     let group: TableGroup
     /// The size of an item, which sets how many buckets a small table starts with; absent where
     /// nothing can tell it, as for an item of four bytes or more.
@@ -10,7 +10,7 @@ final class RawTable<T> {
     var bucketMask: Swift.Int
     /// A byte per bucket, then the first group's bytes again, so a group read past the end wraps.
     var ctrl: [UInt8]
-    var slots: [T?]
+    var slots: [Element?]
     var items: Swift.Int
     var growthLeft: Swift.Int
     /// The table this one is a copy of, lent to generic code that holds the items otherwise,
@@ -18,7 +18,7 @@ final class RawTable<T> {
     var origin: AnyObject?
 
     init(
-        _ group: TableGroup, _ itemSize: Swift.Int?, _ bucketMask: Swift.Int, _ ctrl: [UInt8], _ slots: [T?],
+        _ group: TableGroup, _ itemSize: Swift.Int?, _ bucketMask: Swift.Int, _ ctrl: [UInt8], _ slots: [Element?],
         items: Swift.Int = 0, growthLeft: Swift.Int = 0
     ) {
         self.group = group
@@ -31,29 +31,29 @@ final class RawTable<T> {
     }
 
     /// The table of no buckets: one group of `empty` bytes that no item is ever written to.
-    static func empty(_ group: TableGroup, _ itemSize: Swift.Int?) -> RawTable<T> {
+    static func empty(_ group: TableGroup, _ itemSize: Swift.Int?) -> RawTable<Element> {
         RawTable(group, itemSize, 0, [UInt8](repeating: TableGroup.empty, count: group.width), [])
     }
 
     /// A table of `buckets` buckets, all of them `empty`.
-    static func ofBuckets(_ group: TableGroup, _ itemSize: Swift.Int?, _ buckets: Swift.Int) -> RawTable<T> {
+    static func ofBuckets(_ group: TableGroup, _ itemSize: Swift.Int?, _ buckets: Swift.Int) -> RawTable<Element> {
         RawTable(
             group, itemSize, buckets - 1,
             [UInt8](repeating: TableGroup.empty, count: buckets + group.width),
-            [T?](repeating: nil, count: buckets),
+            [Element?](repeating: nil, count: buckets),
             growthLeft: bucketMaskToCapacity(buckets - 1))
     }
 
     /// A table for `capacity` items (`with_capacity`).
     static func withCapacity(
         _ capacity: Swift.Int, _ group: TableGroup, _ itemSize: Swift.Int?
-    ) throws(Panic) -> RawTable<T> {
+    ) throws(Panic) -> RawTable<Element> {
         if capacity == 0 { return empty(group, itemSize) }
         return ofBuckets(group, itemSize, try capacityToBuckets(capacity, group, itemSize))
     }
 
     /// The table with each item made another by `each`, in the same bucket.
-    func mapped<Mapped, Failure: Swift.Error>(_ each: (T) throws(Failure) -> Mapped) throws(Failure) -> RawTable<Mapped> {
+    func mapped<Mapped, Failure: Swift.Error>(_ each: (Element) throws(Failure) -> Mapped) throws(Failure) -> RawTable<Mapped> {
         var slots: [Mapped?] = []
         slots.reserveCapacity(self.slots.count)
         for slot in self.slots {
@@ -72,7 +72,7 @@ final class RawTable<T> {
     var capacity: Swift.Int { items + growthLeft }
 
     /// The item of the full bucket `index`.
-    func item(_ index: Swift.Int) -> T {
+    func item(_ index: Swift.Int) -> Element {
         guard let item = slots[index] else { preconditionFailure("a full bucket of a hash table holds no item") }
         return item
     }
@@ -95,7 +95,7 @@ final class RawTable<T> {
     }
 
     /// The bucket of the item `eq` accepts among those of `hash`'s tag, asking it in probe order.
-    func find(_ hash: UInt64, _ eq: (T) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Int? {
+    func find(_ hash: UInt64, _ eq: (Element) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.Int? {
         let tag = tagOf(hash)
         var position = probeStart(hash)
         var stride = group.width
@@ -134,7 +134,7 @@ final class RawTable<T> {
     /// in one probe (`find_or_find_insert_index_inner`): a match ends it, and so does a group
     /// with an `empty` byte once a free bucket is known.
     func findOrInsertIndex(
-        _ hash: UInt64, _ eq: (T) throws(Panic) -> Swift.Bool
+        _ hash: UInt64, _ eq: (Element) throws(Panic) -> Swift.Bool
     ) throws(Panic) -> (found: Swift.Bool, index: Swift.Int) {
         let tag = tagOf(hash)
         var insertIndex: Swift.Int? = nil
@@ -157,7 +157,7 @@ final class RawTable<T> {
     }
 
     /// Writes an item of `hash` into the free bucket `index` (`insert_at_index`).
-    func insert(at index: Swift.Int, _ hash: UInt64, _ item: T) {
+    func insert(at index: Swift.Int, _ hash: UInt64, _ item: Element) {
         if ctrl[index] == TableGroup.empty { growthLeft -= 1 }
         setCtrl(index, tagOf(hash))
         slots[index] = item
@@ -167,7 +167,7 @@ final class RawTable<T> {
     /// Inserts an item a reserve has made room for, wherever its hash finds a free bucket
     /// (`insert_no_grow`).
     @discardableResult
-    func insertNoGrow(_ hash: UInt64, _ item: T) -> Swift.Int {
+    func insertNoGrow(_ hash: UInt64, _ item: Element) -> Swift.Int {
         let index = findInsertIndex(hash)
         insert(at: index, hash, item)
         return index
@@ -177,7 +177,7 @@ final class RawTable<T> {
     /// without meeting an `empty` byte, which every byte of the group around it being full would
     /// allow; it is `deleted` then, and does not give room back.
     @discardableResult
-    func erase(_ index: Swift.Int) -> T {
+    func erase(_ index: Swift.Int) -> Element {
         let before = (index - group.width) & bucketMask
         let unbroken = group.trailingNonEmpty(ctrl, before) + group.leadingNonEmpty(ctrl, index) >= group.width
         if !unbroken { growthLeft += 1 }
@@ -204,14 +204,14 @@ final class RawTable<T> {
     func clearNoDrop() {
         if bucketMask != 0 {
             ctrl = [UInt8](repeating: TableGroup.empty, count: ctrl.count)
-            slots = [T?](repeating: nil, count: slots.count)
+            slots = [Element?](repeating: nil, count: slots.count)
         }
         items = 0
         growthLeft = bucketMaskToCapacity(bucketMask)
     }
 
     /// Takes the buckets of `source`, which replace what the table held.
-    func adopt(_ source: RawTable<T>) {
+    func adopt(_ source: RawTable<Element>) {
         bucketMask = source.bucketMask
         ctrl = source.ctrl
         slots = source.slots
@@ -221,7 +221,7 @@ final class RawTable<T> {
 
     /// Moves every item into a table for `capacity`, hashing each in order of its bucket. A
     /// hash that panics leaves the table as it was.
-    func resize(_ capacity: Swift.Int, _ hasher: (T) throws(Panic) -> UInt64) throws(Panic) {
+    func resize(_ capacity: Swift.Int, _ hasher: (Element) throws(Panic) -> UInt64) throws(Panic) {
         let next = try RawTable.withCapacity(capacity, group, itemSize)
         for index in fullIndices() {
             let moved = item(index)
@@ -260,7 +260,7 @@ final class RawTable<T> {
     /// in; one taken by an item not yet rehashed swaps with it. A hash that panics frees every
     /// item not yet rehashed, in order of its bucket, dropping each by `dropItem` as it unwinds.
     func rehashInPlace(
-        _ hasher: (T) throws(Panic) -> UInt64, _ dropItem: ((T) throws(Panic) -> Void)?
+        _ hasher: (Element) throws(Panic) -> UInt64, _ dropItem: ((Element) throws(Panic) -> Void)?
     ) throws(Panic) {
         prepareRehashInPlace()
         do {
@@ -305,8 +305,8 @@ final class RawTable<T> {
     /// rehash in place drops items, those a hash that panics leaves unplaced. Room that cannot be
     /// counted or laid out panics as hashbrown's does.
     func reserve(
-        _ additional: Swift.UInt, _ hasher: (T) throws(Panic) -> UInt64,
-        _ dropItem: ((T) throws(Panic) -> Void)? = nil
+        _ additional: Swift.UInt, _ hasher: (Element) throws(Panic) -> UInt64,
+        _ dropItem: ((Element) throws(Panic) -> Void)? = nil
     ) throws(Panic) {
         if try !tryReserve(additional, hasher, dropItem) { try capacityOverflow() }
     }
@@ -314,8 +314,8 @@ final class RawTable<T> {
     /// `try_reserve`: as `reserve`, but whether the room fits, the table left as it was where it
     /// does not.
     func tryReserve(
-        _ additional: Swift.UInt, _ hasher: (T) throws(Panic) -> UInt64,
-        _ dropItem: ((T) throws(Panic) -> Void)? = nil
+        _ additional: Swift.UInt, _ hasher: (Element) throws(Panic) -> UInt64,
+        _ dropItem: ((Element) throws(Panic) -> Void)? = nil
     ) throws(Panic) -> Swift.Bool {
         if additional <= Swift.UInt(growthLeft) { return true }
         let (newItems, overflowed) = Swift.UInt(items).addingReportingOverflow(additional)
@@ -334,7 +334,7 @@ final class RawTable<T> {
     }
 
     /// Shrinks the table as far as it holds `minimum` and its items (`shrink_to`).
-    func shrink(to minimum: Swift.Int, _ hasher: (T) throws(Panic) -> UInt64) throws(Panic) {
+    func shrink(to minimum: Swift.Int, _ hasher: (Element) throws(Panic) -> UInt64) throws(Panic) {
         let wanted = Swift.max(items, minimum)
         if wanted == 0 {
             adopt(RawTable.empty(group, itemSize))
@@ -351,8 +351,8 @@ final class RawTable<T> {
 
     /// A table of the same buckets and control bytes, its items made by `copy` in order of
     /// their buckets.
-    func cloned(_ copy: (T) throws(Panic) -> T) throws(Panic) -> RawTable<T> {
-        var copies = [T?](repeating: nil, count: slots.count)
+    func cloned(_ copy: (Element) throws(Panic) -> Element) throws(Panic) -> RawTable<Element> {
+        var copies = [Element?](repeating: nil, count: slots.count)
         for index in fullIndices() { copies[index] = try copy(item(index)) }
         return RawTable(group, itemSize, bucketMask, ctrl, copies, items: items, growthLeft: growthLeft)
     }

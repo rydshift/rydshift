@@ -15,7 +15,7 @@ func crossedPlace<Held, Other>(
 
 extension Cursor {
     public func crossed<Crossed, Failure: Swift.Error>(
-        _ each: (T) throws(Failure) -> Crossed
+        _ each: (Element) throws(Failure) -> Crossed
     ) throws(Failure) -> Cursor<Crossed> {
         Cursor<Crossed>(try each(inner), pos: pos)
     }
@@ -23,7 +23,7 @@ extension Cursor {
 
 extension IoTake {
     public func crossed<Crossed, Failure: Swift.Error>(
-        _ each: (T) throws(Failure) -> Crossed
+        _ each: (Element) throws(Failure) -> Crossed
     ) throws(Failure) -> IoTake<Crossed> {
         IoTake<Crossed>(try each(inner), len: len, limit: limit)
     }
@@ -31,7 +31,7 @@ extension IoTake {
 
 extension IoChain {
     public func crossed<First, Second, Failure: Swift.Error>(
-        _ first: (T) throws(Failure) -> First, _ second: (U) throws(Failure) -> Second
+        _ first: (Element) throws(Failure) -> First, _ second: (Output) throws(Failure) -> Second
     ) throws(Failure) -> IoChain<First, Second> {
         IoChain<First, Second>(try first(self.first), try second(self.second), doneFirst: doneFirst)
     }
@@ -39,7 +39,7 @@ extension IoChain {
 
 extension BufReader {
     public func crossed<Crossed, Failure: Swift.Error>(
-        _ each: (R) throws(Failure) -> Crossed
+        _ each: (Reader) throws(Failure) -> Crossed
     ) throws(Failure) -> BufReader<Crossed> {
         BufReader<Crossed>(try each(inner), buf, pos: pos, filled: filled, initialized: initialized)
     }
@@ -48,7 +48,7 @@ extension BufReader {
 extension BufWriter {
     /// The writer moved to the other side, which holds what it wraps as `toward` makes it.
     public func crossed<Other>(
-        _ toward: @escaping (W) -> Other, _ back: @escaping (Other) -> W
+        _ toward: @escaping (Writer) -> Other, _ back: @escaping (Other) -> Writer
     ) -> BufWriter<Other> {
         BufWriter<Other>(
             inner: toward(inner), buf: buf, panicked: panicked,
@@ -69,7 +69,7 @@ extension BufWriter {
 
     /// A view of the writer lent mutably to the other side: it shares the buffer and writes
     /// through this writer's own of what it wraps, which it reads as `toward` makes it.
-    public func viewed<Other>(_ toward: @escaping (W) -> Other) -> BufWriter<Other> {
+    public func viewed<Other>(_ toward: @escaping (Writer) -> Other) -> BufWriter<Other> {
         BufWriter<Other>(
             inner: toward(inner), buf: buf, panicked: panicked,
             write: { (_: MutRef<Other>, bytes: ArraySlice<UInt8>) in
@@ -88,12 +88,12 @@ extension BufWriter {
 
 extension LineWriter {
     public func crossed<Other>(
-        _ toward: @escaping (W) -> Other, _ back: @escaping (Other) -> W
+        _ toward: @escaping (Writer) -> Other, _ back: @escaping (Other) -> Writer
     ) -> LineWriter<Other> {
         LineWriter<Other>(inner.crossed(toward, back))
     }
 
-    public func viewed<Other>(_ toward: @escaping (W) -> Other) -> LineWriter<Other> {
+    public func viewed<Other>(_ toward: @escaping (Writer) -> Other) -> LineWriter<Other> {
         LineWriter<Other>(inner.viewed(toward))
     }
 }

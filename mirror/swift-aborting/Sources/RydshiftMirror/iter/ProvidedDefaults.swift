@@ -7,14 +7,14 @@
 extension IteratorProvidedWitness {
     /// `eq`, and `ne` before it negates it, as `eq_by` of `==`.
     public static func eqByEq<
-        I, Witness1: IntoIteratorWitness, Witness2: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue,
+        Iterable, Witness1: IntoIteratorWitness, Witness2: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue,
         DropItem1: DropGlue
     >(
-        _ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type,
+        _ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type,
         _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location
     ) -> Swift.Bool
     where
-        Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, DropI.Value == I,
+        Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, DropI.Value == Iterable,
         DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item
     {
         let compared = Owning<Item, Witness1.Item, Location, Location, Swift.Bool>(
@@ -27,15 +27,15 @@ extension IteratorProvidedWitness {
     /// `partial_cmp`, and `lt` and its kin before they read the ordering, as `partial_cmp_by` of
     /// `partial_cmp`.
     public static func partialCmpByPartialCmp<
-        I, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue,
+        Iterable, Witness1: IntoIteratorWitness, Witness2: PartialOrdWitness, Witness3: PartialEqWitness, DropI: DropGlue,
         DropIntoIter1: DropGlue, DropItem1: DropGlue
     >(
-        _ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type,
+        _ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type,
         _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type, _ caller: Location
     ) -> Ordering?
     where
-        Witness1.Value == I, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item,
-        Witness3.Other == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter,
+        Witness1.Value == Iterable, Witness2.Value == Item, Witness2.Other == Witness1.Item, Witness3.Value == Item,
+        Witness3.Other == Witness1.Item, DropI.Value == Iterable, DropIntoIter1.Value == Witness1.IntoIter,
         DropItem1.Value == Witness1.Item
     {
         let compared = Owning<Item, Witness1.Item, Location, Location, Ordering?>(
@@ -48,16 +48,16 @@ extension IteratorProvidedWitness {
     /// `cmp`, as `cmp_by` of `cmp`, handed the glue of its items, which `cmp_by` takes of what it
     /// compares them to and `cmp` pins to them.
     public static func cmpByCmp<
-        I, Witness1: IntoIteratorWitness, Witness2: OrdWitness, Witness3: PartialOrdWitness,
+        Iterable, Witness1: IntoIteratorWitness, Witness2: OrdWitness, Witness3: PartialOrdWitness,
         Witness4: PartialEqWitness, DropI: DropGlue, DropIntoIter1: DropGlue, DropItem: DropGlue
     >(
-        _ param0: Value, _ param1: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type,
+        _ param0: Value, _ param1: Iterable, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type,
         _ witness4: Witness4.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type,
         _ dropItem: DropItem.Type, _ caller: Location
     ) -> Ordering
     where
-        Witness1.Value == I, Witness1.Item == Item, Witness2.Value == Item, Witness3.Value == Item,
-        Witness3.Other == Item, Witness4.Value == Item, Witness4.Other == Item, DropI.Value == I,
+        Witness1.Value == Iterable, Witness1.Item == Item, Witness2.Value == Item, Witness3.Value == Item,
+        Witness3.Other == Item, Witness4.Value == Item, Witness4.Other == Item, DropI.Value == Iterable,
         DropIntoIter1.Value == Witness1.IntoIter, DropItem.Value == Item
     {
         let compared = Owning<Item, Witness1.Item, Location, Location, Ordering>(
@@ -83,19 +83,19 @@ extension IteratorProvidedWitness {
     /// glue of what it maps to. No impl's own `map` gives back a `Map`, which only the standard
     /// library builds, so it never returns.
     public static func mapKeyed<
-        B, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropB: DropGlue,
+        Mapped, Witness2: OrdWitness, Witness3: PartialOrdWitness, Witness4: PartialEqWitness, DropB: DropGlue,
         DropKeyed: DropGlue
     >(
-        _ param0: Value, _ param1: Owning<Item, Location, Location, B>, _ witness2: Witness2.Type,
+        _ param0: Value, _ param1: Owning<Item, Location, Location, Mapped>, _ witness2: Witness2.Type,
         _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropB: DropB.Type, _ dropKeyed: DropKeyed.Type,
         _ caller: Location
     ) -> Never
     where
-        Witness2.Value == B, Witness3.Value == B, Witness3.Other == B, Witness4.Value == B, Witness4.Other == B,
-        DropB.Value == B, DropKeyed.Value == (B, Item)
+        Witness2.Value == Mapped, Witness3.Value == Mapped, Witness3.Other == Mapped, Witness4.Value == Mapped, Witness4.Other == Mapped,
+        DropB.Value == Mapped, DropKeyed.Value == (Mapped, Item)
     {
-        let keyed = Owning<Item, Location, Location, (B, Item)>(
-            { (item: Item, at: Location, definition: Location) -> (B, Item) in
+        let keyed = Owning<Item, Location, Location, (Mapped, Item)>(
+            { (item: Item, at: Location, definition: Location) -> (Mapped, Item) in
                 (param1.call(item, at, definition), item)
             }, drop: { () in param1.drop() })
         _ = map(param0, keyed, dropKeyed, caller)
@@ -104,11 +104,11 @@ extension IteratorProvidedWitness {
 
     /// `is_sorted_by_key`, as `map` of its closure. No impl's own `map` gives back a `Map`, so it
     /// never returns.
-    public static func mapItself<K, Witness4: PartialOrdWitness, Witness5: PartialEqWitness, DropK: DropGlue>(
-        _ param0: Value, _ param1: Owning<Item, Location, Location, K>, _ witness4: Witness4.Type,
+    public static func mapItself<Key, Witness4: PartialOrdWitness, Witness5: PartialEqWitness, DropK: DropGlue>(
+        _ param0: Value, _ param1: Owning<Item, Location, Location, Key>, _ witness4: Witness4.Type,
         _ witness5: Witness5.Type, _ dropK: DropK.Type, _ caller: Location
     ) -> Never
-    where Witness4.Value == K, Witness4.Other == K, Witness5.Value == K, Witness5.Other == K, DropK.Value == K {
+    where Witness4.Value == Key, Witness4.Other == Key, Witness5.Value == Key, Witness5.Other == Key, DropK.Value == Key {
         _ = map(param0, param1, dropK, caller)
         fatalError("an impl's own map gave back a Map")
     }

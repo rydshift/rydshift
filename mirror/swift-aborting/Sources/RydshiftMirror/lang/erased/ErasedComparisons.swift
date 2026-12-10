@@ -24,13 +24,13 @@ extension ErasedPartialEq {
 func erasedEq<Witness: PartialEqWitness, Value, Other>(
     _ witness: Witness.Type, _ value: Value, _ other: Other, _ location: Location
 ) -> Swift.Bool {
-    Witness.eq(value as! Witness.Value, other as! Witness.Other, at: location)
+    Witness.eq(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(other, Witness.Other.self, "Witness.Other"), at: location)
 }
 
 func erasedNe<Witness: PartialEqWitness, Value, Other>(
     _ witness: Witness.Type, _ value: Value, _ other: Other
 ) -> Swift.Bool {
-    Witness.ne(value as! Witness.Value, other as! Witness.Other)
+    Witness.ne(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(other, Witness.Other.self, "Witness.Other"))
 }
 
 /// One comparison of `PartialOrd`, which an erased witness forwards to the impl's.
@@ -78,15 +78,15 @@ extension ErasedPartialOrd {
 func erasedPartialCmp<Witness: PartialOrdWitness, Value, Other>(
     _ witness: Witness.Type, _ value: Value, _ other: Other, _ location: Location
 ) -> Ordering? {
-    Witness.partialCmp(value as! Witness.Value, other as! Witness.Other, at: location)
+    Witness.partialCmp(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(other, Witness.Other.self, "Witness.Other"), at: location)
 }
 
 func erasedCompared<Witness: PartialOrdWitness, Value, Other>(
     _ witness: Witness.Type, _ comparison: Comparison, _ value: Value, _ other: Other,
     _ location: Location
 ) -> Swift.Bool {
-    let held = value as! Witness.Value
-    let compared = other as! Witness.Other
+    let held = castOrAbort(value, Witness.Value.self, "Witness.Value")
+    let compared = castOrAbort(other, Witness.Other.self, "Witness.Other")
     switch comparison {
     case .lt: return Witness.lt(held, compared, at: location)
     case .le: return Witness.le(held, compared, at: location)
@@ -98,8 +98,8 @@ func erasedCompared<Witness: PartialOrdWitness, Value, Other>(
 func erasedChaining<Witness: PartialOrdWitness, Value, Other>(
     _ witness: Witness.Type, less: Swift.Bool, _ value: Value, _ other: Other
 ) -> Swift.Bool? {
-    let held = value as! Witness.Value
-    let compared = other as! Witness.Other
+    let held = castOrAbort(value, Witness.Value.self, "Witness.Value")
+    let compared = castOrAbort(other, Witness.Other.self, "Witness.Other")
     return less
         ? Witness.chainingLess(held, compared)
         : Witness.chainingGreater(held, compared)
@@ -157,38 +157,37 @@ enum Chosen {
 func erasedCmp<Witness: OrdWitness, Value>(
     _ witness: Witness.Type, _ value: Value, _ other: Value
 ) -> Ordering {
-    Witness.cmp(value as! Witness.Value, other as! Witness.Value)
+    Witness.cmp(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(other, Witness.Value.self, "Witness.Value"))
 }
 
 func erasedChosen<Witness: OrdWitness, Value>(
     _ witness: Witness.Type, _ chosen: Chosen, _ value: Value, _ other: Value
 ) -> Value {
-    let held = value as! Witness.Value
-    let compared = other as! Witness.Value
+    let held = castOrAbort(value, Witness.Value.self, "Witness.Value")
+    let compared = castOrAbort(other, Witness.Value.self, "Witness.Value")
     switch chosen {
-    case .max: return Witness.max(held, compared) as! Value
-    case .min: return Witness.min(held, compared) as! Value
+    case .max: return castOrAbort(Witness.max(held, compared), Value.self, "Value")
+    case .min: return castOrAbort(Witness.min(held, compared), Value.self, "Value")
     }
 }
 
 func erasedClamp<Witness: OrdWitness, Value>(
     _ witness: Witness.Type, _ value: Value, _ low: Value, _ high: Value, _ location: Location
 ) -> Value {
-    Witness.clamp(
-        value as! Witness.Value, low as! Witness.Value, high as! Witness.Value, at: location)
-        as! Value
+    castOrAbort(Witness.clamp(
+        castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(low, Witness.Value.self, "Witness.Value"), castOrAbort(high, Witness.Value.self, "Witness.Value"), at: location), Value.self, "Value")
 }
 
 func erasedChosenDropping<Witness: OrdWitness, Glue: DropGlue>(
     _ witness: Witness.Type, _ chosen: Chosen, _ value: Glue.Value, _ other: Glue.Value,
     _ dropValue: Glue.Type
 ) -> Glue.Value {
-    let held = value as! Witness.Value
-    let compared = other as! Witness.Value
+    let held = castOrAbort(value, Witness.Value.self, "Witness.Value")
+    let compared = castOrAbort(other, Witness.Value.self, "Witness.Value")
     let dropping = RecastGlue<Glue, Witness.Value>.self
     switch chosen {
-    case .max: return Witness.maxDropping(held, compared, dropping) as! Glue.Value
-    case .min: return Witness.minDropping(held, compared, dropping) as! Glue.Value
+    case .max: return castOrAbort(Witness.maxDropping(held, compared, dropping), Glue.Value.self, "Glue.Value")
+    case .min: return castOrAbort(Witness.minDropping(held, compared, dropping), Glue.Value.self, "Glue.Value")
     }
 }
 
@@ -196,9 +195,9 @@ func erasedClampDropping<Witness: OrdWitness, Glue: DropGlue>(
     _ witness: Witness.Type, _ value: Glue.Value, _ low: Glue.Value, _ high: Glue.Value,
     _ dropValue: Glue.Type, _ location: Location
 ) -> Glue.Value {
-    Witness.clampDropping(
-        value as! Witness.Value, low as! Witness.Value, high as! Witness.Value,
-        RecastGlue<Glue, Witness.Value>.self, at: location) as! Glue.Value
+    castOrAbort(Witness.clampDropping(
+        castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(low, Witness.Value.self, "Witness.Value"), castOrAbort(high, Witness.Value.self, "Witness.Value"),
+        RecastGlue<Glue, Witness.Value>.self, at: location), Glue.Value.self, "Glue.Value")
 }
 
 /// The `PartialOrd` an erased `Ord`'s impl compares by: the impl's `Comparing`.
@@ -236,14 +235,14 @@ func erasedHash<Witness: HashWitness, Value, Hashing: HasherWitness>(
     _ witness: Witness.Type, _ value: Value, _ state: MutRef<Hashing.Value>,
     _ hashing: Hashing.Type
 ) {
-    Witness.hash(value as! Witness.Value, state, hashing)
+    Witness.hash(castOrAbort(value, Witness.Value.self, "Witness.Value"), state, hashing)
 }
 
 func erasedHashSlice<Witness: HashWitness, Value, Hashing: HasherWitness>(
     _ witness: Witness.Type, _ values: ArraySlice<Value>, _ state: MutRef<Hashing.Value>,
     _ hashing: Hashing.Type
 ) {
-    let held = ArraySlice(values.map { (value: Value) in value as! Witness.Value })
+    let held = ArraySlice(values.map { (value: Value) in castOrAbort(value, Witness.Value.self, "Witness.Value") })
     Witness.hashSlice(held, state, hashing)
 }
 
@@ -261,7 +260,7 @@ extension ErasedDefault {
 func erasedDefault<Witness: DefaultWitness, Value>(
     _ witness: Witness.Type, _ value: Value.Type
 ) -> Value {
-    Witness.default() as! Value
+    castOrAbort(Witness.default(), Value.self, "Value")
 }
 
 /// `Copy` of such a value.
@@ -276,5 +275,5 @@ extension ErasedCopy {
 }
 
 func erasedCopy<Witness: CopyWitness, Value>(_ witness: Witness.Type, _ value: Value) -> Value {
-    Witness.copy(value as! Witness.Value) as! Value
+    castOrAbort(Witness.copy(castOrAbort(value, Witness.Value.self, "Witness.Value")), Value.self, "Value")
 }

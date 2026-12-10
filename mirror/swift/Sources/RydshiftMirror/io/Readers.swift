@@ -89,29 +89,29 @@ public enum SliceRead: IoReadWitness, IoBufReadWitness {
 
 /// `io::Cursor<T>`: what it holds and the place it reads from. An object, so a `&mut` of one is
 /// the cursor itself.
-public final class Cursor<T> {
-    public var inner: T
+public final class Cursor<Element> {
+    public var inner: Element
     public var pos: Swift.UInt64
 
-    public init(_ inner: T) {
+    public init(_ inner: Element) {
         self.inner = inner
         pos = 0
     }
 
-    init(_ inner: T, pos: Swift.UInt64) {
+    init(_ inner: Element, pos: Swift.UInt64) {
         self.inner = inner
         self.pos = pos
     }
 
     /// `mem::replace` of the cursor a `&mut` is, and an assignment through one.
-    public func replace(with other: Cursor<T>) -> Cursor<T> {
+    public func replace(with other: Cursor<Element>) -> Cursor<Element> {
         let old = Cursor(inner, pos: pos)
         (inner, pos) = (other.inner, other.pos)
         return old
     }
 
     /// `mem::swap` of two cursors.
-    public func swap(with other: Cursor<T>) {
+    public func swap(with other: Cursor<Element>) {
         if self === other { return }
         Swift.swap(&inner, &other.inner)
         Swift.swap(&pos, &other.pos)
@@ -119,10 +119,10 @@ public final class Cursor<T> {
 
     public func position() -> Swift.UInt64 { pos }
     public func setPosition(_ pos: Swift.UInt64) { self.pos = pos }
-    public func getRef() -> T { inner }
+    public func getRef() -> Element { inner }
     /// `get_mut` of a cursor of what is no object: the place of what it holds.
-    public func getMut() -> MutRef<T> { MutRef(get: { self.inner }, set: { self.inner = $0 }) }
-    public func intoInner() -> T { inner }
+    public func getMut() -> MutRef<Element> { MutRef(get: { self.inner }, set: { value in self.inner = value }) }
+    public func intoInner() -> Element { inner }
 }
 
 /// What is left of what a cursor holds, read by its `as_ref` once: from its place, or nothing past
@@ -155,7 +155,7 @@ where Viewing.Target == ArraySlice<UInt8> {
     {
         let cursor = reader.value
         var slice = try remaining(cursor, Viewing.self)
-        let place = MutRef(get: { slice }, set: { slice = $0 })
+        let place = MutRef(get: { slice }, set: { value in slice = value })
         let read = try SliceRead.read(place, buf)
         if case .ok(let count) = read { cursor.pos &+= Swift.UInt64(count) }
         return read
@@ -183,7 +183,7 @@ where Viewing.Target == ArraySlice<UInt8> {
     {
         let cursor = reader.value
         var slice = try remaining(cursor, Viewing.self)
-        let place = MutRef(get: { slice }, set: { slice = $0 })
+        let place = MutRef(get: { slice }, set: { value in slice = value })
         let read = try SliceRead.readExact(place, buf)
         switch read {
         case .ok: cursor.pos &+= Swift.UInt64(buf.count)

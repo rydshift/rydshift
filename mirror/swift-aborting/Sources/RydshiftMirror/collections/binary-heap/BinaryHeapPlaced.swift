@@ -7,7 +7,7 @@ extension BinaryHeap {
     /// The heap as the other side of a call holds it, where both reach it as one place: a heap of a
     /// view of this one's vector (`Vec.placed`), comparing what it holds made back by `back` as
     /// this heap compares, which crossed back is this heap.
-    public func placed<Other>(_ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T) -> BinaryHeap<Other> {
+    public func placed<Other>(_ toward: @escaping (Held) -> Other, _ back: @escaping (Other) -> Held) -> BinaryHeap<Other> {
         if let source = source as? BinaryHeap<Other> { return source }
         let (le, ge, lt) = (le, ge, lt)
         let made = BinaryHeap<Other>(

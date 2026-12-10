@@ -25,8 +25,8 @@ public protocol HasherWitness {
 }
 
 /// The bytes of `value`, least significant first.
-func littleEndian<T: FixedWidthInteger>(_ value: T) -> [UInt8] {
-    (0..<(T.bitWidth / 8)).map { (index: Swift.Int) in UInt8(truncatingIfNeeded: value >> (index * 8)) }
+func littleEndian<Number: FixedWidthInteger>(_ value: Number) -> [UInt8] {
+    (0..<(Number.bitWidth / 8)).map { (index: Swift.Int) in UInt8(truncatingIfNeeded: value >> (index * 8)) }
 }
 
 extension HasherWitness {
@@ -172,8 +172,8 @@ public struct DefaultHasher {
     }
 
     /// The bytes of `value`, least significant first, as `write` of its `to_ne_bytes` takes them.
-    mutating func taken<T: FixedWidthInteger>(integer value: T) {
-        for index in 0..<(T.bitWidth / 8) { taken(UInt8(truncatingIfNeeded: value >> (index * 8))) }
+    mutating func taken<Number: FixedWidthInteger>(integer value: Number) {
+        for index in 0..<(Number.bitWidth / 8) { taken(UInt8(truncatingIfNeeded: value >> (index * 8))) }
     }
 
     var finished: UInt64 {
@@ -202,7 +202,7 @@ public struct DefaultHasher {
             hasher.finished
         }
 
-        static func integer<T: FixedWidthInteger>(_ hasher: MutRef<DefaultHasher>, _ value: T) {
+        static func integer<Number: FixedWidthInteger>(_ hasher: MutRef<DefaultHasher>, _ value: Number) {
             var state = hasher.value
             state.taken(integer: value)
             hasher.value = state
@@ -287,70 +287,70 @@ public struct DefaultHasher {
 
 extension MutRef {
     /// `impl Hasher for &mut H`: each method is the borrowed hasher's.
-    public enum Hasher<Inner: HasherWitness>: HasherWitness where Inner.Value == T {
-        public typealias Value = MutRef<T>
+    public enum Hasher<Inner: HasherWitness>: HasherWitness where Inner.Value == Element {
+        public typealias Value = MutRef<Element>
 
-        public static func write(_ hasher: MutRef<MutRef<T>>, _ bytes: ArraySlice<UInt8>) {
+        public static func write(_ hasher: MutRef<MutRef<Element>>, _ bytes: ArraySlice<UInt8>) {
             Inner.write(hasher.value, bytes)
         }
 
-        public static func finish(_ hasher: MutRef<T>) -> UInt64 {
+        public static func finish(_ hasher: MutRef<Element>) -> UInt64 {
             Inner.finish(hasher.value)
         }
 
-        public static func writeU8(_ hasher: MutRef<MutRef<T>>, _ value: UInt8) {
+        public static func writeU8(_ hasher: MutRef<MutRef<Element>>, _ value: UInt8) {
             Inner.writeU8(hasher.value, value)
         }
 
-        public static func writeU16(_ hasher: MutRef<MutRef<T>>, _ value: UInt16) {
+        public static func writeU16(_ hasher: MutRef<MutRef<Element>>, _ value: UInt16) {
             Inner.writeU16(hasher.value, value)
         }
 
-        public static func writeU32(_ hasher: MutRef<MutRef<T>>, _ value: UInt32) {
+        public static func writeU32(_ hasher: MutRef<MutRef<Element>>, _ value: UInt32) {
             Inner.writeU32(hasher.value, value)
         }
 
-        public static func writeU64(_ hasher: MutRef<MutRef<T>>, _ value: UInt64) {
+        public static func writeU64(_ hasher: MutRef<MutRef<Element>>, _ value: UInt64) {
             Inner.writeU64(hasher.value, value)
         }
 
-        public static func writeU128(_ hasher: MutRef<MutRef<T>>, _ value: UInt128) {
+        public static func writeU128(_ hasher: MutRef<MutRef<Element>>, _ value: UInt128) {
             Inner.writeU128(hasher.value, value)
         }
 
-        public static func writeUsize(_ hasher: MutRef<MutRef<T>>, _ value: Swift.UInt) {
+        public static func writeUsize(_ hasher: MutRef<MutRef<Element>>, _ value: Swift.UInt) {
             Inner.writeUsize(hasher.value, value)
         }
 
-        public static func writeI8(_ hasher: MutRef<MutRef<T>>, _ value: Int8) {
+        public static func writeI8(_ hasher: MutRef<MutRef<Element>>, _ value: Int8) {
             Inner.writeI8(hasher.value, value)
         }
 
-        public static func writeI16(_ hasher: MutRef<MutRef<T>>, _ value: Int16) {
+        public static func writeI16(_ hasher: MutRef<MutRef<Element>>, _ value: Int16) {
             Inner.writeI16(hasher.value, value)
         }
 
-        public static func writeI32(_ hasher: MutRef<MutRef<T>>, _ value: Int32) {
+        public static func writeI32(_ hasher: MutRef<MutRef<Element>>, _ value: Int32) {
             Inner.writeI32(hasher.value, value)
         }
 
-        public static func writeI64(_ hasher: MutRef<MutRef<T>>, _ value: Int64) {
+        public static func writeI64(_ hasher: MutRef<MutRef<Element>>, _ value: Int64) {
             Inner.writeI64(hasher.value, value)
         }
 
-        public static func writeI128(_ hasher: MutRef<MutRef<T>>, _ value: Int128) {
+        public static func writeI128(_ hasher: MutRef<MutRef<Element>>, _ value: Int128) {
             Inner.writeI128(hasher.value, value)
         }
 
-        public static func writeIsize(_ hasher: MutRef<MutRef<T>>, _ value: Swift.Int) {
+        public static func writeIsize(_ hasher: MutRef<MutRef<Element>>, _ value: Swift.Int) {
             Inner.writeIsize(hasher.value, value)
         }
 
-        public static func writeLengthPrefix(_ hasher: MutRef<MutRef<T>>, _ value: Swift.UInt) {
+        public static func writeLengthPrefix(_ hasher: MutRef<MutRef<Element>>, _ value: Swift.UInt) {
             Inner.writeLengthPrefix(hasher.value, value)
         }
 
-        public static func writeStr(_ hasher: MutRef<MutRef<T>>, _ value: Str) {
+        public static func writeStr(_ hasher: MutRef<MutRef<Element>>, _ value: Str) {
             Inner.writeStr(hasher.value, value)
         }
     }

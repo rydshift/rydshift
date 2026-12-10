@@ -61,30 +61,30 @@ where Bounds.Bounded == Swift.UInt {
     }
 }
 
-public enum VecRangeAccess<T>: RangeIndexAccess {
-    public typealias Value = Vec<T>
-    public typealias Element = T
+public enum VecRangeAccess<Held>: RangeIndexAccess {
+    public typealias Value = Vec<Held>
+    public typealias Element = Held
 
-    public static func shared(_ value: Vec<T>) -> ArraySlice<T> { value.elements[...] }
-    public static func mutable(_ value: MutRef<Vec<T>>) -> MutSlice<T> {
+    public static func shared(_ value: Vec<Held>) -> ArraySlice<Held> { value.elements[...] }
+    public static func mutable(_ value: MutRef<Vec<Held>>) -> MutSlice<Held> {
         MutSlice(vector: value.value)
     }
 }
 
-public enum ArrayRangeAccess<T>: RangeIndexAccess {
-    public typealias Value = [T]
-    public typealias Element = T
+public enum ArrayRangeAccess<Held>: RangeIndexAccess {
+    public typealias Value = [Held]
+    public typealias Element = Held
 
-    public static func shared(_ value: [T]) -> ArraySlice<T> { value[...] }
-    public static func mutable(_ value: MutRef<[T]>) -> MutSlice<T> { MutSlice(array: value) }
+    public static func shared(_ value: [Held]) -> ArraySlice<Held> { value[...] }
+    public static func mutable(_ value: MutRef<[Held]>) -> MutSlice<Held> { MutSlice(array: value) }
 }
 
-public enum SliceRangeAccess<T>: RangeIndexAccess {
-    public typealias Value = ArraySlice<T>
-    public typealias Element = T
+public enum SliceRangeAccess<Held>: RangeIndexAccess {
+    public typealias Value = ArraySlice<Held>
+    public typealias Element = Held
 
-    public static func shared(_ value: ArraySlice<T>) -> ArraySlice<T> { value }
-    public static func mutable(_ value: MutRef<ArraySlice<T>>) -> MutSlice<T> {
+    public static func shared(_ value: ArraySlice<Held>) -> ArraySlice<Held> { value }
+    public static func mutable(_ value: MutRef<ArraySlice<Held>>) -> MutSlice<Held> {
         MutSlice(slice: value)
     }
 }
@@ -162,13 +162,13 @@ public enum TextIndexMutRange<Access: TextRangeAccess, Bounds: RangeBoundsWitnes
 extension Vec {
     /// `Index<usize>` of a vector: the element at the position, which panics past its end.
     public enum IndexPosition: IndexWitness {
-        public typealias Value = Vec<T>
+        public typealias Value = Vec<Held>
         public typealias Idx = Swift.UInt
-        public typealias Output = T
+        public typealias Output = Held
 
         public static func index(
-            _ value: Vec<T>, _ index: Swift.UInt, at location: Location
-        ) throws(Panic) -> T {
+            _ value: Vec<Held>, _ index: Swift.UInt, at location: Location
+        ) throws(Panic) -> Held {
             let position = try Bounds.checked(index, value.elements.count, at: location)
             return value.elements[position]
         }
@@ -177,33 +177,33 @@ extension Vec {
     /// `IndexMut<usize>` of a vector: the place of the element at the position, which panics past
     /// its end.
     public enum IndexMutPosition: IndexMutWitness {
-        public typealias Value = Vec<T>
+        public typealias Value = Vec<Held>
         public typealias Idx = Swift.UInt
-        public typealias Lent = MutRef<T>
+        public typealias Lent = MutRef<Held>
         public typealias Bound0 = IndexPosition
 
         public static func indexMut(
-            _ value: MutRef<Vec<T>>, _ index: Swift.UInt, at location: Location
-        ) throws(Panic) -> MutRef<T> {
+            _ value: MutRef<Vec<Held>>, _ index: Swift.UInt, at location: Location
+        ) throws(Panic) -> MutRef<Held> {
             let vector = value.value
             let position = try Bounds.checked(index, vector.elements.count, at: location)
             return MutRef(
                 get: { vector.elements[position] },
-                set: { (written: T) in vector.elements[position] = written })
+                set: { (written: Held) in vector.elements[position] = written })
         }
     }
 
     /// `IndexMut<usize>` of a vector whose elements are runtime objects: the object at the
     /// position, which panics past the vector's end.
     public enum IndexMutObject: IndexMutWitness {
-        public typealias Value = Vec<T>
+        public typealias Value = Vec<Held>
         public typealias Idx = Swift.UInt
-        public typealias Lent = T
+        public typealias Lent = Held
         public typealias Bound0 = IndexPosition
 
         public static func indexMut(
-            _ value: MutRef<Vec<T>>, _ index: Swift.UInt, at location: Location
-        ) throws(Panic) -> T {
+            _ value: MutRef<Vec<Held>>, _ index: Swift.UInt, at location: Location
+        ) throws(Panic) -> Held {
             let vector = value.value
             let position = try Bounds.checked(index, vector.elements.count, at: location)
             return vector.elements[position]
@@ -262,41 +262,41 @@ extension Swift.Array {
 extension VecDeque {
     /// `Index<usize>` of a deque: the element at the position, which panics past its end.
     public enum IndexPosition: IndexWitness {
-        public typealias Value = VecDeque<T>
+        public typealias Value = VecDeque<Held>
         public typealias Idx = Swift.UInt
-        public typealias Output = T
+        public typealias Output = Held
 
         public static func index(
-            _ value: VecDeque<T>, _ index: Swift.UInt, at location: Location
-        ) throws(Panic) -> T {
+            _ value: VecDeque<Held>, _ index: Swift.UInt, at location: Location
+        ) throws(Panic) -> Held {
             try value.index(index, at: location)
         }
     }
 
     /// `IndexMut<usize>` of a deque: the place of the element at the position.
     public enum IndexMutPosition: IndexMutWitness {
-        public typealias Value = VecDeque<T>
+        public typealias Value = VecDeque<Held>
         public typealias Idx = Swift.UInt
-        public typealias Lent = MutRef<T>
+        public typealias Lent = MutRef<Held>
         public typealias Bound0 = IndexPosition
 
         public static func indexMut(
-            _ value: MutRef<VecDeque<T>>, _ index: Swift.UInt, at location: Location
-        ) throws(Panic) -> MutRef<T> {
+            _ value: MutRef<VecDeque<Held>>, _ index: Swift.UInt, at location: Location
+        ) throws(Panic) -> MutRef<Held> {
             try value.value.indexMut(index, at: location)
         }
     }
 
     /// `IndexMut<usize>` of a deque whose elements are runtime objects.
     public enum IndexMutObject: IndexMutWitness {
-        public typealias Value = VecDeque<T>
+        public typealias Value = VecDeque<Held>
         public typealias Idx = Swift.UInt
-        public typealias Lent = T
+        public typealias Lent = Held
         public typealias Bound0 = IndexPosition
 
         public static func indexMut(
-            _ value: MutRef<VecDeque<T>>, _ index: Swift.UInt, at location: Location
-        ) throws(Panic) -> T {
+            _ value: MutRef<VecDeque<Held>>, _ index: Swift.UInt, at location: Location
+        ) throws(Panic) -> Held {
             try value.value.index(index, at: location)
         }
     }
@@ -305,27 +305,27 @@ extension VecDeque {
 extension Slices {
     /// `Index<usize>` of a slice: the element at the position.
     public enum IndexPosition: IndexWitness {
-        public typealias Value = ArraySlice<T>
+        public typealias Value = ArraySlice<Held>
         public typealias Idx = Swift.UInt
-        public typealias Output = T
+        public typealias Output = Held
 
         public static func index(
-            _ value: ArraySlice<T>, _ index: Swift.UInt, at location: Location
-        ) throws(Panic) -> T {
+            _ value: ArraySlice<Held>, _ index: Swift.UInt, at location: Location
+        ) throws(Panic) -> Held {
             try Slices.element(value, index, at: location)
         }
     }
 
     /// `IndexMut<usize>` of a slice: the place of the element at the position.
     public enum IndexMutPosition: IndexMutWitness {
-        public typealias Value = ArraySlice<T>
+        public typealias Value = ArraySlice<Held>
         public typealias Idx = Swift.UInt
-        public typealias Lent = MutRef<T>
+        public typealias Lent = MutRef<Held>
         public typealias Bound0 = IndexPosition
 
         public static func indexMut(
-            _ value: MutRef<ArraySlice<T>>, _ index: Swift.UInt, at location: Location
-        ) throws(Panic) -> MutRef<T> {
+            _ value: MutRef<ArraySlice<Held>>, _ index: Swift.UInt, at location: Location
+        ) throws(Panic) -> MutRef<Held> {
             let slice = MutSlice(slice: value)
             let position = try Bounds.checked(index, slice.count, at: location)
             return slice.place(position)
@@ -334,14 +334,14 @@ extension Slices {
 
     /// `IndexMut<usize>` of a slice whose elements are runtime objects.
     public enum IndexMutObject: IndexMutWitness {
-        public typealias Value = ArraySlice<T>
+        public typealias Value = ArraySlice<Held>
         public typealias Idx = Swift.UInt
-        public typealias Lent = T
+        public typealias Lent = Held
         public typealias Bound0 = IndexPosition
 
         public static func indexMut(
-            _ value: MutRef<ArraySlice<T>>, _ index: Swift.UInt, at location: Location
-        ) throws(Panic) -> T {
+            _ value: MutRef<ArraySlice<Held>>, _ index: Swift.UInt, at location: Location
+        ) throws(Panic) -> Held {
             let position = try Bounds.checked(index, value.value.count, at: location)
             return value.value[value.value.startIndex + position]
         }

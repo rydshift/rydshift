@@ -192,19 +192,19 @@ public struct DynError: DynamicLayout {
 
     /// `downcast_ref::<T>`, and `downcast_mut` of a `T` that changes in place: a borrow of the
     /// value is the value.
-    public func downcastRef<T>(_ identity: TypeId, _ held: T.Type) -> T? {
+    public func downcastRef<Element>(_ identity: TypeId, _ held: Element.Type) -> Element? {
         guard holds(identity), case .held(let value) = self.identity else { return nil }
         return DynAny.held(value.read(), held)
     }
 
     /// `downcast_mut::<T>`: the place the error was made of.
-    public func downcastMut<T>(_ identity: TypeId, _ held: T.Type) -> MutRef<T>? {
+    public func downcastMut<Element>(_ identity: TypeId, _ held: Element.Type) -> MutRef<Element>? {
         guard holds(identity), case .held(let value) = self.identity else { return nil }
         guard let write = value.write else {
             fatalError("rydshift: a `dyn Error` lent mutably that was made of no place")
         }
         let read = value.read
-        return MutRef(get: { DynAny.held(read(), held) }, set: { (written: T) in write(written) })
+        return MutRef(get: { DynAny.held(read(), held) }, set: { (written: Element) in write(written) })
     }
 
     /// `Error::source`.
@@ -248,7 +248,7 @@ public struct DynError: DynamicLayout {
     }
 }
 
-extension Box where T == DynError {
+extension Box where Subject == DynError {
     /// `<dyn Error>::downcast::<Held>` of a box: a box of the value where it is a `Held`, which
     /// the error no longer drops, or the box itself.
     public func downcast<Held>(_ identity: TypeId, _ held: Held.Type) -> RustResult<Box<Held>, Box<DynError>> {

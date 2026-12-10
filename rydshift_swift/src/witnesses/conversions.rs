@@ -109,7 +109,7 @@ impl Library {
             }
             Library::Index | Library::IndexMut => Some(("Idx", Lending::Value)),
             Library::FromIterator | Library::Sum | Library::Product | Library::Extend => {
-                Some(("A", Lending::Value))
+                Some(("Item", Lending::Value))
             }
             Library::RangeBounds => Some(("Bounded", Lending::Value)),
             Library::FromResidual => Some(("Residual", Lending::Value)),

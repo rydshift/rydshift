@@ -120,7 +120,7 @@ extension Fs {
             elements: [UInt8](repeating: 0, count: IoReads.defaultBufSize), growth: .bytes,
             cap: Swift.UInt(IoReads.defaultBufSize))
         var held = writer
-        let place = MutRef(get: { held }, set: { held = $0 })
+        let place = MutRef(get: { held }, set: { value in held = value })
         while true {
             let read: Swift.UInt
             switch reader.read(MutSlice(vector: buffer)) {

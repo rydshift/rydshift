@@ -50,7 +50,7 @@ extension IoReads {
         let length = deque.count
         let (front, back) = deque.asSlices()
         var runs = [front, back]
-        let buffers = MutSlice(array: MutRef(get: { runs }, set: { runs = $0 }))
+        let buffers = MutSlice(array: MutRef(get: { runs }, set: { value in runs = value }))
         if case .err(let error) = Writing.writeAllVectored(writer, buffers) { return .err(error) }
         deque.clear()
         return .ok(Swift.UInt64(length))
@@ -70,12 +70,12 @@ extension IoReads {
     /// flushing it where less than that is spare; a smaller one copies through a stack buffer. The
     /// room's bytes are kept as Rust's vector keeps them: uninitialized until a read initializes
     /// them, then as reads and flushes left them.
-    public static func copyToBufWriter<Reading: IoReadWitness, W>(
-        _ reader: MutRef<Reading.Value>, _ reading: Reading.Type, _ writer: BufWriter<W>
+    public static func copyToBufWriter<Reading: IoReadWitness, Writer>(
+        _ reader: MutRef<Reading.Value>, _ reading: Reading.Type, _ writer: BufWriter<Writer>
     ) -> RustResult<Swift.UInt64, IoError> {
         let capacity = Swift.Int(writer.buf.capacity)
         guard capacity >= defaultBufSize else {
-            return copy(reader, reading, MutRef.of(writer), BufWriterWrite<W>.self)
+            return copy(reader, reading, MutRef.of(writer), BufWriterWrite<Writer>.self)
         }
         var memory = [UInt8](repeating: 0, count: capacity)
         memory.replaceSubrange(0..<writer.buf.elements.count, with: writer.buf.elements)
@@ -85,7 +85,7 @@ extension IoReads {
         while true {
             let filled = writer.buf.elements.count
             if capacity - filled >= defaultBufSize {
-                let spare = MutSlice(array: MutRef(get: { memory }, set: { memory = $0 })).window(filled..<capacity)
+                let spare = MutSlice(array: MutRef(get: { memory }, set: { value in memory = value })).window(filled..<capacity)
                 let cursor = ReadCursor(initialized)
                 switch Reading.readBuf(reader, spare, cursor) {
                 case .ok(let count):
@@ -169,13 +169,13 @@ public enum VecCopy: CopyWriter {
 }
 
 /// A `BufWriter`, whose priority is its capacity.
-public enum BufWriterCopy<W>: CopyWriter {
-    public typealias Writing = BufWriterWrite<W>
+public enum BufWriterCopy<Writer>: CopyWriter {
+    public typealias Writing = BufWriterWrite<Writer>
 
-    public static func priority(_ writer: BufWriter<W>) -> Swift.Int { Swift.Int(writer.buf.capacity) }
+    public static func priority(_ writer: BufWriter<Writer>) -> Swift.Int { Swift.Int(writer.buf.capacity) }
 
     public static func copyFrom<Reading: IoReadWitness>(
-        _ writer: MutRef<BufWriter<W>>, _ reader: MutRef<Reading.Value>, _ reading: Reading.Type
+        _ writer: MutRef<BufWriter<Writer>>, _ reader: MutRef<Reading.Value>, _ reading: Reading.Type
     ) -> RustResult<Swift.UInt64, IoError> {
         IoReads.copyToBufWriter(reader, reading, writer.value)
     }

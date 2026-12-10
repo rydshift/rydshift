@@ -57,7 +57,7 @@ extension Spawning {
     static func written(_ bytes: [UInt8]) -> Vec<UInt8> {
         let vector = OsStrs.new()
         var held = bytes[...]
-        let place = MutRef(get: { held }, set: { held = $0 })
+        let place = MutRef(get: { held }, set: { value in held = value })
         // A read of bytes held in memory never fails.
         _ = IoReads.defaultReadToEnd(SliceRead.self, place, vector, sizeHint: nil)
         return vector

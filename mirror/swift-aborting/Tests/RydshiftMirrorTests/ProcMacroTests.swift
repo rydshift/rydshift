@@ -33,7 +33,7 @@ private final class Hinted<Item>: Iter<Item> {
     let stream = ProcMacro.newStream()
     #expect(ProcMacro.isEmpty(stream))
     #expect(try debugged(stream, TokenStream.Debug.self) == "TokenStream []")
-    let written = try formatted { TokenStream.Display.fmt(stream, $0) }
+    let written = try formatted { value in TokenStream.Display.fmt(stream, value) }
     #expect(written == "")
     let padded = try formatted { (formatter: Formatter) in
         formatter.width = 4
@@ -52,7 +52,7 @@ private final class Hinted<Item>: Iter<Item> {
         return
     }
     #expect(try debugged(error, ExpandError.Debug.self) == "ExpandError")
-    let written = try formatted { ExpandError.Display.fmt(error, $0) }
+    let written = try formatted { value in ExpandError.Display.fmt(error, value) }
     #expect(written == "macro expansion failed")
     let padded = try formatted { (formatter: Formatter) in
         formatter.width = 30

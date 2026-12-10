@@ -2,60 +2,60 @@
 /// What a reference Swift holds as the `T` it refers to is compared by: `T`'s impls, each handed
 /// the line of the standard library's impl for the reference that calls it, as Rust's hands its
 /// own to a `T` that tracks its caller. `Sites` says which reference's impl that is.
-public enum Referred<T, Sites: ReferenceSites> {
-    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == T {
-        public typealias Value = T
+public enum Referred<Element, Sites: ReferenceSites> {
+    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == Element {
+        public typealias Value = Element
         public typealias Other = Held.Other
 
-        public static func eq(_ value: T, _ other: Other, at location: Location) -> Swift.Bool {
+        public static func eq(_ value: Element, _ other: Other, at location: Location) -> Swift.Bool {
             Held.eq(value, other, at: Sites.eq)
         }
 
-        public static func ne(_ value: T, _ other: Other) -> Swift.Bool {
+        public static func ne(_ value: Element, _ other: Other) -> Swift.Bool {
             Held.ne(value, other)
         }
     }
 
-    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == T {
-        public typealias Value = T
+    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == Element {
+        public typealias Value = Element
         public typealias Other = Held.Other
 
-        public static func partialCmp(_ value: T, _ other: Other, at location: Location) -> Ordering? {
+        public static func partialCmp(_ value: Element, _ other: Other, at location: Location) -> Ordering? {
             Held.partialCmp(value, other, at: Sites.partialCmp)
         }
 
-        public static func lt(_ value: T, _ other: Other, at location: Location) -> Swift.Bool {
+        public static func lt(_ value: Element, _ other: Other, at location: Location) -> Swift.Bool {
             Held.lt(value, other, at: Sites.lt)
         }
 
-        public static func le(_ value: T, _ other: Other, at location: Location) -> Swift.Bool {
+        public static func le(_ value: Element, _ other: Other, at location: Location) -> Swift.Bool {
             Held.le(value, other, at: Sites.le)
         }
 
-        public static func gt(_ value: T, _ other: Other, at location: Location) -> Swift.Bool {
+        public static func gt(_ value: Element, _ other: Other, at location: Location) -> Swift.Bool {
             Held.gt(value, other, at: Sites.gt)
         }
 
-        public static func ge(_ value: T, _ other: Other, at location: Location) -> Swift.Bool {
+        public static func ge(_ value: Element, _ other: Other, at location: Location) -> Swift.Bool {
             Held.ge(value, other, at: Sites.ge)
         }
 
-        public static func chainingLess(_ value: T, _ other: Other) -> Swift.Bool? {
+        public static func chainingLess(_ value: Element, _ other: Other) -> Swift.Bool? {
             Held.chainingLess(value, other)
         }
 
-        public static func chainingGreater(_ value: T, _ other: Other) -> Swift.Bool? {
+        public static func chainingGreater(_ value: Element, _ other: Other) -> Swift.Bool? {
             Held.chainingGreater(value, other)
         }
     }
 
     /// `Ord`: its value's `cmp`, and Rust's `max`, `min` and `clamp` by the reference's
     /// comparisons.
-    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == T {
-        public typealias Value = T
+    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == Element {
+        public typealias Value = Element
         public typealias Comparing = PartialOrd<Held.Comparing>
 
-        public static func cmp(_ value: T, _ other: T) -> Ordering {
+        public static func cmp(_ value: Element, _ other: Element) -> Ordering {
             Held.cmp(value, other)
         }
     }

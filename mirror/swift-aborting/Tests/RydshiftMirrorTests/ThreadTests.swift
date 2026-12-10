@@ -5,7 +5,7 @@ import Testing
 
 /// What the payload of a thread's panic is, as a join gives it: its text, and whether it is the
 /// `&'static str` of a literal message.
-private func joinedPayload<T>(_ handle: JoinHandle<T>) -> (text: Swift.String, literal: Swift.Bool)? {
+private func joinedPayload<Element>(_ handle: JoinHandle<Element>) -> (text: Swift.String, literal: Swift.Bool)? {
     guard case .err(let payload) = handle.join() else { return nil }
     if let text = payload.value.downcastRef(TypeId.staticStr, Str.self) {
         return (Swift.String(decoding: Array(text.bytes), as: UTF8.self), true)

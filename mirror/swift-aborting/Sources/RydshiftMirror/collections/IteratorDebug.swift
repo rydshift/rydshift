@@ -81,7 +81,7 @@ public enum SetRangeDebug<Item, Element: DebugWitness>: DebugWitness where Eleme
 extension MapHalf {
     /// The keys or the values its entries still hold, as a list.
     public enum Debug<Element: DebugWitness>: DebugWitness where Element.Value == Item {
-        public typealias Value = MapHalf<K, V, Item>
+        public typealias Value = MapHalf<Key, Payload, Item>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             DebugList.entries(formatter, held(value.entries).map(value.half), Element.self)
@@ -91,16 +91,16 @@ extension MapHalf {
 
 /// What a hash set's lazy operation would still give, as a clone of it would: the elements it has
 /// left of each set, those a test keeps of them.
-func operationLeft<T>(_ operation: Iter<T>?) -> [T] {
+func operationLeft<Element>(_ operation: Iter<Element>?) -> [Element] {
     guard let operation else { return [] }
-    if let filtered = operation as? FilterIter<T> {
-        var kept: [T] = []
+    if let filtered = operation as? FilterIter<Element> {
+        var kept: [Element] = []
         for item in operationLeft(filtered.source) where filtered.predicate(item) {
             kept.append(item)
         }
         return kept
     }
-    if let chained = operation as? ChainIter<T> {
+    if let chained = operation as? ChainIter<Element> {
         return operationLeft(chained.first) + operationLeft(chained.second)
     }
     return held(operation)

@@ -6,12 +6,12 @@ extension HashMap {
     /// Reserves for what `items` holds, as `extend` does: all of its hint into an empty map, half
     /// otherwise; then inserts each by a `for_each`, dropping the value an equal key held. The
     /// iterator is dropped once it is done, and as a panic unwinds.
-    public func extend(_ items: Iter<(K, V)>, _ drops: EntryDrops<K, V> = .none) {
+    public func extend(_ items: Iter<(MapKey, Payload)>, _ drops: EntryDrops<MapKey, Payload> = .none) {
         items.owning { () in
             let (hint, _) = items.sizeHint(
                 at: isEmpty ? StdLocations.current.iterators.hashMapExtendSizeHint : StdLocations.current.iterators.hashMapExtendHalfSizeHint)
             reserve(isEmpty ? hint : hint / 2 + hint % 2, drops)
-            items.forEach({ (entry: (K, V)) in
+            items.forEach({ (entry: (MapKey, Payload)) in
                 if let replaced = insert(entry.0, entry.1, drops) { drops.dropValue(replaced) }
             }, at: StdLocations.current.iterators.hashMapExtendForEach)
         }
@@ -20,7 +20,7 @@ extension HashMap {
 
     /// `extend_reserve`, as `hashbrown`'s: all of what is asked for into an empty map, half of
     /// it, rounded up, into one that holds entries.
-    public func extendReserve(_ additional: Swift.UInt, _ drops: EntryDrops<K, V> = .none) {
+    public func extendReserve(_ additional: Swift.UInt, _ drops: EntryDrops<MapKey, Payload> = .none) {
         reserve(isEmpty ? additional : additional / 2 + additional % 2, drops)
     }
 }

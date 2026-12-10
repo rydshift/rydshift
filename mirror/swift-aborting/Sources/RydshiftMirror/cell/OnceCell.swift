@@ -9,16 +9,16 @@ public enum CellKind {
 
 /// What makes a cell's value: a closure the program shares, or one that owns what it captured,
 /// which a cell that never calls it drops.
-public struct CellMaker<T> {
-    let call: () -> T
-    let owning: Owning<T>?
+public struct CellMaker<Element> {
+    let call: () -> Element
+    let owning: Owning<Element>?
 
-    public init(_ call: @escaping () -> T) {
+    public init(_ call: @escaping () -> Element) {
         self.call = call
         owning = nil
     }
 
-    public init(_ owning: Owning<T>) {
+    public init(_ owning: Owning<Element>) {
         call = { () in owning.call() }
         self.owning = owning
     }
@@ -38,13 +38,13 @@ func waitForever() -> Swift.Never {
 
 /// `cell::OnceCell<T>` and `sync::OnceLock<T>`: empty, or the value set the first time one was
 /// asked of it. An object, so every reference to one reaches the same value.
-public final class OnceCell<T> {
+public final class OnceCell<Element> {
     /// What it holds, where it holds it itself.
-    private var stored: T?
+    private var stored: Element?
     /// Where it reads and writes what it holds otherwise: the cell generic code holds as its own
     /// type of another's, whose value the two share (`Crossed.swift`).
-    private let place: MutRef<T?>?
-    var slot: T? {
+    private let place: MutRef<Element?>?
+    var slot: Element? {
         get { place?.value ?? stored }
         set {
             if let place {
@@ -64,32 +64,32 @@ public final class OnceCell<T> {
     }
 
     /// `From<T>`: a cell that holds `value`.
-    public init(_ value: T, kind: CellKind) {
+    public init(_ value: Element, kind: CellKind) {
         stored = value
         place = nil
         self.kind = kind
     }
 
     /// A cell whose value is what `place` reaches.
-    init(placed place: MutRef<T?>, kind: CellKind) {
+    init(placed place: MutRef<Element?>, kind: CellKind) {
         stored = nil
         self.place = place
         self.kind = kind
     }
 
-    public func get() -> T? { slot }
+    public func get() -> Element? { slot }
 
     /// `get_mut`: the place of its value, where it holds one.
-    public func getMut() -> MutRef<T>? {
+    public func getMut() -> MutRef<Element>? {
         guard slot != nil else { return nil }
-        return MutRef(get: { self.held() }, set: { self.slot = $0 })
+        return MutRef(get: { self.held() }, set: { value in self.slot = value })
     }
 
     /// `get_mut` of a value an object of the runtime's, which its `&mut` is.
-    public func getMutObject() -> T? { slot }
+    public func getMutObject() -> Element? { slot }
 
     /// `set`: the value stored where the cell is empty, and given back where it is not.
-    public func set(_ value: T) -> RustResult<(), T> {
+    public func set(_ value: Element) -> RustResult<(), Element> {
         if slot != nil { return .err(value) }
         slot = value
         return .ok(())
@@ -99,8 +99,8 @@ public final class OnceCell<T> {
     /// `maker` panics, dropping what `maker` gave; a `OnceLock` waits for itself. Where the cell
     /// holds a value, `maker` is dropped uncalled.
     public func getOrInit(
-        _ maker: CellMaker<T>, _ dropping: ((T) -> Void)? = nil
-    ) -> T {
+        _ maker: CellMaker<Element>, _ dropping: ((Element) -> Void)? = nil
+    ) -> Element {
         if let held = slot {
             maker.drop()
             return held
@@ -122,41 +122,41 @@ public final class OnceCell<T> {
 
     /// `get_mut_or_init`: the place of the value, made where the cell is empty.
     public func getMutOrInit(
-        _ maker: CellMaker<T>, _ dropping: ((T) -> Void)? = nil
-    ) -> MutRef<T> {
+        _ maker: CellMaker<Element>, _ dropping: ((Element) -> Void)? = nil
+    ) -> MutRef<Element> {
         _ = getOrInit(maker, dropping)
-        return MutRef(get: { self.held() }, set: { self.slot = $0 })
+        return MutRef(get: { self.held() }, set: { value in self.slot = value })
     }
 
     /// `get_mut_or_init` of a value an object of the runtime's.
     public func getMutOrInitObject(
-        _ maker: CellMaker<T>, _ dropping: ((T) -> Void)? = nil
-    ) -> T {
+        _ maker: CellMaker<Element>, _ dropping: ((Element) -> Void)? = nil
+    ) -> Element {
         getOrInit(maker, dropping)
     }
 
     /// The value, which it holds.
-    func held() -> T {
+    func held() -> Element {
         guard let held = slot else { preconditionFailure("a cell written once read before it was") }
         return held
     }
 
-    public func take() -> T? {
+    public func take() -> Element? {
         let held = slot
         slot = nil
         return held
     }
 
-    public func intoInner() -> T? { slot }
+    public func intoInner() -> Element? { slot }
 
     /// The drop: its value, where it holds one.
-    public func drop(_ dropping: (T) -> Void) {
+    public func drop(_ dropping: (Element) -> Void) {
         if let held = slot { dropping(held) }
     }
 
     /// `Clone`: a cell that holds a clone of the value, where it holds one.
-    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == T {
-        public typealias Value = OnceCell<T>
+    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == Element {
+        public typealias Value = OnceCell<Element>
 
         public static func clone(_ value: Value, at location: Location) -> Value {
             guard let held = value.slot else { return OnceCell(kind: value.kind) }
@@ -170,9 +170,9 @@ public final class OnceCell<T> {
 
     /// `impl<T: PartialEq>`: their `get`s compared, as options of references to the values.
     public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness
-    where Held.Value == T, Held.Other == T {
-        public typealias Value = OnceCell<T>
-        public typealias Other = OnceCell<T>
+    where Held.Value == Element, Held.Other == Element {
+        public typealias Value = OnceCell<Element>
+        public typealias Other = OnceCell<Element>
 
         public static func eq(_ value: Value, _ other: Other, at location: Location) -> Swift.Bool {
             switch (value.slot, other.slot) {
@@ -185,33 +185,33 @@ public final class OnceCell<T> {
     }
 
     public enum DefaultCell: DefaultWitness {
-        public typealias Value = OnceCell<T>
+        public typealias Value = OnceCell<Element>
 
         public static func `default`() -> Value { OnceCell(kind: .cell) }
     }
 
     public enum DefaultLock: DefaultWitness {
-        public typealias Value = OnceCell<T>
+        public typealias Value = OnceCell<Element>
 
         public static func `default`() -> Value { OnceCell(kind: .lock) }
     }
 
     /// `OnceCell(value)`, or `OnceCell(<uninit>)` where it holds none; a lock's says `OnceLock`.
-    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
-        public typealias Value = OnceCell<T>
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == Element {
+        public typealias Value = OnceCell<Element>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             unfilled(
                 formatter, value.kind == .cell ? "OnceCell" : "OnceLock", value.slot,
-                { (held: T, formatter: Formatter) in Held.fmt(held, formatter) })
+                { (held: Element, formatter: Formatter) in Held.fmt(held, formatter) })
         }
     }
 }
 
 /// A cell's tuple, of its value or of `<uninit>`, which is written as it is.
-func unfilled<T>(
-    _ formatter: Formatter, _ name: StaticString, _ held: T?,
-    _ written: @escaping (T, Formatter) -> FmtResult
+func unfilled<Element>(
+    _ formatter: Formatter, _ name: StaticString, _ held: Element?,
+    _ written: @escaping (Element, Formatter) -> FmtResult
 ) -> FmtResult {
     let field: DynDebug
     if let held {
@@ -226,10 +226,10 @@ func unfilled<T>(
 
 /// `cell::LazyCell<T, F>` and `sync::LazyLock<T, F>`: the closure it has not run, its value, or
 /// neither, once the closure it ran panicked or while it runs.
-public final class LazyCell<T> {
+public final class LazyCell<Element> {
     enum State {
-        case uninit(CellMaker<T>)
-        case initialized(T)
+        case uninit(CellMaker<Element>)
+        case initialized(Element)
         case poisoned
     }
 
@@ -237,7 +237,7 @@ public final class LazyCell<T> {
     let kind: CellKind
     var running = false
 
-    public init(_ maker: CellMaker<T>, kind: CellKind) {
+    public init(_ maker: CellMaker<Element>, kind: CellKind) {
         state = .uninit(maker)
         self.kind = kind
     }
@@ -262,7 +262,7 @@ public final class LazyCell<T> {
 
     /// `force` and `Deref`: the value, made where it was not, which poisons it while the
     /// closure runs and where the closure panics.
-    public func force() -> T {
+    public func force() -> Element {
         switch state {
         case .initialized(let value): return value
         case .poisoned:
@@ -280,35 +280,35 @@ public final class LazyCell<T> {
     }
 
     /// `force_mut` and `DerefMut`: the place of the value, made where it was not.
-    public func forceMut() -> MutRef<T> {
+    public func forceMut() -> MutRef<Element> {
         _ = force()
-        return MutRef(get: { self.held() }, set: { self.state = .initialized($0) })
+        return MutRef(get: { self.held() }, set: { value in self.state = .initialized(value) })
     }
 
     /// `force_mut` of a value an object of the runtime's.
-    public func forceMutObject() -> T { force() }
+    public func forceMutObject() -> Element { force() }
 
-    func held() -> T {
+    func held() -> Element {
         guard case .initialized(let value) = state else {
             preconditionFailure("a lazy cell read before it was made")
         }
         return value
     }
 
-    public func get() -> T? {
+    public func get() -> Element? {
         if case .initialized(let value) = state { return value }
         return nil
     }
 
-    public func getMut() -> MutRef<T>? {
+    public func getMut() -> MutRef<Element>? {
         guard case .initialized = state else { return nil }
-        return MutRef(get: { self.held() }, set: { self.state = .initialized($0) })
+        return MutRef(get: { self.held() }, set: { value in self.state = .initialized(value) })
     }
 
-    public func getMutObject() -> T? { get() }
+    public func getMutObject() -> Element? { get() }
 
     /// `into_inner`: the value, or the closure it has not run; a poisoned cell panics.
-    public func intoInner() -> RustResult<T, CellMaker<T>> {
+    public func intoInner() -> RustResult<Element, CellMaker<Element>> {
         switch state {
         case .initialized(let value): return .ok(value)
         case .uninit(let maker): return .err(maker)
@@ -317,7 +317,7 @@ public final class LazyCell<T> {
     }
 
     /// The drop: its value, or the closure it has not run.
-    public func drop(_ dropping: ((T) -> Void)?) {
+    public func drop(_ dropping: ((Element) -> Void)?) {
         switch state {
         case .initialized(let value): dropping?(value)
         case .uninit(let maker): maker.drop()
@@ -326,16 +326,16 @@ public final class LazyCell<T> {
     }
 
     /// `impl<T: Default> Default`: made by `T::default`.
-    public enum DefaultCell<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
-        public typealias Value = LazyCell<T>
+    public enum DefaultCell<Held: DefaultWitness>: DefaultWitness where Held.Value == Element {
+        public typealias Value = LazyCell<Element>
 
         public static func `default`() -> Value {
             LazyCell(CellMaker { () in Held.default() }, kind: .cell)
         }
     }
 
-    public enum DefaultLock<Held: DefaultWitness>: DefaultWitness where Held.Value == T {
-        public typealias Value = LazyCell<T>
+    public enum DefaultLock<Held: DefaultWitness>: DefaultWitness where Held.Value == Element {
+        public typealias Value = LazyCell<Element>
 
         public static func `default`() -> Value {
             LazyCell(CellMaker { () in Held.default() }, kind: .lock)
@@ -343,13 +343,13 @@ public final class LazyCell<T> {
     }
 
     /// `LazyCell(value)`, or `LazyCell(<uninit>)` where it holds none.
-    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == T {
-        public typealias Value = LazyCell<T>
+    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == Element {
+        public typealias Value = LazyCell<Element>
 
         public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
             unfilled(
                 formatter, value.kind == .cell ? "LazyCell" : "LazyLock", value.get(),
-                { (held: T, formatter: Formatter) in Held.fmt(held, formatter) })
+                { (held: Element, formatter: Formatter) in Held.fmt(held, formatter) })
         }
     }
 }
@@ -357,7 +357,7 @@ public final class LazyCell<T> {
 extension OnceCell {
     /// `mem::replace` of the cell a `&mut` is, and an assignment through one: it holds what
     /// `other` holds, and what it held is a cell of its own.
-    public func replace(with other: OnceCell<T>) -> OnceCell<T> {
+    public func replace(with other: OnceCell<Element>) -> OnceCell<Element> {
         let old = OnceCell(kind: kind)
         old.slot = slot
         slot = other.slot
@@ -365,7 +365,7 @@ extension OnceCell {
     }
 
     /// `mem::swap` of two cells.
-    public func swap(with other: OnceCell<T>) {
+    public func swap(with other: OnceCell<Element>) {
         if self === other { return }
         Swift.swap(&slot, &other.slot)
     }
@@ -373,14 +373,14 @@ extension OnceCell {
 
 extension LazyCell {
     /// `mem::replace` of the cell a `&mut` is, and an assignment through one.
-    public func replace(with other: LazyCell<T>) -> LazyCell<T> {
+    public func replace(with other: LazyCell<Element>) -> LazyCell<Element> {
         let old = LazyCell(state: state, kind: kind)
         state = other.state
         return old
     }
 
     /// `mem::swap` of two cells.
-    public func swap(with other: LazyCell<T>) {
+    public func swap(with other: LazyCell<Element>) {
         if self === other { return }
         Swift.swap(&state, &other.state)
     }
@@ -389,30 +389,30 @@ extension LazyCell {
 extension LazyCell {
     /// `Deref` of a lazy cell or lock: its value, made where it was not.
     public enum Deref: DerefWitness {
-        public typealias Value = LazyCell<T>
-        public typealias Target = T
+        public typealias Value = LazyCell<Element>
+        public typealias Target = Element
 
-        public static func deref(_ value: LazyCell<T>) -> T { value.force() }
+        public static func deref(_ value: LazyCell<Element>) -> Element { value.force() }
     }
 
     /// `DerefMut` of a lazy cell or lock whose value Swift holds in a place: the place of it.
     public enum DerefMut: DerefMutWitness {
-        public typealias Value = LazyCell<T>
-        public typealias Lent = MutRef<T>
+        public typealias Value = LazyCell<Element>
+        public typealias Lent = MutRef<Element>
         public typealias Bound0 = Deref
 
-        public static func derefMut(_ value: MutRef<LazyCell<T>>) -> MutRef<T> {
+        public static func derefMut(_ value: MutRef<LazyCell<Element>>) -> MutRef<Element> {
             value.value.forceMut()
         }
     }
 
     /// `DerefMut` of a lazy cell or lock whose value is an object: the object.
     public enum DerefMutHeld: DerefMutWitness {
-        public typealias Value = LazyCell<T>
-        public typealias Lent = T
+        public typealias Value = LazyCell<Element>
+        public typealias Lent = Element
         public typealias Bound0 = Deref
 
-        public static func derefMut(_ value: MutRef<LazyCell<T>>) -> T {
+        public static func derefMut(_ value: MutRef<LazyCell<Element>>) -> Element {
             value.value.forceMutObject()
         }
     }

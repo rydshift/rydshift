@@ -176,7 +176,7 @@ public enum Env {
         while true {
             var buffer = [CChar](repeating: 0, count: capacity)
             if getcwd(&buffer, capacity) != nil {
-                return .ok(OsStrs.made(buffer.prefix { $0 != 0 }.map { UInt8(bitPattern: $0) }))
+                return .ok(OsStrs.made(buffer.prefix { value in value != 0 }.map { value in UInt8(bitPattern: value) }))
             }
             let code = errno
             if code != ERANGE { return .err(IoError(code: code)) }
@@ -227,7 +227,7 @@ public enum Env {
             if size > 0 {
                 var buffer = [CChar](repeating: 0, count: size)
                 if confstr(_CS_DARWIN_USER_TEMP_DIR, &buffer, size) == size {
-                    return OsStrs.made(buffer.prefix { $0 != 0 }.map { UInt8(bitPattern: $0) })
+                    return OsStrs.made(buffer.prefix { value in value != 0 }.map { value in UInt8(bitPattern: value) })
                 }
             }
         #endif
@@ -247,7 +247,7 @@ public enum Env {
     ) throws(Panic) -> RustResult<Vec<UInt8>, JoinPathsError>
     where Viewed.Value == Paths.Item, Viewed.Target == Vec<UInt8>, Glue.Value == Paths.Item {
         var iterator = try Paths.intoIter(paths)
-        let place = MutRef(get: { iterator }, set: { iterator = $0 })
+        let place = MutRef(get: { iterator }, set: { value in iterator = value })
         return try Panics.withCleanup({ () throws(Panic) -> RustResult<Vec<UInt8>, JoinPathsError> in
             let joined = OsStrs.new()
             var first = true

@@ -2,12 +2,12 @@
 // `HashMap::new` and `HashMap::with_capacity`, of a `RandomState`, and what the map's
 // operations read a table's places and counts by.
 
-extension HashMap where S == RandomState {
+extension HashMap where Hasher == RandomState {
     /// `HashMap::new`.
     public static func new<Hashing: HashWitness, Comparing: PartialEqWitness>(
         _ hashing: Hashing.Type, _ comparing: Comparing.Type, _ size: Swift.Int?, _ group: TableGroup
-    ) -> HashMap<K, V, RandomState>
-    where Hashing.Value == K, Comparing.Value == K, Comparing.Other == K {
+    ) -> HashMap<MapKey, Payload, RandomState>
+    where Hashing.Value == MapKey, Comparing.Value == MapKey, Comparing.Other == MapKey {
         with(state: RandomState(), capacity: 0, hashing, comparing, RandomState.BuildHasher.self, size, group)
     }
 
@@ -15,8 +15,8 @@ extension HashMap where S == RandomState {
     public static func withCapacity<Hashing: HashWitness, Comparing: PartialEqWitness>(
         _ capacity: Swift.UInt, _ hashing: Hashing.Type, _ comparing: Comparing.Type, _ size: Swift.Int?,
         _ group: TableGroup
-    ) -> HashMap<K, V, RandomState>
-    where Hashing.Value == K, Comparing.Value == K, Comparing.Other == K {
+    ) -> HashMap<MapKey, Payload, RandomState>
+    where Hashing.Value == MapKey, Comparing.Value == MapKey, Comparing.Other == MapKey {
         with(
             state: RandomState(), capacity: capacity, hashing, comparing, RandomState.BuildHasher.self, size, group)
     }
@@ -24,17 +24,17 @@ extension HashMap where S == RandomState {
 
 /// The place of the value in bucket `index` of `table`, which calls `changed` as a write through
 /// it ends, where the table's map is a view of another's place.
-func valuePlace<K, V>(
-    _ table: RawTable<(key: K, value: V)>, _ index: Swift.Int, _ changed: (() -> Void)? = nil
-) -> MutRef<V> {
+func valuePlace<Key, Payload>(
+    _ table: RawTable<(key: Key, value: Payload)>, _ index: Swift.Int, _ changed: (() -> Void)? = nil
+) -> MutRef<Payload> {
     guard let changed else {
         return MutRef(
             get: { table.item(index).value },
-            set: { (written: V) in table.slots[index] = (table.item(index).key, written) })
+            set: { (written: Payload) in table.slots[index] = (table.item(index).key, written) })
     }
     return MutRef(
         get: { table.item(index).value },
-        set: { (written: V) in
+        set: { (written: Payload) in
             table.slots[index] = (table.item(index).key, written)
             changed()
         })

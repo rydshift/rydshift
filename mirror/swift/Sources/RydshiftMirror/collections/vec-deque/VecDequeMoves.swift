@@ -17,7 +17,7 @@ extension VecDeque {
         ring.swapAt(slot(first), slot(second))
     }
 
-    public func swapRemoveFront(_ index: Swift.UInt) -> T? {
+    public func swapRemoveFront(_ index: Swift.UInt) -> Held? {
         if index < len && index != 0 {
             swapAt(Swift.Int(index), 0)
         } else if index >= len {
@@ -26,7 +26,7 @@ extension VecDeque {
         return popFront()
     }
 
-    public func swapRemoveBack(_ index: Swift.UInt) -> T? {
+    public func swapRemoveBack(_ index: Swift.UInt) -> Held? {
         if len > 0 && index < len - 1 {
             swapAt(Swift.Int(index), count - 1)
         } else if index >= len {
@@ -37,7 +37,7 @@ extension VecDeque {
 
     /// `insert`: `value` at `index`, which may be the end, the elements on its shorter side moved
     /// to make room.
-    public func insert(_ index: Swift.UInt, _ value: T) throws(Panic) {
+    public func insert(_ index: Swift.UInt, _ value: Held) throws(Panic) {
         if index > len {
             try Panics.raise("index out of bounds", at: StdLocations.current.collections.vecDequeInsert)
         }
@@ -63,7 +63,7 @@ extension VecDeque {
 
     /// `remove`: the element at `index`, where there is one, the elements on its shorter side
     /// moved over it.
-    public func remove(_ index: Swift.UInt) -> T? {
+    public func remove(_ index: Swift.UInt) -> Held? {
         guard index < len else { return nil }
         let position = Swift.Int(index)
         let after = count - position - 1
@@ -126,7 +126,7 @@ extension VecDeque {
     }
 
     /// `make_contiguous`: the two slices joined by Rust's cases, then lent mutably as one.
-    public func makeContiguous() -> MutSlice<T> {
+    public func makeContiguous() -> MutSlice<Held> {
         if zeroSized {
             zeroHead = 0
             return MutSlice(deque: self, 0..<count)
@@ -162,7 +162,7 @@ extension VecDeque {
     /// `truncate`: the deque shortened first, then what it cut off dropped front to back, by
     /// `dropElement` where the elements have glue; once one panics, the rest are dropped as the
     /// panic unwinds, as Rust's `Dropper` of the back half goes on.
-    public func truncate(_ length: Swift.UInt, _ dropElement: ((T) throws(Panic) -> Void)? = nil) throws(Panic) {
+    public func truncate(_ length: Swift.UInt, _ dropElement: ((Held) throws(Panic) -> Void)? = nil) throws(Panic) {
         guard length < count else { return }
         let kept = Swift.Int(length)
         let cut = (kept..<count).map(element)
@@ -176,7 +176,7 @@ extension VecDeque {
         try Panics.dropAll(cut, dropElement)
     }
 
-    public func clear(_ dropElement: ((T) throws(Panic) -> Void)? = nil) throws(Panic) {
+    public func clear(_ dropElement: ((Held) throws(Panic) -> Void)? = nil) throws(Panic) {
         try truncate(0, dropElement)
         head = 0
         zeroHead = 0
@@ -184,7 +184,7 @@ extension VecDeque {
 
     /// `drain`: the named elements, whose iterator drops what it does not give, then joins what
     /// is before them and after them as Rust's does.
-    public func drain<Bounds: SliceBounds>(_ range: Bounds) throws(Panic) -> DequeDrain<T> {
+    public func drain<Bounds: SliceBounds>(_ range: Bounds) throws(Panic) -> DequeDrain<Held> {
         let positions = try range.positions(count, at: StdLocations.current.collections.vecDequeDrainRange)
         return DequeDrain(self, positions)
     }
@@ -192,14 +192,14 @@ extension VecDeque {
     /// `retain` and `retain_mut`: the elements kept swapped toward the front past the first one
     /// rejected, and those rejected cut off and dropped once every element is tested. A panic of
     /// `keep` leaves the deque as the swaps have left it.
-    public func retain(_ keep: (T) throws(Panic) -> Swift.Bool, _ dropElement: ((T) throws(Panic) -> Void)? = nil)
+    public func retain(_ keep: (Held) throws(Panic) -> Swift.Bool, _ dropElement: ((Held) throws(Panic) -> Void)? = nil)
         throws(Panic)
     {
-        try retainMut({ (lent: MutRef<T>) throws(Panic) in try keep(lent.value) }, dropElement)
+        try retainMut({ (lent: MutRef<Held>) throws(Panic) in try keep(lent.value) }, dropElement)
     }
 
     public func retainMut(
-        _ keep: (MutRef<T>) throws(Panic) -> Swift.Bool, _ dropElement: ((T) throws(Panic) -> Void)? = nil
+        _ keep: (MutRef<Held>) throws(Panic) -> Swift.Bool, _ dropElement: ((Held) throws(Panic) -> Void)? = nil
     ) throws(Panic) {
         var kept = 0
         var current = 0
@@ -223,9 +223,9 @@ extension VecDeque {
     /// iterator for all they hold at once, and any other one more than its hint says is left at
     /// each element that starts filling the room it has. The iterator is dropped once it is done,
     /// and as a panic unwinds, which leaves what was pushed.
-    public func extend(_ items: Iter<T>) throws(Panic) {
+    public func extend(_ items: Iter<Held>) throws(Panic) {
         try items.owning { () throws(Panic) in
-            if let elements = items as? Elements<T>, elements.direct, elements.buffer != nil {
+            if let elements = items as? Elements<Held>, elements.direct, elements.buffer != nil {
                 try reserve(Swift.UInt(elements.back - elements.front))
                 while let item = try items.next() { try pushBack(item) }
                 return
@@ -233,7 +233,7 @@ extension VecDeque {
             if items.trustedLen {
                 guard let upper = try items.sizeHint().1 else { try VecGrowth.capacityOverflow() }
                 try reserve(upper)
-                try items.forEach { (item: T) throws(Panic) in try pushBack(item) }
+                try items.forEach { (item: Held) throws(Panic) in try pushBack(item) }
                 return
             }
             while let item = try items.next(at: StdLocations.current.iterators.vecDequeExtendNext) {
@@ -251,9 +251,9 @@ extension VecDeque {
     /// `value` pushed in order, then `value`; or the deque cut to `length`, then `value` dropped,
     /// whatever the cut elements' drops do. A clone that panics drops `value`.
     public func resize<Cloned: CloneWitness>(
-        _ length: Swift.UInt, _ value: T, _ witness: Cloned.Type,
-        _ dropElement: ((T) throws(Panic) -> Void)? = nil
-    ) throws(Panic) where Cloned.Value == T {
+        _ length: Swift.UInt, _ value: Held, _ witness: Cloned.Type,
+        _ dropElement: ((Held) throws(Panic) -> Void)? = nil
+    ) throws(Panic) where Cloned.Value == Held {
         guard length > len else {
             try Panics.withCleanup(
                 { () throws(Panic) in try truncate(length, dropElement) },
@@ -275,7 +275,7 @@ extension VecDeque {
 
     /// `resize_with`: grown by what `make` makes, room reserved for all of it at once, or cut.
     public func resizeWith(
-        _ length: Swift.UInt, _ make: () throws(Panic) -> T, _ dropElement: ((T) throws(Panic) -> Void)? = nil
+        _ length: Swift.UInt, _ make: () throws(Panic) -> Held, _ dropElement: ((Held) throws(Panic) -> Void)? = nil
     ) throws(Panic) {
         guard length > len else {
             try truncate(length, dropElement)
@@ -287,7 +287,7 @@ extension VecDeque {
     }
 
     /// The elements from `at` on, moved into a deque of their own with room for them alone.
-    public func splitOff(_ at: Swift.UInt) throws(Panic) -> VecDeque<T> {
+    public func splitOff(_ at: Swift.UInt) throws(Panic) -> VecDeque<Held> {
         guard at <= count else {
             try Panics.raise("`at` out of bounds", at: StdLocations.current.collections.vecDequeSplitOff)
         }
@@ -305,7 +305,7 @@ extension VecDeque {
 
     /// Moves every element of `other` to the back, room reserved for them first, leaving `other`
     /// empty with the buffer it had.
-    public func append(_ other: VecDeque<T>) throws(Panic) {
+    public func append(_ other: VecDeque<Held>) throws(Panic) {
         if zeroSized {
             if len.addingReportingOverflow(other.len).overflow { try VecGrowth.capacityOverflow() }
         } else {
@@ -320,32 +320,32 @@ extension VecDeque {
 
     /// `binary_search_by`: the slice after the ring's end searched where its first element is
     /// not greater than what is sought, the slice before it otherwise.
-    public func binarySearchBy(_ compare: (T) throws(Panic) -> Ordering) throws(Panic) -> RustResult<Swift.UInt, Swift.UInt> {
+    public func binarySearchBy(_ compare: (Held) throws(Panic) -> Ordering) throws(Panic) -> RustResult<Swift.UInt, Swift.UInt> {
         let (front, back) = asSlices()
         if let first = back.first {
             let ordering = try compare(first)
             if ordering == .Equal { return .ok(Swift.UInt(front.count)) }
             if ordering == .Less {
-                switch try Slices<T>.binarySearchBy(back, compare) {
+                switch try Slices<Held>.binarySearchBy(back, compare) {
                 case .ok(let found): return .ok(found + Swift.UInt(front.count))
                 case .err(let place): return .err(place + Swift.UInt(front.count))
                 }
             }
         }
-        return try Slices<T>.binarySearchBy(front, compare)
+        return try Slices<Held>.binarySearchBy(front, compare)
     }
 
-    public func binarySearch<Ordered: OrdWitness>(_ sought: T, _ ordering: Ordered.Type) throws(Panic)
-        -> RustResult<Swift.UInt, Swift.UInt> where Ordered.Value == T
+    public func binarySearch<Ordered: OrdWitness>(_ sought: Held, _ ordering: Ordered.Type) throws(Panic)
+        -> RustResult<Swift.UInt, Swift.UInt> where Ordered.Value == Held
     {
-        try binarySearchBy { (element: T) throws(Panic) in try Ordered.cmp(element, sought) }
+        try binarySearchBy { (element: Held) throws(Panic) in try Ordered.cmp(element, sought) }
     }
 
-    public func binarySearchByKey<K, Ordered: OrdWitness>(
-        _ sought: K, _ key: (T) throws(Panic) -> K, _ ordering: Ordered.Type,
-        _ dropKey: ((K) throws(Panic) -> Void)? = nil
-    ) throws(Panic) -> RustResult<Swift.UInt, Swift.UInt> where Ordered.Value == K {
-        try binarySearchBy { (element: T) throws(Panic) in
+    public func binarySearchByKey<Key, Ordered: OrdWitness>(
+        _ sought: Key, _ key: (Held) throws(Panic) -> Key, _ ordering: Ordered.Type,
+        _ dropKey: ((Key) throws(Panic) -> Void)? = nil
+    ) throws(Panic) -> RustResult<Swift.UInt, Swift.UInt> where Ordered.Value == Key {
+        try binarySearchBy { (element: Held) throws(Panic) in
             let made = try key(element)
             return try Panics.withCleanup(
                 { () throws(Panic) in try Ordered.cmp(made, sought) },
@@ -356,33 +356,33 @@ extension VecDeque {
 
     /// `partition_point`: the slice after the ring's end where the predicate holds of its first
     /// element, the slice before it otherwise.
-    public func partitionPoint(_ predicate: (T) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt {
+    public func partitionPoint(_ predicate: (Held) throws(Panic) -> Swift.Bool) throws(Panic) -> Swift.UInt {
         let (front, back) = asSlices()
         if let first = back.first, try predicate(first) {
-            return try Slices<T>.partitionPoint(back, predicate) + Swift.UInt(front.count)
+            return try Slices<Held>.partitionPoint(back, predicate) + Swift.UInt(front.count)
         }
-        return try Slices<T>.partitionPoint(front, predicate)
+        return try Slices<Held>.partitionPoint(front, predicate)
     }
 
     /// `pop_front_if` and `pop_back_if`: the end removed where `predicate` holds of it, lent
     /// mutably.
-    public func popFrontIf(_ predicate: (MutRef<T>) throws(Panic) -> Swift.Bool) throws(Panic) -> T? {
+    public func popFrontIf(_ predicate: (MutRef<Held>) throws(Panic) -> Swift.Bool) throws(Panic) -> Held? {
         guard let first = frontMut() else { return nil }
         return try predicate(first) ? popFront() : nil
     }
 
-    public func popBackIf(_ predicate: (MutRef<T>) throws(Panic) -> Swift.Bool) throws(Panic) -> T? {
+    public func popBackIf(_ predicate: (MutRef<Held>) throws(Panic) -> Swift.Bool) throws(Panic) -> Held? {
         guard let last = backMut() else { return nil }
         return try predicate(last) ? popBack() : nil
     }
 
     /// The same of a deque of objects, whose `&mut` of an element is the element.
-    public func popFrontIfHeld(_ predicate: (T) throws(Panic) -> Swift.Bool) throws(Panic) -> T? {
+    public func popFrontIfHeld(_ predicate: (Held) throws(Panic) -> Swift.Bool) throws(Panic) -> Held? {
         guard let first = front() else { return nil }
         return try predicate(first) ? popFront() : nil
     }
 
-    public func popBackIfHeld(_ predicate: (T) throws(Panic) -> Swift.Bool) throws(Panic) -> T? {
+    public func popBackIfHeld(_ predicate: (Held) throws(Panic) -> Swift.Bool) throws(Panic) -> Held? {
         guard let last = back() else { return nil }
         return try predicate(last) ? popBack() : nil
     }

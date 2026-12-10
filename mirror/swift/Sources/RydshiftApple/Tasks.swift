@@ -125,9 +125,9 @@ public func sleep(seconds: Double) async throws {
 /// that does nothing until it is ready, as a program that blocks on it would, the main run loop
 /// turned between polls so what the future waits on there runs, as an app's would run it.
 public enum Entries {
-    public static func awaited<T>(_ value: T) throws(Panic) {}
+    public static func awaited<Element>(_ value: Element) throws(Panic) {}
 
-    public static func awaited<T>(_ future: RydshiftMirror.Future<T>) throws(Panic) {
+    public static func awaited<Element>(_ future: RydshiftMirror.Future<Element>) throws(Panic) {
         let context = Context(fromWaker: Waker.noop)
         while try future.poll(context).isPending {
             _ = RunLoop.main.run(mode: .default, before: Date())

@@ -3,9 +3,9 @@
 
 extension Box {
     /// The place of what the box holds.
-    static func place(_ boxed: MutRef<Box<T>>) -> MutRef<T> {
+    static func place(_ boxed: MutRef<Box<Subject>>) -> MutRef<Subject> {
         let held = boxed.value
-        return MutRef(get: { held.value }, set: { (value: T) in held.value = value })
+        return MutRef(get: { held.value }, set: { (value: Subject) in held.value = value })
     }
 }
 

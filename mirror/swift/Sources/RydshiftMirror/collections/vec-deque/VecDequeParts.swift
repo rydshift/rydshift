@@ -3,7 +3,7 @@
 
 extension VecDeque {
     /// The ring of slots; a deque of zero-sized elements holds them in order here.
-    var ring: [T?] {
+    var ring: [Held?] {
         _read { yield storedRing }
         _modify {
             defer { wrote() }

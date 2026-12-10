@@ -244,7 +244,7 @@ public final class EscapeAscii: Iter<UInt8> {
     }
 }
 
-extension Slices where T == UInt8 {
+extension Slices where Held == UInt8 {
     public static func utf8Chunks(_ bytes: ArraySlice<UInt8>) -> Utf8Chunks { Utf8Chunks(bytes) }
     public static func escapeAscii(_ bytes: ArraySlice<UInt8>) -> EscapeAscii { EscapeAscii(bytes) }
 }

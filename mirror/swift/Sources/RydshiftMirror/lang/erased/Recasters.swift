@@ -38,16 +38,16 @@ public enum SameRecaster<Value>: Recaster {
 /// and arrays of such parts.
 public enum CastRecaster<Held, Target>: Recaster {
     @inlinable
-    public static func made(_ held: Held) -> Target { held as! Target }
+    public static func made(_ held: Held) -> Target { castOrAbort(held, Target.self, "Target") }
 
     @inlinable
-    public static func back(_ target: Target) -> Held { target as! Held }
+    public static func back(_ target: Target) -> Held { castOrAbort(target, Held.self, "Held") }
 
     @inlinable
-    public static func placed(_ held: Held) -> Target { held as! Target }
+    public static func placed(_ held: Held) -> Target { castOrAbort(held, Target.self, "Target") }
 
     @inlinable
-    public static func placedBack(_ target: Target) -> Held { target as! Held }
+    public static func placedBack(_ target: Target) -> Held { castOrAbort(target, Held.self, "Held") }
 }
 
 /// `Inverted` the other way.
@@ -241,7 +241,7 @@ extension MutRef {
     /// This place as one of `Other`: what reads it reads the value made by `toward`, and what
     /// writes it writes the value made back by `back`, an object of the runtime's taken in place.
     public func crossed<Other>(
-        _ toward: @escaping (T) -> Other, _ back: @escaping (Other) -> T
+        _ toward: @escaping (Element) -> Other, _ back: @escaping (Other) -> Element
     ) -> MutRef<Other> {
         let source = self
         guard let exchange else {
@@ -261,11 +261,11 @@ extension MutRef {
     /// ends, however it ends: what `body` changes in place, as a vector it pushes to, which
     /// `toward` makes a new value of, is the place's as Rust's `&mut` leaves it.
     public func lent<Other, Given>(
-        _ toward: (T) -> Other, _ back: (Other) -> T,
+        _ toward: (Element) -> Other, _ back: (Other) -> Element,
         _ body: (MutRef<Other>) throws(Panic) -> Given
     ) throws(Panic) -> Given {
         var held = toward(value)
         defer { value = back(held) }
-        return try body(MutRef<Other>(get: { held }, set: { held = $0 }))
+        return try body(MutRef<Other>(get: { held }, set: { value in held = value }))
     }
 }

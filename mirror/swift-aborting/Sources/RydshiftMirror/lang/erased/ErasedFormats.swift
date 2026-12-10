@@ -17,7 +17,7 @@ extension ErasedOctal {
 func erasedOctal<Witness: OctalWitness, Value>(
     _ witness: Witness.Type, _ value: Value, _ formatter: Formatter
 ) -> FmtResult {
-    Witness.fmt(value as! Witness.Value, formatter)
+    Witness.fmt(castOrAbort(value, Witness.Value.self, "Witness.Value"), formatter)
 }
 
 /// `fmt::LowerHex` of such a value.
@@ -34,7 +34,7 @@ extension ErasedLowerHex {
 func erasedLowerHex<Witness: LowerHexWitness, Value>(
     _ witness: Witness.Type, _ value: Value, _ formatter: Formatter
 ) -> FmtResult {
-    Witness.fmt(value as! Witness.Value, formatter)
+    Witness.fmt(castOrAbort(value, Witness.Value.self, "Witness.Value"), formatter)
 }
 
 /// `fmt::UpperHex` of such a value.
@@ -51,7 +51,7 @@ extension ErasedUpperHex {
 func erasedUpperHex<Witness: UpperHexWitness, Value>(
     _ witness: Witness.Type, _ value: Value, _ formatter: Formatter
 ) -> FmtResult {
-    Witness.fmt(value as! Witness.Value, formatter)
+    Witness.fmt(castOrAbort(value, Witness.Value.self, "Witness.Value"), formatter)
 }
 
 /// `fmt::Binary` of such a value.
@@ -68,7 +68,7 @@ extension ErasedBinary {
 func erasedBinary<Witness: BinaryWitness, Value>(
     _ witness: Witness.Type, _ value: Value, _ formatter: Formatter
 ) -> FmtResult {
-    Witness.fmt(value as! Witness.Value, formatter)
+    Witness.fmt(castOrAbort(value, Witness.Value.self, "Witness.Value"), formatter)
 }
 
 /// `fmt::LowerExp` of such a value.
@@ -85,7 +85,7 @@ extension ErasedLowerExp {
 func erasedLowerExp<Witness: LowerExpWitness, Value>(
     _ witness: Witness.Type, _ value: Value, _ formatter: Formatter
 ) -> FmtResult {
-    Witness.fmt(value as! Witness.Value, formatter)
+    Witness.fmt(castOrAbort(value, Witness.Value.self, "Witness.Value"), formatter)
 }
 
 /// `fmt::UpperExp` of such a value.
@@ -102,7 +102,7 @@ extension ErasedUpperExp {
 func erasedUpperExp<Witness: UpperExpWitness, Value>(
     _ witness: Witness.Type, _ value: Value, _ formatter: Formatter
 ) -> FmtResult {
-    Witness.fmt(value as! Witness.Value, formatter)
+    Witness.fmt(castOrAbort(value, Witness.Value.self, "Witness.Value"), formatter)
 }
 
 /// `fmt::Pointer` of such a value.
@@ -119,5 +119,5 @@ extension ErasedPointer {
 func erasedPointer<Witness: PointerWitness, Value>(
     _ witness: Witness.Type, _ value: Value, _ formatter: Formatter
 ) -> FmtResult {
-    Witness.fmt(value as! Witness.Value, formatter)
+    Witness.fmt(castOrAbort(value, Witness.Value.self, "Witness.Value"), formatter)
 }

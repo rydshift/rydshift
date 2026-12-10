@@ -195,7 +195,7 @@ public final class Formatter {
         guard let rest = names.getFrom(start) else {
             fatalError("rydshift: a derived enum name began outside its compiler-written text")
         }
-        return try written(rest.bytes.prefix { $0 != UInt8(ascii: " ") })
+        return try written(rest.bytes.prefix { value in value != UInt8(ascii: " ") })
     }
 
     func written(_ bytes: ArraySlice<UInt8>) throws(Panic) -> FmtResult {

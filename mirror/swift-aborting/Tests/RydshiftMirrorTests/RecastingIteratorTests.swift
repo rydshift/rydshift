@@ -45,5 +45,5 @@ private typealias ErasedStrand = VecRecaster<CastRecaster<Int32, Any>>
 private typealias Recast = RecastingIterator<StrandsIterator, SameRecaster<Strands>, ErasedStrand>
 
 private func beads(_ strand: Vec<Any>) -> [Int32] {
-    strand.elements.map { $0 as! Int32 }
+    strand.elements.map { value in castOrAbort(value, Int32.self, "Int32") }
 }

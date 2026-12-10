@@ -36,7 +36,7 @@ enum TakesNothing: IoWriteWitness {
 
 @Test func writeAllWritesEveryByteTryingInterruptedWritesAgain() throws {
     var sink: [UInt8] = []
-    let place = MutRef(get: { sink }, set: { sink = $0 })
+    let place = MutRef(get: { sink }, set: { value in sink = value })
     guard case .ok = try TwoAtATime.writeAll(place, [1, 2, 3, 4, 5][...]) else {
         Issue.record("write_all failed")
         return
@@ -46,7 +46,7 @@ enum TakesNothing: IoWriteWitness {
 
 @Test func writeAllFailsWithWriteZeroWhereAWriteTakesNothing() throws {
     var sink: [UInt8] = []
-    let place = MutRef(get: { sink }, set: { sink = $0 })
+    let place = MutRef(get: { sink }, set: { value in sink = value })
     guard case .err(let error) = try TakesNothing.writeAll(place, [1][...]) else {
         Issue.record("a write that takes nothing succeeded")
         return

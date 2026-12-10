@@ -30,7 +30,7 @@ public struct SlicePredicate<each Argument> {
 /// between the elements a predicate matches, each found as it is asked for, from the front by
 /// `next` and from the back by `nextBack`, so the predicate is called in the order Rust's calls
 /// it. `Piece` is what a run is: a shared slice or a window changed in place.
-public final class SliceRuns<T, Piece>: Iter<Piece> {
+public final class SliceRuns<Held, Piece>: Iter<Piece> {
     /// How the runs between matches are cut.
     enum Cut {
         case split
@@ -43,9 +43,9 @@ public final class SliceRuns<T, Piece>: Iter<Piece> {
         case mutable
     }
 
-    let element: (Swift.Int) -> T
+    let element: (Swift.Int) -> Held
     let piece: (Swift.Int, Swift.Int) -> Piece
-    let predicate: SlicePredicate<T>
+    let predicate: SlicePredicate<Held>
     let cut: Cut
     let lending: Lending
     var start: Swift.Int
@@ -53,9 +53,9 @@ public final class SliceRuns<T, Piece>: Iter<Piece> {
     var finished: Swift.Bool
 
     init(
-        count: Swift.Int, element: @escaping (Swift.Int) -> T,
+        count: Swift.Int, element: @escaping (Swift.Int) -> Held,
         piece: @escaping (Swift.Int, Swift.Int) -> Piece,
-        predicate: SlicePredicate<T>, cut: Cut, lending: Lending
+        predicate: SlicePredicate<Held>, cut: Cut, lending: Lending
     ) {
         self.element = element
         self.piece = piece
@@ -105,7 +105,7 @@ public final class SliceRuns<T, Piece>: Iter<Piece> {
             start = found + 1
             return run
         case .inclusive:
-            let stop = found.map { $0 + 1 } ?? end
+            let stop = found.map { value in value + 1 } ?? end
             if stop == end { finished = true }
             let run = piece(start, stop)
             start = stop
@@ -124,7 +124,7 @@ public final class SliceRuns<T, Piece>: Iter<Piece> {
         case .inclusive:
             // The last element ends the last run whether or not it matches.
             let remainder = end > start ? end - 1 : end
-            let begin = try lastPosition(start, remainder).map { $0 + 1 } ?? start
+            let begin = try lastPosition(start, remainder).map { value in value + 1 } ?? start
             if begin == start { finished = true }
             let run = piece(begin, end)
             end = begin
@@ -148,7 +148,7 @@ public final class SliceRuns<T, Piece>: Iter<Piece> {
     }
 
     /// A clone at the same place, splitting by the predicate's clone.
-    func cloned() throws(Panic) -> SliceRuns<T, Piece> {
+    func cloned() throws(Panic) -> SliceRuns<Held, Piece> {
         let copy = SliceRuns(
             count: 0, element: element, piece: piece, predicate: try predicate.cloned(), cut: cut,
             lending: lending)
@@ -161,13 +161,13 @@ public final class SliceRuns<T, Piece>: Iter<Piece> {
 
 /// `Split`, `SplitInclusive`, `RSplit`, `SplitN` and `RSplitN`, shared and mutable, over the
 /// runs `SliceRuns` cuts: one class, so each is named and cloned alike.
-public final class SlicePieces<T, Piece>: Iter<Piece> {
-    let runs: SliceRuns<T, Piece>
+public final class SlicePieces<Held, Piece>: Iter<Piece> {
+    let runs: SliceRuns<Held, Piece>
     let backward: Swift.Bool
     /// `splitn`'s count; none for an iterator that gives every run.
     var count: Swift.UInt?
 
-    init(_ runs: SliceRuns<T, Piece>, backward: Swift.Bool, count: Swift.UInt?) {
+    init(_ runs: SliceRuns<Held, Piece>, backward: Swift.Bool, count: Swift.UInt?) {
         self.runs = runs
         self.backward = backward
         self.count = count
@@ -191,19 +191,19 @@ public final class SlicePieces<T, Piece>: Iter<Piece> {
     override func sizeHintImpl() throws(Panic) -> SizeHint {
         let (lower, upper) = try runs.sizeHint()
         guard let left = count else { return (lower, upper) }
-        return (Swift.min(left, lower), upper.map { Swift.min(left, $0) } ?? left)
+        return (Swift.min(left, lower), upper.map { value in Swift.min(left, value) } ?? left)
     }
 
     override func dropImpl() throws(Panic) { try runs.drop() }
 
-    func cloned() throws(Panic) -> SlicePieces<T, Piece> {
+    func cloned() throws(Panic) -> SlicePieces<Held, Piece> {
         SlicePieces(try runs.cloned(), backward: backward, count: count)
     }
 
     /// `Clone` of `Split`, `SplitInclusive`, `RSplit`, `SplitN` and `RSplitN`: the place it has
     /// reached, with a clone of its predicate.
     public enum Clone: CloneWitness {
-        public typealias Value = SlicePieces<T, Piece>
+        public typealias Value = SlicePieces<Held, Piece>
 
         public static func clone(_ value: Value, at location: Location) throws(Panic) -> Value {
             try value.cloned().dropsAs(value)
@@ -214,64 +214,64 @@ public final class SlicePieces<T, Piece>: Iter<Piece> {
 extension Slices {
     /// The runs of `slice` between the elements `matches` says split it.
     static func runs(
-        _ slice: ArraySlice<T>, _ matches: SlicePredicate<T>,
-        _ cut: SliceRuns<T, ArraySlice<T>>.Cut
-    ) -> SliceRuns<T, ArraySlice<T>> {
+        _ slice: ArraySlice<Held>, _ matches: SlicePredicate<Held>,
+        _ cut: SliceRuns<Held, ArraySlice<Held>>.Cut
+    ) -> SliceRuns<Held, ArraySlice<Held>> {
         let base = slice.startIndex
         return SliceRuns(
-            count: slice.count, element: { slice[base + $0] },
-            piece: { slice[(base + $0)..<(base + $1)] }, predicate: matches, cut: cut,
+            count: slice.count, element: { value in slice[base + value] },
+            piece: { value, other in slice[(base + value)..<(base + other)] }, predicate: matches, cut: cut,
             lending: .shared)
     }
 
     public static func split(
-        _ slice: ArraySlice<T>, _ matches: SlicePredicate<T>
-    ) -> SlicePieces<T, ArraySlice<T>> {
+        _ slice: ArraySlice<Held>, _ matches: SlicePredicate<Held>
+    ) -> SlicePieces<Held, ArraySlice<Held>> {
         SlicePieces(runs(slice, matches, .split), backward: false, count: nil)
     }
 
     public static func splitInclusive(
-        _ slice: ArraySlice<T>, _ matches: SlicePredicate<T>
-    ) -> SlicePieces<T, ArraySlice<T>> {
+        _ slice: ArraySlice<Held>, _ matches: SlicePredicate<Held>
+    ) -> SlicePieces<Held, ArraySlice<Held>> {
         SlicePieces(runs(slice, matches, .inclusive), backward: false, count: nil)
     }
 
     public static func rsplit(
-        _ slice: ArraySlice<T>, _ matches: SlicePredicate<T>
-    ) -> SlicePieces<T, ArraySlice<T>> {
+        _ slice: ArraySlice<Held>, _ matches: SlicePredicate<Held>
+    ) -> SlicePieces<Held, ArraySlice<Held>> {
         SlicePieces(runs(slice, matches, .split), backward: true, count: nil)
     }
 
     public static func splitn(
-        _ slice: ArraySlice<T>, _ count: Swift.UInt,
-        _ matches: SlicePredicate<T>
-    ) -> SlicePieces<T, ArraySlice<T>> {
+        _ slice: ArraySlice<Held>, _ count: Swift.UInt,
+        _ matches: SlicePredicate<Held>
+    ) -> SlicePieces<Held, ArraySlice<Held>> {
         SlicePieces(runs(slice, matches, .split), backward: false, count: count)
     }
 
     public static func rsplitn(
-        _ slice: ArraySlice<T>, _ count: Swift.UInt,
-        _ matches: SlicePredicate<T>
-    ) -> SlicePieces<T, ArraySlice<T>> {
+        _ slice: ArraySlice<Held>, _ count: Swift.UInt,
+        _ matches: SlicePredicate<Held>
+    ) -> SlicePieces<Held, ArraySlice<Held>> {
         SlicePieces(runs(slice, matches, .split), backward: true, count: count)
     }
 
     /// `first_chunk`: the first `size` elements as an array, where there are as many.
-    public static func firstChunk(_ slice: ArraySlice<T>, _ size: Swift.UInt) -> [T]? {
+    public static func firstChunk(_ slice: ArraySlice<Held>, _ size: Swift.UInt) -> [Held]? {
         let length = Swift.Int(clamping: size)
         return slice.count >= length ? Array(slice.prefix(length)) : nil
     }
 
     /// `last_chunk`: the last `size` elements as an array, where there are as many.
-    public static func lastChunk(_ slice: ArraySlice<T>, _ size: Swift.UInt) -> [T]? {
+    public static func lastChunk(_ slice: ArraySlice<Held>, _ size: Swift.UInt) -> [Held]? {
         let length = Swift.Int(clamping: size)
         return slice.count >= length ? Array(slice.suffix(length)) : nil
     }
 
     /// `split_first_chunk`: the first `size` elements as an array, and what follows them.
     public static func splitFirstChunk(
-        _ slice: ArraySlice<T>, _ size: Swift.UInt
-    ) -> ([T], ArraySlice<T>)? {
+        _ slice: ArraySlice<Held>, _ size: Swift.UInt
+    ) -> ([Held], ArraySlice<Held>)? {
         let length = Swift.Int(clamping: size)
         guard slice.count >= length else { return nil }
         return (Array(slice.prefix(length)), slice.dropFirst(length))
@@ -279,15 +279,15 @@ extension Slices {
 
     /// `split_last_chunk`: what comes before the last `size` elements, and them as an array.
     public static func splitLastChunk(
-        _ slice: ArraySlice<T>, _ size: Swift.UInt
-    ) -> (ArraySlice<T>, [T])? {
+        _ slice: ArraySlice<Held>, _ size: Swift.UInt
+    ) -> (ArraySlice<Held>, [Held])? {
         let length = Swift.Int(clamping: size)
         guard slice.count >= length else { return nil }
         return (slice.dropLast(length), Array(slice.suffix(length)))
     }
 
     /// `as_array`: the slice as an array of `size` elements, where that is its length.
-    public static func asArray(_ slice: ArraySlice<T>, _ size: Swift.UInt) -> [T]? {
+    public static func asArray(_ slice: ArraySlice<Held>, _ size: Swift.UInt) -> [Held]? {
         slice.count == Swift.Int(clamping: size) ? Array(slice) : nil
     }
 }
@@ -295,40 +295,40 @@ extension Slices {
 extension MutSlice {
     /// The windows of this slice between the elements `matches` says split it.
     func runs(
-        _ matches: SlicePredicate<T>, _ cut: SliceRuns<T, MutSlice<T>>.Cut
-    ) -> SliceRuns<T, MutSlice<T>> {
+        _ matches: SlicePredicate<Subject>, _ cut: SliceRuns<Subject, MutSlice<Subject>>.Cut
+    ) -> SliceRuns<Subject, MutSlice<Subject>> {
         SliceRuns(
-            count: count, element: { self[$0] }, piece: { self.window($0..<$1) },
+            count: count, element: { value in self[value] }, piece: { value, other in self.window(value..<other) },
             predicate: matches, cut: cut, lending: .mutable)
     }
 
     public func splitMut(
-        _ matches: SlicePredicate<T>
-    ) -> SlicePieces<T, MutSlice<T>> {
+        _ matches: SlicePredicate<Subject>
+    ) -> SlicePieces<Subject, MutSlice<Subject>> {
         SlicePieces(runs(matches, .split), backward: false, count: nil)
     }
 
     public func splitInclusiveMut(
-        _ matches: SlicePredicate<T>
-    ) -> SlicePieces<T, MutSlice<T>> {
+        _ matches: SlicePredicate<Subject>
+    ) -> SlicePieces<Subject, MutSlice<Subject>> {
         SlicePieces(runs(matches, .inclusive), backward: false, count: nil)
     }
 
     public func rsplitMut(
-        _ matches: SlicePredicate<T>
-    ) -> SlicePieces<T, MutSlice<T>> {
+        _ matches: SlicePredicate<Subject>
+    ) -> SlicePieces<Subject, MutSlice<Subject>> {
         SlicePieces(runs(matches, .split), backward: true, count: nil)
     }
 
     public func splitnMut(
-        _ count: Swift.UInt, _ matches: SlicePredicate<T>
-    ) -> SlicePieces<T, MutSlice<T>> {
+        _ count: Swift.UInt, _ matches: SlicePredicate<Subject>
+    ) -> SlicePieces<Subject, MutSlice<Subject>> {
         SlicePieces(runs(matches, .split), backward: false, count: count)
     }
 
     public func rsplitnMut(
-        _ count: Swift.UInt, _ matches: SlicePredicate<T>
-    ) -> SlicePieces<T, MutSlice<T>> {
+        _ count: Swift.UInt, _ matches: SlicePredicate<Subject>
+    ) -> SlicePieces<Subject, MutSlice<Subject>> {
         SlicePieces(runs(matches, .split), backward: true, count: count)
     }
 }

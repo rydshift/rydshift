@@ -79,12 +79,12 @@ func failure(_ name: Swift.String, _ cause: DynError?, _ dropped: Box<[Swift.Str
 
 @Test(.stdLocations) func anIoErrorLendsItsCustomErrorToBeChangedInPlace() throws {
     var io = IoError.other(Box(failure("held", nil, Box<[Swift.String]>([]))))
-    let inner = try #require(IoError.getMut(MutRef(get: { io }, set: { io = $0 })))
+    let inner = try #require(IoError.getMut(MutRef(get: { io }, set: { value in io = value })))
     let lent = try #require(inner.value.downcastMut(failureIdentity, Swift.String.self))
     lent.value = "changed"
     #expect(IoError.getRef(io)?.downcastRef(failureIdentity, Swift.String.self) == "changed")
     var plain = IoError.unknownThreadCount
-    #expect(IoError.getMut(MutRef(get: { plain }, set: { plain = $0 })) == nil)
+    #expect(IoError.getMut(MutRef(get: { plain }, set: { value in plain = value })) == nil)
 }
 
 @Test(.stdLocations) func aBoxedErrorIsDowncastIntoABoxOfItsValueOrGivenBack() throws {

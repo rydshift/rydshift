@@ -59,7 +59,7 @@ public enum Fs {
             let bytes = OsStrs.new()
             if case .err = bytes.tryReserveExact(Swift.UInt(size ?? 0)) { return .err(IoError.fromKind("OutOfMemory")) }
             var held = file
-            let place = MutRef(get: { held }, set: { held = $0 })
+            let place = MutRef(get: { held }, set: { value in held = value })
             switch IoReads.defaultReadToEnd(FsFile.IoRead.self, place, bytes, sizeHint: size) {
             case .ok: return .ok(bytes)
             case .err(let error): return .err(error)
@@ -74,7 +74,7 @@ public enum Fs {
             let text = RustString()
             if case .err = text.tryReserveExact(Swift.UInt(size ?? 0)) { return .err(IoError.fromKind("OutOfMemory")) }
             var held = file
-            let place = MutRef(get: { held }, set: { held = $0 })
+            let place = MutRef(get: { held }, set: { value in held = value })
             let filled = IoReads.appendToString(text) { (bytes: Vec<UInt8>) in
                 IoReads.defaultReadToEnd(FsFile.IoRead.self, place, bytes, sizeHint: size)
             }
@@ -94,7 +94,7 @@ public enum Fs {
         }
         defer { file.closed() }
         var held = file
-        return FsFile.IoWrite.writeAll(MutRef(get: { held }, set: { held = $0 }), contents)
+        return FsFile.IoWrite.writeAll(MutRef(get: { held }, set: { value in held = value }), contents)
     }
 
     public static func metadata(_ path: Vec<UInt8>) -> RustResult<FsMetadata, IoError> {

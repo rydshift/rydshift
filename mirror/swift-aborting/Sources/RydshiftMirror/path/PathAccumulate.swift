@@ -11,11 +11,11 @@ enum Stepping {
 
 /// Each item of `items`, stepped as `stepping` says, pushed by `push` once `Viewed` views it, then
 /// dropped by `Glue`; what is left of `items` drops as a panic unwinds.
-func pushedEach<A, Viewed: AsRefWitness, Glue: DropGlue>(
-    _ items: Iter<A>, _ viewed: Viewed.Type, _ glue: Glue.Type, _ stepping: Stepping,
+func pushedEach<Element, Viewed: AsRefWitness, Glue: DropGlue>(
+    _ items: Iter<Element>, _ viewed: Viewed.Type, _ glue: Glue.Type, _ stepping: Stepping,
     _ push: (Vec<UInt8>) -> Void
-) where Viewed.Value == A, Viewed.Target == Vec<UInt8>, Glue.Value == A {
-    func pushed(_ item: A) {
+) where Viewed.Value == Element, Viewed.Target == Vec<UInt8>, Glue.Value == Element {
+    func pushed(_ item: Element) {
         items.guarding(item) { () in push(Viewed.asRef(item)) }
         Glue.drop(item)
     }
@@ -55,11 +55,11 @@ extension OsStrs {
     public enum Extend<Item, Viewed: AsRefWitness, Glue: DropGlue, Site: OsStringExtendSite>: ExtendWitness
     where Viewed.Value == Item, Viewed.Target == Vec<UInt8>, Glue.Value == Item {
         public typealias Value = Vec<UInt8>
-        public typealias A = Item
+        public typealias Item = Item
 
-        public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<Vec<UInt8>>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
-        ) where Witness0.Value == I, Witness0.Item == Item {
+        public static func extend<Iterable, Witness0: IntoIteratorWitness>(
+            _ value: MutRef<Vec<UInt8>>, _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location
+        ) where Witness0.Value == Iterable, Witness0.Item == Item {
             let target = value.value
             pushedEach(
                 madeIterator(iterable, witness0), Viewed.self, Glue.self, .next(Site.site)
@@ -73,9 +73,9 @@ extension OsStrs {
     public enum FromIteratorViewed<Item, Viewed: AsRefWitness>: FromIteratorWitness
     where Viewed.Value == Item, Viewed.Target == Vec<UInt8> {
         public typealias Value = Vec<UInt8>
-        public typealias A = Item
+        public typealias Item = Item
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Item
+        public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(_ iterable: Iterable, _ witness0: Witness0.Type, at location: Location)-> Vec<UInt8> where Witness0.Value == Iterable, Witness0.Item == Item
         {
             let target = OsStrs.new()
             pushedEach(
@@ -91,9 +91,9 @@ extension OsStrs {
     /// `FromIterator<OsString>`: the first buffer, extended by the rest.
     public enum FromIteratorOwned: FromIteratorWitness {
         public typealias Value = Vec<UInt8>
-        public typealias A = Vec<UInt8>
+        public typealias Item = Vec<UInt8>
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Vec<UInt8>
+        public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(_ iterable: Iterable, _ witness0: Witness0.Type, at location: Location)-> Vec<UInt8> where Witness0.Value == Iterable, Witness0.Item == Vec<UInt8>
         {
             let items = madeIterator(iterable, witness0)
             let first = items.owning { () -> Vec<UInt8>? in
@@ -109,9 +109,9 @@ extension OsStrs {
     /// `FromIterator<Cow<OsStr>>`: the first owned, or a copy of the first borrowed, extended.
     public enum FromIteratorCows: FromIteratorWitness {
         public typealias Value = Vec<UInt8>
-        public typealias A = Cow<Vec<UInt8>, Vec<UInt8>>
+        public typealias Item = Cow<Vec<UInt8>, Vec<UInt8>>
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Cow<Vec<UInt8>, Vec<UInt8>>
+        public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(_ iterable: Iterable, _ witness0: Witness0.Type, at location: Location)-> Vec<UInt8> where Witness0.Value == Iterable, Witness0.Item == Cow<Vec<UInt8>, Vec<UInt8>>
         {
             let items = madeIterator(iterable, witness0)
             let first = items.owning { () -> Vec<UInt8>? in
@@ -134,11 +134,11 @@ extension Paths {
     public enum Extend<Item, Viewed: AsRefWitness, Glue: DropGlue>: ExtendWitness
     where Viewed.Value == Item, Viewed.Target == Vec<UInt8>, Glue.Value == Item {
         public typealias Value = Vec<UInt8>
-        public typealias A = Item
+        public typealias Item = Item
 
-        public static func extend<I, Witness0: IntoIteratorWitness>(
-            _ value: MutRef<Vec<UInt8>>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
-        ) where Witness0.Value == I, Witness0.Item == Item {
+        public static func extend<Iterable, Witness0: IntoIteratorWitness>(
+            _ value: MutRef<Vec<UInt8>>, _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location
+        ) where Witness0.Value == Iterable, Witness0.Item == Item {
             let target = value.value
             pushedEach(
                 madeIterator(iterable, witness0), Viewed.self, Glue.self, .forEach(StdLocations.current.iterators.pathBufExtendForEach)
@@ -152,9 +152,9 @@ extension Paths {
     public enum FromIterator<Item, Viewed: AsRefWitness, Glue: DropGlue>: FromIteratorWitness
     where Viewed.Value == Item, Viewed.Target == Vec<UInt8>, Glue.Value == Item {
         public typealias Value = Vec<UInt8>
-        public typealias A = Item
+        public typealias Item = Item
 
-        public static func fromIter<I, Witness0: IntoIteratorWitness>(_ iterable: I, _ witness0: Witness0.Type, at location: Location)-> Vec<UInt8> where Witness0.Value == I, Witness0.Item == Item
+        public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(_ iterable: Iterable, _ witness0: Witness0.Type, at location: Location)-> Vec<UInt8> where Witness0.Value == Iterable, Witness0.Item == Item
         {
             let target = OsStrs.new()
             pushedEach(

@@ -13,7 +13,7 @@ private func text(_ bytes: [UInt8]) -> Swift.String { Swift.String(decoding: byt
 }
 
 @Test func addressesParseAsCoreNetReads() {
-    func shown<T: AddressText>(_ result: RustResult<T, AddrParseError>) -> Swift.String {
+    func shown<Element: AddressText>(_ result: RustResult<Element, AddrParseError>) -> Swift.String {
         switch result {
         case .ok(let address): text(address.text)
         case .err(let error): "error \(text(Array(Str(error.kindName).bytes)))"

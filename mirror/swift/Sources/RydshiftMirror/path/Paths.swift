@@ -43,7 +43,7 @@ public enum Paths {
     }
 
     public static func fileName(_ path: Vec<UInt8>) -> Vec<UInt8>? {
-        fileNameAt(path).map { OsStrs.made($0.1) }
+        fileNameAt(path).map { value in OsStrs.made(value.1) }
     }
 
     /// Where `rsplit_file_at_dot` splits a name: its last dot, unless that starts it or it is `..`.
@@ -122,7 +122,7 @@ public enum Paths {
 
     /// `PathBuf::push`: a path with a root takes its place; any other follows a separator.
     public static func push(_ buffer: Vec<UInt8>, _ path: Vec<UInt8>) throws(Panic) {
-        let needSeparator = buffer.elements.last.map { $0 != separator } ?? false
+        let needSeparator = buffer.elements.last.map { value in value != separator } ?? false
         let pushed = path.elements
         if pushed.first == separator {
             buffer.clear()
@@ -197,8 +197,8 @@ public enum Paths {
     public static func withExtension(_ path: Vec<UInt8>, _ added: Vec<UInt8>) throws(Panic) -> Vec<UInt8> {
         let previous = Paths.extension(path)?.elements.count
         let length = path.elements.count
-        let kept = previous.map { path.elements[..<(length - $0)] } ?? path.elements[...]
-        let room = previous.map { length + added.elements.count - $0 } ?? length + added.elements.count + 1
+        let kept = previous.map { value in path.elements[..<(length - value)] } ?? path.elements[...]
+        let room = previous.map { value in length + added.elements.count - value } ?? length + added.elements.count + 1
         let buffer = try OsStrs.withCapacity(Swift.UInt(room))
         try OsStrs.pushed(buffer, kept)
         _ = try setExtension(buffer, added)

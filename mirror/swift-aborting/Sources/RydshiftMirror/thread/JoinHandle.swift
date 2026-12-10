@@ -6,31 +6,31 @@
 #endif
 
 /// How a thread ended: with what its closure gave, or with the panic that unwound out of it.
-enum ThreadOutcome<T> {
-    case returned(T)
+enum ThreadOutcome<Element> {
+    case returned(Element)
     case panicked(Panic)
 }
 
 /// What a thread hands its join, as Rust's `Packet`: its outcome, held by the thread and by its
 /// handle, and dropped by whichever of the two lets go of it last where nothing joined it.
-final class ThreadPacket<T>: @unchecked Sendable {
+final class ThreadPacket<Element>: @unchecked Sendable {
     // Shared across threads safely: every field but `dropValue`, which never changes, is read
     // and written under `monitor`.
     let monitor = Monitor()
-    var outcome: ThreadOutcome<T>?
+    var outcome: ThreadOutcome<Element>?
     var finished = false
     /// The thread, and its handle until it is joined or dropped.
     var holders = 2
     /// The glue of what the closure gives, where it has any.
-    let dropValue: ((T) -> Void)?
+    let dropValue: ((Element) -> Void)?
 
-    init(dropValue: ((T) -> Void)?) {
+    init(dropValue: ((Element) -> Void)?) {
         self.dropValue = dropValue
     }
 
     /// The thread's outcome, which the thread hands over as its closure ends, before it drops its
     /// `thread_local!` values, as Rust's lets go of its packet.
-    func store(_ ended: ThreadOutcome<T>) {
+    func store(_ ended: ThreadOutcome<Element>) {
         let last = monitor.locked { () -> Swift.Bool in
             outcome = ended
             holders -= 1
@@ -49,8 +49,8 @@ final class ThreadPacket<T>: @unchecked Sendable {
     }
 
     /// The outcome, once the thread has ended, which the handle no longer holds.
-    func join() -> ThreadOutcome<T>? {
-        monitor.locked { () -> ThreadOutcome<T>? in
+    func join() -> ThreadOutcome<Element>? {
+        monitor.locked { () -> ThreadOutcome<Element>? in
             while !finished { monitor.wait() }
             holders -= 1
             let joined = outcome
@@ -86,7 +86,7 @@ final class ThreadPacket<T>: @unchecked Sendable {
     /// Drops what the thread gave where nothing joined it: its value, where it has glue, or its
     /// panic's payload, whose panic stays for its scope to read. Rust aborts where that drop panics.
     private func dropOutcome() {
-        let left = monitor.locked { () -> ThreadOutcome<T>? in
+        let left = monitor.locked { () -> ThreadOutcome<Element>? in
             let held = outcome
             if case .some(.returned) = held { outcome = nil }
             return held
@@ -107,14 +107,14 @@ final class ThreadPacket<T>: @unchecked Sendable {
 /// `thread::JoinHandle<T>`: the thread, and what its join gives: its packet's outcome, or, for a
 /// handle that crosses a call to generic code holding what the thread gives otherwise, the
 /// caller's outcome crossed.
-public struct JoinHandle<T> {
-    let joined: () -> ThreadOutcome<T>?
+public struct JoinHandle<Element> {
+    let joined: () -> ThreadOutcome<Element>?
     let finished: () -> Swift.Bool
     let detached: () -> Void
     /// `JoinHandle::thread`.
     public let thread: RustThread
 
-    init(packet: ThreadPacket<T>, thread: RustThread) {
+    init(packet: ThreadPacket<Element>, thread: RustThread) {
         joined = packet.join
         finished = { packet.isFinished }
         detached = packet.detach
@@ -122,7 +122,7 @@ public struct JoinHandle<T> {
     }
 
     init(
-        joined: @escaping () -> ThreadOutcome<T>?, finished: @escaping () -> Swift.Bool,
+        joined: @escaping () -> ThreadOutcome<Element>?, finished: @escaping () -> Swift.Bool,
         detached: @escaping () -> Void, thread: RustThread
     ) {
         self.joined = joined
@@ -134,7 +134,7 @@ public struct JoinHandle<T> {
     /// `JoinHandle::join`: waits for the thread to end, and gives what its closure gave, or the
     /// payload of the panic that ended it.
     @discardableResult
-    public func join() -> RustResult<T, Box<DynAny>> {
+    public func join() -> RustResult<Element, Box<DynAny>> {
         Threads.joined(joined())
     }
 
@@ -151,7 +151,7 @@ public struct JoinHandle<T> {
     /// `JoinHandle<T>` as generic code that holds what the thread gives otherwise holds it: a
     /// handle of the same thread, whose join gives what this one's would, crossed by `toward`.
     /// Unjoined, the thread's value is dropped as this one's would be.
-    public func crossed<Other>(_ toward: @escaping (T) -> Other) -> JoinHandle<Other> {
+    public func crossed<Other>(_ toward: @escaping (Element) -> Other) -> JoinHandle<Other> {
         let joined = self.joined
         return JoinHandle<Other>(
             joined: { () -> ThreadOutcome<Other>? in
@@ -167,7 +167,7 @@ public struct JoinHandle<T> {
 
 /// `thread::ScopedJoinHandle<T>`: a handle of a thread its scope joins, which is joined and let
 /// go of as any other.
-public typealias ScopedJoinHandle<T> = JoinHandle<T>
+public typealias ScopedJoinHandle<Element> = JoinHandle<Element>
 
 /// `thread::Scope`: the threads `thread::scope` waits for before it returns.
 public final class ThreadScope: @unchecked Sendable {
@@ -182,22 +182,22 @@ public final class ThreadScope: @unchecked Sendable {
     /// `Scope::spawn`: a thread the scope joins, running `body`, whose value `drop` drops where
     /// it has glue.
     @discardableResult
-    public func spawn<T>(
-        _ body: @escaping () -> T, drop: ((T) -> Void)?
-    ) -> ScopedJoinHandle<T> {
+    public func spawn<Element>(
+        _ body: @escaping () -> Element, drop: ((Element) -> Void)?
+    ) -> ScopedJoinHandle<Element> {
         ThreadBuilder.expected(ThreadBuilder().spawnedScoped(self, body, drop))
     }
 
     /// `spawn` of a closure that owns a value with glue, which the thread drops once it returns.
     @discardableResult
-    public func spawn<T>(
-        _ body: Owning<T>, drop: ((T) -> Void)?
-    ) -> ScopedJoinHandle<T> {
+    public func spawn<Element>(
+        _ body: Owning<Element>, drop: ((Element) -> Void)?
+    ) -> ScopedJoinHandle<Element> {
         ThreadBuilder.expected(ThreadBuilder().spawnedScoped(self, Threads.consumed(body), drop))
     }
 
     /// One more of its threads runs, whose packet says whether it panicked unjoined.
-    func started<T>(_ packet: ThreadPacket<T>) {
+    func started<Element>(_ packet: ThreadPacket<Element>) {
         monitor.locked {
             running += 1
             unjoined.append { packet.unjoinedPanic }

@@ -5,7 +5,7 @@
 extension Slices {
     /// `partition_point`: probes the same elements, in the same order, as Rust.
     public static func partitionPoint(
-        _ slice: ArraySlice<T>, _ predicate: (T) -> Swift.Bool
+        _ slice: ArraySlice<Held>, _ predicate: (Held) -> Swift.Bool
     ) -> Swift.UInt {
         var size = slice.count
         if size == 0 { return 0 }
@@ -21,7 +21,7 @@ extension Slices {
 
     /// `binary_search_by`: `compare` tells how each element it probes stands to what is sought.
     public static func binarySearchBy(
-        _ slice: ArraySlice<T>, _ compare: (T) -> Ordering
+        _ slice: ArraySlice<Held>, _ compare: (Held) -> Ordering
     ) -> RustResult<Swift.UInt, Swift.UInt> {
         var size = slice.count
         if size == 0 { return .err(0) }
@@ -39,17 +39,17 @@ extension Slices {
 
     /// `binary_search`: each element probed compared with `sought` by its `cmp`.
     public static func binarySearch<Ordered: OrdWitness>(
-        _ slice: ArraySlice<T>, _ sought: T, _ ordering: Ordered.Type
-    ) -> RustResult<Swift.UInt, Swift.UInt> where Ordered.Value == T {
-        binarySearchBy(slice) { (element: T) in Ordered.cmp(element, sought) }
+        _ slice: ArraySlice<Held>, _ sought: Held, _ ordering: Ordered.Type
+    ) -> RustResult<Swift.UInt, Swift.UInt> where Ordered.Value == Held {
+        binarySearchBy(slice) { (element: Held) in Ordered.cmp(element, sought) }
     }
 
     /// `binary_search_by_key`: the key `key` makes of each element probed compared with `sought`.
-    public static func binarySearchByKey<K, Ordered: OrdWitness>(
-        _ slice: ArraySlice<T>, _ sought: K, _ key: (T) -> K, _ ordering: Ordered.Type,
-        _ dropKey: ((K) -> Void)? = nil
-    ) -> RustResult<Swift.UInt, Swift.UInt> where Ordered.Value == K {
-        binarySearchBy(slice) { (element: T) in
+    public static func binarySearchByKey<Key, Ordered: OrdWitness>(
+        _ slice: ArraySlice<Held>, _ sought: Key, _ key: (Held) -> Key, _ ordering: Ordered.Type,
+        _ dropKey: ((Key) -> Void)? = nil
+    ) -> RustResult<Swift.UInt, Swift.UInt> where Ordered.Value == Key {
+        binarySearchBy(slice) { (element: Held) in
             let made = key(element)
             return Panics.withCleanup(
                 { () in Ordered.cmp(made, sought) },

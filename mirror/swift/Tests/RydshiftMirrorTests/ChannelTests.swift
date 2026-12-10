@@ -19,12 +19,12 @@ private func channelThread(_ body: @escaping @Sendable () throws(Panic) -> Void)
     return group
 }
 
-private func channelValue<T, E>(_ result: RustResult<T, E>) -> T? {
+private func channelValue<Element, Failure>(_ result: RustResult<Element, Failure>) -> Element? {
     if case .ok(let value) = result { return value }
     return nil
 }
 
-private func channelError<T, E>(_ result: RustResult<T, E>) -> E? {
+private func channelError<Element, Failure>(_ result: RustResult<Element, Failure>) -> Failure? {
     if case .err(let error) = result { return error }
     return nil
 }

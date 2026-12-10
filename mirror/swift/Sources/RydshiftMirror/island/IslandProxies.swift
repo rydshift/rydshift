@@ -123,43 +123,43 @@ final class IslandProxies: @unchecked Sendable {
 }
 
 /// How the island holds a value of a slot.
-enum ProxyHeld<T> {
-    case owned(T)
-    case shared(T)
-    case mutable(MutRef<T>)
+enum ProxyHeld<Element> {
+    case owned(Element)
+    case shared(Element)
+    case mutable(MutRef<Element>)
     /// The slot's implementations, which hold no value.
     case type
 }
 
 /// The values of one slot of a generic export the island holds.
-public final class ProxySlot<T>: ProxyHolder, @unchecked Sendable {
+public final class ProxySlot<Element>: ProxyHolder, @unchecked Sendable {
     // Shared across threads safely: `held` is read and written under `monitor`.
     let proxies: Proxies
-    let dropped: ((T) throws(Panic) -> Void)?
+    let dropped: ((Element) throws(Panic) -> Void)?
     let monitor = Monitor()
-    var held: [UInt64: ProxyHeld<T>] = [:]
+    var held: [UInt64: ProxyHeld<Element>] = [:]
     /// The slot of another call that holds each value this one is handed, as `alias` makes it.
-    var aliased: ProxySlot<T>?
+    var aliased: ProxySlot<Element>?
 
-    init(_ proxies: Proxies, _ dropped: ((T) throws(Panic) -> Void)?) {
+    init(_ proxies: Proxies, _ dropped: ((Element) throws(Panic) -> Void)?) {
         self.proxies = proxies
         self.dropped = dropped
     }
 
-    func add(_ value: ProxyHeld<T>) -> UInt64 {
+    func add(_ value: ProxyHeld<Element>) -> UInt64 {
         add(value, lentTo: proxies)
     }
 
     /// Adds `value`, which ends with the call of `lentTo` where the island only borrows it.
-    func add(_ value: ProxyHeld<T>, lentTo: Proxies) -> UInt64 {
-        if let target = monitor.locked({ () -> ProxySlot<T>? in aliased }) {
+    func add(_ value: ProxyHeld<Element>, lentTo: Proxies) -> UInt64 {
+        if let target = monitor.locked({ () -> ProxySlot<Element>? in aliased }) {
             return target.add(value, lentTo: lentTo)
         }
         return addOwn(value, lentTo: lentTo)
     }
 
     /// Adds `value` to this slot itself, whatever it is aliased to.
-    func addOwn(_ value: ProxyHeld<T>, lentTo: Proxies) -> UInt64 {
+    func addOwn(_ value: ProxyHeld<Element>, lentTo: Proxies) -> UInt64 {
         let entry: UInt64
         switch value {
         case .owned: entry = IslandProxies.shared.add(self, proxies, lent: false)
@@ -170,8 +170,8 @@ public final class ProxySlot<T>: ProxyHolder, @unchecked Sendable {
     }
 
     /// How this slot holds the value at `entry`, or the slot it is aliased to does.
-    func lookup(_ entry: UInt64) -> ProxyHeld<T>? {
-        let (own, target) = monitor.locked { () -> (ProxyHeld<T>?, ProxySlot<T>?) in (held[entry], aliased) }
+    func lookup(_ entry: UInt64) -> ProxyHeld<Element>? {
+        let (own, target) = monitor.locked { () -> (ProxyHeld<Element>?, ProxySlot<Element>?) in (held[entry], aliased) }
         return own ?? target?.lookup(entry)
     }
 
@@ -179,12 +179,12 @@ public final class ProxySlot<T>: ProxyHolder, @unchecked Sendable {
     /// island value, of the same type of the program's: the island names the two as the island
     /// value's, whose methods it calls through that call's. What it holds already stays here.
     func alias(_ onto: ProxyHolder) -> Swift.Bool {
-        guard let target = onto as? ProxySlot<T> else { return false }
+        guard let target = onto as? ProxySlot<Element> else { return false }
         if target !== self { monitor.locked { () -> Void in aliased = target } }
         return true
     }
 
-    func found(_ entry: UInt64) -> ProxyHeld<T> {
+    func found(_ entry: UInt64) -> ProxyHeld<Element> {
         let value = lookup(entry)
         guard let value else {
             fatalError("rydshift: the island holds no value of the program's by the entry \(entry)")
@@ -192,7 +192,7 @@ public final class ProxySlot<T>: ProxyHolder, @unchecked Sendable {
         return value
     }
 
-    func replace(_ entry: UInt64, with value: T) {
+    func replace(_ entry: UInt64, with value: Element) {
         let own = monitor.locked { () -> Swift.Bool in
             guard held[entry] != nil else { return false }
             held[entry] = .owned(value)
@@ -230,7 +230,7 @@ public final class ProxySlot<T>: ProxyHolder, @unchecked Sendable {
     /// island owns leaves the other slot; one it borrows is borrowed by both until the other
     /// call ends. None where the other slot holds no value of this type there.
     func rehome(_ from: ProxyHolder, _ entry: UInt64, lentTo: Proxies) -> UInt64 {
-        guard let value = from.heldAt(entry) as? ProxyHeld<T> else { return 0 }
+        guard let value = from.heldAt(entry) as? ProxyHeld<Element> else { return 0 }
         switch value {
         case .owned:
             from.forget(entry)
@@ -247,23 +247,23 @@ public final class ProxySlot<T>: ProxyHolder, @unchecked Sendable {
     }
 
     /// How a value of the slot inside another crosses: given up to the program, or kept by it.
-    public var moving: IslandCodec<T> {
+    public var moving: IslandCodec<Element> {
         IslandCodec(
-            encode: { (value: T, writer: inout IslandWriter) throws(Panic) -> Void in
+            encode: { (value: Element, writer: inout IslandWriter) throws(Panic) -> Void in
                 Island.proxyOwned(self, &writer, value)
             },
-            decode: { (reader: inout IslandReader) throws(Panic) -> T in
+            decode: { (reader: inout IslandReader) throws(Panic) -> Element in
                 try Island.proxyMoved(self, &reader)
             })
     }
 
     /// How a value of the slot inside another the island lends crosses: read where it is held.
-    public var reading: IslandCodec<T> {
+    public var reading: IslandCodec<Element> {
         IslandCodec(
-            encode: { (value: T, writer: inout IslandWriter) throws(Panic) -> Void in
+            encode: { (value: Element, writer: inout IslandWriter) throws(Panic) -> Void in
                 Island.proxyShared(self, &writer, value)
             },
-            decode: { (reader: inout IslandReader) throws(Panic) -> T in
+            decode: { (reader: inout IslandReader) throws(Panic) -> Element in
                 try Island.proxyRead(self, &reader)
             })
     }
@@ -282,10 +282,10 @@ extension Island {
     }
 
     /// The holder of the values of the call's next slot, `T`, which `dropped` drops.
-    public static func proxySlot<T>(
-        _ proxies: Proxies, _ type: T.Type, _ dropped: ((T) throws(Panic) -> Void)?
-    ) -> ProxySlot<T> {
-        let slot = ProxySlot<T>(proxies, dropped)
+    public static func proxySlot<Element>(
+        _ proxies: Proxies, _ type: Element.Type, _ dropped: ((Element) throws(Panic) -> Void)?
+    ) -> ProxySlot<Element> {
+        let slot = ProxySlot<Element>(proxies, dropped)
         proxies.slots.append(slot)
         return slot
     }
@@ -298,18 +298,18 @@ extension Island {
     }
 
     /// Hands the island `value`, which it then owns.
-    public static func proxyOwned<T>(_ slot: ProxySlot<T>, _ writer: inout IslandWriter, _ value: T) {
+    public static func proxyOwned<Element>(_ slot: ProxySlot<Element>, _ writer: inout IslandWriter, _ value: Element) {
         writer.number(slot.add(.owned(value)))
     }
 
     /// Lends the island `value` for the call.
-    public static func proxyShared<T>(_ slot: ProxySlot<T>, _ writer: inout IslandWriter, _ value: T) {
+    public static func proxyShared<Element>(_ slot: ProxySlot<Element>, _ writer: inout IslandWriter, _ value: Element) {
         writer.number(slot.add(.shared(value)))
     }
 
     /// Lends the island the mutable reference `reference` for the call.
-    public static func proxyMutable<T>(
-        _ slot: ProxySlot<T>, _ writer: inout IslandWriter, _ reference: MutRef<T>
+    public static func proxyMutable<Element>(
+        _ slot: ProxySlot<Element>, _ writer: inout IslandWriter, _ reference: MutRef<Element>
     ) {
         writer.number(slot.add(.mutable(reference)))
     }
@@ -317,8 +317,8 @@ extension Island {
     /// Answers a reference the program's method gave to a value of `slot`: that it is the
     /// receiver `receiver`, which only an instance of a class can be told to be, or else the
     /// value, lent to the island for the call.
-    public static func proxyReferenced<T>(
-        _ slot: ProxySlot<T>, _ writer: inout IslandWriter, _ answer: T, _ receiver: T?
+    public static func proxyReferenced<Element>(
+        _ slot: ProxySlot<Element>, _ writer: inout IslandWriter, _ answer: Element, _ receiver: Element?
     ) {
         let same: Swift.Bool
         if let receiver, type(of: answer) is AnyClass {
@@ -333,20 +333,20 @@ extension Island {
     /// Answers a mutable reference the program's method gave to a value of `slot`: the
     /// reference, lent to the island for the call. A mutable reference has no identity to tell
     /// it is the receiver by, so the island holds the receiver's value by a second entry.
-    public static func proxyReferencedMutable<T>(
-        _ slot: ProxySlot<T>, _ writer: inout IslandWriter, _ answer: MutRef<T>
+    public static func proxyReferencedMutable<Element>(
+        _ slot: ProxySlot<Element>, _ writer: inout IslandWriter, _ answer: MutRef<Element>
     ) {
         writer.bool(false)
         proxyMutable(slot, &writer, answer)
     }
 
     /// The value at the entry the island wrote next, which it gives back: it holds it no longer.
-    public static func proxyMoved<T>(_ slot: ProxySlot<T>, _ reader: inout IslandReader) throws(Panic) -> T {
+    public static func proxyMoved<Element>(_ slot: ProxySlot<Element>, _ reader: inout IslandReader) throws(Panic) -> Element {
         proxyMoved(slot, try reader.number(UInt64.self))
     }
 
     /// The value at `entry`, which the island gives back: it holds it no longer.
-    public static func proxyMoved<T>(_ slot: ProxySlot<T>, _ entry: UInt64) -> T {
+    public static func proxyMoved<Element>(_ slot: ProxySlot<Element>, _ entry: UInt64) -> Element {
         guard case let .owned(value) = slot.found(entry) else {
             fatalError("rydshift: the island gave back the value of the program's at the entry \(entry), which it does not own")
         }
@@ -355,12 +355,12 @@ extension Island {
     }
 
     /// A shared reference to the value at the entry the island wrote next, which is the value.
-    public static func proxyRead<T>(_ slot: ProxySlot<T>, _ reader: inout IslandReader) throws(Panic) -> T {
+    public static func proxyRead<Element>(_ slot: ProxySlot<Element>, _ reader: inout IslandReader) throws(Panic) -> Element {
         proxyRead(slot, try reader.number(UInt64.self))
     }
 
     /// A shared reference to the value at `entry`, which is the value.
-    public static func proxyRead<T>(_ slot: ProxySlot<T>, _ entry: UInt64) -> T {
+    public static func proxyRead<Element>(_ slot: ProxySlot<Element>, _ entry: UInt64) -> Element {
         switch slot.found(entry) {
         case let .owned(value), let .shared(value):
             return value
@@ -372,17 +372,17 @@ extension Island {
     }
 
     /// A mutable reference to the value at the entry the island wrote next.
-    public static func proxyChanged<T>(_ slot: ProxySlot<T>, _ reader: inout IslandReader) throws(Panic) -> MutRef<T> {
+    public static func proxyChanged<Element>(_ slot: ProxySlot<Element>, _ reader: inout IslandReader) throws(Panic) -> MutRef<Element> {
         proxyChanged(slot, try reader.number(UInt64.self))
     }
 
     /// A mutable reference to the value at `entry`.
-    public static func proxyChanged<T>(_ slot: ProxySlot<T>, _ entry: UInt64) -> MutRef<T> {
+    public static func proxyChanged<Element>(_ slot: ProxySlot<Element>, _ entry: UInt64) -> MutRef<Element> {
         switch slot.found(entry) {
         case .owned:
             return MutRef(
-                get: { () -> T in proxyRead(slot, entry) },
-                set: { (value: T) -> Void in slot.replace(entry, with: value) })
+                get: { () -> Element in proxyRead(slot, entry) },
+                set: { (value: Element) -> Void in slot.replace(entry, with: value) })
         case let .mutable(reference):
             return reference
         case .shared, .type:

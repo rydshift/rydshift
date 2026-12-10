@@ -3,25 +3,25 @@
 /// hashes give and grows when Rust's does. Each operation hashes the key it is given once, with
 /// a hasher the state makes, and compares it with stored keys in the order Rust's does. The map
 /// is made with how its keys hash and compare, as only some of Rust's methods are handed them.
-public final class HashMap<K, V, S> {
-    public internal(set) var state: S
+public final class HashMap<MapKey, Payload, Hasher> {
+    public internal(set) var state: Hasher
     /// The hash of a key, by a hasher `state` makes.
-    var hashOf: (K) -> UInt64
+    var hashOf: (MapKey) -> UInt64
     /// `PartialEq::eq` of two keys.
-    var keyEq: (K, K, Location) -> Swift.Bool
-    var table: RawTable<(key: K, value: V)>
+    var keyEq: (MapKey, MapKey, Location) -> Swift.Bool
+    var table: RawTable<(key: MapKey, value: Payload)>
     /// Where the map is a view of another's place (`placed`): what makes each of its changes that
     /// map's too, however the change ends. Any other map holds none, and a change of it costs only
     /// the test of this (`Placing.swift`).
-    let placing: Placing<HashMap<K, V, S>>?
+    let placing: Placing<HashMap<MapKey, Payload, Hasher>>?
     /// Where the map is the source of views: what makes each hold its entries again.
     var viewers: Viewers? = nil
     /// Whether a view took another map's state and hashers since its place last took its changes.
     var rehashed = false
     init(
-        _ state: S, _ hashOf: @escaping (K) -> UInt64,
-        _ keyEq: @escaping (K, K, Location) -> Swift.Bool, _ table: RawTable<(key: K, value: V)>,
-        placing: Placing<HashMap<K, V, S>>? = nil
+        _ state: Hasher, _ hashOf: @escaping (MapKey) -> UInt64,
+        _ keyEq: @escaping (MapKey, MapKey, Location) -> Swift.Bool, _ table: RawTable<(key: MapKey, value: Payload)>,
+        placing: Placing<HashMap<MapKey, Payload, Hasher>>? = nil
     ) {
         self.state = state
         self.hashOf = hashOf
@@ -32,24 +32,24 @@ public final class HashMap<K, V, S> {
 
     /// A map of `state`, with room for `capacity` entries of `size` bytes.
     public static func with<Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness>(
-        state: S, capacity: Swift.UInt, _ hashing: Hashing.Type, _ comparing: Comparing.Type,
+        state: Hasher, capacity: Swift.UInt, _ hashing: Hashing.Type, _ comparing: Comparing.Type,
         _ building: Building.Type, _ size: Swift.Int?, _ group: TableGroup
-    ) -> HashMap<K, V, S>
-    where Hashing.Value == K, Comparing.Value == K, Comparing.Other == K, Building.Value == S {
+    ) -> HashMap<MapKey, Payload, Hasher>
+    where Hashing.Value == MapKey, Comparing.Value == MapKey, Comparing.Other == MapKey, Building.Value == Hasher {
         HashMap(
             state,
-            { (key: K) -> UInt64 in Building.hashOne(state, key, Hashing.self) },
-            { (key: K, other: K, location: Location) -> Swift.Bool in
+            { (key: MapKey) -> UInt64 in Building.hashOne(state, key, Hashing.self) },
+            { (key: MapKey, other: MapKey, location: Location) -> Swift.Bool in
                 Comparing.eq(key, other, at: location)
             },
             RawTable.withCapacity(counted(capacity), group, size))
     }
     /// `HashMap::with_hasher`.
     public static func withHasher<Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness>(
-        _ state: S, _ hashing: Hashing.Type, _ comparing: Comparing.Type, _ building: Building.Type,
+        _ state: Hasher, _ hashing: Hashing.Type, _ comparing: Comparing.Type, _ building: Building.Type,
         _ size: Swift.Int?, _ group: TableGroup
-    ) -> HashMap<K, V, S>
-    where Hashing.Value == K, Comparing.Value == K, Comparing.Other == K, Building.Value == S {
+    ) -> HashMap<MapKey, Payload, Hasher>
+    where Hashing.Value == MapKey, Comparing.Value == MapKey, Comparing.Other == MapKey, Building.Value == Hasher {
         with(state: state, capacity: 0, hashing, comparing, building, size, group)
     }
 
@@ -57,10 +57,10 @@ public final class HashMap<K, V, S> {
     public static func withCapacityAndHasher<
         Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness
     >(
-        _ capacity: Swift.UInt, _ state: S, _ hashing: Hashing.Type, _ comparing: Comparing.Type,
+        _ capacity: Swift.UInt, _ state: Hasher, _ hashing: Hashing.Type, _ comparing: Comparing.Type,
         _ building: Building.Type, _ size: Swift.Int?, _ group: TableGroup
-    ) -> HashMap<K, V, S>
-    where Hashing.Value == K, Comparing.Value == K, Comparing.Other == K, Building.Value == S {
+    ) -> HashMap<MapKey, Payload, Hasher>
+    where Hashing.Value == MapKey, Comparing.Value == MapKey, Comparing.Other == MapKey, Building.Value == Hasher {
         with(state: state, capacity: capacity, hashing, comparing, building, size, group)
     }
 
@@ -69,11 +69,11 @@ public final class HashMap<K, V, S> {
     /// A panic drops the iterator, then the map, its state by `dropState` and its entries by
     /// `drops`, as they unwind out of `from_iter`.
     public static func gathered<Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness>(
-        _ items: Iter<(K, V)>, _ state: () -> S, _ hashing: Hashing.Type,
+        _ items: Iter<(MapKey, Payload)>, _ state: () -> Hasher, _ hashing: Hashing.Type,
         _ comparing: Comparing.Type, _ building: Building.Type, _ size: Swift.Int?, _ group: TableGroup,
-        _ drops: EntryDrops<K, V> = .none, _ dropState: ((S) -> Void)? = nil
-    ) -> HashMap<K, V, S>
-    where Hashing.Value == K, Comparing.Value == K, Comparing.Other == K, Building.Value == S {
+        _ drops: EntryDrops<MapKey, Payload> = .none, _ dropState: ((Hasher) -> Void)? = nil
+    ) -> HashMap<MapKey, Payload, Hasher>
+    where Hashing.Value == MapKey, Comparing.Value == MapKey, Comparing.Other == MapKey, Building.Value == Hasher {
         let map = items.owning { () in
             withHasher(state(), hashing, comparing, building, size, group)
         }
@@ -83,14 +83,14 @@ public final class HashMap<K, V, S> {
         return map
     }
 
-    func rehash(_ entry: (key: K, value: V)) -> UInt64 {
+    func rehash(_ entry: (key: MapKey, value: Payload)) -> UInt64 {
         hashOf(entry.key)
     }
 
     /// What drops an entry the table drops itself, where `drops` drops anything.
-    func entryDrop(_ drops: EntryDrops<K, V>) -> (((key: K, value: V)) -> Void)? {
+    func entryDrop(_ drops: EntryDrops<MapKey, Payload>) -> (((key: MapKey, value: Payload)) -> Void)? {
         if drops.key == nil && drops.value == nil { return nil }
-        return { (entry: (key: K, value: V)) in drops.dropPair(entry.key, entry.value) }
+        return { (entry: (key: MapKey, value: Payload)) in drops.dropPair(entry.key, entry.value) }
     }
 
     public var len: Swift.UInt { Swift.UInt(table.items) }
@@ -100,33 +100,33 @@ public final class HashMap<K, V, S> {
     public var capacity: Swift.UInt { Swift.UInt(table.capacity) }
 
     /// The bucket of the entry of `key`, which an empty map does not hash for (`get`).
-    func located(_ key: K) -> Swift.Int? {
+    func located(_ key: MapKey) -> Swift.Int? {
         if table.items == 0 { return nil }
-        return table.find(hashOf(key)) { (entry: (key: K, value: V)) in
+        return table.find(hashOf(key)) { (entry: (key: MapKey, value: Payload)) in
             keyEq(key, entry.key, StdLocations.current.collections.hashMapEquivalentKey)
         }
     }
 
     func locatedBorrowed<
-        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Query, Borrowing: BorrowWitness, Hashing: HashWitness,
         Comparing: PartialEqWitness, Building: BuildHasherWitness
     >(
-        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ key: Query, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
         _ comparing: Comparing.Type, _ building: Building.Type
     ) -> Swift.Int?
-    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
-        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Hashing.Value == Query,
+        Comparing.Value == Query, Comparing.Other == Query, Building.Value == Hasher
     {
         if table.items == 0 { return nil }
         let hash = Building.hashOne(state, key, hashing)
-        return table.find(hash) { (entry: (key: K, value: V)) in
+        return table.find(hash) { (entry: (key: MapKey, value: Payload)) in
             Comparing.eq(
                 key, Borrowing.borrow(entry.key),
                 at: StdLocations.current.collections.hashMapEquivalentKey)
         }
     }
 
-    func place(_ index: Swift.Int) -> MutRef<V> {
+    func place(_ index: Swift.Int) -> MutRef<Payload> {
         valuePlace(table, index, changed)
     }
 
@@ -134,13 +134,13 @@ public final class HashMap<K, V, S> {
     /// The entry of `key`: the key is hashed and searched for, each stored key asked whether it
     /// is `key` (`rustc_entry`), and a vacant entry makes room for one more. An occupied entry
     /// drops `key` before it is made, and a panic drops it as it unwinds.
-    public func entry(_ key: K, _ drops: EntryDrops<K, V> = .none) -> HashEntry<K, V> {
+    public func entry(_ key: MapKey, _ drops: EntryDrops<MapKey, Payload> = .none) -> HashEntry<MapKey, Payload> {
         defer { wrote() }
         let hash: UInt64
         let found: Swift.Int?
         do {
             hash = hashOf(key)
-            found = table.find(hash) { (entry: (key: K, value: V)) in
+            found = table.find(hash) { (entry: (key: MapKey, value: Payload)) in
                 keyEq(entry.key, key, StdLocations.current.collections.hashMapEquivalentKey)
             }
             if found == nil { table.reserve(1, rehash, entryDrop(drops)) }
@@ -152,14 +152,14 @@ public final class HashMap<K, V, S> {
     /// Inserts the pair, or replaces the value of an equal key, which keeps its key and drops
     /// `key`. The key is hashed, the map makes room, and then the key is compared; a panic in any
     /// of them drops the value, then the key, the parameters of the frame it unwinds.
-    public func insert(_ key: K, _ value: V, _ drops: EntryDrops<K, V> = .none) -> V? {
+    public func insert(_ key: MapKey, _ value: Payload, _ drops: EntryDrops<MapKey, Payload> = .none) -> Payload? {
         defer { wrote() }
         let hash: UInt64
         let placed: (found: Swift.Bool, index: Swift.Int)
         do {
             hash = hashOf(key)
             table.reserve(1, rehash, entryDrop(drops))
-            placed = table.findOrInsertIndex(hash) { (entry: (key: K, value: V)) in
+            placed = table.findOrInsertIndex(hash) { (entry: (key: MapKey, value: Payload)) in
                 keyEq(key, entry.key, StdLocations.current.collections.hashMapEquivalentKey)
             }
         }
@@ -173,33 +173,33 @@ public final class HashMap<K, V, S> {
         return nil
     }
 
-    public func get(_ key: K) -> V? {
+    public func get(_ key: MapKey) -> Payload? {
         located(key).map { (index: Swift.Int) in table.item(index).value }
     }
 
     public func getBorrowed<
-        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Query, Borrowing: BorrowWitness, Hashing: HashWitness,
         Comparing: PartialEqWitness, Building: BuildHasherWitness
     >(
-        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ key: Query, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
         _ comparing: Comparing.Type, _ building: Building.Type
-    ) -> V?
-    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
-        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    ) -> Payload?
+    where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Hashing.Value == Query,
+        Comparing.Value == Query, Comparing.Other == Query, Building.Value == Hasher
     {
         locatedBorrowed(key, borrowing, hashing, comparing, building)
             .map { (index: Swift.Int) in table.item(index).value }
     }
 
     public func getKeyValueBorrowed<
-        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Query, Borrowing: BorrowWitness, Hashing: HashWitness,
         Comparing: PartialEqWitness, Building: BuildHasherWitness
     >(
-        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ key: Query, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
         _ comparing: Comparing.Type, _ building: Building.Type
-    ) -> (K, V)?
-    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
-        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    ) -> (MapKey, Payload)?
+    where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Hashing.Value == Query,
+        Comparing.Value == Query, Comparing.Other == Query, Building.Value == Hasher
     {
         locatedBorrowed(key, borrowing, hashing, comparing, building).map { (index: Swift.Int) in
             let entry = table.item(index)
@@ -208,57 +208,57 @@ public final class HashMap<K, V, S> {
     }
 
     public func getMutBorrowed<
-        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Query, Borrowing: BorrowWitness, Hashing: HashWitness,
         Comparing: PartialEqWitness, Building: BuildHasherWitness
     >(
-        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ key: Query, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
         _ comparing: Comparing.Type, _ building: Building.Type
-    ) -> MutRef<V>?
-    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
-        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    ) -> MutRef<Payload>?
+    where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Hashing.Value == Query,
+        Comparing.Value == Query, Comparing.Other == Query, Building.Value == Hasher
     {
         locatedBorrowed(key, borrowing, hashing, comparing, building).map(place)
     }
 
     public func containsKeyBorrowed<
-        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Query, Borrowing: BorrowWitness, Hashing: HashWitness,
         Comparing: PartialEqWitness, Building: BuildHasherWitness
     >(
-        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ key: Query, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
         _ comparing: Comparing.Type, _ building: Building.Type
     ) -> Swift.Bool
-    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
-        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Hashing.Value == Query,
+        Comparing.Value == Query, Comparing.Other == Query, Building.Value == Hasher
     {
         locatedBorrowed(key, borrowing, hashing, comparing, building) != nil
     }
 
-    public func getKeyValue(_ key: K) -> (K, V)? {
+    public func getKeyValue(_ key: MapKey) -> (MapKey, Payload)? {
         located(key).map { (index: Swift.Int) in
             let entry = table.item(index)
             return (entry.key, entry.value)
         }
     }
 
-    public func getMut(_ key: K) -> MutRef<V>? {
+    public func getMut(_ key: MapKey) -> MutRef<Payload>? {
         located(key).map(place)
     }
 
-    public func containsKey(_ key: K) -> Swift.Bool {
+    public func containsKey(_ key: MapKey) -> Swift.Bool {
         located(key) != nil
     }
 
     /// `Index`: the value of `key`, which there must be.
     /// `Index` by a key the map's keys borrow as, which there must be.
     public func indexBorrowed<
-        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Query, Borrowing: BorrowWitness, Hashing: HashWitness,
         Comparing: PartialEqWitness, Building: BuildHasherWitness
     >(
-        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ key: Query, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
         _ comparing: Comparing.Type, _ building: Building.Type, at location: Location
-    ) -> V
-    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
-        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    ) -> Payload
+    where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Hashing.Value == Query,
+        Comparing.Value == Query, Comparing.Other == Query, Building.Value == Hasher
     {
         guard let index = locatedBorrowed(key, borrowing, hashing, comparing, building) else {
             Panics.raise("no entry found for key", at: location)
@@ -266,7 +266,7 @@ public final class HashMap<K, V, S> {
         return table.item(index).value
     }
 
-    public func index(_ key: K, at location: Location) -> V {
+    public func index(_ key: MapKey, at location: Location) -> Payload {
         guard let index = located(key) else {
             Panics.raise("no entry found for key", at: location)
         }
@@ -274,10 +274,10 @@ public final class HashMap<K, V, S> {
     }
 
     /// Removes the entry of `key`, which even an empty map hashes for, and gives it back.
-    public func removeEntry(_ key: K) -> (K, V)? {
+    public func removeEntry(_ key: MapKey) -> (MapKey, Payload)? {
         defer { wrote() }
         let hash = hashOf(key)
-        let found = table.find(hash) { (entry: (key: K, value: V)) in
+        let found = table.find(hash) { (entry: (key: MapKey, value: Payload)) in
             keyEq(key, entry.key, StdLocations.current.collections.hashMapEquivalentKey)
         }
         return found.map { (index: Swift.Int) in
@@ -287,18 +287,18 @@ public final class HashMap<K, V, S> {
     }
 
     public func removeEntryBorrowed<
-        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Query, Borrowing: BorrowWitness, Hashing: HashWitness,
         Comparing: PartialEqWitness, Building: BuildHasherWitness
     >(
-        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ key: Query, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
         _ comparing: Comparing.Type, _ building: Building.Type
-    ) -> (K, V)?
-    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
-        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+    ) -> (MapKey, Payload)?
+    where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Hashing.Value == Query,
+        Comparing.Value == Query, Comparing.Other == Query, Building.Value == Hasher
     {
         defer { wrote() }
         let hash = Building.hashOne(state, key, hashing)
-        let found = table.find(hash) { (entry: (key: K, value: V)) in
+        let found = table.find(hash) { (entry: (key: MapKey, value: Payload)) in
             Comparing.eq(
                 key, Borrowing.borrow(entry.key),
                 at: StdLocations.current.collections.hashMapEquivalentKey)
@@ -310,15 +310,15 @@ public final class HashMap<K, V, S> {
     }
 
     public func removeBorrowed<
-        Q, Borrowing: BorrowWitness, Hashing: HashWitness,
+        Query, Borrowing: BorrowWitness, Hashing: HashWitness,
         Comparing: PartialEqWitness, Building: BuildHasherWitness
     >(
-        _ key: Q, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
+        _ key: Query, _ borrowing: Borrowing.Type, _ hashing: Hashing.Type,
         _ comparing: Comparing.Type, _ building: Building.Type,
-        _ drops: EntryDrops<K, V> = .none
-    ) -> V?
-    where Borrowing.Value == K, Borrowing.Borrowed == Q, Hashing.Value == Q,
-        Comparing.Value == Q, Comparing.Other == Q, Building.Value == S
+        _ drops: EntryDrops<MapKey, Payload> = .none
+    ) -> Payload?
+    where Borrowing.Value == MapKey, Borrowing.Borrowed == Query, Hashing.Value == Query,
+        Comparing.Value == Query, Comparing.Other == Query, Building.Value == Hasher
     {
         guard let entry = removeEntryBorrowed(key, borrowing, hashing, comparing, building)
         else { return nil }
@@ -327,14 +327,14 @@ public final class HashMap<K, V, S> {
     }
 
     /// Removes the entry of `key`, dropping the key it held, and gives back its value.
-    public func remove(_ key: K, _ drops: EntryDrops<K, V> = .none) -> V? {
+    public func remove(_ key: MapKey, _ drops: EntryDrops<MapKey, Payload> = .none) -> Payload? {
         guard let entry = removeEntry(key) else { return nil }
         drops.dropKey(entry.0)
         return entry.1
     }
 
     /// Makes room for `additional` more entries, hashing every key again when entries move.
-    public func reserve(_ additional: Swift.UInt, _ drops: EntryDrops<K, V> = .none) {
+    public func reserve(_ additional: Swift.UInt, _ drops: EntryDrops<MapKey, Payload> = .none) {
         defer { wrote() }
         table.reserve(additional, rehash, entryDrop(drops))
     }
@@ -352,7 +352,7 @@ public final class HashMap<K, V, S> {
     /// Empties the map, which keeps its room, dropping each entry in the order the map iterates.
     /// A destructor that panics leaves the rest undropped, and the map empty. An empty map is
     /// left as it is.
-    public func clear(_ drops: EntryDrops<K, V> = .none) {
+    public func clear(_ drops: EntryDrops<MapKey, Payload> = .none) {
         defer { wrote() }
         if table.items == 0 { return }
         let dropped = entries
@@ -361,18 +361,18 @@ public final class HashMap<K, V, S> {
     }
 
     /// The drop of a map a panic leaves behind, by what it was made with.
-    func drop(_ dropState: ((S) -> Void)?, _ drops: EntryDrops<K, V>) {
+    func drop(_ dropState: ((Hasher) -> Void)?, _ drops: EntryDrops<MapKey, Payload>) {
         drop(
-            { (held: S) in dropState?(held) },
-            { (key: K) in drops.dropKey(key) },
-            { (value: V) in drops.dropValue(value) })
+            { (held: Hasher) in dropState?(held) },
+            { (key: MapKey) in drops.dropKey(key) },
+            { (value: Payload) in drops.dropValue(value) })
     }
 
     /// The drop of the map, as hashbrown's: the state, then each entry in the order the map
     /// iterates, its key then its value; a panic leaves the entries after it undropped.
     public func drop(
-        _ dropState: (S) -> Void, _ dropKey: (K) -> Void,
-        _ dropValue: (V) -> Void
+        _ dropState: (Hasher) -> Void, _ dropKey: (MapKey) -> Void,
+        _ dropValue: (Payload) -> Void
     ) {
         let dropped = entries
         table.clearNoDrop()
@@ -386,51 +386,51 @@ public final class HashMap<K, V, S> {
     }
 
     /// The entries, in the order the map iterates.
-    var entries: [(key: K, value: V)] {
+    var entries: [(key: MapKey, value: Payload)] {
         table.fullIndices().map(table.item)
     }
 
-    public func keys() -> Listed<K> {
-        Listed(entries.map { (entry: (key: K, value: V)) in entry.key })
+    public func keys() -> Listed<MapKey> {
+        Listed(entries.map { (entry: (key: MapKey, value: Payload)) in entry.key })
     }
 
-    public func values() -> Listed<V> {
-        Listed(entries.map { (entry: (key: K, value: V)) in entry.value })
+    public func values() -> Listed<Payload> {
+        Listed(entries.map { (entry: (key: MapKey, value: Payload)) in entry.value })
     }
 
-    public func valuesMut() -> Listed<MutRef<V>> {
+    public func valuesMut() -> Listed<MutRef<Payload>> {
         Listed(table.fullIndices().map(place))
     }
 
-    public func iter() -> Listed<(K, V)> {
-        Listed(entries.map { (entry: (key: K, value: V)) in (entry.key, entry.value) })
+    public func iter() -> Listed<(MapKey, Payload)> {
+        Listed(entries.map { (entry: (key: MapKey, value: Payload)) in (entry.key, entry.value) })
     }
 
-    public func iterMut() -> Listed<(K, MutRef<V>)> {
+    public func iterMut() -> Listed<(MapKey, MutRef<Payload>)> {
         Listed(table.fullIndices().map { (index: Swift.Int) in (table.item(index).key, place(index)) })
     }
 
     /// The map turned into an iterator of its entries.
-    public func intoIter() -> Listed<(K, V)> {
+    public func intoIter() -> Listed<(MapKey, Payload)> {
         iter()
     }
 
     /// The map turned into an iterator of its entries, its state dropped by `dropState` once the
     /// iterator is made, as hashbrown's `into_iter` lets go of it.
-    public func intoIter(droppingState dropState: (S) -> Void) -> Listed<(K, V)> {
+    public func intoIter(droppingState dropState: (Hasher) -> Void) -> Listed<(MapKey, Payload)> {
         let entries = intoIter()
         dropState(state)
         return entries
     }
 
     /// Takes every entry out, in the order the map iterates; the map keeps its room.
-    public func drain() -> TableDrain<(K, V)> {
-        drained { (entry: (key: K, value: V)) in (entry.key, entry.value) }
+    public func drain() -> TableDrain<(MapKey, Payload)> {
+        drained { (entry: (key: MapKey, value: Payload)) in (entry.key, entry.value) }
     }
 
     /// Takes every entry out as what `item` makes of it, emptying the table, which a drain that
     /// panics as it drops leaves with no buckets.
-    func drained<Item>(_ item: ((key: K, value: V)) -> Item) -> TableDrain<Item> {
+    func drained<Item>(_ item: ((key: MapKey, value: Payload)) -> Item) -> TableDrain<Item> {
         defer { wrote() }
         let taken = entries.map(item)
         table.clearNoDrop()
@@ -443,7 +443,7 @@ public final class HashMap<K, V, S> {
     /// Removes the entries `keep` says not to keep, in the order the map iterates, dropping each
     /// once it is out; a panic of `keep` or of a destructor stops it there.
     public func retain(
-        _ keep: (K, MutRef<V>) -> Swift.Bool, _ drops: EntryDrops<K, V> = .none
+        _ keep: (MapKey, MutRef<Payload>) -> Swift.Bool, _ drops: EntryDrops<MapKey, Payload> = .none
     ) {
         defer { wrote() }
         for index in table.fullIndices() where !(keep(table.item(index).key, place(index))) {
@@ -454,7 +454,7 @@ public final class HashMap<K, V, S> {
 
     /// `retain` of values that are objects, which a `&mut` of is the object.
     public func retainObjects(
-        _ keep: (K, V) -> Swift.Bool, _ drops: EntryDrops<K, V> = .none
+        _ keep: (MapKey, Payload) -> Swift.Bool, _ drops: EntryDrops<MapKey, Payload> = .none
     ) {
         defer { wrote() }
         for index in table.fullIndices() {

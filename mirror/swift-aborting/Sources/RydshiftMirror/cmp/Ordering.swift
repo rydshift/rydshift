@@ -7,7 +7,7 @@ public enum Ordering: Swift.Int8 {
 
     /// The ordering of `value` against `other`, of what Swift orders as Rust does.
     @inlinable
-    public static func of<T: Comparable>(_ value: T, _ other: T) -> Ordering {
+    public static func of<Element: Comparable>(_ value: Element, _ other: Element) -> Ordering {
         value < other ? .Less : value == other ? .Equal : .Greater
     }
 

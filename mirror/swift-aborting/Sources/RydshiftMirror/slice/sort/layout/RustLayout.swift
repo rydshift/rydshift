@@ -168,17 +168,17 @@ public enum LayoutInteger: Int, Comparable, Sendable {
 
 /// A type's `#[repr]`, as far as its layout follows from it.
 public struct LayoutRepr: Sendable {
-    public let c: Swift.Bool
+    public let cRepr: Swift.Bool
     /// `repr(u8)` and its kind: the integer of the discriminant, and whether it is signed.
     public let int: (integer: LayoutInteger, signed: Swift.Bool)?
     public let pack: Int?
     public let align: Int?
 
     public init(
-        c: Swift.Bool = false, int: (integer: LayoutInteger, signed: Swift.Bool)? = nil,
+        cRepr: Swift.Bool = false, int: (integer: LayoutInteger, signed: Swift.Bool)? = nil,
         pack: Int? = nil, align: Int? = nil
     ) {
-        self.c = c
+        self.cRepr = cRepr
         self.int = int
         self.pack = pack
         self.align = align
@@ -187,8 +187,8 @@ public struct LayoutRepr: Sendable {
     /// `repr(Rust)`.
     public static let rust = LayoutRepr()
 
-    var fixesFieldOrder: Swift.Bool { c || int != nil }
-    var fixesEnumLayout: Swift.Bool { c || int != nil }
+    var fixesFieldOrder: Swift.Bool { cRepr || int != nil }
+    var fixesEnumLayout: Swift.Bool { cRepr || int != nil }
 
     /// The discriminant's integer and its sign: an `isize` but where a `repr` says.
     var discriminant: (integer: LayoutInteger, signed: Swift.Bool) {

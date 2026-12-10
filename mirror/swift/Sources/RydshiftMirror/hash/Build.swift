@@ -70,33 +70,33 @@ public struct RandomState {
 }
 
 /// `BuildHasherDefault<H>`, which makes each hasher with `H::default()` and holds nothing.
-public struct BuildHasherDefault<H> {
+public struct BuildHasherDefault<Hasher> {
     public init() {}
 
     public enum BuildHasher<Hashing: HasherWitness, Making: DefaultWitness>: BuildHasherWitness
-    where Hashing.Value == H, Making.Value == H {
-        public typealias Value = BuildHasherDefault<H>
+    where Hashing.Value == Hasher, Making.Value == Hasher {
+        public typealias Value = BuildHasherDefault<Hasher>
 
-        public static func buildHasher(_ state: BuildHasherDefault<H>) throws(Panic) -> H {
+        public static func buildHasher(_ state: BuildHasherDefault<Hasher>) throws(Panic) -> Hasher {
             try Making.default()
         }
     }
 
     public enum Default: DefaultWitness {
-        public typealias Value = BuildHasherDefault<H>
+        public typealias Value = BuildHasherDefault<Hasher>
 
-        public static func `default`() throws(Panic) -> BuildHasherDefault<H> { BuildHasherDefault() }
+        public static func `default`() throws(Panic) -> BuildHasherDefault<Hasher> { BuildHasherDefault() }
     }
 
     public enum Debug: DebugWitness {
-        public typealias Value = BuildHasherDefault<H>
+        public typealias Value = BuildHasherDefault<Hasher>
 
         public static func fmt(
-            _ value: BuildHasherDefault<H>, _ formatter: Formatter
+            _ value: BuildHasherDefault<Hasher>, _ formatter: Formatter
         ) throws(Panic) -> FmtResult {
             try formatter.writeStr(Str("BuildHasherDefault"))
         }
     }
 
-    public typealias Clone = Copied<BuildHasherDefault<H>>
+    public typealias Clone = Copied<BuildHasherDefault<Hasher>>
 }

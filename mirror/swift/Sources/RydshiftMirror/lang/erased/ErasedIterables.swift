@@ -43,30 +43,30 @@ extension ErasedDoubleEndedIterator {
         _ param0: MutRef<Value>, _ param1: Owning<Bound0.Item, Location, Location, Swift.Bool>, _ caller: Location
     ) throws(Panic) -> Bound0.Item? {
         func forwarded<Opened: DoubleEndedIteratorWitness>(_: Opened.Type) throws(Panic) -> Bound0.Item? {
-            try Opened.rfind(
+            castOrAbort(try Opened.rfind(
                 param0.recast(Opened.Value.self),
-                same(param1, Owning<Opened.Bound0.Item, Location, Location, Swift.Bool>.self), caller) as! Bound0.Item?
+                same(param1, Owning<Opened.Bound0.Item, Location, Location, Swift.Bool>.self), caller), (Bound0.Item?).self, "Bound0.Item?")
         }
         return try forwarded(openedBack)
     }
 
     public static func nextBack(_ iterator: MutRef<Value>) throws(Panic) -> Bound0.Item? {
         func forwarded<Opened: DoubleEndedIteratorWitness>(_: Opened.Type) throws(Panic) -> Bound0.Item? {
-            try Opened.nextBack(iterator.recast(Opened.Value.self)) as! Bound0.Item?
+            castOrAbort(try Opened.nextBack(iterator.recast(Opened.Value.self)), (Bound0.Item?).self, "Bound0.Item?")
         }
         return try forwarded(openedBack)
     }
 
     public static func nextBack(_ iterator: MutRef<Value>, at location: Location) throws(Panic) -> Bound0.Item? {
         func forwarded<Opened: DoubleEndedIteratorWitness>(_: Opened.Type) throws(Panic) -> Bound0.Item? {
-            try Opened.nextBack(iterator.recast(Opened.Value.self), at: location) as! Bound0.Item?
+            castOrAbort(try Opened.nextBack(iterator.recast(Opened.Value.self), at: location), (Bound0.Item?).self, "Bound0.Item?")
         }
         return try forwarded(openedBack)
     }
 
     public static func nthBack(_ iterator: MutRef<Value>, _ index: Swift.UInt) throws(Panic) -> Bound0.Item? {
         func forwarded<Opened: DoubleEndedIteratorWitness>(_: Opened.Type) throws(Panic) -> Bound0.Item? {
-            try Opened.nthBack(iterator.recast(Opened.Value.self), index) as! Bound0.Item?
+            castOrAbort(try Opened.nthBack(iterator.recast(Opened.Value.self), index), (Bound0.Item?).self, "Bound0.Item?")
         }
         return try forwarded(openedBack)
     }
@@ -75,7 +75,7 @@ extension ErasedDoubleEndedIterator {
         _ iterator: MutRef<Value>, _ index: Swift.UInt, at location: Location
     ) throws(Panic) -> Bound0.Item? {
         func forwarded<Opened: DoubleEndedIteratorWitness>(_: Opened.Type) throws(Panic) -> Bound0.Item? {
-            try Opened.nthBack(iterator.recast(Opened.Value.self), index, at: location) as! Bound0.Item?
+            castOrAbort(try Opened.nthBack(iterator.recast(Opened.Value.self), index, at: location), (Bound0.Item?).self, "Bound0.Item?")
         }
         return try forwarded(openedBack)
     }
@@ -85,7 +85,7 @@ extension ErasedDoubleEndedIterator {
     ) throws(Panic) -> Accumulated {
         func forwarded<Opened: DoubleEndedIteratorWitness>(_: Opened.Type) throws(Panic) -> Accumulated {
             try Opened.rfold(
-                iterator as! Opened.Value, initial,
+                castOrAbort(iterator, Opened.Value.self, "Opened.Value"), initial,
                 same(folder, Owning<Accumulated, Opened.Bound0.Item, Accumulated>.self))
         }
         return try forwarded(openedBack)
@@ -97,7 +97,7 @@ extension ErasedDoubleEndedIterator {
     ) throws(Panic) -> Accumulated {
         func forwarded<Opened: DoubleEndedIteratorWitness>(_: Opened.Type) throws(Panic) -> Accumulated {
             try Opened.rfold(
-                iterator as! Opened.Value, initial,
+                castOrAbort(iterator, Opened.Value.self, "Opened.Value"), initial,
                 same(folder, Owning<Accumulated, Opened.Bound0.Item, Accumulated>.self), at: location)
         }
         return try forwarded(openedBack)
@@ -110,7 +110,7 @@ extension ErasedDoubleEndedIterator {
         func forwarded<Opened: DoubleEndedIteratorWitness>(_: Opened.Type) throws(Panic) -> Flow<Accumulated, Stop> {
             try Opened.tryRfold(iterator.recast(Opened.Value.self), initial) {
                 (accumulated: Accumulated, item: Opened.Bound0.Item) throws(Panic) in
-                try folder(accumulated, item as! Bound0.Item)
+                try folder(accumulated, castOrAbort(item, Bound0.Item.self, "Bound0.Item"))
             }
         }
         return try forwarded(openedBack)
@@ -124,7 +124,7 @@ extension ErasedDoubleEndedIterator {
             try Opened.tryRfold(
                 iterator.recast(Opened.Value.self), initial,
                 { (accumulated: Accumulated, item: Opened.Bound0.Item) throws(Panic) in
-                    try folder(accumulated, item as! Bound0.Item)
+                    try folder(accumulated, castOrAbort(item, Bound0.Item.self, "Bound0.Item"))
                 }, at: location)
         }
         return try forwarded(openedBack)
@@ -134,7 +134,7 @@ extension ErasedDoubleEndedIterator {
 /// `value` as `Same`, the type it is, which Swift knows only once the impl's witness is opened:
 /// the items of an erased iterator and of the impl's are the same type.
 func same<Value, Same>(_ value: Value, _ type: Same.Type) -> Same {
-    value as! Same
+    castOrAbort(value, Same.self, "Same")
 }
 
 /// The `Iterator` of an erased `DoubleEndedIterator`'s impl, of `Item`.
@@ -166,21 +166,21 @@ extension ErasedExactSizeIterator {
 
     public static func isEmpty(_ param0: Value, _ caller: Location) throws(Panic) -> Swift.Bool {
         func forwarded<Opened: ExactSizeIteratorWitness>(_: Opened.Type) throws(Panic) -> Swift.Bool {
-            try Opened.isEmpty(param0 as! Opened.Value, caller)
+            try Opened.isEmpty(castOrAbort(param0, Opened.Value.self, "Opened.Value"), caller)
         }
         return try forwarded(erased)
     }
 
     public static func len(_ iterator: Value) throws(Panic) -> Swift.UInt {
         func forwarded<Opened: ExactSizeIteratorWitness>(_: Opened.Type) throws(Panic) -> Swift.UInt {
-            try Opened.len(iterator as! Opened.Value)
+            try Opened.len(castOrAbort(iterator, Opened.Value.self, "Opened.Value"))
         }
         return try forwarded(erased)
     }
 
     public static func len(_ iterator: Value, at location: Location) throws(Panic) -> Swift.UInt {
         func forwarded<Opened: ExactSizeIteratorWitness>(_: Opened.Type) throws(Panic) -> Swift.UInt {
-            try Opened.len(iterator as! Opened.Value, at: location)
+            try Opened.len(castOrAbort(iterator, Opened.Value.self, "Opened.Value"), at: location)
         }
         return try forwarded(erased)
     }
@@ -207,21 +207,21 @@ public protocol ErasedIntoIterator: IntoIteratorWitness {
 extension ErasedIntoIterator {
     public static func intoIter(_ value: Value) throws(Panic) -> IntoIter {
         func forwarded<Opened: IntoIteratorWitness>(_: Opened.Type) throws(Panic) -> IntoIter {
-            try Opened.intoIter(value as! Opened.Value) as! IntoIter
+            castOrAbort(try Opened.intoIter(castOrAbort(value, Opened.Value.self, "Opened.Value")), IntoIter.self, "IntoIter")
         }
         return try forwarded(erased)
     }
 
     public static func _dropIntoIter(_ iterator: IntoIter) throws(Panic) {
         func forwarded<Opened: IntoIteratorWitness>(_: Opened.Type) throws(Panic) {
-            try Opened._dropIntoIter(iterator as! Opened.IntoIter)
+            try Opened._dropIntoIter(castOrAbort(iterator, Opened.IntoIter.self, "Opened.IntoIter"))
         }
         try forwarded(erased)
     }
 
     public static func _dropValue(_ iterable: Value) throws(Panic) {
         func forwarded<Opened: IntoIteratorWitness>(_: Opened.Type) throws(Panic) {
-            try Opened._dropValue(iterable as! Opened.Value)
+            try Opened._dropValue(castOrAbort(iterable, Opened.Value.self, "Opened.Value"))
         }
         try forwarded(erased)
     }
@@ -246,34 +246,34 @@ public protocol ErasedExtend: ExtendWitness {
 
 extension ErasedExtend {
     /// The impl's witness, of the same items, or of those the `Any` it takes in holds.
-    static var openedExtend: any ExtendWitness<A>.Type {
-        if let same = erased as? any ExtendWitness<A>.Type { return same }
-        func recast<Opened: ExtendWitness>(_: Opened.Type) -> any ExtendWitness<A>.Type {
-            RecastExtend<Opened, A>.self
+    static var openedExtend: any ExtendWitness<Item>.Type {
+        if let same = erased as? any ExtendWitness<Item>.Type { return same }
+        func recast<Opened: ExtendWitness>(_: Opened.Type) -> any ExtendWitness<Item>.Type {
+            RecastExtend<Opened, Item>.self
         }
         return recast(erased)
     }
 
-    public static func extend<I, Witness0: IntoIteratorWitness>(
-        _ value: MutRef<Value>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) where Witness0.Value == I, Witness0.Item == A {
-        func forwarded<Opened: ExtendWitness<A>>(_: Opened.Type) throws(Panic) {
+    public static func extend<Iterable, Witness0: IntoIteratorWitness>(
+        _ value: MutRef<Value>, _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) where Witness0.Value == Iterable, Witness0.Item == Item {
+        func forwarded<Opened: ExtendWitness<Item>>(_: Opened.Type) throws(Panic) {
             try Opened.extend(value.recast(Opened.Value.self), iterable, witness0, at: location)
         }
         try forwarded(openedExtend)
     }
 
     public static func extendOne(
-        _ value: MutRef<Value>, _ item: A, _ dropItem: ((A) throws(Panic) -> Void)?, at location: Location
+        _ value: MutRef<Value>, _ item: Item, _ dropItem: ((Item) throws(Panic) -> Void)?, at location: Location
     ) throws(Panic) {
-        func forwarded<Opened: ExtendWitness<A>>(_: Opened.Type) throws(Panic) {
+        func forwarded<Opened: ExtendWitness<Item>>(_: Opened.Type) throws(Panic) {
             try Opened.extendOne(value.recast(Opened.Value.self), item, dropItem, at: location)
         }
         try forwarded(openedExtend)
     }
 
     public static func extendReserve(_ value: MutRef<Value>, _ additional: Swift.UInt, at location: Location) throws(Panic) {
-        func forwarded<Opened: ExtendWitness<A>>(_: Opened.Type) throws(Panic) {
+        func forwarded<Opened: ExtendWitness<Item>>(_: Opened.Type) throws(Panic) {
             try Opened.extendReserve(value.recast(Opened.Value.self), additional, at: location)
         }
         try forwarded(openedExtend)
@@ -287,19 +287,19 @@ public protocol ErasedFromIterator: FromIteratorWitness {
 
 extension ErasedFromIterator {
     /// The impl's witness, of the same items, or of those the `Any` it takes in holds.
-    static var openedFromIterator: any FromIteratorWitness<A>.Type {
-        if let same = erased as? any FromIteratorWitness<A>.Type { return same }
-        func recast<Opened: FromIteratorWitness>(_: Opened.Type) -> any FromIteratorWitness<A>.Type {
-            RecastFromIterator<Opened, A>.self
+    static var openedFromIterator: any FromIteratorWitness<Item>.Type {
+        if let same = erased as? any FromIteratorWitness<Item>.Type { return same }
+        func recast<Opened: FromIteratorWitness>(_: Opened.Type) -> any FromIteratorWitness<Item>.Type {
+            RecastFromIterator<Opened, Item>.self
         }
         return recast(erased)
     }
 
-    public static func fromIter<I, Witness0: IntoIteratorWitness>(
-        _ iterable: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
-        func forwarded<Opened: FromIteratorWitness<A>>(_: Opened.Type) throws(Panic) -> Value {
-            try Opened.fromIter(iterable, witness0, at: location) as! Value
+    public static func fromIter<Iterable, Witness0: IntoIteratorWitness>(
+        _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) -> Value where Witness0.Value == Iterable, Witness0.Item == Item {
+        func forwarded<Opened: FromIteratorWitness<Item>>(_: Opened.Type) throws(Panic) -> Value {
+            castOrAbort(try Opened.fromIter(iterable, witness0, at: location), Value.self, "Value")
         }
         return try forwarded(openedFromIterator)
     }
@@ -312,19 +312,19 @@ public protocol ErasedSum: SumWitness {
 
 extension ErasedSum {
     /// The impl's witness, of the same items, or of those the `Any` it takes in holds.
-    static var openedSum: any SumWitness<A>.Type {
-        if let same = erased as? any SumWitness<A>.Type { return same }
-        func recast<Opened: SumWitness>(_: Opened.Type) -> any SumWitness<A>.Type {
-            RecastSum<Opened, A>.self
+    static var openedSum: any SumWitness<Item>.Type {
+        if let same = erased as? any SumWitness<Item>.Type { return same }
+        func recast<Opened: SumWitness>(_: Opened.Type) -> any SumWitness<Item>.Type {
+            RecastSum<Opened, Item>.self
         }
         return recast(erased)
     }
 
-    public static func sum<I, Witness0: IteratorWitness>(
-        _ iterator: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
-        func forwarded<Opened: SumWitness<A>>(_: Opened.Type) throws(Panic) -> Value {
-            try Opened.sum(iterator, witness0, at: location) as! Value
+    public static func sum<Iterator, Witness0: IteratorWitness>(
+        _ iterator: Iterator, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) -> Value where Witness0.Value == Iterator, Witness0.Item == Item {
+        func forwarded<Opened: SumWitness<Item>>(_: Opened.Type) throws(Panic) -> Value {
+            castOrAbort(try Opened.sum(iterator, witness0, at: location), Value.self, "Value")
         }
         return try forwarded(openedSum)
     }
@@ -337,19 +337,19 @@ public protocol ErasedProduct: ProductWitness {
 
 extension ErasedProduct {
     /// The impl's witness, of the same items, or of those the `Any` it takes in holds.
-    static var openedProduct: any ProductWitness<A>.Type {
-        if let same = erased as? any ProductWitness<A>.Type { return same }
-        func recast<Opened: ProductWitness>(_: Opened.Type) -> any ProductWitness<A>.Type {
-            RecastProduct<Opened, A>.self
+    static var openedProduct: any ProductWitness<Item>.Type {
+        if let same = erased as? any ProductWitness<Item>.Type { return same }
+        func recast<Opened: ProductWitness>(_: Opened.Type) -> any ProductWitness<Item>.Type {
+            RecastProduct<Opened, Item>.self
         }
         return recast(erased)
     }
 
-    public static func product<I, Witness0: IteratorWitness>(
-        _ iterator: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) -> Value where Witness0.Value == I, Witness0.Item == A {
-        func forwarded<Opened: ProductWitness<A>>(_: Opened.Type) throws(Panic) -> Value {
-            try Opened.product(iterator, witness0, at: location) as! Value
+    public static func product<Iterator, Witness0: IteratorWitness>(
+        _ iterator: Iterator, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) -> Value where Witness0.Value == Iterator, Witness0.Item == Item {
+        func forwarded<Opened: ProductWitness<Item>>(_: Opened.Type) throws(Panic) -> Value {
+            castOrAbort(try Opened.product(iterator, witness0, at: location), Value.self, "Value")
         }
         return try forwarded(openedProduct)
     }

@@ -3,64 +3,64 @@
 /// compares and hashes as the integer, and these are its operators, each as its impl computes
 /// it. `/` by zero panics inside the impl, and so does `%`, the integer's own, by zero and where
 /// it overflows.
-public enum Saturating<T: FixedWidthInteger> {
+public enum Saturating<Number: FixedWidthInteger> {
     public enum Add: AddWitness {
-        public typealias Value = T
-        public typealias Rhs = T
-        public typealias Output = T
+        public typealias Value = Number
+        public typealias Rhs = Number
+        public typealias Output = Number
 
         @inlinable
-        public static func add(_ value: T, _ rhs: T, at location: Location) -> T {
-            Integer<T>.saturatingAdd(value, rhs)
+        public static func add(_ value: Number, _ rhs: Number, at location: Location) -> Number {
+            Integer<Number>.saturatingAdd(value, rhs)
         }
     }
 
     public enum Sub: SubWitness {
-        public typealias Value = T
-        public typealias Rhs = T
-        public typealias Output = T
+        public typealias Value = Number
+        public typealias Rhs = Number
+        public typealias Output = Number
 
         @inlinable
-        public static func sub(_ value: T, _ rhs: T, at location: Location) -> T {
-            Integer<T>.saturatingSub(value, rhs)
+        public static func sub(_ value: Number, _ rhs: Number, at location: Location) -> Number {
+            Integer<Number>.saturatingSub(value, rhs)
         }
     }
 
     public enum Mul: MulWitness {
-        public typealias Value = T
-        public typealias Rhs = T
-        public typealias Output = T
+        public typealias Value = Number
+        public typealias Rhs = Number
+        public typealias Output = Number
 
         @inlinable
-        public static func mul(_ value: T, _ rhs: T, at location: Location) -> T {
-            Integer<T>.saturatingMul(value, rhs)
+        public static func mul(_ value: Number, _ rhs: Number, at location: Location) -> Number {
+            Integer<Number>.saturatingMul(value, rhs)
         }
     }
 
     public enum Div: DivWitness {
-        public typealias Value = T
-        public typealias Rhs = T
-        public typealias Output = T
+        public typealias Value = Number
+        public typealias Rhs = Number
+        public typealias Output = Number
 
-        public static func div(_ value: T, _ rhs: T, at location: Location) -> T {
-            Integer<T>.saturatingDiv(value, rhs, at: StdLocations.current.library.saturatingDiv)
+        public static func div(_ value: Number, _ rhs: Number, at location: Location) -> Number {
+            Integer<Number>.saturatingDiv(value, rhs, at: StdLocations.current.library.saturatingDiv)
         }
     }
 
     public enum Rem: RemWitness {
-        public typealias Value = T
-        public typealias Rhs = T
-        public typealias Output = T
+        public typealias Value = Number
+        public typealias Rhs = Number
+        public typealias Output = Number
 
-        public static func rem(_ value: T, _ rhs: T, at location: Location) -> T {
-            Integer<T>.rem(value, rhs, at: StdLocations.current.library.saturatingRem)
+        public static func rem(_ value: Number, _ rhs: Number, at location: Location) -> Number {
+            Integer<Number>.rem(value, rhs, at: StdLocations.current.library.saturatingRem)
         }
     }
 
-    public typealias BitAnd = Integer<T>.BitAnd
-    public typealias BitOr = Integer<T>.BitOr
-    public typealias BitXor = Integer<T>.BitXor
-    public typealias Not = Integer<T>.Not
+    public typealias BitAnd = Integer<Number>.BitAnd
+    public typealias BitOr = Integer<Number>.BitOr
+    public typealias BitXor = Integer<Number>.BitXor
+    public typealias Not = Integer<Number>.Not
 
     /// Each compound assignment, whose right side is a `Saturating` or the integer, both the
     /// integer.
@@ -74,15 +74,15 @@ public enum Saturating<T: FixedWidthInteger> {
     public typealias BitXorAssign = BitXorAssigning<BitXor>
 }
 
-extension Saturating where T: SignedInteger, T.Magnitude: FixedWidthInteger & UnsignedInteger {
+extension Saturating where Number: SignedInteger, Number.Magnitude: FixedWidthInteger & UnsignedInteger {
     /// `Neg` of a signed integer: the least value's negation is the greatest.
     public enum Neg: NegWitness {
-        public typealias Value = T
-        public typealias Output = T
+        public typealias Value = Number
+        public typealias Output = Number
 
         @inlinable
-        public static func neg(_ value: T, at location: Location) -> T {
-            Integer<T>.saturatingNeg(value)
+        public static func neg(_ value: Number, at location: Location) -> Number {
+            Integer<Number>.saturatingNeg(value)
         }
     }
 }

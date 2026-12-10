@@ -192,26 +192,26 @@ extension RustString {
 extension Vec {
     /// `AsRef<[T]>`, `Borrow<[T]>` and `Deref` of a vector: its elements.
     public enum AsSlice: AsRefWitness, BorrowWitness, DerefWitness {
-        public typealias Value = Vec<T>
-        public typealias Target = ArraySlice<T>
-        public typealias Borrowed = ArraySlice<T>
+        public typealias Value = Vec<Held>
+        public typealias Target = ArraySlice<Held>
+        public typealias Borrowed = ArraySlice<Held>
 
-        public static func asRef(_ value: Vec<T>) throws(Panic) -> ArraySlice<T> { value.elements[...] }
-        public static func borrow(_ value: Vec<T>) throws(Panic) -> ArraySlice<T> { value.elements[...] }
-        public static func deref(_ value: Vec<T>) throws(Panic) -> ArraySlice<T> { value.elements[...] }
+        public static func asRef(_ value: Vec<Held>) throws(Panic) -> ArraySlice<Held> { value.elements[...] }
+        public static func borrow(_ value: Vec<Held>) throws(Panic) -> ArraySlice<Held> { value.elements[...] }
+        public static func deref(_ value: Vec<Held>) throws(Panic) -> ArraySlice<Held> { value.elements[...] }
     }
 
     /// `AsMut<[T]>` and `BorrowMut<[T]>` of a vector: a window of all its elements.
     public enum AsMutSlice: AsMutWitness, BorrowMutWitness {
-        public typealias Value = Vec<T>
-        public typealias Lent = MutSlice<T>
+        public typealias Value = Vec<Held>
+        public typealias Lent = MutSlice<Held>
         public typealias Bound0 = AsSlice
 
-        public static func asMut(_ value: MutRef<Vec<T>>) throws(Panic) -> MutSlice<T> {
+        public static func asMut(_ value: MutRef<Vec<Held>>) throws(Panic) -> MutSlice<Held> {
             MutSlice(vector: value.value)
         }
 
-        public static func borrowMut(_ value: MutRef<Vec<T>>) throws(Panic) -> MutSlice<T> {
+        public static func borrowMut(_ value: MutRef<Vec<Held>>) throws(Panic) -> MutSlice<Held> {
             MutSlice(vector: value.value)
         }
     }
@@ -220,25 +220,25 @@ extension Vec {
 extension Arrays {
     /// `AsRef<[T]>` and `Borrow<[T]>` of an array: its elements.
     public enum AsSlice: AsRefWitness, BorrowWitness {
-        public typealias Value = [T]
-        public typealias Target = ArraySlice<T>
-        public typealias Borrowed = ArraySlice<T>
+        public typealias Value = [Held]
+        public typealias Target = ArraySlice<Held>
+        public typealias Borrowed = ArraySlice<Held>
 
-        public static func asRef(_ value: [T]) throws(Panic) -> ArraySlice<T> { value[...] }
-        public static func borrow(_ value: [T]) throws(Panic) -> ArraySlice<T> { value[...] }
+        public static func asRef(_ value: [Held]) throws(Panic) -> ArraySlice<Held> { value[...] }
+        public static func borrow(_ value: [Held]) throws(Panic) -> ArraySlice<Held> { value[...] }
     }
 
     /// `AsMut<[T]>` and `BorrowMut<[T]>` of an array: a window of all of the place it is in.
     public enum AsMutSlice: AsMutWitness, BorrowMutWitness {
-        public typealias Value = [T]
-        public typealias Lent = MutSlice<T>
+        public typealias Value = [Held]
+        public typealias Lent = MutSlice<Held>
         public typealias Bound0 = AsSlice
 
-        public static func asMut(_ value: MutRef<[T]>) throws(Panic) -> MutSlice<T> {
+        public static func asMut(_ value: MutRef<[Held]>) throws(Panic) -> MutSlice<Held> {
             MutSlice(array: value)
         }
 
-        public static func borrowMut(_ value: MutRef<[T]>) throws(Panic) -> MutSlice<T> {
+        public static func borrowMut(_ value: MutRef<[Held]>) throws(Panic) -> MutSlice<Held> {
             MutSlice(array: value)
         }
     }
@@ -247,34 +247,34 @@ extension Arrays {
 extension Box {
     /// `AsRef<T>`, `AsMut<T>`, `Borrow<T>`, `BorrowMut<T>` and `Deref` of a box: what it holds.
     public enum Contents: AsRefWitness, AsMutWitness, BorrowWitness, BorrowMutWitness, DerefWitness {
-        public typealias Value = Box<T>
-        public typealias Target = T
-        public typealias Lent = MutRef<T>
-        public typealias Borrowed = T
+        public typealias Value = Box<Subject>
+        public typealias Target = Subject
+        public typealias Lent = MutRef<Subject>
+        public typealias Borrowed = Subject
         public typealias Bound0 = Contents
 
-        public static func asRef(_ value: Box<T>) throws(Panic) -> T { value.value }
-        public static func borrow(_ value: Box<T>) throws(Panic) -> T { value.value }
-        public static func deref(_ value: Box<T>) throws(Panic) -> T { value.value }
+        public static func asRef(_ value: Box<Subject>) throws(Panic) -> Subject { value.value }
+        public static func borrow(_ value: Box<Subject>) throws(Panic) -> Subject { value.value }
+        public static func deref(_ value: Box<Subject>) throws(Panic) -> Subject { value.value }
 
-        public static func asMut(_ value: Box<T>) throws(Panic) -> MutRef<T> {
+        public static func asMut(_ value: Box<Subject>) throws(Panic) -> MutRef<Subject> {
             contents(value)
         }
 
-        public static func asMut(_ value: MutRef<Box<T>>) throws(Panic) -> MutRef<T> {
+        public static func asMut(_ value: MutRef<Box<Subject>>) throws(Panic) -> MutRef<Subject> {
             contents(value.value)
         }
 
-        public static func borrowMut(_ value: Box<T>) throws(Panic) -> MutRef<T> {
+        public static func borrowMut(_ value: Box<Subject>) throws(Panic) -> MutRef<Subject> {
             contents(value)
         }
 
-        public static func borrowMut(_ value: MutRef<Box<T>>) throws(Panic) -> MutRef<T> {
+        public static func borrowMut(_ value: MutRef<Box<Subject>>) throws(Panic) -> MutRef<Subject> {
             contents(value.value)
         }
 
-        private static func contents(_ boxed: Box<T>) -> MutRef<T> {
-            return MutRef(get: { boxed.value }, set: { boxed.value = $0 })
+        private static func contents(_ boxed: Box<Subject>) -> MutRef<Subject> {
+            return MutRef(get: { boxed.value }, set: { element in boxed.value = element })
         }
     }
 }
@@ -282,12 +282,12 @@ extension Box {
 extension Rc {
     /// `AsRef<T>`, `Borrow<T>` and `Deref` of an `Rc`: what it points to.
     public enum Contents: AsRefWitness, BorrowWitness, DerefWitness {
-        public typealias Value = Rc<T>
-        public typealias Target = T
-        public typealias Borrowed = T
+        public typealias Value = Rc<Subject>
+        public typealias Target = Subject
+        public typealias Borrowed = Subject
 
-        public static func asRef(_ value: Rc<T>) throws(Panic) -> T { value.value }
-        public static func borrow(_ value: Rc<T>) throws(Panic) -> T { value.value }
-        public static func deref(_ value: Rc<T>) throws(Panic) -> T { value.value }
+        public static func asRef(_ value: Rc<Subject>) throws(Panic) -> Subject { value.value }
+        public static func borrow(_ value: Rc<Subject>) throws(Panic) -> Subject { value.value }
+        public static func deref(_ value: Rc<Subject>) throws(Panic) -> Subject { value.value }
     }
 }

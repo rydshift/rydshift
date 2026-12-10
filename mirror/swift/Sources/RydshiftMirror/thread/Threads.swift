@@ -8,17 +8,17 @@
 public enum Threads {
     /// `thread::spawn`: a thread running `body`, whose value `drop` drops where it has glue.
     @discardableResult
-    public static func spawn<T>(
-        _ body: @escaping () throws(Panic) -> T, drop: ((T) throws(Panic) -> Void)?
-    ) throws(Panic) -> JoinHandle<T> {
+    public static func spawn<Element>(
+        _ body: @escaping () throws(Panic) -> Element, drop: ((Element) throws(Panic) -> Void)?
+    ) throws(Panic) -> JoinHandle<Element> {
         try ThreadBuilder.expected(ThreadBuilder().spawned(body, drop))
     }
 
     /// `spawn` of a closure that owns a value with glue, which the thread drops once it returns.
     @discardableResult
-    public static func spawn<T>(
-        _ body: Owning<T>, drop: ((T) throws(Panic) -> Void)?
-    ) throws(Panic) -> JoinHandle<T> {
+    public static func spawn<Element>(
+        _ body: Owning<Element>, drop: ((Element) throws(Panic) -> Void)?
+    ) throws(Panic) -> JoinHandle<Element> {
         try ThreadBuilder.expected(ThreadBuilder().spawned(consumed(body), drop))
     }
 
@@ -64,12 +64,12 @@ public enum Threads {
     /// thread that panicked with nothing to join it makes the scope panic at `location`, its
     /// caller's; `drop` drops what `body` gave as that panic unwinds, where it has glue.
     @discardableResult
-    public static func scope<T>(
-        _ body: (ThreadScope) throws(Panic) -> T, drop: ((T) throws(Panic) -> Void)?,
+    public static func scope<Element>(
+        _ body: (ThreadScope) throws(Panic) -> Element, drop: ((Element) throws(Panic) -> Void)?,
         at location: Location
-    ) throws(Panic) -> T {
+    ) throws(Panic) -> Element {
         let opened = ThreadScope()
-        let result: Swift.Result<T, Panic>
+        let result: Swift.Result<Element, Panic>
         do throws(Panic) {
             result = .success(try body(opened))
         } catch let panic {
@@ -94,30 +94,30 @@ public enum Threads {
 
     /// `scope` of a closure that owns a value with glue, which it drops once it returns.
     @discardableResult
-    public static func scope<T>(
-        _ body: Owning<ThreadScope, T>, drop: ((T) throws(Panic) -> Void)?,
+    public static func scope<Element>(
+        _ body: Owning<ThreadScope, Element>, drop: ((Element) throws(Panic) -> Void)?,
         at location: Location
-    ) throws(Panic) -> T {
+    ) throws(Panic) -> Element {
         try scope(
-            { (opened: ThreadScope) throws(Panic) -> T in
+            { (opened: ThreadScope) throws(Panic) -> Element in
                 try Panics.withCleanup(
-                    { () throws(Panic) -> T in try body.call(opened) },
+                    { () throws(Panic) -> Element in try body.call(opened) },
                     { () throws(Panic) in try body.drop() })
             }, drop: drop, at: location)
     }
 
     /// `body` as the function a thread runs: called, then dropped with what it still owns, as a
     /// panic unwinds too, as Rust's thread consumes its `FnOnce`.
-    static func consumed<T>(_ body: Owning<T>) -> () throws(Panic) -> T {
-        { () throws(Panic) -> T in
+    static func consumed<Element>(_ body: Owning<Element>) -> () throws(Panic) -> Element {
+        { () throws(Panic) -> Element in
             try Panics.withCleanup(
-                { () throws(Panic) -> T in try body.call() },
+                { () throws(Panic) -> Element in try body.call() },
                 { () throws(Panic) in try body.drop() })
         }
     }
 
     /// What a join gives of a thread's `outcome`: its value, or its panic's payload.
-    static func joined<T>(_ outcome: ThreadOutcome<T>?) -> RustResult<T, Box<DynAny>> {
+    static func joined<Element>(_ outcome: ThreadOutcome<Element>?) -> RustResult<Element, Box<DynAny>> {
         switch outcome {
         case .some(.returned(let value)):
             return .ok(value)
@@ -158,39 +158,39 @@ public struct ThreadBuilder {
 
     /// `Builder::spawn`: the thread's handle, or the error the system refused it with.
     @discardableResult
-    public func spawn<T>(
-        _ body: @escaping () throws(Panic) -> T, drop: ((T) throws(Panic) -> Void)?
-    ) throws(Panic) -> RustResult<JoinHandle<T>, IoError> {
+    public func spawn<Element>(
+        _ body: @escaping () throws(Panic) -> Element, drop: ((Element) throws(Panic) -> Void)?
+    ) throws(Panic) -> RustResult<JoinHandle<Element>, IoError> {
         try spawned(body, drop)
     }
 
     @discardableResult
-    public func spawn<T>(
-        _ body: Owning<T>, drop: ((T) throws(Panic) -> Void)?
-    ) throws(Panic) -> RustResult<JoinHandle<T>, IoError> {
+    public func spawn<Element>(
+        _ body: Owning<Element>, drop: ((Element) throws(Panic) -> Void)?
+    ) throws(Panic) -> RustResult<JoinHandle<Element>, IoError> {
         try spawned(Threads.consumed(body), drop)
     }
 
     /// `Builder::spawn_scoped`.
     @discardableResult
-    public func spawnScoped<T>(
-        _ scope: ThreadScope, _ body: @escaping () throws(Panic) -> T,
-        drop: ((T) throws(Panic) -> Void)?
-    ) throws(Panic) -> RustResult<ScopedJoinHandle<T>, IoError> {
+    public func spawnScoped<Element>(
+        _ scope: ThreadScope, _ body: @escaping () throws(Panic) -> Element,
+        drop: ((Element) throws(Panic) -> Void)?
+    ) throws(Panic) -> RustResult<ScopedJoinHandle<Element>, IoError> {
         try spawnedScoped(scope, body, drop)
     }
 
     @discardableResult
-    public func spawnScoped<T>(
-        _ scope: ThreadScope, _ body: Owning<T>, drop: ((T) throws(Panic) -> Void)?
-    ) throws(Panic) -> RustResult<ScopedJoinHandle<T>, IoError> {
+    public func spawnScoped<Element>(
+        _ scope: ThreadScope, _ body: Owning<Element>, drop: ((Element) throws(Panic) -> Void)?
+    ) throws(Panic) -> RustResult<ScopedJoinHandle<Element>, IoError> {
         try spawnedScoped(scope, Threads.consumed(body), drop)
     }
 
     /// The handle of a thread `thread::spawn` and `Scope::spawn` start, which panic as Rust's
     /// `expect("failed to spawn thread")` does where the system refuses it.
-    static func expected<T>(_ spawned: RustResult<JoinHandle<T>, IoError>) throws(Panic)
-        -> JoinHandle<T>
+    static func expected<Element>(_ spawned: RustResult<JoinHandle<Element>, IoError>) throws(Panic)
+        -> JoinHandle<Element>
     {
         switch spawned {
         case .ok(let handle):
@@ -204,9 +204,9 @@ public struct ThreadBuilder {
         }
     }
 
-    func spawned<T>(
-        _ body: @escaping () throws(Panic) -> T, _ drop: ((T) throws(Panic) -> Void)?
-    ) throws(Panic) -> RustResult<JoinHandle<T>, IoError> {
+    func spawned<Element>(
+        _ body: @escaping () throws(Panic) -> Element, _ drop: ((Element) throws(Panic) -> Void)?
+    ) throws(Panic) -> RustResult<JoinHandle<Element>, IoError> {
         switch try started(body, drop, nil) {
         case .ok(let (packet, thread)):
             return .ok(JoinHandle(packet: packet, thread: thread))
@@ -215,10 +215,10 @@ public struct ThreadBuilder {
         }
     }
 
-    func spawnedScoped<T>(
-        _ scope: ThreadScope, _ body: @escaping () throws(Panic) -> T,
-        _ drop: ((T) throws(Panic) -> Void)?
-    ) throws(Panic) -> RustResult<ScopedJoinHandle<T>, IoError> {
+    func spawnedScoped<Element>(
+        _ scope: ThreadScope, _ body: @escaping () throws(Panic) -> Element,
+        _ drop: ((Element) throws(Panic) -> Void)?
+    ) throws(Panic) -> RustResult<ScopedJoinHandle<Element>, IoError> {
         switch try started(body, drop, scope) {
         case .ok(let (packet, thread)):
             return .ok(JoinHandle(packet: packet, thread: thread))
@@ -231,20 +231,20 @@ public struct ThreadBuilder {
     /// scope told before it runs, and its outcome handed to the packet as it ends, before it
     /// drops its `thread_local!` values, which a join waits for as Rust's joins the system's
     /// thread.
-    private func started<T>(
-        _ body: @escaping () throws(Panic) -> T, _ drop: ((T) throws(Panic) -> Void)?,
+    private func started<Element>(
+        _ body: @escaping () throws(Panic) -> Element, _ drop: ((Element) throws(Panic) -> Void)?,
         _ scope: ThreadScope?
-    ) throws(Panic) -> RustResult<(ThreadPacket<T>, RustThread), IoError> {
+    ) throws(Panic) -> RustResult<(ThreadPacket<Element>, RustThread), IoError> {
         let named = try requestedName.map { (bytes: [UInt8]) throws(Panic) -> Str in
             try ThreadBuilder.validated(bytes)
         }
         let thread = RustThread(id: ThreadId.next(), named: named)
-        let packet = ThreadPacket<T>(dropValue: drop)
+        let packet = ThreadPacket<Element>(dropValue: drop)
         scope?.started(packet)
         let state = ThreadState(thread)
         let start = ThreadStart {
             ThreadState.entered(state) {
-                let ended: ThreadOutcome<T>
+                let ended: ThreadOutcome<Element>
                 do throws(Panic) {
                     ended = .returned(try body())
                 } catch let panic {

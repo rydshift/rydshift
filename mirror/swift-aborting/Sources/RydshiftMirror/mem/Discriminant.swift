@@ -96,13 +96,13 @@ public struct DiscriminantLayout: Sendable {
         guard !variants.isEmpty else { return Discriminant(UInt8(0)) }
         let mirror = Mirror(reflecting: source)
         let described = Swift.String(describing: source)
-        let name = mirror.children.first?.label ?? described.split(whereSeparator: {
-            $0 == "(" || $0 == " "
+        let name = mirror.children.first?.label ?? described.split(whereSeparator: {value in
+            value == "(" || value == " "
         }).first.map(Swift.String.init) ?? described
-        if let found = variants.first(where: { $0.name.lowercased() == name.lowercased() }) {
+        if let found = variants.first(where: { value in value.name.lowercased() == name.lowercased() }) {
             return found.value
         }
-        if described == "nil", let none = variants.first(where: { $0.name == "None" }) {
+        if described == "nil", let none = variants.first(where: { value in value.name == "None" }) {
             return none.value
         }
         return variants[0].value

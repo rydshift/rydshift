@@ -77,51 +77,51 @@ extension Vec {
     /// `IntoIterator` of a vector: its elements given up, which the standard library reads one
     /// after another.
     public enum IntoIterator: IntoIteratorWitness {
-        public typealias Value = Vec<T>
-        public typealias Item = T
-        public typealias IntoIter = Elements<T>
-        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
+        public typealias Value = Vec<Held>
+        public typealias Item = Held
+        public typealias IntoIter = Elements<Held>
+        public typealias IntoIterBound0 = IteratingAs<Held, Elements<Held>>
 
-        public static func intoIter(_ value: Vec<T>) -> Elements<T> {
+        public static func intoIter(_ value: Vec<Held>) -> Elements<Held> {
             Elements(value.elements, .sequential)
         }
 
         /// Its elements have no glue.
-        public static func _dropValue(_ iterable: Vec<T>) {}
+        public static func _dropValue(_ iterable: Vec<Held>) {}
     }
 
     /// `IntoIterator` of a vector of `Copy` elements, which the standard library may read by
     /// position where it is not coerced.
     public enum IntoIteratorCopy: IntoIteratorWitness {
-        public typealias Value = Vec<T>
-        public typealias Item = T
-        public typealias IntoIter = Elements<T>
-        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
+        public typealias Value = Vec<Held>
+        public typealias Item = Held
+        public typealias IntoIter = Elements<Held>
+        public typealias IntoIterBound0 = IteratingAs<Held, Elements<Held>>
 
-        public static func intoIter(_ value: Vec<T>) -> Elements<T> {
+        public static func intoIter(_ value: Vec<Held>) -> Elements<Held> {
             Elements(value.elements, .positional)
         }
 
         /// Its elements have no glue.
-        public static func _dropValue(_ iterable: Vec<T>) {}
+        public static func _dropValue(_ iterable: Vec<Held>) {}
     }
 
     /// `IntoIterator` of a vector whose elements have glue: what remains is dropped when its
     /// `IntoIter` is dropped by generic code.
-    public enum IntoIteratorDropping<Glue: DropGlue>: IntoIteratorWitness where Glue.Value == T {
-        public typealias Value = Vec<T>
-        public typealias Item = T
-        public typealias IntoIter = Elements<T>
-        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
+    public enum IntoIteratorDropping<Glue: DropGlue>: IntoIteratorWitness where Glue.Value == Held {
+        public typealias Value = Vec<Held>
+        public typealias Item = Held
+        public typealias IntoIter = Elements<Held>
+        public typealias IntoIterBound0 = IteratingAs<Held, Elements<Held>>
 
-        public static func intoIter(_ value: Vec<T>) -> Elements<T> {
-            Elements(value.elements, .sequential).dropping { (element: T) in
+        public static func intoIter(_ value: Vec<Held>) -> Elements<Held> {
+            Elements(value.elements, .sequential).dropping { (element: Held) in
                 Glue.drop(element)
             }
         }
 
         /// Each element, in order, as the vector's drop drops them.
-        public static func _dropValue(_ iterable: Vec<T>) {
+        public static func _dropValue(_ iterable: Vec<Held>) {
             Panics.dropAll(iterable.elements, Glue.drop)
         }
     }
@@ -130,50 +130,50 @@ extension Vec {
 extension Arrays {
     /// `IntoIterator` of an array: its elements given up, read one after another.
     public enum IntoIterator: IntoIteratorWitness {
-        public typealias Value = [T]
-        public typealias Item = T
-        public typealias IntoIter = Elements<T>
-        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
+        public typealias Value = [Held]
+        public typealias Item = Held
+        public typealias IntoIter = Elements<Held>
+        public typealias IntoIterBound0 = IteratingAs<Held, Elements<Held>>
 
-        public static func intoIter(_ value: [T]) -> Elements<T> {
+        public static func intoIter(_ value: [Held]) -> Elements<Held> {
             Elements(value, .sequential)
         }
 
         /// Its elements have no glue.
-        public static func _dropValue(_ iterable: [T]) {}
+        public static func _dropValue(_ iterable: [Held]) {}
     }
 
     /// `IntoIterator` of an array of `Copy` elements, read by position where it is not coerced.
     public enum IntoIteratorCopy: IntoIteratorWitness {
-        public typealias Value = [T]
-        public typealias Item = T
-        public typealias IntoIter = Elements<T>
-        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
+        public typealias Value = [Held]
+        public typealias Item = Held
+        public typealias IntoIter = Elements<Held>
+        public typealias IntoIterBound0 = IteratingAs<Held, Elements<Held>>
 
-        public static func intoIter(_ value: [T]) -> Elements<T> {
+        public static func intoIter(_ value: [Held]) -> Elements<Held> {
             Elements(value, .positional)
         }
 
         /// Its elements have no glue.
-        public static func _dropValue(_ iterable: [T]) {}
+        public static func _dropValue(_ iterable: [Held]) {}
     }
 
     /// `IntoIterator` of an array whose elements have glue: what remains is dropped when its
     /// `IntoIter` is dropped by generic code.
-    public enum IntoIteratorDropping<Glue: DropGlue>: IntoIteratorWitness where Glue.Value == T {
-        public typealias Value = [T]
-        public typealias Item = T
-        public typealias IntoIter = Elements<T>
-        public typealias IntoIterBound0 = IteratingAs<T, Elements<T>>
+    public enum IntoIteratorDropping<Glue: DropGlue>: IntoIteratorWitness where Glue.Value == Held {
+        public typealias Value = [Held]
+        public typealias Item = Held
+        public typealias IntoIter = Elements<Held>
+        public typealias IntoIterBound0 = IteratingAs<Held, Elements<Held>>
 
-        public static func intoIter(_ value: [T]) -> Elements<T> {
-            Elements(value, .sequential).dropping { (element: T) in
+        public static func intoIter(_ value: [Held]) -> Elements<Held> {
+            Elements(value, .sequential).dropping { (element: Held) in
                 Glue.drop(element)
             }
         }
 
         /// Each element, in order, as the array's drop drops them.
-        public static func _dropValue(_ iterable: [T]) {
+        public static func _dropValue(_ iterable: [Held]) {
             Panics.dropAll(iterable, Glue.drop)
         }
     }

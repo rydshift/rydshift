@@ -5,15 +5,15 @@
 /// the poll's resumption here, and its steps run with them on the main actor, what they give and
 /// throw carried back unchanged.
 public enum OnMainActor {
-    public static func run<Machine: AnyObject, T>(
+    public static func run<Machine: AnyObject, Element>(
         _ machine: Machine, _ resumption: Resumption,
-        _ body: @MainActor (Machine, Resumption) throws(Panic) -> T
-    ) throws(Panic) -> T {
+        _ body: @MainActor (Machine, Resumption) throws(Panic) -> Element
+    ) throws(Panic) -> Element {
         // Both stay on the main actor, where the poll already is: `assumeIsolated` stops the
         // program otherwise.
         nonisolated(unsafe) let machine = machine
         nonisolated(unsafe) let resumption = resumption
-        nonisolated(unsafe) var outcome: Result<T, Panic>? = nil
+        nonisolated(unsafe) var outcome: Result<Element, Panic>? = nil
         MainActor.assumeIsolated {
             do throws(Panic) {
                 outcome = .success(try body(machine, resumption))

@@ -1,10 +1,10 @@
 /// `mem::ManuallyDrop<T>`, which is the value it holds: nothing runs its glue.
-public enum ManuallyDrop<T> {
+public enum ManuallyDrop<Element> {
     /// As its derive writes it: a struct of the value.
-    public enum Debug<Inner: DebugWitness>: DebugWitness where Inner.Value == T {
-        public typealias Value = T
+    public enum Debug<Inner: DebugWitness>: DebugWitness where Inner.Value == Element {
+        public typealias Value = Element
 
-        public static func fmt(_ value: T, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        public static func fmt(_ value: Element, _ formatter: Formatter) throws(Panic) -> FmtResult {
             try Formatter.debugStruct(
                 formatter, Str("ManuallyDrop"),
                 [

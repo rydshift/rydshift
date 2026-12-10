@@ -41,21 +41,21 @@ func debugged<Debugged: DebugWitness>(_ value: Debugged.Value, _ witness: Debugg
 
 /// Each placeholder of the oracle's, in its order, for a float `width` wide with `digits`
 /// digits of precision.
-func written<T: BinaryFloatingPoint & LosslessStringConvertible>(
-    _ value: T, width: Int, digits: Int
+func written<Number: BinaryFloatingPoint & LosslessStringConvertible>(
+    _ value: Number, width: Int, digits: Int
 ) -> String {
-    let display = { (value: T, formatter: Formatter) throws(Panic) -> FmtResult in
-        try Floating<T>.Display.fmt(value, formatter)
+    let display = { (value: Number, formatter: Formatter) throws(Panic) -> FmtResult in
+        try Floating<Number>.Display.fmt(value, formatter)
     }
-    let exponent = { (value: T, formatter: Formatter) throws(Panic) -> FmtResult in
-        try Floating<T>.LowerExp.fmt(value, formatter)
+    let exponent = { (value: Number, formatter: Formatter) throws(Panic) -> FmtResult in
+        try Floating<Number>.LowerExp.fmt(value, formatter)
     }
-    let upperExponent = { (value: T, formatter: Formatter) throws(Panic) -> FmtResult in
-        try Floating<T>.UpperExp.fmt(value, formatter)
+    let upperExponent = { (value: Number, formatter: Formatter) throws(Panic) -> FmtResult in
+        try Floating<Number>.UpperExp.fmt(value, formatter)
     }
     return [
         shown(value, display),
-        debugged(value, Floating<T>.Debug.self),
+        debugged(value, Floating<Number>.Debug.self),
         shown(value, exponent),
         shown(value, upperExponent),
         shown(value, display) { formatter in formatter.precision = 0 },

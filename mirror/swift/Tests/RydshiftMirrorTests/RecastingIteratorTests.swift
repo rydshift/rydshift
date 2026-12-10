@@ -44,12 +44,12 @@ private typealias ErasedStrand = VecRecaster<CastRecaster<Int32, Any>>
 private typealias Recast = RecastingIterator<StrandsIterator, SameRecaster<Strands>, ErasedStrand>
 
 private func beads(_ strand: Vec<Any>) -> [Int32] {
-    strand.elements.map { $0 as! Int32 }
+    strand.elements.map { value in castOrAbort(value, Int32.self, "Int32") }
 }
 
 @Test func aRecastingIteratorGivesEachItemMadeAndCallsTheImplsOwnMethods() throws {
     var strands = Strands(strands: [Vec(elements: [1, 2]), Vec(elements: [3])])
-    let place = MutRef(get: { strands }, set: { strands = $0 })
+    let place = MutRef(get: { strands }, set: { value in strands = value })
     let first = try #require(try Recast.next(place))
     #expect(beads(first) == [1, 2])
     #expect(strands.strands.count == 1)
@@ -62,13 +62,13 @@ private func beads(_ strand: Vec<Any>) -> [Int32] {
 /// A total of the beads of each strand, as a crate's `Sum` of strands is.
 private enum BeadTotal: SumWitness {
     typealias Value = Int32
-    typealias A = Vec<Int32>
+    typealias Item = Vec<Int32>
 
-    static func sum<I, Witness0: IteratorWitness>(_ iterator: I, _ witness0: Witness0.Type, at location: Location)
-        throws(Panic) -> Int32 where Witness0.Value == I, Witness0.Item == Vec<Int32>
+    static func sum<Iterator, Witness0: IteratorWitness>(_ iterator: Iterator, _ witness0: Witness0.Type, at location: Location)
+        throws(Panic) -> Int32 where Witness0.Value == Iterator, Witness0.Item == Vec<Int32>
     {
         var held = iterator
-        let place = MutRef(get: { held }, set: { held = $0 })
+        let place = MutRef(get: { held }, set: { value in held = value })
         var total: Int32 = 0
         while let strand = try Witness0.next(place) {
             total += strand.elements.reduce(0, +)

@@ -47,7 +47,7 @@ import Testing
 
     @Test(.stdLocations) func tupleExtendDistributesEachItem() throws {
         var pair = (Vec<Int32>(), RustString())
-        let place = MutRef(get: { pair }, set: { pair = $0 })
+        let place = MutRef(get: { pair }, set: { value in pair = value })
         let items = Elements<(Int32, Unicode.Scalar)>([(1, "a"), (2, "b")], .sequential)
         try TupleExtend<
             ExtendedField<Vec<Int32>.Extend, NoGlue<Int32>>,

@@ -103,11 +103,11 @@ private struct Gathered {
 
 private enum GatheredSum: SumWitness {
     typealias Value = Gathered
-    typealias A = UInt8
+    typealias Item = UInt8
 
-    static func sum<I, Witness0: IteratorWitness>(
-        _ iterator: I, _ witness0: Witness0.Type, at location: Location
-    ) -> Gathered where Witness0.Value == I, Witness0.Item == UInt8 {
+    static func sum<Iterator, Witness0: IteratorWitness>(
+        _ iterator: Iterator, _ witness0: Witness0.Type, at location: Location
+    ) -> Gathered where Witness0.Value == Iterator, Witness0.Item == UInt8 {
         Gathered(items: [UInt8(Witness0.count(iterator))])
     }
 }
@@ -146,7 +146,7 @@ private enum ErasedIterable: ErasedIntoIterator {
 
 private enum ErasedGatheredSum: ErasedSum {
     typealias Value = Any
-    typealias A = UInt8
+    typealias Item = UInt8
     static var erased: any SumWitness.Type { GatheredSum.self }
 }
 
@@ -165,7 +165,7 @@ private enum OpenCountdownBack: ErasedDoubleEndedIterator {
 
 private enum OpenGatheredSum: ErasedSum {
     typealias Value = Any
-    typealias A = Any
+    typealias Item = Any
     static var erased: any SumWitness.Type { GatheredSum.self }
 }
 

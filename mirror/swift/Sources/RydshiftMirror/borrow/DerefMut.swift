@@ -10,25 +10,25 @@ public protocol DerefMutWitness {
 extension Box {
     /// `DerefMut` of a box whose value Swift holds in a place: the box's `value` field.
     public enum DerefMutPlace: DerefMutWitness {
-        public typealias Value = Box<T>
-        public typealias Lent = MutRef<T>
+        public typealias Value = Box<Subject>
+        public typealias Lent = MutRef<Subject>
         public typealias Bound0 = Contents
 
-        public static func derefMut(_ value: MutRef<Box<T>>) throws(Panic) -> MutRef<T> {
+        public static func derefMut(_ value: MutRef<Box<Subject>>) throws(Panic) -> MutRef<Subject> {
             let box = value.value
             return MutRef(
                 get: { box.value },
-                set: { (written: T) in box.value = written })
+                set: { (written: Subject) in box.value = written })
         }
     }
 
     /// `DerefMut` of a box whose value is an object: the object held in its `value` field.
     public enum DerefMutHeld: DerefMutWitness {
-        public typealias Value = Box<T>
-        public typealias Lent = T
+        public typealias Value = Box<Subject>
+        public typealias Lent = Subject
         public typealias Bound0 = Contents
 
-        public static func derefMut(_ value: MutRef<Box<T>>) throws(Panic) -> T {
+        public static func derefMut(_ value: MutRef<Box<Subject>>) throws(Panic) -> Subject {
             value.value.value
         }
     }
@@ -36,7 +36,7 @@ extension Box {
 
 extension Vec.AsMutSlice: DerefMutWitness {
     /// `DerefMut` of a vector: a window of all its elements.
-    public static func derefMut(_ value: MutRef<Vec<T>>) throws(Panic) -> MutSlice<T> {
+    public static func derefMut(_ value: MutRef<Vec<Held>>) throws(Panic) -> MutSlice<Held> {
         MutSlice(vector: value.value)
     }
 }
@@ -51,23 +51,23 @@ extension RustString.AsMutStr: DerefMutWitness {
 extension Box {
     /// `DerefMut` of a box whose value Swift holds in a mutable place.
     public enum ContentsMut: DerefMutWitness {
-        public typealias Value = Box<T>
-        public typealias Lent = MutRef<T>
+        public typealias Value = Box<Subject>
+        public typealias Lent = MutRef<Subject>
         public typealias Bound0 = Contents
 
-        public static func derefMut(_ value: MutRef<Box<T>>) throws(Panic) -> MutRef<T> {
+        public static func derefMut(_ value: MutRef<Box<Subject>>) throws(Panic) -> MutRef<Subject> {
             let box = value.value
-            return MutRef(get: { box.value }, set: { (written: T) in box.value = written })
+            return MutRef(get: { box.value }, set: { (written: Subject) in box.value = written })
         }
     }
 
     /// `DerefMut` of a box whose value is itself Swift's representation of its mutable borrow.
     public enum ContentsMutHeld: DerefMutWitness {
-        public typealias Value = Box<T>
-        public typealias Lent = T
+        public typealias Value = Box<Subject>
+        public typealias Lent = Subject
         public typealias Bound0 = Contents
 
-        public static func derefMut(_ value: MutRef<Box<T>>) throws(Panic) -> T {
+        public static func derefMut(_ value: MutRef<Box<Subject>>) throws(Panic) -> Subject {
             value.value.value
         }
     }
@@ -76,11 +76,11 @@ extension Box {
 extension MutRef {
     /// `DerefMut` of a mutable reference Swift holds as a place: the place itself.
     public enum DerefMut: DerefMutWitness {
-        public typealias Value = MutRef<T>
-        public typealias Lent = MutRef<T>
-        public typealias Bound0 = BorrowedThrough<T>
+        public typealias Value = MutRef<Element>
+        public typealias Lent = MutRef<Element>
+        public typealias Bound0 = BorrowedThrough<Element>
 
-        public static func derefMut(_ value: MutRef<MutRef<T>>) throws(Panic) -> MutRef<T> {
+        public static func derefMut(_ value: MutRef<MutRef<Element>>) throws(Panic) -> MutRef<Element> {
             value.value
         }
     }

@@ -18,7 +18,7 @@ extension ErasedAsRef {
 func erasedAsRef<Witness: AsRefWitness, Value, Target>(
     _ witness: Witness.Type, _ value: Value, _ target: Target.Type
 ) throws(Panic) -> Target {
-    try Witness.asRef(value as! Witness.Value) as! Target
+    castOrAbort(try Witness.asRef(castOrAbort(value, Witness.Value.self, "Witness.Value")), Target.self, "Target")
 }
 
 /// `Borrow<Borrowed>` of such a value.
@@ -35,7 +35,7 @@ extension ErasedBorrow {
 func erasedBorrow<Witness: BorrowWitness, Value, Borrowed>(
     _ witness: Witness.Type, _ value: Value, _ borrowed: Borrowed.Type
 ) throws(Panic) -> Borrowed {
-    try Witness.borrow(value as! Witness.Value) as! Borrowed
+    castOrAbort(try Witness.borrow(castOrAbort(value, Witness.Value.self, "Witness.Value")), Borrowed.self, "Borrowed")
 }
 
 /// `Deref` of such a value.
@@ -52,7 +52,7 @@ extension ErasedDeref {
 func erasedDeref<Witness: DerefWitness, Value, Target>(
     _ witness: Witness.Type, _ value: Value, _ target: Target.Type
 ) throws(Panic) -> Target {
-    try Witness.deref(value as! Witness.Value) as! Target
+    castOrAbort(try Witness.deref(castOrAbort(value, Witness.Value.self, "Witness.Value")), Target.self, "Target")
 }
 
 /// `AsMut<T>` of such a value.
@@ -69,7 +69,7 @@ extension ErasedAsMut {
 func erasedAsMut<Witness: AsMutWitness, Value, Lent>(
     _ witness: Witness.Type, _ value: MutRef<Value>, _ lent: Lent.Type
 ) throws(Panic) -> Lent {
-    try Witness.asMut(value.recast(Witness.Value.self)) as! Lent
+    castOrAbort(try Witness.asMut(value.recast(Witness.Value.self)), Lent.self, "Lent")
 }
 
 /// `BorrowMut<Borrowed>` of such a value, whose `Bound0` is `ErasedBorrowMutBorrow` of it.
@@ -86,7 +86,7 @@ extension ErasedBorrowMut {
 func erasedBorrowMut<Witness: BorrowMutWitness, Value, Lent>(
     _ witness: Witness.Type, _ value: MutRef<Value>, _ lent: Lent.Type
 ) throws(Panic) -> Lent {
-    try Witness.borrowMut(value.recast(Witness.Value.self)) as! Lent
+    castOrAbort(try Witness.borrowMut(value.recast(Witness.Value.self)), Lent.self, "Lent")
 }
 
 /// The `Borrow` of an erased `BorrowMut`'s impl, of `Borrowed`.
@@ -114,7 +114,7 @@ extension ErasedDerefMut {
 func erasedDerefMut<Witness: DerefMutWitness, Value, Lent>(
     _ witness: Witness.Type, _ value: MutRef<Value>, _ lent: Lent.Type
 ) throws(Panic) -> Lent {
-    try Witness.derefMut(value.recast(Witness.Value.self)) as! Lent
+    castOrAbort(try Witness.derefMut(value.recast(Witness.Value.self)), Lent.self, "Lent")
 }
 
 /// The `Deref` of an erased `DerefMut`'s impl, of `Target`.
@@ -143,7 +143,7 @@ func erasedIndex<Witness: IndexWitness, Value, Idx, Output>(
     _ witness: Witness.Type, _ value: Value, _ index: Idx, _ output: Output.Type,
     _ location: Location
 ) throws(Panic) -> Output {
-    try Witness.index(value as! Witness.Value, index as! Witness.Idx, at: location) as! Output
+    castOrAbort(try Witness.index(castOrAbort(value, Witness.Value.self, "Witness.Value"), castOrAbort(index, Witness.Idx.self, "Witness.Idx"), at: location), Output.self, "Output")
 }
 
 /// `IndexMut<Idx>` of such a value, whose `Bound0` is `ErasedIndexMutIndex` of it.
@@ -163,8 +163,8 @@ func erasedIndexMut<Witness: IndexMutWitness, Value, Idx, Lent>(
     _ witness: Witness.Type, _ value: MutRef<Value>, _ index: Idx, _ lent: Lent.Type,
     _ location: Location
 ) throws(Panic) -> Lent {
-    try Witness.indexMut(
-        value.recast(Witness.Value.self), index as! Witness.Idx, at: location) as! Lent
+    castOrAbort(try Witness.indexMut(
+        value.recast(Witness.Value.self), castOrAbort(index, Witness.Idx.self, "Witness.Idx"), at: location), Lent.self, "Lent")
 }
 
 /// The `Index` of an erased `IndexMut`'s impl, of `Output`.
@@ -202,19 +202,19 @@ extension ErasedError {
 func erasedSource<Witness: ErrorWitness, Value>(
     _ witness: Witness.Type, _ value: Value
 ) throws(Panic) -> DynError? {
-    try Witness.source(value as! Witness.Value)
+    try Witness.source(castOrAbort(value, Witness.Value.self, "Witness.Value"))
 }
 
 func erasedDescription<Witness: ErrorWitness, Value>(
     _ witness: Witness.Type, _ value: Value
 ) throws(Panic) -> Str {
-    try Witness.description(value as! Witness.Value)
+    try Witness.description(castOrAbort(value, Witness.Value.self, "Witness.Value"))
 }
 
 func erasedCause<Witness: ErrorWitness, Value>(
     _ witness: Witness.Type, _ value: Value
 ) throws(Panic) -> DynError? {
-    try Witness.cause(value as! Witness.Value)
+    try Witness.cause(castOrAbort(value, Witness.Value.self, "Witness.Value"))
 }
 
 /// The `Debug` of an erased `Error`'s impl.

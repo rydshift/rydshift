@@ -13,8 +13,8 @@ struct Run {
 }
 
 /// `slice::sort::stable::sort`.
-func stableSort<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<T>, _ layout: SortLayout
+func stableSort<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ isLess: IsLess<Element>, _ layout: SortLayout
 ) {
     // Values of a type with no size are all equal.
     if layout.size == 0 || length < 2 { return }
@@ -27,15 +27,15 @@ func stableSort<T>(
     let allocation = Swift.max(
         length - length / 2, Swift.min(length, maxFullAllocBytes / layout.size), smallSortGeneralScratchLength)
     let stack = stackScratchBytes / layout.size
-    var scratch = [T](repeating: values[start], count: stack >= allocation ? stack : allocation)
+    var scratch = [Element](repeating: values[start], count: stack >= allocation ? stack : allocation)
     let eager = length <= SmallSort.stable(layout).threshold * 2
     driftSort(&values, start, length, &scratch, eager, isLess, layout)
 }
 
 /// `drift::sort`: when `eager`, only small sorts and merges.
-func driftSort<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [T], _ eager: Swift.Bool,
-    _ isLess: IsLess<T>, _ layout: SortLayout
+func driftSort<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [Element], _ eager: Swift.Bool,
+    _ isLess: IsLess<Element>, _ layout: SortLayout
 ) {
     if length < 2 { return }
     let scale = mergeTreeScaleFactor(length)
@@ -91,9 +91,9 @@ func sqrtApprox(_ length: Swift.Int) -> Swift.Int {
 }
 
 /// `logical_merge`: two runs merge lazily unless one is sorted or they outgrow the scratch.
-func logicalMerge<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [T], _ left: Run,
-    _ right: Run, _ isLess: IsLess<T>, _ layout: SortLayout
+func logicalMerge<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [Element], _ left: Run,
+    _ right: Run, _ isLess: IsLess<Element>, _ layout: SortLayout
 ) -> Run {
     if length <= scratch.count && !left.sorted && !right.sorted {
         return Run(length: length, sorted: false)
@@ -107,9 +107,9 @@ func logicalMerge<T>(
 }
 
 /// `create_run`: a run already there that is long enough, or one made or left to make.
-func createRun<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [T],
-    _ minGoodRunLength: Swift.Int, _ eager: Swift.Bool, _ isLess: IsLess<T>, _ layout: SortLayout
+func createRun<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [Element],
+    _ minGoodRunLength: Swift.Int, _ eager: Swift.Bool, _ isLess: IsLess<Element>, _ layout: SortLayout
 ) -> Run {
     if length >= minGoodRunLength {
         let (runLength, descending) = findExistingRun(values, start, length, isLess)
@@ -126,17 +126,17 @@ func createRun<T>(
     return Run(length: Swift.min(minGoodRunLength, length), sorted: false)
 }
 
-func stableQuicksort<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [T], _ isLess: IsLess<T>,
+func stableQuicksort<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [Element], _ isLess: IsLess<Element>,
     _ layout: SortLayout
 ) {
     stableQuicksort(&values, start, length, &scratch, 2 * lengthLog2(length), nil, isLess, layout)
 }
 
 /// `stable::quicksort::quicksort`: past `limit` bad pivots, an eager driftsort.
-func stableQuicksort<T>(
-    _ values: inout [T], _ initialStart: Swift.Int, _ initialLength: Swift.Int, _ scratch: inout [T],
-    _ initialLimit: Swift.Int, _ initialAncestor: T?, _ isLess: IsLess<T>, _ layout: SortLayout
+func stableQuicksort<Element>(
+    _ values: inout [Element], _ initialStart: Swift.Int, _ initialLength: Swift.Int, _ scratch: inout [Element],
+    _ initialLimit: Swift.Int, _ initialAncestor: Element?, _ isLess: IsLess<Element>, _ layout: SortLayout
 ) {
     var start = initialStart
     var length = initialLength
@@ -159,7 +159,7 @@ func stableQuicksort<T>(
         limit -= 1
         let pivotPosition = choosePivot(values, start, length, isLess)
         // A copy of the pivot for the partition to its right is sound only for a `Freeze` type.
-        let pivot: T? = layout.freeze ? values[start + pivotPosition] : nil
+        let pivot: Element? = layout.freeze ? values[start + pivotPosition] : nil
         var equalPartition = false
         if let ancestor = leftAncestor { equalPartition = !(isLess(ancestor, values[start + pivotPosition])) }
         var leftLength = 0
@@ -170,7 +170,7 @@ func stableQuicksort<T>(
         if equalPartition {
             let middle = stablePartition(
                 &values, start, length, &scratch, pivotPosition, true,
-                { (left: T, right: T) in !(isLess(right, left)) })
+                { (left: Element, right: Element) in !(isLess(right, left)) })
             start += middle
             length -= middle
             leftAncestor = nil
@@ -183,9 +183,9 @@ func stableQuicksort<T>(
 
 /// `stable_partition`: the elements less than the pivot, in order, then the rest, in order. It
 /// writes into the scratch and leaves the slice untouched until every comparison is made.
-func stablePartition<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [T],
-    _ pivotPosition: Swift.Int, _ pivotGoesLeft: Swift.Bool, _ isLess: IsLess<T>
+func stablePartition<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [Element],
+    _ pivotPosition: Swift.Int, _ pivotGoesLeft: Swift.Bool, _ isLess: IsLess<Element>
 ) -> Swift.Int {
     precondition(scratch.count >= length && pivotPosition < length, "a stable partition without its scratch")
     let pivot = values[start + pivotPosition]
@@ -215,9 +215,9 @@ func stablePartition<T>(
 
 /// `merge`: merges the sorted `start..<start + middle` and the rest, the shorter one copied into
 /// the scratch. However it ends, what of that copy is left fills the gap it leaves.
-func merge<T>(
-    _ values: inout [T], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [T], _ middle: Swift.Int,
-    _ isLess: IsLess<T>
+func merge<Element>(
+    _ values: inout [Element], _ start: Swift.Int, _ length: Swift.Int, _ scratch: inout [Element], _ middle: Swift.Int,
+    _ isLess: IsLess<Element>
 ) {
     if middle == 0 || middle >= length || scratch.count < Swift.min(middle, length - middle) { return }
     let leftShorter = middle <= length - middle

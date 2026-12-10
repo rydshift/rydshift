@@ -102,51 +102,51 @@ private struct Gathered {
 
 private enum GatheredExtend: ExtendWitness {
     typealias Value = Gathered
-    typealias A = UInt8
+    typealias Item = UInt8
 
-    static func extend<I, Witness0: IntoIteratorWitness>(
-        _ value: MutRef<Gathered>, _ iterable: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) where Witness0.Value == I, Witness0.Item == UInt8 {
+    static func extend<Iterable, Witness0: IntoIteratorWitness>(
+        _ value: MutRef<Gathered>, _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) where Witness0.Value == Iterable, Witness0.Item == UInt8 {
         var iterator = try witness0.intoIter(iterable)
-        let place = MutRef(get: { iterator }, set: { iterator = $0 })
+        let place = MutRef(get: { iterator }, set: { value in iterator = value })
         while let item = try Witness0.IntoIterBound0.next(place) { value.value.items.append(item) }
     }
 }
 
 private enum GatheredFrom: FromIteratorWitness {
     typealias Value = Gathered
-    typealias A = UInt8
+    typealias Item = UInt8
 
-    static func fromIter<I, Witness0: IntoIteratorWitness>(
-        _ iterable: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) -> Gathered where Witness0.Value == I, Witness0.Item == UInt8 {
+    static func fromIter<Iterable, Witness0: IntoIteratorWitness>(
+        _ iterable: Iterable, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) -> Gathered where Witness0.Value == Iterable, Witness0.Item == UInt8 {
         var gathered = Gathered(items: [])
-        try GatheredExtend.extend(MutRef(get: { gathered }, set: { gathered = $0 }), iterable, witness0, at: location)
+        try GatheredExtend.extend(MutRef(get: { gathered }, set: { value in gathered = value }), iterable, witness0, at: location)
         return gathered
     }
 }
 
 private enum GatheredSum: SumWitness {
     typealias Value = Gathered
-    typealias A = UInt8
+    typealias Item = UInt8
 
-    static func sum<I, Witness0: IteratorWitness>(
-        _ iterator: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) -> Gathered where Witness0.Value == I, Witness0.Item == UInt8 {
+    static func sum<Iterator, Witness0: IteratorWitness>(
+        _ iterator: Iterator, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) -> Gathered where Witness0.Value == Iterator, Witness0.Item == UInt8 {
         Gathered(items: [UInt8(try Witness0.count(iterator))])
     }
 }
 
 private enum GatheredProduct: ProductWitness {
     typealias Value = Gathered
-    typealias A = UInt8
+    typealias Item = UInt8
 
-    static func product<I, Witness0: IteratorWitness>(
-        _ iterator: I, _ witness0: Witness0.Type, at location: Location
-    ) throws(Panic) -> Gathered where Witness0.Value == I, Witness0.Item == UInt8 {
+    static func product<Iterator, Witness0: IteratorWitness>(
+        _ iterator: Iterator, _ witness0: Witness0.Type, at location: Location
+    ) throws(Panic) -> Gathered where Witness0.Value == Iterator, Witness0.Item == UInt8 {
         var held = iterator
-        let first = try Witness0.next(MutRef(get: { held }, set: { held = $0 }))
-        return Gathered(items: first.map { [$0] } ?? [])
+        let first = try Witness0.next(MutRef(get: { held }, set: { value in held = value }))
+        return Gathered(items: first.map { value in [value] } ?? [])
     }
 }
 
@@ -184,25 +184,25 @@ private enum ErasedIterable: ErasedIntoIterator {
 
 private enum ErasedGatheredExtend: ErasedExtend {
     typealias Value = Any
-    typealias A = UInt8
+    typealias Item = UInt8
     static var erased: any ExtendWitness.Type { GatheredExtend.self }
 }
 
 private enum ErasedGatheredFrom: ErasedFromIterator {
     typealias Value = Any
-    typealias A = UInt8
+    typealias Item = UInt8
     static var erased: any FromIteratorWitness.Type { GatheredFrom.self }
 }
 
 private enum ErasedGatheredSum: ErasedSum {
     typealias Value = Any
-    typealias A = UInt8
+    typealias Item = UInt8
     static var erased: any SumWitness.Type { GatheredSum.self }
 }
 
 private enum ErasedGatheredProduct: ErasedProduct {
     typealias Value = Any
-    typealias A = UInt8
+    typealias Item = UInt8
     static var erased: any ProductWitness.Type { GatheredProduct.self }
 }
 
@@ -221,25 +221,25 @@ private enum OpenCountdownBack: ErasedDoubleEndedIterator {
 
 private enum OpenGatheredExtend: ErasedExtend {
     typealias Value = Any
-    typealias A = Any
+    typealias Item = Any
     static var erased: any ExtendWitness.Type { GatheredExtend.self }
 }
 
 private enum OpenGatheredFrom: ErasedFromIterator {
     typealias Value = Any
-    typealias A = Any
+    typealias Item = Any
     static var erased: any FromIteratorWitness.Type { GatheredFrom.self }
 }
 
 private enum OpenGatheredSum: ErasedSum {
     typealias Value = Any
-    typealias A = Any
+    typealias Item = Any
     static var erased: any SumWitness.Type { GatheredSum.self }
 }
 
 private enum OpenGatheredProduct: ErasedProduct {
     typealias Value = Any
-    typealias A = Any
+    typealias Item = Any
     static var erased: any ProductWitness.Type { GatheredProduct.self }
 }
 
@@ -249,7 +249,7 @@ private typealias OpenIterable = RecastIntoIteratorItems<CountdownIterable, Any>
 /// A place of a value held as `Any`.
 private func place(_ items: [UInt8]) -> (MutRef<Any>, () -> [UInt8]) {
     var held: Any = Countdown(items: items)
-    return (MutRef(get: { held }, set: { held = $0 }), { (held as! Countdown).items })
+    return (MutRef(get: { held }, set: { value in held = value }), { (castOrAbort(held, Countdown.self, "Countdown")).items })
 }
 
 @Suite(.serialized) struct ErasedIterators {
@@ -313,7 +313,7 @@ private func place(_ items: [UInt8]) -> (MutRef<Any>, () -> [UInt8]) {
     @Test func aRecastWitnessReadsTheImplsIteratorAsTheErasedOne() throws {
         typealias Back = RecastDoubleEnded<ErasedCountdownBack, CountdownIterator>
         var held = Countdown(items: [1, 2, 3])
-        let iterator = MutRef(get: { held }, set: { held = $0 })
+        let iterator = MutRef(get: { held }, set: { value in held = value })
         #expect(try Back.nextBack(iterator) == 3)
         #expect(held.items == [1, 2])
         #expect(try RecastExactSize<ErasedCountdownExact, CountdownIterator>.len(held) == 2)
@@ -329,7 +329,7 @@ private func place(_ items: [UInt8]) -> (MutRef<Any>, () -> [UInt8]) {
     @Test func anErasedIterableMakesAnIteratorHeldAsAny() throws {
         let made = try ErasedIterable.intoIter([4, 5] as [UInt8])
         var held: Any = made
-        let iterator = MutRef(get: { held }, set: { held = $0 })
+        let iterator = MutRef(get: { held }, set: { value in held = value })
         #expect(try ErasedIterable.IntoIterBound0.next(iterator) == 4)
         try ErasedIterable._dropIntoIter(held)
         #expect(ErasedRecord.entries == ["drop made [5]"])
@@ -338,14 +338,14 @@ private func place(_ items: [UInt8]) -> (MutRef<Any>, () -> [UInt8]) {
     @Test func erasedGatheringsAreMadeAndExtendedByTheImpls() throws {
         let made = try ErasedGatheredFrom.fromIter([1, 2] as [UInt8], CountdownIterable.self, at: gatheringCall)
         var held: Any = made
-        let place = MutRef(get: { held }, set: { held = $0 })
+        let place = MutRef(get: { held }, set: { value in held = value })
         try ErasedGatheredExtend.extend(place, [3] as [UInt8], CountdownIterable.self, at: gatheringCall)
         try ErasedGatheredExtend.extendOne(place, 4, nil, at: gatheringCall)
-        #expect((held as! Gathered).items == [1, 2, 3, 4])
+        #expect((castOrAbort(held, Gathered.self, "Gathered")).items == [1, 2, 3, 4])
         let summed = try ErasedGatheredSum.sum(Countdown(items: [7, 8]), CountdownIterator.self, at: gatheringCall)
-        #expect((summed as! Gathered).items == [2])
+        #expect((castOrAbort(summed, Gathered.self, "Gathered")).items == [2])
         let multiplied = try ErasedGatheredProduct.product(Countdown(items: [7, 8]), CountdownIterator.self, at: gatheringCall)
-        #expect((multiplied as! Gathered).items == [7])
+        #expect((castOrAbort(multiplied, Gathered.self, "Gathered")).items == [7])
     }
 
     @Test(.stdLocations) func anErasedIteratorOfOpenItemsReadsTheImplsAsAny() throws {
@@ -362,7 +362,7 @@ private func place(_ items: [UInt8]) -> (MutRef<Any>, () -> [UInt8]) {
         #expect(largest as? UInt8 == 9)
         let folded = try OpenCountdown.fold(
             Countdown(items: [5, 6]), [UInt8](),
-            RydshiftMirror.Owning({ (folded: [UInt8], item: Any) throws(Panic) in folded + [item as! UInt8] }, drop: nil))
+            RydshiftMirror.Owning({ (folded: [UInt8], item: Any) throws(Panic) in folded + [castOrAbort(item, UInt8.self, "UInt8")] }, drop: nil))
         #expect(folded == [5, 6])
         // The provided `fold` takes the iterator by value and drops what it leaves of it.
         #expect(ErasedRecord.entries == ["own count", "own max", "drop []"])
@@ -374,7 +374,7 @@ private func place(_ items: [UInt8]) -> (MutRef<Any>, () -> [UInt8]) {
         #expect(try OpenCountdownBack.Bound0.next(iterator) as? UInt8 == 3)
         #expect(items() == [1])
         let flow = try OpenCountdownBack.tryRfold(iterator, UInt8(10)) {
-            (total: UInt8, item: Any) throws(Panic) -> Flow<UInt8, Void> in .proceed(total + (item as! UInt8))
+            (total: UInt8, item: Any) throws(Panic) -> Flow<UInt8, Void> in .proceed(total + (castOrAbort(item, UInt8.self, "UInt8")))
         }
         #expect(flow.proceeded == 11)
         let mapped = Flow<UInt8, Void>.proceed(2).mapProceed { (value: UInt8) in Swift.Int(value) * 3 }
@@ -384,15 +384,15 @@ private func place(_ items: [UInt8]) -> (MutRef<Any>, () -> [UInt8]) {
     @Test func gatheringsOfOpenItemsTakeInTheImplsItems() throws {
         let made = try OpenGatheredFrom.fromIter([1, 2] as [UInt8], OpenIterable.self, at: gatheringCall)
         var held: Any = made
-        let place = MutRef(get: { held }, set: { held = $0 })
+        let place = MutRef(get: { held }, set: { value in held = value })
         try OpenGatheredExtend.extend(place, [3] as [UInt8], OpenIterable.self, at: gatheringCall)
         try OpenGatheredExtend.extendOne(place, UInt8(4), nil, at: gatheringCall)
-        #expect((held as! Gathered).items == [1, 2, 3, 4])
+        #expect((castOrAbort(held, Gathered.self, "Gathered")).items == [1, 2, 3, 4])
         let summed = try OpenGatheredSum.sum(Countdown(items: [7, 8]), RecastItems<CountdownIterator, Any>.self, at: gatheringCall)
-        #expect((summed as! Gathered).items == [2])
+        #expect((castOrAbort(summed, Gathered.self, "Gathered")).items == [2])
         let multiplied = try OpenGatheredProduct.product(
             Countdown(items: [7, 8]), RecastItems<CountdownIterator, Any>.self, at: gatheringCall)
-        #expect((multiplied as! Gathered).items == [7])
+        #expect((castOrAbort(multiplied, Gathered.self, "Gathered")).items == [7])
     }
 
     @Test func handedWitnessesReadTheirValuesAtAnotherType() throws {
@@ -403,7 +403,7 @@ private func place(_ items: [UInt8]) -> (MutRef<Any>, () -> [UInt8]) {
         let made = try HandedIntoIterator<CountdownIterable, Any>.intoIter([4, 5] as [UInt8] as Any)
         #expect(made.items == [4, 5])
         var held = Countdown(items: [7, 8])
-        let iterator = MutRef(get: { held }, set: { held = $0 })
+        let iterator = MutRef(get: { held }, set: { value in held = value })
         typealias Back = RecastDoubleEndedItems<CountdownBack, RecastItems<CountdownIterator, Any>>
         #expect(try Back.nextBack(iterator) as? UInt8 == 8)
         #expect(try Back.Bound0.next(iterator) as? UInt8 == 7)
