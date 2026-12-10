@@ -37,10 +37,14 @@ final class SdkCache {
             throw Failure("swiftc did not give its resource path")
         }
         let host = URL(fileURLWithPath: resource).appending(path: "host")
+        #if canImport(Darwin)
+            let server = "libSwiftInProcPluginServer.dylib"
+        #else
+            let server = "libSwiftInProcPluginServer.so"
+        #endif
         let arguments = [
             "-plugin-path", host.appending(path: "plugins").path,
-            "-in-process-plugin-server-path",
-            host.appending(path: "libSwiftInProcPluginServer.dylib").path,
+            "-in-process-plugin-server-path", host.appending(path: server).path,
         ]
         pluginArguments = arguments
         return arguments
