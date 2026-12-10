@@ -245,7 +245,11 @@ its variants apart is set aside with it (`representations`), and so is such code
 links it, which reaches only the fields Rust lets it: the program's one island compiles each
 crate's set-aside code beside the crates it links, and a handle is an address any of them reads.
 A type that holds a raw pointer stays in the island once set-aside code reaches its
-representation, since what the pointer points at is in the island's memory (`keep_pointing`).
+representation, since what the pointer points at is in the island's memory (`keep_pointing`). A
+reference to a struct or enum of the crate whose address the crate's code may read, by making a
+raw pointer of one or writing one by `{:p}` (`Scanned::addressed`), crosses by no copy, since a
+copy is at another address than the value Rust refers to: the type keeps its values in the island,
+and a pointer to one is the island's address of it (`Why::Addressed`).
 What reaches them and cannot be set aside or be an island function, such as a generic function
 taken as a value, is refused there, and code of a module that reaches them where it is resolved
 (`reject_linked_fields`). A value the island keeps that is found inside a value lent behind a shared reference, as syn's

@@ -65,6 +65,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 {
                     return Ok(Given::ShownElements);
                 }
+                self.addressed(ty, *borrowed)?;
                 // The program reads what the reference refers to and holds none of it: a shared
                 // allocation in it is shown, which the island holds still.
                 match borrowed.kind() {

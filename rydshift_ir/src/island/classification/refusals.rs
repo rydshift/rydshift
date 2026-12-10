@@ -340,6 +340,9 @@ pub enum Why {
     /// It borrows for as long as the program runs, and what an export lends lives for the
     /// call.
     Static,
+    /// It is a reference to a value whose address the crate may read, which a copy that
+    /// crosses in its place does not have.
+    Addressed,
     /// A value of it stays in an island, and may borrow what the export holds for the call
     /// alone.
     BorrowsLent,
@@ -386,6 +389,9 @@ impl fmt::Display for Why {
                 "stays in the island and may change through a shared reference, which the copy lent in its place would not",
             ),
             Why::Static => formatter.write_str("borrows for as long as the program runs"),
+            Why::Addressed => formatter.write_str(
+                "refers to a value whose address the crate reads, which a copy would not have",
+            ),
             Why::BorrowsLent => formatter.write_str(
                 "stays in the island, and may borrow a parameter the island holds for the call alone",
             ),

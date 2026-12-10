@@ -63,6 +63,7 @@ pub fn scan_crate(
         named: BTreeMap::new(),
         touched: BTreeMap::new(),
         mentioned: BTreeMap::new(),
+        addressed: BTreeSet::new(),
         bound: FxHashMap::default(),
         bound_trait: FxHashMap::default(),
         built: BTreeMap::new(),
@@ -161,6 +162,12 @@ pub fn scan_crate(
         {
             found.mentioned.entry(symbol).or_default().insert(by);
         }
+        found.addressed.extend(
+            scanned
+                .addressed
+                .into_iter()
+                .filter_map(|adt| resolver.symbol_of(adt)),
+        );
     }
     let enclosing: BTreeMap<SymbolId, SymbolId> = resolver
         .symbol_ids
@@ -246,6 +253,7 @@ pub fn scan_crate(
             named: found.named,
             touched: found.touched,
             mentioned: found.mentioned,
+            addressed: found.addressed,
             bound: found.bound,
             bound_trait: found.bound_trait,
             built: found.built,

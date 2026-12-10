@@ -241,6 +241,8 @@ pub(super) struct Crosser<'r, 'tcx> {
     shared: &'r BTreeSet<PathBuf>,
     /// The types whose values stay in an island, and are held by handles.
     handles: &'r BTreeMap<SymbolId, Result<HandleType, Why>>,
+    /// The crate's structs and enums the address of a value of may be read.
+    addressed: &'r BTreeSet<SymbolId>,
     /// What of the build's islands decides what crosses to them, where it has them.
     crossing: Option<IslandCrossing>,
     pub(super) records: BTreeMap<RecordKey, Record>,
@@ -277,12 +279,14 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         resolver: &'r Resolver<'tcx>,
         shared: &'r BTreeSet<PathBuf>,
         handles: &'r BTreeMap<SymbolId, Result<HandleType, Why>>,
+        addressed: &'r BTreeSet<SymbolId>,
         crossing: Option<IslandCrossing>,
     ) -> Self {
         Crosser {
             resolver,
             shared,
             handles,
+            addressed,
             crossing,
             records: BTreeMap::new(),
             walking: Vec::new(),
@@ -293,6 +297,21 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             behind: Behind::Owned,
             sharing: Sharing::Held,
             finding: None,
+        }
+    }
+
+    /// Refuses a reference of type `ty` to `borrowed` where the crate may read the address of a
+    /// value of it: a copy crossing in its place is at another address than the value Rust
+    /// refers to, so a type a handle could hold keeps its values in the island.
+    fn addressed(&self, ty: Ty<'tcx>, borrowed: Ty<'tcx>) -> Result<(), Refused> {
+        let TyKind::Adt(adt, _) = borrowed.kind() else {
+            return Ok(());
+        };
+        match self.resolver.symbol_of(adt.did()) {
+            Some(symbol) if self.addressed.contains(&symbol) => {
+                Err(Refused::of(ty, Some(Why::Addressed)).seeding(self.holdable(*adt)))
+            }
+            Some(_) | None => Ok(()),
         }
     }
 

@@ -27,6 +27,8 @@ pub(super) struct Found<'r, 'tcx> {
     pub(super) touched: BTreeMap<SymbolId, BTreeMap<Owner, Span>>,
     /// For each struct, enum and union of the crate, what has a value of it.
     pub(super) mentioned: BTreeMap<SymbolId, BTreeSet<Owner>>,
+    /// The structs and enums of the crate the address of a value of may be read.
+    pub(super) addressed: BTreeSet<SymbolId>,
     /// For each trait and type, what reaches the type's impl of it through the trait; and for
     /// each trait, what reaches any impl of it so.
     pub(super) bound: FxHashMap<(DefId, SimplifiedType), BTreeSet<Owner>>,

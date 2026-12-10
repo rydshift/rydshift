@@ -7,9 +7,11 @@
 //! reads or builds such a type's fields runs in the island too, and two values may share what
 //! they hold. A method of an impl a macro writes, whose header no source names, is an island
 //! function that names the impl by the types rustc gives it. A kept type's derived `Eq`, compared
-//! directly and from generic code.
+//! directly and from generic code. A pointer to a value the island keeps is compared, ordered,
+//! erased and hashed by the island's address of it.
 
 use std::cell::RefCell;
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::ops::AddAssign;
 use std::rc::Rc;
 
@@ -99,6 +101,13 @@ pub fn label(second: bool) -> &'static Label {
     if second { &LABELS[1] } else { &LABELS[0] }
 }
 
+/// What a hasher makes of a pointer, which Rust hashes by its address.
+fn hashed(pointer: *const Label) -> u64 {
+    let mut hasher = DefaultHasher::new();
+    pointer.hash(&mut hasher);
+    hasher.finish()
+}
+
 pub fn name(label: &Label) -> &'static str {
     label.name
 }
@@ -183,6 +192,18 @@ pub fn main() {
         name(two),
         rank(two),
         std::ptr::eq(one, label(false))
+    );
+    let (kept, again, later) = (
+        one as *const Label,
+        label(false) as *const Label,
+        two as *const Label,
+    );
+    println!(
+        "{} {} {} {}",
+        kept == again,
+        kept < later,
+        kept.cast::<()>() == again.cast::<()>(),
+        hashed(kept) == hashed(again)
     );
     let (doubled, tripled) = (Doubled(4), Tripled(5));
     println!(

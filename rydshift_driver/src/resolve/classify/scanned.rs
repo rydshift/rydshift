@@ -32,6 +32,7 @@ pub(super) struct FoundData {
     pub(super) named: BTreeMap<SymbolId, BTreeSet<Owner>>,
     pub(super) touched: BTreeMap<SymbolId, BTreeMap<Owner, Span>>,
     pub(super) mentioned: BTreeMap<SymbolId, BTreeSet<Owner>>,
+    pub(super) addressed: BTreeSet<SymbolId>,
     pub(super) bound: FxHashMap<(DefId, SimplifiedType), BTreeSet<Owner>>,
     pub(super) bound_trait: FxHashMap<DefId, BTreeSet<Owner>>,
     pub(super) built: BTreeMap<SymbolId, Vec<(Owner, Built)>>,
@@ -129,6 +130,7 @@ impl ScannedCrate {
             named: self.found.named.clone(),
             touched: self.found.touched.clone(),
             mentioned: self.found.mentioned.clone(),
+            addressed: self.found.addressed.clone(),
             bound: self.found.bound.clone(),
             bound_trait: self.found.bound_trait.clone(),
             built: self.found.built.clone(),
@@ -159,7 +161,13 @@ impl ScannedCrate {
             seeded.extend(holding);
         }
         let handles = handle_types(resolver, &needy, &island.shared);
-        let mut crosser = Crosser::new(resolver, &island.shared, &handles, Some(island.crossing));
+        let mut crosser = Crosser::new(
+            resolver,
+            &island.shared,
+            &handles,
+            &self.found.addressed,
+            Some(island.crossing),
+        );
         let constructors = constructors(resolver, &mut crosser, &mut found);
         // What reaches the representation of a type whose values may stay in an island, and what
         // has a value of one.

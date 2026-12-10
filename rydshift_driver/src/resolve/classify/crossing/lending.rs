@@ -110,6 +110,9 @@ impl<'tcx> Crosser<'_, 'tcx> {
             };
             return Ok(Lend::Elements(borrowed));
         }
+        if access != Access::Moved {
+            self.addressed(ty, held)?;
+        }
         // Text that lives for the rest of the run is read into text the island keeps as long.
         if let TyKind::Ref(region, borrowed, mutability) = ty.kind()
             && !mutability.is_mut()

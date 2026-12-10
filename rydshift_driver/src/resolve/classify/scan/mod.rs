@@ -7,14 +7,11 @@ use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
 use rustc_middle::thir::{AdtExprBase, Expr, ExprKind, Pat, PatKind, Thir};
 use rustc_middle::ty::adjustment::PointerCoercion;
-use rustc_middle::ty::fast_reject::{SimplifiedType, TreatParams, simplify_type};
-use rustc_middle::ty::{
-    EarlyBinder, GenericArgsRef, Instance, InstanceKind, TraitRef, Ty, TyCtxt, TyKind, TypingEnv,
-};
+use rustc_middle::ty::fast_reject::SimplifiedType;
+use rustc_middle::ty::{TraitRef, Ty, TyCtxt, TyKind, TypingEnv};
 use rustc_span::Span;
 use rydshift_ir::need::Need;
 
-use super::implied::implied;
 pub(super) use super::type_needs::type_needs;
 pub(in crate::resolve) use super::type_needs::{has_needs, static_mut_place};
 use super::type_needs::{pointer_cast_need, pointer_function_need};
@@ -22,6 +19,8 @@ use crate::resolve::Resolver;
 use crate::resolve::host::has_host_attribute;
 use crate::resolve::paths::std_key;
 use crate::resolve::selection::revealed;
+
+mod bounds;
 
 /// The standard functions that read which variant a value is, which is its representation.
 const VARIANT_FUNCTIONS: [&str; 3] = [
@@ -62,6 +61,9 @@ pub(super) struct Scanned {
     pub touched: Vec<(DefId, Span)>,
     /// The structs, enums and unions in the type of anything in the body.
     pub mentioned: Vec<DefId>,
+    /// The structs and enums a raw pointer to a value of is made, or a reference to one is
+    /// written by `{:p}`: code that may read the address of such a value.
+    pub addressed: Vec<DefId>,
     /// The host bindings, of any crate, that the body calls or names, each with where it first
     /// does: operations on a platform an island does not have.
     pub platform: Vec<(DefId, Span)>,
@@ -101,6 +103,15 @@ impl<'tcx> BodyScan<'_, 'tcx> {
             && let TyKind::Adt(adt, _) = ty.kind()
         {
             self.touch(adt.did(), span);
+        }
+    }
+
+    /// Notes that the address of a value of `pointee` may be read.
+    fn address(&mut self, pointee: Ty<'tcx>) {
+        if self.need_island_details
+            && let TyKind::Adt(adt, _) = pointee.kind()
+        {
+            self.scanned.addressed.push(adt.did());
         }
     }
 
@@ -144,107 +155,6 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         }
     }
 
-    /// The function that naming the function `ty` is the type of reaches, at the arguments it
-    /// is reached at: the function itself, or the method of the impl a trait's method selects
-    /// where the body's types select one.
-    fn callee(&self, ty: Ty<'tcx>) -> Option<(DefId, GenericArgsRef<'tcx>)> {
-        let TyKind::FnDef(function, arguments) = ty.kind() else {
-            return None;
-        };
-        Some(self.selected(*function, revealed(self.tcx, arguments.skip_binder())))
-    }
-
-    /// The function a call of `function` at `arguments` reaches: itself, or the method of the
-    /// impl a trait's method selects where the arguments select one.
-    fn selected(
-        &self,
-        function: DefId,
-        arguments: GenericArgsRef<'tcx>,
-    ) -> (DefId, GenericArgsRef<'tcx>) {
-        if self.tcx.trait_of_assoc(function).is_none() {
-            return (function, arguments);
-        }
-        // An error resolving it is one rustc has reported, and the trait's method stands.
-        let selected = Instance::try_resolve(self.tcx, self.typing_env, function, arguments)
-            .ok()
-            .flatten();
-        match selected {
-            Some(Instance {
-                def: InstanceKind::Item(target),
-                args,
-            }) => (target, args),
-            Some(_) | None => (function, arguments),
-        }
-    }
-
-    fn bounds(&mut self, function: DefId, arguments: GenericArgsRef<'tcx>) {
-        if !self.need_bounds {
-            return;
-        }
-        let tcx = self.tcx;
-        for clause in tcx.param_env(function).caller_bounds() {
-            let Some(bound) = EarlyBinder::bind(tcx, clause)
-                .instantiate(tcx, arguments)
-                .skip_normalization()
-                .as_trait_clause()
-            else {
-                continue;
-            };
-            self.bound(tcx.instantiate_bound_regions_with_erased(bound).trait_ref);
-        }
-    }
-
-    fn bound(&mut self, bound: TraitRef<'tcx>) {
-        if !self.need_bounds || !self.seen_bounds.insert(bound) {
-            return;
-        }
-        for required in implied(self.resolver, self.typing_env, bound) {
-            if let Some(simplified) = simplify_type(
-                self.tcx,
-                required.self_ty(),
-                TreatParams::InstantiateWithInfer,
-            ) && self.seen_bound_keys.insert((required.def_id, simplified))
-            {
-                self.scanned.bounds.push((required.def_id, simplified));
-            }
-        }
-    }
-
-    /// Records the traits of the trait object that `source` is made into as `target`, and the
-    /// traits those require: the impls of each for the type behind `source` are reached through
-    /// the object's vtable.
-    fn made_object(&mut self, source: Ty<'tcx>, target: Ty<'tcx>) {
-        let (mut source, mut target) = (source, target);
-        loop {
-            match (source.kind(), target.kind()) {
-                (TyKind::Ref(_, behind, _), TyKind::Ref(_, object, _))
-                | (TyKind::RawPtr(behind, _), TyKind::RawPtr(object, _)) => {
-                    (source, target) = (*behind, *object);
-                }
-                (TyKind::Adt(held, behind), TyKind::Adt(holder, object))
-                    if held.did() == holder.did() =>
-                {
-                    let (Some(behind), Some(object)) =
-                        (behind.types().next(), object.types().next())
-                    else {
-                        return;
-                    };
-                    (source, target) = (behind, object);
-                }
-                (TyKind::Dynamic(..), _) => return,
-                (_, TyKind::Dynamic(traits, ..)) => {
-                    let Some(principal) = traits.principal() else {
-                        return;
-                    };
-                    let principal = principal.with_self_ty(self.tcx, source);
-                    self.bound(self.tcx.instantiate_bound_regions_with_erased(principal));
-                    return;
-                }
-                _ => return,
-            }
-        }
-    }
-
     /// For `main`, the method of the impl of `Termination` for what it returns, which what
     /// runs the program calls with what it gives back, and what that impl requires.
     fn terminated(&mut self, owner: LocalDefId) {
@@ -272,6 +182,23 @@ impl<'tcx> BodyScan<'_, 'tcx> {
             self.scanned.named.push(callee);
         } else {
             self.scanned.linked.push(callee);
+        }
+    }
+
+    /// What a reference `{:p}` writes the address of points at, where `ty` is the type of the
+    /// function that shows it.
+    fn shown_pointee(&self, ty: Ty<'tcx>) -> Option<Ty<'tcx>> {
+        let TyKind::FnDef(function, arguments) = ty.kind() else {
+            return None;
+        };
+        if function.is_local()
+            || std_key(self.tcx, *function) != "core::fmt::rt::Argument::new_pointer"
+        {
+            return None;
+        }
+        match arguments.skip_binder().types().next()?.kind() {
+            TyKind::Ref(_, pointee, _) => Some(*pointee),
+            _ => None,
         }
     }
 
@@ -393,10 +320,17 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
                 self.touch(adt.adt_def.did(), expr.span);
             }
             ExprKind::Cast { source } => {
-                if let Some(need) = pointer_cast_need(self.tcx, self.thir[*source].ty, expr.ty) {
+                let source = self.thir[*source].ty;
+                if let Some(need) = pointer_cast_need(self.tcx, source, expr.ty) {
                     self.site(need, expr.span);
                 }
+                if let (TyKind::Ref(_, pointee, _), TyKind::RawPtr(..)) =
+                    (source.kind(), expr.ty.kind())
+                {
+                    self.address(*pointee);
+                }
             }
+            ExprKind::RawBorrow { arg, .. } => self.address(self.thir[*arg].ty),
             ExprKind::PointerCoercion {
                 cast: PointerCoercion::ArrayToPointer,
                 ..
@@ -407,9 +341,13 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
             }
             ExprKind::Call { fun, .. } => {
                 let callee = &self.thir[*fun];
-                if let Some(need) = self.function_need(callee.ty) {
+                let (callee_ty, callee_span) = (callee.ty, callee.span);
+                if let Some(need) = self.function_need(callee_ty) {
                     self.site(need, expr.span);
-                    self.called.insert(callee.span);
+                    self.called.insert(callee_span);
+                }
+                if let Some(pointee) = self.shown_pointee(callee_ty) {
+                    self.address(pointee);
                 }
             }
             _ => {}
