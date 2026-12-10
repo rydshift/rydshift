@@ -15,6 +15,7 @@ mod index;
 mod island;
 mod items;
 mod layouts;
+mod nothrow;
 mod package;
 mod paths;
 mod provided;
@@ -25,20 +26,21 @@ mod types;
 mod witnesses;
 
 use std::cell::{Cell, RefCell};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 use std::path::PathBuf;
+
+use rustc_hash::{FxHashMap, FxHashSet};
 
 use decisions::SwiftProgram;
 use index::CrateIndex;
+use items::Placed;
 use items::objects::CrossedKey;
-use items::{Member, Placed};
 use rydshift_ir::backend::{
     BuiltIsland, Capabilities, Codegen, Described, Diagnostics, GeneratedCrate, Items, OutputFile,
     Package,
 };
 use rydshift_ir::decisions::Decided;
 use rydshift_ir::host::swift::isolation::MainActorItems;
-use rydshift_ir::item::Item;
 use rydshift_ir::plugin::Islands;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::translation::Panics;
@@ -71,14 +73,16 @@ impl Codegen for Swift {
 
     fn transpile_crate(
         &self,
-        mut krate: Crate,
+        krate: Crate,
         diagnostics: &dyn Diagnostics,
         items: &Items,
     ) -> Result<GeneratedCrate, String> {
         let program = SwiftProgram::of(&krate.program)?;
-        let changes = assigned::changed_locals(&mut krate);
+        let changes = assigned::changed_locals(&krate, items);
         let index = CrateIndex::of(&krate)?;
         let main_actor = MainActorItems::of(&krate)?;
+        let decisions: FxHashMap<SymbolId, &Decided> = krate.decisions.items().collect();
+        let nothrow = nothrow::infer(&krate, &index, &decisions, items);
         let context = CrateContext {
             program,
             krate: &krate,
@@ -87,6 +91,8 @@ impl Codegen for Swift {
             items,
             changes: &changes,
             main_actor: &main_actor,
+            decisions,
+            nothrow,
         };
         let reached: Vec<&Vec<String>> = krate
             .modules
@@ -138,9 +144,13 @@ pub(crate) struct CrateContext<'ir> {
     pub(crate) diagnostics: &'ir dyn Diagnostics,
     pub(crate) items: &'ir Items,
     /// How each function changes its locals.
-    pub(crate) changes: &'ir BTreeMap<SymbolId, assigned::Changes>,
+    pub(crate) changes: &'ir FxHashMap<SymbolId, assigned::Changes>,
     /// What runs on the main actor, of the crate and the crates it links.
     pub(crate) main_actor: &'ir MainActorItems,
+    /// Per-item translation decisions, indexed for O(1) lookup.
+    decisions: FxHashMap<SymbolId, &'ir Decided>,
+    /// Crate-internal functions statically inferred never to throw under `Panics::Throw`.
+    pub(crate) nothrow: FxHashSet<SymbolId>,
 }
 
 /// The code generator of one module.
@@ -287,6 +297,8 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) crossed_objects: RefCell<Vec<(CrossedKey, Vec<Declaration>)>>,
     /// How many state machines the module has named, each numbered in the module's order.
     pub(crate) machines_named: Cell<usize>,
+    /// Cached drop-glue results for concrete types and generic ADTs.
+    pub(crate) glue_cache: RefCell<drops::GlueCache>,
 }
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -335,6 +347,7 @@ impl<'ir> SwiftCodegen<'ir> {
             machines: RefCell::new(Vec::new()),
             crossed_objects: RefCell::new(Vec::new()),
             machines_named: Cell::new(0),
+            glue_cache: RefCell::new(drops::GlueCache::default()),
         }
     }
 
@@ -422,12 +435,13 @@ impl<'ir> SwiftCodegen<'ir> {
                 .chain(entry)
                 .collect(),
         };
-        let file = swift::holding_closures(file);
-        // A program that aborts on a panic links the runtime that throws none.
+        // A program that aborts on a panic links the runtime that throws none. Stripping panic
+        // throws before hoisting closures avoids lifting non-throwing closures into typed locals.
         let file = match self.context.krate.program.panics {
             Panics::Throw => file,
             Panics::Abort | Panics::ImmediateAbort => swift::aborting(file),
         };
+        let file = swift::holding_closures(file);
         let file = swift::removing_unread(file);
         Some(OutputFile {
             path: paths::module_file(self.context.krate, self.module),
@@ -435,49 +449,13 @@ impl<'ir> SwiftCodegen<'ir> {
         })
     }
 
-    /// The declarations of `item`: none where it could not be generated, which is reported.
-    fn item(&self, item: &'ir Item) -> Vec<Placed> {
-        let placed = match item {
-            Item::Function(function) => self
-                .function(function, Member::Module)
-                .map(|function| vec![Placed::Member(function)]),
-            Item::Adt(adt) => self.adt(adt).map(|adt| vec![Placed::Member(adt)]),
-            Item::Impl(implementation) => self
-                .implementation(implementation)
-                .map(|placed| self.isolated_impl(implementation, placed)),
-            // Rust expands an alias wherever it is named, so every type the crate writes is the
-            // one it stands for, and Swift names none.
-            Item::TypeAlias(_) => Some(Vec::new()),
-            // An unnamed constant is evaluated where it is compiled, and nothing can name it.
-            Item::Constant(constant)
-                if self
-                    .context
-                    .krate
-                    .symbols
-                    .get(constant.symbol)
-                    .is_some_and(|symbol| symbol.name == "_") =>
-            {
-                Some(Vec::new())
-            }
-            Item::Constant(constant) => self
-                .constant(constant)
-                .map(|constant| vec![Placed::Member(constant)]),
-            Item::Trait(trait_item) => self.trait_protocol(trait_item),
-        };
-        placed.unwrap_or_default()
-    }
-
     /// What `symbol` is translated with.
     pub(crate) fn decided(&self, symbol: SymbolId) -> &'ir Decided {
         self.context
-            .krate
             .decisions
-            .items()
-            .find(|(item, _)| *item == symbol)
-            .map_or_else(
-                || self.context.krate.decisions.crate_wide(),
-                |(_, decided)| decided,
-            )
+            .get(&symbol)
+            .copied()
+            .unwrap_or_else(|| self.context.krate.decisions.crate_wide())
     }
 
     /// Where `symbol` is declared.

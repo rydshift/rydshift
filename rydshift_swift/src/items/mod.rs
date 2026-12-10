@@ -71,6 +71,37 @@ pub(crate) enum Member<'ir> {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
+    /// The declarations of `item`: none where it could not be generated, which is reported.
+    pub(crate) fn item(&self, item: &'ir rydshift_ir::item::Item) -> Vec<Placed> {
+        let placed = match item {
+            rydshift_ir::item::Item::Function(function) => self
+                .function(function, Member::Module)
+                .map(|function| vec![Placed::Member(function)]),
+            rydshift_ir::item::Item::Adt(adt) => self.adt(adt).map(|adt| vec![Placed::Member(adt)]),
+            rydshift_ir::item::Item::Impl(implementation) => self
+                .implementation(implementation)
+                .map(|placed| self.isolated_impl(implementation, placed)),
+            // Rust expands an alias wherever it is named, so every type the crate writes is the
+            // one it stands for, and Swift names none.
+            rydshift_ir::item::Item::TypeAlias(_) => Some(Vec::new()),
+            rydshift_ir::item::Item::Constant(constant)
+                if self
+                    .context
+                    .krate
+                    .symbols
+                    .get(constant.symbol)
+                    .is_some_and(|s| s.name == "_") =>
+            {
+                Some(Vec::new())
+            }
+            rydshift_ir::item::Item::Constant(constant) => self
+                .constant(constant)
+                .map(|constant| vec![Placed::Member(constant)]),
+            rydshift_ir::item::Item::Trait(trait_item) => self.trait_protocol(trait_item),
+        };
+        placed.unwrap_or_default()
+    }
+
     /// A function, a static member of its module's namespace, of its type, or of its impl's:
     /// what its type parameters bound by a trait a closure meets are is known while it is.
     pub(crate) fn function(
@@ -349,7 +380,7 @@ impl<'ir> SwiftCodegen<'ir> {
             is_static: true,
             generics: witnesses.generics,
             params: swift_params,
-            throws: Some(panics()),
+            throws: (!self.context.nothrow.contains(&function.symbol)).then(panics),
             output,
             requirements: witnesses.requirements,
             body: Some(statements),

@@ -34,7 +34,7 @@ mod map_halves;
 mod mem;
 pub(crate) mod net;
 mod non_zero;
-mod numbers;
+pub(crate) mod numbers;
 mod once;
 mod ops;
 mod option_parts;

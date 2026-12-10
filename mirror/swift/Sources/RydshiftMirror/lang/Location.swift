@@ -1,13 +1,13 @@
 /// `core::panic::Location`: where a panic began, as Rust reports it.
 public struct Location: Sendable, Equatable {
     /// Its file: a literal of the generated code, or what an island reports of its own panic.
-    enum File: Sendable, Equatable {
+    @usableFromInline enum File: Sendable, Equatable {
         case literal(StaticString)
         case received([UInt8])
         /// Where the standard library's own code calls a closure, which the runtime does not know.
         case libraryCall
 
-        static func == (left: File, right: File) -> Swift.Bool {
+        @usableFromInline static func == (left: File, right: File) -> Swift.Bool {
             left.bytes == right.bytes
         }
 
@@ -20,11 +20,11 @@ public struct Location: Sendable, Equatable {
         }
     }
 
-    let source: File
-    let lineNumber: UInt32
-    let columnNumber: UInt32
+    @usableFromInline let source: File
+    @usableFromInline let lineNumber: UInt32
+    @usableFromInline let columnNumber: UInt32
 
-    public init(file: StaticString, line: UInt32, column: UInt32) {
+    @inlinable public init(file: StaticString, line: UInt32, column: UInt32) {
         self.source = .literal(file)
         self.lineNumber = line
         self.columnNumber = column
@@ -54,12 +54,12 @@ public struct Location: Sendable, Equatable {
         Str(bytes: fileBytes[...])
     }
 
-    public func line() -> UInt32 { known.lineNumber }
+    @inlinable public func line() -> UInt32 { known.lineNumber }
 
-    public func column() -> UInt32 { known.columnNumber }
+    @inlinable public func column() -> UInt32 { known.columnNumber }
 
     /// Itself, where it is a location the runtime knows.
-    var known: Location {
+    @inlinable var known: Location {
         if case .libraryCall = source {
             unknownLibraryCall()
         }
@@ -67,7 +67,7 @@ public struct Location: Sendable, Equatable {
     }
 }
 
-private func unknownLibraryCall() -> Never {
+@usableFromInline @inline(never) func unknownLibraryCall() -> Never {
     fatalError(
         "rydshift: a `#[track_caller]` closure the standard library called read where it was called, which the runtime does not know")
 }

@@ -11,7 +11,9 @@ use rydshift_ir::call::{CallItem, Proof, TraitMethodId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::collection::CollectionKind;
+use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::path::PathType;
+use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{LocalId, SpanId, TargetId};
 use rydshift_ir::types::Type;
@@ -19,6 +21,7 @@ use rydshift_ir::types::Type;
 use super::patterns::{Matched, tested};
 use super::{Dest, Lowering, Target};
 use crate::runtime::Runtime;
+use crate::swift::names::{Access, Locals, statement_names};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::changed_in_place;
 use crate::types::iterators::yielded;
@@ -49,6 +52,7 @@ enum Iterated<'ir> {
 struct Bounds<'ir> {
     start: &'ir Expression,
     end: &'ir Expression,
+    inclusive: bool,
 }
 
 /// Where an iterator of the crate's is, which its `next` changes.
@@ -174,7 +178,31 @@ impl<'ir> Lowering<'ir, '_> {
             (ExpressionKind::Range { start, end }, Type::Std(StdType::Range, arguments))
                 if matches!(arguments.first(), Some(Type::Int(_))) =>
             {
-                Some(Iterated::Integers(Bounds { start, end }))
+                Some(Iterated::Integers(Bounds {
+                    start,
+                    end,
+                    inclusive: false,
+                }))
+            }
+            (
+                ExpressionKind::Call { call, arguments },
+                Type::Std(StdType::RangeInclusive, type_arguments),
+            ) if !self.suspending
+                && matches!(
+                    call.item,
+                    CallItem::Std(StdItem::Range(RangeFunction::Inclusive))
+                )
+                && arguments.len() == 2
+                && matches!(type_arguments.first(), Some(Type::Int(_))) =>
+            {
+                let (Some(start), Some(end)) = (arguments.first(), arguments.get(1)) else {
+                    return None;
+                };
+                Some(Iterated::Integers(Bounds {
+                    start,
+                    end,
+                    inclusive: true,
+                }))
             }
             (_, Type::Array { .. } | Type::Std(StdType::Vec, _)) => {
                 let value = self.value(iterable, out)?;
@@ -260,8 +288,9 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// `for item in start..end`: each integer from `start` up to `end`, as the runtime's
-    /// `Integer` steps through them.
+    /// `for item in start..end` / `start..=end`: Swift's native `Range` / `ClosedRange` loop,
+    /// guarded so an empty range (`start >= end` or `start > end`) does not trap. Inside an async
+    /// body, keeps a typed `Optional` cursor so suspension points can save its Swift type.
     fn integer_loop(
         &mut self,
         label: String,
@@ -272,44 +301,90 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<()> {
         let item_type = self.ty(&item.ty, item.span)?;
         let start = self.value(bounds.start, out)?;
-        let start = self.spill(start, out);
-        let end = self.value(bounds.end, out)?;
-        let end = self.spill(end, out);
-        let next = self.fresh("next");
-        let integers = |member: &str, arguments: Vec<SwiftExpression>| {
-            SwiftExpression::TypeName(Runtime::Integer.ty(vec![item_type.clone()]))
-                .member(member)
-                .call(arguments)
-        };
-        out.push(Statement::Var {
-            name: next.clone(),
-            ty: Some(SwiftType::Named {
-                path: vec!["Swift".to_owned(), "Optional".to_owned()],
-                arguments: vec![item_type.clone()],
-            }),
-            value: Some(integers("rangeStart", vec![start, end.clone()])),
-        });
-        let (bound, mut statements) = self.param_binding(item)?;
-        // The loop reads its item to step past it, which Swift cannot do of `_`.
-        let name = if bound == "_" {
-            self.fresh("item")
+        let start = if self.suspending {
+            self.spill_typed(start, &item.ty, bounds.start.span, out)?
         } else {
-            bound
+            self.spill(start, out)
         };
-        statements.insert(
-            0,
-            assign(
-                &next,
-                integers("rangeNext", vec![SwiftExpression::Name(name.clone()), end]),
-            ),
-        );
+        let end = self.value(bounds.end, out)?;
+        let end = if self.suspending {
+            self.spill_typed(end, &item.ty, bounds.end.span, out)?
+        } else {
+            self.spill(end, out)
+        };
+        if self.suspending {
+            let next = self.fresh("next");
+            let integers = |member: &str, arguments: Vec<SwiftExpression>| {
+                SwiftExpression::TypeName(Runtime::Integer.ty(vec![item_type.clone()]))
+                    .member(member)
+                    .call(arguments)
+            };
+            out.push(Statement::Var {
+                name: next.clone(),
+                ty: Some(SwiftType::Named {
+                    path: vec!["Swift".to_owned(), "Optional".to_owned()],
+                    arguments: vec![item_type.clone()],
+                }),
+                value: Some(integers("rangeStart", vec![start, end.clone()])),
+            });
+            let (bound, mut statements) = self.param_binding(item)?;
+            // The loop reads its item to step past it, which Swift cannot do of `_`.
+            let name = if bound == "_" {
+                self.fresh("item")
+            } else {
+                bound
+            };
+            statements.insert(
+                0,
+                Statement::Assign {
+                    target: SwiftExpression::Name(next.clone()),
+                    value: integers("rangeNext", vec![SwiftExpression::Name(name.clone()), end]),
+                },
+            );
+            let _ = self.lower_into(body, &Dest::Discard, &mut statements);
+            out.push(Statement::WhileLet {
+                label: Some(label),
+                name,
+                ty: item_type,
+                value: SwiftExpression::Name(next),
+                body: statements,
+            });
+            return Some(());
+        }
+        let (bound, mut statements) = self.param_binding(item)?;
         let _ = self.lower_into(body, &Dest::Discard, &mut statements);
-        out.push(Statement::WhileLet {
-            label: Some(label),
-            name,
-            ty: item_type,
-            value: SwiftExpression::Name(next),
-            body: statements,
+        let mut used = false;
+        statement_names(&statements, Locals::Walked, &mut |found, access| {
+            if access == Access::Read && found == bound {
+                used = true;
+            }
+        });
+        let name = if used { bound } else { "_".to_owned() };
+        let (guard_op, range_op) = if bounds.inclusive {
+            ("<=", "...")
+        } else {
+            ("<", "..<")
+        };
+        let condition = SwiftExpression::Binary {
+            operator: guard_op,
+            lhs: Box::new(start.clone()),
+            rhs: Box::new(end.clone()),
+        };
+        let sequence = SwiftExpression::Binary {
+            operator: range_op,
+            lhs: Box::new(start),
+            rhs: Box::new(end),
+        };
+        out.push(Statement::If {
+            condition,
+            then: vec![Statement::ForIn {
+                label: Some(label),
+                name,
+                ty: item_type,
+                sequence,
+                body: statements,
+            }],
+            otherwise: None,
         });
         Some(())
     }
@@ -404,13 +479,6 @@ fn elements(value: SwiftExpression, ty: &Type) -> SwiftExpression {
         value.member("elements")
     } else {
         value
-    }
-}
-
-fn assign(variable: &str, value: SwiftExpression) -> Statement {
-    Statement::Assign {
-        target: SwiftExpression::Name(variable.to_owned()),
-        value,
     }
 }
 

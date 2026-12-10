@@ -15,7 +15,7 @@ use crate::runtime::thrown::panic_type;
 use crate::swift::throws::{
     Counted, expression_throws, expression_throws_counted, may_throw, throws_counted,
 };
-use crate::swift::{Catch, Expression as SwiftExpression, Statement};
+use crate::swift::{Catch, Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// Where an operand that owns a value is: the name of the optional it would be held in, until a
 /// later operand may leave early, and that optional from then on.
@@ -141,7 +141,7 @@ impl<'ir> Lowering<'ir, '_> {
             values.push(value?);
             types.push((&operand.ty, operand.span));
         }
-        self.constant_unused_holders(&owned, out)?;
+        self.constant_unused_holders(&owned, &mut values, out)?;
         Some(values)
     }
 
@@ -180,10 +180,12 @@ impl<'ir> Lowering<'ir, '_> {
         Some(())
     }
 
-    /// Makes a holder immutable where no later operand can leave or unwind through it.
+    /// Makes a holder immutable and unwraps its `Optional` where no later operand can leave or
+    /// unwind through it.
     fn constant_unused_holders(
         &mut self,
         owned: &[OwningOperand<'ir>],
+        values: &mut [SwiftExpression],
         out: &mut [Statement],
     ) -> Option<()> {
         for operand in owned.iter().filter(|operand| !operand.cleanup) {
@@ -197,11 +199,37 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 return None;
             };
+            let unwrapped = match (ty, value) {
+                (
+                    Some(SwiftType::Named { path, arguments }),
+                    Some(SwiftExpression::Call {
+                        callee,
+                        arguments: call_args,
+                    }),
+                ) if path.as_slice() == ["Swift", "Optional"]
+                    && arguments.len() == 1
+                    && call_args.len() == 1
+                    && is_optional_some(callee) =>
+                {
+                    match (arguments.first(), call_args.first()) {
+                        (Some(inner_ty), Some(inner_arg)) if inner_arg.label.is_none() => {
+                            Some((Some(inner_ty.clone()), Some(inner_arg.value.clone())))
+                        }
+                        _ => None,
+                    }
+                }
+                _ => None,
+            };
+            let (new_ty, new_value, did_unwrap) = match unwrapped {
+                Some((inner_ty, inner_value)) => (inner_ty, inner_value, true),
+                None => (ty.clone(), value.clone(), false),
+            };
             let constant = Statement::Let {
                 name: name.clone(),
-                ty: ty.clone(),
-                value: value.clone(),
+                ty: new_ty,
+                value: new_value,
             };
+            let holder_name = name.clone();
             let Some(statement) = out.get_mut(position) else {
                 self.module.error(
                     operand.span,
@@ -210,6 +238,12 @@ impl<'ir> Lowering<'ir, '_> {
                 return None;
             };
             *statement = constant;
+            if did_unwrap
+                && let Some(slot) = values.get_mut(operand.position)
+                && matches!(slot, SwiftExpression::Forced(inner) if matches!(inner.as_ref(), SwiftExpression::Name(slot_name) if *slot_name == holder_name))
+            {
+                *slot = SwiftExpression::Name(holder_name);
+            }
         }
         Some(())
     }
@@ -265,5 +299,18 @@ impl<'ir> Lowering<'ir, '_> {
             }),
         });
         Some(SwiftExpression::Name(name))
+    }
+}
+
+/// Whether `callee` is `.some` or `Swift.Optional.some`, as `operand_holder` builds it.
+fn is_optional_some(callee: &SwiftExpression) -> bool {
+    match callee {
+        SwiftExpression::Implicit(member) => member == "some",
+        SwiftExpression::Member(base, member) if member == "some" => matches!(
+            base.as_ref(),
+            SwiftExpression::TypeName(SwiftType::Named { path, arguments })
+                if path.as_slice() == ["Swift", "Optional"] && arguments.is_empty()
+        ),
+        _ => false,
     }
 }

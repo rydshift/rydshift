@@ -3,7 +3,6 @@
 use super::super::throws::may_throw;
 use super::super::{Argument, Catch, Expression, Literal, Statement, Thrown};
 use super::types::{resumption, ty};
-use super::unread::unread;
 use super::{Thrower, function, unpanicked};
 
 pub(super) fn statements(written: Vec<Statement>, thrower: Thrower) -> Vec<Statement> {
@@ -73,7 +72,7 @@ fn statement(written: Statement, thrower: Thrower) -> Statement {
         },
         Statement::Loop { label, body } => Statement::Loop {
             label,
-            body: unread(statements(body, thrower)),
+            body: statements(body, thrower),
         },
         Statement::ForIn {
             label,
@@ -86,7 +85,7 @@ fn statement(written: Statement, thrower: Thrower) -> Statement {
             name,
             ty: ty(element),
             sequence: expression(sequence),
-            body: unread(statements(body, thrower)),
+            body: statements(body, thrower),
         },
         Statement::WhileLet {
             label,
@@ -99,7 +98,7 @@ fn statement(written: Statement, thrower: Thrower) -> Statement {
             name,
             ty: ty(element),
             value: expression(value),
-            body: unread(statements(body, thrower)),
+            body: statements(body, thrower),
         },
         Statement::Break(label) => Statement::Break(label),
         Statement::Continue(label) => Statement::Continue(label),
@@ -185,7 +184,7 @@ pub(super) fn expression(written: Expression) -> Expression {
                     .collect(),
                 throws,
                 output: ty(output),
-                body: unread(statements(body, thrower)),
+                body: statements(body, thrower),
             }
         }
         Expression::Asynchronous {
@@ -198,7 +197,7 @@ pub(super) fn expression(written: Expression) -> Expression {
             Expression::Asynchronous {
                 throws,
                 output: ty(output),
-                body: unread(statements(body, thrower)),
+                body: statements(body, thrower),
             }
         }
         Expression::Member(base, name) => Expression::Member(boxed(*base), name),

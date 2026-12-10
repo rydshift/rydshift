@@ -120,7 +120,7 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// it: a move clears it, and the closure's drop drops what it still holds.
     captured: BTreeMap<LocalId, String>,
     /// Whether the body being lowered is an async one's, which suspends where it yields.
-    suspending: bool,
+    pub(crate) suspending: bool,
     /// The locals with glue a `super let` declared, each with the depth of the block it is in:
     /// the block around that one owns it from the statement it is declared in on.
     extended: Vec<(usize, (LocalId, String))>,

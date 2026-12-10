@@ -5,6 +5,7 @@ mod contents;
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 
+use rustc_hash::{FxHashMap, FxHashSet};
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::GenericParamKind;
@@ -33,30 +34,32 @@ pub(crate) enum Owner<'ir> {
 
 pub(crate) struct CrateIndex<'ir> {
     own: CrateKey,
-    modules: BTreeMap<ModuleId, &'ir Module>,
+    modules: FxHashMap<ModuleId, &'ir Module>,
     /// The Swift module of each crate the crate links, by its key.
-    crates: BTreeMap<CrateKey, String>,
+    crates: FxHashMap<CrateKey, String>,
     /// The Swift modules of other crates a path has named since the module being generated began,
     /// which its file imports.
     named: RefCell<BTreeSet<String>>,
     adts: BTreeMap<SymbolId, &'ir Adt>,
-    owners: BTreeMap<SymbolId, Owner<'ir>>,
-    functions: BTreeMap<SymbolId, &'ir Function>,
+    owners: FxHashMap<SymbolId, Owner<'ir>>,
+    functions: FxHashMap<SymbolId, &'ir Function>,
     impls: BTreeMap<SymbolId, &'ir Impl>,
+    impls_by_trait: FxHashMap<TraitId, Vec<&'ir Impl>>,
+    implemented_adts: FxHashSet<(SymbolId, TraitId)>,
     /// Each method a trait of the crate declares, by its symbol.
-    trait_methods: BTreeMap<SymbolId, &'ir TraitMethod>,
+    trait_methods: FxHashMap<SymbolId, &'ir TraitMethod>,
     traits: BTreeMap<SymbolId, &'ir Trait>,
     contents: Contents,
     /// The name of each item of a module whose name an earlier item of the same module already
     /// has: two declared in the bodies of different functions are one namespace's in Swift.
-    renamed: BTreeMap<SymbolId, String>,
+    renamed: FxHashMap<SymbolId, String>,
 }
 
 /// The names of the items of `module`, one of its crate's `modules`, that take another than their
 /// own, each the first numbered form of its name no item of the module has. An impl's namespace yields to an item named as
 /// the program wrote it, and every item to a module inside this one: Rust names a function and
 /// a module apart, and Swift declares both in the one namespace.
-fn renamed_items(krate: &Crate, modules: &[Module], module: &Module) -> BTreeMap<SymbolId, String> {
+fn renamed_items(krate: &Crate, inner: &[&str], module: &Module) -> Vec<(SymbolId, String)> {
     let (impls, written): (Vec<&Item>, Vec<&Item>) = module
         .items
         .iter()
@@ -69,20 +72,13 @@ fn renamed_items(krate: &Crate, modules: &[Module], module: &Module) -> BTreeMap
             Some((symbol, krate.symbols.get(symbol)?.name.as_str()))
         })
         .collect();
-    let inner: Vec<&str> = modules
-        .iter()
-        .filter_map(|other| match other.path.split_last() {
-            Some((last, parent)) if parent == module.path.as_slice() => Some(last.as_str()),
-            Some(_) | None => None,
-        })
-        .collect();
-    let mut taken: BTreeSet<String> = inner.iter().map(|name| (*name).to_owned()).collect();
-    let declared: BTreeSet<&str> = named
+    let mut taken: FxHashSet<String> = inner.iter().map(|name| (*name).to_owned()).collect();
+    let declared: FxHashSet<&str> = named
         .iter()
         .map(|(_, name)| *name)
         .chain(inner.iter().copied())
         .collect();
-    let mut renamed = BTreeMap::new();
+    let mut renamed = Vec::new();
     for (symbol, name) in named {
         if taken.insert(name.to_owned()) {
             continue;
@@ -92,7 +88,7 @@ fn renamed_items(krate: &Crate, modules: &[Module], module: &Module) -> BTreeMap
             .find(|candidate| !declared.contains(candidate.as_str()) && !taken.contains(candidate));
         if let Some(unused) = unused {
             taken.insert(unused.clone());
-            renamed.insert(symbol, unused);
+            renamed.push((symbol, unused));
         }
     }
     renamed
@@ -100,35 +96,12 @@ fn renamed_items(krate: &Crate, modules: &[Module], module: &Module) -> BTreeMap
 
 /// The members of const-specialized inherent impls. Swift erases a type's const arguments, so
 /// these take private unique names and each resolved Rust call names its selected impl's member.
-fn renamed_const_specialized_members(krate: &Crate) -> Result<BTreeMap<SymbolId, String>, String> {
-    let adts: BTreeMap<SymbolId, &Adt> = krate
-        .all_modules()?
-        .flat_map(|module| &module.items)
-        .filter_map(|item| match item {
-            Item::Adt(adt) => Some((adt.symbol, adt)),
-            Item::TypeAlias(_)
-            | Item::Constant(_)
-            | Item::Function(_)
-            | Item::Impl(_)
-            | Item::Trait(_) => None,
-        })
-        .collect();
-    let impls: Vec<&Impl> = krate
-        .all_modules()?
-        .flat_map(|module| &module.items)
-        .filter_map(|item| match item {
-            Item::Impl(implementation) if implementation.trait_ref.is_none() => {
-                Some(implementation)
-            }
-            Item::Adt(_)
-            | Item::TypeAlias(_)
-            | Item::Constant(_)
-            | Item::Function(_)
-            | Item::Impl(_)
-            | Item::Trait(_) => None,
-        })
-        .collect();
-    let mut occupied: BTreeSet<String> = impls
+fn renamed_const_specialized_members(
+    krate: &Crate,
+    adts: &BTreeMap<SymbolId, &Adt>,
+    inherent_impls: &[&Impl],
+) -> Vec<(SymbolId, String)> {
+    let mut occupied: FxHashSet<String> = inherent_impls
         .iter()
         .flat_map(|implementation| {
             implementation
@@ -144,8 +117,8 @@ fn renamed_const_specialized_members(krate: &Crate) -> Result<BTreeMap<SymbolId,
         })
         .filter_map(|symbol| krate.symbols.get(symbol).map(|named| named.name.clone()))
         .collect();
-    let mut renamed = BTreeMap::new();
-    for implementation in impls {
+    let mut renamed = Vec::new();
+    for implementation in inherent_impls {
         let Type::Adt(symbol, _, _) = &implementation.self_ty else {
             continue;
         };
@@ -180,66 +153,108 @@ fn renamed_const_specialized_members(krate: &Crate) -> Result<BTreeMap<SymbolId,
             while !occupied.insert(candidate.clone()) {
                 candidate.push('_');
             }
-            renamed.insert(member, candidate);
+            renamed.push((member, candidate));
         }
     }
-    Ok(renamed)
+    renamed
 }
 
 impl<'ir> CrateIndex<'ir> {
     pub(crate) fn of(krate: &'ir Crate) -> Result<Self, String> {
         let mut adts = BTreeMap::new();
-        let mut owners = BTreeMap::new();
-        let mut functions = BTreeMap::new();
+        let mut owners = FxHashMap::default();
+        let mut functions = FxHashMap::default();
         let mut impls = BTreeMap::new();
-        let mut trait_methods = BTreeMap::new();
+        let mut impls_by_trait: FxHashMap<TraitId, Vec<&'ir Impl>> = FxHashMap::default();
+        let mut implemented_adts: FxHashSet<(SymbolId, TraitId)> = FxHashSet::default();
+        let mut inherent_impls: Vec<&'ir Impl> = Vec::new();
+        let mut trait_methods = FxHashMap::default();
         let mut traits = BTreeMap::new();
-        for item in krate.all_modules()?.flat_map(|module| &module.items) {
-            match item {
-                Item::Adt(adt) => {
-                    adts.insert(adt.symbol, adt);
-                }
-                Item::Function(function) => {
-                    owners.insert(function.symbol, Owner::Module);
-                    functions.insert(function.symbol, function);
-                }
-                Item::Impl(implementation) => {
-                    impls.insert(implementation.symbol, implementation);
-                    let owner = match implementation.trait_ref {
-                        Some(_) => Owner::TraitImpl(implementation),
-                        None => Owner::Inherent(implementation),
-                    };
-                    for function in &implementation.functions {
-                        owners.insert(function.symbol, owner);
-                        functions.insert(function.symbol, function);
+        let mut modules = FxHashMap::default();
+        let crate_modules: Vec<&'ir [Module]> = std::iter::once(Ok(krate.modules.as_slice()))
+            .chain(krate.linked.iter().map(|linked| linked.items.load()))
+            .collect::<Result<Vec<_>, String>>()?;
+        for slice in &crate_modules {
+            for module in *slice {
+                modules.insert(module.id, module);
+                for item in &module.items {
+                    match item {
+                        Item::Adt(adt) => {
+                            adts.insert(adt.symbol, adt);
+                        }
+                        Item::Function(function) => {
+                            owners.insert(function.symbol, Owner::Module);
+                            functions.insert(function.symbol, function);
+                        }
+                        Item::Impl(implementation) => {
+                            impls.insert(implementation.symbol, implementation);
+                            let owner = match &implementation.trait_ref {
+                                Some(trait_ref) => {
+                                    impls_by_trait
+                                        .entry(trait_ref.trait_id)
+                                        .or_default()
+                                        .push(implementation);
+                                    if let Type::Adt(symbol, _, _) = implementation.self_ty {
+                                        implemented_adts.insert((symbol, trait_ref.trait_id));
+                                    }
+                                    Owner::TraitImpl(implementation)
+                                }
+                                None => {
+                                    inherent_impls.push(implementation);
+                                    Owner::Inherent(implementation)
+                                }
+                            };
+                            for function in &implementation.functions {
+                                owners.insert(function.symbol, owner);
+                                functions.insert(function.symbol, function);
+                            }
+                            for constant in &implementation.associated_constants {
+                                owners.insert(constant.symbol, owner);
+                            }
+                        }
+                        Item::Trait(trait_item) => {
+                            traits.insert(trait_item.symbol, trait_item);
+                            for method in &trait_item.methods {
+                                trait_methods.insert(method.symbol, method);
+                            }
+                            for default in trait_item
+                                .methods
+                                .iter()
+                                .filter_map(|method| method.default.as_ref())
+                            {
+                                owners.insert(default.symbol, Owner::Trait(trait_item));
+                                functions.insert(default.symbol, default);
+                            }
+                        }
+                        Item::TypeAlias(_) | Item::Constant(_) => {}
                     }
-                    for constant in &implementation.associated_constants {
-                        owners.insert(constant.symbol, owner);
-                    }
                 }
-                Item::Trait(trait_item) => {
-                    traits.insert(trait_item.symbol, trait_item);
-                    for method in &trait_item.methods {
-                        trait_methods.insert(method.symbol, method);
-                    }
-                    for default in trait_item
-                        .methods
-                        .iter()
-                        .filter_map(|method| method.default.as_ref())
-                    {
-                        owners.insert(default.symbol, Owner::Trait(trait_item));
-                        functions.insert(default.symbol, default);
-                    }
-                }
-                Item::TypeAlias(_) | Item::Constant(_) => {}
             }
         }
+        let mut renamed: FxHashMap<SymbolId, String> = FxHashMap::default();
+        for slice in &crate_modules {
+            let mut children: FxHashMap<&[String], Vec<&str>> = FxHashMap::default();
+            for other in *slice {
+                if let Some((last, parent)) = other.path.split_last() {
+                    children.entry(parent).or_default().push(last.as_str());
+                }
+            }
+            for module in *slice {
+                let inner = children
+                    .get(module.path.as_slice())
+                    .map(Vec::as_slice)
+                    .unwrap_or(&[]);
+                renamed.extend(renamed_items(krate, inner, module));
+            }
+        }
+        renamed.extend(renamed_const_specialized_members(
+            krate,
+            &adts,
+            &inherent_impls,
+        ));
         Ok(CrateIndex {
             own: krate.key,
-            modules: krate
-                .all_modules()?
-                .map(|module| (module.id, module))
-                .collect(),
+            modules,
             crates: krate
                 .linked
                 .iter()
@@ -251,22 +266,14 @@ impl<'ir> CrateIndex<'ir> {
                 })
                 .collect::<Result<_, String>>()?,
             named: RefCell::new(BTreeSet::new()),
-            renamed: std::iter::once(Ok(krate.modules.as_slice()))
-                .chain(krate.linked.iter().map(|linked| linked.items.load()))
-                .collect::<Result<Vec<_>, String>>()?
-                .into_iter()
-                .flat_map(|modules| {
-                    modules
-                        .iter()
-                        .flat_map(move |module| renamed_items(krate, modules, module))
-                })
-                .chain(renamed_const_specialized_members(krate)?)
-                .collect(),
+            renamed,
             contents: contents::contents(krate, &traits),
             adts,
             owners,
             functions,
             impls,
+            impls_by_trait,
+            implemented_adts,
             trait_methods,
             traits,
         })
@@ -350,24 +357,16 @@ impl<'ir> CrateIndex<'ir> {
 
     /// Whether the crate has an impl of `trait_id` for the type `adt`, at any arguments.
     pub(crate) fn implements(&self, adt: SymbolId, trait_id: TraitId) -> bool {
-        self.impls.values().any(|implementation| {
-            implementation
-                .trait_ref
-                .as_ref()
-                .is_some_and(|trait_ref| trait_ref.trait_id == trait_id)
-                && matches!(implementation.self_ty, Type::Adt(symbol, _, _) if symbol == adt)
-        })
+        self.implemented_adts.contains(&(adt, trait_id))
     }
 
     /// The crate's impl of `trait_id` for exactly `ty`.
     pub(crate) fn impl_of(&self, trait_id: TraitId, ty: &Type) -> Option<&'ir Impl> {
-        self.impls.values().copied().find(|implementation| {
-            implementation
-                .trait_ref
-                .as_ref()
-                .is_some_and(|trait_ref| trait_ref.trait_id == trait_id)
-                && implementation.self_ty == *ty
-        })
+        self.impls_by_trait
+            .get(&trait_id)?
+            .iter()
+            .copied()
+            .find(|implementation| implementation.self_ty == *ty)
     }
 
     /// The proof that `ty` implements `trait_id`, which stands for a protocol a type conforms to
@@ -383,12 +382,12 @@ impl<'ir> CrateIndex<'ir> {
 
     /// The impls of `trait_id` of the crate and the crates it links.
     pub(crate) fn impls_of(&self, trait_id: TraitId) -> impl Iterator<Item = &'ir Impl> + '_ {
-        self.impls.values().copied().filter(move |implementation| {
-            implementation
-                .trait_ref
-                .as_ref()
-                .is_some_and(|trait_ref| trait_ref.trait_id == trait_id)
-        })
+        self.impls_by_trait
+            .get(&trait_id)
+            .map(Vec::as_slice)
+            .unwrap_or(&[])
+            .iter()
+            .copied()
     }
 
     /// What the crate's impl of `Iterator` for `ty` gives: its `Item`, at the arguments `ty`

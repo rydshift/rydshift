@@ -2,21 +2,21 @@
 /// closures it was made with, which capture the variable the place is in, so the place itself
 /// is what changes. Rust keeps anything else from reaching the place while it is borrowed.
 public struct MutRef<T> {
-    let read: () -> T
-    let write: (T) -> Void
+    @usableFromInline let read: () -> T
+    @usableFromInline let write: (T) -> Void
     /// Where the place is an object of the runtime's, which keeps its identity as it changes:
     /// what makes it take a value in place and gives back its old contents as an object of their
     /// own, which reading it cannot.
-    let exchange: ((T) -> T)?
+    @usableFromInline let exchange: ((T) -> T)?
 
-    public init(get read: @escaping () -> T, set write: @escaping (T) -> Void) {
+    @inlinable public init(get read: @escaping () -> T, set write: @escaping (T) -> Void) {
         self.read = read
         self.write = write
         self.exchange = nil
     }
 
     /// A `&mut` of an object of the runtime's, which `exchange` makes take a value in place.
-    public init(
+    @inlinable public init(
         get read: @escaping () -> T, set write: @escaping (T) -> Void,
         exchange: @escaping (T) -> T
     ) {
@@ -26,14 +26,14 @@ public struct MutRef<T> {
     }
 
     /// The value in the place, which assigning to replaces.
-    public var value: T {
+    @inlinable public var value: T {
         get { read() }
         nonmutating set { write(newValue) }
     }
 
     /// `mem::replace` through the reference: the place holds `other`, and what it held is given
     /// back.
-    public func replace(with other: T) -> T {
+    @inlinable public func replace(with other: T) -> T {
         if let exchange { return exchange(other) }
         let previous = value
         value = other
@@ -41,7 +41,7 @@ public struct MutRef<T> {
     }
 
     /// `mem::swap` of two referred-to places.
-    public func swap(with other: MutRef<T>) {
+    @inlinable public func swap(with other: MutRef<T>) {
         let given = other.value
         let previous = replace(with: given)
         // An object that exchanges its contents with the one it takes gives that one back,

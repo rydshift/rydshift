@@ -13,11 +13,15 @@ enum Spawning {
     #if canImport(Darwin)
         typealias Actions = posix_spawn_file_actions_t?
         typealias Attributes = posix_spawnattr_t?
+        static func emptyActions() -> Actions { nil }
+        static func emptyAttributes() -> Attributes { nil }
         /// `_PATH_DEFPATH`, which `execvp` searches where `PATH` is not set.
         static let defaultPath = Swift.Array("/usr/bin:/bin".utf8)
     #else
         typealias Actions = posix_spawn_file_actions_t
         typealias Attributes = posix_spawnattr_t
+        static func emptyActions() -> Actions { Actions() }
+        static func emptyAttributes() -> Attributes { Attributes() }
         /// `_CS_PATH`, which `execvp` searches where `PATH` is not set.
         static let defaultPath = Swift.Array("/bin:/usr/bin".utf8)
     #endif
@@ -128,8 +132,8 @@ enum Spawning {
         -> RustResult<pid_t, IoError>
     {
         guard let program = command.argv.first else { return .err(sawNul()) }
-        var actions = Actions()
-        var attributes = Attributes()
+        var actions = emptyActions()
+        var attributes = emptyAttributes()
         posix_spawn_file_actions_init(&actions)
         posix_spawnattr_init(&attributes)
         defer {
@@ -140,10 +144,15 @@ enum Spawning {
             if let child { posix_spawn_file_actions_adddup2(&actions, child, Int32(target)) }
         }
         if let cwd = command.cwd {
-            let directory = cString(cwd)
-            defer { directory.deallocate() }
-            let failed = posix_spawn_file_actions_addchdir_np(&actions, directory)
-            if failed != 0 { return .err(IoError(code: failed)) }
+            #if os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
+                _ = cwd
+                return .err(IoError(code: ENOTSUP))
+            #else
+                let directory = cString(cwd)
+                defer { directory.deallocate() }
+                let failed = posix_spawn_file_actions_addchdir_np(&actions, directory)
+                if failed != 0 { return .err(IoError(code: failed)) }
+            #endif
         }
         var mask = sigset_t()
         sigemptyset(&mask)

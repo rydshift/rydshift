@@ -1,6 +1,6 @@
 //! Whether a passed mutable-reference parameter can be used as its Swift `inout` place directly.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 
 use rydshift_ir::body::{Body, Statement};
 use rydshift_ir::call::{CallItem, TraitMethodId};
@@ -10,127 +10,143 @@ use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::mem::MemFunction;
 use rydshift_ir::symbol::LocalId;
 use rydshift_ir::types::Type;
+use rydshift_ir::walk::visit_expression_shallow;
 
 use crate::SwiftCodegen;
 use crate::items::inout::{member_place, passed_directly, requirement_place};
 
-/// Parameters used only through a dereference can name their `inout` place directly.
-pub(super) fn clean_parameters(module: &SwiftCodegen<'_>, body: &Body) -> BTreeSet<LocalId> {
-    let mut value = body.value.clone();
-    let mut uses = BTreeMap::<LocalId, usize>::new();
-    let mut dereferences = BTreeMap::<LocalId, usize>::new();
-    let mut borrows = BTreeMap::<LocalId, usize>::new();
-    let mut forwarded = BTreeMap::<LocalId, usize>::new();
+struct LendingScan {
+    uses: Vec<usize>,
+    dereferences: Vec<usize>,
+    borrows: Vec<usize>,
+    forwarded: Vec<usize>,
     // What a closure names, an async body's included, it captures, which no `inout` place can be.
-    let mut captured = BTreeSet::<LocalId>::new();
-    rydshift_ir::walk::expression_tree(&mut value, &mut |expression| {
-        if let ExpressionKind::Closure {
-            body,
-            captures,
-            lent,
-            ..
-        } = &mut expression.kind
-        {
-            captured.extend(
-                captures
-                    .iter()
-                    .chain(lent.iter())
-                    .map(|capture| capture.local),
-            );
-            rydshift_ir::walk::expression_tree(body, &mut |inner| {
-                if let ExpressionKind::Local(local) = &inner.kind {
-                    captured.insert(*local);
+    captured: Vec<bool>,
+    // `(alias_local, borrowed_root)` pairs from `let alias = &mut root` statements.
+    aliases: Vec<(LocalId, LocalId)>,
+}
+
+impl LendingScan {
+    fn new(locals: usize) -> Self {
+        LendingScan {
+            uses: vec![0; locals],
+            dereferences: vec![0; locals],
+            borrows: vec![0; locals],
+            forwarded: vec![0; locals],
+            captured: vec![false; locals],
+            aliases: Vec::new(),
+        }
+    }
+
+    fn bump(counts: &mut [usize], local: LocalId) {
+        if let Some(slot) = counts.get_mut(local.0) {
+            *slot = slot.saturating_add(1);
+        }
+    }
+
+    fn mark_captured(&mut self, local: LocalId) {
+        if let Some(slot) = self.captured.get_mut(local.0) {
+            *slot = true;
+        }
+    }
+
+    fn visit(&mut self, module: &SwiftCodegen<'_>, expression: &Expression, in_closure: bool) {
+        visit_expression_shallow(expression, &mut |expr| {
+            if let ExpressionKind::Closure {
+                body,
+                captures,
+                lent,
+                ..
+            } = &expr.kind
+            {
+                for capture in captures.iter().chain(lent.iter()) {
+                    self.mark_captured(capture.local);
                 }
-            });
-        }
-        if let ExpressionKind::Local(local) = &expression.kind {
-            let count = uses.entry(*local).or_default();
-            *count = count.saturating_add(1);
-        }
-        if let ExpressionKind::Deref(inner) = &expression.kind
-            && let Some(local) = copied_local(inner)
-        {
-            let count = dereferences.entry(local).or_default();
-            *count = count.saturating_add(1);
-        }
-        if let ExpressionKind::Borrow {
-            mutable: true,
-            place,
-        } = &expression.kind
-            && let Some(local) = borrowed_root(place)
-        {
-            let count = borrows.entry(local).or_default();
-            *count = count.saturating_add(1);
-        }
-        if let ExpressionKind::Call { call, arguments } = &expression.kind {
-            for (position, argument) in arguments.iter().enumerate() {
-                if call_passes(module, &call.item, position)
-                    && let Some(local) = borrowed_local(argument)
-                {
-                    let count = forwarded.entry(local).or_default();
-                    *count = count.saturating_add(1);
-                    if borrowed_binding(argument) == Some(local) {
-                        let count = dereferences.entry(local).or_default();
-                        *count = count.saturating_add(1);
+                self.visit(module, body, true);
+            }
+            if let ExpressionKind::Local(local) = &expr.kind {
+                if in_closure {
+                    self.mark_captured(*local);
+                }
+                Self::bump(&mut self.uses, *local);
+            }
+            if let ExpressionKind::Deref(inner) = &expr.kind
+                && let Some(local) = copied_local(inner)
+            {
+                Self::bump(&mut self.dereferences, local);
+            }
+            if let ExpressionKind::Borrow {
+                mutable: true,
+                place,
+            } = &expr.kind
+                && let Some(local) = borrowed_root(place)
+            {
+                Self::bump(&mut self.borrows, local);
+            }
+            if let ExpressionKind::Call { call, arguments } = &expr.kind {
+                for (position, argument) in arguments.iter().enumerate() {
+                    if !call_passes(module, &call.item, position) {
+                        continue;
                     }
-                } else if call_passes(module, &call.item, position)
-                    && matches!(argument.ty, Type::Reference { mutable: true, .. })
-                    && let Some(local) = copied_local(argument)
-                {
-                    let count = dereferences.entry(local).or_default();
-                    *count = count.saturating_add(1);
+                    if let Some(local) = borrowed_local(argument) {
+                        Self::bump(&mut self.forwarded, local);
+                        if borrowed_binding(argument) == Some(local) {
+                            Self::bump(&mut self.dereferences, local);
+                        }
+                    } else if matches!(argument.ty, Type::Reference { mutable: true, .. })
+                        && let Some(local) = copied_local(argument)
+                    {
+                        Self::bump(&mut self.dereferences, local);
+                    }
                 }
             }
-        }
-    });
-    let direct_reference = |local: &LocalId| {
-        body.local(*local).is_some_and(|declared| {
+            if let ExpressionKind::Block(block) = &expr.kind {
+                for statement in &block.statements {
+                    if let Statement::Let {
+                        pattern: Pattern::Binding { local, .. },
+                        initializer: Some(initializer),
+                        ..
+                    } = statement
+                        && let Some(root) = borrowed_local(initializer)
+                    {
+                        self.aliases.push((*local, root));
+                    }
+                }
+            }
+        });
+    }
+}
+
+/// Parameters used only through a dereference can name their `inout` place directly.
+pub(super) fn clean_parameters(module: &SwiftCodegen<'_>, body: &Body) -> BTreeSet<LocalId> {
+    let mut scan = LendingScan::new(body.locals.len());
+    scan.visit(module, &body.value, false);
+    let direct_reference = |local: LocalId| {
+        body.local(local).is_some_and(|declared| {
             matches!(&declared.ty, Type::Reference { mutable: true, pointee }
                 if passed_directly(pointee))
         })
     };
-    let alias_candidate = |local: &LocalId| {
-        !captured.contains(local)
+    let is_captured = |local: LocalId| scan.captured.get(local.0).copied().unwrap_or(false);
+    let count_of = |counts: &[usize], local: LocalId| counts.get(local.0).copied().unwrap_or(0);
+    let aliases = std::mem::take(&mut scan.aliases);
+    for (local, root) in aliases {
+        let alias_candidate = !is_captured(local)
             && (direct_reference(local)
-                || uses
-                    .get(local)
-                    .is_none_or(|count| dereferences.get(local) == Some(count)))
-    };
-    let mut aliases = body.value.clone();
-    rydshift_ir::walk::expression_tree(&mut aliases, &mut |expression| {
-        let ExpressionKind::Block(block) = &expression.kind else {
-            return;
-        };
-        for statement in &block.statements {
-            let Statement::Let {
-                pattern: Pattern::Binding { local, .. },
-                initializer: Some(initializer),
-                ..
-            } = statement
-            else {
-                continue;
-            };
-            if alias_candidate(local)
-                && let Some(root) = borrowed_local(initializer)
-            {
-                let count = forwarded.entry(root).or_default();
-                *count = count.saturating_add(1);
-            }
+                || count_of(&scan.uses, local) == count_of(&scan.dereferences, local));
+        if alias_candidate {
+            LendingScan::bump(&mut scan.forwarded, root);
         }
-    });
+    }
     body.locals
         .iter()
         .enumerate()
         .map(|(position, _)| LocalId(position))
-        .filter(|local| {
-            !captured.contains(local)
+        .filter(|&local| {
+            !is_captured(local)
                 && (direct_reference(local)
-                    || uses
-                        .get(local)
-                        .is_none_or(|count| dereferences.get(local) == Some(count)))
-                && borrows
-                    .get(local)
-                    .is_none_or(|count| forwarded.get(local) == Some(count))
+                    || count_of(&scan.uses, local) == count_of(&scan.dereferences, local))
+                && count_of(&scan.borrows, local) == count_of(&scan.forwarded, local)
         })
         .collect()
 }

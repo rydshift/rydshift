@@ -76,6 +76,50 @@ public final class Elements<Item>: Iter<Item> {
         return elements[back]
     }
 
+    override func foldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        var accumulated = initial
+        if mirror == nil {
+            var cursor = front
+            let end = back
+            defer { front = cursor }
+            while cursor < end {
+                let item = elements[cursor]
+                cursor += 1
+                accumulated = try folder(accumulated, item)
+            }
+            return accumulated
+        }
+        while front < back {
+            let item = elements[front]
+            front += 1
+            accumulated = try folder(accumulated, item)
+        }
+        return accumulated
+    }
+
+    override func rfoldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Accumulated
+    ) throws(Panic) -> Accumulated {
+        var accumulated = initial
+        if mirror == nil {
+            let start = front
+            var cursor = back
+            defer { back = cursor }
+            while start < cursor {
+                cursor -= 1
+                accumulated = try folder(accumulated, elements[cursor])
+            }
+            return accumulated
+        }
+        while front < back {
+            back -= 1
+            accumulated = try folder(accumulated, elements[back])
+        }
+        return accumulated
+    }
+
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) throws(Panic) -> Flow<Accumulated, Stop>
     ) throws(Panic) -> Flow<Accumulated, Stop> {
@@ -159,59 +203,6 @@ public final class Elements<Item>: Iter<Item> {
         try dropped(passed)
         return count - step
     }
-}
-
-extension Elements {
-    /// The empty state shared by the standard iterator types that implement `Default`.
-    public enum Default: DefaultWitness {
-        public typealias Value = Elements<Item>
-
-        public static func `default`() throws(Panic) -> Elements<Item> {
-            Elements([], .sequential)
-        }
-    }
-}
-
-extension Elements {
-    func clonedEach<Element: CloneWitness>(
-        _: Element.Type, at location: Location
-    ) throws(Panic) -> Elements<Item> where Element.Value == Item {
-        var cloned: [Item] = []
-        cloned.reserveCapacity(back - front)
-        for held in elements[front..<back] {
-            do {
-                cloned.append(try Element.clone(held, at: location))
-            } catch let panic {
-                if let dropItem {
-                    Panics.unwinding(panic) { () throws(Panic) in
-                        try Panics.dropAll(cloned, dropItem)
-                    }
-                }
-                throw panic
-            }
-        }
-        let made = Elements(cloned, reading).dropsAs(self)
-        made.buffer = buffer
-        made.direct = false
-        return made
-    }
-
-    /// `SpecFromIter` of a vector's own `IntoIter`: the vector it was, kept where it has not
-    /// advanced or holds at least half its cap, and otherwise its elements moved into a new one,
-    /// which reserves for them.
-    func collectedBack(_ growth: VecGrowth, _ buffer: VecBuffer) throws(Panic) -> Vec<Item> {
-        let advanced = front != elements.startIndex
-        let kept = Swift.Array(elements[front..<back])
-        front = back
-        guard let cap = buffer.cap, advanced, Swift.UInt(kept.count) < cap / 2 else {
-            return Vec(elements: kept, growth: growth, cap: buffer.cap)
-        }
-        let vector = Vec<Item>(growth: growth)
-        try vector.reserve(Swift.UInt(kept.count))
-        vector.elements = kept
-        return vector
-    }
-
 }
 
 /// `iter::from_fn`: what the closure gives, until it gives `None`, and after.

@@ -6,6 +6,10 @@ use rydshift_ir::symbol::SpanId;
 use super::SwiftCodegen;
 
 impl SwiftCodegen<'_> {
+    pub(crate) fn failed(&self) -> bool {
+        self.failed.get()
+    }
+
     pub(crate) fn error(&self, span: SpanId, message: impl Into<String>) {
         self.failed.set(true);
         self.context.diagnostics.error(span, message.into());

@@ -11,7 +11,7 @@ public enum Resumption {
 
     /// The poll's context, or, where the future is dropped, the unwinding of the body from where
     /// it stopped.
-    public func polled() throws(Panic) -> Context {
+    @inlinable public func polled() throws(Panic) -> Context {
         switch self {
         case .polled(let context, _): return context
         case .dropped: throw Panic.droppedFuture
@@ -35,6 +35,7 @@ public enum Resumption {
 /// are polled after they gave their output, and after they panicked.
 private let asyncResumedAfterCompletion = Array("`async fn` resumed after completion".utf8)
 private let asyncResumedAfterPanicking = Array("`async fn` resumed after panicking".utf8)
+private let readyPolledAfterCompletion = Array("`Ready` polled after completion".utf8)
 
 /// A Rust future backed by a closure or by a generated subclass overriding `step(_:)`. Poll and
 /// drop stage transitions, completion checks and panic poisoning belong to this base class.
@@ -197,7 +198,7 @@ open class Future<Output> {
         return Future(
             { _ in .ready(value) },
             dropUnstarted: dropUnstarted,
-            afterCompletion: Ended(message: Array("`Ready` polled after completion".utf8), payload: .formatted),
+            afterCompletion: Ended(message: readyPolledAfterCompletion, payload: .formatted),
             afterPanic: nil
         )
     }
@@ -212,6 +213,7 @@ open class Future<Output> {
     ) -> Future<Output> where W.Output == Output {
         var held = value
         var live = true
+        let place = MutRef(get: { held }, set: { written in held = written })
         let drop = { () in
             if live {
                 live = false
@@ -225,7 +227,7 @@ open class Future<Output> {
             }
             let polled: Poll<Output>
             do {
-                polled = W.poll(MutRef(get: { held }, set: { written in held = written }), context)
+                polled = W.poll(place, context)
             }
             if polled.isReady {
                 drop()
@@ -243,6 +245,7 @@ open class Future<Output> {
         dropping: @escaping (W.Value) -> Void
     ) -> Future<Output> where W.Output == Output {
         var held = value
+        let place = MutRef(get: { held }, set: { written in held = written })
         let drop = { () in dropping(held) }
         return Future(
             { (resumed: Resumption) throws(Panic) -> Poll<Output> in
@@ -250,7 +253,7 @@ open class Future<Output> {
                     drop()
                     return .pending
                 }
-                return W.poll(MutRef(get: { held }, set: { written in held = written }), context)
+                return W.poll(place, context)
             },
             dropUnstarted: drop,
             afterCompletion: nil,

@@ -159,6 +159,13 @@ public final class FilterIter<Item>: Iter<Item> {
     /// after it reads the source's bound.
     override func countImpl() -> Swift.UInt {
         _ = source.sizeHint(at: StdLocations.current.iterators.filterCountSizeHint)
+        if dropItem == nil {
+            return source.fold(0, at: StdLocations.current.iterators.mapFoldFold) { (counted: Swift.UInt, item: Item) in
+                Integer<Swift.UInt>.add(
+                    counted, predicate(item) ? 1 : 0,
+                    at: StdLocations.current.iterators.integerSumUsizeOverflow)
+            }
+        }
         return source.fold(0, at: StdLocations.current.iterators.mapFoldFold) { (counted: Swift.UInt, item: Item) in
             discarding(item) { () in
                 Integer<Swift.UInt>.add(
@@ -171,7 +178,12 @@ public final class FilterIter<Item>: Iter<Item> {
     override func foldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.fold(initial, at: StdLocations.current.iterators.filterFoldFold) { (accumulated: Accumulated, item: Item) in
+        if dropItem == nil {
+            return source.fold(initial, at: StdLocations.current.iterators.filterFoldFold) { (accumulated: Accumulated, item: Item) in
+                predicate(item) ? folder(accumulated, item) : accumulated
+            }
+        }
+        return source.fold(initial, at: StdLocations.current.iterators.filterFoldFold) { (accumulated: Accumulated, item: Item) in
             kept(item, predicate) ? folder(accumulated, item) : accumulated
         }
     }
@@ -179,7 +191,12 @@ public final class FilterIter<Item>: Iter<Item> {
     override func rfoldImpl<Accumulated>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
     ) -> Accumulated {
-        source.rfold(initial, at: StdLocations.current.iterators.filterRfoldRfold) { (accumulated: Accumulated, item: Item) in
+        if dropItem == nil {
+            return source.rfold(initial, at: StdLocations.current.iterators.filterRfoldRfold) { (accumulated: Accumulated, item: Item) in
+                predicate(item) ? folder(accumulated, item) : accumulated
+            }
+        }
+        return source.rfold(initial, at: StdLocations.current.iterators.filterRfoldRfold) { (accumulated: Accumulated, item: Item) in
             kept(item, predicate) ? folder(accumulated, item) : accumulated
         }
     }
@@ -187,7 +204,12 @@ public final class FilterIter<Item>: Iter<Item> {
     override func tryFoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryFold(initial, at: StdLocations.current.iterators.filterTryFoldTryFold) { (accumulated: Accumulated, item: Item) in
+        if dropItem == nil {
+            return source.tryFold(initial, at: StdLocations.current.iterators.filterTryFoldTryFold) { (accumulated: Accumulated, item: Item) in
+                predicate(item) ? folder(accumulated, item) : .proceed(accumulated)
+            }
+        }
+        return source.tryFold(initial, at: StdLocations.current.iterators.filterTryFoldTryFold) { (accumulated: Accumulated, item: Item) in
             kept(item, predicate) ? folder(accumulated, item) : .proceed(accumulated)
         }
     }
@@ -195,7 +217,12 @@ public final class FilterIter<Item>: Iter<Item> {
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryRfold(initial, at: StdLocations.current.iterators.filterTryRfoldTryRfold) { (accumulated: Accumulated, item: Item) in
+        if dropItem == nil {
+            return source.tryRfold(initial, at: StdLocations.current.iterators.filterTryRfoldTryRfold) { (accumulated: Accumulated, item: Item) in
+                predicate(item) ? folder(accumulated, item) : .proceed(accumulated)
+            }
+        }
+        return source.tryRfold(initial, at: StdLocations.current.iterators.filterTryRfoldTryRfold) { (accumulated: Accumulated, item: Item) in
             kept(item, predicate) ? folder(accumulated, item) : .proceed(accumulated)
         }
     }

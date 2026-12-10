@@ -235,7 +235,8 @@ fn member_name(name: &str) -> String {
 
 /// Whether the runtime's form of `method` of `numeric` may panic, as the standard library's
 /// does: on a zero divisor, an argument out of its domain, or an overflow the crate checks.
-fn throws(numeric: Numeric, method: NumMethod) -> bool {
+/// Whether the runtime's implementation of `method` on `numeric` throws.
+pub(crate) fn throws(numeric: Numeric, method: NumMethod) -> bool {
     let integral = matches!(numeric, Numeric::Int(_));
     match method {
         NumMethod::Abs | NumMethod::DivEuclid | NumMethod::RemEuclid => integral,

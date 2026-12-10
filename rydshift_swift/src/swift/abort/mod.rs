@@ -148,8 +148,8 @@ fn declaration(declaration: Declaration) -> Declaration {
         } => Declaration::Computed {
             name,
             ty: ty(computed),
-            get: unread(statements(get, Thrower::Nothing)),
-            set: set.map(|set| unread(statements(set, Thrower::Nothing))),
+            get: statements(get, Thrower::Nothing),
+            set: set.map(|set| statements(set, Thrower::Nothing)),
         },
         Declaration::StaticComputed {
             name,
@@ -158,21 +158,21 @@ fn declaration(declaration: Declaration) -> Declaration {
         } => Declaration::StaticComputed {
             name,
             ty: ty(computed),
-            get: unread(statements(get, Thrower::Nothing)),
+            get: statements(get, Thrower::Nothing),
         },
         Declaration::Initializer {
             params: taken,
             body,
         } => Declaration::Initializer {
             params: params(taken),
-            body: unread(statements(body, Thrower::Nothing)),
+            body: statements(body, Thrower::Nothing),
         },
         Declaration::OverridingInitializer {
             params: taken,
             body,
         } => Declaration::OverridingInitializer {
             params: params(taken),
-            body: unread(statements(body, Thrower::Nothing)),
+            body: statements(body, Thrower::Nothing),
         },
         Declaration::Override(declared) => Declaration::Override(function(declared)),
         Declaration::Private(declared) => Declaration::Private(function(declared)),
@@ -237,9 +237,7 @@ fn declaration(declaration: Declaration) -> Declaration {
             requirements: requirements(required),
             members: declarations(cancelling(members)),
         },
-        Declaration::Deinit(body) => {
-            Declaration::Deinit(unread(statements(body, Thrower::Nothing)))
-        }
+        Declaration::Deinit(body) => Declaration::Deinit(statements(body, Thrower::Nothing)),
         Declaration::Witness {
             name,
             generics: declared,
@@ -268,7 +266,7 @@ pub(super) fn function(declared: Function) -> Function {
         throws,
         output: ty(declared.output),
         requirements: requirements(declared.requirements),
-        body: declared.body.map(|body| unread(statements(body, thrower))),
+        body: declared.body.map(|body| statements(body, thrower)),
     }
 }
 

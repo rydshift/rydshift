@@ -3,14 +3,14 @@
 /// alignment, where the code that made it was handed their layout. Nothing hands a destructor
 /// one, and a vector made there has none.
 public struct VecGrowth: Sendable {
-    let element: RustLayout?
+    @usableFromInline let element: RustLayout?
 
-    init(element: RustLayout?) {
+    @usableFromInline init(element: RustLayout?) {
         self.element = element
     }
 
     /// Elements of the layout the code that made the vector knows.
-    public init(size: Swift.Int, align: Swift.Int) {
+    @inlinable public init(size: Swift.Int, align: Swift.Int) {
         element = RustLayout(size: size, align: align)
     }
 
@@ -26,13 +26,13 @@ public struct VecGrowth: Sendable {
     public static let bytes = VecGrowth(size: 1, align: 1)
 
     /// `RawVec::MIN_NON_ZERO_CAP`.
-    static func minimumNonZero(_ element: RustLayout) -> Swift.UInt {
+    @usableFromInline static func minimumNonZero(_ element: RustLayout) -> Swift.UInt {
         element.size == 1 ? 8 : element.size <= 1024 ? 4 : 1
     }
 
     /// Whether a buffer of `count` elements of `element` is over `isize::MAX` bytes, as
     /// `Layout::array` refuses it.
-    static func overflows(_ count: Swift.UInt, _ element: RustLayout) -> Swift.Bool {
+    @usableFromInline static func overflows(_ count: Swift.UInt, _ element: RustLayout) -> Swift.Bool {
         let limit = Swift.UInt(Swift.Int.max) - Swift.UInt(element.align - 1)
         let (bytes, overflow) = count.multipliedReportingOverflow(by: Swift.UInt(element.size))
         return overflow || bytes > limit
@@ -67,12 +67,12 @@ extension VecGrowth {
         return count
     }
 
-    static func capacityOverflow() -> Never {
+    @usableFromInline static func capacityOverflow() -> Never {
         Panics.raise("capacity overflow", at: StdLocations.current.collections.capacityOverflow)
     }
 
     /// `RawVec::grow_amortized(len, additional)`.
-    func amortized(_ cap: Cap, _ len: Swift.UInt, _ additional: Swift.UInt) -> Cap {
+    @usableFromInline func amortized(_ cap: Cap, _ len: Swift.UInt, _ additional: Swift.UInt) -> Cap {
         guard let element, let held = cap else { return cap }
         let (required, overflow) = len.addingReportingOverflow(additional)
         if element.isZeroSized || overflow { VecGrowth.capacityOverflow() }
@@ -109,9 +109,9 @@ extension VecGrowth {
     }
 
     /// `RawVec::grow_one`, as a push grows a full buffer.
-    @usableFromInline func grownByOne(_ cap: Cap, _ len: Swift.UInt) -> Cap {
+    @inlinable func grownByOne(_ cap: Cap, _ len: Swift.UInt) -> Cap {
         guard let element, let held = cap else { return cap }
-        let full = element.isZeroSized ? len == Swift.UInt.max : len == held
+        let full = element.size == 0 ? len == Swift.UInt.max : len == held
         return full ? amortized(cap, len, 1) : cap
     }
 

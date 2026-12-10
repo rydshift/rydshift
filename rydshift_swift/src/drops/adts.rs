@@ -7,6 +7,7 @@
 
 mod destructor;
 
+use rustc_hash::FxHashSet;
 use rydshift_ir::adt::{Adt, AdtKind, Opaque, Representation};
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::generics::{GenericParamId, GenericParamKind};
@@ -94,7 +95,7 @@ impl SwiftCodegen<'_> {
         &self,
         adt: &Adt,
         (arguments, constants): (&[Type], &[ConstArgument]),
-        visiting: &mut Vec<Type>,
+        visiting: &mut FxHashSet<Type>,
     ) -> Glue {
         // A value of a `Copy` type is freed when nothing reaches it, by what holds its handle.
         if let Representation::Opaque(opaque) = &adt.representation {
@@ -104,15 +105,25 @@ impl SwiftCodegen<'_> {
                 Glue::Nothing
             };
         }
-        let fields: Vec<Type> = declared_fields(adt)
-            .iter()
-            .map(|field| adt.field_type(field, arguments, constants))
-            .collect();
-        let glue = destructor_glue(adt).and(self.parts_glue(&fields, visiting));
-        if glue != Glue::Runs {
-            return glue;
-        }
-        if type_params(&adt.generics).next().is_none() {
+        let has_type_params = type_params(&adt.generics).next().is_some();
+        let glue = if destructor_glue(adt) == Glue::Runs {
+            Glue::Runs
+        } else if let Some(fields) = adt.fields() {
+            let mut found = Glue::Nothing;
+            'variants: for variant in &fields.variants {
+                for field in &variant.fields {
+                    let field_ty = adt.field_type(&field.ty, arguments, constants);
+                    if self.glue_within(&field_ty, visiting) == Glue::Runs {
+                        found = Glue::Runs;
+                        break 'variants;
+                    }
+                }
+            }
+            found
+        } else {
+            Glue::Nothing
+        };
+        if glue != Glue::Runs || !has_type_params {
             return glue;
         }
         if adt.destructor.is_some()
@@ -143,27 +154,41 @@ impl SwiftCodegen<'_> {
     /// dropped by the function it is handed. Each `_drop` being followed is marked in `visiting`
     /// by its type without arguments, which no generic type has; one met again counts as running
     /// glue, as the one following it decides.
-    fn declared_glue(&self, adt: &Adt, visiting: &[Type]) -> Glue {
+    fn declared_glue(&self, adt: &Adt, visiting: &FxHashSet<Type>) -> Glue {
         let marker = Type::Adt(adt.symbol, Tys::new(Vec::new()), Box::default());
         if visiting.contains(&marker) {
             return Glue::Runs;
         }
         // The parts are followed apart from the types being dropped around it, whose parameters
         // are not the type's.
-        let mut following: Vec<Type> = visiting
+        let mut following: FxHashSet<Type> = visiting
             .iter()
             .filter(|ty| self.is_followed(ty))
             .cloned()
             .collect();
-        following.push(marker);
+        let top_level = following.is_empty();
+        if top_level && let Some(&cached) = self.glue_cache.borrow().declared.get(&adt.symbol) {
+            return cached;
+        }
+        following.insert(marker);
         let erased = self.erased.replace(erased(&adt.generics, ErasedOf::Parent));
         let outer = self.dropping.replace(self.type_dropping(adt));
         let projected = self.projected.replace(projected_glues(adt));
-        let fields = declared_fields(adt);
-        let glue = destructor_glue(adt).and(self.parts_glue(&fields, &mut following));
+        let glue = if destructor_glue(adt) == Glue::Runs {
+            Glue::Runs
+        } else {
+            let fields = declared_fields(adt);
+            self.parts_glue(&fields, &mut following)
+        };
         self.dropping.replace(outer);
         self.projected.replace(projected);
         self.erased.replace(erased);
+        if top_level {
+            self.glue_cache
+                .borrow_mut()
+                .declared
+                .insert(adt.symbol, glue);
+        }
         glue
     }
 

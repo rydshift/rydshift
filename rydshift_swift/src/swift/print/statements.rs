@@ -3,7 +3,7 @@
 use super::super::{Catch, Expression, Statement, Type};
 use super::Printer;
 use super::expressions::Position;
-use super::text::{identifier, label_text, type_text};
+use super::text::{write_identifier, write_label, write_literal, write_type};
 
 impl Printer {
     pub(super) fn block(&mut self, statements: &[Statement]) {
@@ -23,21 +23,23 @@ impl Printer {
                 self.binding("var", name, ty.as_ref(), value.as_ref())
             }
             Statement::Expression(expression) => {
-                let text = self.expression(expression, Position::Alone);
-                self.line(&text);
+                self.indent();
+                self.write_expression(expression, Position::Alone);
+                self.output.push('\n');
             }
             Statement::Assign { target, value } => {
-                let text = format!(
-                    "{} = {}",
-                    self.expression(target, Position::Operand),
-                    self.expression(value, Position::Alone)
-                );
-                self.line(&text);
+                self.indent();
+                self.write_expression(target, Position::Operand);
+                self.output.push_str(" = ");
+                self.write_expression(value, Position::Alone);
+                self.output.push('\n');
             }
             Statement::Return(value) => match value {
                 Some(value) => {
-                    let text = format!("return {}", self.expression(value, Position::Alone));
-                    self.line(&text);
+                    self.indent();
+                    self.output.push_str("return ");
+                    self.write_expression(value, Position::Alone);
+                    self.output.push('\n');
                 }
                 None => self.line("return"),
             },
@@ -46,8 +48,10 @@ impl Printer {
                 then,
                 otherwise,
             } => {
-                let text = format!("if {} {{", self.expression(condition, Position::Alone));
-                self.line(&text);
+                self.indent();
+                self.output.push_str("if ");
+                self.write_expression(condition, Position::Alone);
+                self.output.push_str(" {\n");
                 self.block(then);
                 match otherwise {
                     Some(otherwise) => {
@@ -63,15 +67,16 @@ impl Printer {
                 cases,
                 default,
             } => {
-                self.line(&format!(
-                    "switch {} {{",
-                    self.expression(value, Position::Alone)
-                ));
+                self.indent();
+                self.output.push_str("switch ");
+                self.write_expression(value, Position::Alone);
+                self.output.push_str(" {\n");
                 self.indented(|printer| {
                     for (literal, body) in cases {
-                        let value = printer
-                            .expression(&Expression::Literal(literal.clone()), Position::Alone);
-                        printer.line(&format!("case {value}:"));
+                        printer.indent();
+                        printer.output.push_str("case ");
+                        write_literal(&mut printer.output, literal);
+                        printer.output.push_str(":\n");
                         printer.block(body);
                     }
                     printer.line("default:");
@@ -85,14 +90,21 @@ impl Printer {
                 then,
                 otherwise,
             } => {
-                self.line(&format!("if #available({platform} {version}, *) {{"));
+                self.indent();
+                self.output.push_str("if #available(");
+                self.output.push_str(platform);
+                self.output.push(' ');
+                self.output.push_str(version);
+                self.output.push_str(", *) {\n");
                 self.block(then);
                 self.line("} else {");
                 self.block(otherwise);
                 self.line("}");
             }
             Statement::Loop { label, body } => {
-                self.line(&format!("{}while true {{", label_text(label.as_deref())));
+                self.indent();
+                write_label(&mut self.output, label.as_deref());
+                self.output.push_str("while true {\n");
                 self.block(body);
                 self.line("}");
             }
@@ -103,13 +115,19 @@ impl Printer {
                 sequence,
                 body,
             } => {
-                self.line(&format!(
-                    "{}for {}: {} in {} {{",
-                    label_text(label.as_deref()),
-                    identifier(name),
-                    type_text(ty),
-                    self.expression(sequence, Position::Alone)
-                ));
+                self.indent();
+                write_label(&mut self.output, label.as_deref());
+                self.output.push_str("for ");
+                if name == "_" {
+                    self.output.push('_');
+                } else {
+                    write_identifier(&mut self.output, name);
+                    self.output.push_str(": ");
+                    write_type(&mut self.output, ty);
+                }
+                self.output.push_str(" in ");
+                self.write_expression(sequence, Position::Alone);
+                self.output.push_str(" {\n");
                 self.block(body);
                 self.line("}");
             }
@@ -120,26 +138,40 @@ impl Printer {
                 value,
                 body,
             } => {
-                self.line(&format!(
-                    "{}while let {}: {} = {} {{",
-                    label_text(label.as_deref()),
-                    identifier(name),
-                    type_text(ty),
-                    self.expression(value, Position::Alone)
-                ));
+                self.indent();
+                write_label(&mut self.output, label.as_deref());
+                self.output.push_str("while let ");
+                write_identifier(&mut self.output, name);
+                self.output.push_str(": ");
+                write_type(&mut self.output, ty);
+                self.output.push_str(" = ");
+                self.write_expression(value, Position::Alone);
+                self.output.push_str(" {\n");
                 self.block(body);
                 self.line("}");
             }
             Statement::Throw(value) => {
-                let text = format!("throw {}", self.expression(value, Position::Alone));
-                self.line(&text);
+                self.indent();
+                self.output.push_str("throw ");
+                self.write_expression(value, Position::Alone);
+                self.output.push('\n');
             }
             Statement::Break(label) => match label {
-                Some(label) => self.line(&format!("break {label}")),
+                Some(label) => {
+                    self.indent();
+                    self.output.push_str("break ");
+                    self.output.push_str(label);
+                    self.output.push('\n');
+                }
                 None => self.line("break"),
             },
             Statement::Continue(label) => match label {
-                Some(label) => self.line(&format!("continue {label}")),
+                Some(label) => {
+                    self.indent();
+                    self.output.push_str("continue ");
+                    self.output.push_str(label);
+                    self.output.push('\n');
+                }
                 None => self.line("continue"),
             },
             Statement::IfCase {
@@ -148,23 +180,28 @@ impl Printer {
                 value,
                 then,
             } => {
-                let pattern = if bindings.is_empty() {
-                    format!(".{}", identifier(case))
-                } else {
-                    let bindings: Vec<String> = bindings
-                        .iter()
-                        .map(|binding| match binding {
-                            Some(name) => format!("let {}", identifier(name)),
-                            None => "_".to_owned(),
-                        })
-                        .collect();
-                    format!(".{}({})", identifier(case), bindings.join(", "))
-                };
-                let text = format!(
-                    "if case {pattern} = {} {{",
-                    self.expression(value, Position::Alone)
-                );
-                self.line(&text);
+                self.indent();
+                self.output.push_str("if case .");
+                write_identifier(&mut self.output, case);
+                if !bindings.is_empty() {
+                    self.output.push('(');
+                    for (index, binding) in bindings.iter().enumerate() {
+                        if index > 0 {
+                            self.output.push_str(", ");
+                        }
+                        match binding {
+                            Some(name) => {
+                                self.output.push_str("let ");
+                                write_identifier(&mut self.output, name);
+                            }
+                            None => self.output.push('_'),
+                        }
+                    }
+                    self.output.push(')');
+                }
+                self.output.push_str(" = ");
+                self.write_expression(value, Position::Alone);
+                self.output.push_str(" {\n");
                 self.block(then);
                 self.line("}");
             }
@@ -178,14 +215,22 @@ impl Printer {
                 );
             }
             Statement::Do { label, body, catch } => {
-                let thrown = catch.as_ref().map_or_else(String::new, |catch| {
-                    format!(" throws({})", type_text(&catch.thrown))
-                });
-                self.line(&format!("{}do{thrown} {{", label_text(label.as_deref())));
+                self.indent();
+                write_label(&mut self.output, label.as_deref());
+                self.output.push_str("do");
+                if let Some(catch) = catch {
+                    self.output.push_str(" throws(");
+                    write_type(&mut self.output, &catch.thrown);
+                    self.output.push(')');
+                }
+                self.output.push_str(" {\n");
                 self.block(body);
                 match catch {
                     Some(Catch { name, body, .. }) => {
-                        self.line(&format!("}} catch let {} {{", identifier(name)));
+                        self.indent();
+                        self.output.push_str("} catch let ");
+                        write_identifier(&mut self.output, name);
+                        self.output.push_str(" {\n");
                         self.block(body);
                         self.line("}");
                     }
@@ -207,18 +252,23 @@ impl Printer {
         ty: Option<&Type>,
         value: Option<&Expression>,
     ) {
-        let mut text = format!("{keyword} {}", identifier(name));
+        self.indent();
+        self.output.push_str(keyword);
+        self.output.push(' ');
+        write_identifier(&mut self.output, name);
         // An opaque type is the one its value's maker gives, which Swift infers: an annotation
         // would be an opaque type of its own.
         let inferred = value.is_some() && ty.is_some_and(Type::holds_opaque);
         if let Some(ty) = ty
             && !inferred
         {
-            text.push_str(&format!(": {}", type_text(ty)));
+            self.output.push_str(": ");
+            write_type(&mut self.output, ty);
         }
         if let Some(value) = value {
-            text.push_str(&format!(" = {}", self.expression(value, Position::Alone)));
+            self.output.push_str(" = ");
+            self.write_expression(value, Position::Alone);
         }
-        self.line(&text);
+        self.output.push('\n');
     }
 }

@@ -1,8 +1,10 @@
 //! Expressions as Swift writes them.
 
-use super::super::{Argument, Cast, Expression, Statement, Type};
+use super::super::{Argument, Cast, Expression, Statement, Throws, Type};
 use super::Printer;
-use super::text::{argument_label, identifier, literal_text, throws_text, type_text};
+use super::text::{
+    write_argument_label, write_identifier, write_literal, write_throws, write_type,
+};
 
 /// Where an expression is written: alone, or as part of a larger one that would bind it
 /// otherwise than its tree says without parentheses.
@@ -12,115 +14,147 @@ pub(super) enum Position {
     Operand,
 }
 
-fn parenthesized(text: String, position: Position) -> String {
-    match position {
-        Position::Alone => text,
-        Position::Operand => format!("({text})"),
-    }
-}
-
 impl Printer {
-    pub(super) fn expression(&self, expression: &Expression, position: Position) -> String {
+    pub(super) fn write_expression(&mut self, expression: &Expression, position: Position) {
         match expression {
-            Expression::Name(name) => identifier(name),
+            Expression::Name(name) => write_identifier(&mut self.output, name),
             Expression::Member(base, member) => {
-                format!(
-                    "{}.{}",
-                    self.expression(base, Position::Operand),
-                    identifier(member)
-                )
+                self.write_expression(base, Position::Operand);
+                self.output.push('.');
+                write_identifier(&mut self.output, member);
             }
             Expression::Call { callee, arguments } => {
-                let arguments: Vec<String> = arguments
-                    .iter()
-                    .map(|argument| self.argument(argument))
-                    .collect();
-                format!(
-                    "{}({})",
-                    self.expression(callee, Position::Operand),
-                    arguments.join(", ")
-                )
+                self.write_expression(callee, Position::Operand);
+                self.output.push('(');
+                self.write_arguments(arguments);
+                self.output.push(')');
             }
-            Expression::Try { value, .. } => parenthesized(
-                format!("try {}", self.expression(value, Position::Alone)),
-                position,
-            ),
-            Expression::Await(value) => parenthesized(
-                format!("await {}", self.expression(value, Position::Alone)),
-                position,
-            ),
-            Expression::Literal(literal) => literal_text(literal),
-            Expression::Binary { operator, lhs, rhs } => parenthesized(
-                format!(
-                    "{} {operator} {}",
-                    self.expression(lhs, Position::Operand),
-                    self.expression(rhs, Position::Operand)
-                ),
-                position,
-            ),
-            Expression::Prefix { operator, operand } => parenthesized(
-                format!("{operator}{}", self.expression(operand, Position::Operand)),
-                position,
-            ),
+            Expression::Try { value, .. } => {
+                if position == Position::Operand {
+                    self.output.push('(');
+                }
+                self.output.push_str("try ");
+                self.write_expression(value, Position::Alone);
+                if position == Position::Operand {
+                    self.output.push(')');
+                }
+            }
+            Expression::Await(value) => {
+                if position == Position::Operand {
+                    self.output.push('(');
+                }
+                self.output.push_str("await ");
+                self.write_expression(value, Position::Alone);
+                if position == Position::Operand {
+                    self.output.push(')');
+                }
+            }
+            Expression::Literal(literal) => write_literal(&mut self.output, literal),
+            Expression::Binary { operator, lhs, rhs } => {
+                if position == Position::Operand {
+                    self.output.push('(');
+                }
+                self.write_expression(lhs, Position::Operand);
+                self.output.push(' ');
+                self.output.push_str(operator);
+                self.output.push(' ');
+                self.write_expression(rhs, Position::Operand);
+                if position == Position::Operand {
+                    self.output.push(')');
+                }
+            }
+            Expression::Prefix { operator, operand } => {
+                if position == Position::Operand {
+                    self.output.push('(');
+                }
+                self.output.push_str(operator);
+                self.write_expression(operand, Position::Operand);
+                if position == Position::Operand {
+                    self.output.push(')');
+                }
+            }
             Expression::Tuple(parts) => {
-                let parts: Vec<String> = parts
-                    .iter()
-                    .map(|part| self.expression(part, Position::Alone))
-                    .collect();
-                format!("({})", parts.join(", "))
+                self.output.push('(');
+                for (index, part) in parts.iter().enumerate() {
+                    if index > 0 {
+                        self.output.push_str(", ");
+                    }
+                    self.write_expression(part, Position::Alone);
+                }
+                self.output.push(')');
             }
             Expression::Array(elements) => {
-                let elements: Vec<String> = elements
-                    .iter()
-                    .map(|element| self.expression(element, Position::Alone))
-                    .collect();
-                format!("[{}]", elements.join(", "))
+                self.output.push('[');
+                for (index, element) in elements.iter().enumerate() {
+                    if index > 0 {
+                        self.output.push_str(", ");
+                    }
+                    self.write_expression(element, Position::Alone);
+                }
+                self.output.push(']');
             }
-            Expression::TypeName(ty) => type_text(&ty.inferred()),
-            Expression::Implicit(member) => format!(".{}", identifier(member)),
-            Expression::SelfValue => "self".to_owned(),
-            Expression::SuperInit => "super.init()".to_owned(),
-            Expression::Whole(base) => format!("{}[...]", self.expression(base, Position::Operand)),
-            Expression::Subscript { base, index } => format!(
-                "{}[{}]",
-                self.expression(base, Position::Operand),
-                self.expression(index, Position::Alone)
-            ),
+            Expression::TypeName(ty) => write_type(&mut self.output, &ty.inferred()),
+            Expression::Implicit(member) => {
+                self.output.push('.');
+                write_identifier(&mut self.output, member);
+            }
+            Expression::SelfValue => self.output.push_str("self"),
+            Expression::SuperInit => self.output.push_str("super.init()"),
+            Expression::Whole(base) => {
+                self.write_expression(base, Position::Operand);
+                self.output.push_str("[...]");
+            }
+            Expression::Subscript { base, index } => {
+                self.write_expression(base, Position::Operand);
+                self.output.push('[');
+                self.write_expression(index, Position::Alone);
+                self.output.push(']');
+            }
             Expression::Indexed { base, arguments } => {
-                let arguments: Vec<String> = arguments
-                    .iter()
-                    .map(|argument| self.argument(argument))
-                    .collect();
-                format!(
-                    "{}[{}]",
-                    self.expression(base, Position::Operand),
-                    arguments.join(", ")
-                )
+                self.write_expression(base, Position::Operand);
+                self.output.push('[');
+                self.write_arguments(arguments);
+                self.output.push(']');
             }
             Expression::FunctionValue { value, .. } | Expression::Contextual(value) => {
-                self.expression(value, position)
+                self.write_expression(value, position);
             }
             Expression::Cast { value, ty, cast } => {
                 let operator = match cast {
-                    Cast::Up => "as",
-                    Cast::Down => "as?",
+                    Cast::Up => " as ",
+                    Cast::Down => " as? ",
                 };
-                format!(
-                    "({} {operator} {})",
-                    self.expression(value, Position::Operand),
-                    type_text(ty)
-                )
+                self.output.push('(');
+                self.write_expression(value, Position::Operand);
+                self.output.push_str(operator);
+                write_type(&mut self.output, ty);
+                self.output.push(')');
             }
             // A function's or an existential's type is parenthesized before `.self`, which would
             // otherwise bind to the function's result or the protocol.
             Expression::Metatype(ty @ (Type::Function { .. } | Type::Existential(_))) => {
-                format!("({}).self", type_text(ty))
+                self.output.push('(');
+                write_type(&mut self.output, ty);
+                self.output.push_str(").self");
             }
-            Expression::Metatype(ty) => format!("{}.self", type_text(&ty.inferred())),
-            Expression::Forced(value) => format!("{}!", self.expression(value, Position::Operand)),
-            Expression::InOut(place) => format!("&{}", self.expression(place, Position::Operand)),
+            Expression::Metatype(ty) => {
+                write_type(&mut self.output, &ty.inferred());
+                self.output.push_str(".self");
+            }
+            Expression::Forced(value) => {
+                self.write_expression(value, Position::Operand);
+                self.output.push('!');
+            }
+            Expression::InOut(place) => {
+                self.output.push('&');
+                self.write_expression(place, Position::Operand);
+            }
             Expression::Typed { literal, ty } => {
-                format!("({} as {})", literal_text(literal), type_text(ty))
+                self.output.push('(');
+                write_literal(&mut self.output, literal);
+                self.output.push_str(" as ");
+                write_type(&mut self.output, ty);
+                self.output.push(')');
             }
             Expression::Closure {
                 params,
@@ -128,67 +162,63 @@ impl Printer {
                 output,
                 body,
             } => {
+                self.output.push_str("{ (");
                 // A function a closure is handed may be stored, as a `MutRef`'s setter stores it.
-                let params: Vec<String> = params
-                    .iter()
-                    .map(|(name, ty)| {
-                        if ty.holds_opaque() {
-                            return identifier(name);
+                for (index, (name, ty)) in params.iter().enumerate() {
+                    if index > 0 {
+                        self.output.push_str(", ");
+                    }
+                    write_identifier(&mut self.output, name);
+                    if !ty.holds_opaque() {
+                        self.output.push_str(": ");
+                        if matches!(ty, Type::Function { .. }) {
+                            self.output.push_str("@escaping ");
                         }
-                        let escaping = if matches!(ty, Type::Function { .. }) {
-                            "@escaping "
-                        } else {
-                            ""
-                        };
-                        format!("{}: {escaping}{}", identifier(name), type_text(ty))
-                    })
-                    .collect();
-                self.closure(
-                    &format!("({}){}", params.join(", "), throws_text(throws.as_ref())),
-                    output,
-                    body,
-                )
+                        write_type(&mut self.output, ty);
+                    }
+                }
+                self.output.push(')');
+                self.write_closure_tail(throws.as_ref(), output, body);
             }
             Expression::Asynchronous {
                 throws,
                 output,
                 body,
-            } => self.closure(
-                &format!("() async{}", throws_text(throws.as_ref())),
-                output,
-                body,
-            ),
+            } => {
+                self.output.push_str("{ () async");
+                self.write_closure_tail(throws.as_ref(), output, body);
+            }
         }
     }
 
-    /// A closure of `signature`, its parameters and effects, that gives `output` and runs `body`.
-    fn closure(&self, signature: &str, output: &Type, body: &[Statement]) -> String {
-        let mut nested = Printer {
-            output: String::new(),
-            depth: self.depth.saturating_add(1),
-            main_actor: self.main_actor,
-        };
-        for statement in body {
-            nested.statement(statement);
-        }
-        let mut closing = String::new();
-        for _ in 0..self.depth {
-            closing.push_str("    ");
-        }
+    /// Finishes a closure header and writes its body directly into `self.output`.
+    fn write_closure_tail(&mut self, throws: Option<&Throws>, output: &Type, body: &[Statement]) {
+        write_throws(&mut self.output, throws);
         // A closure cannot give an opaque type by name: Swift infers what it gives.
-        let given = if output.holds_opaque() {
-            String::new()
-        } else {
-            format!(" -> {}", type_text(output))
-        };
-        format!("{{ {signature}{given} in\n{}{closing}}}", nested.output)
+        if !output.holds_opaque() {
+            self.output.push_str(" -> ");
+            write_type(&mut self.output, output);
+        }
+        self.output.push_str(" in\n");
+        self.indented(|printer| {
+            for statement in body {
+                printer.statement(statement);
+            }
+        });
+        self.indent();
+        self.output.push('}');
     }
 
-    fn argument(&self, argument: &Argument) -> String {
-        let value = self.expression(&argument.value, Position::Alone);
-        match &argument.label {
-            Some(label) => format!("{}: {value}", argument_label(label)),
-            None => value,
+    fn write_arguments(&mut self, arguments: &[Argument]) {
+        for (index, argument) in arguments.iter().enumerate() {
+            if index > 0 {
+                self.output.push_str(", ");
+            }
+            if let Some(label) = &argument.label {
+                write_argument_label(&mut self.output, label);
+                self.output.push_str(": ");
+            }
+            self.write_expression(&argument.value, Position::Alone);
         }
     }
 }

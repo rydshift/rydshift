@@ -14,7 +14,7 @@ use text::{
 /// The source of `file`.
 pub fn print_file(file: &File) -> String {
     let mut printer = Printer {
-        output: String::new(),
+        output: String::with_capacity(4096),
         depth: 0,
         main_actor: false,
     };
@@ -39,11 +39,15 @@ struct Printer {
 const MAIN_ACTOR: &str = "@MainActor ";
 
 impl Printer {
+    pub(super) fn indent(&mut self) {
+        for _ in 0..self.depth {
+            self.output.push_str("    ");
+        }
+    }
+
     fn line(&mut self, text: &str) {
         if !text.is_empty() {
-            for _ in 0..self.depth {
-                self.output.push_str("    ");
-            }
+            self.indent();
             self.output.push_str(text);
         }
         self.output.push('\n');

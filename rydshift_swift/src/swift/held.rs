@@ -244,6 +244,11 @@ fn called_in(
                     output,
                     ..
                 } = &argument.value
+                    && (throws.is_some()
+                        || type_has_typed_throws(output)
+                        || params
+                            .iter()
+                            .any(|(_, param_ty)| type_has_typed_throws(param_ty)))
                     && !names_any(&argument.value, pinned)
                     && !takes_tuple(params, output)
                 {
@@ -399,4 +404,28 @@ fn takes_tuple(params: &[(String, Type)], output: &Type) -> bool {
     params.iter().any(|(_, ty)| matches!(ty, Type::Tuple(_)))
         || matches!(output, Type::Function { params, .. }
             if params.iter().any(|param| matches!(param, Type::Tuple(_))))
+}
+
+/// Whether `ty` mentions a typed-throwing function type anywhere inside it.
+fn type_has_typed_throws(ty: &Type) -> bool {
+    match ty {
+        Type::Function {
+            params,
+            throws,
+            output,
+        } => {
+            throws.is_some()
+                || type_has_typed_throws(output)
+                || params.iter().any(type_has_typed_throws)
+        }
+        Type::Named { arguments, .. } => arguments.iter().any(type_has_typed_throws),
+        Type::Tuple(elements) | Type::Opaque(elements) => {
+            elements.iter().any(type_has_typed_throws)
+        }
+        Type::Metatype(inner) | Type::Existential(inner) => type_has_typed_throws(inner),
+        Type::Member {
+            base, arguments, ..
+        } => type_has_typed_throws(base) || arguments.iter().any(type_has_typed_throws),
+        Type::Conforming | Type::Any => false,
+    }
 }

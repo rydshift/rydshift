@@ -342,7 +342,12 @@ impl<'ir> Lowering<'ir, '_> {
                 value: self.caller_location(caller, span)?,
             });
         }
-        let called = callee.call_with(arguments).tried();
+        let called = callee.call_with(arguments);
+        let called = if context.nothrow.contains(&symbol) {
+            called
+        } else {
+            called.tried()
+        };
         let called = self.given_back(called, given, span, out)?;
         let called = lent_object_given(called, &function.output, output);
         self.finish_passed(passed_arguments.deferred, called, output, span, out)

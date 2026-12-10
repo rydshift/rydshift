@@ -2,6 +2,7 @@
 //! what it holds; a pointer's, a borrow's or a guard's gives back what it holds; an iterator's is
 //! what it still holds of what it owns, and a map's vacant entry's its key.
 
+use rustc_hash::FxHashSet;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Type, Tys};
@@ -20,7 +21,7 @@ impl SwiftCodegen<'_> {
         &self,
         std_type: StdType,
         arguments: &[Type],
-        visiting: &mut Vec<Type>,
+        visiting: &mut FxHashSet<Type>,
     ) -> Glue {
         match Held::of(std_type) {
             Held::Elements
@@ -43,14 +44,16 @@ impl SwiftCodegen<'_> {
             | Held::TryLocked => self.parts_glue(arguments, visiting),
             // A slice itself is borrowed and has no glue. A boxed slice owns its elements.
             Held::Boxed => self.owned_glue(arguments, visiting),
-            Held::Channel => Glue::Runs.and(self.parts_glue(arguments, visiting)),
-            // An `Rc` of a slice owns its elements as a box of one does.
-            Held::Counted | Held::Weak => Glue::Runs.and(self.owned_glue(arguments, visiting)),
-            Held::Guard | Held::Joined | Held::Flushes(_) => {
-                Glue::Runs.and(self.parts_glue(arguments, visiting))
-            }
-            Held::Sifting => Glue::Runs,
-            Held::IoError | Held::Closes | Held::Spliced => Glue::Runs,
+            Held::Channel
+            | Held::Counted
+            | Held::Weak
+            | Held::Guard
+            | Held::Joined
+            | Held::Flushes(_)
+            | Held::Sifting
+            | Held::IoError
+            | Held::Closes
+            | Held::Spliced => Glue::Runs,
             Held::Pattern => self.parts_glue(arguments, visiting),
             Held::Suspended => self.parts_glue(arguments.get(1..).unwrap_or_default(), visiting),
             // Every runtime iterator has a `drop` operation. Adapter closures and iterators made

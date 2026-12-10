@@ -3,6 +3,7 @@
 mod accumulated;
 mod coerced;
 pub(in crate::calls) mod collect;
+mod fusion;
 mod given_up;
 mod handed;
 mod methods;
@@ -49,6 +50,11 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let span = expression.span;
         let output = &expression.ty;
+        if call.caller.is_none()
+            && let Some(fused) = self.try_fused_iter_call(function, arguments, output, span, out)
+        {
+            return fused;
+        }
         let mut values = self.operands(arguments.iter(), out)?;
         self.called_through(function, &mut values, arguments, span, out)?;
         let mut owned = self.owned_closures(

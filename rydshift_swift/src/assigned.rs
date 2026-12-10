@@ -6,14 +6,14 @@
 //! own copy through the local, so what its body changes of it is the copy's. A local the body
 //! never names binds no Swift name at all.
 
-use std::collections::{BTreeMap, BTreeSet};
-
+use rustc_hash::FxHashMap;
 use rydshift_ir::Crate;
+use rydshift_ir::backend::Items;
 use rydshift_ir::body::Statement;
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::item::{Code, Function, Item};
 use rydshift_ir::symbol::{LocalId, SymbolId};
-use rydshift_ir::walk::{expression_tree, function_expressions};
+use rydshift_ir::walk::{visit_expression_shallow, visit_function};
 
 use crate::body::patterns::{binds_in_place, writes_through};
 use crate::types::mutable_reference_is_object;
@@ -47,35 +47,41 @@ impl Counts {
             mentioned: self.mentioned.saturating_sub(other.mentioned),
         }
     }
-
-    fn with(self, other: Counts) -> Counts {
-        Counts {
-            assigned: self.assigned.saturating_add(other.assigned),
-            written: self.written.saturating_add(other.written),
-            borrowed: self.borrowed.saturating_add(other.borrowed),
-            called: self.called.saturating_add(other.called),
-            mentioned: self.mentioned.saturating_add(other.mentioned),
-        }
-    }
 }
 
 /// How a function changes its locals.
 #[derive(Default)]
 pub(crate) struct Changes {
     /// What the whole body does to each local.
-    all: BTreeMap<LocalId, Counts>,
+    all: Vec<Counts>,
     /// What the bodies of closures that took a local by value do to their copy of it.
-    copies: BTreeMap<LocalId, Counts>,
+    copies: Vec<Counts>,
 }
 
 impl Changes {
+    fn with_locals(count: usize) -> Self {
+        Changes {
+            all: vec![Counts::default(); count],
+            copies: vec![Counts::default(); count],
+        }
+    }
+
+    fn update_slot(slots: &mut Vec<Counts>, local: LocalId, update: impl FnOnce(&mut Counts)) {
+        if local.0 >= slots.len() {
+            slots.resize(local.0.saturating_add(1), Counts::default());
+        }
+        if let Some(slot) = slots.get_mut(local.0) {
+            update(slot);
+        }
+    }
+
     fn own(&self, local: LocalId) -> Counts {
-        let all = self.all.get(&local).copied().unwrap_or_default();
-        all.without(self.copies.get(&local).copied().unwrap_or_default())
+        let all = self.all.get(local.0).copied().unwrap_or_default();
+        all.without(self.copies.get(local.0).copied().unwrap_or_default())
     }
 
     fn copy(&self, local: LocalId) -> Counts {
-        self.copies.get(&local).copied().unwrap_or_default()
+        self.copies.get(local.0).copied().unwrap_or_default()
     }
 
     /// Whether `local` is assigned to as itself.
@@ -91,7 +97,7 @@ impl Changes {
     /// Whether anything in the body names `local`, which is otherwise only bound.
     pub(crate) fn mentioned(&self, local: LocalId) -> bool {
         self.all
-            .get(&local)
+            .get(local.0)
             .is_some_and(|counts| counts.mentioned > 0)
     }
 
@@ -117,96 +123,191 @@ fn root(place: &Expression) -> Option<LocalId> {
 }
 
 /// How each function of `krate` changes its locals, by the function.
-pub(crate) fn changed_locals(krate: &mut Crate) -> BTreeMap<SymbolId, Changes> {
-    let mut changes = BTreeMap::new();
-    for module in &mut krate.modules {
-        for item in &mut module.items {
-            let functions: Vec<&mut Function> = match item {
-                Item::Function(function) => vec![function],
-                Item::Impl(implementation) => implementation.functions.iter_mut().collect(),
-                Item::Trait(trait_item) => trait_item
-                    .methods
-                    .iter_mut()
-                    .filter_map(|method| method.default.as_mut())
-                    .collect(),
-                Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) => Vec::new(),
-            };
-            for function in functions {
-                let mut found = Changes::default();
-                let writing = writing(function);
-                function_expressions(function, &mut |expression: &mut Expression| {
-                    note(&expression.kind, &writing, &mut found.all);
-                    copies(expression, &writing, &mut found.copies);
-                });
-                changes.insert(function.symbol, found);
+pub(crate) fn changed_locals(krate: &Crate, items: &Items) -> FxHashMap<SymbolId, Changes> {
+    let mut changes = FxHashMap::default();
+    for module in &krate.modules {
+        for item in module
+            .items
+            .iter()
+            .filter(|item| items.includes(item.symbol()))
+        {
+            match item {
+                Item::Function(function) => {
+                    changes.insert(function.symbol, analyze_function(function));
+                }
+                Item::Impl(implementation) => {
+                    for function in &implementation.functions {
+                        changes.insert(function.symbol, analyze_function(function));
+                    }
+                }
+                Item::Trait(trait_item) => {
+                    for function in trait_item
+                        .methods
+                        .iter()
+                        .filter_map(|method| method.default.as_ref())
+                    {
+                        changes.insert(function.symbol, analyze_function(function));
+                    }
+                }
+                Item::Adt(_) | Item::TypeAlias(_) | Item::Constant(_) => {}
             }
         }
     }
     changes
 }
 
-/// What the body of `expression`, where it is a closure, does to its copy of each local it takes
-/// by value.
-fn copies(
-    expression: &mut Expression,
-    writing: &BTreeSet<LocalId>,
-    copies: &mut BTreeMap<LocalId, Counts>,
-) {
-    let ExpressionKind::Closure { captures, body, .. } = &mut expression.kind else {
-        return;
+fn analyze_function(function: &Function) -> Changes {
+    let locals_len = match &function.code {
+        Code::Body { body, .. } => body.locals.len(),
+        Code::Island(island) => island
+            .proxied
+            .as_ref()
+            .map_or(0, |proxied| proxied.body.locals.len()),
+        Code::Declared { .. } => 0,
     };
-    let mut inside = BTreeMap::new();
-    expression_tree(body, &mut |inner: &mut Expression| {
-        note(&inner.kind, writing, &mut inside)
-    });
-    for capture in captures.iter() {
-        let counts = inside.get(&capture.local).copied().unwrap_or_default();
-        let copy = copies.entry(capture.local).or_default();
-        *copy = copy.with(counts);
+    let mut found = Changes::with_locals(locals_len);
+    let writing = writing(function);
+    let mut capture_depth = vec![0usize; locals_len];
+    match &function.code {
+        Code::Body { body, .. } => {
+            walk_body(
+                &body.value,
+                &writing,
+                &mut capture_depth,
+                &mut found.all,
+                &mut found.copies,
+            );
+        }
+        Code::Island(island) => {
+            if let Some(proxied) = &island.proxied {
+                walk_body(
+                    &proxied.body.value,
+                    &writing,
+                    &mut capture_depth,
+                    &mut found.all,
+                    &mut found.copies,
+                );
+                for method in &proxied.methods {
+                    walk_body(
+                        &method.call,
+                        &writing,
+                        &mut capture_depth,
+                        &mut found.all,
+                        &mut found.copies,
+                    );
+                }
+            }
+        }
+        Code::Declared { .. } => {
+            visit_function(function, &mut |expression| {
+                note(
+                    &expression.kind,
+                    &writing,
+                    &capture_depth,
+                    &mut found.all,
+                    &mut found.copies,
+                );
+            });
+        }
     }
+    found
+}
+
+fn walk_body(
+    expression: &Expression,
+    writing: &[bool],
+    capture_depth: &mut Vec<usize>,
+    all: &mut Vec<Counts>,
+    copies: &mut Vec<Counts>,
+) {
+    visit_expression_shallow(expression, &mut |expr| {
+        if let ExpressionKind::Closure { captures, body, .. } = &expr.kind {
+            for capture in captures {
+                if capture.local.0 >= capture_depth.len() {
+                    capture_depth.resize(capture.local.0.saturating_add(1), 0);
+                }
+                if let Some(depth) = capture_depth.get_mut(capture.local.0) {
+                    *depth = depth.saturating_add(1);
+                }
+            }
+            walk_body(body, writing, capture_depth, all, copies);
+            for capture in captures {
+                if let Some(depth) = capture_depth.get_mut(capture.local.0) {
+                    *depth = depth.saturating_sub(1);
+                }
+            }
+        }
+        note(&expr.kind, writing, capture_depth, all, copies);
+    });
 }
 
 /// The locals of `function` that bind a place to write it.
-fn writing(function: &Function) -> BTreeSet<LocalId> {
-    let Code::Body { body, .. } = &function.code else {
-        return BTreeSet::new();
+fn writing(function: &Function) -> Vec<bool> {
+    let body = match &function.code {
+        Code::Body { body, .. } => Some(body.as_ref()),
+        Code::Island(island) => island.proxied.as_ref().map(|proxied| &proxied.body),
+        Code::Declared { .. } => None,
     };
-    (0..body.locals.len())
-        .map(LocalId)
-        .filter(|local| {
-            body.local(*local)
-                .is_some_and(|declared| writes_through(&declared.ty))
-        })
+    let Some(body) = body else {
+        return Vec::new();
+    };
+    body.locals
+        .iter()
+        .map(|declared| writes_through(&declared.ty))
         .collect()
 }
 
+fn bump(
+    local: LocalId,
+    capture_depth: &[usize],
+    all: &mut Vec<Counts>,
+    copies: &mut Vec<Counts>,
+    update: impl Fn(&mut Counts),
+) {
+    Changes::update_slot(all, local, &update);
+    if capture_depth.get(local.0).copied().unwrap_or(0) > 0 {
+        Changes::update_slot(copies, local, update);
+    }
+}
+
 /// A mutable borrow of the local `place` is a part of.
-fn borrow(place: &Expression, counts: &mut BTreeMap<LocalId, Counts>) {
+fn borrow(
+    place: &Expression,
+    capture_depth: &[usize],
+    all: &mut Vec<Counts>,
+    copies: &mut Vec<Counts>,
+) {
     if let Some(local) = root(place) {
-        let entry = counts.entry(local).or_default();
-        entry.borrowed = entry.borrowed.saturating_add(1);
+        bump(local, capture_depth, all, copies, |entry| {
+            entry.borrowed = entry.borrowed.saturating_add(1);
+        });
     }
 }
 
 /// What `kind` does to the locals.
 fn note(
     kind: &ExpressionKind,
-    writing: &BTreeSet<LocalId>,
-    counts: &mut BTreeMap<LocalId, Counts>,
+    writing: &[bool],
+    capture_depth: &[usize],
+    all: &mut Vec<Counts>,
+    copies: &mut Vec<Counts>,
 ) {
-    let writes = |local: LocalId| writing.contains(&local);
+    let writes = |local: LocalId| writing.get(local.0).copied().unwrap_or(false);
     if let ExpressionKind::Local(local) = kind {
-        let entry = counts.entry(*local).or_default();
-        entry.mentioned = entry.mentioned.saturating_add(1);
+        bump(*local, capture_depth, all, copies, |entry| {
+            entry.mentioned = entry.mentioned.saturating_add(1);
+        });
     }
     if let ExpressionKind::Assign { target, .. } | ExpressionKind::AssignOp { target, .. } = kind {
         if let ExpressionKind::Local(local) = target.kind {
-            let entry = counts.entry(local).or_default();
-            entry.assigned = entry.assigned.saturating_add(1);
+            bump(local, capture_depth, all, copies, |entry| {
+                entry.assigned = entry.assigned.saturating_add(1);
+            });
         }
         if let Some(local) = root(target) {
-            let entry = counts.entry(local).or_default();
-            entry.written = entry.written.saturating_add(1);
+            bump(local, capture_depth, all, copies, |entry| {
+                entry.written = entry.written.saturating_add(1);
+            });
         }
     }
     // A `&mut` of an object of the runtime's is the object, which changes through itself and
@@ -218,19 +319,20 @@ fn note(
         && !mutable_reference_is_object(&place.ty)
         && let Some(local) = root(place)
     {
-        let entry = counts.entry(local).or_default();
-        entry.borrowed = entry.borrowed.saturating_add(1);
+        bump(local, capture_depth, all, copies, |entry| {
+            entry.borrowed = entry.borrowed.saturating_add(1);
+        });
     }
     // A pattern that binds a part of a place by mutable reference borrows the place so.
     if let ExpressionKind::Match { scrutinee, arms } = kind
         && arms.iter().any(|arm| binds_in_place(&arm.pattern, &writes))
     {
-        borrow(scrutinee, counts);
+        borrow(scrutinee, capture_depth, all, copies);
     }
     if let ExpressionKind::Let { scrutinee, pattern } = kind
         && binds_in_place(pattern, &writes)
     {
-        borrow(scrutinee, counts);
+        borrow(scrutinee, capture_depth, all, copies);
     }
     if let ExpressionKind::Block(block) = kind {
         for statement in &block.statements {
@@ -241,7 +343,7 @@ fn note(
             } = statement
                 && binds_in_place(pattern, &writes)
             {
-                borrow(initializer, counts);
+                borrow(initializer, capture_depth, all, copies);
             }
         }
     }
@@ -252,7 +354,8 @@ fn note(
         } = &callee.kind
         && let Some(local) = root(place)
     {
-        let entry = counts.entry(local).or_default();
-        entry.called = entry.called.saturating_add(1);
+        bump(local, capture_depth, all, copies, |entry| {
+            entry.called = entry.called.saturating_add(1);
+        });
     }
 }

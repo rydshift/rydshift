@@ -1,104 +1,134 @@
 //! Names, types and literals as Swift writes them.
 
+use std::fmt::Write as _;
+
 use super::super::{Case, Generic, Literal, Param, Relation, Requirement, Throws, Type};
 
-/// The words Swift reserves, which a name takes in backticks.
-const KEYWORDS: &[&str] = &[
-    "Any",
-    "Protocol",
-    "Self",
-    "Type",
-    "as",
-    "associatedtype",
-    "break",
-    "case",
-    "catch",
-    "class",
-    "continue",
-    "default",
-    "defer",
-    "deinit",
-    "do",
-    "else",
-    "enum",
-    "extension",
-    "fallthrough",
-    "false",
-    "fileprivate",
-    "for",
-    "func",
-    "guard",
-    "if",
-    "import",
-    "in",
-    "init",
-    "inout",
-    "internal",
-    "is",
-    "let",
-    "nil",
-    "open",
-    "operator",
-    "private",
-    "protocol",
-    "public",
-    "repeat",
-    "rethrows",
-    "return",
-    "self",
-    "some",
-    "static",
-    "struct",
-    "subscript",
-    "super",
-    "switch",
-    "throw",
-    "throws",
-    "true",
-    "try",
-    "typealias",
-    "var",
-    "where",
-    "while",
-    "any",
-    "await",
-];
+/// Whether `name` is a word Swift reserves, which a name takes in backticks.
+fn is_keyword(name: &str) -> bool {
+    matches!(
+        name,
+        "Any"
+            | "Protocol"
+            | "Self"
+            | "Type"
+            | "as"
+            | "associatedtype"
+            | "break"
+            | "case"
+            | "catch"
+            | "class"
+            | "continue"
+            | "default"
+            | "defer"
+            | "deinit"
+            | "do"
+            | "else"
+            | "enum"
+            | "extension"
+            | "fallthrough"
+            | "false"
+            | "fileprivate"
+            | "for"
+            | "func"
+            | "guard"
+            | "if"
+            | "import"
+            | "in"
+            | "init"
+            | "inout"
+            | "internal"
+            | "is"
+            | "let"
+            | "nil"
+            | "open"
+            | "operator"
+            | "private"
+            | "protocol"
+            | "public"
+            | "repeat"
+            | "rethrows"
+            | "return"
+            | "self"
+            | "some"
+            | "static"
+            | "struct"
+            | "subscript"
+            | "super"
+            | "switch"
+            | "throw"
+            | "throws"
+            | "true"
+            | "try"
+            | "typealias"
+            | "var"
+            | "where"
+            | "while"
+            | "any"
+            | "await"
+    )
+}
+
+/// Writes `name` as Swift reads it into `out`.
+pub(super) fn write_identifier(out: &mut String, name: &str) {
+    if is_keyword(name) {
+        out.push('`');
+        out.push_str(name);
+        out.push('`');
+    } else {
+        out.push_str(name);
+    }
+}
 
 /// `name` as Swift reads it.
 pub(super) fn identifier(name: &str) -> String {
-    if KEYWORDS.contains(&name) {
-        format!("`{name}`")
-    } else {
-        name.to_owned()
-    }
+    let mut out = String::with_capacity(name.len().saturating_add(2));
+    write_identifier(&mut out, name);
+    out
 }
 
-/// An argument's label: a keyword needs no escaping there but those that begin a parameter's
-/// own declaration.
-pub(super) fn argument_label(label: &str) -> String {
+/// Writes an argument's label into `out`: a keyword needs no escaping there but those that begin
+/// a parameter's own declaration.
+pub(super) fn write_argument_label(out: &mut String, label: &str) {
     match label {
-        "inout" | "var" | "let" => format!("`{label}`"),
-        _ => label.to_owned(),
+        "inout" | "var" | "let" => {
+            out.push('`');
+            out.push_str(label);
+            out.push('`');
+        }
+        _ => out.push_str(label),
     }
 }
 
-/// `<A, B>` of generic arguments, or nothing for none.
-fn arguments_text(arguments: &[Type]) -> String {
+/// Writes `<A, B>` of generic arguments into `out`, or nothing for none.
+fn write_arguments(out: &mut String, arguments: &[Type]) {
     if arguments.is_empty() {
-        String::new()
-    } else {
-        let arguments: Vec<String> = arguments.iter().map(type_text).collect();
-        format!("<{}>", arguments.join(", "))
+        return;
     }
+    out.push('<');
+    for (index, argument) in arguments.iter().enumerate() {
+        if index > 0 {
+            out.push_str(", ");
+        }
+        write_type(out, argument);
+    }
+    out.push('>');
 }
 
 pub(super) fn generics_text(generics: &[String]) -> String {
     if generics.is_empty() {
-        String::new()
-    } else {
-        let names: Vec<String> = generics.iter().map(|name| identifier(name)).collect();
-        format!("<{}>", names.join(", "))
+        return String::new();
     }
+    let mut out = String::new();
+    out.push('<');
+    for (index, name) in generics.iter().enumerate() {
+        if index > 0 {
+            out.push_str(", ");
+        }
+        write_identifier(&mut out, name);
+    }
+    out.push('>');
+    out
 }
 
 /// `<T, W0: P>` of generic parameters, or nothing for none.
@@ -106,14 +136,20 @@ pub(super) fn generic_params_text(generics: &[Generic]) -> String {
     if generics.is_empty() {
         return String::new();
     }
-    let generics: Vec<String> = generics
-        .iter()
-        .map(|generic| match &generic.conforms {
-            Some(conforms) => format!("{}: {}", identifier(&generic.name), type_text(conforms)),
-            None => identifier(&generic.name),
-        })
-        .collect();
-    format!("<{}>", generics.join(", "))
+    let mut out = String::new();
+    out.push('<');
+    for (index, generic) in generics.iter().enumerate() {
+        if index > 0 {
+            out.push_str(", ");
+        }
+        write_identifier(&mut out, &generic.name);
+        if let Some(conforms) = &generic.conforms {
+            out.push_str(": ");
+            write_type(&mut out, conforms);
+        }
+    }
+    out.push('>');
+    out
 }
 
 /// ` where A == B, ..` of same-type requirements, or nothing for none.
@@ -121,154 +157,197 @@ pub(super) fn requirements_text(requirements: &[Requirement]) -> String {
     if requirements.is_empty() {
         return String::new();
     }
-    let requirements: Vec<String> = requirements
-        .iter()
-        .map(|requirement| {
-            let relation = match requirement.relation {
-                Relation::Same => " ==",
-                Relation::Conforms => ":",
-            };
-            format!(
-                "{}{relation} {}",
-                type_text(&requirement.left),
-                type_text(&requirement.right)
-            )
-        })
-        .collect();
-    format!(" where {}", requirements.join(", "))
+    let mut out = String::from(" where ");
+    for (index, requirement) in requirements.iter().enumerate() {
+        if index > 0 {
+            out.push_str(", ");
+        }
+        write_type(&mut out, &requirement.left);
+        match requirement.relation {
+            Relation::Same => out.push_str(" == "),
+            Relation::Conforms => out.push_str(": "),
+        }
+        write_type(&mut out, &requirement.right);
+    }
+    out
 }
 
 pub(super) fn case_text(case: &Case) -> String {
-    if case.fields.is_empty() {
-        return format!("case {}", identifier(&case.name));
+    let mut out = String::from("case ");
+    write_identifier(&mut out, &case.name);
+    if !case.fields.is_empty() {
+        out.push('(');
+        for (index, (label, ty)) in case.fields.iter().enumerate() {
+            if index > 0 {
+                out.push_str(", ");
+            }
+            if let Some(label) = label {
+                write_identifier(&mut out, label);
+                out.push_str(": ");
+            }
+            write_type(&mut out, ty);
+        }
+        out.push(')');
     }
-    let fields: Vec<String> = case
-        .fields
-        .iter()
-        .map(|(label, ty)| match label {
-            Some(label) => format!("{}: {}", identifier(label), type_text(ty)),
-            None => type_text(ty),
-        })
-        .collect();
-    format!("case {}({})", identifier(&case.name), fields.join(", "))
+    out
 }
 
-pub(super) fn label_text(label: Option<&str>) -> String {
-    label.map(|label| format!("{label}: ")).unwrap_or_default()
+pub(super) fn write_label(out: &mut String, label: Option<&str>) {
+    if let Some(label) = label {
+        out.push_str(label);
+        out.push_str(": ");
+    }
 }
 
 pub(super) fn param_text(param: &Param) -> String {
-    let label = match &param.label {
-        Some(label) if *label == param.name => String::new(),
-        Some(label) => format!("{} ", identifier(label)),
-        None => "_ ".to_owned(),
-    };
-    let inout = if param.inout { "inout " } else { "" };
+    let mut out = String::new();
+    match &param.label {
+        Some(label) if *label == param.name => {}
+        Some(label) => {
+            write_identifier(&mut out, label);
+            out.push(' ');
+        }
+        None => out.push_str("_ "),
+    }
+    write_identifier(&mut out, &param.name);
+    out.push_str(": ");
+    if param.inout {
+        out.push_str("inout ");
+    }
     // A function a parameter takes may be kept, as a Rust closure may be, unless its witness
     // requires a nonescaping function or the parameter is `inout`.
-    let escaping = if param.escaping && !param.inout && matches!(param.ty, Type::Function { .. }) {
-        "@escaping "
-    } else {
-        ""
-    };
-    format!(
-        "{label}{}: {inout}{escaping}{}",
-        identifier(&param.name),
-        type_text(&param.ty)
-    )
+    if param.escaping && !param.inout && matches!(param.ty, Type::Function { .. }) {
+        out.push_str("@escaping ");
+    }
+    write_type(&mut out, &param.ty);
+    out
+}
+
+pub(super) fn write_throws(out: &mut String, throws: Option<&Throws>) {
+    if let Some(throws) = throws {
+        out.push_str(" throws(");
+        write_type(out, &throws.ty);
+        out.push(')');
+    }
 }
 
 pub(super) fn throws_text(throws: Option<&Throws>) -> String {
-    throws
-        .map(|throws| format!(" throws({})", type_text(&throws.ty)))
-        .unwrap_or_default()
+    let mut out = String::new();
+    write_throws(&mut out, throws);
+    out
 }
 
-/// The source of `ty`.
-pub fn type_text(ty: &Type) -> String {
+/// Writes the source of `ty` into `out`.
+pub(super) fn write_type(out: &mut String, ty: &Type) {
     match ty {
         Type::Named { path, arguments } => {
-            let path: Vec<String> = path.iter().map(|part| identifier(part)).collect();
-            format!("{}{}", path.join("."), arguments_text(arguments))
+            for (index, part) in path.iter().enumerate() {
+                if index > 0 {
+                    out.push('.');
+                }
+                write_identifier(out, part);
+            }
+            write_arguments(out, arguments);
         }
         Type::Tuple(parts) => {
-            let parts: Vec<String> = parts.iter().map(type_text).collect();
-            format!("({})", parts.join(", "))
+            out.push('(');
+            for (index, part) in parts.iter().enumerate() {
+                if index > 0 {
+                    out.push_str(", ");
+                }
+                write_type(out, part);
+            }
+            out.push(')');
         }
-        Type::Metatype(base) => format!("{}.Type", type_text(base)),
+        Type::Metatype(base) => {
+            write_type(out, base);
+            out.push_str(".Type");
+        }
         Type::Function {
             params,
             throws,
             output,
         } => {
+            out.push('(');
             // A function a function takes may be kept, as a closure literal's parameter says.
-            let params: Vec<String> = params
-                .iter()
-                .map(|param| match param {
-                    Type::Function { .. } => format!("@escaping {}", type_text(param)),
-                    Type::Named { .. }
-                    | Type::Tuple(_)
-                    | Type::Metatype(_)
-                    | Type::Conforming
-                    | Type::Any
-                    | Type::Existential(_)
-                    | Type::Opaque(_)
-                    | Type::Member { .. } => type_text(param),
-                })
-                .collect();
-            let throws = throws.as_ref().map_or_else(String::new, |thrown| {
-                format!(" throws({})", type_text(thrown))
-            });
-            format!("({}){throws} -> {}", params.join(", "), type_text(output))
+            for (index, param) in params.iter().enumerate() {
+                if index > 0 {
+                    out.push_str(", ");
+                }
+                if matches!(param, Type::Function { .. }) {
+                    out.push_str("@escaping ");
+                }
+                write_type(out, param);
+            }
+            out.push(')');
+            if let Some(thrown) = throws {
+                out.push_str(" throws(");
+                write_type(out, thrown);
+                out.push(')');
+            }
+            out.push_str(" -> ");
+            write_type(out, output);
         }
-        Type::Conforming => "Self".to_owned(),
-        Type::Any => "Any".to_owned(),
-        Type::Existential(protocol) => format!("any {}", type_text(protocol)),
+        Type::Conforming => out.push_str("Self"),
+        Type::Any => out.push_str("Any"),
+        Type::Existential(protocol) => {
+            out.push_str("any ");
+            write_type(out, protocol);
+        }
         Type::Opaque(protocols) => {
-            let protocols: Vec<String> = protocols.iter().map(type_text).collect();
-            format!("some {}", protocols.join(" & "))
+            out.push_str("some ");
+            for (index, protocol) in protocols.iter().enumerate() {
+                if index > 0 {
+                    out.push_str(" & ");
+                }
+                write_type(out, protocol);
+            }
         }
         Type::Member {
             base,
             name,
             arguments,
-        } => format!(
-            "{}.{}{}",
-            type_text(base),
-            identifier(name),
-            arguments_text(arguments)
-        ),
+        } => {
+            write_type(out, base);
+            out.push('.');
+            write_identifier(out, name);
+            write_arguments(out, arguments);
+        }
     }
 }
 
-pub(super) fn literal_text(literal: &Literal) -> String {
+/// The source of `ty`.
+pub fn type_text(ty: &Type) -> String {
+    let mut out = String::new();
+    write_type(&mut out, ty);
+    out
+}
+
+pub(super) fn write_literal(out: &mut String, literal: &Literal) {
     match literal {
-        Literal::Bool(value) => value.to_string(),
+        Literal::Bool(value) => out.push_str(if *value { "true" } else { "false" }),
         Literal::Integer {
             magnitude,
             negative,
         } => {
             if *negative {
-                format!("-{magnitude}")
-            } else {
-                magnitude.to_string()
+                out.push('-');
             }
+            let _ = write!(out, "{magnitude}");
         }
-        Literal::Float(text) => text.clone(),
+        Literal::Float(text) => out.push_str(text),
         Literal::String(text) => {
-            let mut quoted = String::from("\"");
+            out.push('"');
             for character in text.chars() {
-                escape(character, &mut quoted);
+                escape(character, out);
             }
-            quoted.push('"');
-            quoted
+            out.push('"');
         }
-        Literal::Nil => "nil".to_owned(),
+        Literal::Nil => out.push_str("nil"),
         Literal::Scalar(character) => {
-            let mut quoted = String::from("\"");
-            escape(*character, &mut quoted);
-            quoted.push('"');
-            quoted
+            out.push('"');
+            escape(*character, out);
+            out.push('"');
         }
     }
 }
@@ -282,7 +361,7 @@ fn escape(character: char, quoted: &mut String) {
         '\r' => quoted.push_str("\\r"),
         '\t' => quoted.push_str("\\t"),
         character if character.is_control() || !character.is_ascii() => {
-            quoted.push_str(&format!("\\u{{{:x}}}", u32::from(character)));
+            let _ = write!(quoted, "\\u{{{:x}}}", u32::from(character));
         }
         character => quoted.push(character),
     }

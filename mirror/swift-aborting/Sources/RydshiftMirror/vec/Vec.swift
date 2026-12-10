@@ -39,7 +39,7 @@ public final class Vec<T> {
         }
     }
 
-    init(elements: [T], growth: VecGrowth, cap: Cap, placing: Placing<Vec<T>>? = nil) {
+    @usableFromInline init(elements: [T], growth: VecGrowth, cap: Cap, placing: Placing<Vec<T>>? = nil) {
         storedElements = elements
         storedGrowth = growth
         storedCap = cap
@@ -62,12 +62,12 @@ public final class Vec<T> {
     }
 
     /// A vector of `elements` as long as its capacity: an array's, a boxed slice's.
-    public convenience init(elements: [T], growth: VecGrowth) {
+    @inlinable public convenience init(elements: [T], growth: VecGrowth) {
         self.init(elements: elements, growth: growth, cap: Swift.UInt(elements.count))
     }
 
     /// `Vec::new`.
-    public convenience init(growth: VecGrowth) {
+    @inlinable public convenience init(growth: VecGrowth) {
         self.init(elements: [], growth: growth, cap: 0)
     }
 
@@ -169,16 +169,16 @@ public final class Vec<T> {
     }
 
     /// `len`.
-    public var len: Swift.UInt {
-        Swift.UInt(elements.count)
+    @inlinable public var len: Swift.UInt {
+        Swift.UInt(storedElements.count)
     }
 
-    public var isEmpty: Swift.Bool {
-        elements.isEmpty
+    @inlinable public var isEmpty: Swift.Bool {
+        storedElements.isEmpty
     }
 
     /// The place of the element at `index`, which is in range: what `iter_mut` yields of it.
-    public func place(_ index: Swift.Int) -> MutRef<T> {
+    @inlinable public func place(_ index: Swift.Int) -> MutRef<T> {
         MutRef(get: { self.elements[index] }, set: { written in self.elements[index] = written })
     }
 
@@ -451,15 +451,5 @@ public final class Vec<T> {
             let made = make()
             elements.append(made)
         }
-    }
-}
-
-/// Indexing by a position, which panics with Rust's message where the position is past the end.
-public enum Bounds {
-    public static func checked(_ index: Swift.UInt, _ count: Swift.Int, at location: Location) -> Swift.Int {
-        guard index < Swift.UInt(count) else {
-            Panics.raise("index out of bounds: the len is \(count) but the index is \(index)", at: location)
-        }
-        return Swift.Int(index)
     }
 }

@@ -3,23 +3,25 @@
 //! the type's `_drop` runs; a tuple's, an array's and a collection's is each part's, in order.
 //! Once one panics, the rest run as the panic unwinds (`drop_each`, and the runtime's `dropAll`).
 
+use rustc_hash::{FxHashMap, FxHashSet};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, Captures, StdAssociatedType, Type};
 
 use crate::SwiftCodegen;
 use crate::drops::glues::drop_glue_parameter;
 use crate::generics::callables::callable;
 use crate::runtime::Runtime;
-use crate::runtime::thrown::{panic_type, panics};
-use crate::swift::throws::may_throw;
-use crate::swift::{Catch, Expression, Statement, Type as SwiftType};
+use crate::runtime::thrown::panics;
+use crate::swift::{Expression, Statement, Type as SwiftType};
 use crate::types::runtime_future_output;
+pub(crate) use each::drop_each;
 use glues::HeldGlue;
 
 mod adts;
+mod each;
 pub(crate) mod glues;
 mod kept;
 pub(crate) mod projected;
@@ -34,6 +36,13 @@ pub(crate) const DROP: &str = "_drop";
 /// (`kept.rs`).
 pub(crate) const KEPT_DESTRUCTOR: &str = "_destructor";
 
+/// Cached drop-glue query results for one module.
+#[derive(Default)]
+pub(crate) struct GlueCache {
+    pub(super) concrete: FxHashMap<Type, Glue>,
+    pub(super) declared: FxHashMap<SymbolId, Glue>,
+}
+
 /// What dropping a value of a type runs.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum Glue {
@@ -41,13 +50,19 @@ pub(crate) enum Glue {
     Runs,
 }
 
-impl Glue {
-    fn and(self, other: Glue) -> Glue {
-        match (self, other) {
-            (Glue::Runs, _) | (_, Glue::Runs) => Glue::Runs,
-            (Glue::Nothing, Glue::Nothing) => Glue::Nothing,
-        }
-    }
+fn is_leaf_no_glue(ty: &Type) -> bool {
+    matches!(
+        ty,
+        Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::Slice(_)
+    )
 }
 
 impl SwiftCodegen<'_> {
@@ -65,14 +80,37 @@ impl SwiftCodegen<'_> {
     /// that drops one, where the item may drop its values, or its `Owning`'s drop, where the item
     /// takes it as one, and nothing otherwise.
     pub(crate) fn glue(&self, ty: &Type) -> Glue {
-        self.glue_within(ty, &mut Vec::new())
-    }
-
-    fn glue_within(&self, ty: &Type, visiting: &mut Vec<Type>) -> Glue {
-        if visiting.contains(ty) {
+        if is_leaf_no_glue(ty) {
             return Glue::Nothing;
         }
-        visiting.push(ty.clone());
+        let cacheable = !ty.flags().has_type_param() && !ty.flags().has_projection();
+        if cacheable && let Some(&cached) = self.glue_cache.borrow().concrete.get(ty) {
+            return cached;
+        }
+        let glue = self.glue_within(ty, &mut FxHashSet::default());
+        if cacheable {
+            self.glue_cache
+                .borrow_mut()
+                .concrete
+                .insert(ty.clone(), glue);
+        }
+        glue
+    }
+
+    fn glue_within(&self, ty: &Type, visiting: &mut FxHashSet<Type>) -> Glue {
+        if is_leaf_no_glue(ty) {
+            return Glue::Nothing;
+        }
+        if visiting.is_empty()
+            && !ty.flags().has_type_param()
+            && !ty.flags().has_projection()
+            && let Some(&cached) = self.glue_cache.borrow().concrete.get(ty)
+        {
+            return cached;
+        }
+        if !visiting.insert(ty.clone()) {
+            return Glue::Nothing;
+        }
         let glue = match ty {
             Type::Adt(symbol, arguments, constants) => match self.context.index.adt(*symbol) {
                 Some(adt) => self.adt_glue(adt, (arguments, constants), visiting),
@@ -191,28 +229,34 @@ impl SwiftCodegen<'_> {
                 Captures::Unknown => Glue::Runs,
             },
         };
-        visiting.pop();
+        visiting.remove(ty);
         glue
     }
 
     /// What dropping each of `parts` runs.
-    fn parts_glue(&self, parts: &[Type], visiting: &mut Vec<Type>) -> Glue {
-        parts.iter().fold(Glue::Nothing, |glue, part| {
-            glue.and(self.glue_within(part, visiting))
-        })
+    fn parts_glue(&self, parts: &[Type], visiting: &mut FxHashSet<Type>) -> Glue {
+        for part in parts {
+            if self.glue_within(part, visiting) == Glue::Runs {
+                return Glue::Runs;
+            }
+        }
+        Glue::Nothing
     }
 
     /// The glue of what a pointer owns of `parts`: each of them, but each element of a slice,
     /// which the pointer owns as a whole.
-    fn owned_glue(&self, parts: &[Type], visiting: &mut Vec<Type>) -> Glue {
-        parts.iter().fold(Glue::Nothing, |glue, part| {
+    fn owned_glue(&self, parts: &[Type], visiting: &mut FxHashSet<Type>) -> Glue {
+        for part in parts {
             let owned = if let Type::Slice(element) = part {
                 element
             } else {
                 part
             };
-            glue.and(self.glue_within(owned, visiting))
-        })
+            if self.glue_within(owned, visiting) == Glue::Runs {
+                return Glue::Runs;
+            }
+        }
+        Glue::Nothing
     }
 
     /// Whether a value of `ty` has glue to run, reporting at `span` glue that is not generated.
@@ -419,43 +463,6 @@ impl SwiftCodegen<'_> {
                 .tried(),
         )])
     }
-}
-
-/// Runs each of `drops` in order, and once one panics, the rest as the panic unwinds: each but the
-/// last in a `do` whose `catch` runs those after it through the runtime's `unwinding`.
-pub(crate) fn drop_each(drops: Vec<Vec<Statement>>) -> Vec<Statement> {
-    let drops: Vec<Vec<Statement>> = drops.into_iter().filter(|drop| !drop.is_empty()).collect();
-    let mut statements = Vec::new();
-    let mut remaining = drops.as_slice();
-    while let Some((drop, after)) = remaining.split_first() {
-        remaining = after;
-        let rest: Vec<Statement> = after.iter().flatten().cloned().collect();
-        if rest.is_empty() || !may_throw(drop) {
-            statements.extend(drop.iter().cloned());
-            continue;
-        }
-        statements.push(Statement::Do {
-            label: None,
-            body: drop.clone(),
-            catch: Some(Catch {
-                name: "dropping".to_owned(),
-                thrown: panic_type(),
-                body: vec![
-                    Statement::Expression(Runtime::Panics.value().member("unwinding").call(vec![
-                        Expression::name("dropping"),
-                        Expression::Closure {
-                            params: Vec::new(),
-                            throws: Some(panics()),
-                            output: SwiftType::unit(),
-                            body: rest,
-                        },
-                    ])),
-                    Statement::Throw(Expression::name("dropping")),
-                ],
-            }),
-        });
-    }
-    statements
 }
 
 /// Whether a trait object of `trait_id` drops the value it was made of: one of the crate's, or the
