@@ -107,7 +107,11 @@ final classes (`RustString`, `Vec`, `Box`) that hold what they own alone, so a m
 object (and a type may hold itself through a box, which a Swift value cannot) and
 a one-field tuple is `Tuple1`, whose standard witnesses include its field's `Default`;
 a `&mut` of one is the object; `Memory.functionAddress` exposes the stable address word used by
-a function-pointer-to-integer cast; `MutSlice` keeps a vector, array place, or boxed slice as its
+a function-pointer-to-integer cast; `RawPointers` reads through a raw pointer, checked as rustc's
+`CheckNull` is by `Panics.raiseNonUnwinding` (`lang/RawPointers.swift`), and gives a pointer to an
+object or to a value an island keeps its address and its witnesses through the kind of its type
+(`lang/PointerKinds.swift`, `lang/PointerWitnesses.swift`, `island/IslandPlaced.swift`), and
+`RustAtomicPointer` is `AtomicPtr` of a kind, under a `Monitor` (`sync/atomic/`); `MutSlice` keeps a vector, array place, or boxed slice as its
 storage, writing mutations of boxed elements back to that box. Its windows lend a `&mut [T; N]`
 as a `MutRef` of their elements (`first_chunk_mut` and its kin, `as_mut_array`), and lend
 `as_chunks_mut`'s arrays and `as_flattened_mut`'s elements as a `MutSlice` read and written

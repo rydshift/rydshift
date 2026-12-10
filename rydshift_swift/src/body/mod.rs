@@ -26,6 +26,7 @@ pub(crate) mod operators;
 pub(crate) mod owned;
 mod parts;
 pub(crate) mod patterns;
+pub(crate) mod pointers;
 mod reassigned;
 pub(crate) mod references;
 mod resume;

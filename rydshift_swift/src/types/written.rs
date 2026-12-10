@@ -17,7 +17,10 @@ use super::{float, integer, runtime_future_output, stepped};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType};
 
 mod named;
+mod pointers;
 mod system;
+
+pub(crate) use pointers::Addressing;
 
 use system::{c_text_type, env_type, fs_type, path_type, proc_macro_type, process_type};
 
@@ -150,6 +153,11 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Assume, _) => SwiftType::Tuple(
                 std::iter::repeat_n(SwiftType::named("Swift", &["Bool"]), 4).collect(),
             ),
+            Type::Std(StdType::Atomic, held)
+                if let Some(Type::RawPointer { pointee, .. }) = held.first() =>
+            {
+                self.atomic_pointer_type(pointee, span)?
+            }
             // A type of the runtime's of the same name, generic at what it holds or at nothing.
             Type::Std(std_type, arguments) if let Some((runtime, holds)) = plain(*std_type) => {
                 runtime.ty(match holds {
@@ -419,10 +427,7 @@ impl SwiftCodegen<'_> {
                 function
             }
             Type::TraitObject(object) => self.trait_object_type(object, span)?,
-            Type::RawPointer { .. } => {
-                self.raw_pointer(span);
-                return None;
-            }
+            Type::RawPointer { pointee, .. } => self.raw_pointer_type(pointee, span)?,
             // Every other standard type is an iterator or a type of the threads' above, which
             // each is once the driver resolves its type arguments.
             Type::Std(_, _) => {

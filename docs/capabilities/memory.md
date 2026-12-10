@@ -19,6 +19,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `fixtures::pointer_format` | held | held | not held | not held |
 | `fixtures::pointer_identity` | held | held | not held | not held |
 | `fixtures::pointer_integers` | held | held | not held | not held |
+| `fixtures::raw_objects` | held | held | not held | not held |
 | `fixtures::raw_pointers` | held | not held | not held | not held |
 | `fixtures::tabled_layouts` | held | held | not held | not held |
 | `fixtures::trait_combined_layouts` | held | held | not held | not held |
@@ -33,4 +34,5 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground::object_layouts` | held | held | not held | not held |
 | `testground::pointers` | held | held | not held | not held |
 | `testground::raw_addresses` | held | not held | not held | not held |
+| `testground::raw_identities` | held | held | not held | not held |
 | `testground::wide_sizes` | held | held | not held | not held |

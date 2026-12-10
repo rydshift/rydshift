@@ -18,9 +18,10 @@ pub(crate) fn hosts() -> BTreeSet<HostPlatform> {
     BTreeSet::from([HostPlatform::Apple])
 }
 
-/// The needs Swift expresses: layout queries and threads, Swift's own.
+/// The needs Swift expresses: layout queries and threads, Swift's own, and raw pointers at whole
+/// values, each what a `&mut` of its pointee is.
 pub(crate) fn expressed() -> BTreeSet<Need> {
-    BTreeSet::from([Need::LayoutQuery, Need::Threads])
+    BTreeSet::from([Need::LayoutQuery, Need::Threads, Need::RawPointer])
 }
 
 /// Swift has values, references, calls, layouts and threads of its own. Every other need is set

@@ -335,6 +335,7 @@ impl Runtime {
             Runtime::OwningGlue => "OwningGlue",
             Runtime::FnPointer => "FnPointer",
             Runtime::FnPointerEq => "FnPointerEq",
+            Runtime::RawPointers => "RawPointers",
             Runtime::FnAddresses => "FnAddresses",
             Runtime::ErasedGlue => "ErasedGlue",
             Runtime::ErasedIterator => "ErasedIterator",

@@ -1,0 +1,93 @@
+//! Raw pointers: either is what a `&mut` of its pointee is, or `nil`, and an `AtomicPtr` holds one
+//! under the runtime's lock. Each pointer type has a kind of the runtime's, which says how its
+//! pointers have addresses, if they do.
+
+use rydshift_ir::adt::Representation;
+use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::{Ty, Type};
+
+use crate::SwiftCodegen;
+use crate::runtime::{Concurrency, Runtime};
+use crate::swift::Type as SwiftType;
+use crate::types::mutable_reference_is_object;
+
+/// How pointers to a type have addresses.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Addressing {
+    /// Erased to `*const ()`: the object a pointer to one was, or what keeps a pointer to a value
+    /// an island keeps beside its address.
+    Erased,
+    /// Each the object of the runtime's it points at.
+    Object,
+    /// Each the `MutRef` of a value an island keeps, at the island's address of it.
+    Kept,
+}
+
+impl SwiftCodegen<'_> {
+    /// What a pointer to `pointee` holds where it is not null: the `&mut` of the pointee, and of
+    /// `*const ()`, a pointer erased of its type, the object it was made of.
+    pub(crate) fn pointer_target(&self, pointee: &Ty, span: Option<SpanId>) -> Option<SwiftType> {
+        if matches!(pointee.as_ref(), Type::Unit) {
+            return Some(SwiftType::named("Swift", &["AnyObject"]));
+        }
+        self.swift_type(
+            &Type::Reference {
+                mutable: true,
+                pointee: pointee.clone(),
+            },
+            span,
+        )
+    }
+
+    /// The Swift type of a raw pointer to `pointee`.
+    pub(crate) fn raw_pointer_type(&self, pointee: &Ty, span: Option<SpanId>) -> Option<SwiftType> {
+        Some(SwiftType::Named {
+            path: vec!["Swift".to_owned(), "Optional".to_owned()],
+            arguments: vec![self.pointer_target(pointee, span)?],
+        })
+    }
+
+    /// The Swift type of an `AtomicPtr` of pointers to `pointee`.
+    pub(crate) fn atomic_pointer_type(
+        &self,
+        pointee: &Ty,
+        span: Option<SpanId>,
+    ) -> Option<SwiftType> {
+        Some(
+            Runtime::Concurrency(Concurrency::RustAtomicPointer)
+                .ty(vec![self.pointer_kind(pointee, span)?]),
+        )
+    }
+
+    /// How a pointer to `pointee` has an address, if it does: a value Swift holds by value has
+    /// none, nor does a trait object, whose existential has no identity.
+    pub(crate) fn pointer_addressing(&self, pointee: &Type) -> Option<Addressing> {
+        match pointee {
+            Type::Unit => Some(Addressing::Erased),
+            Type::TraitObject(_) => None,
+            Type::Adt(symbol, ..)
+                if self
+                    .context
+                    .index
+                    .adt(*symbol)
+                    .is_some_and(|adt| matches!(adt.representation, Representation::Opaque(_))) =>
+            {
+                Some(Addressing::Kept)
+            }
+            _ if mutable_reference_is_object(pointee) => Some(Addressing::Object),
+            _ => None,
+        }
+    }
+
+    /// The runtime's kind of pointers to `pointee`.
+    pub(crate) fn pointer_kind(&self, pointee: &Type, span: Option<SpanId>) -> Option<SwiftType> {
+        let kinds = Runtime::RawPointers.ty(Vec::new());
+        let target = || self.pointer_target(&Ty::new(pointee.clone()), span);
+        Some(match self.pointer_addressing(pointee) {
+            Some(Addressing::Erased) => kinds.member("Erased", Vec::new()),
+            Some(Addressing::Object) => kinds.member("Objects", vec![target()?]),
+            Some(Addressing::Kept) => kinds.member("Kept", vec![self.swift_type(pointee, span)?]),
+            None => kinds.member("Unaddressed", vec![target()?]),
+        })
+    }
+}

@@ -267,6 +267,15 @@ public enum Panics {
         }
     }
 
+    /// A panic that cannot unwind, as `panic_nounwind` begins one: the hook is handed `message`,
+    /// a `&'static str`, begun at `location`, and the process aborts.
+    public static func raiseNonUnwinding(_ message: Swift.String, at location: Location) -> Never {
+        if case .immediateAbort = strategy { Io.abort() }
+        PanicHook.run(Panic(raised: Array(message.utf8), .literal, at: location))
+        Io.writeStderr(Array("thread caused non-unwinding panic. aborting.\n".utf8))
+        Io.abort()
+    }
+
     /// The hook reported both panics as each began; Rust panics a third time, which cannot
     /// unwind, and aborts.
     static func abortInCleanup() -> Never {

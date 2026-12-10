@@ -1,5 +1,6 @@
-//! The atomics: the runtime's `RustAtomic<T>` of a `bool` or an integer, whose methods are Rust's
-//! by their names in camel case, and the fences of its `AtomicOrdering` (`sync/atomic/`).
+//! The atomics: the runtime's `RustAtomic<T>` of a `bool` or an integer and its
+//! `RustAtomicPointer` of a raw pointer, whose methods are Rust's by their names in camel case,
+//! and the fences of its `AtomicOrdering` (`sync/atomic/`).
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -59,10 +60,25 @@ impl<'ir> Lowering<'ir, '_> {
             AtomicFunction::Method(method) => method,
         };
         let held = self.atomic_value(method, arguments, span)?;
+        let pointee = match held {
+            Type::RawPointer { pointee, .. } => Some(pointee),
+            _ => None,
+        };
+        // An `AtomicPtr` exchanges by the address it holds, which a pointer to a value Swift holds
+        // by value has none of.
+        if let Some(pointee) = pointee
+            && exchanges(method)
+        {
+            self.module.addressed(pointee, span)?;
+        }
         match lowered(method) {
             Lowered::Made => {
-                let atomic =
-                    Runtime::Concurrency(Concurrency::RustAtomic).ty(vec![self.ty(held, span)?]);
+                let atomic = match pointee {
+                    Some(pointee) => self.module.atomic_pointer_type(pointee, Some(span))?,
+                    None => {
+                        Runtime::Concurrency(Concurrency::RustAtomic).ty(vec![self.ty(held, span)?])
+                    }
+                };
                 let values = self.operands(arguments.iter(), out)?;
                 Some(SwiftExpression::TypeName(atomic).call(values))
             }
@@ -89,8 +105,8 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// The type of the value the atomic a call reaches holds: what `new` is handed, or the
     /// argument of the atomic's type. The runtime holds a `bool` or an integer, as the
-    /// `Synchronization` module's `Atomic` does; Rust has no method of an atomic of a type
-    /// parameter, so a call's is always known.
+    /// `Synchronization` module's `Atomic` does, or a raw pointer under its lock; Rust has no
+    /// method of an atomic of a type parameter, so a call's is always known.
     fn atomic_value(
         &self,
         method: AtomicMethod,
@@ -127,7 +143,8 @@ impl<'ir> Lowering<'ir, '_> {
                 | IntType::U64
                 | IntType::U128
                 | IntType::Usize,
-            ) => Some(held),
+            )
+            | Type::RawPointer { .. } => Some(held),
             Type::Unit
             | Type::Never
             | Type::Char
@@ -136,7 +153,6 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Parameter(_)
             | Type::Projection { .. }
             | Type::Reference { .. }
-            | Type::RawPointer { .. }
             | Type::Tuple(_)
             | Type::Array { .. }
             | Type::Slice(_)
@@ -148,12 +164,24 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Host(_) => {
                 self.module.error(
                     span,
-                    "rydshift: an atomic of what is no `bool` or integer",
+                    "rydshift: an atomic of what is no `bool`, integer or raw pointer",
                 );
                 None
             }
         }
     }
+}
+
+/// Whether `method` compares the value the atomic holds with another.
+fn exchanges(method: AtomicMethod) -> bool {
+    matches!(
+        method,
+        AtomicMethod::CompareExchange
+            | AtomicMethod::CompareExchangeWeak
+            | AtomicMethod::FetchUpdate
+            | AtomicMethod::Update
+            | AtomicMethod::TryUpdate
+    )
 }
 
 /// The runtime's form of `method`.

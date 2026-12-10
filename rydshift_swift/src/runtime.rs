@@ -231,6 +231,7 @@ pub(crate) enum Runtime {
     OwningGlue,
     FnPointer,
     FnPointerEq,
+    RawPointers,
     FnAddresses,
     ErasedGlue,
     ErasedIterator,

@@ -321,7 +321,7 @@ impl SwiftCodegen<'_> {
         Some(Declaration::Struct {
             name,
             generics,
-            conforms: Vec::new(),
+            conforms: vec![Runtime::Island(IslandType::Placed).ty(Vec::new())],
             requirements,
             members: vec![
                 Declaration::Stored {
@@ -390,7 +390,7 @@ fn held(
     Declaration::Struct {
         name,
         generics,
-        conforms: Vec::new(),
+        conforms: vec![Runtime::Island(IslandType::Placed).ty(Vec::new())],
         requirements,
         members: vec![
             Declaration::Stored {

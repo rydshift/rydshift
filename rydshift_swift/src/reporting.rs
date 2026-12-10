@@ -28,15 +28,6 @@ impl SwiftCodegen<'_> {
         }
     }
 
-    /// A raw pointer, which the back end expresses none of: what has one is set aside for the
-    /// island before it is generated.
-    pub(crate) fn raw_pointer(&self, span: Option<SpanId>) {
-        self.error_at(
-            span,
-            "rydshift: a raw pointer came to the Swift back end, which sets aside what has one; this is a bug in rydshift",
-        );
-    }
-
     /// A binding of a platform the back end does not reach, which the resolver rejects.
     pub(crate) fn unreached(&self, span: Option<SpanId>, platform: HostPlatform) {
         self.error_at(

@@ -12,12 +12,6 @@ pub fn first(values: &[u32]) -> u32 {
     unsafe { *start }
 }
 
-pub fn shown(value: &u8) -> String {
-    format!("{value:p}")
-    //~^ ERROR rydshift: the Swift back end cannot translate this Rust (raw pointers)
-    //~^^ HELP set `islands = true` in rydshift.toml, or pass `--islands`
-}
-
 unsafe extern "C" {
     //~^ ERROR rydshift: the Swift back end cannot translate this Rust (foreign items)
     //~^^ HELP set `islands = true` in rydshift.toml, or pass `--islands`

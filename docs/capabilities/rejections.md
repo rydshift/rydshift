@@ -55,6 +55,7 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::standard_library_frontier` | held | held | not held | not held |
 | `fail::swift_function_pointer_debug` | n/a | held | n/a | n/a |
 | `fail::swift_needs` | n/a | held | n/a | n/a |
+| `fail::swift_pointer_addresses` | n/a | held | n/a | n/a |
 | `fail::swift_translate_attributes` | n/a | held | n/a | n/a |
 | `fail::swift_translation_config_paths` | n/a | held | n/a | n/a |
 | `fail::swiftui_builders` | n/a | held | n/a | n/a |

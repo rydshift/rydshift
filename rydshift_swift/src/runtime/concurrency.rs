@@ -35,6 +35,7 @@ pub(crate) enum Concurrency {
     TryRecvError,
     RecvTimeoutError,
     RustAtomic,
+    RustAtomicPointer,
     RustAtomicValue,
     AtomicOrdering,
 }
@@ -73,6 +74,7 @@ impl Concurrency {
             Self::TryRecvError => "TryRecvError",
             Self::RecvTimeoutError => "RecvTimeoutError",
             Self::RustAtomic => "RustAtomic",
+            Self::RustAtomicPointer => "RustAtomicPointer",
             Self::RustAtomicValue => "RustAtomicValue",
             Self::AtomicOrdering => "AtomicOrdering",
         }

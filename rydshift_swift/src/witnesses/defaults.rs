@@ -110,6 +110,13 @@ impl SwiftCodegen<'_> {
                 self.swift_type(ty, Some(span))?
                     .member("Default", vec![empty])
             }
+            // An `AtomicPtr`'s default is null, which no pointer's `Default` makes.
+            Type::Std(StdType::Atomic, held)
+                if matches!(held.first(), Some(Type::RawPointer { .. })) =>
+            {
+                self.swift_type(ty, Some(span))?
+                    .member("Default", Vec::new())
+            }
             Type::Std(StdType::Atomic, held) if let Some(value) = held.first() => self
                 .swift_type(ty, Some(span))?
                 .member("Default", vec![self.default_witness(value, proof, span)?]),

@@ -33,9 +33,7 @@ impl Primitive {
             Type::Bool => Some(Primitive::Bool),
             Type::Char => Some(Primitive::Char),
             Type::Unit => Some(Primitive::Unit),
-            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
-                Primitive::of(pointee)
-            }
+            Type::Reference { pointee, .. } => Primitive::of(pointee),
             Type::Never
             | Type::Str
             | Type::Parameter(_)
@@ -47,6 +45,7 @@ impl Primitive {
             | Type::TraitObject(_)
             | Type::Adt(..)
             | Type::Std(..)
+            | Type::RawPointer { .. }
             | Type::Host(_) => None,
         }
     }
@@ -208,6 +207,10 @@ impl<'ir> Lowering<'ir, '_> {
                 self.function_address(left, &lhs.ty, span)?,
                 self.function_address(right, &rhs.ty, span)?,
             ));
+        }
+        if let Type::RawPointer { pointee, .. } = &lhs.ty {
+            self.caller_consumed |= caller.is_some();
+            return self.pointer_comparison(op, (lhs, rhs), pointee, span, out);
         }
         let witnessed = proof.filter(|proof| by_witness(proof, [&lhs.ty, &rhs.ty].into_iter()));
         if let Some(proof) = witnessed {

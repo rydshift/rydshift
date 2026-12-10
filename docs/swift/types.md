@@ -60,6 +60,33 @@ initialized output type; the array intrinsic feeding a vector keeps its array re
 stored by a box or vector retain an owning callable as their representation; only vector methods
 that invoke a callback adapt and clean it up.
 
+## Raw pointers
+
+Swift expresses `Need::RawPointer`. Either raw pointer is what a `&mut` of its pointee is, or
+`nil`: the `MutRef` of a value Swift holds by value, the object of one of the runtime's, and of
+`*const ()` the `AnyObject` it was erased from (`types/written/pointers.rs`). A `&mut` or an object
+made a pointer is written as it is; a shared reference to a value is the `MutRef` of the place it
+borrows where Swift holds that place in a variable or behind a `&mut`, so the pointer reads what is
+written there later, and otherwise `RawPointers.fixed`, whose write is refused as Rust leaves it
+undefined (`body/pointers.rs`). A pointer to an object made of a place the function, or a closure in
+it, gives a new value whole, or a place that holds one (`Replaced`), is refused at its span: the
+pointer keeps the object.
+
+A pointer has an address where it points at an object, the object's own (`Unmanaged`), or at a value
+an island keeps, the island's address of it, which the value's handle holds: such a type conforms to
+`IslandPlaced`. Each pointer type has a kind of the runtime's that says which
+(`RawPointers.Objects`, `Kept`, `Erased` of `*const ()`, and `Unaddressed`), and one with an address
+is compared, ordered, hashed, written by `{:p}` and `Debug`, cast to an integer or to `*const ()`,
+and exchanged by an `AtomicPtr`, through `RawPointers.Thin` of its kind, a wide one by its metadata
+after its address; a `{:p}` of a reference to one is `RawPointers.Referenced` or `KeptReferenced`. A
+pointer to a value an island keeps erased to `*const ()` is a `RawPointers.Placement`, the pointer
+beside its address. Each of those of a pointer to a struct, an integer or a trait object is refused at
+its span, as a value Swift holds by value is no place with an address. An `AtomicPtr` is
+the runtime's `RustAtomicPointer`, under its lock. A read through a pointer carries the driver's
+null check: `RawPointers.referenced` and `dereferenced` report the panic and abort as Rust's
+non-unwinding one does, and an unchecked read of a null pointer to a zero-sized value reads one
+made of nothing, as Rust defines.
+
 ## Slices
 
 A shared borrow of a slice is a Swift `ArraySlice` of what it borrows, which counts from where it

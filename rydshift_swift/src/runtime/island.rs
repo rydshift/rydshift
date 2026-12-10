@@ -247,6 +247,9 @@ pub(crate) enum IslandType {
     /// pointer's metadata.
     WideHandle,
     Kept,
+    /// What a type whose values stay in an island conforms to, which a pointer to one reads the
+    /// island's address of.
+    Placed,
     /// What makes an error object whose value crosses to an island as itself.
     Payloads,
     Reader,
@@ -268,6 +271,7 @@ impl IslandType {
             IslandType::Elements => "IslandElements",
             IslandType::WideHandle => "IslandWideHandle",
             IslandType::Kept => "IslandKept",
+            IslandType::Placed => "IslandPlaced",
             IslandType::Payloads => "IslandPayloads",
             IslandType::Reader => "IslandReader",
             IslandType::Writer => "IslandWriter",

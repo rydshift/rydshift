@@ -207,6 +207,7 @@ pub mod projections_owned;
 pub mod ranged_loops;
 pub mod ranges;
 pub mod raw_addresses;
+pub mod raw_identities;
 pub mod reached_for_each;
 pub mod reached_objects;
 pub mod read_buffers;

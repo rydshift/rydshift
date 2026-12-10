@@ -25,12 +25,8 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let value = self.value(operand, out)?;
-        let (generics, requirements) = match &self.machine_scope {
-            Some(scope) => (scope.generics.as_slice(), scope.requirements.as_slice()),
-            None => (&[][..], &[][..]),
-        };
         self.module
-            .cast_value(value, &operand.ty, target, (generics, requirements), span)
+            .cast_value(value, &operand.ty, target, self.cast_scope(), span)
     }
 }
 
@@ -47,6 +43,9 @@ impl SwiftCodegen<'_> {
     ) -> Option<SwiftExpression> {
         if from == target {
             return Some(value);
+        }
+        if matches!(from, Type::RawPointer { .. }) {
+            return self.pointer_cast(value, (from, target), scope, span);
         }
         let truncated = |to: IntType, value: SwiftExpression| {
             SwiftExpression::TypeName(integer(to)).call_labelled("truncatingIfNeeded", value)

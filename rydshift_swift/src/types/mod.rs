@@ -10,6 +10,8 @@ pub(crate) mod substituted;
 pub(crate) mod threads;
 mod written;
 
+pub(crate) use written::Addressing;
+
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::host::HostType;

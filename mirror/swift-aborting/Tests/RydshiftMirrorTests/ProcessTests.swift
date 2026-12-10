@@ -34,7 +34,7 @@ private func ran(_ output: RustResult<ProcessOutput, IoError>) -> ProcessOutput?
         #expect(Process.exitStatusContinued(ProcessExitStatus(raw: 0x137f)))
     #else
         let shown = try [0, 256, 0x8b, 0x137f, 0xffff, -1].map { (raw: Int32) in
-            try formatted { value in try ProcessExitStatus.Display.fmt(Process.exitStatusFromRaw(raw), value) }
+            try formatted { value in ProcessExitStatus.Display.fmt(Process.exitStatusFromRaw(raw), value) }
         }
         #expect(
             shown == [
