@@ -16,7 +16,7 @@ use rydshift_ir::translation::Translation;
 use super::deferred::Errors;
 use super::spans::SpanTable;
 use super::{Resolver, local_crate_key};
-use super::{host, items};
+use super::{host, items, types};
 
 /// The path of a module from the crate root: the name of each module it is in, and its own. A
 /// module declared inside an item, as a method of an impl, which no path names, is one segment of
@@ -156,6 +156,7 @@ pub fn declare_crate(
         adt_contents: RefCell::default(),
         recorded_contents: RefCell::default(),
         recorded_projections: RefCell::default(),
+        coroutines: types::coroutine::Coroutines::default(),
         quiet: Cell::new(false),
         constructing: Cell::new(false),
         pinning: Cell::new(false),

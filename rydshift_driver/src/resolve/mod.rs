@@ -187,6 +187,8 @@ pub struct Resolver<'tcx> {
     /// crate's IR, and what is kept of them (`held::HeldItems`).
     bodies: RefCell<Option<rydshift_ir::link::BodyWriter>>,
     held: RefCell<rydshift_ir::held::HeldItems>,
+    /// The coroutines whose types are being resolved (`types/coroutine.rs`).
+    coroutines: types::coroutine::Coroutines<'tcx>,
     /// Per-session and per-resolver memoization caches (`caches.rs`).
     pub(in crate::resolve) caches: caches::ResolverCaches<'tcx>,
 }
@@ -382,6 +384,17 @@ impl<'tcx> Resolver<'tcx> {
 }
 
 /// The path of `def_id` that every build of its crate gives it.
+/// The stack left below which resolving what nests first grows the stack, and by how much: code a
+/// macro writes, and the types combinators build, nest far deeper than the compiler thread's stack
+/// holds, as rustc's own passes allow.
+const RED_ZONE: usize = 100 * 1024;
+const GROWN_BY: usize = 1024 * 1024;
+
+/// Runs `enter`, which resolves a nested expression or type, on a stack grown where it runs low.
+pub(in crate::resolve) fn nested<R>(enter: impl FnOnce() -> R) -> R {
+    stacker::maybe_grow(RED_ZONE, GROWN_BY, enter)
+}
+
 pub(in crate::resolve) fn item_path(tcx: TyCtxt<'_>, def_id: DefId) -> ItemPath {
     ItemPath(tcx.def_path(def_id).to_string_no_crate_verbose())
 }

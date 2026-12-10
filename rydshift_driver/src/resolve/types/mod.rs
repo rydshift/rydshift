@@ -8,7 +8,6 @@ use rydshift_ir::host::HostType;
 use rydshift_ir::host::swift::SwiftHostType;
 use rydshift_ir::need::Need;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Ty as IrTy;
 use rydshift_ir::types::tried::standard_projection;
 use rydshift_ir::types::{
@@ -21,13 +20,13 @@ use super::items::associated_type_id;
 
 mod closure;
 mod consts;
+pub(super) mod coroutine;
 mod iterator_items;
 pub(super) mod projected;
 mod std_adt;
 
 impl<'tcx> Resolver<'tcx> {
     /// The IR type of `ty`. `span` is where an unsupported type is reported.
-    #[track_caller]
     pub fn resolve_type(&self, ty: Ty<'tcx>, span: Span) -> Type {
         let cacheable = !self.quiet.get()
             && !self.resolving_short_circuiting_fold()
@@ -49,8 +48,11 @@ impl<'tcx> Resolver<'tcx> {
         }
         let reported_before = self.reported.get();
         let computed_before = self.computed.borrow().len();
-        let resolved = self.resolve_type_uncached(ty, span);
+        let begun = self.coroutines.begin();
+        let resolved = super::nested(|| self.resolve_type_uncached(ty, span));
+        let holds_anywhere = self.coroutines.finish(begun);
         if let Some(key) = cache_key
+            && holds_anywhere
             && self.reported.get() == reported_before
             && self.computed.borrow().len() == computed_before
         {
@@ -62,7 +64,6 @@ impl<'tcx> Resolver<'tcx> {
         resolved
     }
 
-    #[track_caller]
     fn resolve_type_uncached(&self, ty: Ty<'tcx>, span: Span) -> Type {
         // What only the platform knows stays opaque: Swift names it by its protocols. What Rust
         // made is the type it made.
@@ -217,32 +218,7 @@ impl<'tcx> Resolver<'tcx> {
                 }
             }
             TyKind::Coroutine(definition, coroutine_args) => {
-                let mut arguments =
-                    vec![self.resolve_type(coroutine_args.as_coroutine().return_ty(), span)];
-                // What it captured and what it keeps from one suspension to the next is its own
-                // to drop, where that has a destructor.
-                let typing_env = self.typing_env();
-                let captured = coroutine_args.as_coroutine().upvar_tys().iter();
-                let kept = self
-                    .tcx
-                    .mir_coroutine_witnesses(*definition)
-                    .into_iter()
-                    .flat_map(|witness| &witness.field_tys)
-                    .map(|field| {
-                        ty::EarlyBinder::bind(self.tcx, field.ty)
-                            .instantiate(self.tcx, coroutine_args)
-                            .skip_normalization()
-                    });
-                for held in captured.chain(kept) {
-                    let held = self.tcx.erase_and_anonymize_regions(held);
-                    if held.needs_drop(self.tcx, typing_env) {
-                        let held = self.resolve_type(held, span);
-                        if !arguments.get(1..).unwrap_or_default().contains(&held) {
-                            arguments.push(held);
-                        }
-                    }
-                }
-                Type::Std(StdType::Future, Tys::new(arguments))
+                self.coroutine_type(ty, *definition, coroutine_args, span)
             }
             TyKind::Dynamic(predicates, ..) => {
                 // An object of auto traits alone has nothing to call: it is named by the first.
@@ -453,7 +429,6 @@ impl<'tcx> Resolver<'tcx> {
         }
     }
 
-    #[track_caller]
     pub(super) fn unresolved_type(&self, ty: Ty<'tcx>, span: Span) -> Type {
         self.error(span, format!("rydshift: the type `{ty}` is not supported"));
         Type::Never
