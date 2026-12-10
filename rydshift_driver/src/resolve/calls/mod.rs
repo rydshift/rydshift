@@ -13,8 +13,10 @@ mod impls;
 mod iterator;
 mod layouts;
 mod library_impls;
+mod manual_drops;
 mod non_zero;
 mod option_deref;
+mod pin_maps;
 mod pointers;
 mod proofs;
 mod provided;
@@ -30,6 +32,7 @@ mod templates;
 mod thir_parts;
 mod threads;
 mod tried;
+mod type_names;
 mod unchecked_casts;
 mod unchecked_gets;
 pub(in crate::resolve) mod unmade;
@@ -166,6 +169,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         };
         let operands = match self.unchecked_get(site, callee, callee_args, operands) {
             Ok(got) => return got,
+            Err(operands) => operands,
+        };
+        let operands = match self.named_type(site, callee, callee_args, operands) {
+            Ok(named) => return named,
+            Err(operands) => operands,
+        };
+        let operands = match self.mapped_pin(site, callee, operands) {
+            Ok(mapped) => return mapped,
+            Err(operands) => operands,
+        };
+        let operands = match self.manual_drop(site, callee, operands) {
+            Ok(read) => return read,
             Err(operands) => operands,
         };
         match self.resolver.host_item(callee) {

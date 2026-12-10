@@ -31,7 +31,9 @@ such atoms binds each and is missing where any is.
 `size_of`, `align_of`, their `*_val` forms, and `Layout::new` read these layouts directly: concrete
 queries use rustc's known answer and generic queries read the handed layout type. A trait object
 retains the concrete `RustLayout` from its unsizing coercion for dynamic `*_val` queries;
-`offset_of!` remains the constant rustc resolves. Every `Need` in generated code is lowered inside
+`offset_of!` remains the constant rustc resolves. `type_name` and `type_name_of_val` of a type a
+call names in full are the constant rustc's intrinsic gives; of a type parameter, the handed layout
+type's `name()`. Every `Need` in generated code is lowered inside
 the function, witness or member scope whose classified requirements supply it; meeting one outside
 such a scope is an internal error.
 

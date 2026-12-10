@@ -45,7 +45,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     | LayoutFunction::OffsetOf
                     | LayoutFunction::NeedsDrop
                     | LayoutFunction::New
-                    | LayoutFunction::Array => {
+                    | LayoutFunction::Array
+                    | LayoutFunction::TypeName
+                    | LayoutFunction::TypeNameOfVal => {
                         return self.rejected(span, "rydshift: a mismatched Layout query");
                     }
                 };
@@ -58,7 +60,9 @@ impl<'a> TsCodegen<'_, 'a> {
             | LayoutFunction::OffsetOf
             | LayoutFunction::NeedsDrop
             | LayoutFunction::New
-            | LayoutFunction::Array => {
+            | LayoutFunction::Array
+            | LayoutFunction::TypeName
+            | LayoutFunction::TypeNameOfVal => {
                 if matches!(
                     function,
                     LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal
@@ -165,6 +169,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     LayoutFunction::NeedsDrop => self
                         .js
                         .not(self.js.member(layout, SortLayoutField::DropFree.as_str())),
+                    LayoutFunction::TypeName => {
+                        self.js.member(layout, SortLayoutField::Name.as_str())
+                    }
+                    // The reference is evaluated, and what it refers to is not read.
+                    LayoutFunction::TypeNameOfVal => {
+                        let Some(value) = values.next() else {
+                            return self
+                                .rejected(span, "rydshift: `type_name_of_val` without its value");
+                        };
+                        self.js.sequence([
+                            value,
+                            self.js.member(layout, SortLayoutField::Name.as_str()),
+                        ])
+                    }
                     LayoutFunction::Size | LayoutFunction::Align => {
                         self.rejected(span, "rydshift: a mismatched type layout query")
                     }

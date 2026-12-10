@@ -1115,6 +1115,12 @@ internal: rydshift: {what} without its pointer
 internal: rydshift: rustc type-checked an arithmetic operator on raw pointers
 internal: rydshift: no layout of what a raw pointer read here points at
 internal: rydshift: a raw pointer read without the layout of what it points at
+internal: rydshift: `type_name_of_val` without its value
+internal: rydshift: a pin's map without its pin and closure
+internal: rydshift: a pin's map of what is no pin
+internal: rydshift: a `ManuallyDrop` read without its slot
+internal: rydshift: a `ManuallyDrop` read of what is no reference
+internal: rydshift: a `ManuallyDrop` read of what is no `ManuallyDrop`
 internal: rydshift: a method every impl tracks, as a value without where it is called
 internal: rydshift: a trait object of a trait with a generic associated type, which rustc rejects
 internal: rydshift: the closure `{ty}` is not a closure where it is made

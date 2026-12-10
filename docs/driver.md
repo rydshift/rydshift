@@ -177,6 +177,10 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     including an upcast from a user trait object with `Iterator` as a supertrait; the shared
     pointers, cells and locks preserve the source allocation, and an object in a
     `ManuallyDrop` drops nothing.
+    `calls/` builds a few library functions of others it already has: `type_name` of a type
+    named in full is its name, a pin's `map_unchecked` is the pin of what its closure gives of
+    the pin's reference, whose call hands a tracked closure the line `core::pin` calls it on,
+    and `ManuallyDrop::drop` and `take` read the slot's value out, the first then dropping it.
     An impl of nightly `Iterator::try_fold` is the one standard generic
     method whose `Try` bound is represented by the iterator runtimes instead of a trait record:
     `generics.rs` omits that bound and its `Output` equality, and `types/mod.rs` normalizes the

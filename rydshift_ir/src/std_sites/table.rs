@@ -3377,6 +3377,12 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             250,
             5,
         ),
+        StdPanicSite::Library(LibrarySite::PinMapUnchecked) => {
+            (SiteFile::Library("library/core/src/pin.rs"), 1544, 27)
+        }
+        StdPanicSite::Library(LibrarySite::PinMapUncheckedMut) => {
+            (SiteFile::Library("library/core/src/pin.rs"), 1650, 27)
+        }
         StdPanicSite::Library(LibrarySite::BoolClamp) => {
             (SiteFile::Library("library/core/src/cmp.rs"), 2383, 13)
         }

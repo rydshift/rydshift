@@ -1,5 +1,6 @@
 //! The sites of the rest of the library: comparisons and clones of wrappers, `Ord`'s defaults,
-//! `NonZero`, `Wrapping` and `Saturating`, clamps, radixes and the `Fn` traits.
+//! `NonZero`, `Wrapping` and `Saturating`, clamps, radixes, the `Fn` traits and what a pin's
+//! `map_unchecked` calls.
 mod env;
 mod probes;
 mod proc_macro_sites;
@@ -133,6 +134,33 @@ fn non_zero_sites() -> io::Result<()> {
     site("fnCall", 8, 1, || called_by_fn(tracked_value))?;
     site("fnMutCallMut", 8, 1, || called_by_fn_mut(tracked_value))?;
     site("fnOnceCallOnce", 8, 1, || called_by_fn_once(tracked_value))?;
+    // A tracked closure a pin's `map_unchecked` calls reports the line it is called on there.
+    site("pinMapUnchecked", 8, 1, || {
+        let value = 0_u8;
+        // SAFETY: the closure gives back the reference it is handed, whose value never moves.
+        let _mapped = unsafe {
+            Pin::new(&value).map_unchecked(
+                #[track_caller]
+                |pinned: &u8| {
+                    tracked_value();
+                    pinned
+                },
+            )
+        };
+    })?;
+    site("pinMapUncheckedMut", 8, 1, || {
+        let mut value = 0_u8;
+        // SAFETY: the closure gives back the reference it is handed, whose value never moves.
+        let _mapped = unsafe {
+            Pin::new(&mut value).map_unchecked_mut(
+                #[track_caller]
+                |pinned: &mut u8| {
+                    tracked_value();
+                    pinned
+                },
+            )
+        };
+    })?;
     record_caught("boolClamp", || {
         let _value = false.clamp(black_box(true), false);
     })?;
@@ -244,6 +272,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "nonZeroNegI16Overflow", "nonZeroNegI32Overflow", "nonZeroNegI64Overflow",
         "nonZeroNegI128Overflow", "nonZeroNegIsizeOverflow", "floatClampF32", "floatClampF64",
         "closureCloneCapture", "boolClamp", "futurePinPoll", "tryIntoTryFrom", "tryFromInto", "fnCall", "fnMutCallMut", "fnOnceCallOnce",
+        "pinMapUnchecked", "pinMapUncheckedMut",
         "iteratorMaxByKeyCompare", "iteratorMinByKeyCompare", "integerFromStrRadixI8",
         "integerFromStrRadixI16", "integerFromStrRadixI32", "integerFromStrRadixI64",
         "integerFromStrRadixI128", "integerFromStrRadixIsize", "integerFromStrRadixU8",

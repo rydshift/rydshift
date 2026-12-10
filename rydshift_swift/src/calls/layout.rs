@@ -37,7 +37,9 @@ impl<'ir> Lowering<'ir, '_> {
                     | LayoutFunction::OffsetOf
                     | LayoutFunction::NeedsDrop
                     | LayoutFunction::New
-                    | LayoutFunction::Array => return None,
+                    | LayoutFunction::Array
+                    | LayoutFunction::TypeName
+                    | LayoutFunction::TypeNameOfVal => return None,
                 };
                 Some(usize(value.member(member)))
             }
@@ -48,7 +50,9 @@ impl<'ir> Lowering<'ir, '_> {
             | LayoutFunction::OffsetOf
             | LayoutFunction::NeedsDrop
             | LayoutFunction::New
-            | LayoutFunction::Array => {
+            | LayoutFunction::Array
+            | LayoutFunction::TypeName
+            | LayoutFunction::TypeNameOfVal => {
                 // An object of the crate's, or one that only holds its value, keeps the layout of
                 // what it was made of.
                 if matches!(
@@ -70,6 +74,26 @@ impl<'ir> Lowering<'ir, '_> {
                 }
                 let site = call.layouts?;
                 let kind = self.module.handed_layout_kind(site, span)?;
+                if function == LayoutFunction::TypeName {
+                    return Some(
+                        SwiftExpression::TypeName(kind)
+                            .member("name")
+                            .call(Vec::new()),
+                    );
+                }
+                // The reference is evaluated, and what it refers to is not read.
+                if function == LayoutFunction::TypeNameOfVal {
+                    let value = self.one(arguments, span, out)?;
+                    out.push(Statement::Assign {
+                        target: SwiftExpression::name("_"),
+                        value,
+                    });
+                    return Some(
+                        SwiftExpression::TypeName(kind)
+                            .member("name")
+                            .call(Vec::new()),
+                    );
+                }
                 if function == LayoutFunction::NeedsDrop {
                     return Some(SwiftExpression::Prefix {
                         operator: "!",
@@ -131,7 +155,11 @@ impl<'ir> Lowering<'ir, '_> {
                         let values = self.operands(arguments.iter(), out)?;
                         usize(layout.member("fieldOffset").call(values))
                     }
-                    LayoutFunction::NeedsDrop | LayoutFunction::Size | LayoutFunction::Align => {
+                    LayoutFunction::NeedsDrop
+                    | LayoutFunction::Size
+                    | LayoutFunction::Align
+                    | LayoutFunction::TypeName
+                    | LayoutFunction::TypeNameOfVal => {
                         return None;
                     }
                 })

@@ -187,6 +187,8 @@ sites! {
         FnCall,
         FnMutCallMut,
         FnOnceCallOnce,
+        PinMapUnchecked,
+        PinMapUncheckedMut,
         IteratorMaxByKeyCompare,
         IteratorMinByKeyCompare,
         IntegerFromStrRadixI8,

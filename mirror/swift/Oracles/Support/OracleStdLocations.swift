@@ -758,6 +758,8 @@ public func oracleStdLocationsTable() -> StdLocations {
             fnCall: oraclePanicLocation,
             fnMutCallMut: oraclePanicLocation,
             fnOnceCallOnce: oraclePanicLocation,
+            pinMapUnchecked: oraclePanicLocation,
+            pinMapUncheckedMut: oraclePanicLocation,
             iteratorMaxByKeyCompare: oraclePanicLocation,
             iteratorMinByKeyCompare: oraclePanicLocation,
             integerFromStrRadixI8: oraclePanicLocation,

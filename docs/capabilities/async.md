@@ -9,6 +9,7 @@ Async functions and blocks, futures, wakers and pinning. What each status means 
 | `fixtures::async_parameter_drops` | held | held | not held | not held |
 | `fixtures::async_steps` | held | held | not held | not held |
 | `fixtures::pin_box_mutation` | held | held | not held | not held |
+| `fixtures::pin_maps` | held | held | not held | not held |
 | `fixtures::pinned_object_receivers` | held | held | not held | not held |
 | `fixtures::poll_values` | held | held | not held | not held |
 | `fixtures::recursive_futures` | held | held | not held | not held |

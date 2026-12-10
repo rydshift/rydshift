@@ -249,5 +249,6 @@ pub mod vector_capacities;
 pub mod vectored;
 pub mod wide_sizes;
 pub mod windows_arrays;
+pub mod wrapped_reads;
 pub mod wrapped_sums;
 pub mod writers;

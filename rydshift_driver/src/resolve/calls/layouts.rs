@@ -74,6 +74,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     | LayoutFunction::NeedsDrop
                     | LayoutFunction::New
                     | LayoutFunction::Array
+                    | LayoutFunction::TypeName
+                    | LayoutFunction::TypeNameOfVal
             )
         ) {
             // A slice's or text's size is its length times its element's, whose layout is

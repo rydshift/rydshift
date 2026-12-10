@@ -184,7 +184,8 @@ emitted at direct sites retain their comparison metadata.
 queries use rustc's known answer and generic queries read the handed `SortLayout`. A trait object
 retains the concrete layout from its unsizing coercion for dynamic `*_val` queries when its erased
 value has a concrete sized layout; objects of unsized values leave it absent; `offset_of!` remains
-the constant rustc resolves.
+the constant rustc resolves. `type_name` and `type_name_of_val` of a type a call names in full are the
+constant rustc's intrinsic gives; of a type parameter, the handed layout's `name`.
 
 A value whose destructor reads layouts stores them under the runtime's destructor symbol where it is
 built, beside any records of the destructor's bounds; its drop glue hands both to `drop`. The same

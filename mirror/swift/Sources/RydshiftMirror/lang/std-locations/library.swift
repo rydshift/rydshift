@@ -179,6 +179,8 @@ public struct LibraryLocations: Sendable {
     public let fnCall: Location
     public let fnMutCallMut: Location
     public let fnOnceCallOnce: Location
+    public let pinMapUnchecked: Location
+    public let pinMapUncheckedMut: Location
     public let iteratorMaxByKeyCompare: Location
     public let iteratorMinByKeyCompare: Location
     public let integerFromStrRadixI8: Location
@@ -405,6 +407,8 @@ public struct LibraryLocations: Sendable {
         fnCall: Location,
         fnMutCallMut: Location,
         fnOnceCallOnce: Location,
+        pinMapUnchecked: Location,
+        pinMapUncheckedMut: Location,
         iteratorMaxByKeyCompare: Location,
         iteratorMinByKeyCompare: Location,
         integerFromStrRadixI8: Location,
@@ -630,6 +634,8 @@ public struct LibraryLocations: Sendable {
         self.fnCall = fnCall
         self.fnMutCallMut = fnMutCallMut
         self.fnOnceCallOnce = fnOnceCallOnce
+        self.pinMapUnchecked = pinMapUnchecked
+        self.pinMapUncheckedMut = pinMapUncheckedMut
         self.iteratorMaxByKeyCompare = iteratorMaxByKeyCompare
         self.iteratorMinByKeyCompare = iteratorMinByKeyCompare
         self.integerFromStrRadixI8 = integerFromStrRadixI8
