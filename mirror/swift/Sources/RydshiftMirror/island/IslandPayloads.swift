@@ -75,7 +75,7 @@ public final class IslandPayloads: @unchecked Sendable {
 /// Whether the program holds a payload of the type whose identity is the `length` bytes at
 /// `identity` as its value, which the island then gives it as one.
 @_cdecl("rydshift_payload_known")
-func rydshiftPayloadKnown(_ identity: UnsafePointer<UInt8>?, _ length: Swift.UInt) -> UInt32 {
+public func rydshiftPayloadKnown(_ identity: UnsafePointer<UInt8>?, _ length: Swift.UInt) -> UInt32 {
     guard let identity, let count = Swift.Int(exactly: length) else { return 0 }
     let named = Swift.String(decoding: UnsafeBufferPointer(start: identity, count: count), as: UTF8.self)
     return IslandPayloads.shared.known(named) ? 1 : 0

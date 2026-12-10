@@ -29,22 +29,21 @@ async function simulator(): Promise<string> {
 
 /**
  * The arguments that build with the toolchain of Swift `version`, which swiftly installs for the user or
- * for every user. Xcode knows a toolchain by its identifier alone, and builds with its own where it
- * knows none by a name. swift.org's has no libraries of Mac Catalyst's to link, so an app of its is
- * compiled by the toolchain and linked by Xcode, against the SDK's.
+ * for every user. Passing `SWIFT_EXEC` compiles with the pinned toolchain's `swiftc` while Xcode resolves
+ * packages and links against the SDK with its own `clang`/`ld` (swift.org's toolchain ships no `ld` and
+ * no Mac Catalyst libraries).
  */
-async function toolchain(version: string, catalyst: boolean): Promise<string[]> {
+async function toolchain(version: string): Promise<string[]> {
 	const directories = [join(Deno.env.get("HOME") ?? "", "Library/Developer/Toolchains"), "/Library/Developer/Toolchains"];
 	for (const directory of directories) {
 		const found = join(directory, `swift-${version}-RELEASE.xctoolchain`);
-		const read = await new Deno.Command("/usr/bin/plutil", {
-			args: ["-extract", "CFBundleIdentifier", "raw", join(found, "Info.plist")],
-			stdout: "piped",
-			stderr: "null",
-		}).output();
-		if (!read.success) continue;
-		if (catalyst) return [`SWIFT_EXEC=${join(found, "usr/bin/swiftc")}`, "LIBRARY_SEARCH_PATHS=$(SDKROOT)/usr/lib/swift"];
-		return ["-toolchain", new TextDecoder().decode(read.stdout).trim()];
+		const swiftc = join(found, "usr/bin/swiftc");
+		try {
+			await Deno.stat(swiftc);
+			return [`SWIFT_EXEC=${swiftc}`, "LIBRARY_SEARCH_PATHS=$(SDKROOT)/usr/lib/swift"];
+		} catch {
+			continue;
+		}
 	}
 	throw new Error(`Swift ${version}, which .swift-version pins, is not installed where Xcode finds toolchains: \`swiftly install ${version}\``);
 }
@@ -68,7 +67,7 @@ const { app, project, scheme, destination } = await chosen();
 const version = (await Deno.readTextFile(join(ROOT_DIR, ".swift-version"))).trim();
 const args = [
 	"test",
-	...(await toolchain(version, destination === CATALYST)),
+	...(await toolchain(version)),
 	"-project",
 	join(APPLE_DIR, app, `${project}.xcodeproj`),
 	"-scheme",

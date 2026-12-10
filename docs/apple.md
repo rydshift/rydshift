@@ -416,12 +416,11 @@ translates the app's crate, generates its project and runs its UI tests. Each ap
 of its own: Xcode resolves one graph of packages for a project, and the two translations are
 packages of the same modules. The UIKit app is translated for iOS and for Catalyst, the SwiftUI
 app for the Mac too, and one package serves them only where the translations are the same. Xcode
-builds it with the toolchain `.swift-version` pins, which swiftly installs where Xcode finds
-toolchains and Xcode knows by its identifier alone (`-toolchain`), in the session's environment
-without pixi's, whose compiler variables Xcode would read as build settings, and resolves its
-packages with the package manager of its own Swift, so the runtime's manifest is of a version that
-one reads. swift.org's toolchain has no libraries of Mac Catalyst's, so a Catalyst app is compiled
-by its `swiftc` (`SWIFT_EXEC`) and linked by Xcode's `clang` against the SDK's.
+compiles it with the `swiftc` of the toolchain `.swift-version` pins (`SWIFT_EXEC`), which swiftly
+installs where Xcode finds toolchains, in the session's environment without pixi's, whose compiler
+variables Xcode would read as build settings, and resolves packages and links against the SDK's
+Swift libraries (`LIBRARY_SEARCH_PATHS=$(SDKROOT)/usr/lib/swift`) with Xcode's own `clang` and
+`ld`, since swift.org's toolchain ships neither `ld` nor Mac Catalyst libraries.
 
 A UI test of the SwiftUI app launches it with no window restored, since the Mac opens none where
 the launch before left one of a scene this one does not have. The case it shows, of views of the

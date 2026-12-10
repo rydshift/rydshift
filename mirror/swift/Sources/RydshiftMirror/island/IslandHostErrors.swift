@@ -88,7 +88,7 @@ final class IslandHostErrors: @unchecked Sendable {
 /// Formats the error at `handle` by the island's options, keeps the text for `rydshift_error_text`,
 /// and gives its length, or -1 where formatting failed.
 @_cdecl("rydshift_error_format")
-func rydshiftErrorFormat(
+public func rydshiftErrorFormat(
     _ handle: UInt64, _ debug: UInt32, _ spec: UnsafePointer<UInt8>?, _ length: Swift.UInt
 ) -> Int64 {
     do throws(Panic) {
@@ -109,7 +109,7 @@ func rydshiftErrorFormat(
 /// Writes the text of the last error formatted on this thread at `into`, where the island made
 /// room for it.
 @_cdecl("rydshift_error_text")
-func rydshiftErrorText(_ into: UnsafeMutablePointer<UInt8>?) {
+public func rydshiftErrorText(_ into: UnsafeMutablePointer<UInt8>?) {
     let state = ThreadState.current
     let text = state.errorText
     state.errorText = []
@@ -121,7 +121,7 @@ func rydshiftErrorText(_ into: UnsafeMutablePointer<UInt8>?) {
 
 /// The handle of the source of the error at `handle`, which it lends, or 0 for none.
 @_cdecl("rydshift_error_source")
-func rydshiftErrorSource(_ handle: UInt64) -> UInt64 {
+public func rydshiftErrorSource(_ handle: UInt64) -> UInt64 {
     do throws(Panic) {
         guard let source = try IslandHostErrors.shared.held(handle).source() else { return 0 }
         return IslandHostErrors.shared.lend(source)
@@ -134,7 +134,7 @@ func rydshiftErrorSource(_ handle: UInt64) -> UInt64 {
 /// The deprecated description of the error at `handle`, kept for `rydshift_error_text` as a
 /// formatting's text is, and its length, or -1 where it panicked.
 @_cdecl("rydshift_error_description")
-func rydshiftErrorDescription(_ handle: UInt64) -> Int64 {
+public func rydshiftErrorDescription(_ handle: UInt64) -> Int64 {
     do throws(Panic) {
         let description = try IslandHostErrors.shared.held(handle).description()
         ThreadState.current.errorText = Array(description.bytes)
@@ -147,7 +147,7 @@ func rydshiftErrorDescription(_ handle: UInt64) -> Int64 {
 
 /// The handle of the deprecated cause of the error at `handle`, which it lends, or 0 for none.
 @_cdecl("rydshift_error_cause")
-func rydshiftErrorCause(_ handle: UInt64) -> UInt64 {
+public func rydshiftErrorCause(_ handle: UInt64) -> UInt64 {
     do throws(Panic) {
         guard let cause = try IslandHostErrors.shared.held(handle).cause() else { return 0 }
         return IslandHostErrors.shared.lend(cause)
@@ -159,7 +159,7 @@ func rydshiftErrorCause(_ handle: UInt64) -> UInt64 {
 
 /// Lets go of the error at `handle`, which drops where the island owned it.
 @_cdecl("rydshift_error_release")
-func rydshiftErrorRelease(_ handle: UInt64, _ owned: UInt32) {
+public func rydshiftErrorRelease(_ handle: UInt64, _ owned: UInt32) {
     let error = IslandHostErrors.shared.takeBack(handle)
     guard owned == 1 else { return }
     do throws(Panic) {

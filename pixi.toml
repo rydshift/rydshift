@@ -25,15 +25,6 @@ verify = "cargo run --quiet -p cli --bin verify --"
 # The analysis of one crate run again from the file a build kept of it, with RYDSHIFT_KEEP_RUNS
 # set to a directory: `pixi run replay <file>`.
 replay = { cmd = "RYDSHIFT_DRIVER=$PIXI_PROJECT_ROOT/target/debug/rydshift-driver $PIXI_PROJECT_ROOT/target/debug/cargo-rydshift replay", depends-on = ["build:compiler"] }
-
-[target.linux-64.tasks]
-# The same under gdb, which stops where it crashes and prints the frames there.
-# The driver is run directly, with its toolchain's libraries, so the one fork gdb follows is the
-# replayed run's.
-# Stopped at each number of seconds instead, with its memory and stacks printed:
-# `replay:sample <file> <seconds>...`.
-"replay:sample" = { cmd = "bash tooling/replay-sample.sh", depends-on = ["build:compiler"] }
-"replay:gdb" = { cmd = "LD_LIBRARY_PATH=$(rustc --print sysroot)/lib gdb -batch -nx -ex 'set pagination off' -ex 'set follow-fork-mode child' -ex run -ex 'bt 60' -ex 'bt -25' --args $PIXI_PROJECT_ROOT/target/debug/rydshift-driver replay", depends-on = ["build:compiler"] }
 bump = "cargo run --quiet -p cli --bin bump -- $PIXI_PROJECT_ROOT"
 "release:swift" = "cargo run --quiet -p cli --bin release-swift -- $PIXI_PROJECT_ROOT"
 # Everything published, the crates last: their registry limits how many new ones a time takes.
@@ -127,6 +118,15 @@ publish = { depends-on = ["publish:jsr", "publish:npm", "publish:swift", "publis
 # configuration from the directory it runs in, and the repository's is nightly's, so it runs
 # from cargo's home.
 "check:stable" = "cd \"$CARGO_HOME\" && cargo +stable check --locked --all-targets --manifest-path \"$PIXI_PROJECT_ROOT/Cargo.toml\" -p rydshift_ir -p cargo_rydshift --target-dir \"$PIXI_PROJECT_ROOT/target/stable\""
+
+[target.linux-64.tasks]
+# The same under gdb, which stops where it crashes and prints the frames there.
+# The driver is run directly, with its toolchain's libraries, so the one fork gdb follows is the
+# replayed run's.
+# Stopped at each number of seconds instead, with its memory and stacks printed:
+# `replay:sample <file> <seconds>...`.
+"replay:sample" = { cmd = "bash tooling/replay-sample.sh", depends-on = ["build:compiler"] }
+"replay:gdb" = { cmd = "LD_LIBRARY_PATH=$(rustc --print sysroot)/lib gdb -batch -nx -ex 'set pagination off' -ex 'set follow-fork-mode child' -ex run -ex 'bt 60' -ex 'bt -25' --args $PIXI_PROJECT_ROOT/target/debug/rydshift-driver replay", depends-on = ["build:compiler"] }
 
 [dependencies]
 # Toolchain pinned in rust-toolchain.toml. brads-forge: not on conda-forge.

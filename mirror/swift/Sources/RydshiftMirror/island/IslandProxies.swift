@@ -419,7 +419,7 @@ func proxyAnswered(_ panicked: UnsafeMutablePointer<UInt64>?, _ body: () throws(
 /// Calls method `method` of the value at `entry` with the `length` bytes at `input`, and gives the
 /// length of its answer.
 @_cdecl("rydshift_proxy_call")
-func rydshiftProxyCall(
+public func rydshiftProxyCall(
     _ entry: UInt64, _ method: UInt32, _ input: UnsafePointer<UInt8>?, _ length: Swift.UInt,
     _ panicked: UnsafeMutablePointer<UInt64>?
 ) -> UInt64 {
@@ -438,7 +438,7 @@ func rydshiftProxyCall(
 
 /// Writes the answer of this thread's last call at `into`, where the island made room for it.
 @_cdecl("rydshift_proxy_answer")
-func rydshiftProxyAnswer(_ into: UnsafeMutablePointer<UInt8>?) {
+public func rydshiftProxyAnswer(_ into: UnsafeMutablePointer<UInt8>?) {
     let state = ThreadState.current
     let answer = state.proxyAnswer
     state.proxyAnswer = []
@@ -451,7 +451,7 @@ func rydshiftProxyAnswer(_ into: UnsafeMutablePointer<UInt8>?) {
 /// Lets go of the value at `entry`, which the island owned: the program drops it, answering as
 /// `rydshift_proxy_call` does.
 @_cdecl("rydshift_proxy_release")
-func rydshiftProxyRelease(_ entry: UInt64, _ panicked: UnsafeMutablePointer<UInt64>?) -> UInt64 {
+public func rydshiftProxyRelease(_ entry: UInt64, _ panicked: UnsafeMutablePointer<UInt64>?) -> UInt64 {
     proxyAnswered(panicked) { () throws(Panic) -> [UInt8] in
         guard let held = IslandProxies.shared.found(entry) else {
             fatalError("rydshift: the island let go of no value of the program's by the entry \(entry)")
@@ -464,7 +464,7 @@ func rydshiftProxyRelease(_ entry: UInt64, _ panicked: UnsafeMutablePointer<UInt
 /// Holds the value at `entry` by the slot whose implementations' entry is `types` too, of another
 /// call, and gives its entry there: none where the host holds neither.
 @_cdecl("rydshift_proxy_rehome")
-func rydshiftProxyRehome(_ entry: UInt64, _ types: UInt64) -> UInt64 {
+public func rydshiftProxyRehome(_ entry: UInt64, _ types: UInt64) -> UInt64 {
     guard let from = IslandProxies.shared.found(entry), let to = IslandProxies.shared.found(types) else {
         return 0
     }
@@ -473,14 +473,14 @@ func rydshiftProxyRehome(_ entry: UInt64, _ types: UInt64) -> UInt64 {
 
 /// Keeps the entry of a slot's implementations at `types` past the end of its call.
 @_cdecl("rydshift_proxy_retain")
-func rydshiftProxyRetain(_ types: UInt64) {
+public func rydshiftProxyRetain(_ types: UInt64) {
     IslandProxies.shared.found(types)?.holder.retain(types)
 }
 
 /// Holds each value the program hands the slot whose implementations' entry is `types` in the
 /// slot whose entry is `onto`, of another call: 1, or 0 where the host holds neither.
 @_cdecl("rydshift_proxy_alias")
-func rydshiftProxyAlias(_ types: UInt64, _ onto: UInt64) -> UInt64 {
+public func rydshiftProxyAlias(_ types: UInt64, _ onto: UInt64) -> UInt64 {
     guard let from = IslandProxies.shared.found(types), let to = IslandProxies.shared.found(onto) else {
         return 0
     }

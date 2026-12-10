@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render } from "../src/fmt/text.ts";
+import { HOST_OS } from "../src/fs/host.ts";
 import { kind, rawOsError } from "../src/io/error.ts";
 import { capacity, ofText } from "../src/path/os-str.ts";
 import { DebugCommand } from "../src/process/command-debug.ts";
@@ -35,24 +36,37 @@ function shell(script: string) {
 
 describe("a wait status", () => {
 	it("is shown as Rust's Unix library shows it", () => {
-		const shown = [0, 256, 0x8b, 0x137f, 0xffff, -1].map((raw) =>
-			render(exitStatusFromRaw(raw), DisplayExitStatus.fmt),
-		);
-		expect(shown).toEqual([
-			"exit status: 0",
-			"exit status: 1",
-			"signal: 11 (SIGSEGV) (core dumped)",
-			"stopped (not terminated) by signal: 19 (SIGSTOP)",
-			"continued (WIFCONTINUED)",
-			"unrecognised wait status: -1 0xffffffff",
-		]);
+		if (HOST_OS === "darwin") {
+			const shown = [0, 256, 0x8b, 0x117f, 0x137f].map((raw) =>
+				render(exitStatusFromRaw(raw), DisplayExitStatus.fmt),
+			);
+			expect(shown).toEqual([
+				"exit status: 0",
+				"exit status: 1",
+				"signal: 11 (SIGSEGV) (core dumped)",
+				"stopped (not terminated) by signal: 17 (SIGSTOP)",
+				"continued (WIFCONTINUED)",
+			]);
+		} else {
+			const shown = [0, 256, 0x8b, 0x137f, 0xffff, -1].map((raw) =>
+				render(exitStatusFromRaw(raw), DisplayExitStatus.fmt),
+			);
+			expect(shown).toEqual([
+				"exit status: 0",
+				"exit status: 1",
+				"signal: 11 (SIGSEGV) (core dumped)",
+				"stopped (not terminated) by signal: 19 (SIGSTOP)",
+				"continued (WIFCONTINUED)",
+				"unrecognised wait status: -1 0xffffffff",
+			]);
+		}
 		expect(render(256, DebugExitStatus.fmt)).toBe("ExitStatus(unix_wait_status(256))");
 	});
 
 	it("is read by the macros of the system", () => {
 		expect(exitStatusCode(768)).toBe(3);
 		expect(exitStatusSignal(15)).toBe(15);
-		expect(exitStatusStoppedSignal(0x137f)).toBe(19);
+		expect(exitStatusStoppedSignal(HOST_OS === "darwin" ? 0x117f : 0x137f)).toBe(HOST_OS === "darwin" ? 17 : 19);
 		expect(exitStatusCode(15)).toBeNull();
 		expect(exitStatusSignal(768)).toBeNull();
 	});

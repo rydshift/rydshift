@@ -34,23 +34,39 @@ private func failure<Value>(_ result: RustResult<Value, IoError>) -> IoError? {
 }
 
 @Test func aWaitStatusIsShownAsRustsUnixLibraryShowsIt() throws {
-    let shown = try [0, 256, 0x8b, 0x137f, 0xffff, -1].map { (raw: Int32) in
-        try formatted { try ProcessExitStatus.Display.fmt(Process.exitStatusFromRaw(raw), $0) }
-    }
-    #expect(
-        shown == [
-            "exit status: 0",
-            "exit status: 1",
-            "signal: 11 (SIGSEGV) (core dumped)",
-            "stopped (not terminated) by signal: 19 (SIGSTOP)",
-            "continued (WIFCONTINUED)",
-            "unrecognised wait status: -1 0xffffffff",
-        ])
+    #if canImport(Darwin)
+        let shown = try [0, 256, 0x8b, 0x117f, 0x137f].map { (raw: Int32) in
+            try formatted { try ProcessExitStatus.Display.fmt(Process.exitStatusFromRaw(raw), $0) }
+        }
+        #expect(
+            shown == [
+                "exit status: 0",
+                "exit status: 1",
+                "signal: 11 (SIGSEGV) (core dumped)",
+                "stopped (not terminated) by signal: 17 (SIGSTOP)",
+                "continued (WIFCONTINUED)",
+            ])
+        #expect(Process.exitStatusStoppedSignal(ProcessExitStatus(raw: 0x117f)) == 17)
+        #expect(Process.exitStatusContinued(ProcessExitStatus(raw: 0x137f)))
+    #else
+        let shown = try [0, 256, 0x8b, 0x137f, 0xffff, -1].map { (raw: Int32) in
+            try formatted { try ProcessExitStatus.Display.fmt(Process.exitStatusFromRaw(raw), $0) }
+        }
+        #expect(
+            shown == [
+                "exit status: 0",
+                "exit status: 1",
+                "signal: 11 (SIGSEGV) (core dumped)",
+                "stopped (not terminated) by signal: 19 (SIGSTOP)",
+                "continued (WIFCONTINUED)",
+                "unrecognised wait status: -1 0xffffffff",
+            ])
+        #expect(Process.exitStatusStoppedSignal(ProcessExitStatus(raw: 0x137f)) == 19)
+    #endif
     let debugged = try formatted { try ProcessExitStatus.Debug.fmt(ProcessExitStatus(raw: 256), $0) }
     #expect(debugged == "ExitStatus(unix_wait_status(256))")
     #expect(Process.exitStatusCode(ProcessExitStatus(raw: 768)) == 3)
     #expect(Process.exitStatusSignal(ProcessExitStatus(raw: 15)) == 15)
-    #expect(Process.exitStatusStoppedSignal(ProcessExitStatus(raw: 0x137f)) == 19)
     #expect(Process.exitStatusCode(ProcessExitStatus(raw: 15)) == nil)
 }
 
