@@ -19,7 +19,13 @@ impl<'tcx> Resolver<'tcx> {
         span: Span,
     ) -> Option<TypeLayout> {
         let tcx = self.tcx;
-        let Ok(layout) = tcx.layout_of(typing_env.as_query_input(ty)) else {
+        let erased = tcx.erase_and_anonymize_regions(ty);
+        let key = (typing_env, erased);
+        if let Some(cached) = self.caches.type_layouts.borrow().get(&key) {
+            return Some(cached.clone());
+        }
+        let reported_before = self.reported.get();
+        let Ok(layout) = tcx.layout_of(typing_env.as_query_input(erased)) else {
             self.error_in(
                 owner,
                 span,
@@ -27,14 +33,21 @@ impl<'tcx> Resolver<'tcx> {
             );
             return None;
         };
-        Some(TypeLayout {
+        let built = TypeLayout {
             memory: composed::memory_layout(tcx, &layout),
-            copy: tcx.type_is_copy_modulo_regions(typing_env, ty),
-            freeze: ty.is_freeze(tcx, typing_env),
-            drop_free: !ty.needs_drop(tcx, typing_env),
-            name: rustc_const_eval::util::type_name(tcx, ty),
-            identity: TypeIdentity(tcx.type_id_hash(ty).as_u128()),
-            discriminant: discriminant::layout(self, ty, span),
-        })
+            copy: tcx.type_is_copy_modulo_regions(typing_env, erased),
+            freeze: erased.is_freeze(tcx, typing_env),
+            drop_free: !erased.needs_drop(tcx, typing_env),
+            name: rustc_const_eval::util::type_name(tcx, erased),
+            identity: TypeIdentity(tcx.type_id_hash(erased).as_u128()),
+            discriminant: discriminant::layout(self, erased, span),
+        };
+        if self.reported.get() == reported_before {
+            self.caches
+                .type_layouts
+                .borrow_mut()
+                .insert(key, built.clone());
+        }
+        Some(built)
     }
 }

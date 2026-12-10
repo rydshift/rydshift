@@ -1,6 +1,5 @@
 //! rustc types to IR types.
 
-use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{self, FloatTy, IntTy, Ty, TyKind, TypeVisitableExt, TypingEnv, UintTy};
 use rustc_span::Span;
 use rydshift_ir::call::TraitId;
@@ -19,8 +18,8 @@ use rydshift_ir::types::{
 
 use super::Resolver;
 use super::items::associated_type_id;
-use super::selection::select_impl;
 
+mod closure;
 mod consts;
 mod iterator_items;
 pub(super) mod projected;
@@ -30,6 +29,41 @@ impl<'tcx> Resolver<'tcx> {
     /// The IR type of `ty`. `span` is where an unsupported type is reported.
     #[track_caller]
     pub fn resolve_type(&self, ty: Ty<'tcx>, span: Span) -> Type {
+        let cacheable = !self.quiet.get()
+            && !self.resolving_short_circuiting_fold()
+            && self.recorded_projections.borrow().is_none()
+            && !ty.has_escaping_bound_vars();
+        let cache_key = cacheable.then(|| {
+            let erased = self.tcx.erase_and_anonymize_regions(ty);
+            (
+                self.owner.get(),
+                self.following.get(),
+                self.pinning.get(),
+                erased,
+            )
+        });
+        if let Some(key) = cache_key
+            && let Some(cached) = self.caches.resolved_types.borrow().get(&key)
+        {
+            return cached.clone();
+        }
+        let reported_before = self.reported.get();
+        let computed_before = self.computed.borrow().len();
+        let resolved = self.resolve_type_uncached(ty, span);
+        if let Some(key) = cache_key
+            && self.reported.get() == reported_before
+            && self.computed.borrow().len() == computed_before
+        {
+            self.caches
+                .resolved_types
+                .borrow_mut()
+                .insert(key, resolved.clone());
+        }
+        resolved
+    }
+
+    #[track_caller]
+    fn resolve_type_uncached(&self, ty: Ty<'tcx>, span: Span) -> Type {
         // What only the platform knows stays opaque: Swift names it by its protocols. What Rust
         // made is the type it made.
         if let Some(protocols) = self.platform_alias(ty) {
@@ -416,48 +450,6 @@ impl<'tcx> Resolver<'tcx> {
                 }
             }
             _ => self.unresolved_type(ty, span),
-        }
-    }
-
-    /// How a clone of the closure `definition` is made: from clones of what it holds where it
-    /// is `Clone` and holds what a clone must copy, because it is not `Copy` or the closure may
-    /// change it; and as the closure itself otherwise. A closure's kind follows what it is
-    /// handed to, so whether it changes what it holds is read from its captures where they are
-    /// known. Each is judged where the closure is made, as its value is made there: a closure
-    /// of a generic function is not `Clone` of a `T` the function does not bound by it, however
-    /// it is instantiated.
-    fn closure_cloning(&self, definition: DefId, span: Span) -> Cloning {
-        let tcx = self.tcx;
-        let typing_env = TypingEnv::post_analysis(tcx, tcx.typeck_root_def_id(definition));
-        let ty = tcx
-            .type_of(definition)
-            .instantiate_identity()
-            .skip_normalization();
-        let TyKind::Closure(_, arguments) = ty.kind() else {
-            self.error(
-                span,
-                format!("rydshift: the closure `{ty}` is not a closure where it is made"),
-            );
-            return Cloning::Shares;
-        };
-        let closure = arguments.as_closure();
-        let cloned = tcx.lang_items().clone_trait().is_some_and(|clone| {
-            select_impl(tcx, typing_env, ty::TraitRef::new(tcx, clone, [ty])).is_some()
-        });
-        let copied = closure.upvar_tys().iter().all(|held| {
-            tcx.type_is_copy_modulo_regions(typing_env, held) && held.is_freeze(tcx, typing_env)
-        });
-        let unchanged = match definition.as_local() {
-            Some(local) => tcx
-                .closure_captures(local)
-                .iter()
-                .all(|capture| !capture.mutability.is_mut()),
-            None => closure.kind() == ty::ClosureKind::Fn,
-        };
-        if cloned && !(copied && unchanged) {
-            Cloning::Remakes
-        } else {
-            Cloning::Shares
         }
     }
 

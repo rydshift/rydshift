@@ -1,7 +1,7 @@
 //! The needs in one type, and in one body.
 
 use rustc_abi::{FieldIdx, VariantIdx};
-use rustc_hir::Mutability;
+use rustc_data_structures::fx::FxHashSet;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
@@ -11,54 +11,16 @@ use rustc_middle::ty::fast_reject::{SimplifiedType, TreatParams, simplify_type};
 use rustc_middle::ty::{
     EarlyBinder, GenericArgsRef, Instance, InstanceKind, TraitRef, Ty, TyCtxt, TyKind, TypingEnv,
 };
-use rustc_span::{DUMMY_SP, Span};
+use rustc_span::Span;
 use rydshift_ir::need::Need;
 
 use super::implied::implied;
+pub(super) use super::type_needs::type_needs;
+pub(in crate::resolve) use super::type_needs::{has_needs, static_mut_place};
+use crate::resolve::Resolver;
 use crate::resolve::host::has_host_attribute;
 use crate::resolve::paths::std_key;
 use crate::resolve::selection::revealed;
-
-/// The needs of having a value of type `ty`: what the type is made of, through its type
-/// arguments, but not through the fields of the structs, enums and unions it names. Those are
-/// the needs of their own declarations, and what reads or builds those fields reaches the
-/// type's representation. A `PhantomData` holds no value of the type it names, so it needs
-/// nothing of it.
-pub(super) fn type_needs(tcx: TyCtxt<'_>, ty: Ty<'_>, span: Span, sites: &mut Vec<(Need, Span)>) {
-    let mut parts = ty.walk();
-    while let Some(argument) = parts.next() {
-        let Some(part) = argument.as_type() else {
-            continue;
-        };
-        let need = match part.kind() {
-            TyKind::Adt(adt, _) if adt.is_phantom_data() => {
-                parts.skip_current_subtree();
-                continue;
-            }
-            TyKind::RawPtr(..) => Need::RawPointer,
-            // A vector the processor works on whole, whoever declared it.
-            TyKind::Adt(..) if part.is_simd() => Need::Simd,
-            TyKind::Adt(adt, _) if !adt.did().is_local() => {
-                match Need::of_std_type(&std_key(tcx, adt.did())) {
-                    Some(need) => need,
-                    None => continue,
-                }
-            }
-            TyKind::Foreign(_) => Need::ForeignItem,
-            _ => continue,
-        };
-        if !sites.contains(&(need, span)) {
-            sites.push((need, span));
-        }
-    }
-}
-
-/// Whether having a value of type `ty` needs anything a back end may not express.
-pub(in crate::resolve) fn has_needs(tcx: TyCtxt<'_>, ty: Ty<'_>) -> bool {
-    let mut sites = Vec::new();
-    type_needs(tcx, ty, DUMMY_SP, &mut sites);
-    !sites.is_empty()
-}
 
 /// The standard functions that read which variant a value is, which is its representation.
 const VARIANT_FUNCTIONS: [&str; 3] = [
@@ -69,6 +31,7 @@ const VARIANT_FUNCTIONS: [&str; 3] = [
 
 /// A value of a struct or an enum built of fields alone: its variant, its fields in the order
 /// they are written, which is the order they are evaluated in, and where.
+#[derive(Clone)]
 pub(super) struct Built {
     pub adt: DefId,
     pub variant: VariantIdx,
@@ -104,13 +67,18 @@ pub(super) struct Scanned {
 }
 
 struct BodyScan<'scan, 'tcx> {
+    resolver: &'scan Resolver<'tcx>,
     tcx: TyCtxt<'tcx>,
     typing_env: TypingEnv<'tcx>,
     thir: &'scan Thir<'tcx>,
     scanned: Scanned,
-    /// Where a function is named as the callee of a call whose need is already charged to
-    /// the call.
-    called: Vec<Span>,
+    need_bounds: bool,
+    need_island_details: bool,
+    seen_bounds: FxHashSet<TraitRef<'tcx>>,
+    seen_bound_keys: FxHashSet<(DefId, SimplifiedType)>,
+    seen_linked: FxHashSet<DefId>,
+    seen_mentioned: FxHashSet<DefId>,
+    called: FxHashSet<Span>,
 }
 
 impl<'tcx> BodyScan<'_, 'tcx> {
@@ -120,25 +88,28 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         }
     }
 
-    /// That the body reaches the representation of `adt` at `span`.
     fn touch(&mut self, adt: DefId, span: Span) {
-        if !self.scanned.touched.iter().any(|(known, _)| *known == adt) {
+        if self.need_island_details && !self.scanned.touched.iter().any(|(known, _)| *known == adt)
+        {
             self.scanned.touched.push((adt, span));
         }
     }
 
-    /// That the body reaches the representation of `ty` at `span`.
     fn touch_type(&mut self, ty: Ty<'tcx>, span: Span) {
-        if let TyKind::Adt(adt, _) = ty.kind() {
+        if self.need_island_details
+            && let TyKind::Adt(adt, _) = ty.kind()
+        {
             self.touch(adt.did(), span);
         }
     }
 
-    /// That something in the body has a value of type `ty`.
     fn mention(&mut self, ty: Ty<'tcx>) {
+        if !self.need_island_details {
+            return;
+        }
         for part in ty.walk().filter_map(|argument| argument.as_type()) {
             if let TyKind::Adt(adt, _) = part.kind()
-                && !self.scanned.mentioned.contains(&adt.did())
+                && self.seen_mentioned.insert(adt.did())
             {
                 self.scanned.mentioned.push(adt.did());
             }
@@ -205,9 +176,10 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         }
     }
 
-    /// Records each trait that `function`, reached at `arguments`, requires of a struct or an
-    /// enum: its bounds at those arguments, and what each of those requires in turn.
     fn bounds(&mut self, function: DefId, arguments: GenericArgsRef<'tcx>) {
+        if !self.need_bounds {
+            return;
+        }
         let tcx = self.tcx;
         for clause in tcx.param_env(function).caller_bounds() {
             let Some(bound) = EarlyBinder::bind(tcx, clause)
@@ -221,16 +193,16 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         }
     }
 
-    /// Records that the body reaches the impl of `bound` for its type through the trait, and
-    /// the impls of what that requires, where the type is one of its own and no parameter of
-    /// the body's.
     fn bound(&mut self, bound: TraitRef<'tcx>) {
-        for required in implied(self.tcx, self.typing_env, bound) {
+        if !self.need_bounds || !self.seen_bounds.insert(bound) {
+            return;
+        }
+        for required in implied(self.resolver, self.typing_env, bound) {
             if let Some(simplified) = simplify_type(
                 self.tcx,
                 required.self_ty(),
                 TreatParams::InstantiateWithInfer,
-            ) && !self.scanned.bounds.contains(&(required.def_id, simplified))
+            ) && self.seen_bound_keys.insert((required.def_id, simplified))
             {
                 self.scanned.bounds.push((required.def_id, simplified));
             }
@@ -302,20 +274,6 @@ impl<'tcx> BodyScan<'_, 'tcx> {
         }
     }
 
-    /// The host binding that naming the function `ty` is the type of reaches, when it is one:
-    /// the function itself, or the method of the impl a trait's method selects.
-    fn binding(&self, ty: Ty<'tcx>) -> Option<DefId> {
-        let TyKind::FnDef(function, _) = ty.kind() else {
-            return None;
-        };
-        if has_host_attribute(self.tcx, *function) {
-            return Some(*function);
-        }
-        self.callee(ty)
-            .map(|(target, _)| target)
-            .filter(|target| has_host_attribute(self.tcx, *target))
-    }
-
     /// The need of naming the function that `ty` is the type of, called or not.
     fn function_need(&self, ty: Ty<'tcx>) -> Option<Need> {
         let TyKind::FnDef(function, _) = ty.kind() else {
@@ -349,51 +307,68 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
         }
         type_needs(self.tcx, expr.ty, expr.span, &mut self.scanned.sites);
         self.mention(expr.ty);
-        if let TyKind::FnDef(function, _) = expr.ty.kind()
-            && function.is_local()
-        {
-            self.scanned.named.push(*function);
-        }
-        if let TyKind::FnDef(function, arguments) = expr.ty.kind()
-            && let Some((callee, at)) = self.callee(expr.ty)
-        {
-            if callee.is_local() {
-                if callee != *function {
-                    self.scanned.named.push(callee);
+        let mut resolved_callee = None;
+        if let TyKind::FnDef(function, arguments) = expr.ty.kind() {
+            if self.need_island_details && function.is_local() {
+                self.scanned.named.push(*function);
+            }
+            if (self.need_bounds || self.need_island_details)
+                && let Some((callee, at)) = self.callee(expr.ty)
+            {
+                resolved_callee = Some(callee);
+                if callee.is_local() {
+                    if self.need_island_details && callee != *function {
+                        self.scanned.named.push(callee);
+                    }
+                } else if self.seen_linked.insert(callee) {
+                    self.scanned.linked.push(callee);
                 }
-            } else if !self.scanned.linked.contains(&callee) {
-                self.scanned.linked.push(callee);
+                if self.need_bounds {
+                    self.bounds(*function, revealed(self.tcx, arguments.skip_binder()));
+                    if callee != *function {
+                        self.bounds(callee, at);
+                    }
+                }
             }
-            self.bounds(*function, revealed(self.tcx, arguments.skip_binder()));
-            if callee != *function {
-                self.bounds(callee, at);
+            if self.need_island_details {
+                let binding = has_host_attribute(self.tcx, *function)
+                    .then_some(*function)
+                    .or_else(|| {
+                        resolved_callee.filter(|target| has_host_attribute(self.tcx, *target))
+                    });
+                if let Some(binding) = binding
+                    && !self
+                        .scanned
+                        .platform
+                        .iter()
+                        .any(|(known, _)| *known == binding)
+                {
+                    self.scanned.platform.push((binding, expr.span));
+                }
             }
         }
-        if let ExprKind::NamedConst { def_id, .. } | ExprKind::StaticRef { def_id, .. } = &expr.kind
+        if self.need_island_details
+            && let ExprKind::NamedConst { def_id, .. } | ExprKind::StaticRef { def_id, .. } =
+                &expr.kind
             && def_id.is_local()
         {
             self.scanned.named.push(*def_id);
         }
-        self.touched_by_function(expr.ty, expr.span);
-        if let Some(binding) = self.binding(expr.ty)
-            && !self
-                .scanned
-                .platform
-                .iter()
-                .any(|(known, _)| *known == binding)
-        {
-            self.scanned.platform.push((binding, expr.span));
+        if self.need_island_details {
+            self.touched_by_function(expr.ty, expr.span);
         }
         match &expr.kind {
             ExprKind::PointerCoercion {
                 cast: PointerCoercion::Unsize,
                 source,
                 ..
-            } => self.made_object(self.thir[*source].ty, expr.ty),
-            ExprKind::Field { lhs, .. } => self.touch_type(self.thir[*lhs].ty, expr.span),
-            // A value built of fields alone may be built by a constructor in the island, where
-            // the type keeps its values; one that takes the rest of another reads its fields.
-            ExprKind::Adt(adt) if matches!(adt.base, AdtExprBase::None) => {
+            } if self.need_bounds => self.made_object(self.thir[*source].ty, expr.ty),
+            ExprKind::Field { lhs, .. } if self.need_island_details => {
+                self.touch_type(self.thir[*lhs].ty, expr.span);
+            }
+            ExprKind::Adt(adt)
+                if self.need_island_details && matches!(adt.base, AdtExprBase::None) =>
+            {
                 self.scanned.built.push(Built {
                     adt: adt.adt_def.did(),
                     variant: adt.variant_index,
@@ -401,22 +376,22 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
                     span: expr.span,
                 });
             }
-            ExprKind::Adt(adt) => self.touch(adt.adt_def.did(), expr.span),
+            ExprKind::Adt(adt) if self.need_island_details => {
+                self.touch(adt.adt_def.did(), expr.span);
+            }
             ExprKind::InlineAsm(_) => self.site(Need::InlineAssembly, expr.span),
             ExprKind::StaticRef { def_id, .. } if self.tcx.is_foreign_item(*def_id) => {
                 self.site(Need::ForeignItem, expr.span);
             }
-            // A call is where the need is: the whole of it, not only the path it names.
             ExprKind::Call { fun, .. } => {
                 let callee = &self.thir[*fun];
                 if let Some(need) = self.function_need(callee.ty) {
                     self.site(need, expr.span);
-                    self.called.push(callee.span);
+                    self.called.insert(callee.span);
                 }
             }
             _ => {}
         }
-        // A function that is named and not called is a value of its own type.
         if !self.called.contains(&expr.span)
             && let Some(need) = self.function_need(expr.ty)
         {
@@ -437,37 +412,33 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
     }
 }
 
-/// The `static mut` that `expr` is the place of, when it is one: rustc reaches it by
-/// dereferencing a raw pointer to it.
-pub(in crate::resolve) fn static_mut_place(
-    tcx: TyCtxt<'_>,
-    thir: &Thir<'_>,
-    expr: &Expr<'_>,
-) -> Option<DefId> {
-    let ExprKind::Deref { arg } = &expr.kind else {
-        return None;
-    };
-    let ExprKind::StaticRef { def_id, .. } = &thir[*arg].kind else {
-        return None;
-    };
-    (tcx.static_mutability(*def_id) == Some(Mutability::Mut) && !tcx.is_foreign_item(*def_id))
-        .then_some(*def_id)
-}
-
 /// What the body of `owner` does: the needs in the type of each parameter, pattern and
 /// expression and in what each expression does, what it names of the crate, and whose
 /// representation it reaches. A closure in it is a body of its own.
-pub(super) fn scan_body(tcx: TyCtxt<'_>, owner: LocalDefId) -> Scanned {
+pub(super) fn scan_body<'tcx>(
+    resolver: &Resolver<'tcx>,
+    owner: LocalDefId,
+    need_bounds: bool,
+    need_island_details: bool,
+) -> Scanned {
+    let tcx = resolver.tcx;
     let Ok((thir, root)) = tcx.thir_body(owner) else {
         return Scanned::default();
     };
     let thir = thir.borrow();
     let mut scan = BodyScan {
+        resolver,
         tcx,
         typing_env: TypingEnv::post_analysis(tcx, owner),
         thir: &thir,
         scanned: Scanned::default(),
-        called: Vec::new(),
+        need_bounds,
+        need_island_details,
+        seen_bounds: FxHashSet::default(),
+        seen_bound_keys: FxHashSet::default(),
+        seen_linked: FxHashSet::default(),
+        seen_mentioned: FxHashSet::default(),
+        called: FxHashSet::default(),
     };
     for param in &thir.params {
         match &param.pat {
@@ -484,9 +455,10 @@ pub(super) fn scan_body(tcx: TyCtxt<'_>, owner: LocalDefId) -> Scanned {
         }
     }
     scan.visit_expr(&thir[root]);
-    if tcx
-        .entry_fn(())
-        .is_some_and(|(main, _)| main == owner.to_def_id())
+    if (need_bounds || need_island_details)
+        && tcx
+            .entry_fn(())
+            .is_some_and(|(main, _)| main == owner.to_def_id())
     {
         scan.terminated(owner);
     }

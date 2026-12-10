@@ -3,20 +3,24 @@
 //! impl this way, as `io::Error::new`'s `Into<Box<dyn Error>>` reaches the payload's `Error`, and
 //! the `Debug` and `Display` that `Error` requires, through the standard library's `From`.
 
-use rustc_middle::ty::{Clause, TraitRef, TyCtxt, TypingEnv, Unnormalized, Upcast};
+use rustc_data_structures::fx::FxHashSet;
+use rustc_middle::ty::{Clause, TraitRef, TypingEnv, Unnormalized, Upcast};
 use rustc_type_ir::elaborate::elaborate;
 
-use crate::resolve::selection::{SelectedImpl, select_impl};
+use crate::resolve::Resolver;
+use crate::resolve::selection::SelectedImpl;
 
 /// Each bound `root` requires, `root` first, through every impl selected for each, as deep as
 /// rustc itself follows obligations.
 pub(super) fn implied<'tcx>(
-    tcx: TyCtxt<'tcx>,
+    resolver: &Resolver<'tcx>,
     typing_env: TypingEnv<'tcx>,
     root: TraitRef<'tcx>,
 ) -> Vec<TraitRef<'tcx>> {
+    let tcx = resolver.tcx;
     let limit = tcx.recursion_limit().0;
     let mut found: Vec<TraitRef<'tcx>> = Vec::new();
+    let mut seen: FxHashSet<TraitRef<'tcx>> = FxHashSet::default();
     let mut pending = vec![(root, 0_usize)];
     while let Some((trait_ref, depth)) = pending.pop() {
         // A type rustc cannot normalize here is one it has reported, and the bound stands as
@@ -24,7 +28,7 @@ pub(super) fn implied<'tcx>(
         let trait_ref = tcx
             .try_normalize_erasing_regions(typing_env, Unnormalized::new_wip(trait_ref))
             .unwrap_or(trait_ref);
-        if found.contains(&trait_ref) {
+        if !seen.insert(trait_ref) {
             continue;
         }
         found.push(trait_ref);
@@ -38,7 +42,7 @@ pub(super) fn implied<'tcx>(
             .filter_map(|clause| clause.as_trait_clause())
             .map(|clause| tcx.instantiate_bound_regions_with_erased(clause).trait_ref)
             .collect();
-        match select_impl(tcx, typing_env, trait_ref) {
+        match resolver.select_impl(typing_env, trait_ref) {
             Some(SelectedImpl::Impl { impl_id, arguments }) => required.extend(
                 tcx.clauses_of(impl_id)
                     .instantiate(tcx, arguments)

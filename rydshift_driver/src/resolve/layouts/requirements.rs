@@ -72,8 +72,12 @@ impl<'tcx> Resolver<'tcx> {
     /// the impls' methods need so far: what they build of the method's own type parameters, and,
     /// of a need handed from the table (`tabled_parameters`), the identities of the own type
     /// parameters it is keyed by.
-    pub(super) fn settled_requirements(&self, needs: &Needs<'tcx>) -> Needs<'tcx> {
-        let mut requirements = self.exported_requirements();
+    pub(super) fn settled_requirements(
+        &self,
+        needs: &Needs<'tcx>,
+        exported: &Needs<'tcx>,
+    ) -> Needs<'tcx> {
+        let mut requirements = exported.clone();
         let empty = Needs::default();
         for (function, needed) in needs {
             let parent = self.tcx.generics_of(*function).parent_count;
@@ -105,7 +109,7 @@ impl<'tcx> Resolver<'tcx> {
     /// another crate's keys what it is handed from the table by. So does every use of a bound of
     /// such a trait's associated type of each of the type's own type parameters
     /// (`associated.rs`).
-    fn exported_requirements(&self) -> Needs<'tcx> {
+    pub(super) fn exported_requirements(&self) -> Needs<'tcx> {
         let tcx = self.tcx;
         let visibilities = tcx.effective_visibilities(());
         let mut requirements = Needs::default();

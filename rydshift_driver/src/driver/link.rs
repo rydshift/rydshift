@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 use std::fs::File;
-use std::io::{BufReader, BufWriter, ErrorKind};
+use std::io::{BufWriter, ErrorKind};
 use std::path::{Path, PathBuf};
 
 use rustc_middle::ty::TyCtxt;
@@ -67,9 +67,9 @@ pub(super) fn read_reach(directory: &Path) -> Result<Vec<Reach>, String> {
     paths.sort();
     let mut reaches = Vec::with_capacity(paths.len());
     for path in paths {
-        let file = File::open(&path)
+        let bytes = std::fs::read(&path)
             .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
-        let reach: Reach = serde_json::from_reader(BufReader::new(file))
+        let reach: Reach = serde_json::from_slice(&bytes)
             .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
         reaches.push(reach);
     }

@@ -1,45 +1,45 @@
 //! The instances rustc monomorphizes of the crate's generic code.
 
+use rustc_data_structures::fx::{FxHashMap, FxHashSet};
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::mono::MonoItem;
 use rustc_middle::traits::ImplSource;
-use rustc_middle::ty::{EarlyBinder, GenericArgsRef, TyCtxt, TypingEnv, Unnormalized};
+use rustc_middle::ty::{EarlyBinder, GenericArgsRef, TypingEnv, Unnormalized};
 
 use super::Resolver;
 
-/// The arguments of each instance rustc makes of `root`, an item a body is checked in: its own
-/// arguments of those of each function it monomorphizes that is written in it, closures among
-/// them.
-pub(in crate::resolve) fn root_instances<'tcx>(
-    tcx: TyCtxt<'tcx>,
-    root: DefId,
-) -> Vec<GenericArgsRef<'tcx>> {
-    // rustc's monomorphization stops the session at an error already reported, which the build
-    // fails of anyway.
-    if tcx.dcx().has_errors().is_some() {
-        return Vec::new();
-    }
-    let count = tcx.generics_of(root).count();
-    let mut found: Vec<GenericArgsRef<'tcx>> = Vec::new();
-    for unit in tcx.collect_and_partition_mono_items(()).codegen_units {
-        for item in unit.items().keys() {
-            let MonoItem::Fn(instance) = item else {
-                continue;
-            };
-            if tcx.typeck_root_def_id(instance.def_id()) != root {
-                continue;
+impl<'tcx> Resolver<'tcx> {
+    /// The arguments of each instance rustc makes of `root`, an item a body is checked in,
+    /// indexed once per crate from `collect_and_partition_mono_items(())`.
+    pub(in crate::resolve) fn root_instances(&self, root: DefId) -> Vec<GenericArgsRef<'tcx>> {
+        let index = self.caches.mono_by_root.get_or_init(|| {
+            let tcx = self.tcx;
+            if tcx.dcx().has_errors().is_some() {
+                return FxHashMap::default();
             }
-            let Some(own) = instance.args.get(..count) else {
-                continue;
-            };
-            let own = tcx.mk_args(own);
-            if !found.contains(&own) {
-                found.push(own);
+            let mut by_root: FxHashMap<DefId, Vec<GenericArgsRef<'tcx>>> = FxHashMap::default();
+            let mut seen: FxHashMap<DefId, FxHashSet<GenericArgsRef<'tcx>>> = FxHashMap::default();
+            for unit in tcx.collect_and_partition_mono_items(()).codegen_units {
+                for item in unit.items().keys() {
+                    let MonoItem::Fn(instance) = item else {
+                        continue;
+                    };
+                    let owner = tcx.typeck_root_def_id(instance.def_id());
+                    let count = tcx.generics_of(owner).count();
+                    let Some(own) = instance.args.get(..count) else {
+                        continue;
+                    };
+                    let own = tcx.mk_args(own);
+                    if seen.entry(owner).or_default().insert(own) {
+                        by_root.entry(owner).or_default().push(own);
+                    }
+                }
             }
-        }
+            by_root
+        });
+        index.get(&root).cloned().unwrap_or_default()
     }
-    found
 }
 
 /// How many impls deep a bound of an instance is followed to an impl only the island runs.
@@ -92,6 +92,9 @@ impl<'tcx> Resolver<'tcx> {
     /// Whether `implementation` is a trait impl only the island runs: it has methods, and every
     /// one of them is set aside without being an island function, which translated code calls.
     pub(in crate::resolve) fn only_the_island_runs(&self, implementation: DefId) -> bool {
+        if self.set_aside.is_empty() {
+            return false;
+        }
         let tcx = self.tcx;
         if tcx.impl_opt_trait_ref(implementation).is_none() {
             return false;

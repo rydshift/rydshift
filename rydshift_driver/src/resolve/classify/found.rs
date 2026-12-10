@@ -16,6 +16,7 @@ use super::super::Resolver;
 use super::scan::{Built, type_needs};
 
 /// The needs found so far: by owner, each at most once per place.
+#[derive(Clone)]
 pub(super) struct Found<'r, 'tcx> {
     pub(super) resolver: &'r Resolver<'tcx>,
     pub(super) sites: BTreeMap<Owner, Vec<(Need, Span)>>,

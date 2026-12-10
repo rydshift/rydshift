@@ -1,5 +1,6 @@
 //! The source positions a crate's IR refers to.
 
+use rustc_data_structures::fx::FxHashMap;
 use rustc_middle::ty::TyCtxt;
 use rustc_span::{RemapPathScopeComponents, Span};
 use rydshift_ir::symbol::{CrateKey, Location, PanicLocation, SourceFileId, SpanId};
@@ -9,6 +10,7 @@ pub struct SpanTable {
     krate: CrateKey,
     spans: Vec<Span>,
     source_files: Vec<String>,
+    source_file_index: FxHashMap<String, SourceFileId>,
 }
 
 impl SpanTable {
@@ -17,6 +19,7 @@ impl SpanTable {
             krate,
             spans: Vec::new(),
             source_files: Vec::new(),
+            source_file_index: FxHashMap::default(),
         }
     }
 
@@ -31,7 +34,7 @@ impl SpanTable {
             .to_string_lossy()
             .into_owned();
         PanicLocation {
-            file: intern_source_file(&mut self.source_files, file),
+            file: intern_source_file(&mut self.source_files, &mut self.source_file_index, file),
             line: rustc_u32(caller.line),
             column: rustc_u32(caller.col_display).wrapping_add(1),
         }
@@ -47,6 +50,14 @@ impl SpanTable {
             krate: self.krate,
             index: self.spans.len().saturating_sub(1),
         }
+    }
+
+    pub(super) fn len(&self) -> usize {
+        self.spans.len()
+    }
+
+    pub(super) fn truncate(&mut self, len: usize) {
+        self.spans.truncate(len);
     }
 
     /// The position of `id`, when it is one of this crate's.
@@ -77,16 +88,18 @@ impl SpanTable {
     }
 }
 
-fn intern_source_file(source_files: &mut Vec<String>, file: String) -> SourceFileId {
-    let index = match source_files.iter().position(|source| source == &file) {
-        Some(index) => index,
-        None => {
-            let index = source_files.len();
-            source_files.push(file);
-            index
-        }
-    };
-    SourceFileId(rustc_u32(index))
+fn intern_source_file(
+    source_files: &mut Vec<String>,
+    source_file_index: &mut FxHashMap<String, SourceFileId>,
+    file: String,
+) -> SourceFileId {
+    if let Some(id) = source_file_index.get(&file).copied() {
+        return id;
+    }
+    let id = SourceFileId(rustc_u32(source_files.len()));
+    source_file_index.insert(file.clone(), id);
+    source_files.push(file);
+    id
 }
 
 /// rustc's `as u32` of a line, a column or an index: its low 32 bits.
@@ -97,21 +110,24 @@ fn rustc_u32(value: usize) -> u32 {
 
 #[cfg(test)]
 mod tests {
+    use rustc_data_structures::fx::FxHashMap;
+
     use super::{SourceFileId, intern_source_file};
 
     #[test]
     fn source_files_are_interned_in_first_seen_order() {
         let mut files = Vec::new();
+        let mut index = FxHashMap::default();
         assert_eq!(
-            intern_source_file(&mut files, "src/first.rs".to_owned()),
+            intern_source_file(&mut files, &mut index, "src/first.rs".to_owned()),
             SourceFileId(0)
         );
         assert_eq!(
-            intern_source_file(&mut files, "src/second.rs".to_owned()),
+            intern_source_file(&mut files, &mut index, "src/second.rs".to_owned()),
             SourceFileId(1)
         );
         assert_eq!(
-            intern_source_file(&mut files, "src/first.rs".to_owned()),
+            intern_source_file(&mut files, &mut index, "src/first.rs".to_owned()),
             SourceFileId(0)
         );
         assert_eq!(files, ["src/first.rs", "src/second.rs"]);

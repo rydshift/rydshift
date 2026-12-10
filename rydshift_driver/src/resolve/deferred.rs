@@ -271,6 +271,9 @@ impl Resolver<'_> {
     /// Reports every unit of `modules` that uses an item of a linked crate that cannot be
     /// translated. Its module is left out of the crate.
     pub(super) fn reject_linked_failures(&self, modules: &[Module], held: &HeldItems) {
+        if self.linked_failures.is_empty() {
+            return;
+        }
         for module in modules {
             for unit in module.items.iter().flat_map(|item| held.units_of(item)) {
                 let Some(failure) = unit.uses.iter().find_map(|used| self.linked_failure(*used))
@@ -301,8 +304,11 @@ impl Resolver<'_> {
     /// Leaves out every module that names an item of a module left out, until none does: the
     /// build has failed with the cause, and what names a missing item cannot be generated.
     pub(super) fn leave_out_dependents(&self, modules: &[Module], held: &HeldItems) {
-        let symbols = self.symbols.borrow();
         let mut failed = self.failed_modules.borrow_mut();
+        if failed.is_empty() {
+            return;
+        }
+        let symbols = self.symbols.borrow();
         loop {
             let newly: Vec<ModuleId> = modules
                 .iter()

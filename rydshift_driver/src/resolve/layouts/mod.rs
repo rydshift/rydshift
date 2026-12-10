@@ -126,6 +126,9 @@ impl<'tcx> Resolver<'tcx> {
     /// reaches a message through, which it records; what it settles is settled again with the
     /// layouts.
     pub(in crate::resolve) fn walk_codecs(&self) {
+        if self.layout_demands.borrow().codecs.is_empty() && self.linked_crates.is_empty() {
+            return;
+        }
         let demands = std::mem::take(&mut self.layout_demands.borrow_mut().demands);
         let spawns = self.layout_demands.borrow().codecs.clone();
         // Only the closures the pass records are kept: the layouts settle every codec again.
@@ -185,9 +188,10 @@ impl<'tcx> Resolver<'tcx> {
                 );
             }
         }
+        let exported = self.exported_requirements();
         loop {
             let mut changed = false;
-            requirements = self.settled_requirements(&needs);
+            requirements = self.settled_requirements(&needs, &exported);
             for demand in &demands {
                 let Ok(demanded) = self.demanded(demand, &needs, &requirements) else {
                     continue;

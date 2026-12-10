@@ -7,7 +7,7 @@ use rydshift_ir::call::{EqCapability, Proof, TraitId, TrustedCapability};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 
-use super::super::super::selection::{SelectedImpl, core_trait_at, select_impl, std_trait_def};
+use super::super::super::selection::{SelectedImpl, core_trait_at, std_trait_def};
 use super::ProofCx;
 
 impl<'tcx> ProofCx<'_, 'tcx> {
@@ -26,7 +26,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             return EqCapability::No;
         };
         let bound = RustTraitRef::new(tcx, eq, [selected.self_ty()]);
-        if select_impl(tcx, self.typing_env, bound).is_some() {
+        if self.resolver.select_impl(self.typing_env, bound).is_some() {
             return EqCapability::Yes;
         }
         if selected.self_ty().has_param() || selected.self_ty().has_aliases() {
@@ -49,7 +49,8 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         }
         let eq_trait = std_trait_def(tcx, StdTrait::Eq)?;
         let bound = RustTraitRef::new(tcx, eq_trait, [selected.self_ty()]);
-        let Some(SelectedImpl::Impl { impl_id, .. }) = select_impl(tcx, self.typing_env, bound)
+        let Some(SelectedImpl::Impl { impl_id, .. }) =
+            self.resolver.select_impl(self.typing_env, bound)
         else {
             return None;
         };
@@ -85,7 +86,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             return TrustedCapability::No;
         };
         let bound = RustTraitRef::new(tcx, trusted, [selected.self_ty()]);
-        if select_impl(tcx, self.typing_env, bound).is_some() {
+        if self.resolver.select_impl(self.typing_env, bound).is_some() {
             return TrustedCapability::Yes;
         }
         if selected.self_ty().has_param() || selected.self_ty().has_aliases() {

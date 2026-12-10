@@ -25,7 +25,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     /// The arguments of each instance rustc makes of `owner`, its own arguments of those of each
     /// function it monomorphizes that is written in it, closures among them.
     pub(in crate::resolve) fn owner_instances(&self, owner: DefId) -> Vec<GenericArgsRef<'tcx>> {
-        crate::resolve::mono::root_instances(self.resolver.tcx, owner)
+        self.resolver
+            .root_instances(owner)
             .into_iter()
             .filter(|arguments| !self.resolver.made_by_island_only(owner, arguments))
             .collect()

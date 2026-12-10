@@ -91,6 +91,7 @@ pub(super) fn resolve_trait(resolver: &Resolver<'_>, def_id: LocalDefId) -> Opti
                     requires_sized_self: tcx.generics_require_sized_self(associated.def_id),
                     bounds: associated_item_bounds(resolver, associated.def_id),
                     own_bounds: own.bounds,
+                    own_projections: own.projections,
                     projections: associated_item_projections(resolver, associated.def_id),
                     default: associated.defaultness(tcx).has_value().then(|| {
                         resolver.resolve_type(
@@ -191,7 +192,7 @@ pub(super) fn resolve_impl(resolver: &Resolver<'_>, impl_id: LocalDefId) -> Opti
                         own_params: own_params(resolver, local.to_def_id()),
                         ty: resolver.resolve_type(
                             tcx.type_of(local)
-                                .instantiate_identity()
+                                .instantiate(tcx, GenericArgs::identity_for_item(tcx, local))
                                 .skip_normalization(),
                             tcx.def_span(local),
                         ),

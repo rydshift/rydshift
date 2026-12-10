@@ -17,6 +17,7 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 
+#[derive(Clone)]
 pub(super) enum SelectedImpl<'tcx> {
     /// An impl written in some crate, with the arguments it is selected with.
     Impl {
@@ -35,14 +36,17 @@ pub(super) fn select_impl<'tcx>(
     typing_env: TypingEnv<'tcx>,
     trait_ref: TraitRef<'tcx>,
 ) -> Option<SelectedImpl<'tcx>> {
-    let (infcx, param_env) = tcx.infer_ctxt().build_with_typing_env(typing_env);
     let trait_ref = revealed_obligation(tcx, trait_ref);
     // A bound that names no parameter but a lifetime, as `&'a str: Ord`, is a where clause
     // rustc prefers, but holds by an impl wherever it holds, as codegen proves it.
     let erased = tcx.erase_and_anonymize_regions(trait_ref);
-    if !param_env.is_empty() && !erased.has_non_region_param() {
-        return select_impl(tcx, TypingEnv::fully_monomorphized(), erased);
-    }
+    let (typing_env, trait_ref) =
+        if !typing_env.param_env.is_empty() && !erased.has_non_region_param() {
+            (TypingEnv::fully_monomorphized(), erased)
+        } else {
+            (typing_env, trait_ref)
+        };
+    let (infcx, param_env) = tcx.infer_ctxt().build_with_typing_env(typing_env);
     let obligation = Obligation::new(tcx, ObligationCause::dummy(), param_env, trait_ref);
     let mut selection = SelectionContext::new(&infcx);
     let source = match selection.select(&obligation) {
@@ -226,27 +230,95 @@ fn core_trait(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId> {
     core_trait_at(tcx, trait_id.core_path()?)
 }
 
+impl<'tcx> super::Resolver<'tcx> {
+    /// Cached `select_impl`, keyed on canonical `(effective_typing_env, effective_trait_ref)`.
+    pub(in crate::resolve) fn select_impl(
+        &self,
+        typing_env: TypingEnv<'tcx>,
+        trait_ref: TraitRef<'tcx>,
+    ) -> Option<SelectedImpl<'tcx>> {
+        let tcx = self.tcx;
+        let revealed_ref = revealed_obligation(tcx, trait_ref);
+        let erased = tcx.erase_and_anonymize_regions(revealed_ref);
+        let (effective_env, effective_ref) =
+            if !typing_env.param_env.is_empty() && !erased.has_non_region_param() {
+                (TypingEnv::fully_monomorphized(), erased)
+            } else {
+                (typing_env, revealed_ref)
+            };
+        if effective_ref.has_infer() || effective_ref.has_placeholders() {
+            return select_impl(tcx, effective_env, effective_ref);
+        }
+        let key = (
+            effective_env,
+            if effective_env.param_env.is_empty() {
+                erased
+            } else {
+                effective_ref
+            },
+        );
+        if let Some(cached) = self.caches.selected_impls.borrow().get(&key) {
+            return cached.clone();
+        }
+        let selected = select_impl(tcx, effective_env, effective_ref);
+        self.caches
+            .selected_impls
+            .borrow_mut()
+            .insert(key, selected.clone());
+        selected
+    }
+
+    /// Cached `holds`, keyed on `(typing_env, revealed_erased_clause)`.
+    pub(in crate::resolve) fn holds(
+        &self,
+        typing_env: TypingEnv<'tcx>,
+        clause: ty::Clause<'tcx>,
+    ) -> bool {
+        let tcx = self.tcx;
+        let revealed_clause = clause.fold_with(&mut Revealed(tcx));
+        let erased = tcx.erase_and_anonymize_regions(revealed_clause);
+        if erased.has_infer() || erased.has_placeholders() {
+            return holds(tcx, typing_env, revealed_clause);
+        }
+        let key = (typing_env, erased);
+        if let Some(cached) = self.caches.holds.borrow().get(&key).copied() {
+            return cached;
+        }
+        let result = holds(tcx, typing_env, revealed_clause);
+        self.caches.holds.borrow_mut().insert(key, result);
+        result
+    }
+}
+
 /// The trait of `core` at `path`, as `std_path` writes it.
-pub(super) fn core_trait_at(tcx: TyCtxt<'_>, path: &str) -> Option<DefId> {
-    let core = tcx
-        .crates(())
-        .iter()
-        .find(|krate| tcx.crate_name(**krate) == sym::core)?;
-    // The trait's own name rules out nearly every other, so the whole path, which is written
-    // anew for each trait it is asked of, is written for the few left.
-    let name = path.rsplit("::").next()?;
-    tcx.traits(*core)
-        .iter()
-        .find(|definition| {
-            tcx.opt_item_name(**definition)
-                .is_some_and(|item| item.as_str() == name)
-                && super::paths::std_path(tcx, **definition) == path
-        })
-        .copied()
+pub(super) fn core_trait_at(tcx: TyCtxt<'_>, path: &'static str) -> Option<DefId> {
+    super::caches::cached_core_trait(path, || {
+        let core = super::caches::cached_core_crate(|| {
+            tcx.crates(())
+                .iter()
+                .find(|krate| tcx.crate_name(**krate) == sym::core)
+                .copied()
+        })?;
+        // The trait's own name rules out nearly every other, so the whole path, which is written
+        // anew for each trait it is asked of, is written for the few left.
+        let name = path.rsplit("::").next()?;
+        tcx.traits(core)
+            .iter()
+            .find(|definition| {
+                tcx.opt_item_name(**definition)
+                    .is_some_and(|item| item.as_str() == name)
+                    && super::paths::std_path(tcx, **definition) == path
+            })
+            .copied()
+    })
 }
 
 /// The definition rustc knows for a standard trait, when selection can name it.
 pub(super) fn std_trait_def(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId> {
+    super::caches::cached_std_trait(trait_id, || std_trait_def_uncached(tcx, trait_id))
+}
+
+fn std_trait_def_uncached(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId> {
     let lang = tcx.lang_items();
     match trait_id {
         StdTrait::Clone => lang.clone_trait(),

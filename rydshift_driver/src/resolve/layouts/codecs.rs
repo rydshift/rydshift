@@ -133,6 +133,13 @@ impl<'tcx> Resolver<'tcx> {
     ) -> SettledCodecs<'tcx> {
         let mut needs: CodecNeeds<'tcx> = FxHashMap::default();
         let mut associated = Vec::new();
+        if spawns.is_empty() && self.linked_crates.is_empty() {
+            return SettledCodecs {
+                needs,
+                tabled: Vec::new(),
+                associated,
+            };
+        }
         for (owner, types) in spawns {
             for ty in types {
                 for atom in codec_atoms(ty) {

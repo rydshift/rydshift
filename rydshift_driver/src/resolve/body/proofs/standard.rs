@@ -12,7 +12,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::StdAssociatedType;
 
 use super::super::super::paths::std_path;
-use super::super::super::selection::{select_impl, std_trait_def};
+use super::super::super::selection::std_trait_def;
 use super::ProofCx;
 use crate::resolve::layouts::DemandKind;
 
@@ -65,7 +65,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         };
         let clone = std_trait_def(tcx, StdTrait::Clone)?;
         let cloned = RustTraitRef::new(tcx, clone, [*pointee]);
-        select_impl(tcx, self.typing_env, cloned)?;
+        self.resolver.select_impl(self.typing_env, cloned)?;
         let proof = self.selected_proof(cloned, span);
         let proved = nested.iter().any(|bound| {
             bound.trait_ref.trait_id == proof.trait_ref.trait_id
@@ -118,12 +118,10 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         {
             for extension in [StdTrait::DoubleEndedIterator, StdTrait::ExactSizeIterator] {
                 if let Some(definition) = std_trait_def(tcx, extension)
-                    && select_impl(
-                        tcx,
-                        self.typing_env,
-                        RustTraitRef::new(tcx, definition, [made]),
-                    )
-                    .is_some()
+                    && self
+                        .resolver
+                        .select_impl(self.typing_env, RustTraitRef::new(tcx, definition, [made]))
+                        .is_some()
                 {
                     made_proofs.push(
                         self.selected_proof(RustTraitRef::new(tcx, definition, [made]), span),

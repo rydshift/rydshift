@@ -66,6 +66,7 @@ pub fn resolve_crate<'tcx>(
             continue;
         };
         resolver.current.set(Some(id));
+        resolver.caches.resolved_types.borrow_mut().clear();
         modules.push(Module {
             id,
             path: module_path(tcx, *module),

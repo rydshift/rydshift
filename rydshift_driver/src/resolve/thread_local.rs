@@ -2,6 +2,7 @@
 //! library's expansion around the initializer. The IR has the key, as one item, and the
 //! initializer, as its body; nothing else of the expansion is translated.
 
+use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::TyKind;
@@ -48,33 +49,48 @@ impl Resolver<'_> {
     /// `thread_local!`: one of a `LocalKey`, which only the macro makes, whose body declares the
     /// constant or the function the standard library's expansion writes the initializer into.
     fn thread_local_initializer(&self, key: LocalDefId) -> Option<LocalDefId> {
+        let index = self
+            .caches
+            .thread_local_initializers
+            .get_or_init(|| self.index_thread_locals());
+        index.get(&key).copied()
+    }
+
+    fn index_thread_locals(&self) -> FxHashMap<LocalDefId, LocalDefId> {
         let tcx = self.tcx;
-        if tcx.def_kind(key) != DefKind::Const {
-            return None;
+        let mut by_parent: FxHashMap<LocalDefId, LocalDefId> = FxHashMap::default();
+        for item in tcx.hir_crate_items(()).free_items() {
+            let def = item.owner_id.def_id;
+            if !matches!(tcx.def_kind(def), DefKind::Const | DefKind::Fn) {
+                continue;
+            }
+            let Some(parent) = tcx.opt_local_parent(def) else {
+                continue;
+            };
+            if tcx.def_kind(parent) != DefKind::Const || by_parent.contains_key(&parent) {
+                continue;
+            }
+            let from_std = tcx
+                .def_span(def)
+                .ctxt()
+                .outer_expn_data()
+                .macro_def_id
+                .is_some_and(|expanded| tcx.crate_name(expanded.krate) == sym::std);
+            if !from_std {
+                continue;
+            }
+            let TyKind::Adt(adt, _) = tcx
+                .type_of(parent)
+                .instantiate_identity()
+                .skip_normalization()
+                .kind()
+            else {
+                continue;
+            };
+            if StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::LocalKey) {
+                by_parent.insert(parent, def);
+            }
         }
-        let TyKind::Adt(adt, _) = tcx
-            .type_of(key)
-            .instantiate_identity()
-            .skip_normalization()
-            .kind()
-        else {
-            return None;
-        };
-        if StdType::parse(&std_path(tcx, adt.did())) != Some(StdType::LocalKey) {
-            return None;
-        }
-        tcx.hir_crate_items(())
-            .free_items()
-            .map(|item| item.owner_id.def_id)
-            .find(|item| {
-                tcx.opt_local_parent(*item) == Some(key)
-                    && matches!(tcx.def_kind(*item), DefKind::Const | DefKind::Fn)
-                    && tcx
-                        .def_span(*item)
-                        .ctxt()
-                        .outer_expn_data()
-                        .macro_def_id
-                        .is_some_and(|expanded| tcx.crate_name(expanded.krate) == sym::std)
-            })
+        by_parent
     }
 }

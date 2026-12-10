@@ -19,7 +19,7 @@ use rydshift_ir::link::{BodyWriter, ItemPath, write_library};
 use rydshift_ir::symbol::CrateKey;
 use rydshift_ir::translation::Translation;
 
-use super::back_end::{self, Plugin};
+use super::back_end::Plugin;
 use super::injected::Appending;
 use super::island::write_manifest;
 use super::link::{Reach, linked_crates, write_reach};
@@ -90,12 +90,14 @@ pub(super) fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> Exit
     // library and no bodies of the crates it links: every function is a root, and every crate
     // keeps every body.
     args.push("-Clink-dead-code".to_string());
-    args.push("-Zalways-encode-mir".to_string());
+    if callbacks.links.is_some() && !is_binary_crate_args(&args) {
+        args.push("-Zalways-encode-mir".to_string());
+    }
     // The instances of a generic function are read from that monomorphization too, which lists
     // what each body names only where no optimization folded a call away: inlining, or a pass
     // that prunes what the platform's uninhabited bindings make unreachable.
     args.push("-Zmir-opt-level=0".to_string());
-    let platforms = match back_end::capabilities(&callbacks.back_end) {
+    let platforms = match callbacks.back_end.validated_capabilities() {
         Ok(capabilities) => capabilities.hosts,
         Err(message) => {
             eprintln!("error: {message}");
@@ -179,9 +181,14 @@ impl Callbacks {
         if let Some(links) = &self.links {
             let linked =
                 linked_crates(links, tcx).map_err(|message| format!("rydshift: {message}"))?;
-            let bodies = BodyWriter::create(links, local_crate_key(tcx))
-                .map_err(|message| format!("rydshift: {message}"))?;
-            analyzed = analyzed.linking(linked).holding(bodies);
+            analyzed = analyzed.linking(linked);
+            // Binaries never write a link library, so keep their bodies in memory instead of
+            // round-tripping them through `bodies.json`.
+            if tcx.entry_fn(()).is_none() {
+                let bodies = BodyWriter::create(links, local_crate_key(tcx))
+                    .map_err(|message| format!("rydshift: {message}"))?;
+                analyzed = analyzed.holding(bodies);
+            }
         }
         analyzed = analyzed
             .translating(self.translation.clone())
@@ -191,7 +198,7 @@ impl Callbacks {
             Role::Package { forced, .. } => forced,
             Role::Dependency { .. } => &no_islands,
         };
-        let capabilities = back_end::capabilities(&self.back_end)?;
+        let capabilities = self.back_end.validated_capabilities()?;
         let selected = match analyzed
             .classify(forced, capabilities.islands.crossing())
             .select(&capabilities)
@@ -236,10 +243,12 @@ impl Callbacks {
                 string_capacity,
                 ..
             } => {
-                // Its generation reads the bodies it wrote out.
-                if let Some(links) = &self.links {
-                    resolved
-                        .restore_bodies(links)
+                // Bodies written out by `write_library` stay on disk and are restored directly
+                // inside the plugin process (`Generate::restore_bodies`), avoiding a driver-side
+                // read and full-body pipe round-trip.
+                if let Some(bodies) = resolved.take_bodies() {
+                    bodies
+                        .finish()
                         .map_err(|message| format!("rydshift: {message}"))?;
                 }
                 let reached = resolved.reached_dependencies();
@@ -383,6 +392,30 @@ fn generate(
         failed,
         string_capacity,
     }
+}
+
+/// Whether `args` compiles a binary crate alone (no library crate type that other crates link).
+fn is_binary_crate_args(args: &[String]) -> bool {
+    let mut saw_bin = false;
+    let mut saw_lib = false;
+    let mut iter = args.iter();
+    while let Some(arg) = iter.next() {
+        let value = if arg == "--crate-type" {
+            iter.next().map(String::as_str)
+        } else {
+            arg.strip_prefix("--crate-type=")
+        };
+        if let Some(types) = value {
+            for kind in types.split(',') {
+                if kind == "bin" {
+                    saw_bin = true;
+                } else {
+                    saw_lib = true;
+                }
+            }
+        }
+    }
+    saw_bin && !saw_lib
 }
 
 /// Hands the crate's island on to the build that compiles it.

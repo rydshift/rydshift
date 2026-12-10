@@ -40,8 +40,60 @@ fn has(installed: &str, component: &str) -> bool {
     })
 }
 
+/// Fast filesystem probe for the pinned toolchain and its three required components, avoiding two
+/// synchronous `rustup` subprocess spawns on every invocation when already installed.
+fn installed_sysroot() -> Option<PathBuf> {
+    let rustup_home = std::env::var_os("RUSTUP_HOME")
+        .map(PathBuf::from)
+        .or_else(|| std::env::home_dir().map(|home| home.join(".rustup")))?;
+    let toolchains = rustup_home.join("toolchains");
+    let prefix = format!("{CHANNEL}-");
+    let mut matched: Option<(PathBuf, String)> = None;
+    for entry in std::fs::read_dir(&toolchains).ok()?.flatten() {
+        let name = entry.file_name();
+        let name = name.to_str()?;
+        let Some(host) = name.strip_prefix(&prefix) else {
+            continue;
+        };
+        if matched.is_some() {
+            // Multiple host toolchains match; let rustup disambiguate.
+            return None;
+        }
+        matched = Some((entry.path(), host.to_owned()));
+    }
+    let (sysroot, host) = matched?;
+    let exe = std::env::consts::EXE_SUFFIX;
+    if !sysroot.join("bin").join(format!("rustc{exe}")).is_file() {
+        return None;
+    }
+    if !sysroot.join("lib/rustlib/src/rust/library").is_dir() {
+        return None;
+    }
+    if !sysroot
+        .join("lib/rustlib")
+        .join(&host)
+        .join("bin")
+        .join(format!("llvm-ar{exe}"))
+        .is_file()
+    {
+        return None;
+    }
+    let has_rustc_dev = std::fs::read_dir(sysroot.join("lib/rustlib").join(&host).join("lib"))
+        .ok()?
+        .flatten()
+        .any(|entry| {
+            entry.file_name().to_str().is_some_and(|name| {
+                name.starts_with("librustc_driver") || name.starts_with("rustc_driver")
+            })
+        });
+    has_rustc_dev.then_some(sysroot)
+}
+
 /// Installs the toolchain and each component it lacks, and gives its sysroot.
 pub(crate) fn ensure() -> Result<PathBuf, String> {
+    if let Some(sysroot) = installed_sysroot() {
+        return Ok(sysroot);
+    }
     let listed = Command::new("rustup")
         .args(["component", "list", "--installed", "--toolchain", CHANNEL])
         .output()

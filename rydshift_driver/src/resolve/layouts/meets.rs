@@ -180,17 +180,25 @@ impl<'tcx> Resolver<'tcx> {
         if item.is_local() || needs.contains_key(&item) {
             return Ok(needs.get(&item).cloned().unwrap_or_default());
         }
+        if let Some(cached) = self.caches.rebuilt_codec_needs.borrow().get(&item) {
+            return cached.clone();
+        }
         let extras = match self.symbol_of(item) {
             Some(symbol) => self.linked_extras(symbol)?,
             None => None,
         };
-        let Some(written) = extras else {
-            return Ok(Vec::new());
+        let rebuilt = match extras {
+            None => Ok(Vec::new()),
+            Some(written) => written
+                .codec_needs
+                .iter()
+                .map(|ty| super::portable::rebuilt::rebuild(self.tcx, ty))
+                .collect(),
         };
-        written
-            .codec_needs
-            .iter()
-            .map(|ty| super::portable::rebuilt::rebuild(self.tcx, ty))
-            .collect()
+        self.caches
+            .rebuilt_codec_needs
+            .borrow_mut()
+            .insert(item, rebuilt.clone());
+        rebuilt
     }
 }

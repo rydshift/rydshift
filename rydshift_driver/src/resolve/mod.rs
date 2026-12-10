@@ -2,6 +2,7 @@
 //! code that reads rustc; everything it learns that a back end needs goes into the IR.
 
 mod body;
+mod caches;
 mod calls;
 pub mod classify;
 mod clauses;
@@ -186,6 +187,8 @@ pub struct Resolver<'tcx> {
     /// crate's IR, and what is kept of them (`held::HeldItems`).
     bodies: RefCell<Option<rydshift_ir::link::BodyWriter>>,
     held: RefCell<rydshift_ir::held::HeldItems>,
+    /// Per-session and per-resolver memoization caches (`caches.rs`).
+    pub(in crate::resolve) caches: caches::ResolverCaches<'tcx>,
 }
 
 impl<'tcx> Resolver<'tcx> {
@@ -263,6 +266,14 @@ impl<'tcx> Resolver<'tcx> {
         self.spans.borrow_mut().add(span)
     }
 
+    pub(crate) fn span_count(&self) -> usize {
+        self.spans.borrow().len()
+    }
+
+    pub(crate) fn truncate_spans(&self, len: usize) {
+        self.spans.borrow_mut().truncate(len);
+    }
+
     pub(in crate::resolve) fn caller_location(&self, span: Span) -> PanicLocation {
         self.spans.borrow_mut().caller_location(self.tcx, span)
     }
@@ -279,9 +290,11 @@ impl<'tcx> Resolver<'tcx> {
         let Some(symbol) = self.linked_symbol(def_id) else {
             return false;
         };
-        self.linked_crates
-            .iter()
-            .any(|linked| linked.key == symbol.krate && linked.opaque.contains(&symbol))
+        self.caches
+            .linked_by_key
+            .get(&symbol.krate)
+            .and_then(|index| self.linked_crates.get(*index))
+            .is_some_and(|linked| linked.opaque.contains(&symbol))
     }
 
     /// What the crates that call `symbol`, an item of a linked crate, read of it beside the
@@ -290,9 +303,10 @@ impl<'tcx> Resolver<'tcx> {
         &self,
         symbol: SymbolId,
     ) -> Result<Option<std::rc::Rc<rydshift_ir::link::Extras>>, String> {
-        self.linked_crates
-            .iter()
-            .find(|linked| linked.key == symbol.krate)
+        self.caches
+            .linked_by_key
+            .get(&symbol.krate)
+            .and_then(|index| self.linked_crates.get(*index))
             .map_or(Ok(None), |linked| linked.items.extras(symbol))
     }
 
@@ -306,7 +320,15 @@ impl<'tcx> Resolver<'tcx> {
         if def_id.is_local() || self.linked.is_empty() {
             return None;
         }
-        self.linked.get(&item_key(self.tcx, def_id)).copied()
+        if let Some(cached) = self.caches.linked_symbols.borrow().get(&def_id).copied() {
+            return cached;
+        }
+        let symbol = self.linked.get(&item_key(self.tcx, def_id)).copied();
+        self.caches
+            .linked_symbols
+            .borrow_mut()
+            .insert(def_id, symbol);
+        symbol
     }
 
     /// Reports `def_id` at `span` when it is a type of a crate the crate links whose values

@@ -95,6 +95,7 @@ impl<'tcx> Resolver<'tcx> {
                 ));
             }
         }
+        self.caches.translation_ready.set(true);
     }
 
     /// What `#[rydshift_tool::translate(..)]` on `def` sets. Read once; one that means nothing is
@@ -189,7 +190,19 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     pub(in crate::resolve) fn decided_for(&self, def: LocalDefId) -> Decided {
-        self.decided(&self.settings_at(def))
+        if self.caches.translation_ready.get()
+            && let Some(cached) = self.caches.decided_for.borrow().get(&def)
+        {
+            return cached.clone();
+        }
+        let decided = self.decided(&self.settings_at(def));
+        if self.caches.translation_ready.get() {
+            self.caches
+                .decided_for
+                .borrow_mut()
+                .insert(def, decided.clone());
+        }
+        decided
     }
 
     /// What `def` is translated with, where it is not `crate_wide`, what the rest of the crate
@@ -199,7 +212,7 @@ impl<'tcx> Resolver<'tcx> {
         def: LocalDefId,
         crate_wide: &Decided,
     ) -> Option<Decided> {
-        let decided = self.decided(&self.settings_at(def));
+        let decided = self.decided_for(def);
         (decided != *crate_wide).then_some(decided)
     }
 }

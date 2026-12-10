@@ -66,7 +66,7 @@ pub(super) fn panic_flags(
                 .collect::<Result<Vec<_>, _>>()
                 .map_err(|error| format!("rydshift: a flag of the island cannot be written as cargo's configuration: {error}"))?;
             return Ok(PanicFlags::Configuration(format!(
-                "build.rustflags=[{}]",
+                "target.'cfg(all())'.rustflags=[{}]",
                 quoted.join(", ")
             )));
         }
@@ -115,7 +115,9 @@ mod tests {
     fn the_flags_join_whatever_already_carries_flags() -> Result<(), String> {
         assert_eq!(
             panic_flags(Panics::Throw, &[], None, None)?,
-            PanicFlags::Configuration("build.rustflags=[\"-C\", \"panic=unwind\"]".to_owned())
+            PanicFlags::Configuration(
+                "target.'cfg(all())'.rustflags=[\"-C\", \"panic=unwind\"]".to_owned()
+            )
         );
         assert_eq!(
             panic_flags(
@@ -166,7 +168,7 @@ mod tests {
         assert_eq!(
             panic_flags(Panics::Throw, &sysroot, None, None)?,
             PanicFlags::Configuration(
-                "build.rustflags=[\"-C\", \"panic=unwind\", \"--sysroot\", \"/home/a user/islands\"]".to_owned()
+                "target.'cfg(all())'.rustflags=[\"-C\", \"panic=unwind\", \"--sysroot\", \"/home/a user/islands\"]".to_owned()
             )
         );
         Ok(())
@@ -176,7 +178,9 @@ mod tests {
     fn an_island_aborts_as_its_program_does() -> Result<(), String> {
         assert_eq!(
             panic_flags(Panics::Abort, &[], None, None)?,
-            PanicFlags::Configuration("build.rustflags=[\"-C\", \"panic=abort\"]".to_owned())
+            PanicFlags::Configuration(
+                "target.'cfg(all())'.rustflags=[\"-C\", \"panic=abort\"]".to_owned()
+            )
         );
         assert_eq!(
             panic_flags(Panics::ImmediateAbort, &[], Some(OsString::new()), None)?,

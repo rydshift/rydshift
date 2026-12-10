@@ -81,6 +81,24 @@ impl<'tcx> Resolver<'tcx> {
     /// are those of the trait's own crate, and for a trait of the standard library's those of
     /// every crate of it, so every crate that sees the trait agrees on it.
     pub(in crate::resolve) fn requirement_caller(&self, method: DefId) -> RequirementCaller {
+        if let Some(cached) = self
+            .caches
+            .requirement_callers
+            .borrow()
+            .get(&method)
+            .copied()
+        {
+            return cached;
+        }
+        let result = self.requirement_caller_uncached(method);
+        self.caches
+            .requirement_callers
+            .borrow_mut()
+            .insert(method, result);
+        result
+    }
+
+    fn requirement_caller_uncached(&self, method: DefId) -> RequirementCaller {
         let tcx = self.tcx;
         let Some(trait_id) = tcx.trait_of_assoc(method) else {
             return RequirementCaller::Own;

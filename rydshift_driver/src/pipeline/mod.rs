@@ -11,7 +11,7 @@
 
 use std::cell::Cell;
 use std::collections::BTreeSet;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::TyCtxt;
@@ -27,14 +27,14 @@ use rydshift_ir::island::shim::values::Families;
 use rydshift_ir::layout::IdentityEntry;
 use rydshift_ir::link::{
     BodyWriter, Failure, ItemKey, ItemPath, LibraryRef, LinkedParts, PortableNeed,
-    PortableTemplate, PortableType, restore_bodies,
+    PortableTemplate, PortableType,
 };
 use rydshift_ir::symbol::{Location, SymbolId};
 use rydshift_ir::translation::Translation;
 use rydshift_ir::{Crate, CrateKind, Origin};
 
 use crate::resolve::Resolver;
-use crate::resolve::classify::classify;
+use crate::resolve::classify::{ScannedCrate, scan_crate};
 use crate::resolve::declared::declare_crate;
 use crate::resolve::deferred::Errors;
 use crate::resolve::host::Reach;
@@ -153,13 +153,15 @@ impl<'tcx> Analyzed<'tcx> {
         if let Some(bodies) = self.bodies {
             resolver.writing_bodies(bodies);
         }
-        let classification = classify(&resolver, &modules, forced, crossing, &BTreeSet::new());
+        let spans_after_declare = resolver.span_count();
+        let scanned = scan_crate(&resolver, &modules, forced, crossing);
+        let classification = scanned.finalize(&resolver, &BTreeSet::new());
         Classified {
             resolver,
             modules,
+            scanned,
             classification,
-            forced: forced.clone(),
-            crossing,
+            spans_after_declare,
             origin: self.origin,
         }
     }
@@ -170,10 +172,9 @@ impl<'tcx> Analyzed<'tcx> {
 pub struct Classified<'tcx> {
     resolver: Resolver<'tcx>,
     modules: Vec<LocalDefId>,
+    scanned: ScannedCrate,
     classification: Classification,
-    /// What it was classified with, which a classification seeded by selection is again.
-    forced: Forced,
-    crossing: Option<IslandCrossing>,
+    spans_after_declare: usize,
     origin: Origin,
 }
 
@@ -200,15 +201,9 @@ impl<'tcx> Classified<'tcx> {
             let mut seeded = self.classification.seeded.clone();
             seeded.extend(selection.seeds);
             // The configuration's errors were reported by the first classification.
-            self.classification = self.resolver.quietly(|| {
-                classify(
-                    &self.resolver,
-                    &self.modules,
-                    &self.forced,
-                    self.crossing,
-                    &seeded,
-                )
-            });
+            self.classification = self
+                .resolver
+                .quietly(|| self.scanned.finalize(&self.resolver, &seeded));
         };
         // Only an export of the island hands the program island values: a build without islands
         // has none.
@@ -218,6 +213,11 @@ impl<'tcx> Classified<'tcx> {
         }
         for rejection in &selection.rejections {
             self.resolver.reject(rejection);
+        }
+        // Discard classification-only spans when no island function is selected so `--islands`
+        // produces identical `SpanId`s (and byte-for-byte identical output) on island-free crates.
+        if selection.islands.is_empty() {
+            self.resolver.truncate_spans(self.spans_after_declare);
         }
         Ok(Selected {
             resolver: self
@@ -381,13 +381,6 @@ impl Resolved<'_> {
 
     /// Gives its functions back the bodies written out to `directory` as each item resolved,
     /// for its generation.
-    pub fn restore_bodies(&mut self, directory: &Path) -> Result<(), String> {
-        if let Some(bodies) = self.bodies.take() {
-            bodies.finish()?;
-        }
-        restore_bodies(directory, self.krate.key, &mut self.krate.modules)
-    }
-
     pub fn has_island(&self) -> bool {
         self.island.is_some()
     }

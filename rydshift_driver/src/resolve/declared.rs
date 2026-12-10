@@ -80,6 +80,7 @@ pub fn declare_crate(
     let mut symbols = SymbolTable::new(own);
     let mut keys = FxHashMap::default();
     let mut linked_crates = Vec::with_capacity(linked.len());
+    let mut linked_by_key = FxHashMap::default();
     let mut linked_failures = BTreeMap::new();
     let mut linked_failure_list = Vec::new();
     let mut linked_island_only = BTreeSet::new();
@@ -90,6 +91,7 @@ pub fn declare_crate(
         keys.extend(parts.keys);
         linked_templates.extend(parts.identity_templates);
         linked_identities.extend(parts.composed_identities);
+        linked_by_key.insert(parts.linked.key, linked_crates.len());
         linked_crates.push(parts.linked);
         linked_island_only.extend(parts.island_only);
         for failure in parts.failures {
@@ -166,6 +168,7 @@ pub fn declare_crate(
         messages_owner: Cell::new(None),
         bodies: RefCell::new(None),
         held: RefCell::default(),
+        caches: super::caches::ResolverCaches::new(linked_by_key),
     };
     for module in &module_defs {
         resolver.current.set(resolver.module_of(*module));

@@ -4,7 +4,7 @@ use super::super::BodyResolver;
 use super::{ProofCx, copy_parts};
 use crate::resolve::Resolver;
 use crate::resolve::paths::std_path;
-use crate::resolve::selection::{obligation_arguments, select_impl, std_trait_def};
+use crate::resolve::selection::{obligation_arguments, std_trait_def};
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgs, GenericArgsRef, TraitRef as RustTraitRef, Ty, TypingEnv};
 use rustc_span::Span;
@@ -228,7 +228,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             def_id,
             obligation_arguments(self.resolver.tcx, def_id, self_ty, arguments),
         );
-        select_impl(self.resolver.tcx, self.typing_env, selected)?;
+        self.resolver.select_impl(self.typing_env, selected)?;
         Some(self.selected_proof(selected, span))
     }
 
@@ -247,13 +247,8 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             .zip(declared.trait_refs)
             .filter(|(trait_ref, _)| {
                 resolver.is_user(trait_ref.def_id)
-                    || StdTrait::parse(&std_path(tcx, trait_ref.def_id)).is_some()
-            })
-            .filter(|(trait_ref, _)| {
-                let Some(trait_ref) = resolver.resolve_trait_ref(*trait_ref, span) else {
-                    return false;
-                };
-                !matches!(trait_ref.trait_id, TraitId::Std(trait_id) if trait_id.is_marker())
+                    || StdTrait::parse(&std_path(tcx, trait_ref.def_id))
+                        .is_some_and(|trait_id| !trait_id.is_marker())
             })
             .map(|(trait_ref, declared_trait_ref)| {
                 let mut proof = self.selected_proof(trait_ref, span);

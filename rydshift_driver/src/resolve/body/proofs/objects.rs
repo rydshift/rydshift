@@ -10,7 +10,7 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{
     self, GenericArgs, GenericArgsRef, GenericParamDefKind, TraitRef as RustTraitRef, Ty, TyKind,
-    Unnormalized,
+    TypeVisitableExt, Unnormalized,
 };
 use rustc_span::Span;
 use rustc_type_ir::elaborate::supertraits;
@@ -24,7 +24,7 @@ use super::super::BodyResolver;
 use super::ProofCx;
 use super::entry::Declared;
 use super::members::MEMBER_DEPTH;
-use crate::resolve::selection::{holds, reveal_opaque};
+use crate::resolve::selection::reveal_opaque;
 
 /// How many types the walk from a body's values visits at most: a type that names a larger one
 /// of itself in a field reaches no end.
@@ -81,10 +81,14 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         known: Vec<ObjectProofs>,
     ) -> Vec<ObjectProofs> {
         let tcx = self.resolver.tcx;
+        let mut raw_visited: FxHashSet<Ty<'tcx>> = FxHashSet::default();
         let mut visited: FxHashSet<Ty<'tcx>> = FxHashSet::default();
         let mut walked: FxHashSet<Ty<'tcx>> = FxHashSet::default();
         let mut objects = known;
         while let Some((ty, span)) = pending.pop() {
+            if !raw_visited.insert(ty) {
+                continue;
+            }
             let ty = tcx.erase_and_anonymize_regions(reveal_opaque(
                 tcx,
                 tcx.try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(ty))
@@ -99,14 +103,18 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 };
                 // A part under a higher-ranked binder, as the object in `for<'a> fn(&'a dyn T)`,
                 // names that binder's lifetimes escaping; a method's proofs ask nothing of them.
-                let part = fold_regions(tcx, part, |region, binder| match region.kind() {
-                    RegionKind::ReBound(BoundVarIndexKind::Bound(debruijn), _)
-                        if debruijn >= binder =>
-                    {
-                        tcx.lifetimes.re_erased
-                    }
-                    _ => region,
-                });
+                let part = if part.has_escaping_bound_vars() {
+                    fold_regions(tcx, part, |region, binder| match region.kind() {
+                        RegionKind::ReBound(BoundVarIndexKind::Bound(debruijn), _)
+                            if debruijn >= binder =>
+                        {
+                            tcx.lifetimes.re_erased
+                        }
+                        _ => region,
+                    })
+                } else {
+                    part
+                };
                 match part.kind() {
                     TyKind::Dynamic(predicates, ..) => {
                         let Some(principal) = predicates.principal() else {
@@ -213,7 +221,7 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             };
             let held = clauses
                 .iter()
-                .all(|(clause, _)| holds(tcx, self.typing_env, *clause));
+                .all(|(clause, _)| self.resolver.holds(self.typing_env, *clause));
             methods.push(MethodProofs {
                 method: symbol,
                 proofs: held.then(|| self.own_proofs(method, arguments, span)),

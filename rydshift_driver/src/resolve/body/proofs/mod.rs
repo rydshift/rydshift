@@ -33,9 +33,7 @@ use rydshift_ir::types::Type;
 
 use super::super::Resolver;
 use super::super::paths::std_path;
-use super::super::selection::{
-    SelectedImpl, obligation_arguments, revealed_obligation, select_impl,
-};
+use super::super::selection::{SelectedImpl, obligation_arguments, revealed_obligation};
 use crate::resolve::calls::addressed::{ADDRESSED, addressed};
 use crate::resolve::layouts::DemandKind;
 
@@ -137,7 +135,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         let mut supertraits = Vec::new();
         let mut layouts = None;
         let overflow = self.overflow();
-        let source = match select_impl(tcx, self.typing_env, selected) {
+        let source = match self.resolver.select_impl(self.typing_env, selected) {
             Some(SelectedImpl::Impl { impl_id, .. }) if self.resolver.is_pending_impl(impl_id) => {
                 ProofSource::Builtin
             }
@@ -214,6 +212,8 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 // trait per part, in order. Selection reports none once the parts hold.
                 nested = if self.builtin_product(selected) {
                     self.product_part_proofs(selected, span)
+                } else if self.builtin_closure(selected) {
+                    Vec::new()
                 } else {
                     obligations
                         .into_iter()
@@ -372,6 +372,13 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             selected.self_ty().kind(),
             TyKind::Tuple(_) | TyKind::Array(_, _)
         )
+    }
+
+    fn builtin_closure(&self, selected: RustTraitRef<'tcx>) -> bool {
+        matches!(
+            StdTrait::parse(&std_path(self.resolver.tcx, selected.def_id)),
+            Some(StdTrait::Copy | StdTrait::Clone)
+        ) && matches!(selected.self_ty().kind(), TyKind::Closure(..))
     }
 
     fn product_part_proofs(&self, selected: RustTraitRef<'tcx>, span: Span) -> Vec<Proof> {

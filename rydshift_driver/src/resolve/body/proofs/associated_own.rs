@@ -134,7 +134,7 @@ pub(in crate::resolve) fn associated_value_proofs(
     let trait_ref = trait_ref.instantiate_identity().skip_normalization();
     let concrete = tcx
         .type_of(impl_associated)
-        .instantiate_identity()
+        .instantiate(tcx, GenericArgs::identity_for_item(tcx, impl_associated))
         .skip_normalization();
     // The declaration's bounds are of the trait's arguments and, where it is generic, its own:
     // the impl's item's own parameters, after the trait's.

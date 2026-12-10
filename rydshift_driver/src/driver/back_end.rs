@@ -2,8 +2,9 @@
 //! request at a time (`rydshift_ir::plugin`), and what the driver holds its capabilities to
 //! before anything is classified by them.
 
-use std::cell::OnceCell;
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use rustc_session::config::Sysroot;
 use rustc_target::spec::{Target, TargetTuple};
@@ -14,7 +15,7 @@ use rydshift_ir::backend::{
 };
 use rydshift_ir::plugin::{
     Answer, CheckIsland, Envelope, Generate, IR_VERSION, Installed, Options, PackageRequest,
-    Request, ask,
+    PluginSession, Request, ask,
 };
 use rydshift_ir::plugin::{INSTALLED_FILE, home};
 
@@ -30,13 +31,30 @@ const PLUGIN_DIR_ENV: &str = "RYDSHIFT_PLUGIN_DIR";
 pub(super) const CAPABILITIES_ENV: &str = "RYDSHIFT_CAPABILITIES";
 
 /// A back end in a process of its own.
-#[derive(Clone)]
 pub(super) struct Plugin {
     path: PathBuf,
     options: Options,
     /// Where the crates of the build keep their IR, which a crate crosses without.
     links: Option<PathBuf>,
-    capabilities: OnceCell<Capabilities>,
+    capabilities: OnceLock<Capabilities>,
+    /// Whether `capabilities` have already been verified against rustc targets.
+    validated: AtomicBool,
+}
+
+impl Clone for Plugin {
+    fn clone(&self) -> Self {
+        let capabilities = OnceLock::new();
+        if let Some(known) = self.capabilities.get() {
+            let _ = capabilities.set(known.clone());
+        }
+        Self {
+            path: self.path.clone(),
+            options: self.options,
+            links: self.links.clone(),
+            capabilities,
+            validated: AtomicBool::new(self.validated.load(Ordering::Relaxed)),
+        }
+    }
 }
 
 impl Plugin {
@@ -58,7 +76,8 @@ impl Plugin {
             path,
             options,
             links: None,
-            capabilities: OnceCell::new(),
+            capabilities: OnceLock::new(),
+            validated: AtomicBool::new(false),
         })
     }
 
@@ -70,13 +89,16 @@ impl Plugin {
             path: PathBuf::from(path),
             options,
             links: None,
-            capabilities: OnceCell::new(),
+            capabilities: OnceLock::new(),
+            validated: AtomicBool::new(false),
         };
         if let Some(kept) = std::env::var_os(CAPABILITIES_ENV) {
             let capabilities: Capabilities = serde_json::from_str(&kept.to_string_lossy())
                 .map_err(|error| format!("cannot read the back end's capabilities: {error}"))?;
-            // Only this function sets the cell, once, before anything asks.
+            // Only this function sets the cell, once, before anything asks; the parent build
+            // already validated these capabilities against rustc.
             plugin.capabilities.get_or_init(|| capabilities);
+            plugin.validated.store(true, Ordering::Relaxed);
         }
         Ok(plugin)
     }
@@ -89,6 +111,58 @@ impl Plugin {
     /// The executable, whose bytes the analysis of a build depends on.
     pub(super) fn path(&self) -> &Path {
         &self.path
+    }
+
+    /// Validated capabilities of this plugin, skipping repeated rustc target checks once verified.
+    pub(super) fn validated_capabilities(&self) -> Result<Capabilities, String> {
+        let capabilities = self.capabilities()?;
+        if self.validated.load(Ordering::Relaxed) {
+            return Ok(capabilities);
+        }
+        validate_capabilities(&capabilities)?;
+        self.validated.store(true, Ordering::Relaxed);
+        Ok(capabilities)
+    }
+
+    /// Opens a persistent `--serve` worker session for this plugin.
+    pub(super) fn session(&self) -> Result<PluginSession, String> {
+        PluginSession::spawn(&self.path)
+    }
+
+    /// Transpiles `krate` through a live `session`, optionally writing output files directly into
+    /// `output_dir` inside the plugin process.
+    pub(super) fn transpile_crate_in(
+        &self,
+        session: &mut PluginSession,
+        mut krate: Crate,
+        diagnostics: &dyn Diagnostics,
+        items: &Items,
+        output_dir: Option<&Path>,
+    ) -> Result<GeneratedCrate, String> {
+        let linked = krate.unlink();
+        let restore_bodies = self.links.is_some() && has_held_bodies(&krate.modules);
+        let request = Request::Generate(Box::new(Generate {
+            krate,
+            links: self.links.clone(),
+            linked,
+            items: items.clone(),
+            restore_bodies,
+            output_dir: output_dir.map(Path::to_path_buf),
+        }));
+        let Answer::Generated {
+            generated,
+            reported,
+        } = session.ask(&Envelope {
+            options: self.options,
+            request,
+        })?
+        else {
+            return Err(unanswered("a crate's code"));
+        };
+        for report in reported {
+            report.replay(diagnostics);
+        }
+        Ok(generated)
     }
 
     /// Asks `request`.
@@ -160,11 +234,14 @@ impl Codegen for Plugin {
         items: &Items,
     ) -> Result<GeneratedCrate, String> {
         let linked = krate.unlink();
+        let restore_bodies = self.links.is_some() && has_held_bodies(&krate.modules);
         let request = Request::Generate(Box::new(Generate {
             krate,
             links: self.links.clone(),
             linked,
             items: items.clone(),
+            restore_bodies,
+            output_dir: None,
         }));
         let Answer::Generated {
             generated,
@@ -211,7 +288,7 @@ impl Codegen for Plugin {
 
 /// The capabilities of `plugin`, the back end a build names `name`, as `capabilities` does.
 pub(super) fn named_capabilities(plugin: &Plugin, name: &str) -> Result<Capabilities, String> {
-    let capabilities = capabilities(plugin)?;
+    let capabilities = plugin.validated_capabilities()?;
     if capabilities.name == name {
         Ok(capabilities)
     } else {
@@ -228,6 +305,11 @@ pub(super) fn named_capabilities(plugin: &Plugin, name: &str) -> Result<Capabili
 /// makes of such a target: an island function's integers cross by that width.
 pub(super) fn capabilities(back_end: &dyn Codegen) -> Result<Capabilities, String> {
     let capabilities = back_end.capabilities()?;
+    validate_capabilities(&capabilities)?;
+    Ok(capabilities)
+}
+
+fn validate_capabilities(capabilities: &Capabilities) -> Result<(), String> {
     if capabilities.ir_version != IR_VERSION {
         return Err(format!(
             "rydshift: the back end `{}` {} is built against rydshift_ir {}, and the driver against {IR_VERSION}",
@@ -239,7 +321,33 @@ pub(super) fn capabilities(back_end: &dyn Codegen) -> Result<Capabilities, Strin
             held_to_rustc(target)?;
         }
     }
-    Ok(capabilities)
+    Ok(())
+}
+
+/// Whether any function in `modules` keeps its body in the crate's on-disk bodies file.
+fn has_held_bodies(modules: &[rydshift_ir::Module]) -> bool {
+    let is_held = |function: &rydshift_ir::item::Function| {
+        matches!(
+            function.code,
+            rydshift_ir::item::Code::Declared { held: Some(_), .. }
+        )
+    };
+    modules.iter().any(|module| {
+        module.items.iter().any(|item| match item {
+            rydshift_ir::item::Item::Function(function) => is_held(function),
+            rydshift_ir::item::Item::Impl(implementation) => {
+                implementation.functions.iter().any(is_held)
+            }
+            rydshift_ir::item::Item::Trait(trait_item) => trait_item
+                .methods
+                .iter()
+                .filter_map(|method| method.default.as_ref())
+                .any(is_held),
+            rydshift_ir::item::Item::Adt(_)
+            | rydshift_ir::item::Item::TypeAlias(_)
+            | rydshift_ir::item::Item::Constant(_) => false,
+        })
+    })
 }
 
 fn held_to_rustc(target: &IslandTarget) -> Result<(), String> {

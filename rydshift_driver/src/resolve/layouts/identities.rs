@@ -213,6 +213,7 @@ impl<'tcx> Resolver<'tcx> {
     fn tabulate(&self, own: &[Template<'tcx>], entries: &mut Entries) {
         let tcx = self.tcx;
         let partitions = tcx.collect_and_partition_mono_items(());
+        let declarations = self.tabled_declarations(own);
         let mut instantiated = FxHashSet::default();
         for unit in partitions.codegen_units {
             for item in unit.items().keys() {
@@ -224,7 +225,9 @@ impl<'tcx> Resolver<'tcx> {
                         self.tabulate_owner(own, owner, arguments, entries);
                     }
                 }
-                self.tabulate_uses(own, *instance, &mut instantiated, entries);
+                if !declarations.is_empty() {
+                    self.tabulate_uses(own, &declarations, *instance, &mut instantiated, entries);
+                }
             }
         }
     }

@@ -7,6 +7,8 @@
 //! monomorphized function's body names, at the function's arguments, through the impl rustc
 //! selects for it.
 
+use std::rc::Rc;
+
 use rustc_data_structures::fx::FxHashSet;
 use rustc_hir::def_id::{CRATE_DEF_ID, DefId};
 use rustc_middle::mir::visit::{TyContext, Visitor};
@@ -29,39 +31,49 @@ impl<'tcx> Visitor<'tcx> for Named<'tcx> {
     }
 }
 
+/// Precomputed declaration sets for `tabulate_uses`, built once per crate instead of per mono item.
+pub(super) struct TabledDeclarations {
+    own: FxHashSet<DefId>,
+    linked: FxHashSet<SymbolId>,
+}
+
+impl TabledDeclarations {
+    pub(super) fn is_empty(&self) -> bool {
+        self.own.is_empty() && self.linked.is_empty()
+    }
+}
+
 impl<'tcx> Resolver<'tcx> {
-    /// Adds rustc's identity of each instance of a template of the proof of an associated type's
-    /// bound that a use of the bound in the body of `instance`, a monomorphized function, reaches,
-    /// each use once by what it projects.
-    pub(super) fn tabulate_uses(
-        &self,
-        own: &[Template<'tcx>],
-        instance: Instance<'tcx>,
-        tabulated: &mut FxHashSet<(DefId, GenericArgsRef<'tcx>)>,
-        entries: &mut Entries,
-    ) {
-        let tcx = self.tcx;
-        let own_declarations: Vec<DefId> = own
-            .iter()
-            .filter_map(|template| template.associated)
-            .collect();
-        let linked_declarations: Vec<SymbolId> = self
-            .linked_templates
-            .iter()
-            .filter_map(|template| template.associated)
-            .collect();
-        if own_declarations.is_empty() && linked_declarations.is_empty() {
-            return;
+    pub(super) fn tabled_declarations(&self, own: &[Template<'tcx>]) -> TabledDeclarations {
+        TabledDeclarations {
+            own: own
+                .iter()
+                .filter_map(|template| template.associated)
+                .collect(),
+            linked: self
+                .linked_templates
+                .iter()
+                .filter_map(|template| template.associated)
+                .collect(),
         }
-        let ty::InstanceKind::Item(def_id) = instance.def else {
-            return;
-        };
-        if !tcx.is_mir_available(def_id) {
-            return;
+    }
+
+    fn mir_projections_of(
+        &self,
+        def_id: DefId,
+        instance_def: ty::InstanceKind<'tcx>,
+    ) -> Rc<[(DefId, GenericArgsRef<'tcx>)]> {
+        if let Some(cached) = self.caches.mir_projections.borrow().get(&def_id) {
+            return Rc::clone(cached);
         }
         let mut named = Named(Vec::new());
-        named.visit_body(tcx.instance_mir(instance.def));
+        named.visit_body(self.tcx.instance_mir(instance_def));
+        let mut seen: FxHashSet<(DefId, GenericArgsRef<'tcx>)> = FxHashSet::default();
+        let mut found = Vec::new();
         for ty in named.0 {
+            if !ty.has_aliases() {
+                continue;
+            }
             for part in ty.walk() {
                 let Some(part) = part.as_type() else {
                     continue;
@@ -72,26 +84,58 @@ impl<'tcx> Resolver<'tcx> {
                 let Some(declaration) = alias.kind.try_to_projection() else {
                     continue;
                 };
-                let tabled = own_declarations.contains(&declaration)
-                    || self
-                        .symbol_of(declaration)
-                        .is_some_and(|symbol| linked_declarations.contains(&symbol));
-                if !tabled {
-                    continue;
+                if seen.insert((declaration, alias.args)) {
+                    found.push((declaration, alias.args));
                 }
-                // A projection rustc cannot normalize in the instance names no instance.
-                let Ok(arguments) = instance.try_instantiate_mir_and_normalize_erasing_regions(
-                    tcx,
-                    TypingEnv::fully_monomorphized(),
-                    EarlyBinder::bind(tcx, alias.args),
-                ) else {
-                    continue;
-                };
-                if arguments.has_param() || !tabulated.insert((declaration, arguments)) {
-                    continue;
-                }
-                self.tabulate_use(own, declaration, arguments, entries);
             }
+        }
+        let list: Rc<[(DefId, GenericArgsRef<'tcx>)]> = Rc::from(found);
+        self.caches
+            .mir_projections
+            .borrow_mut()
+            .insert(def_id, Rc::clone(&list));
+        list
+    }
+
+    /// Adds rustc's identity of each instance of a template of the proof of an associated type's
+    /// bound that a use of the bound in the body of `instance`, a monomorphized function, reaches,
+    /// each use once by what it projects.
+    pub(super) fn tabulate_uses(
+        &self,
+        own: &[Template<'tcx>],
+        declarations: &TabledDeclarations,
+        instance: Instance<'tcx>,
+        tabulated: &mut FxHashSet<(DefId, GenericArgsRef<'tcx>)>,
+        entries: &mut Entries,
+    ) {
+        let tcx = self.tcx;
+        let ty::InstanceKind::Item(def_id) = instance.def else {
+            return;
+        };
+        if !tcx.is_mir_available(def_id) {
+            return;
+        }
+        let projections = self.mir_projections_of(def_id, instance.def);
+        for &(declaration, alias_args) in projections.iter() {
+            let tabled = declarations.own.contains(&declaration)
+                || self
+                    .symbol_of(declaration)
+                    .is_some_and(|symbol| declarations.linked.contains(&symbol));
+            if !tabled {
+                continue;
+            }
+            // A projection rustc cannot normalize in the instance names no instance.
+            let Ok(arguments) = instance.try_instantiate_mir_and_normalize_erasing_regions(
+                tcx,
+                TypingEnv::fully_monomorphized(),
+                EarlyBinder::bind(tcx, alias_args),
+            ) else {
+                continue;
+            };
+            if arguments.has_param() || !tabulated.insert((declaration, arguments)) {
+                continue;
+            }
+            self.tabulate_use(own, declaration, arguments, entries);
         }
     }
 

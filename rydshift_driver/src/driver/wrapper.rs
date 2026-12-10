@@ -155,7 +155,7 @@ fn generating_with(
     crate_name: &str,
 ) -> Result<Generating, String> {
     let plugin = Plugin::of_build(options)?.linking(links);
-    let capabilities = back_end::capabilities(&plugin)?;
+    let capabilities = plugin.validated_capabilities()?;
     let translation = translation_for(crate_name, &capabilities.decisions)?;
     Ok(Generating {
         plugin,

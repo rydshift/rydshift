@@ -3,15 +3,17 @@
 //! IR the dependencies' sessions kept, so no rustc session is needed here.
 
 use std::borrow::Cow;
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
-use rydshift_ir::backend::{Codegen, Diagnostics, Items};
+use rydshift_ir::backend::{Diagnostics, Items};
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::home::{IslandHome, reaches_island_functions};
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
-use rydshift_ir::link::{Library, read_crate, read_library};
+use rydshift_ir::link::{Library, read_crate_declarations, read_library};
 use rydshift_ir::reach::{UnitIndex, instance_uses, reach_from};
 use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId, SymbolTable};
 use rydshift_ir::{Crate, CrateKind, LinkedLocations, Origin};
@@ -35,6 +37,15 @@ pub(super) struct DependencyIslands {
     pub manifests: Vec<Manifest>,
     /// For each crate of the package, the dependencies its island holds, by crate name.
     pub held: BTreeMap<(Unit, String), BTreeSet<String>>,
+}
+
+/// The outcome of generating one reached dependency crate.
+struct DependencyOutcome {
+    key: CrateKey,
+    name: String,
+    failed: bool,
+    diagnostics: Vec<String>,
+    manifest: Option<Manifest>,
 }
 
 /// Generates into `out` what the package's crates, whose reach is in `reach`, reach of the
@@ -69,50 +80,28 @@ pub(super) fn generate(
         }
     }
     let program = program_island(&reaches);
+    let tasks: Vec<(CrateKey, BTreeSet<SymbolId>)> = reached.into_iter().collect();
+    let outcomes = generate_all(
+        links,
+        out,
+        backend,
+        string_capacity,
+        program.as_ref(),
+        &tasks,
+    )?;
     let mut failed = false;
     let mut islands = DependencyIslands::default();
     let mut with_islands: BTreeMap<CrateKey, String> = BTreeMap::new();
-    for (key, items) in &reached {
-        let (mut krate, locations, built) = crates.assemble(*key)?;
-        krate.program.string_capacity = string_capacity;
-        let reaches_island =
-            reaches_island_functions(krate.modules.iter().flat_map(|module| &module.items), items);
-        if let (true, Some(program)) = (reaches_island, &program) {
-            krate.island = IslandHome::Program(program.clone());
+    for outcome in outcomes {
+        for line in outcome.diagnostics {
+            eprint!("{line}");
         }
-        let name = krate.name.clone();
-        let linked = krate.take_linked_locations();
-        let reporter = Printed {
-            key: *key,
-            locations: &locations,
-            linked: &linked,
-            failed: Cell::new(false),
-        };
-        let files = match backend.transpile_crate(krate, &reporter, &Items::Reached(items.clone()))
-        {
-            Ok(generated) => generated.files,
-            Err(message) => {
-                reporter.error_unplaced(message);
-                Vec::new()
-            }
-        };
-        // A dependency that could not be generated is not written: what was would be part of it.
-        if reporter.failed.get() {
+        if outcome.failed {
             failed = true;
             continue;
         }
-        let mut output = Vec::with_capacity(files.len());
-        for file in files {
-            let path = out.join(&file.path);
-            path.parent()
-                .map_or(Ok(()), std::fs::create_dir_all)
-                .and_then(|()| std::fs::write(&path, file.code))
-                .map_err(|error| format!("rydshift: cannot write {}: {error}", path.display()))?;
-            output.push(file.path);
-        }
-        if let (true, Some(build)) = (reaches_island, built) {
-            with_islands.insert(*key, name.clone());
-            let manifest = build.manifest(name, Unit::Library, PathBuf::new(), output);
+        if let Some(manifest) = outcome.manifest {
+            with_islands.insert(outcome.key, outcome.name);
             islands.manifests.push(manifest);
         }
     }
@@ -137,6 +126,161 @@ pub(super) fn generate(
         islands.held.insert((*unit, name.clone()), held);
     }
     Ok(Generated { failed, islands })
+}
+
+/// Transpiles all reached dependencies using persistent plugin workers (in parallel when more than
+/// one dependency is reached), returning outcomes in deterministic `tasks` order.
+fn generate_all(
+    links: &Path,
+    out: &Path,
+    backend: &Plugin,
+    string_capacity: StringCapacity,
+    program: Option<&PathBuf>,
+    tasks: &[(CrateKey, BTreeSet<SymbolId>)],
+) -> Result<Vec<DependencyOutcome>, String> {
+    if tasks.is_empty() {
+        return Ok(Vec::new());
+    }
+    if tasks.len() == 1 {
+        let mut session = backend.session()?;
+        let mut outcomes = Vec::with_capacity(1);
+        for (key, items) in tasks {
+            outcomes.push(generate_one(
+                links,
+                out,
+                backend,
+                &mut session,
+                string_capacity,
+                program,
+                *key,
+                items,
+            )?);
+        }
+        return Ok(outcomes);
+    }
+    let workers = std::thread::available_parallelism()
+        .map_or(1, usize::from)
+        .min(tasks.len());
+    let next = AtomicUsize::new(0);
+    let results: Mutex<Vec<Option<Result<DependencyOutcome, String>>>> =
+        Mutex::new((0..tasks.len()).map(|_| None).collect());
+    std::thread::scope(|scope| {
+        let mut handles = Vec::with_capacity(workers);
+        for _ in 0..workers {
+            handles.push(scope.spawn(|| -> Result<(), String> {
+                let mut session = backend.session()?;
+                loop {
+                    let index = next.fetch_add(1, Ordering::Relaxed);
+                    let Some((key, items)) = tasks.get(index) else {
+                        break;
+                    };
+                    let outcome = generate_one(
+                        links,
+                        out,
+                        backend,
+                        &mut session,
+                        string_capacity,
+                        program,
+                        *key,
+                        items,
+                    );
+                    let mut guard = results
+                        .lock()
+                        .map_err(|_| "worker state was poisoned".to_owned())?;
+                    if let Some(slot) = guard.get_mut(index) {
+                        *slot = Some(outcome);
+                    }
+                }
+                Ok(())
+            }));
+        }
+        for handle in handles {
+            match handle.join() {
+                Ok(Ok(())) => {}
+                Ok(Err(error)) => return Err(error),
+                Err(_) => return Err("the back end's thread panicked".to_owned()),
+            }
+        }
+        Ok(())
+    })?;
+    let slots = results
+        .into_inner()
+        .map_err(|_| "worker state was poisoned".to_owned())?;
+    let mut outcomes = Vec::with_capacity(tasks.len());
+    for slot in slots {
+        let outcome = slot.ok_or_else(|| "the back end's thread panicked".to_owned())??;
+        outcomes.push(outcome);
+    }
+    Ok(outcomes)
+}
+
+#[expect(
+    clippy::too_many_arguments,
+    reason = "dependency transpilation carries the build context and reusable plugin session"
+)]
+fn generate_one(
+    links: &Path,
+    out: &Path,
+    backend: &Plugin,
+    session: &mut rydshift_ir::plugin::PluginSession,
+    string_capacity: StringCapacity,
+    program: Option<&PathBuf>,
+    key: CrateKey,
+    items: &BTreeSet<SymbolId>,
+) -> Result<DependencyOutcome, String> {
+    let (mut krate, locations, built) = assemble_crate(links, key)?;
+    krate.program.string_capacity = string_capacity;
+    let reaches_island =
+        reaches_island_functions(krate.modules.iter().flat_map(|module| &module.items), items);
+    if let (true, Some(program)) = (reaches_island, program) {
+        krate.island = IslandHome::Program(program.clone());
+    }
+    let name = krate.name.clone();
+    let linked = krate.take_linked_locations();
+    let reporter = Buffered {
+        key,
+        locations: &locations,
+        linked: &linked,
+        failed: Cell::new(false),
+        lines: RefCell::new(Vec::new()),
+    };
+    let files = match backend.transpile_crate_in(
+        session,
+        krate,
+        &reporter,
+        &Items::Reached(items.clone()),
+        Some(out),
+    ) {
+        Ok(generated) => generated.files,
+        Err(message) => {
+            reporter.error_unplaced(message);
+            Vec::new()
+        }
+    };
+    let failed = reporter.failed.get();
+    let diagnostics = reporter.lines.into_inner();
+    if failed {
+        return Ok(DependencyOutcome {
+            key,
+            name,
+            failed: true,
+            diagnostics,
+            manifest: None,
+        });
+    }
+    let output: Vec<PathBuf> = files.into_iter().map(|file| file.path).collect();
+    let manifest = if let (true, Some(build)) = (reaches_island, built) {
+        Some(build.manifest(name.clone(), Unit::Library, PathBuf::new(), output))
+    } else {
+        None
+    };
+    Ok(DependencyOutcome {
+        key,
+        name,
+        failed: false,
+        diagnostics,
+        manifest,
+    })
 }
 
 /// Where the program's island is, which a dependency's island functions are compiled into: the
@@ -207,64 +351,62 @@ impl Crates<'_> {
         }
         Ok(reached)
     }
+}
 
-    /// The dependency `key` as a crate of its own, with the crates it links, where its spans
-    /// are, and how its island is built when it has one.
-    fn assemble(&self, key: CrateKey) -> Result<Assembled, String> {
-        let (own, modules) = read_crate(self.links, key)?.ok_or_else(|| not_kept(key))?;
-        let mut symbols = SymbolTable::new(key);
-        let mut linked = Vec::with_capacity(own.links.len());
-        for link in &own.links {
-            let library = read_library(self.links, *link)?.ok_or_else(|| not_kept(*link))?;
-            let parts = library.into_linked()?;
-            // A back end names the items of a crate it links by all of them.
-            parts.linked.items.load()?;
-            symbols.link(parts.linked.key, parts.symbols);
-            linked.push(parts.linked);
-        }
-        let name = own.name.clone();
-        let source_files = own.source_files.clone();
-        let payload_identities = own.payload_identities.clone();
-        let origin = own.origin.clone();
-        let decisions = own.decisions.clone();
-        let program = own.program.clone();
-        let integer_sites = own.integer_sites.clone();
-        let target_family = own.target_family;
-        let table_group = own.table_group;
-        let built = own.island.clone();
-        let parts = own.into_linked()?;
-        symbols.link(key, parts.symbols);
-        let krate = Crate {
-            name,
-            key,
-            source_files,
-            std_source: None,
-            payload_identities,
-            composed_identities: Vec::new(),
-            origin,
-            island: IslandHome::None,
-            island_payloads: Vec::new(),
-            kind: CrateKind::Library,
-            decisions,
-            program,
-            integer_sites,
-            target_family,
-            table_group,
-            modules,
-            capacity: parts.linked.capacity,
-            held: rydshift_ir::held::HeldItems::default(),
-            linked,
-            symbols,
-            layouts: parts.linked.layouts,
-            crossing_closures: parts.linked.crossing_closures,
-            plain_values: parts.linked.plain_values,
-            closure_instances: parts.linked.closure_instances,
-            value_instances: parts.linked.value_instances,
-            linked_closure_instances: Vec::new(),
-            linked_value_instances: Vec::new(),
-        };
-        Ok((krate, parts.linked.spans, built))
+/// The dependency `key` as a crate of its own, with the crates it links, where its spans are, and
+/// how its island is built when it has one.
+fn assemble_crate(links: &Path, key: CrateKey) -> Result<Assembled, String> {
+    let (own, modules) = read_crate_declarations(links, key)?.ok_or_else(|| not_kept(key))?;
+    let mut symbols = SymbolTable::new(key);
+    let mut linked = Vec::with_capacity(own.links.len());
+    for link in &own.links {
+        let library = read_library(links, *link)?.ok_or_else(|| not_kept(*link))?;
+        let parts = library.into_linked()?;
+        symbols.link(parts.linked.key, parts.symbols);
+        linked.push(parts.linked);
     }
+    let name = own.name.clone();
+    let source_files = own.source_files.clone();
+    let payload_identities = own.payload_identities.clone();
+    let origin = own.origin.clone();
+    let decisions = own.decisions.clone();
+    let program = own.program.clone();
+    let integer_sites = own.integer_sites.clone();
+    let target_family = own.target_family;
+    let table_group = own.table_group;
+    let built = own.island.clone();
+    let parts = own.into_linked()?;
+    symbols.link(key, parts.symbols);
+    let krate = Crate {
+        name,
+        key,
+        source_files,
+        std_source: None,
+        payload_identities,
+        composed_identities: Vec::new(),
+        origin,
+        island: IslandHome::None,
+        island_payloads: Vec::new(),
+        kind: CrateKind::Library,
+        decisions,
+        program,
+        integer_sites,
+        target_family,
+        table_group,
+        modules,
+        capacity: parts.linked.capacity,
+        held: rydshift_ir::held::HeldItems::default(),
+        linked,
+        symbols,
+        layouts: parts.linked.layouts,
+        crossing_closures: parts.linked.crossing_closures,
+        plain_values: parts.linked.plain_values,
+        closure_instances: parts.linked.closure_instances,
+        value_instances: parts.linked.value_instances,
+        linked_closure_instances: Vec::new(),
+        linked_value_instances: Vec::new(),
+    };
+    Ok((krate, parts.linked.spans, built))
 }
 
 /// That the session of the crate `key`, which the build reaches, kept no IR of it.
@@ -275,18 +417,17 @@ fn not_kept(key: CrateKey) -> String {
     )
 }
 
-/// Reports a back end's errors at the source locations the dependency's session kept.
-struct Printed<'krate> {
-    /// The crate generated.
+/// Collects a back end's diagnostics at the dependency's kept source locations for deterministic
+/// reporting across parallel workers.
+struct Buffered<'krate> {
     key: CrateKey,
-    /// Where each of the crate's own spans is.
     locations: &'krate [Location],
-    /// Where the spans of the crates it links are.
     linked: &'krate LinkedLocations,
     failed: Cell<bool>,
+    lines: RefCell<Vec<String>>,
 }
 
-impl Printed<'_> {
+impl Buffered<'_> {
     fn location(&self, span: SpanId) -> Option<&Location> {
         if span.krate == self.key {
             return self.locations.get(span.index);
@@ -295,24 +436,28 @@ impl Printed<'_> {
     }
 }
 
-impl Diagnostics for Printed<'_> {
+impl Diagnostics for Buffered<'_> {
     fn error(&self, span: SpanId, message: String) {
         self.failed.set(true);
-        match self.location(span) {
-            Some(location) => eprintln!("error: {message}\n  --> {location}\n"),
-            None => eprintln!("error: {message}\n"),
-        }
+        let line = match self.location(span) {
+            Some(location) => format!("error: {message}\n  --> {location}\n\n"),
+            None => format!("error: {message}\n\n"),
+        };
+        self.lines.borrow_mut().push(line);
     }
 
     fn error_unplaced(&self, message: String) {
         self.failed.set(true);
-        eprintln!("error: {message}\n");
+        self.lines
+            .borrow_mut()
+            .push(format!("error: {message}\n\n"));
     }
 
     fn note(&self, span: SpanId, message: String) {
-        match self.location(span) {
-            Some(location) => eprintln!("note: {message}\n  --> {location}\n"),
-            None => eprintln!("note: {message}\n"),
-        }
+        let line = match self.location(span) {
+            Some(location) => format!("note: {message}\n  --> {location}\n\n"),
+            None => format!("note: {message}\n\n"),
+        };
+        self.lines.borrow_mut().push(line);
     }
 }

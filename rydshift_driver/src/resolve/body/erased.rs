@@ -4,7 +4,11 @@
 //! at the site of the value hands where it is dropped or given its type.
 
 use rustc_data_structures::fx::FxHashSet;
-use rustc_middle::ty::{GenericParamDefKind, TraitRef as RustTraitRef, TyKind, Unnormalized};
+use rustc_hir::def_id::DefId;
+use rustc_middle::ty::{
+    GenericArgsRef, GenericParamDefKind, TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt,
+    Unnormalized,
+};
 use rydshift_ir::call::Proof;
 
 use super::BodyResolver;
@@ -15,8 +19,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     pub(in crate::resolve) fn erased_proofs(&self) -> Vec<Proof> {
         let tcx = self.resolver.tcx;
         let mut proofs = self.erased.clone();
+        let mut raw_seen: FxHashSet<Ty<'tcx>> = FxHashSet::default();
+        let mut seen_assoc: FxHashSet<(DefId, GenericArgsRef<'tcx>)> = FxHashSet::default();
         let mut seen: FxHashSet<RustTraitRef<'tcx>> = FxHashSet::default();
         for expr in &self.thir.exprs {
+            if !expr.ty.has_aliases() || !raw_seen.insert(expr.ty) {
+                continue;
+            }
             let ty = tcx.erase_and_anonymize_regions(
                 tcx.try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(expr.ty))
                     .unwrap_or(expr.ty),
@@ -36,6 +45,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                         .own_params
                         .iter()
                         .any(|param| !matches!(param.kind, GenericParamDefKind::Lifetime))
+                    && seen_assoc.insert((generic, alias.args))
                 {
                     for proof in self.associated_bound_proofs(generic, alias.args, expr.span) {
                         if !proofs

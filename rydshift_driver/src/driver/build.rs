@@ -251,11 +251,6 @@ pub(super) fn build(
         }
     };
     let host = rustc_session::config::host_tuple();
-    let manifests = target_dir.join("islands");
-    let links = target_dir.join("links");
-    let reach = target_dir.join("reach");
-    let packaged = target_dir.join("packaged.json");
-    let plugin = plugin.linking(Some(links.clone()));
     let capabilities_json = serde_json::to_string(&capabilities)
         .map_err(|error| format!("cannot keep the back end's capabilities: {error}"))?;
     let islands_setting = match islands {
@@ -263,15 +258,27 @@ pub(super) fn build(
         Islands::Disabled => "no islands",
     };
     let registry = registry::Registry::text()?;
-    // What the crates are classified against is the back end's: its executable, and what it
-    // says it does for this build.
-    // The package's features, which `cargo clean` does not take, so they are apart from the
-    // arguments every run takes.
     let features = if config.features.is_empty() {
         Vec::new()
     } else {
         vec!["--features".to_string(), config.features.join(",")]
     };
+    let features_key = features.join(" ");
+    let purpose_key = purpose.setting();
+    let config_key = freshness::configuration_key(&[
+        name,
+        islands_setting,
+        &forced,
+        &translation_json,
+        &purpose_key,
+        &features_key,
+    ]);
+    let analysis_dir = target_dir.join("cache").join(&config_key);
+    let manifests = analysis_dir.join("islands");
+    let links = analysis_dir.join("links");
+    let reach = analysis_dir.join("reach");
+    let packaged = analysis_dir.join("packaged.json");
+    let plugin = plugin.linking(Some(links.clone()));
     let stamp = freshness::analysis_stamp(
         &[&exe, plugin.path()],
         &[
@@ -280,16 +287,16 @@ pub(super) fn build(
             &forced,
             &translation_json,
             &registry,
-            &purpose.setting(),
-            &features.join(" "),
+            &purpose_key,
+            &features_key,
         ],
     )?;
-    freshness::refresh(&target_dir, host, &links, &stamp)?;
+    freshness::refresh(&analysis_dir, host, &links, &stamp)?;
     let mut common = vec![
         "-p".to_string(),
         package.clone(),
         "--target-dir".to_string(),
-        target_dir.display().to_string(),
+        analysis_dir.display().to_string(),
     ];
     if let Some(manifest_path) = manifest_path {
         common.push("--manifest-path".to_string());
@@ -297,15 +304,17 @@ pub(super) fn build(
     }
     // Always re-analyze the package so its output is regenerated.
     let analyse = |string_capacity: Option<StringCapacity>| -> Result<bool, String> {
-        let clean = toolchain
-            .cargo()
-            .arg("clean")
-            .args(&common)
-            .args(["--target", host])
-            .status()
-            .map_err(|error| format!("cannot run cargo clean: {error}"))?;
-        if !clean.success() {
-            return Err("`cargo clean` failed".to_string());
+        if analysis_dir.join(host).exists() {
+            let clean = toolchain
+                .cargo()
+                .arg("clean")
+                .args(&common)
+                .args(["--target", host])
+                .status()
+                .map_err(|error| format!("cannot run cargo clean: {error}"))?;
+            if !clean.success() {
+                return Err("`cargo clean` failed".to_string());
+            }
         }
         // A dependency's IR is kept for as long as cargo keeps the dependency.
         for directory in [&manifests, &reach] {
@@ -375,7 +384,7 @@ pub(super) fn build(
     {
         return Ok(ExitCode::FAILURE);
     }
-    freshness::keep(&target_dir, &stamp)?;
+    freshness::keep(&analysis_dir, &stamp)?;
     let mut dependency_islands = dependencies::DependencyIslands::default();
     match purpose {
         Purpose::Generate => {
@@ -419,7 +428,7 @@ pub(super) fn build(
         features: &features,
         platforms: &platforms_written(&capabilities.hosts),
         package: &package,
-        target_dir: &target_dir,
+        target_dir: &analysis_dir,
         targets: &target_dir.join("targets"),
         binaries: &binaries,
     };

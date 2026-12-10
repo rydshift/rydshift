@@ -62,56 +62,63 @@ pub(in crate::resolve) fn is_erased_runtime_type(tcx: TyCtxt<'_>, ty: Ty<'_>) ->
 
 /// `crate::module::Name` from the canonical definition path, without generic arguments.
 pub fn std_path(tcx: TyCtxt<'_>, def_id: DefId) -> String {
-    let mut segments = vec![tcx.crate_name(def_id.krate).to_string()];
-    for component in tcx.def_path(def_id).data {
-        if let Some(name) = component.data.get_opt_name() {
-            segments.push(name.to_string());
+    super::caches::cached_std_path(def_id, || {
+        let mut segments = vec![tcx.crate_name(def_id.krate).to_string()];
+        for component in tcx.def_path(def_id).data {
+            if let Some(name) = component.data.get_opt_name() {
+                segments.push(name.to_string());
+            }
         }
-    }
-    segments.join("::")
+        segments.join("::")
+    })
 }
 
 /// The lookup key of a std item. Trait methods use the trait path; inherent methods use the
 /// receiver type path.
 pub fn std_key(tcx: TyCtxt<'_>, def_id: DefId) -> String {
-    let item_name = tcx
-        .opt_item_name(def_id)
-        .map(|name| name.to_string())
-        .unwrap_or_default();
-    if let Some(trait_id) = tcx.trait_of_assoc(def_id) {
-        return format!("{}::{item_name}", std_path(tcx, trait_id));
-    }
-    if let Some(impl_id) = tcx.impl_of_assoc(def_id) {
-        if let Some(trait_ref) = tcx.impl_opt_trait_ref(impl_id) {
-            return format!(
-                "{}::{item_name}",
-                std_path(tcx, trait_ref.skip_binder().def_id)
-            );
+    super::caches::cached_std_key(def_id, || {
+        let item_name = tcx
+            .opt_item_name(def_id)
+            .map(|name| name.to_string())
+            .unwrap_or_default();
+        if let Some(trait_id) = tcx.trait_of_assoc(def_id) {
+            return format!("{}::{item_name}", std_path(tcx, trait_id));
         }
-        let self_ty = tcx
-            .type_of(impl_id)
-            .instantiate_identity()
-            .skip_normalization();
-        return format!("{}::{item_name}", self_type_key(tcx, self_ty));
-    }
-    std_path(tcx, def_id)
+        if let Some(impl_id) = tcx.impl_of_assoc(def_id) {
+            if let Some(trait_ref) = tcx.impl_opt_trait_ref(impl_id) {
+                return format!(
+                    "{}::{item_name}",
+                    std_path(tcx, trait_ref.skip_binder().def_id)
+                );
+            }
+            let self_ty = tcx
+                .type_of(impl_id)
+                .instantiate_identity()
+                .skip_normalization();
+            return format!("{}::{item_name}", self_type_key(tcx, self_ty));
+        }
+        std_path(tcx, def_id)
+    })
 }
 
 fn self_type_key(tcx: TyCtxt<'_>, self_ty: Ty<'_>) -> String {
     match self_ty.kind() {
         // The impl of a `NonZero` or a `Saturating` of one integer names the integer, whose
         // methods its own may be.
-        TyKind::Adt(adt, arguments)
+        TyKind::Adt(adt, arguments) => {
+            let path = std_path(tcx, adt.did());
             if let Some(held) = arguments.types().next()
                 && held.is_integral()
                 && matches!(
-                    StdType::parse(&std_path(tcx, adt.did())),
+                    StdType::parse(&path),
                     Some(StdType::NonZero | StdType::Saturating)
-                ) =>
-        {
-            format!("{}<{held}>", std_path(tcx, adt.did()))
+                )
+            {
+                format!("{path}<{held}>")
+            } else {
+                path
+            }
         }
-        TyKind::Adt(adt, _) => std_path(tcx, adt.did()),
         TyKind::Str => "core::str::str".to_string(),
         TyKind::Slice(_) => "core::slice::slice".to_string(),
         TyKind::Array(..) => "core::array::array".to_string(),

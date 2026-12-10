@@ -3,8 +3,57 @@
 //! long as its source is the same, so a target directory analysed by another compiler, or for
 //! another configuration, has its analysis cleared.
 
+use std::fs::File;
 use std::hash::{DefaultHasher, Hash, Hasher};
+use std::io::{Read, Seek, SeekFrom};
 use std::path::Path;
+use std::time::UNIX_EPOCH;
+
+/// Sampled prefix/suffix width per executable when fingerprinting for freshness.
+const SAMPLE_BYTES: usize = 4096;
+
+/// Hashes an executable's length, modification timestamp, and leading/trailing sample bytes
+/// instead of reading tens of megabytes on every build.
+fn hash_executable(path: &Path, hasher: &mut DefaultHasher) -> Result<(), String> {
+    let mut file =
+        File::open(path).map_err(|error| format!("cannot read {}: {error}", path.display()))?;
+    let meta = file
+        .metadata()
+        .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
+    let len = meta.len();
+    len.hash(hasher);
+    if let Ok(modified) = meta.modified()
+        && let Ok(duration) = modified.duration_since(UNIX_EPOCH)
+    {
+        duration.as_secs().hash(hasher);
+        duration.subsec_nanos().hash(hasher);
+    }
+    let mut buffer = [0u8; SAMPLE_BYTES];
+    let head_len = usize::try_from(len.min(u64::try_from(SAMPLE_BYTES).unwrap_or(0))).unwrap_or(0);
+    if let Some(head) = buffer.get_mut(..head_len) {
+        file.read_exact(head)
+            .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
+        head.hash(hasher);
+    }
+    let sample_u64 = u64::try_from(SAMPLE_BYTES).unwrap_or(0);
+    if len > sample_u64 {
+        let tail_offset = len.saturating_sub(sample_u64);
+        file.seek(SeekFrom::Start(tail_offset))
+            .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
+        file.read_exact(&mut buffer)
+            .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
+        buffer.hash(hasher);
+    }
+    Ok(())
+}
+
+/// Short deterministic directory key for a build configuration so switching backends,
+/// island modes, features, or translation settings does not wipe other configurations' caches.
+pub(super) fn configuration_key(configuration: &[&str]) -> String {
+    let mut hasher = DefaultHasher::new();
+    configuration.hash(&mut hasher);
+    format!("{:016x}", hasher.finish())
+}
 
 /// The stamp of an analysis by the executables at `executables`, the driver and its back end, of
 /// a build configured as `configuration`.
@@ -14,9 +63,7 @@ pub(super) fn analysis_stamp(
 ) -> Result<String, String> {
     let mut hasher = DefaultHasher::new();
     for executable in executables {
-        let bytes = std::fs::read(executable)
-            .map_err(|error| format!("cannot read {}: {error}", executable.display()))?;
-        bytes.hash(&mut hasher);
+        hash_executable(executable, &mut hasher)?;
     }
     configuration.hash(&mut hasher);
     Ok(format!("{:016x}", hasher.finish()))
