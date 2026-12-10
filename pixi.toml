@@ -4,6 +4,7 @@ channels = [
     "conda-forge",
     "https://prefix.dev/brads-forge",
     "https://prefix.dev/github-releases",
+    "https://prefix.dev/rymskip/theedstow",
 ]
 name = "rydshift"
 platforms = ["osx-64", "linux-64"]
@@ -137,6 +138,8 @@ rustup = "*"
 nodejs = ">=24"
 # Runs generated fixtures and the TypeScript runtime tests.
 deno = { version = "*", channel = "https://prefix.dev/github-releases" }
+# SwiftLint 0.65.1, the release `.swiftlint.yml` was written for.
+swiftlint = { version = "==0.65.1", channel = "https://prefix.dev/rymskip/theedstow" }
 # The linker driver (`cc`) rustc invokes to link binaries.
 c-compiler = "*"
 # Configures the wasi-libc a 64-bit island's standard library is built on.

@@ -17,6 +17,7 @@ environments:
     - url: https://conda.anaconda.org/conda-forge/
     - url: https://prefix.dev/brads-forge/
     - url: https://prefix.dev/github-releases/
+    - url: https://prefix.dev/rymskip/theedstow/
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
@@ -102,6 +103,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
       - conda: https://prefix.dev/brads-forge/linux-64/rustup-1.29.3-gnu_h5dd57f1_5.conda
       - conda: https://prefix.dev/github-releases/linux-64/deno-2.9.8-hb0f4dca_0.conda
+      - conda: https://prefix.dev/rymskip/theedstow/linux-64/swiftlint-0.65.1-hb0f4dca_0.conda
       osx-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.10.23-hbd8a1cb_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/compiler-rt23_osx-64-23.1.4-h8d5f570_0.conda
@@ -160,6 +162,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.5.7-hbc1a06c_7.conda
       - conda: https://prefix.dev/brads-forge/osx-64/rustup-1.29.3-he0f4bc8_5.conda
       - conda: https://prefix.dev/github-releases/osx-64/deno-2.9.8-h0dc7051_0.conda
+      - conda: https://prefix.dev/rymskip/theedstow/osx-64/swiftlint-0.65.1-he0379dc_0.conda
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -2127,3 +2130,21 @@ packages:
   run_exports: {}
   size: 35876375
   timestamp: 1793111476491
+- conda: https://prefix.dev/rymskip/theedstow/linux-64/swiftlint-0.65.1-hb0f4dca_0.conda
+  sha256: 85373a03f6a2536cd5e8287aab539a68534bf88029f71f176f52c89b02b4e9b4
+  md5: 4eb9ca0d81629b7c8b7193b37e25cb94
+  attestations_sha256: 64dad8ab4164dfa1c6767e602184383ca7dfa1bceec448a38b93fc39c72fb402
+  license: MIT
+  run_exports: {}
+  size: 29324154
+  timestamp: 1796872755841
+- conda: https://prefix.dev/rymskip/theedstow/osx-64/swiftlint-0.65.1-he0379dc_0.conda
+  sha256: 426daf83c90decc44eb92ebc9f526f910042643cfc6c104d4b326c0fdf3548f6
+  md5: bfff252acca4bf35fd631fe7fed4f03e
+  attestations_sha256: a62a13333405c62a9e6cbf750990894f6071c04f8a3e42add487df20dde8563c
+  depends:
+  - __osx >=13.0
+  license: MIT
+  run_exports: {}
+  size: 9287926
+  timestamp: 1796872764270
