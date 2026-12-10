@@ -1,5 +1,6 @@
 //! `generate-aborting <root> [options]`: writes each part of the aborting runtime that is stale
-//! with the rewriter in `tooling/aborting`, and records the hash the gate checks.
+//! with the rewriter in `tooling/aborting`, and records the hash the gate checks. What it writes
+//! may repeat a Swift lint violation the source already has; a part that adds one is not recorded.
 //!
 //! By default, tracks per-file normalized Swift hashes in `target/swift/aborting-state/` so single
 //! file edits only re-run `EffectRemover` on changed files and seed unchanged files from existing
@@ -11,6 +12,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
+#[path = "aborting_lint.rs"]
+mod aborting_lint;
 #[path = "swift_source.rs"]
 mod swift_source;
 
@@ -288,7 +291,7 @@ fn generate(part: Part, options: &Options, scoped_inputs: &[String]) -> Result<(
     let forced = options.full || !scoped_inputs.is_empty() || !options.modules.is_empty();
     if !forced && part.is_current(root)? {
         println!("aborting: {} current", part.name());
-        let _ = write_state(root, part);
+        write_state(root, part)?;
         return Ok(());
     }
     let sources = part.sources_hash(root)?;
@@ -318,6 +321,7 @@ fn generate(part: Part, options: &Options, scoped_inputs: &[String]) -> Result<(
     if !status.success() {
         return Err(format!("the rewriter failed: {status}"));
     }
+    aborting_lint::lint_paths(root, &part.input_paths(root)?, &part.output_paths(root)?)?;
     // Only record the whole-part hash when no `--module` filter skipped another module of `part`.
     let partial_modules = part == Part::Runtime && !options.modules.is_empty();
     if !partial_modules {

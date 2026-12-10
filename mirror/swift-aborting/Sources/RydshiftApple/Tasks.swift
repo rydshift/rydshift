@@ -37,7 +37,13 @@ private final class Awaited<Output>: @unchecked Sendable {
         lock.lock()
         if let given {
             lock.unlock()
-            return .ready(try! given.get())
+            return .ready({
+    do {
+        return try given.get()
+    } catch let failure {
+        fatalError("rydshift: a panic that unwinds, in a program that aborts on one: \(failure)")
+    }
+}())
         }
         self.waker = waker
         if task == nil {

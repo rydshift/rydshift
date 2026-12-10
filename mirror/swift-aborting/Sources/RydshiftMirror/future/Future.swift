@@ -317,14 +317,26 @@ open class Future<Output> {
     public func poll(_ context: Context) -> Poll<Output> {
         if original != nil { return pollOriginal(context, at: nil) }
         if let exchange { return exchange.poll(context) }
-        return try! resume(.polled(context, nil))
+        return {
+    do {
+        return try resume(.polled(context, nil))
+    } catch let failure {
+        fatalError("rydshift: a panic that unwinds, in a program that aborts on one: \(failure)")
+    }
+}()
     }
 
     /// `Future::poll` as Rust code calls it, handing `location`.
     public func poll(_ context: Context, at location: Location) -> Poll<Output> {
         if original != nil { return pollOriginal(context, at: location) }
         if let exchange { return exchange.poll(context, at: location) }
-        return try! resume(.polled(context, location))
+        return {
+    do {
+        return try resume(.polled(context, location))
+    } catch let failure {
+        fatalError("rydshift: a panic that unwinds, in a program that aborts on one: \(failure)")
+    }
+}()
     }
 
     /// Steps a generated async state machine from its saved state. A subclass overrides this one

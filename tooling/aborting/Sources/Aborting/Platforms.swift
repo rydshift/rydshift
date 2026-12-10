@@ -3,6 +3,7 @@ import Foundation
 /// Caches `xcrun --show-sdk-path` lookups across type-check rounds.
 final class SdkCache {
     private var paths: [String: String] = [:]
+    private var pluginArguments: [String]?
 
     func path(for sdk: String) throws -> String {
         if let cached = paths[sdk] {
@@ -23,6 +24,26 @@ final class SdkCache {
             .trimmingCharacters(in: .whitespacesAndNewlines)
         paths[sdk] = resolved
         return resolved
+    }
+
+    /// `-frontend` does not load the macros the driver does. `TaskLocal` is one, and a
+    /// primary-file typecheck reports it missing.
+    func macroPluginArguments() throws -> [String] {
+        if let pluginArguments {
+            return pluginArguments
+        }
+        let text = try captured(["swiftc", "-print-target-info"])
+        guard let resource = jsonString("runtimeResourcePath", in: text) else {
+            throw Failure("swiftc did not give its resource path")
+        }
+        let host = URL(fileURLWithPath: resource).appending(path: "host")
+        let arguments = [
+            "-plugin-path", host.appending(path: "plugins").path,
+            "-in-process-plugin-server-path",
+            host.appending(path: "libSwiftInProcPluginServer.dylib").path,
+        ]
+        pluginArguments = arguments
+        return arguments
     }
 }
 
@@ -72,8 +93,59 @@ struct Platform: Hashable {
             "-debug-diagnostic-names",
             "-target", triple, "-I", modules.path, "-I", system.path,
             "-Xcc", "-fmodule-map-file=\(system.appending(path: "module.modulemap").path)",
-        ] + sdk
+        ] + sdk + (try sdks.macroPluginArguments())
     }
+}
+
+private func captured(_ arguments: [String]) throws -> String {
+    let process = Process()
+    process.executableURL = URL(fileURLWithPath: "/usr/bin/env")
+    process.arguments = arguments
+    let output = Pipe()
+    let errors = Pipe()
+    process.standardOutput = output
+    process.standardError = errors
+    try process.run()
+    let data = output.fileHandleForReading.readDataToEndOfFile()
+    let errorData = errors.fileHandleForReading.readDataToEndOfFile()
+    process.waitUntilExit()
+    guard process.terminationStatus == 0 else {
+        throw Failure(
+            "\(arguments.joined(separator: " ")) failed: \(String(decoding: errorData, as: UTF8.self))"
+        )
+    }
+    return String(decoding: data, as: UTF8.self)
+}
+
+/// The string `key` names in `text`, which is `swiftc -print-target-info`.
+private func jsonString(_ key: String, in text: String) -> String? {
+    guard let found = text.range(of: "\"\(key)\"") else {
+        return nil
+    }
+    let rest = text[found.upperBound...]
+    guard let opened = rest.firstIndex(of: "\"") else {
+        return nil
+    }
+    var value = ""
+    var index = rest.index(after: opened)
+    while index < rest.endIndex {
+        let character = rest[index]
+        if character == "\\" {
+            let escaped = rest.index(after: index)
+            guard escaped < rest.endIndex else {
+                return nil
+            }
+            value.append(rest[escaped])
+            index = rest.index(after: escaped)
+            continue
+        }
+        if character == "\"" {
+            return value
+        }
+        value.append(character)
+        index = rest.index(after: index)
+    }
+    return nil
 }
 
 /// A module of the runtime the tool writes the aborting form of.

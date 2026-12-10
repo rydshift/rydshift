@@ -20,9 +20,7 @@ final class Settler: SyntaxRewriter {
         case .untried:
             return tried.expression.with(\.leadingTrivia, tried.leadingTrivia)
         case .forced:
-            return ExprSyntax(
-                tried.with(\.tryKeyword, tried.tryKeyword.with(\.trailingTrivia, []))
-                    .with(\.questionOrExclamationMark, .exclamationMarkToken(trailingTrivia: .space)))
+            return forced(tried)
         case .uncaught, .unthrown, .closureUntried, .macroUntried, .macroRetried, .undiscarded,
             .unread, nil:
             return visited
@@ -107,14 +105,60 @@ final class Settler: SyntaxRewriter {
     }
 }
 
+/// What ending the process on a panic says, before what was thrown.
+private let unwindingPanic = "rydshift: a panic that unwinds, in a program that aborts on one: "
+
+/// A `try` of what still throws, in a function that throws nothing. The call stays an expression,
+/// so the `do` that catches it is a closure called at once. Reaching the throw ends the process
+/// and names what was thrown, as a `throw` nothing reaches does.
+func forced(_ tried: TryExprSyntax) -> ExprSyntax {
+    let source = """
+        {
+            do {
+                return try rydshiftForcedTried
+            } catch let failure {
+                fatalError("\(unwindingPanic)\\(failure)")
+            }
+        }()
+        """
+    let rewritten = TriedSplice(tried.expression.trimmed).rewrite(Parser.parse(source: source))
+    guard let spliced = rewritten.as(SourceFileSyntax.self),
+        let item = spliced.statements.first?.item, case .expr(let expression) = item,
+        let call = expression.as(FunctionCallExprSyntax.self)
+    else {
+        preconditionFailure("the forced try is written as a call")
+    }
+    return ExprSyntax(call)
+        .with(\.leadingTrivia, tried.leadingTrivia)
+        .with(\.trailingTrivia, tried.trailingTrivia)
+}
+
+/// Puts the tried expression where the template names it.
+private final class TriedSplice: SyntaxRewriter {
+    private let expression: ExprSyntax
+
+    init(_ expression: ExprSyntax) {
+        self.expression = expression
+        super.init()
+    }
+
+    override func visit(_ node: DeclReferenceExprSyntax) -> ExprSyntax {
+        guard node.baseName.text == "rydshiftForcedTried" else {
+            return super.visit(node)
+        }
+        return expression
+            .with(\.leadingTrivia, node.leadingTrivia)
+            .with(\.trailingTrivia, node.trailingTrivia)
+    }
+}
+
 /// What a `throw` no panic reaches under abort becomes: the end of the process, as reaching it
 /// would be an invariant broken, saying what was thrown.
 func ended(_ thrown: ThrowStmtSyntax) -> StmtSyntax {
-    let text = "rydshift: a panic that unwinds, in a program that aborts on one: "
     let message = StringLiteralExprSyntax(
         openingQuote: .stringQuoteToken(),
         segments: StringLiteralSegmentListSyntax([
-            .stringSegment(StringSegmentSyntax(content: .stringSegment(text))),
+            .stringSegment(StringSegmentSyntax(content: .stringSegment(unwindingPanic))),
             .expressionSegment(
                 ExpressionSegmentSyntax(
                     expressions: LabeledExprListSyntax([

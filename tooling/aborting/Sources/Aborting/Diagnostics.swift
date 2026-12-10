@@ -25,8 +25,8 @@ enum Settling {
     /// `throw` in a function that throws nothing any more, which a panic cannot reach under
     /// abort: it ends the process, as reaching it would be an invariant broken.
     case unthrown
-    /// `try` of what a cancellation passes through, in a function that throws nothing: Rust's
-    /// poll never cancels what it polls, so a throw there ends the process.
+    /// `try` of what still throws, in a function that throws nothing. A poll never cancels what
+    /// it polls, so a throw there ends the process, naming what was thrown.
     case forced
     /// A closure Swift takes to throw for the `try` it holds, where what it is handed to throws
     /// nothing any more: its own `try`s are removed. One that still covers what throws is then

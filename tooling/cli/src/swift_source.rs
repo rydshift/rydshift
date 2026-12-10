@@ -101,21 +101,32 @@ impl Part {
     /// Per-file normalized hashes of the Swift files in `self`'s source input directories, keyed
     /// by `<module>/<relative>` for `Runtime` and `<relative>` for `Tests`.
     pub fn input_file_hashes(self, root: &Path) -> Result<BTreeMap<String, String>, String> {
-        let dirs: &[(&str, &str)] = match self {
-            Part::Runtime => &[
-                ("RydshiftMirror", "mirror/swift/Sources/RydshiftMirror"),
-                ("RydshiftApple", "mirror/swift/Sources/RydshiftApple"),
-            ],
-            Part::Tests => &[("", "mirror/swift/Tests/RydshiftMirrorTests")],
-        };
-        collect_file_hashes(root, dirs)
+        hashed(self.input_paths(root)?)
     }
 
     /// Per-file normalized hashes of the Swift files in `self`'s output directories, keyed
     /// identically to `input_file_hashes`.
     pub fn output_file_hashes(self, root: &Path) -> Result<BTreeMap<String, String>, String> {
-        let dirs: &[(&str, &str)] = match self {
-            Part::Runtime => &[
+        hashed(self.output_paths(root)?)
+    }
+
+    /// The Swift files `self` is written from, keyed as `input_file_hashes` keys them.
+    pub fn input_paths(self, root: &Path) -> Result<BTreeMap<String, PathBuf>, String> {
+        file_paths(root, self.directories(Side::Input))
+    }
+
+    /// The Swift files `self` writes, keyed as `output_file_hashes` keys them.
+    pub fn output_paths(self, root: &Path) -> Result<BTreeMap<String, PathBuf>, String> {
+        file_paths(root, self.directories(Side::Output))
+    }
+
+    fn directories(self, side: Side) -> &'static [(&'static str, &'static str)] {
+        match (self, side) {
+            (Part::Runtime, Side::Input) => &[
+                ("RydshiftMirror", "mirror/swift/Sources/RydshiftMirror"),
+                ("RydshiftApple", "mirror/swift/Sources/RydshiftApple"),
+            ],
+            (Part::Runtime, Side::Output) => &[
                 (
                     "RydshiftMirror",
                     "mirror/swift-aborting/Sources/RydshiftMirror",
@@ -125,19 +136,39 @@ impl Part {
                     "mirror/swift-aborting/Sources/RydshiftApple",
                 ),
             ],
-            Part::Tests => &[("", "mirror/swift-aborting/Tests/RydshiftMirrorTests")],
-        };
-        collect_file_hashes(root, dirs)
+            (Part::Tests, Side::Input) => &[("", "mirror/swift/Tests/RydshiftMirrorTests")],
+            (Part::Tests, Side::Output) => {
+                &[("", "mirror/swift-aborting/Tests/RydshiftMirrorTests")]
+            }
+        }
     }
 }
 
-fn collect_file_hashes(
+/// Which tree of a part: what it is written from, or what it writes.
+enum Side {
+    Input,
+    Output,
+}
+
+fn hashed(paths: BTreeMap<String, PathBuf>) -> Result<BTreeMap<String, String>, String> {
+    let mut hashes = BTreeMap::new();
+    for (key, path) in paths {
+        let text = std::fs::read_to_string(&path)
+            .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
+        let mut hash = Fnv::new();
+        hash.write(normalized(&text).as_bytes());
+        hashes.insert(key, format!("{:016x}", hash.0));
+    }
+    Ok(hashes)
+}
+
+fn file_paths(
     root: &Path,
-    dirs: &[(&str, &str)],
-) -> Result<BTreeMap<String, String>, String> {
-    let mut map = BTreeMap::new();
-    for (prefix, dir_name) in dirs {
-        let directory = root.join(dir_name);
+    directories: &[(&str, &str)],
+) -> Result<BTreeMap<String, PathBuf>, String> {
+    let mut paths = BTreeMap::new();
+    for (prefix, directory_name) in directories {
+        let directory = root.join(directory_name);
         if !directory.exists() {
             continue;
         }
@@ -145,19 +176,16 @@ fn collect_file_hashes(
         swift_files(&directory, &directory, &mut files)?;
         files.sort();
         for file in files {
-            let text = std::fs::read_to_string(directory.join(&file))
-                .map_err(|error| format!("cannot read {dir_name}/{file}: {error}"))?;
-            let mut hash = Fnv::new();
-            hash.write(normalized(&text).as_bytes());
+            let path = directory.join(&file);
             let key = if prefix.is_empty() {
                 file
             } else {
                 format!("{prefix}/{file}")
             };
-            map.insert(key, format!("{:016x}", hash.0));
+            paths.insert(key, path);
         }
     }
-    Ok(map)
+    Ok(paths)
 }
 
 /// The hash of what a part is written from.
