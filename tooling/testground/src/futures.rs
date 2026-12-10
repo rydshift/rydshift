@@ -1,5 +1,5 @@
 //! Covers: fixtures::async_borrows, fixtures::async_captures, fixtures::async_steps,
-//! fixtures::program_async, fixtures::program_async_entries.
+//! fixtures::program_async, fixtures::program_async_entries, fixtures::recursive_futures.
 //! Async bodies: an `async fn` entry, which the runner blocks on; a future of the crate's that is
 //! pending a set number of times and writes the context it is polled with; `.await` in a
 //! sequence, a branch, a loop and a match, with values with destructors held across it and
@@ -7,9 +7,10 @@
 //! an await, inside a struct and in a loop; a body dropped while suspended, and one that panics
 //! after an await; captures moved into async blocks and arguments into async fns, polled or
 //! never; `dyn Future`s behind `Pin<Box>`, `Rc`, `Weak` and `RefCell`, run by a round-robin
-//! executor; and a generic join.
+//! executor; a generic join; and async fns that await themselves and each other through a box,
+//! each level holding a value with a destructor across its await, dropped while suspended.
 
-use crate::kit::Loud;
+use crate::kit::{Loud, Tick};
 use std::cell::RefCell;
 use std::future::Future;
 use std::pin::{Pin, pin};
@@ -269,6 +270,59 @@ fn shared_futures() {
     drop(shared);
 }
 
+async fn descend(depth: u8) -> u8 {
+    let held = Tick(depth);
+    if depth == 0 {
+        later(1).await;
+        return 0;
+    }
+    let below = Box::pin(descend(depth - 1)).await;
+    below + held.0
+}
+
+async fn even(depth: u8) -> bool {
+    let _held = Tick(depth + 100);
+    if depth == 0 {
+        return true;
+    }
+    Box::pin(odd(depth - 1)).await
+}
+
+async fn odd(depth: u8) -> bool {
+    if depth == 0 {
+        return false;
+    }
+    Box::pin(even(depth - 1)).await
+}
+
+/// Holds nothing with a destructor but the box of itself.
+async fn bare(depth: u8) -> u32 {
+    if depth == 0 {
+        later(1).await;
+        return 1;
+    }
+    Box::pin(bare(depth - 1)).await * 2
+}
+
+async fn recursive() {
+    println!("descend {}", descend(3).await);
+    println!("even {} {}", even(4).await, even(3).await);
+    println!("bare {}", bare(5).await);
+    let mut context = Context::from_waker(Waker::noop());
+    let mut future = Box::pin(descend(2));
+    println!(
+        "pending {}",
+        future.as_mut().poll(&mut context).is_pending()
+    );
+    drop(future);
+    let mut future = Box::pin(bare(3));
+    println!(
+        "pending {}",
+        future.as_mut().poll(&mut context).is_pending()
+    );
+    drop(future);
+}
+
 pub async fn main() {
     let first = Loud("first");
     println!("polled {} times", later(3).await);
@@ -295,6 +349,7 @@ pub async fn main() {
     };
     println!("block {}", block.await);
     borrows().await;
+    recursive().await;
     drop(first);
     captures();
     executor();
