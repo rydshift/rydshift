@@ -361,6 +361,17 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
                 held.join(", ")
             )
         };
+        // Each table holds the trait's lifetimes in a marker, as its methods may name none of them.
+        let lifetimes_marker = (!declared.is_empty()).then(|| {
+            let held: Vec<String> = declared
+                .iter()
+                .map(|lifetime| format!("&{lifetime} ()"))
+                .collect();
+            format!(
+                "crate::__rydshift_extern_core::marker::PhantomData<({},)>",
+                held.join(", ")
+            )
+        });
         let made_at = writer.naming.made_at();
         let count = family.mentioned.len();
         let (types_field, types_parameter) = if count == 0 {
@@ -429,6 +440,12 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
             } else {
                 same.join(" && ")
             };
+            let marker_field = lifetimes_marker
+                .as_ref()
+                .map(|marker| format!("pub lifetimes: {marker}"));
+            let marker_filled = lifetimes_marker
+                .as_ref()
+                .map(|_| "lifetimes: crate::__rydshift_extern_core::marker::PhantomData");
             let bounds: Vec<String> = writer
                 .bounds(place)
                 .into_iter()
@@ -451,12 +468,19 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
                 node.name,
                 table = table(&node.name),
                 // A trait of no method the island calls has a table of the slots' types alone.
-                fields = fields.iter().chain(&types_field).cloned().collect::<Vec<_>>().join(", "),
+                fields = fields
+                    .iter()
+                    .chain(&types_field)
+                    .chain(&marker_field)
+                    .cloned()
+                    .collect::<Vec<_>>()
+                    .join(", "),
                 bounds = bounds.join(", "),
                 filled = filled
                     .iter()
                     .map(String::as_str)
                     .chain(types_field.as_ref().map(|_| "types"))
+                    .chain(marker_filled)
                     .collect::<Vec<_>>()
                     .join(", "),
                 bound = bound.join(", "),

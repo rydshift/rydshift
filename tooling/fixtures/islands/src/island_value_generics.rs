@@ -6,7 +6,9 @@
 //! in place. One may name a lifetime of its own that what it hands an island value borrows for,
 //! or a type of a module private to its own, which the island value names by its re-export. A
 //! method that answers a reference to a value of a slot, as `Iterator::by_ref` does, answers the
-//! value it is called on, or another the program lends for the call.
+//! value it is called on, or another the program lends for the call. A source that lends for a
+//! lifetime of its own may name a fault of its own type, which the program hands back without
+//! calling a method of it, as a deserializer's error is.
 
 /// Reads through a raw pointer, which sets the function around it aside.
 macro_rules! set_aside {
@@ -248,6 +250,76 @@ fn split_walk<Walking: Iterator<Item = u32>>(mut walking: Walking) -> (Vec<u32>,
     (first, walking.collect())
 }
 
+/// What lends words that live as long as `'text`, and names the fault it stops with.
+pub trait Source<'text> {
+    type Fault: Faulty;
+
+    fn word(&mut self) -> Option<&'text str>;
+
+    fn stopped(&self) -> Self::Fault;
+}
+
+/// What the island says of a fault of its source.
+pub trait Faulty {
+    fn describe(&self) -> String;
+}
+
+/// What the program reads from a source of the island's, as `Deserialize` reads a deserializer.
+pub trait Parsed<'text>: Sized {
+    fn parsed<Reading: Source<'text>>(source: Reading) -> Result<Self, Reading::Fault>;
+}
+
+/// The island's words of a text.
+struct Words<'text>(std::str::SplitWhitespace<'text>);
+
+/// Where the island's words ran out.
+struct Exhausted;
+
+impl Faulty for Exhausted {
+    fn describe(&self) -> String {
+        "the words ran out".to_owned()
+    }
+}
+
+impl<'text> Source<'text> for Words<'text> {
+    type Fault = Exhausted;
+
+    fn word(&mut self) -> Option<&'text str> {
+        self.0.next()
+    }
+
+    fn stopped(&self) -> Exhausted {
+        Exhausted
+    }
+}
+
+/// Two words of the program's, borrowed from the text.
+struct Pair<'text>(&'text str, &'text str);
+
+impl std::fmt::Display for Pair<'_> {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(formatter, "{} then {}", self.0, self.1)
+    }
+}
+
+impl<'text> Parsed<'text> for Pair<'text> {
+    fn parsed<Reading: Source<'text>>(mut source: Reading) -> Result<Self, Reading::Fault> {
+        match (source.word(), source.word()) {
+            (Some(first), Some(second)) => Ok(Pair(first, second)),
+            (None, _) | (_, None) => Err(source.stopped()),
+        }
+    }
+}
+
+/// Has the program read what it parses from the island's words of `text`.
+fn parse<'text, Parsing: Parsed<'text> + std::fmt::Display>(text: &'text str) -> String {
+    set_aside!();
+    match Parsing::parsed(Words(text.split_whitespace())) {
+        Ok(parsed) => parsed.to_string(),
+        Err(fault) => fault.describe(),
+    }
+}
+
 pub fn main() {
     let mut listing = Listing { collected: 0 };
     println!(
@@ -276,4 +348,6 @@ pub fn main() {
         })),
     };
     println!("split {:?}", split_walk(nested));
+    println!("parsed {}", parse::<Pair<'_>>("left right"));
+    println!("parsed {}", parse::<Pair<'_>>("alone"));
 }
