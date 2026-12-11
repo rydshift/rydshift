@@ -73,7 +73,7 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `fixtures::parse_generic` | held | held | not held | not held |
 | `fixtures::projected_fields` | held | held | not held | not held |
 | `fixtures::projection_no_type` | held | held | not held | not held |
-| `fixtures::renamed_opaque_parameters` | held | not held | not held | not held |
+| `fixtures::renamed_opaque_parameters` | held | held | not held | not held |
 | `fixtures::self_bound_records` | held | held | not held | not held |
 | `fixtures::self_boxed_objects` | held | not held | not held | not held |
 | `fixtures::specialized_inherent` | held | held | not held | not held |
@@ -90,7 +90,7 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `fixtures::std_runtime_traits` | held | held | not held | not held |
 | `fixtures::std_sources` | held | held | not held | not held |
 | `fixtures::std_supertrait_objects` | held | held | not held | not held |
-| `fixtures::supertrait_arguments` | held | not held | not held | not held |
+| `fixtures::supertrait_arguments` | held | held | not held | not held |
 | `fixtures::supertrait_names` | held | not held | not held | not held |
 | `fixtures::supertrait_paths` | held | held | not held | not held |
 | `fixtures::trait_bounds` | held | held | not held | not held |

@@ -19,6 +19,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         self.matched_alternatives.borrow_mut().clear();
         self.proof_dictionaries.borrow_mut().clear();
         self.body.set(Some(body));
+        self.start_place_addresses(body);
     }
 
     /// Starts a function's names from the module's, with no locals bound.

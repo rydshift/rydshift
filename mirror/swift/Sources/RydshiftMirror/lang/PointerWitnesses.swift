@@ -56,6 +56,16 @@ extension RawPointers {
         }
     }
 
+    /// `fmt::Pointer` of a reference to a trait object of the crate's: where the value it was
+    /// made of lies.
+    public enum DynamicReferenced<Object>: PointerWitness {
+        public typealias Value = Object
+
+        public static func fmt(_ value: Object, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.pointer(Dynamic<Object>.address(value))
+        }
+    }
+
     /// `fmt::Pointer` of a reference to a value an island keeps: the island's address of it.
     public enum KeptReferenced<Element: IslandPlaced>: PointerWitness {
         public typealias Value = Element

@@ -98,6 +98,7 @@ impl<'ir> Lowering<'ir, '_> {
             held,
             layout,
             glue,
+            address: None,
         };
         self.any_value(proof, &made, span)
     }

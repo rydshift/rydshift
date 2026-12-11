@@ -3,11 +3,11 @@ import { EQUAL, GREATER, LESS } from "../cmp/ordering.ts";
 import type { Formatter } from "../fmt/fmt.ts";
 import { pointer } from "../fmt/pointer.ts";
 import type { Hasher } from "../hash/hash.ts";
-import { address as objectAddress, Placed } from "../lang/address.ts";
+import { address as objectAddress, PlaceAddress, Placed, reserved } from "../lang/address.ts";
 import type { Dyn } from "../lang/dyn.ts";
 import type { Location } from "../lang/location.ts";
 import { panicNounwind } from "../lang/panic.ts";
-import { deref, type Ref, ref } from "../lang/ref.ts";
+import { deref, isRef, PlacedRef, type Ref, ref } from "../lang/ref.ts";
 import type { Clone, Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
@@ -21,13 +21,14 @@ import type { RustLayout } from "../slice/sort/rust-layout.ts";
 export type Thin = unknown;
 
 /**
- * The address of what a thin pointer points at, 0 for null. Only an object has one: the back end
- * refuses the address of a value the program holds by value, and a pointer erased to `*const ()`
- * is made only of one to an object. A value an island keeps is at the island's address of it.
+ * The address of what a thin pointer points at, 0 for null: an object's own, the island's of a
+ * value an island keeps, and where the place lies of a value the program holds by value, which
+ * the reference the pointer is keeps.
  */
 export function address(target: Thin): bigint {
 	if (target === null) return 0n;
 	if (target instanceof Placed) return target.address;
+	if (target instanceof PlacedRef) return target.place.address;
 	if (typeof target === "object" || typeof target === "function") return objectAddress(target);
 	throw new Error("rydshift: the address of a value held by value, which has none");
 }
@@ -37,9 +38,53 @@ export function addressNumber(target: Thin): number {
 	return Number(address(target));
 }
 
-/** The address of a trait object's data, 0 for null. */
+/** The address of a trait object's data, 0 for null: where it lies, where it was made of a place. */
 export function dynAddress(target: Dyn<unknown> | null): bigint {
-	return target === null ? 0n : address(target.data);
+	if (target === null) return 0n;
+	return target.place === undefined ? address(target.data) : target.place.address;
+}
+
+/** The storage of a variable of `size` bytes that a pointer is made of a place of. */
+export function storage(size: bigint): PlaceAddress {
+	const held = {};
+	reserved(held, size);
+	return new PlaceAddress(held, 0n);
+}
+
+/** Where the part `offset` bytes into the place at `place` lies. */
+export function at(place: PlaceAddress | undefined, offset: bigint): PlaceAddress | undefined {
+	return place === undefined ? undefined : new PlaceAddress(place.storage, place.offset + offset);
+}
+
+/** The reference `pointer` to a place held by value, which lies at `place`. */
+export function placed<T>(pointer: Ref<T>, place: PlaceAddress): Ref<T> {
+	return new PlacedRef(pointer, place);
+}
+
+/**
+ * The pointer `pointer` of generic code, at `place`: an object lies in itself, and a value held by
+ * value, which a shared reference is a copy of, lies where its place does.
+ */
+export function placedGeneric<T>(pointer: T | Ref<T>, place: PlaceAddress): T | Ref<T> {
+	if (isRef(pointer)) return new PlacedRef(pointer, place);
+	if (typeof pointer === "object" || typeof pointer === "function") return pointer;
+	return new PlacedRef(fixed(pointer), place);
+}
+
+/** Where the place `pointer` points at lies, if it was made where it does. */
+export function placeAddress(pointer: unknown): PlaceAddress | undefined {
+	return pointer instanceof PlacedRef ? pointer.place : undefined;
+}
+
+/** The trait object `object`, made of a place that lies at `place`. */
+export function dynPlaced<D extends Dyn<unknown>>(object: D, place: PlaceAddress): D {
+	object.place = place;
+	return object;
+}
+
+/** Where the value of a counted pointer lies: in its allocation. */
+export function counted(shared: object): PlaceAddress {
+	return new PlaceAddress(shared, 0n);
 }
 
 /** The same address in programs configured to represent pointer-sized integers as numbers. */
@@ -54,7 +99,11 @@ function vtableAddress(target: Dyn<unknown> | null): bigint {
 
 /** The data a pointer to a trait object points at, as a thin pointer: `ptr as *const T`. */
 export function dynData(target: Dyn<unknown> | null): Thin {
-	return target === null ? null : target.data;
+	if (target === null) return null;
+	if (target.place === undefined) return target.data;
+	// Data held by value lies where the object was made of it.
+	const data = target.data;
+	return new PlacedRef(isRef(data) ? data : fixed(data), target.place);
 }
 
 /** `<*const T>::as_ref`: the reference a pointer is, unless it is null. */

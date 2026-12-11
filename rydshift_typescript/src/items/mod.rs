@@ -292,6 +292,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             }
         }
         self.start_body(function_body);
+        let storage = self.place_storage();
         let unresolved = self.enter_generics(
             function,
             parent,
@@ -341,6 +342,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 self.push(self.js.ret(Some(value)));
             }),
         };
+        body.splice(0..0, storage);
         // A body whose value diverges ends in a call that never returns, which TypeScript does
         // not follow out of nested `try` blocks.
         let diverging = match returned_value {

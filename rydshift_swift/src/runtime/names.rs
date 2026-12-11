@@ -336,6 +336,7 @@ impl Runtime {
             Runtime::FnPointer => "FnPointer",
             Runtime::FnPointerEq => "FnPointerEq",
             Runtime::RawPointers => "RawPointers",
+            Runtime::PlaceAddress => "PlaceAddress",
             Runtime::FnAddresses => "FnAddresses",
             Runtime::ErasedGlue => "ErasedGlue",
             Runtime::ErasedIterator => "ErasedIterator",

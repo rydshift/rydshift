@@ -2,10 +2,12 @@
 //! Raw pointers at whole values: made of references and null, compared by address, erased to
 //! `*const ()`, read and written through, written by `{:p}` and `Debug` where null, hashed and
 //! ordered, held by an `AtomicPtr`, given by `Arc::into_raw`, made thin from a pointer to a
-//! trait object, and made of the place of a value, which reads what is written there later.
+//! trait object, and made of the place of a value, which reads what is written there later; and
+//! at values held by value, each at where its variable lies and a part at its offset there.
 
 use std::collections::HashSet;
 use std::ptr;
+use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicPtr, Ordering};
 
@@ -21,6 +23,12 @@ trait Shape {
 impl Shape for Point {
     fn area(&self) -> i32 {
         self.x * self.y
+    }
+}
+
+impl Shape for u32 {
+    fn area(&self) -> i32 {
+        i32::try_from(*self).unwrap_or(i32::MAX)
     }
 }
 
@@ -165,8 +173,60 @@ fn shared() {
     println!("arc {}", unsafe { (*raw).area() });
 }
 
+fn by_value() {
+    let first = 1_u32;
+    let second = 1_u32;
+    let at_first = &raw const first;
+    let shared: &u32 = &first;
+    println!(
+        "values {} {} {}",
+        ptr::eq(at_first, &first),
+        ptr::eq(&first, &second),
+        ptr::eq(shared, at_first)
+    );
+    let pair = (1_u8, 2_u32);
+    let whole = (&raw const pair).addr();
+    let wide = (&raw const pair.1).addr();
+    let narrow = (&raw const pair.0).addr();
+    println!(
+        "offsets {} {}",
+        wide.abs_diff(whole),
+        narrow.abs_diff(whole)
+    );
+    let mut count = 4_i64;
+    let written = &raw mut count;
+    let read: *const i64 = &count;
+    // SAFETY: `written` points at `count`, which nothing else borrows while it is written.
+    unsafe {
+        *written += 1;
+    }
+    println!("written {} {count}", ptr::eq(written, read));
+    let shown: &dyn Shape = &first;
+    let again: &dyn Shape = &first;
+    let other: &dyn Shape = &second;
+    let erased = shown as *const dyn Shape as *const ();
+    println!(
+        "objects {} {} {} {}",
+        ptr::addr_eq(shown, again),
+        ptr::addr_eq(shown, other),
+        ptr::eq(erased, at_first as *const ()),
+        shown.area()
+    );
+    let counted = Rc::new(6_u16);
+    let raw = Rc::into_raw(Rc::clone(&counted));
+    let again = Rc::into_raw(Rc::clone(&counted));
+    println!("counted {}", ptr::eq(raw, again));
+    // SAFETY: `raw` and `again` were each given by `into_raw` of a clone of `counted`, each
+    // released once here.
+    unsafe {
+        drop(Rc::from_raw(raw));
+        drop(Rc::from_raw(again));
+    }
+}
+
 pub fn main() {
     compared();
+    by_value();
     nulls();
     through();
     places();

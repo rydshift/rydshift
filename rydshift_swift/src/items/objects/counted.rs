@@ -150,6 +150,7 @@ impl Lowering<'_, '_> {
             held,
             layout: implementation.layout,
             glue,
+            address: None,
         };
         let made_object = self.made_object(
             implementation.principal,

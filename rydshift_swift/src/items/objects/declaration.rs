@@ -11,6 +11,7 @@ mod formatting;
 mod iterator;
 mod member_bounds;
 mod members;
+pub(crate) mod placed;
 mod protocol;
 mod std_witnesses;
 mod supertraits;

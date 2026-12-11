@@ -3,8 +3,9 @@
 
 use rydshift_ir::call::Proof;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::TraitObject;
+use rydshift_ir::types::{TraitObject, Type};
 
+use super::declaration::placed::PLACED;
 use super::made::{Made, Pointer, unwritten};
 use crate::body::Lowering;
 use crate::generics::crossed::made::{HeldBy, ImplCrossing};
@@ -19,11 +20,12 @@ impl Lowering<'_, '_> {
         &mut self,
         symbol: SymbolId,
         proof: &Proof,
-        made: &Made<'_>,
+        made_info: &Made<'_>,
         object: &TraitObject,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let made = made_info;
         // The impl's witness may reach what crossing the value to the impl registers, which is
         // registered after it is written.
         let deferred = self.module.deferring_crossings();
@@ -63,7 +65,13 @@ impl Lowering<'_, '_> {
             arguments.push(made.layout.identity());
         }
         arguments.extend(self.object_callables(symbol, made, object, span)?);
-        let made = SwiftExpression::TypeName(conformer).call(arguments);
+        let made = self.placed_object(
+            SwiftExpression::TypeName(conformer).call(arguments),
+            holder,
+            made_info,
+            object,
+            span,
+        );
         let Some(crossing) = crossing else {
             return Some(SwiftExpression::Cast {
                 value: Box::new(made),
@@ -136,5 +144,32 @@ impl Lowering<'_, '_> {
             ),
             (None, Pointer::Mutable) => ("Placed", made.held.clone()),
         })
+    }
+
+    /// `conformer`, made by `holder` over `made`, at where the value lies: a box's value lies in
+    /// the box, an object of the runtime's in itself, and another value where it was borrowed.
+    fn placed_object(
+        &self,
+        conformer: SwiftExpression,
+        holder: &str,
+        made: &Made<'_>,
+        object: &TraitObject,
+        span: SpanId,
+    ) -> SwiftExpression {
+        let lying = match made.pointer {
+            Pointer::Boxed => return conformer,
+            Pointer::Shared | Pointer::Mutable if mutable_reference_is_object(made.concrete) => {
+                Some(Runtime::PlaceAddress.value().call(vec![made.held.clone()]))
+            }
+            Pointer::Shared | Pointer::Mutable => made.address.clone(),
+        };
+        match lying {
+            Some(lying) if holder != "Boxed" => conformer.member(PLACED).call_labelled("at", lying),
+            Some(_) => conformer,
+            None => {
+                self.unplaced(&Type::TraitObject(Box::new(object.clone())), span);
+                conformer
+            }
+        }
     }
 }

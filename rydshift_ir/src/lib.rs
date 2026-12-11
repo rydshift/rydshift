@@ -56,6 +56,7 @@ pub mod located;
 pub mod need;
 pub mod operator;
 pub mod pattern;
+pub mod places;
 pub mod plugin;
 pub mod provided;
 pub mod reach;

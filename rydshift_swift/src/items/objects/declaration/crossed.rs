@@ -12,6 +12,7 @@
 //! methods adapt by recasters.
 
 mod bounded;
+mod declared;
 mod forwarded;
 mod method;
 
@@ -30,11 +31,9 @@ use crate::items::objects::callables::callable_requirement;
 use crate::items::objects::layout::layout_requirement;
 use crate::items::objects::shape::{Inherited, ObjectShape, inherited_object, opened_object};
 use crate::items::objects::viewed::ViewForm;
-use crate::items::traits::erased_associated::erased_value;
 use crate::paths;
-use crate::runtime::Runtime;
 use crate::runtime::thrown::panic_type;
-use crate::swift::{Declaration, Expression, Generic, Requirement, Statement, Type as SwiftType};
+use crate::swift::{Declaration, Expression, Generic, Requirement, Type as SwiftType};
 
 /// What a crossed conformer is declared for: the trait, and how its methods with bounds of their
 /// own are handed their witnesses at the original's members.
@@ -149,7 +148,7 @@ pub(crate) fn original_name(name: &str) -> String {
 /// those already met, what renames a type of the side's members to the original's, how the
 /// methods with bounds of their own are handed their witnesses, and the slots of those, with what
 /// ties them to the original's members.
-struct Declared {
+pub(super) struct Declared {
     crossings: Vec<Crossing>,
     stored: Vec<Declaration>,
     functions: Vec<Declaration>,
@@ -435,63 +434,6 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(())
     }
 
-    fn crossed_declaration(
-        &self,
-        shape: &ObjectShape<'ir>,
-        declared: Declared,
-        index: usize,
-    ) -> Option<Declaration> {
-        let (mut protocol, protocol_name) =
-            self.object_protocol_name(shape.symbol, Some(declared.span))?;
-        protocol.push(protocol_name);
-        let originals = shape
-            .associated
-            .iter()
-            .map(|associated| original_name(&associated.name));
-        let generics: Vec<Generic> = shape
-            .associated
-            .iter()
-            .map(|associated| associated.name.clone())
-            .chain(originals.clone())
-            .map(|name| Generic {
-                name,
-                conforms: None,
-            })
-            .chain(declared.slot_generics)
-            .collect();
-        let mut members = vec![Declaration::Stored {
-            name: ORIGINAL.to_owned(),
-            ty: SwiftType::Existential(Box::new(SwiftType::Named {
-                path: protocol.clone(),
-                arguments: originals.map(|name| SwiftType::named(&name, &[])).collect(),
-            })),
-        }];
-        // Crossed back to the original's side, the conformer is the object it holds.
-        members.push(Declaration::Computed {
-            name: CROSSED_ORIGINAL.to_owned(),
-            ty: erased_value(),
-            get: vec![Statement::Return(Some(
-                Expression::SelfValue.member(ORIGINAL),
-            ))],
-            set: None,
-        });
-        members.extend(declared.stored);
-        members.extend(declared.functions);
-        Some(Declaration::GenericStruct {
-            name: crossed_object_name(index),
-            generics,
-            conforms: vec![
-                SwiftType::Named {
-                    path: protocol,
-                    arguments: Vec::new(),
-                },
-                Runtime::CrossedConformer.ty(Vec::new()),
-            ],
-            requirements: declared.slot_requirements,
-            members,
-        })
-    }
-
     /// The crossed conformers the module declares.
     pub(crate) fn crossed_object_declarations(&self) -> Vec<Declaration> {
         self.crossed_objects
@@ -502,6 +444,6 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 }
 
-fn crossed_object_name(index: usize) -> String {
+pub(super) fn crossed_object_name(index: usize) -> String {
     format!("_CrossedObject{index}")
 }

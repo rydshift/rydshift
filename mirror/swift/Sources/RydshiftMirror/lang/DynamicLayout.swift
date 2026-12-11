@@ -4,6 +4,18 @@
 /// A trait object, which carries the layout of the value it was made of.
 public protocol DynamicLayout {
     func rustLayout() -> RustLayout
+    /// Where the value the object was made of lies, which a pointer to the object has as its
+    /// address: absent where it was made of no place a pointer is made of.
+    var placeAddress: PlaceAddress? { get }
+    /// What stands for the object's vtable, one for each impl, which Rust compares a pointer to
+    /// the object by after its address.
+    var rustVtable: Swift.UInt { get }
+}
+
+extension DynamicLayout {
+    public var placeAddress: PlaceAddress? { nil }
+
+    public var rustVtable: Swift.UInt { Swift.UInt(bitPattern: ObjectIdentifier(type(of: self))) }
 }
 
 extension RustLayout {

@@ -93,6 +93,7 @@ impl Codegen for Swift {
             main_actor: &main_actor,
             decisions,
             nothrow,
+            addresses: RefCell::new(rydshift_ir::places::Addresses::default()),
         };
         let reached: Vec<&Vec<String>> = krate
             .modules
@@ -118,6 +119,10 @@ impl Codegen for Swift {
             .filter(|module| declared.contains(module.path.as_slice()))
             .filter_map(|module| SwiftCodegen::new(&context, module).generate())
             .collect();
+        context
+            .addresses
+            .borrow()
+            .check(diagnostics, body::place_addresses::UNPLACED);
         files.extend(island::header::header_files(&krate)?);
         // A program that aborts on a panic links the runtime written for it, which its output
         // names for what builds it.
@@ -151,6 +156,9 @@ pub(crate) struct CrateContext<'ir> {
     decisions: FxHashMap<SymbolId, &'ir Decided>,
     /// Crate-internal functions statically inferred never to throw under `Panics::Throw`.
     pub(crate) nothrow: FxHashSet<SymbolId>,
+    /// The pointers made of places Swift cannot name, and what those whose addresses are read
+    /// point at.
+    pub(crate) addresses: RefCell<rydshift_ir::places::Addresses>,
 }
 
 /// The code generator of one module.

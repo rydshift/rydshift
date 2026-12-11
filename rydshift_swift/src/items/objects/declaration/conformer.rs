@@ -13,6 +13,7 @@ use super::super::layout::{LAYOUT, LAYOUT_FIELD, layout_implementation};
 use super::super::shape::{Inherited, ObjectMember, ObjectShape};
 use super::super::standard_kinds::Standard;
 use super::super::viewed::ReachedStandard;
+use super::placed::{placed_members, unplaced_assignment};
 use super::support::{drop_implementation, glue_type};
 use super::witness::generics::owner_opened;
 use super::{Conformer, GLUE, Holder, VALUE_FIELD, param, witness_value};
@@ -227,6 +228,14 @@ impl<'ir> SwiftCodegen<'ir> {
         self.iterator_members(shape, holder, &witness, &mut members)?;
         members.push(Declaration::Function(drop_implementation()));
         members.push(Declaration::Function(layout_implementation()));
+        members.extend(placed_members(holder, &witness));
+        if !matches!(holder, Holder::Boxed) {
+            for member in &mut members {
+                if let Declaration::Initializer { body, .. } = member {
+                    body.push(unplaced_assignment());
+                }
+            }
+        }
         let (_, protocol_name) = self.object_protocol_name(shape.symbol, Some(place))?;
         let name = match holder {
             Holder::Boxed => "Boxed",

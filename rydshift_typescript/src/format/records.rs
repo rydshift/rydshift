@@ -16,7 +16,7 @@ use crate::calls::records::viewed_bytes;
 use super::super::TsCodegen;
 use super::super::calls::records::fixed::{fixed_namespace, held_by_name};
 use super::super::calls::string_objects::{Specialization, specializes_to_string};
-use super::super::expressions::pointers::pointed_at;
+use super::super::expressions::pointer_records::pointed_at;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynRecord;

@@ -5,7 +5,8 @@ of an associated type generic over parameters of its own, which generic code hol
 dropped, cloned, compared, hashed, converted and operated on by the glue and witnesses of
 `lang/erased/`, `Erased<Trait>` of each `<Trait>Witness`, which open the impl's of the value's own
 type and read each value back as the type the impl's takes, a place through `MutRef.recast`, and
-the glue a requirement is handed through `RecastGlue`. The iterator traits are erased in
+the glue a requirement is handed through `RecastGlue`. A future of such a type is polled through
+`ErasedFuture`, which recasts its place and polls the impl's (`lang/erased/ErasedFutures.swift`). The iterator traits are erased in
 `ErasedIterators.swift`, which `pixi run generate:erased-iterators` writes from the requirements
 of `IteratorWitness` and `IteratorProvidedWitness` as they are, and a gate fails while it is
 stale, and in `ErasedIterables.swift`: each opens the impl's witness, whose items are the
@@ -108,9 +109,11 @@ object (and a type may hold itself through a box, which a Swift value cannot) an
 a one-field tuple is `Tuple1`, whose standard witnesses include its field's `Default`;
 a `&mut` of one is the object; `Memory.functionAddress` exposes the stable address word used by
 a function-pointer-to-integer cast; `RawPointers` reads through a raw pointer, checked as rustc's
-`CheckNull` is by `Panics.raiseNonUnwinding` (`lang/RawPointers.swift`), and gives a pointer to an
-object or to a value an island keeps its address and its witnesses through the kind of its type
-(`lang/PointerKinds.swift`, `lang/PointerWitnesses.swift`, `island/IslandPlaced.swift`), and
+`CheckNull` is by `Panics.raiseNonUnwinding` (`lang/RawPointers.swift`), and gives a pointer its address
+and its witnesses through the kind of its type: an object's own, an island's for a value it keeps,
+and for a value Swift holds by value where its place lies, in storage reserved for its variable,
+which a `MutRef` and a trait object's conformer keep (`lang/PointerKinds.swift`,
+`lang/PlaceAddresses.swift`, `lang/PointerWitnesses.swift`, `island/IslandPlaced.swift`), and
 `RustAtomicPointer` is `AtomicPtr` of a kind, under a `Monitor` (`sync/atomic/`); `MutSlice` keeps a vector, array place, or boxed slice as its
 storage, writing mutations of boxed elements back to that box. Its windows lend a `&mut [T; N]`
 as a `MutRef` of their elements (`first_chunk_mut` and its kin, `as_mut_array`), and lend

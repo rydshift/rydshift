@@ -74,14 +74,24 @@ pointer keeps the object.
 
 A pointer has an address where it points at an object, the object's own (`Unmanaged`), or at a value
 an island keeps, the island's address of it, which the value's handle holds: such a type conforms to
-`IslandPlaced`. Each pointer type has a kind of the runtime's that says which
-(`RawPointers.Objects`, `Kept`, `Erased` of `*const ()`, and `Unaddressed`), and one with an address
-is compared, ordered, hashed, written by `{:p}` and `Debug`, cast to an integer or to `*const ()`,
-and exchanged by an `AtomicPtr`, through `RawPointers.Thin` of its kind, a wide one by its metadata
-after its address; a `{:p}` of a reference to one is `RawPointers.Referenced` or `KeptReferenced`. A
-pointer to a value an island keeps erased to `*const ()` is a `RawPointers.Placement`, the pointer
-beside its address. Each of those of a pointer to a struct, an integer or a trait object is refused at
-its span, as a value Swift holds by value is no place with an address. An `AtomicPtr` is
+`IslandPlaced`. A pointer to a value Swift holds by value is a `MutRef` that keeps where its place
+lies (`PlaceAddress`): each variable of a body a pointer or a trait object is made of a place of has
+storage of its size, which the body begins with (`RawPointers.storage`), and the place lies in it at
+the offset rustc lays it out at, which the driver gives (`PlaceWithin`); one read through a pointer
+lies where that pointer's does, one a reference local of the body refers to where the place it was
+made of does, and the value of an `Rc` in the counter (`body/place_addresses.rs`). A trait object of
+the crate's keeps where its value lies the same way (`placed(at:)` of its conformer), and its vtable,
+the impl's witness. A pointer made of a place Swift cannot name, as one a function is handed, is
+refused where it is made when the crate reads the address of a pointer to what it points at
+(`addresses.rs`). Each pointer type has a kind of the runtime's that says how its pointers have
+addresses (`RawPointers.Objects`, `Kept`, `Valued`, `Dynamic`, `Erased` of `*const ()`, and
+`Unaddressed` of a slice or a string), and one with an address is compared, ordered, hashed, written
+by `{:p}` and `Debug`, cast to an integer or to `*const ()`, and exchanged by an `AtomicPtr`, through
+`RawPointers.Thin` of its kind, a wide one by its metadata after its address; a `{:p}` of a
+reference to one is `RawPointers.Referenced`, `KeptReferenced` or `DynamicReferenced`, and of a
+shared reference to a value Swift holds by value, which is a copy of it, is refused at its span. A
+pointer to a value an island keeps or to one Swift holds by value erased to `*const ()` is a
+`RawPointers.Placement`, the pointer beside its address. An `AtomicPtr` is
 the runtime's `RustAtomicPointer`, under its lock. A read through a pointer carries the driver's
 null check: `RawPointers.referenced` and `dereferenced` report the panic and abort as Rust's
 non-unwinding one does, and an unchecked read of a null pointer to a zero-sized value reads one

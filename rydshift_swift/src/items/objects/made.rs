@@ -74,6 +74,8 @@ pub(super) struct Made<'made> {
     pub(super) held: SwiftExpression,
     pub(super) layout: HeldLayout,
     pub(super) glue: SwiftExpression,
+    /// Where the value lies, where it is borrowed of a place Swift names.
+    pub(super) address: Option<SwiftExpression>,
 }
 
 /// What a trait object is made of: `value`, of `pointer_type`, the pointer to a value of
@@ -85,6 +87,7 @@ pub(super) struct Making<'ty> {
     pub(super) owned: Option<&'ty Type>,
     pub(super) layout: HeldLayout,
     pub(super) value: SwiftExpression,
+    pub(super) address: Option<SwiftExpression>,
 }
 
 /// The impl a trait object is made of: the trait it is an object of, the impl of it `proof`
@@ -200,6 +203,10 @@ impl<'ir> Lowering<'ir, '_> {
             };
             return self.fielded_object(implementation, operand, ty, span, out);
         };
+        let address = match pointer {
+            Pointer::Shared | Pointer::Mutable => self.referent_address(operand),
+            Pointer::Boxed => None,
+        };
         let value = self.value(operand, out)?;
         let making = Making {
             pointer,
@@ -208,6 +215,7 @@ impl<'ir> Lowering<'ir, '_> {
             owned,
             layout,
             value,
+            address,
         };
         self.made_trait_object(principal, proof, making, ty, span, out)
     }
@@ -229,6 +237,7 @@ impl<'ir> Lowering<'ir, '_> {
             owned,
             layout,
             value,
+            address,
         } = making;
         let owning = match (pointer, owned) {
             (Pointer::Boxed, Some(owned)) if self.module.has_glue(owned, span)? => Some(owned),
@@ -260,6 +269,7 @@ impl<'ir> Lowering<'ir, '_> {
             held,
             layout,
             glue,
+            address,
         };
         let object = self.made_object(principal, proof, &made, object, span, out)?;
         match pointer {

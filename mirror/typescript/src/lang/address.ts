@@ -16,6 +16,36 @@ export function address(object: object): bigint {
 }
 
 /**
+ * The address of `storage`, which stands for `size` bytes: no other object's address falls within
+ * them.
+ */
+export function reserved(storage: object, size: bigint): bigint {
+	const known = addresses.get(storage);
+	if (known !== undefined) return known;
+	const given = nextAddress;
+	const spanned = size > ADDRESS_STRIDE ? size : ADDRESS_STRIDE;
+	nextAddress += (spanned + ADDRESS_STRIDE - 1n) / ADDRESS_STRIDE * ADDRESS_STRIDE;
+	addresses.set(storage, given);
+	return given;
+}
+
+/**
+ * Where a place the program holds by value lies, as the address Rust gives it: `offset` bytes
+ * into storage the runtime reserves for the variable or allocation the place is a part of.
+ */
+export class PlaceAddress {
+	constructor(
+		readonly storage: object,
+		readonly offset: bigint,
+	) {}
+
+	/** The address Rust compares, orders and hashes a pointer to the place by. */
+	get address(): bigint {
+		return address(this.storage) + this.offset;
+	}
+}
+
+/**
  * A value with an address of its own outside the program's objects: one an island keeps, at the
  * island's address of it, with the metadata a pointer to it carries where only that knows its
  * size, which a sized value's has none of.

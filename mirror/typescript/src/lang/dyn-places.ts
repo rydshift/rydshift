@@ -12,6 +12,7 @@ export const PLACED: unique symbol = Symbol("rydshift.placed");
 interface Placed<Data> {
   data: Data;
   readonly layout?: SortLayout | undefined;
+  readonly place?: import("./address.ts").PlaceAddress | undefined;
   readonly vtable: unknown;
 }
 
@@ -80,6 +81,7 @@ export function viewed<Vtable, Data>(source: Placed<Data>, vtable: Vtable): Dyn<
       source.data = value;
     },
     layout: source.layout,
+    place: source.place,
     vtable,
   };
 }

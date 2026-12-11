@@ -68,7 +68,12 @@ impl SwiftCodegen<'_> {
                 let witness = match self.pointer_addressing(pointee) {
                     Some(Addressing::Object) => "Referenced",
                     Some(Addressing::Kept) => "KeptReferenced",
-                    Some(Addressing::Erased) | None => {
+                    Some(Addressing::Dynamic) => {
+                        self.context.addresses.borrow_mut().read(pointee);
+                        "DynamicReferenced"
+                    }
+                    // A shared reference to a value Swift holds by value is a copy of it.
+                    Some(Addressing::Erased | Addressing::Valued) | None => {
                         self.error(span, VALUE_ADDRESS);
                         return None;
                     }

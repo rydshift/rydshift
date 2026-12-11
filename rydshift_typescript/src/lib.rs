@@ -118,6 +118,7 @@ impl Codegen for TypeScript {
             items,
             function_values: host::functions::crate_function_values(&index, krate, items),
             kernels: KernelUse::new(self.islands),
+            addresses: RefCell::default(),
         };
         let mut files: Vec<OutputFile> = krate
             .modules
@@ -140,6 +141,10 @@ impl Codegen for TypeScript {
                 })
             })
             .collect();
+        context
+            .addresses
+            .borrow()
+            .check(diagnostics, expressions::place_addresses::UNPLACED);
         if has_island(krate) {
             files.push(island_loader(krate, &program));
         }
@@ -178,6 +183,9 @@ struct CrateContext<'ir> {
     /// module that declares it.
     function_values: Vec<SymbolId>,
     kernels: KernelUse,
+    /// The pointers made of places that cannot be named, and what those whose addresses are read
+    /// point at.
+    addresses: RefCell<rydshift_ir::places::Addresses>,
 }
 
 /// The parameter that carries a bound's record.
@@ -203,6 +211,9 @@ pub struct TsCodegen<'ir, 'a> {
     /// What `CrateContext::function_values` holds.
     function_values: &'ir [SymbolId],
     kernels: &'ir KernelUse,
+    addresses: &'ir RefCell<rydshift_ir::places::Addresses>,
+    /// The storage of the body being generated (`expressions/place_addresses.rs`).
+    place_addresses: RefCell<expressions::place_addresses::PlaceAddresses>,
     /// Whether anything in this module could not be generated.
     failed: Cell<bool>,
     js: Js<'a>,
@@ -382,6 +393,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             items: context.items,
             function_values: &context.function_values,
             kernels: &context.kernels,
+            addresses: &context.addresses,
+            place_addresses: RefCell::default(),
             failed: Cell::new(false),
             js: Js::new(allocator),
             runtime_values: RefCell::default(),

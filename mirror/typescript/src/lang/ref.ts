@@ -1,4 +1,5 @@
 import { hasElement } from "../vec/element.ts";
+import type { PlaceAddress } from "./address.ts";
 import { panic } from "./panic.ts";
 
 /** Marks runtime `Ref` places, so generic code can tell a `Ref` from an object passed directly. */
@@ -35,6 +36,16 @@ class IndexRef<T> extends RuntimeRef<T> {
 		return panic(`index out of bounds: the len is ${this.array.length} but the index is ${this.index}`);
 	}
 	set v(value: T) { this.array[this.index] = value; }
+}
+
+/** A reference to a place the program holds by value, which keeps where the place lies. */
+export class PlacedRef<T> extends RuntimeRef<T> {
+	constructor(
+		private readonly inner: Ref<T>,
+		readonly place: PlaceAddress,
+	) { super(); }
+	get v(): T { return this.inner.v; }
+	set v(value: T) { this.inner.v = value; }
 }
 
 class CellRef<T> extends RuntimeRef<T> {

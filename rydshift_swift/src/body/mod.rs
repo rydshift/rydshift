@@ -26,6 +26,7 @@ pub(crate) mod operators;
 pub(crate) mod owned;
 mod parts;
 pub(crate) mod patterns;
+pub(crate) mod place_addresses;
 pub(crate) mod pointers;
 mod reassigned;
 pub(crate) mod references;
@@ -156,16 +157,21 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The structs being crossed to a side of a generic call, innermost last: one met again
     /// inside itself crosses through a local function of its own.
     pub(crate) struct_crossings: Vec<StructCrossing>,
+    /// The storage of the body's variables pointers are made of places of, and the places its
+    /// reference locals refer to.
+    place_addresses: place_addresses::PlaceAddresses,
 }
 
 impl<'ir, 'module> Lowering<'ir, 'module> {
     pub(crate) fn new(module: &'module SwiftCodegen<'ir>, body: &'ir Body, item: SymbolId) -> Self {
         module.register_erased_proofs(body);
+        let mut names = names::Names::default();
+        let place_addresses = place_addresses::PlaceAddresses::of(body, &mut names);
         Lowering {
             module,
             body,
             item,
-            names: names::Names::default(),
+            names,
             locals: BTreeMap::new(),
             place_only: lending::clean_parameters(module, body),
             inout_places: BTreeSet::new(),
@@ -188,6 +194,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             machine_scope: None,
             passed_objects: BTreeSet::new(),
             struct_crossings: Vec::new(),
+            place_addresses,
         }
     }
 

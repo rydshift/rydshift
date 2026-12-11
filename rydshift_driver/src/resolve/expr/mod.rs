@@ -8,6 +8,7 @@ pub(in crate::resolve) mod pointers;
 pub(in crate::resolve) mod replaced;
 mod std_aggregate;
 mod tries;
+mod within;
 
 use rustc_hir::def::DefKind;
 use rustc_middle::mir::{BorrowKind, UnOp};
@@ -380,6 +381,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 ExpressionKind::Coerce {
                     kind: CoercionKind::ReferencePointer {
                         replaced: self.replaced(place),
+                        within: self.within(place),
                     },
                     operand: Box::new(self.raw_borrowed(place, mutability.is_mut(), span)),
                 }

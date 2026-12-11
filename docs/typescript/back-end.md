@@ -132,8 +132,17 @@ value an island keeps is its handle, a `Placed`, whose address is the island's, 
 the same value are the same pointer; a wide one is compared, ordered and hashed by the metadata it
 carries after the address, as Rust's wide pointers are. A pointer to a trait object has its data's
 address, and is compared and hashed by its vtable too.
-Reading the address of a pointer to a value held by value has no form and is refused at its span;
-an `AtomicPtr` holds the pointer as a pointer does, and its `fetch_*` reach memory and are set
+A pointer to a value held by value, and a trait object made of a reference to one, has the address
+of where its place lies, a `PlaceAddress` its `PlacedRef` or the object's `place` keeps: each
+variable of the body a pointer or an object is made of a place of has storage the runtime reserves
+at the size rustc gives it (`Ptr.storage`), declared where the function begins, and a part of one
+lies at the offset rustc lays it out at, which the driver gives with the coercion (`PlaceWithin`).
+A reference local the function binds once keeps the place it was made of, and a pointer read
+through keeps its own (`expressions/place_addresses.rs`, with what the places are in
+`rydshift_ir::places`). A pointer or an object made of a place none of those name is refused only
+where the crate reads the address of a pointer to what it points at, or to a type parameter. The
+address of a shared reference itself, which is a copy, and of a pointer to a slice or a string,
+which is a view, have no form and are refused at their span; an `AtomicPtr` holds the pointer as a pointer does, and its `fetch_*` reach memory and are set
 aside.
 
 A dereference the IR checks is `Ptr.referenced`, `Ptr.dereferenced` or, handed the pointee's

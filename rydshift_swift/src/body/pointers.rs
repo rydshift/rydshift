@@ -40,8 +40,12 @@ impl SwiftCodegen<'_> {
     /// How a pointer to `pointee` has an address; refused at `span` where it has none.
     pub(crate) fn addressed(&self, pointee: &Type, span: SpanId) -> Option<Addressing> {
         let addressing = self.pointer_addressing(pointee);
-        if addressing.is_none() {
-            self.error(span, VALUE_ADDRESS);
+        match addressing {
+            None => self.error(span, VALUE_ADDRESS),
+            Some(Addressing::Valued | Addressing::Dynamic) => {
+                self.context.addresses.borrow_mut().read(pointee);
+            }
+            Some(Addressing::Erased | Addressing::Object | Addressing::Kept) => {}
         }
         addressing
     }
@@ -76,9 +80,10 @@ impl SwiftCodegen<'_> {
     ) -> Option<SwiftExpression> {
         Some(match self.addressed(pointee, span)? {
             Addressing::Object => infix("===", left, right),
-            Addressing::Erased | Addressing::Kept => self
-                .kind_member(pointee, "same", span)?
-                .call(vec![left, right]),
+            Addressing::Erased | Addressing::Kept | Addressing::Valued | Addressing::Dynamic => {
+                self.kind_member(pointee, "same", span)?
+                    .call(vec![left, right])
+            }
         })
     }
 
@@ -122,7 +127,12 @@ impl SwiftCodegen<'_> {
                 Some(self.kind_member(source, "erased", span)?.call(vec![value]))
             }
             (Type::Unit, _) => match self.pointer_addressing(target) {
-                Some(Addressing::Object | Addressing::Kept) => Some(
+                Some(
+                    Addressing::Object
+                    | Addressing::Kept
+                    | Addressing::Valued
+                    | Addressing::Dynamic,
+                ) => Some(
                     self.kind_member(target, "unerased", span)?
                         .call(vec![value]),
                 ),
@@ -149,10 +159,10 @@ impl SwiftCodegen<'_> {
 }
 
 impl<'ir> Lowering<'ir, '_> {
-    /// The pointer `operand`, a reference, is made: the reference where a `&mut` or an object is
-    /// written as it is, and of a shared one to a value Swift holds by value, the `MutRef` of the
-    /// place it borrows, which reads what is written there later.
-    pub(crate) fn reference_pointer(
+    /// The pointer `operand`, a reference, is made, without where its place lies: the reference
+    /// where a `&mut` or an object is written as it is, and of a shared one to a value Swift holds
+    /// by value, the `MutRef` of the place it borrows, which reads what is written there later.
+    pub(crate) fn unplaced_pointer(
         &mut self,
         operand: &'ir Expression,
         replaced: Replaced,
@@ -362,14 +372,29 @@ impl<'ir> Lowering<'ir, '_> {
                 })
             }
             MemFunction::CounterIntoRaw => {
-                let shared = next("`into_raw`")?.member("value");
+                let counter = next("`into_raw`")?;
                 let pointee = pointee_of(Some(ty))?;
-                // The value an `Rc` holds is shared, which no write reaches.
-                Some(if mutable_reference_is_object(pointee) {
-                    shared
-                } else {
-                    raw("fixed").call(vec![shared])
-                })
+                if mutable_reference_is_object(pointee) {
+                    return Some(counter.member("value"));
+                }
+                // The value an `Rc` holds is shared, which no write reaches, and lies in the
+                // counter's allocation.
+                let held = self.fresh("counter");
+                out.push(Statement::Let {
+                    name: held.clone(),
+                    ty: None,
+                    value: Some(counter),
+                });
+                let lying = Runtime::PlaceAddress
+                    .value()
+                    .call(vec![SwiftExpression::name(&held)]);
+                Some(raw("fixed").call_with(vec![
+                    Argument::unlabelled(SwiftExpression::name(&held).member("value")),
+                    Argument {
+                        label: Some("at".to_owned()),
+                        value: lying,
+                    },
+                ]))
             }
             MemFunction::Swap
             | MemFunction::Replace

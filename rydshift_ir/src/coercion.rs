@@ -27,6 +27,15 @@ pub enum Replaced {
     Holder,
 }
 
+/// Where the place a raw pointer is made of lies, as rustc lays it out: `offset` bytes into the
+/// storage it is a part of through fields alone, a variable or what a reference or pointer points
+/// at, which is `size` bytes. Absent where a step indexes or a type is not known whole.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PlaceWithin {
+    pub offset: u64,
+    pub size: u64,
+}
+
 /// What a null pointer is refused as.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum NullMade {
@@ -47,6 +56,7 @@ pub enum CoercionKind {
     /// whether the place it borrows is given a new value whole while the pointer may live.
     ReferencePointer {
         replaced: Replaced,
+        within: Option<PlaceWithin>,
     },
     /// A raw pointer read as a reference, as `*pointer` and `&*pointer` read one, which Rust's
     /// checks of undefined behavior refuse null where `check` is.

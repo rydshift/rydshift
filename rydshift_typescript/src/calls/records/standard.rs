@@ -8,7 +8,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
-use super::super::super::expressions::pointers::pointed_at;
+use super::super::super::expressions::pointer_records::pointed_at;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::trait_records::TraitRecordMember;
 use super::super::super::runtime::types::RuntimeType;

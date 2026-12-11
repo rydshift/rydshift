@@ -50,6 +50,31 @@ public enum RawPointers {
             })
     }
 
+    /// A pointer made of a shared reference to `value`, which lies at `address`.
+    @inlinable public static func fixed<Element>(_ value: Element, at address: PlaceAddress?) -> MutRef<Element> {
+        fixed(value).placed(at: address)
+    }
+
+    /// Where the place `pointer` points at lies, if it is not null and was made where it does.
+    @inlinable public static func placeAddress<Element>(_ pointer: MutRef<Element>?) -> PlaceAddress? {
+        pointer?.placeAddress
+    }
+
+    /// Where the value of the trait object `pointer` points at lies, if it was made of a place.
+    @inlinable public static func placeAddress(ofObject pointer: Any?) -> PlaceAddress? {
+        (pointer as? any DynamicLayout)?.placeAddress
+    }
+
+    /// What stands for the vtable of the trait object `object`.
+    @inlinable public static func vtable(ofObject object: Any) -> Swift.UInt {
+        (object as? any DynamicLayout)?.rustVtable ?? 0
+    }
+
+    /// Where `address`'s part `offset` bytes into it lies.
+    @inlinable public static func at(_ address: PlaceAddress?, _ offset: Swift.UInt) -> PlaceAddress? {
+        address?.at(offset)
+    }
+
     /// The `&mut ()` a pointer erased of its type reads and writes: the unit, which no write
     /// changes.
     public static func unit() -> MutRef<()> {

@@ -3,6 +3,7 @@
 //! pointers have addresses, if they do.
 
 use rydshift_ir::adt::Representation;
+use rydshift_ir::call::TraitId;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Ty, Type};
 
@@ -21,6 +22,11 @@ pub(crate) enum Addressing {
     Object,
     /// Each the `MutRef` of a value an island keeps, at the island's address of it.
     Kept,
+    /// Each the `MutRef` of a value Swift holds by value, which keeps where the place it was
+    /// made of lies.
+    Valued,
+    /// Each a trait object of the crate's, which keeps where the value it was made of lies.
+    Dynamic,
 }
 
 impl SwiftCodegen<'_> {
@@ -59,12 +65,15 @@ impl SwiftCodegen<'_> {
         )
     }
 
-    /// How a pointer to `pointee` has an address, if it does: a value Swift holds by value has
-    /// none, nor does a trait object, whose existential has no identity.
+    /// How a pointer to `pointee` has an address, if it does: a slice, a string and a trait
+    /// object of the standard library's, each a view or a function of Swift's, have none.
     pub(crate) fn pointer_addressing(&self, pointee: &Type) -> Option<Addressing> {
         match pointee {
             Type::Unit => Some(Addressing::Erased),
-            Type::TraitObject(_) => None,
+            Type::TraitObject(object) => {
+                matches!(object.trait_id, TraitId::User(_)).then_some(Addressing::Dynamic)
+            }
+            Type::Slice(_) | Type::Str => None,
             Type::Adt(symbol, ..)
                 if self
                     .context
@@ -75,7 +84,7 @@ impl SwiftCodegen<'_> {
                 Some(Addressing::Kept)
             }
             _ if mutable_reference_is_object(pointee) => Some(Addressing::Object),
-            _ => None,
+            _ => Some(Addressing::Valued),
         }
     }
 
@@ -87,6 +96,10 @@ impl SwiftCodegen<'_> {
             Some(Addressing::Erased) => kinds.member("Erased", Vec::new()),
             Some(Addressing::Object) => kinds.member("Objects", vec![target()?]),
             Some(Addressing::Kept) => kinds.member("Kept", vec![self.swift_type(pointee, span)?]),
+            Some(Addressing::Valued) => {
+                kinds.member("Valued", vec![self.swift_type(pointee, span)?])
+            }
+            Some(Addressing::Dynamic) => kinds.member("Dynamic", vec![target()?]),
             None => kinds.member("Unaddressed", vec![target()?]),
         })
     }

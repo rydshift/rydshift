@@ -346,6 +346,7 @@ impl<'ir> Lowering<'ir, '_> {
             owned: Some(source),
             layout,
             value: SwiftExpression::TypeName(self.ty(&boxed, span)?).call(vec![value]),
+            address: None,
         };
         self.made_trait_object(
             Principal::Standard(Standard::Error),

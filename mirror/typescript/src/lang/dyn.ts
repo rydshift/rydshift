@@ -17,6 +17,8 @@ import type { PLACED } from "./dyn-places.ts";
  */
 export interface Dyn<Vtable, Data = unknown> {
 	readonly data: Data;
+	/** Where the value lies, where the object was made of a place the program holds by value. */
+	place?: import("./address.ts").PlaceAddress | undefined;
 	readonly layout?: import("../slice/sort/layout.ts").SortLayout | undefined;
 	readonly vtable: Vtable;
 }

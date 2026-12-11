@@ -8,6 +8,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::TraitObject;
 
 use super::super::layout::LAYOUT_FIELD;
+use super::placed::{PLACE_ADDRESS, PLACED};
 use super::support::mutable_box_reference;
 use super::{Conformer, GLUE, Holder, VALUE_FIELD, witness_value};
 use crate::SwiftCodegen;
@@ -33,7 +34,12 @@ impl SwiftCodegen<'_> {
             opened,
             &inherited,
             &supertrait.trait_ref,
-            &self.context.index.trait_item(shape.symbol)?.generics.projections,
+            &self
+                .context
+                .index
+                .trait_item(shape.symbol)?
+                .generics
+                .projections,
             &self.context.index.trait_item(symbol)?.generics.projections,
         ))
     }
@@ -77,7 +83,11 @@ impl SwiftCodegen<'_> {
         let inherited = self.object_shape_at(symbol, Some(place))?;
         // A conformer generic at more than the impl names what only its maker knows.
         if self
-            .reached_standards(&inherited, &super::witness::generics::owner_opened(&inherited), place)?
+            .reached_standards(
+                &inherited,
+                &super::witness::generics::owner_opened(&inherited),
+                place,
+            )?
             .iter()
             .any(|reached| reached.standard == Standard::PartialOrd)
         {
@@ -99,11 +109,14 @@ impl SwiftCodegen<'_> {
             .object_namespace_type(symbol, Some(place))?
             .member(holding, vec![witness]);
         function.body = Some(vec![Statement::Return(Some(
-            Expression::TypeName(made).call(vec![
-                held,
-                Expression::SelfValue.member(LAYOUT_FIELD),
-                Expression::SelfValue.member(GLUE),
-            ]),
+            Expression::TypeName(made)
+                .call(vec![
+                    held,
+                    Expression::SelfValue.member(LAYOUT_FIELD),
+                    Expression::SelfValue.member(GLUE),
+                ])
+                .member(PLACED)
+                .call_labelled("at", Expression::SelfValue.member(PLACE_ADDRESS)),
         ))]);
         Some(function)
     }

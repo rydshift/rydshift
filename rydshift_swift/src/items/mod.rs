@@ -260,7 +260,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let (mut signature, mut lowering) =
             self.member_signature(function, member, rust_name, place, body)?;
         let mut swift_params = Vec::new();
-        let mut statements = Vec::new();
+        let mut statements = lowering.place_storage();
         // Each parameter, and what its pattern binds, is owned by the body.
         let mut layers = Vec::new();
         for (position, param) in params.iter().enumerate() {

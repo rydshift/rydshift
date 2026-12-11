@@ -1,0 +1,90 @@
+/// Where a place Swift holds by value lies, as the address Rust gives it: `offset` bytes into
+/// storage the runtime reserves for the variable, or the allocation, the place is a part of.
+/// The storage is as large as what it stands for, so no other place's address falls in it.
+public struct PlaceAddress {
+    public let storage: AnyObject
+    public let offset: Swift.UInt
+
+    @inlinable public init(_ storage: AnyObject, offset: Swift.UInt = 0) {
+        self.storage = storage
+        self.offset = offset
+    }
+
+    /// The address Rust compares, orders and hashes a pointer to the place by.
+    @inlinable public var address: Swift.UInt {
+        RawPointers.objectAddress(storage) &+ offset
+    }
+
+    /// Where a part of the place lies, `offset` bytes into it.
+    @inlinable public func at(_ offset: Swift.UInt) -> PlaceAddress {
+        PlaceAddress(storage, offset: self.offset &+ offset)
+    }
+}
+
+extension RawPointers {
+    /// The storage of a variable of `size` bytes that a pointer is made of a place of.
+    public static func storage(_ size: Swift.Int) -> PlaceAddress {
+        PlaceAddress(ManagedBuffer<Void, Swift.UInt8>.create(minimumCapacity: size) { _ in () })
+    }
+
+    /// Pointers to a value Swift holds by value, each the `MutRef` of the place it was made of,
+    /// which keeps where that place lies.
+    public enum Valued<Element>: AddressedPointer {
+        public typealias Pointer = MutRef<Element>
+
+        public static func address(_ pointer: MutRef<Element>?) -> Swift.UInt {
+            guard let pointer else { return 0 }
+            guard let placed = pointer.placeAddress else { unaddressed() }
+            return placed.address
+        }
+
+        /// The pointer erased to `*const ()`, which keeps its address beside it.
+        public static func erased(_ pointer: MutRef<Element>?) -> AnyObject? {
+            guard let pointer else { return nil }
+            return Placement(pointer, address: address(pointer))
+        }
+
+        /// A pointer erased to `*const ()` cast back, the one it was made of.
+        public static func unerased(_ pointer: AnyObject?) -> MutRef<Element>? {
+            guard let pointer else { return nil }
+            guard let placement = pointer as? Placement, let placed = placement.pointer as? MutRef<Element>
+            else { mismatched() }
+            return placed
+        }
+    }
+
+    /// Pointers to a trait object of the crate's, each the object, which keeps where the value
+    /// it was made of lies, and its vtable, which Rust compares a wide pointer by after that.
+    public enum Dynamic<Object>: AddressedPointer {
+        public typealias Pointer = Object
+
+        public static func address(_ pointer: Object?) -> Swift.UInt {
+            guard let pointer else { return 0 }
+            guard let placed = placeAddress(ofObject: pointer) else { unaddressed() }
+            return placed.address
+        }
+
+        public static func extent(_ pointer: Object?) -> Swift.UInt? {
+            guard let pointer else { return 0 }
+            return (pointer as? any DynamicLayout)?.rustVtable ?? 0
+        }
+
+        /// The pointer erased to `*const ()`, which keeps its address beside it.
+        public static func erased(_ pointer: Object?) -> AnyObject? {
+            guard let pointer else { return nil }
+            return Placement(pointer, address: address(pointer))
+        }
+
+        /// A pointer erased to `*const ()` cast back, the one it was made of.
+        public static func unerased(_ pointer: AnyObject?) -> Object? {
+            guard let pointer else { return nil }
+            guard let placement = pointer as? Placement, let object = placement.pointer as? Object
+            else { mismatched() }
+            return object
+        }
+    }
+
+    static func unaddressed() -> Never {
+        fatalError("rydshift: the address of a pointer to a value Swift holds by value, made by a crate that reads no address of such a pointer")
+    }
+}

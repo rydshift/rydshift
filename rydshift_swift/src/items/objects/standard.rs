@@ -215,6 +215,7 @@ impl<'ir> Lowering<'ir, '_> {
             held,
             layout: made.layout.clone(),
             glue: made.glue.clone(),
+            address: made.address.clone(),
         };
         // The impl's witness may reach what crossing the value to the impl registered.
         let module = self.module;

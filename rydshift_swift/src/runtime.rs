@@ -232,6 +232,7 @@ pub(crate) enum Runtime {
     FnPointer,
     FnPointerEq,
     RawPointers,
+    PlaceAddress,
     FnAddresses,
     ErasedGlue,
     ErasedIterator,

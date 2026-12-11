@@ -324,6 +324,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     if self.keeps_template_arguments(*local, initializer.as_deref()) => {}
                 Pattern::Binding { local, .. } => {
                     self.let_binding(*local, initializer.as_deref());
+                    if let Some(initializer) = initializer {
+                        self.keep_referent(*local, initializer);
+                    }
                 }
                 Pattern::Wildcard
                 | Pattern::Never

@@ -126,6 +126,7 @@ impl Lowering<'_, '_> {
             layout,
             value: SwiftExpression::TypeName(self.ty(&boxed, span)?)
                 .call(vec![SwiftExpression::name(PAYLOAD)]),
+            address: None,
         };
         let mut body = Vec::new();
         let object = self.made_trait_object(

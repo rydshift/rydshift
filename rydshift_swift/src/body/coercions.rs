@@ -231,8 +231,8 @@ impl<'ir> Lowering<'ir, '_> {
             // Swift's function representation does not distinguish whether calling it requires
             // an unsafe block in Rust.
             CoercionKind::UnsafeFunctionPointer => self.value(operand, out),
-            CoercionKind::ReferencePointer { replaced } => {
-                self.reference_pointer(operand, *replaced, span, out)
+            CoercionKind::ReferencePointer { replaced, within } => {
+                self.reference_pointer(operand, (*replaced, *within), span, out)
             }
             CoercionKind::PointerReference { check } => {
                 self.pointer_reference(operand, check.as_ref(), ty, span, out)

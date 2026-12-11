@@ -9,11 +9,15 @@ public struct MutRef<Element> {
     /// what makes it take a value in place and gives back its old contents as an object of their
     /// own, which reading it cannot.
     @usableFromInline let exchange: ((Element) -> Element)?
+    /// Where the place lies, which a raw pointer made of the reference has as its address: given
+    /// where the place is one a pointer is made of.
+    public let placeAddress: PlaceAddress?
 
     @inlinable public init(get read: @escaping () -> Element, set write: @escaping (Element) -> Void) {
         self.read = read
         self.write = write
         self.exchange = nil
+        self.placeAddress = nil
     }
 
     /// A `&mut` of an object of the runtime's, which `exchange` makes take a value in place.
@@ -24,6 +28,22 @@ public struct MutRef<Element> {
         self.read = read
         self.write = write
         self.exchange = exchange
+        self.placeAddress = nil
+    }
+
+    @inlinable init(
+        read: @escaping () -> Element, write: @escaping (Element) -> Void,
+        exchange: ((Element) -> Element)?, placeAddress: PlaceAddress?
+    ) {
+        self.read = read
+        self.write = write
+        self.exchange = exchange
+        self.placeAddress = placeAddress
+    }
+
+    /// The reference to the same place, which lies at `address`.
+    @inlinable public func placed(at address: PlaceAddress?) -> MutRef<Element> {
+        MutRef(read: read, write: write, exchange: exchange, placeAddress: address)
     }
 
     /// The value in the place, which assigning to replaces.

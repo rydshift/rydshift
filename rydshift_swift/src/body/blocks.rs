@@ -224,7 +224,11 @@ impl<'ir> Lowering<'ir, '_> {
                 None,
             ) => self.destructure(pattern, initializer, None, scope, out),
             (Pattern::Binding { local, read }, _, None) => {
-                self.binding(*local, read, initializer, out)
+                let bound = self.binding(*local, read, initializer, out)?;
+                if let Some(initializer) = initializer {
+                    self.keep_referent(*local, initializer, out);
+                }
+                Some(bound)
             }
             // `()` binds nothing, as `_` does.
             (Pattern::Wildcard, Some(initializer), None) => {

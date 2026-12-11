@@ -133,6 +133,7 @@ impl<'ir> Lowering<'ir, '_> {
             held,
             layout: fielded.layout.clone(),
             glue,
+            address: None,
         };
         let value =
             self.made_object(fielded.principal, proof, &made, &fielded.object, span, out)?;

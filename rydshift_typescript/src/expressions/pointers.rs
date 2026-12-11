@@ -1,8 +1,8 @@
-//! Raw pointers, each the reference it was made of or null: their casts, the standard library's
-//! operations on them and their records, through the runtime's `Ptr`.
+//! Raw pointers, each the reference it was made of or null: their casts and the standard
+//! library's operations on them, through the runtime's `Ptr` (their records are `pointer_records.rs`).
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
-use rydshift_ir::coercion::{NullCheck, NullMade, Replaced};
+use rydshift_ir::coercion::{NullCheck, NullMade, PlaceWithin, Replaced};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::mem::MemFunction;
@@ -13,7 +13,6 @@ use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynField;
 use super::super::runtime::javascript::ReferenceField;
-use super::super::runtime::trait_records::TraitRecordMember;
 use super::super::types::is_bigint;
 use super::access::without_copy;
 
@@ -24,13 +23,13 @@ pub(crate) enum Addressed {
     Object,
 }
 
-const VALUE_ADDRESS: &str = "rydshift: this reads the address a raw pointer holds, and what it points at is a value TypeScript holds by value, which has no address";
+pub(super) const VALUE_ADDRESS: &str = "rydshift: this reads the address a raw pointer holds, and what it points at is a value TypeScript holds by value, which has no address";
 const REPLACED: &str = "rydshift: a raw pointer to a place this function gives a new value whole while the pointer may live, which TypeScript holds as the value the pointer was made of";
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Whether TypeScript holds a value of `pointee` by value, with no identity a pointer to it
     /// could keep: a borrow of one is a copy, or a `Ref` made for the borrow.
-    fn held_by_value(&self, pointee: &Type) -> bool {
+    pub(super) fn held_by_value(&self, pointee: &Type) -> bool {
         match pointee {
             Type::Unit | Type::TraitObject(_) => false,
             Type::Str | Type::Slice(_) | Type::Parameter(_) | Type::Projection { .. } => true,
@@ -54,11 +53,17 @@ impl<'a> TsCodegen<'_, 'a> {
     /// `*const ()` is a pointer erased of its type, made only of one to an object.
     pub(crate) fn addressed(&self, pointee: &Type, span: SpanId) -> Option<Addressed> {
         if matches!(pointee, Type::TraitObject(_)) {
+            self.address_read(pointee);
             return Some(Addressed::Object);
         }
-        if self.held_by_value(pointee) {
+        // A slice or a string is a view, which no storage of a variable stands for.
+        if matches!(pointee, Type::Str | Type::Slice(_)) {
             self.error(span, VALUE_ADDRESS);
             return None;
+        }
+        // A pointer to a value held by value has the address of where its place lies.
+        if self.held_by_value(pointee) {
+            self.address_read(pointee);
         }
         Some(Addressed::Thin)
     }
@@ -182,8 +187,8 @@ impl<'a> TsCodegen<'_, 'a> {
                         }
                         _ => "intoRaw",
                     };
-                    let pointer = js.call(self.runtime_member(RuntimeValue::Ptr, into), [shared]);
-                    // A value held by value an `Rc` holds no write reaches, which Rust forbids.
+                    // A value held by value an `Rc` holds no write reaches, which Rust forbids, and
+                    // it lies in the counter's allocation.
                     match output {
                         Type::RawPointer { pointee, .. }
                             if self.reference_is_boxed(pointee)
@@ -192,9 +197,23 @@ impl<'a> TsCodegen<'_, 'a> {
                                     Type::Parameter(_) | Type::Projection { .. }
                                 ) =>
                         {
-                            js.call(self.runtime_member(RuntimeValue::Ptr, "fixed"), [pointer])
+                            let counter = self.spill_inferred("counter", shared);
+                            let pointer = js.call(
+                                self.runtime_member(RuntimeValue::Ptr, into),
+                                [js.ident(&counter)],
+                            );
+                            let fixed =
+                                js.call(self.runtime_member(RuntimeValue::Ptr, "fixed"), [pointer]);
+                            let lying = js.call(
+                                self.runtime_member(RuntimeValue::Ptr, "counted"),
+                                [js.ident(&counter)],
+                            );
+                            js.call(
+                                self.runtime_member(RuntimeValue::Ptr, "placed"),
+                                [fixed, lying],
+                            )
                         }
-                        _ => pointer,
+                        _ => js.call(self.runtime_member(RuntimeValue::Ptr, into), [shared]),
                     }
                 }
                 None => self.rejected(span, "rydshift: `into_raw` without its pointer"),
@@ -310,6 +329,17 @@ impl<'a> TsCodegen<'_, 'a> {
     /// there later. A shared reference that borrows no place here is the value, which a write to
     /// its place would leave the pointer dangling over.
     pub(crate) fn reference_pointer(
+        &self,
+        operand: &Expression,
+        (replaced, within): (Replaced, Option<PlaceWithin>),
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let made = self.unplaced_pointer(operand, replaced, span);
+        self.placed_pointer(made, operand, within, span)
+    }
+
+    /// The pointer `operand`, a reference, is made, without where its place lies.
+    fn unplaced_pointer(
         &self,
         operand: &Expression,
         replaced: Replaced,
@@ -432,67 +462,5 @@ impl<'a> TsCodegen<'_, 'a> {
             return js.sequence([checked, js.undefined()]);
         }
         checked
-    }
-
-    /// The record of `member` for `pointer`, a raw pointer or, for `fmt::Pointer`, a reference,
-    /// typed as it: `None` where a pointer has no such impl, or once it is refused at `span`.
-    pub(crate) fn pointer_record(
-        &self,
-        member: TraitRecordMember,
-        pointer: &Type,
-        span: SpanId,
-    ) -> Option<JsExpression<'a>> {
-        let record = |name: &str| {
-            self.js.call_typed(
-                self.runtime_member(RuntimeValue::Ptr, name),
-                vec![self.compile_type(pointer)],
-                [],
-            )
-        };
-        if matches!(member, TraitRecordMember::Clone | TraitRecordMember::Copy) {
-            return Some(record("PointerClone"));
-        }
-        let pointee = match pointer {
-            Type::RawPointer { pointee, .. } | Type::Reference { pointee, .. } => pointee,
-            _ => {
-                self.error(span, "rydshift: the record of a pointer of no pointer type");
-                return None;
-            }
-        };
-        // A pointer's `Debug` is its `fmt::Pointer`, the address.
-        let name = [
-            (TraitRecordMember::Debug, "Pointer"),
-            (TraitRecordMember::Pointer, "Pointer"),
-            (TraitRecordMember::PartialEq, "PartialEq"),
-            (TraitRecordMember::PartialOrd, "PartialOrd"),
-            (TraitRecordMember::Ord, "Ord"),
-            (TraitRecordMember::Hash, "Hash"),
-        ]
-        .into_iter()
-        .find_map(|(implemented, name)| (implemented == member).then_some(name))?;
-        let kind = match self.addressed(pointee, span)? {
-            Addressed::Thin => "Thin",
-            Addressed::Object => "Dyn",
-        };
-        Some(record(&format!("{kind}{name}")))
-    }
-}
-
-/// The pointer whose record `ty` names: a raw pointer, behind the references a call adds, and for
-/// `fmt::Pointer`, a reference.
-pub(crate) fn pointed_at(ty: &Type, member: TraitRecordMember) -> Option<&Type> {
-    let mut held = ty;
-    while let Type::Reference { pointee, .. } = held
-        && matches!(
-            pointee.as_ref(),
-            Type::Reference { .. } | Type::RawPointer { .. }
-        )
-    {
-        held = pointee;
-    }
-    match held {
-        Type::RawPointer { .. } => Some(held),
-        Type::Reference { .. } if member == TraitRecordMember::Pointer => Some(held),
-        _ => None,
     }
 }
