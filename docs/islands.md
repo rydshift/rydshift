@@ -435,8 +435,13 @@ unix's `:`. mio, tokio, dirs-sys, rustix and ring assume less of a WASI system t
 gives, so the island compiles their WASI code as Unix's (`island/patched.rs`): mio and tokio wake a
 thread waiting in `poll` through a pipe, tokio's runtime of many threads is not refused and its TCP
 stream has the descriptor `socket2` reads its options through, dirs-sys reads the account's
-directories, rustix has `nice`, and ring reads its randomness through getrandom, as it does on WASI
-for 32-bit memory. wasmtime has no layer of its own for WASI and asks its embedder for one, which
+directories, rustix has `nice`, ring reads its randomness through getrandom, as it does on WASI
+for 32-bit memory, and rustls-platform-verifier trusts the system's certificates, which
+rustls-native-certs reads where openssl-probe finds them on Linux. A dependency a manifest gives
+unix alone is given WASI too where the island needs it: rustls-platform-verifier's and
+rustls-native-certs's are, by copies of the two packages under the island's target directory with
+their manifests replaced (`island/copies.rs`), which cargo takes in place of crates.io's and
+resolves into a lockfile of the island's own, leaving the package's untouched. wasmtime has no layer of its own for WASI and asks its embedder for one, which
 the island writes into it (`island/wasmtime_platform.rs.txt`): its thread-local slots are the
 standard library's, and its virtual memory, which its pooling allocator, shared memories and stacks
 of stack switching need, is the allocator's, zeroed and never protected. It keeps the defaults it

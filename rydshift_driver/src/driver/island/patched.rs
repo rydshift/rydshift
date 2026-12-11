@@ -4,9 +4,10 @@
 //! networking, files and threads are those of the second version of WASI, whose sockets the island
 //! has, and its TCP stream has a descriptor; dirs-sys finds the home directory and the user's
 //! directories as on unix; wasmtime is given the platform it asks an embedder for; rustix has
-//! `nice`; and ring reads its randomness through getrandom. Each text replaced is held to be in its
-//! file as often as it says, so a version written otherwise is refused rather than compiled as it
-//! is.
+//! `nice`; ring reads its randomness through getrandom; and rustls-platform-verifier trusts the
+//! system's certificates, which rustls-native-certs reads where openssl-probe finds them on Linux
+//! (their manifests are `copies.rs`'s). Each text replaced is held to be in its file as often as it
+//! says, so a version written otherwise is refused rather than compiled as it is.
 
 use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
@@ -19,14 +20,18 @@ use super::session::value_of;
 /// A text of a file under a crate's root directory, how often the file holds it, and what it
 /// becomes.
 #[derive(Hash)]
-struct Replacement {
+pub(super) struct Replacement {
+    pub file: &'static [&'static str],
+    pub from: &'static str,
+    pub to: &'static str,
+    pub times: usize,
+}
+
+pub(super) const fn once(
     file: &'static [&'static str],
     from: &'static str,
     to: &'static str,
-    times: usize,
-}
-
-const fn once(file: &'static [&'static str], from: &'static str, to: &'static str) -> Replacement {
+) -> Replacement {
     Replacement {
         file,
         from,
@@ -198,14 +203,77 @@ const RING: [Replacement; 1] = [once(
     "    target_os = \"wasi\",\n    all(\n        target_arch = \"wasm32\",\n        any(\n            target_os = \"wasi\",",
 )];
 
+/// rustls-platform-verifier's verifier of unix, which trusts the system's certificates.
+const VERIFIER: [Replacement; 2] = [
+    Replacement {
+        file: &["verification", "mod.rs"],
+        from: "    any(unix, target_arch = \"wasm32\"),\n",
+        to: "    any(unix, target_os = \"wasi\", target_arch = \"wasm32\"),\n",
+        times: 2,
+    },
+    once(
+        &["verification", "others.rs"],
+        "        #[cfg(all(\n            unix,\n            not(target_os = \"android\"),",
+        "        #[cfg(all(\n            any(unix, target_os = \"wasi\"),\n            not(target_os = \"android\"),",
+    ),
+];
+
+/// rustls-native-certs's certificates of unix, and the files it has read, known by their device
+/// and inode.
+const NATIVE_CERTS: [Replacement; 4] = [
+    once(
+        &["lib.rs"],
+        "#[cfg(all(unix, not(target_os = \"macos\")))]\nmod unix;\n#[cfg(all(unix, not(target_os = \"macos\")))]\nuse unix as platform;",
+        "#[cfg(any(target_os = \"wasi\", all(unix, not(target_os = \"macos\"))))]\nmod unix;\n#[cfg(any(target_os = \"wasi\", all(unix, not(target_os = \"macos\"))))]\nuse unix as platform;",
+    ),
+    once(
+        &["lib.rs"],
+        "    #[cfg(unix)]\n    ids: std::collections::HashSet<(u64, u64)>,",
+        "    #[cfg(any(unix, target_os = \"wasi\"))]\n    ids: std::collections::HashSet<(u64, u64)>,",
+    ),
+    once(
+        &["lib.rs"],
+        "        #[cfg(unix)]\n        {\n            use std::os::unix::fs::MetadataExt;",
+        "        #[cfg(any(unix, target_os = \"wasi\"))]\n        {\n            use std::os::unix::fs::MetadataExt;",
+    ),
+    once(
+        &["lib.rs"],
+        "        #[cfg(not(unix))]\n        {\n            let _ = metadata;",
+        "        #[cfg(not(any(unix, target_os = \"wasi\")))]\n        {\n            let _ = metadata;",
+    ),
+];
+
+/// openssl-probe's directories and files of certificates, Linux's.
+const OPENSSL_PROBE: [Replacement; 3] = [
+    once(
+        &["lib.rs"],
+        "#[cfg(target_os = \"linux\")]\nconst CERTIFICATE_DIRS",
+        "#[cfg(any(target_os = \"linux\", target_os = \"wasi\"))]\nconst CERTIFICATE_DIRS",
+    ),
+    once(
+        &["lib.rs"],
+        "#[cfg(target_os = \"linux\")]\nconst CERTIFICATE_FILE_NAMES",
+        "#[cfg(any(target_os = \"linux\", target_os = \"wasi\"))]\nconst CERTIFICATE_FILE_NAMES",
+    ),
+    Replacement {
+        file: &["lib.rs"],
+        from: "#[cfg(not(any(\n    target_os = \"linux\",\n",
+        to: "#[cfg(not(any(\n    target_os = \"linux\",\n    target_os = \"wasi\",\n",
+        times: 2,
+    },
+];
+
 /// Each crate an island patches, as cargo names it, with its replacements.
-const PATCHES: [(&str, &[Replacement]); 6] = [
+const PATCHES: [(&str, &[Replacement]); 9] = [
     ("mio", &MIO),
     ("tokio", &TOKIO),
     ("dirs_sys", &DIRS_SYS),
     ("wasmtime", &WASMTIME),
     ("rustix", &RUSTIX),
     ("ring", &RING),
+    ("rustls_platform_verifier", &VERIFIER),
+    ("rustls_native_certs", &NATIVE_CERTS),
+    ("openssl_probe", &OPENSSL_PROBE),
 ];
 
 /// The replacements of the crate cargo names `name`, which an island compiles for a widened WASI
@@ -273,10 +341,11 @@ pub(super) fn patched(args: &[String]) -> Result<Option<Patched>, String> {
     }))
 }
 
-/// `text`, the file `file` of a crate, with `edits` made in it: each text replaced is in it as
-/// often as the edit says.
+/// `text`, the file `file` of the package `package`, by its name and version, with `edits` made
+/// in it: each text replaced is in it as often as the edit says.
 pub(super) fn replaced(
     mut text: String,
+    package: &str,
     file: &Path,
     edits: &[(&'static str, &'static str, usize)],
 ) -> Result<String, String> {
@@ -284,9 +353,7 @@ pub(super) fn replaced(
         let found = text.matches(from).count();
         if found != *times {
             return Err(format!(
-                "rydshift: {} {}'s {} holds {found} of a text the island replaces, not {times}: the island knows another version of the crate",
-                std::env::var("CARGO_PKG_NAME").unwrap_or_default(),
-                std::env::var("CARGO_PKG_VERSION").unwrap_or_default(),
+                "rydshift: {package}'s {} holds {found} of a text the island replaces, not {times}: the island knows another version of the crate",
                 file.display()
             ));
         }
@@ -299,7 +366,10 @@ pub(super) fn replaced(
 mod tests {
     use std::path::Path;
 
-    use super::{DIRS_SYS, MIO, RING, RUSTIX, TOKIO, WASMTIME, replaced, replacements};
+    use super::{
+        DIRS_SYS, MIO, NATIVE_CERTS, OPENSSL_PROBE, RING, RUSTIX, TOKIO, VERIFIER, WASMTIME,
+        replaced, replacements,
+    };
 
     #[test]
     fn each_patched_crate_names_its_replacements() {
@@ -309,6 +379,15 @@ mod tests {
         assert_eq!(replacements("wasmtime").len(), WASMTIME.len());
         assert_eq!(replacements("rustix").len(), RUSTIX.len());
         assert_eq!(replacements("ring").len(), RING.len());
+        assert_eq!(
+            replacements("rustls_platform_verifier").len(),
+            VERIFIER.len()
+        );
+        assert_eq!(
+            replacements("rustls_native_certs").len(),
+            NATIVE_CERTS.len()
+        );
+        assert_eq!(replacements("openssl_probe").len(), OPENSSL_PROBE.len());
         assert!(replacements("serde").is_empty());
     }
 
@@ -316,11 +395,11 @@ mod tests {
     fn a_text_is_replaced_as_often_as_the_edit_says() {
         let file = Path::new("lib.rs");
         assert_eq!(
-            replaced("a b a".to_owned(), file, &[("a", "c", 2)]),
+            replaced("a b a".to_owned(), "mio 1.0.0", file, &[("a", "c", 2)]),
             Ok("c b c".to_owned())
         );
-        let refused = replaced("a b a".to_owned(), file, &[("a", "c", 1)]);
-        assert!(refused.is_err_and(|error| error.contains("holds 2 of a text")));
-        assert!(replaced("a b".to_owned(), file, &[("d", "c", 1)]).is_err());
+        let refused = replaced("a b a".to_owned(), "mio 1.0.0", file, &[("a", "c", 1)]);
+        assert!(refused.is_err_and(|error| error.contains("mio 1.0.0's lib.rs holds 2 of a text")));
+        assert!(replaced("a b".to_owned(), "mio 1.0.0", file, &[("d", "c", 1)]).is_err());
     }
 }

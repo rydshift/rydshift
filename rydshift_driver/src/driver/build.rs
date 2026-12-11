@@ -428,6 +428,7 @@ pub(super) fn build(
         features: &features,
         platforms: &platforms_written(&capabilities.hosts),
         package: &package,
+        manifest_path,
         target_dir: &analysis_dir,
         binaries: &binaries,
     };

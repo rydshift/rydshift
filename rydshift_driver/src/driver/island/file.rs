@@ -156,6 +156,7 @@ impl FileCrate {
             features: &[],
             platforms: &platforms,
             package: &self.crate_name,
+            manifest_path: Some(&cargo_toml),
             target_dir: &target_dir,
             binaries: &binaries,
         };

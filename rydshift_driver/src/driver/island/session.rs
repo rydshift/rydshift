@@ -124,7 +124,14 @@ impl FileLoader for Loader {
             None => text,
         };
         match self.replaced.get(&file) {
-            Some(edits) => patched::replaced(text, &file, edits).map_err(io::Error::other),
+            Some(edits) => {
+                let package = format!(
+                    "{} {}",
+                    std::env::var("CARGO_PKG_NAME").unwrap_or_default(),
+                    std::env::var("CARGO_PKG_VERSION").unwrap_or_default()
+                );
+                patched::replaced(text, &package, &file, edits).map_err(io::Error::other)
+            }
             None => Ok(text),
         }
     }

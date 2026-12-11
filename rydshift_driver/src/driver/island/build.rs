@@ -11,6 +11,7 @@ use rydshift_ir::island::manifest::{Manifest, held_target};
 
 use super::super::toolchain::Toolchain;
 use super::binary::BinaryArtifact;
+use super::copies::{copies, hash_copies};
 use super::panics::{PanicFlags, panic_flags};
 use super::patched::hash_patches;
 use super::target::compiled_target;
@@ -33,6 +34,8 @@ pub(in crate::driver) struct Cargo<'build> {
     /// The platforms the back end reaches, as the island's sessions are told of them.
     pub platforms: &'build str,
     pub package: &'build str,
+    /// The package's manifest, where the build names one.
+    pub manifest_path: Option<&'build Path>,
     pub target_dir: &'build Path,
     /// The package's binary targets, by the names cargo knows them by.
     pub binaries: &'build [String],
@@ -98,6 +101,8 @@ fn build_island(
         .join(file);
     let island_stamp = island_cache_stamp(manifest, &compiled.rust_flags(manifest.panics));
     prepare_island_target_dir(&kept, manifests, held, cargo.package, &path, &island_stamp)?;
+    // A package whose manifest leaves WASI without what unix has is compiled from a copy.
+    build.args(copies(cargo.toolchain, cargo.manifest_path, &kept)?);
     match (built, artifact.crate_type) {
         (Built::Library, Some(crate_type)) => {
             build
@@ -234,6 +239,7 @@ fn island_cache_stamp(manifest: &Manifest, rust_flags: &[String]) -> String {
     manifest.debug_assertions.hash(&mut hasher);
     rust_flags.hash(&mut hasher);
     hash_patches(&mut hasher);
+    hash_copies(&mut hasher);
     format!("{:016x}", hasher.finish())
 }
 
