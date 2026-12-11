@@ -460,4 +460,6 @@ grows, and it compiles WebAssembly to Pulley, its interpreter, which checks ever
 Each patch names the text it replaces and how many times, and a version of a crate that holds it
 another number of times is refused, saying so. The island's build is kept under a stamp that holds
 every patch, so a change to one compiles the island again, as cargo sees no file or flag of the
-crate change.
+crate change. Under the same stamp, a crate whose exports or hosted records changed since the last
+build is removed from the island's target directory, so cargo compiles it again with what is
+written into it (`island/cache.rs`).

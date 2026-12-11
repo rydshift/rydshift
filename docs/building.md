@@ -223,8 +223,10 @@ as it is, calls it (`classify::island_callers`). An item with a platform's attri
 declares it: a call of it is the platform's operation wherever it is, and an error where the
 back end does not reach the platform. Cargo
 keeps a dependency it compiled for as long as its source is the same, so the analysis under
-the target directory is cleared whenever the rydshift executable, the opt-in, `[island]` or
-the registry changes (`driver/freshness.rs`).
+the target directory is cleared whenever the sources the analysis is compiled from, the back
+end, the opt-in, `[island]` or the registry changes (`driver/freshness.rs`). The sources are
+hashed by the driver's build script without their comments, and without the island's build,
+which runs after the analysis and leaves it as it is.
 
 A dependency the registry has a translation of, for its version, its features and
 `CONVENTIONS` (the back end's naming and calling conventions, raised whenever they change),
