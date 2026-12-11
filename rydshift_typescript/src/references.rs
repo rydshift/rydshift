@@ -132,10 +132,31 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The name `id` is written by, or the symbol's place where the crate has no such item.
+    /// The path of the item `id`, from its crate's name, for a diagnostic.
     fn symbol_name(&self, id: SymbolId) -> String {
-        self.krate.symbols.get(id).map_or_else(
-            || format!("symbol {}", id.index),
-            |symbol| symbol.name.clone(),
-        )
+        let Some(symbol) = self.krate.symbols.get(id) else {
+            return format!("symbol {}", id.index);
+        };
+        let crate_name = if id.krate == self.krate.key {
+            Some(self.krate.name.as_str())
+        } else {
+            self.krate
+                .linked_crate(id.krate)
+                .map(|linked| linked.name.as_str())
+        };
+        let module = match self.krate.all_modules() {
+            Ok(mut modules) => modules.find(|module| module.id == symbol.module),
+            Err(error) => return format!("{} (its module cannot be read: {error})", symbol.name),
+        };
+        crate_name
+            .into_iter()
+            .chain(
+                module
+                    .into_iter()
+                    .flat_map(|module| module.path.iter().map(String::as_str)),
+            )
+            .chain(std::iter::once(symbol.name.as_str()))
+            .collect::<Vec<_>>()
+            .join("::")
     }
 }
