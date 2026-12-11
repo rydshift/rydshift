@@ -16,6 +16,7 @@ fixtures_islands_sealed_dependency = { path = "../../fixtures/islands_sealed_dep
 getrandom = "0.4"
 getrandom_three = { package = "getrandom", version = "0.3" }
 getrandom_two = { package = "getrandom", version = "0.2" }
+tokio = { version = "1.54", features = ["fs", "io-util", "net", "rt-multi-thread", "time"] }
 
 # A case is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
 [lints.rust]
