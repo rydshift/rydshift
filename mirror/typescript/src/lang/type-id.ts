@@ -37,9 +37,17 @@ export function setComposedIdentities(entries: readonly ComposedIdentityEntry[])
  * and of its atoms' identities, as no hash of parts is rustc's.
  */
 export function composedIdentity(template: string, atoms: readonly string[]): string {
-  const identity = composedTable.get(composedKey(template, atoms));
-  if (identity === undefined) throw new Error("rydshift: an instance of a composed type the program's build did not tabulate");
+  const identity = tabulatedIdentity(template, atoms);
+  if (identity === undefined) throw new Error(UNTABULATED_IDENTITY);
   return identity;
+}
+
+/** What reading the identity of an instance of a composed type the program's build did not tabulate fails with. */
+export const UNTABULATED_IDENTITY = "rydshift: an instance of a composed type the program's build did not tabulate";
+
+/** The program's table's identity of an instance of a composed type, where its build tabulated it. */
+export function tabulatedIdentity(template: string, atoms: readonly string[]): string | undefined {
+  return composedTable.get(composedKey(template, atoms));
 }
 
 export const PartialEqTypeId = { eq: (left: string, right: string) => left === right } satisfies PartialEq<string>;

@@ -50,7 +50,11 @@ values and auto traits of a trait object. A
 trait's method needs those built from its own type parameters that its default or a local
 impl's method sorts by of each call through the trait (`Layouts::requirements`,
 `resolve/layouts/requirements.rs`), as a generic function needs its callers to hand them, and
-the member that meets it reads them from what the call handed. A trait other crates may
+the member that meets it reads them from what the call handed. A call hands what every impl's
+method needs, and where an impl's bounds tie a need to its own `Self`, as `C: Consume<u64>`, a
+call that selects another impl names a type that does not exist: the call hands it as
+`ArgumentLayout::Unread`, the table holds no instance of it, and its lookup fails only where it
+is read, which only that impl's members do. A trait other crates may
 implement has every call of a method hand the identities of the method's own type parameters,
 whatever an impl of another crate's needs. A back end that composes layouts
 (`LayoutHanding::Composed`, both in the repository) is handed only those of atoms, the

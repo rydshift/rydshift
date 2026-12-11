@@ -72,7 +72,42 @@ export function setTabledCodecs(entries: readonly TabledCodecEntry[]): undefined
  * of the identities of the layouts of what it is built of.
  */
 export function tabledCodec(template: string, atoms: readonly SortLayout[]): MessageCodec<unknown> {
-	const codec = tabledCodecs.get(`${template}:${atoms.map(identityOf).join(",")}`);
-	if (codec === undefined) throw new Error("rydshift: an instance of a type whose codec the program's build did not tabulate");
-	return codec;
+	// A call hands the codecs of every impl's requirements, read only by the impl it selects, and
+	// the build tabulates each instance that exists: where none does, a read fails.
+	return tabledCodecs.get(`${template}:${atoms.map(identityOf).join(",")}`) ?? UNTABULATED_CODEC;
 }
+
+/** A codec every read of which fails with `message`. */
+function unreadableCodec(message: string): MessageCodec<unknown> {
+	const fail = (): never => {
+		throw new Error(message);
+	};
+	return {
+		get wire(): never {
+			return fail();
+		},
+		get hash(): never {
+			return fail();
+		},
+		get eq(): never {
+			return fail();
+		},
+		get ord(): never {
+			return fail();
+		},
+		get partialOrd(): never {
+			return fail();
+		},
+		get build(): never {
+			return fail();
+		},
+	};
+}
+
+const UNTABULATED_CODEC = unreadableCodec("rydshift: an instance of a type whose codec the program's build did not tabulate");
+
+/**
+ * What a call hands for the codec of a requirement of an impl it does not select, a type that does not exist where it is
+ * handed: only that impl's members read it, so nothing does.
+ */
+export const UNREAD_CODEC = unreadableCodec("rydshift: the codec of a type a call hands only for an impl it does not select was read");

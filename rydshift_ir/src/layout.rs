@@ -65,6 +65,10 @@ pub enum ArgumentLayout {
     /// A layout nothing can hand on: only a hash map reads one there, to grow, and it grows as
     /// for entries of four bytes or more.
     Unknown,
+    /// The layout of a type that does not exist at the site: what a call of a trait's method
+    /// hands for a requirement of an impl it does not select, whose bounds that call does not
+    /// meet. Only that impl's members read it, so nothing does.
+    Unread,
 }
 
 /// A layout composed of what the item knows and is handed, and where generic code may read the
@@ -142,7 +146,7 @@ pub struct Layouts {
     pub codecs: BTreeMap<SymbolId, Vec<super::types::Type>>,
     /// What each call of a function that is handed codecs hands it, by the call's site.
     #[serde(with = "pairs")]
-    pub codec_sites: BTreeMap<usize, Vec<CodecArgument>>,
+    pub codec_sites: BTreeMap<usize, Vec<HandedCodec>>,
     /// The types each method of an impl looks the codec of up in the program's table, by the
     /// identity they compose: each built of the impl's parameters and the method's own, which
     /// neither the impl's record nor a call of the trait's method hands whole.
@@ -160,6 +164,15 @@ pub struct CodecArgument {
     pub proofs: Vec<super::call::Proof>,
 }
 
+/// What a call hands for one of its callee's codecs.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub enum HandedCodec {
+    Of(CodecArgument),
+    /// The codec of a type that does not exist at the call, as `ArgumentLayout::Unread`: a
+    /// requirement of an impl the call does not select, which nothing reads.
+    Unread,
+}
+
 impl Layouts {
     /// The types `symbol` is handed the codecs of.
     pub fn codecs(&self, symbol: SymbolId) -> &[super::types::Type] {
@@ -172,7 +185,7 @@ impl Layouts {
     }
 
     /// What the call of the site `index` hands for its callee's codecs.
-    pub fn codec_site(&self, index: usize) -> &[CodecArgument] {
+    pub fn codec_site(&self, index: usize) -> &[HandedCodec] {
         self.codec_sites.get(&index).map_or(&[], Vec::as_slice)
     }
 

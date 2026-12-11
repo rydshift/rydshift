@@ -14,6 +14,7 @@ pub(crate) enum LayoutName {
     ComposedIdentities,
     TabledLayouts,
     TabledLayout,
+    UnreadLayout,
 }
 
 impl LayoutName {
@@ -29,6 +30,7 @@ impl LayoutName {
             Self::ComposedIdentities => "ComposedIdentities",
             Self::TabledLayouts => "TabledLayouts",
             Self::TabledLayout => "TabledLayout",
+            Self::UnreadLayout => "UnreadLayout",
         }
     }
 }

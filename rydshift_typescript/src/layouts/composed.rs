@@ -28,6 +28,7 @@ enum Composer {
     IdentityOf,
     Tabled,
     SetTabled,
+    Unread,
 }
 
 impl Composer {
@@ -42,6 +43,7 @@ impl Composer {
             Self::IdentityOf => "identityOf",
             Self::Tabled => "tabled",
             Self::SetTabled => "setTabled",
+            Self::Unread => "unread",
         }
     }
 }
@@ -144,6 +146,12 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Layouts, composer.as_str()),
             arguments,
         )
+    }
+
+    /// `Layouts.unread`: what is handed for a type that does not exist at the site, whose
+    /// fields nothing reads.
+    pub(super) fn unread_layout(&self) -> JsExpression<'a> {
+        self.runtime_member(RuntimeValue::Layouts, Composer::Unread.as_str())
     }
 
     /// The identity of the type of `layout`, a layout generic code is handed whole.

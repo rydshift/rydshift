@@ -175,7 +175,10 @@ It composes the layout of a type it builds of those of its parts, as rustc lays 
 Where generic code reads the identity of a type it builds, `Layouts.identified` looks it up in the
 program's table, which the crate's std-locations module sets (`TypeId.setComposed`), by rustc's hash
 of the type as its item writes it and its atoms' identities; a composed layout no generic code reads
-the identity of holds none. A size or offset through `2^53` is a number; a larger one is a bigint,
+the identity of holds none. A call evaluates every layout it hands, those of requirements of impls
+it does not select among them, so `Layouts.identified`, `Layouts.tabled` and `Island.tabledCodec`
+give an instance the build did not tabulate as one each read of which fails, and the same type at a
+call that names it in full is `Layouts.unread` or `Island.unreadCodec`. A size or offset through `2^53` is a number; a larger one is a bigint,
 and composition converts both to bigint for exact arithmetic. Runtime operations that read only
 memory layout accept any structural extension of `RustLayout`, so the full `SortLayout` literals
 emitted at direct sites retain their comparison metadata.

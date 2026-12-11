@@ -756,6 +756,8 @@ func testStdLocationsTable() -> StdLocations {
             fnCall: testPanicLocation,
             fnMutCallMut: testPanicLocation,
             fnOnceCallOnce: testPanicLocation,
+            pinMapUnchecked: testPanicLocation,
+            pinMapUncheckedMut: testPanicLocation,
             iteratorMaxByKeyCompare: testPanicLocation,
             iteratorMinByKeyCompare: testPanicLocation,
             integerFromStrRadixI8: testPanicLocation,

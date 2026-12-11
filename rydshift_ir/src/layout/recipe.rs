@@ -122,3 +122,107 @@ pub enum NamePiece {
     Text(String),
     Part(LayoutRecipe),
 }
+
+impl LayoutRecipe {
+    /// Whether a part of it is a type that does not exist where it is composed
+    /// (`ArgumentLayout::Unread`), which makes the type it composes one too.
+    pub fn holds_unread(&self) -> bool {
+        let flagged = |flag: &LayoutFlag| match flag {
+            LayoutFlag::Always | LayoutFlag::Never => false,
+            LayoutFlag::WhereEach(parts) => parts.iter().any(Self::holds_unread),
+        };
+        let named = |name: &[NamePiece]| {
+            name.iter().any(|piece| match piece {
+                NamePiece::Text(_) => false,
+                NamePiece::Part(part) => part.holds_unread(),
+            })
+        };
+        match self {
+            Self::Part(part) => *part == ArgumentLayout::Unread,
+            Self::Laid {
+                copy,
+                freeze,
+                drop_free,
+                name,
+                ..
+            } => flagged(copy) || flagged(freeze) || flagged(drop_free) || named(name),
+            Self::Tuple(parts) => parts.iter().any(Self::holds_unread),
+            Self::Array { element, .. } => element.holds_unread(),
+            Self::Aggregate(aggregate) => {
+                aggregate.variants.iter().flatten().any(Self::holds_unread)
+                    || flagged(&aggregate.copy)
+                    || flagged(&aggregate.freeze)
+                    || flagged(&aggregate.drop_free)
+                    || named(&aggregate.name)
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{LayoutFlag, LayoutRecipe, MemoryLayout, NamePiece};
+    use crate::layout::ArgumentLayout;
+
+    fn laid(name: Vec<NamePiece>) -> LayoutRecipe {
+        LayoutRecipe::Laid {
+            memory: MemoryLayout {
+                size: 24,
+                align: 8,
+                niche: None,
+                uninhabited: false,
+            },
+            copy: LayoutFlag::Never,
+            freeze: LayoutFlag::Always,
+            drop_free: LayoutFlag::Never,
+            name,
+        }
+    }
+
+    #[test]
+    fn a_type_of_a_part_that_does_not_exist_does_not_exist() {
+        let unread = LayoutRecipe::Part(ArgumentLayout::Unread);
+        assert!(unread.holds_unread());
+        assert!(
+            LayoutRecipe::Tuple(vec![
+                LayoutRecipe::Part(ArgumentLayout::Need(0)),
+                unread.clone()
+            ])
+            .holds_unread()
+        );
+        assert!(
+            laid(vec![
+                NamePiece::Text("Vec<".into()),
+                NamePiece::Part(unread.clone())
+            ])
+            .holds_unread()
+        );
+        assert!(
+            LayoutRecipe::Array {
+                element: Box::new(unread),
+                count: 2
+            }
+            .holds_unread()
+        );
+    }
+
+    #[test]
+    fn a_type_of_parts_that_exist_exists() {
+        let handed = LayoutRecipe::Part(ArgumentLayout::Need(0));
+        assert!(!handed.holds_unread());
+        assert!(
+            !LayoutRecipe::Tuple(vec![
+                handed.clone(),
+                LayoutRecipe::Part(ArgumentLayout::Unknown)
+            ])
+            .holds_unread()
+        );
+        assert!(
+            !laid(vec![
+                NamePiece::Text("Vec<".into()),
+                NamePiece::Part(handed)
+            ])
+            .holds_unread()
+        );
+    }
+}

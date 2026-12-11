@@ -10,8 +10,10 @@
 
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{self, EarlyBinder, GenericArgsRef, Ty, TyKind, TypingEnv, Unnormalized};
-use rydshift_ir::layout::{CodecArgument, Layouts};
+use rustc_middle::ty::{
+    self, EarlyBinder, GenericArgsRef, Ty, TyKind, TypeVisitableExt, TypingEnv, Unnormalized,
+};
+use rydshift_ir::layout::{CodecArgument, HandedCodec, Layouts};
 use rydshift_ir::link::{NeedKind, PortableType};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SymbolId;
@@ -443,6 +445,19 @@ impl<'tcx> Resolver<'tcx> {
             let mut handed = Vec::new();
             for need in callee_needs {
                 let ty = self.codec_at(need, arguments, demand.owner);
+                // As a layout (`needs.rs`): a concrete type that does not normalize is a
+                // requirement of an impl the call does not select.
+                let exists = ty.has_param()
+                    || tcx
+                        .try_normalize_erasing_regions(
+                            messages.typing_env,
+                            Unnormalized::new_wip(ty),
+                        )
+                        .is_ok();
+                if !exists {
+                    handed.push(HandedCodec::Unread);
+                    continue;
+                }
                 let mut walk = Messages::new();
                 if let Some(uncopied) = messages.uncopied(ty, &mut walk, demand.span) {
                     self.error_in(demand.owner, demand.span, uncopied_message(uncopied, ty));
@@ -454,7 +469,7 @@ impl<'tcx> Resolver<'tcx> {
                         self.try_prove_in(demand.owner, *kept, ty, demand.span)
                     }));
                 let ty = self.resolving_demand(demand, || self.resolve_type(ty, demand.span));
-                handed.push(CodecArgument { ty, proofs });
+                handed.push(HandedCodec::Of(CodecArgument { ty, proofs }));
             }
             layouts.codec_sites.insert(index, handed);
         }

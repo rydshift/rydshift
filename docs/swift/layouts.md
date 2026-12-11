@@ -24,6 +24,9 @@ what an item is handed is only its atoms' layouts, finite whatever types reach i
 to `mem::discriminant` therefore always carries its type layout. The instantiated composed layout
 kind whose identity generic code reads looks it up in the program's table (`TypeId.composed`, which
 `StdLocations` holds), by rustc's hash of the type as its item writes it and its atoms' identities.
+Each member of such an enum reads the table only where it is read, so an instance the build did not
+tabulate, a requirement of an impl the call does not select, fails only if read, which nothing does;
+the same type at a call that names it in full is `UnreadLayout`, every member of which fails.
 One only a hash map's growth reads, which may be missing, is a type of the runtime's
 `TableItemsKind`, whose layout is optional (`TableItems.Of`, `TableItems.Missing`); one composed of
 such atoms binds each and is missing where any is.

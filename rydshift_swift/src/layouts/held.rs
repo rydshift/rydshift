@@ -8,7 +8,7 @@ use rydshift_ir::symbol::SpanId;
 use super::required::required_kind_parameter;
 use super::{LayoutScope, MAY_MISS, Wanted, layout_kind_parameter};
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{LayoutName, Runtime};
 use crate::swift::Type;
 
 /// A layout a site hands on, as the code it is in holds it.
@@ -22,6 +22,8 @@ pub(super) enum Held {
         wanted: Wanted,
     },
     Unknown,
+    /// The layout of a type that does not exist where it is handed, which nothing reads.
+    Unread,
     /// A type parameter of the code: `Layout<index>` of the function or the witness, or
     /// `Required<index>` of the member or the default that meets a trait's method, which each
     /// call of the method hands; of all of it or only of what a hash map's growth reads.
@@ -50,6 +52,7 @@ impl SwiftCodegen<'_> {
                     });
             }
             ArgumentLayout::Unknown => return Some(Held::Unknown),
+            ArgumentLayout::Unread => return Some(Held::Unread),
             ArgumentLayout::Requirement(position) => {
                 return match self
                     .required
@@ -134,6 +137,7 @@ impl SwiftCodegen<'_> {
     pub(super) fn held_layout_kind(&self, held: Held, span: SpanId) -> Option<Type> {
         match held {
             Held::Known(known) => Some(self.known_layout_kind(&known)),
+            Held::Unread => Some(Runtime::Layout(LayoutName::UnreadLayout).ty(Vec::new())),
             Held::Composed {
                 kind,
                 wanted: Wanted::Always,
@@ -171,7 +175,7 @@ impl SwiftCodegen<'_> {
         };
         match held {
             Held::Known(known) => items("Of", vec![self.known_layout_kind(&known)]),
-            Held::Unknown => items("Missing", Vec::new()),
+            Held::Unknown | Held::Unread => items("Missing", Vec::new()),
             Held::Composed {
                 kind,
                 wanted: Wanted::Always,
@@ -194,7 +198,7 @@ impl SwiftCodegen<'_> {
     /// Whether `held` must be there.
     pub(super) fn held_wanted(held: &Held) -> Wanted {
         match held {
-            Held::Known(_) => Wanted::Always,
+            Held::Known(_) | Held::Unread => Wanted::Always,
             Held::Unknown => Wanted::Possibly,
             Held::Composed { wanted, .. } | Held::Parameter { wanted, .. } => *wanted,
         }

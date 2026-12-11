@@ -5,7 +5,7 @@ import { enumeration as enumerationLayout } from "./enumeration.ts";
 import type { SortLayout } from "./layout.ts";
 import { arrayLayout, type LayoutRepr, REPR_RUST, type RustLayout, withoutNiche } from "./rust-layout.ts";
 import { univariant } from "./univariant.ts";
-import { composedIdentity } from "../../lang/type-id.ts";
+import { tabulatedIdentity, UNTABULATED_IDENTITY } from "../../lang/type-id.ts";
 
 /** A part's layout, which may be missing where only a collection's growth reads it. */
 type Part = SortLayout | undefined;
@@ -60,7 +60,16 @@ export function identityOf(layout: SortLayout): string {
  * item writes it, `template`, and of its atoms' identities.
  */
 export function identified(layout: SortLayout, template: string, atoms: readonly SortLayout[]): SortLayout {
-	return { ...layout, identity: composedIdentity(template, atoms.map(identityOf)) };
+	const identity = tabulatedIdentity(template, atoms.map(identityOf));
+	if (identity !== undefined) return { ...layout, identity };
+	// A call hands the layouts of every impl's requirements, read only by the impl it selects,
+	// and the build tabulates each instance that exists: where none does, a read fails.
+	return {
+		...layout,
+		get identity(): string {
+			return fail(UNTABULATED_IDENTITY);
+		},
+	};
 }
 
 /** An entry of the program's table of layouts: the template, its atoms' identities, and the instance's layout. */
@@ -80,10 +89,61 @@ export function setTabled(entries: readonly TabledLayoutEntry[]): undefined {
  * program's table's, of rustc's hash of the type as its item writes it, `template`, and of its atoms' identities.
  */
 export function tabled(template: string, atoms: readonly SortLayout[]): SortLayout {
-	const layout = tabledLayouts.get(tabledKey(template, atoms.map(identityOf)));
-	if (layout === undefined) throw new Error("rydshift: an instance of a type whose layout the program's build did not tabulate");
-	return layout;
+	// As `identified`: an instance the build did not tabulate fails where it is read.
+	return (
+		tabledLayouts.get(tabledKey(template, atoms.map(identityOf))) ??
+		unreadable("rydshift: an instance of a type whose layout the program's build did not tabulate")
+	);
 }
+
+function fail(message: string): never {
+	throw new Error(message);
+}
+
+/** A layout every read of which fails with `message`. */
+function unreadable(message: string): SortLayout {
+	return {
+		get size(): never {
+			return fail(message);
+		},
+		get align(): never {
+			return fail(message);
+		},
+		get niche(): never {
+			return fail(message);
+		},
+		get uninhabited(): never {
+			return fail(message);
+		},
+		get fieldOffsets(): never {
+			return fail(message);
+		},
+		get copy(): never {
+			return fail(message);
+		},
+		get freeze(): never {
+			return fail(message);
+		},
+		get dropFree(): never {
+			return fail(message);
+		},
+		get name(): never {
+			return fail(message);
+		},
+		get identity(): never {
+			return fail(message);
+		},
+		get discriminant(): never {
+			return fail(message);
+		},
+	};
+}
+
+/**
+ * What a call hands for a requirement of an impl it does not select, a type that does not exist where it is handed: only
+ * that impl's members read it, so nothing does.
+ */
+export const unread: SortLayout = unreadable("rydshift: the layout of a type a call hands only for an impl it does not select was read");
 
 /** A tuple of `parts`, whose last may be unsized, named as rustc names a tuple. */
 export function tuple(parts: readonly SortLayout[]): SortLayout;

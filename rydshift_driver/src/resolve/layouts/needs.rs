@@ -184,6 +184,10 @@ impl<'tcx> Resolver<'tcx> {
                 && self.atoms(owner, ty) != [ty]
             {
                 let recipe = self.recipe(owner, ty, needs, span)?;
+                // A type of a part that does not exist does not exist either.
+                if recipe.holds_unread() {
+                    return Some(ArgumentLayout::Unread);
+                }
                 let identity = match need.kind {
                     NeedKind::Whole => Some(self.composed_identity(owner, ty, needs, span)?),
                     NeedKind::Soft | NeedKind::Hard => None,
@@ -202,6 +206,15 @@ impl<'tcx> Resolver<'tcx> {
             rustc_middle::ty::TyKind::Coroutine(..) => TypingEnv::fully_monomorphized(),
             _ => TypingEnv::post_analysis(tcx, owner),
         };
+        // Every type the program's code holds normalizes where it is concrete. One that does not
+        // is a requirement of an impl the call does not select, which its bounds keep from
+        // meeting this call: only that impl's members read it.
+        let normalizes = tcx
+            .try_normalize_erasing_regions(typing_env, Unnormalized::new_wip(ty))
+            .is_ok();
+        if !normalizes {
+            return Some(ArgumentLayout::Unread);
+        }
         self.type_layout(owner, typing_env, ty, span)
             .map(ArgumentLayout::Known)
     }

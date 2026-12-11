@@ -69,7 +69,9 @@ impl<'a> TsCodegen<'_, 'a> {
         layouts.codec_site(site.index).is_empty()
             && layouts.site(site.index).is_some_and(|handed| {
                 handed.iter().all(|layout| match layout {
-                    ArgumentLayout::Known(_) | ArgumentLayout::Unknown => true,
+                    ArgumentLayout::Known(_) | ArgumentLayout::Unknown | ArgumentLayout::Unread => {
+                        true
+                    }
                     ArgumentLayout::Need(_)
                     | ArgumentLayout::Requirement(_)
                     | ArgumentLayout::Composed(_)

@@ -86,7 +86,8 @@ impl crate::SwiftCodegen<'_> {
                     ..integer(known.memory.align)
                 },
             ]),
-            ArgumentLayout::Unknown => growth.member("unknown"),
+            // Nothing reads the layout of a type that does not exist where it is handed.
+            ArgumentLayout::Unknown | ArgumentLayout::Unread => growth.member("unknown"),
             ArgumentLayout::Need(_)
             | ArgumentLayout::Requirement(_)
             | ArgumentLayout::Composed(_)

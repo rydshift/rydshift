@@ -108,6 +108,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ArgumentLayout::Need(index) => self.js.ident(&Positional::Layout.name(*index)),
             ArgumentLayout::Requirement(index) => self.js.ident(&Positional::Required.name(*index)),
             ArgumentLayout::Unknown => self.js.undefined(),
+            ArgumentLayout::Unread => self.unread_layout(),
             ArgumentLayout::Composed(composed) => self.identified_layout(composed, span)?,
             ArgumentLayout::Tabled(key) => self.tabled_layout(key, span)?,
         })

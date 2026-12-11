@@ -629,6 +629,7 @@ pub mod trait_self_bounds;
 pub mod type_id_traits;
 pub mod type_names;
 pub mod unpin_projected_fields;
+pub mod unread_requirements;
 pub mod unsafe_cells;
 pub mod usize_limits;
 pub mod where_clause_inference;

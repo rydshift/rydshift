@@ -354,25 +354,18 @@ impl<'tcx> Resolver<'tcx> {
             coded,
         } = tabulated;
         let tcx = self.tcx;
+        // Every type the instance's code holds normalizes. One that does not is a requirement of
+        // an impl a call of the instance does not select (`ArgumentLayout::Unread`), which no
+        // code of the instance reads, and which the table leaves out.
         let instance = |written: Ty<'tcx>| {
             let instantiated = EarlyBinder::bind(tcx, written)
                 .instantiate(tcx, arguments)
                 .skip_normalization();
-            let normalized = tcx
-                .try_normalize_erasing_regions(
-                    TypingEnv::fully_monomorphized(),
-                    Unnormalized::new_wip(instantiated),
-                )
-                .ok();
-            if normalized.is_none() {
-                self.error(
-                    tcx.def_span(owner),
-                    format!(
-                        "rydshift: `{instantiated}`, an instance of a type whose identity this item reads, does not normalize"
-                    ),
-                );
-            }
-            normalized
+            tcx.try_normalize_erasing_regions(
+                TypingEnv::fully_monomorphized(),
+                Unnormalized::new_wip(instantiated),
+            )
+            .ok()
         };
         let identity = |concrete: Ty<'tcx>| TypeIdentity(tcx.type_id_hash(concrete).as_u128());
         let Some(atoms) = atoms

@@ -4,7 +4,7 @@
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::Call;
-use rydshift_ir::layout::{CodecArgument, IdentityEntry, LayoutSite};
+use rydshift_ir::layout::{CodecArgument, HandedCodec, IdentityEntry, LayoutSite};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -147,7 +147,10 @@ impl<'a> TsCodegen<'_, 'a> {
         layouts
             .codec_site(site.index)
             .iter()
-            .map(|argument| self.codec_of(argument, span))
+            .map(|handed| match handed {
+                HandedCodec::Of(argument) => self.codec_of(argument, span),
+                HandedCodec::Unread => self.island_member(IslandMember::UnreadCodec),
+            })
             .collect()
     }
 

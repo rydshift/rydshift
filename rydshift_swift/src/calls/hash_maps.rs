@@ -399,7 +399,9 @@ impl<'ir> Lowering<'ir, '_> {
                 },
                 ty: SwiftType::named("Swift", &["Int"]),
             }),
-            Some(ArgumentLayout::Unknown) => Some(SwiftExpression::Literal(Literal::Nil)),
+            Some(ArgumentLayout::Unknown | ArgumentLayout::Unread) => {
+                Some(SwiftExpression::Literal(Literal::Nil))
+            }
             Some(
                 layout @ (ArgumentLayout::Need(_)
                 | ArgumentLayout::Requirement(_)
