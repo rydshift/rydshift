@@ -5,7 +5,6 @@
 
 import { environmentPairs } from "../env/env.ts";
 import { hostError, unsupported } from "../env/host.ts";
-import { HOST_OS } from "../fs/host.ts";
 import { IoError } from "../io/error.ts";
 import { defaultReadToEnd } from "../io/read/defaults.ts";
 import { SliceRead } from "../io/read/readers.ts";
@@ -13,10 +12,11 @@ import { newOsString, type OsBytes } from "../path/os-str.ts";
 import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import { capturedEnvironment, type Command } from "./command.ts";
-import { type ExitStatus, SIGNALS } from "./exit-status.ts";
+import { type ExitStatus, waitStatus } from "./exit-status.ts";
 import type { Output } from "./output.ts";
 import type { DenoCommandOptions, DenoOutput, DenoStdio } from "./deno.ts";
 import { pipedRun } from "./piped.ts";
+import { DEFAULT_PATH, searched } from "./search.ts";
 import type { Stdio } from "./stdio.ts";
 
 declare const Deno: { Command: new (program: string, options: DenoCommandOptions) => { outputSync(): DenoOutput } } | undefined;
@@ -42,16 +42,6 @@ interface Spawning {
 	spawnSync(file: string, args: readonly string[], options: SpawnOptions): SpawnResult;
 }
 
-interface Stats {
-	isFile(): boolean;
-}
-
-interface Files {
-	statSync(path: string): Stats;
-	accessSync(path: string, mode: number): void;
-	constants: { X_OK: number };
-}
-
 interface Errors {
 	constants: { errno: Readonly<Record<string, number>> };
 }
@@ -60,7 +50,6 @@ interface SpawningProcess {
 	env: Record<string, string | undefined>;
 	getBuiltinModule?: {
 		(name: "node:child_process"): Spawning;
-		(name: "node:fs"): Files;
 		(name: "node:os"): Errors;
 	};
 }
@@ -74,19 +63,9 @@ interface Ran {
 	readonly stderr: Uint8Array | null;
 }
 
-/** Names the host gives a signal beside the one Rust's table names it by. */
-const ALIASES: Readonly<Record<string, string>> = { SIGIOT: "SIGABRT", SIGPOLL: "SIGIO", SIGUNUSED: "SIGSYS" };
-
-/** The search path `execvp` and `posix_spawnp` take where `PATH` is not set: the C library's
- * `_CS_PATH` on Linux, `_PATH_DEFPATH` on Apple's systems. */
-const DEFAULT_PATH = HOST_OS === "darwin" ? "/usr/bin:/bin" : "/bin:/usr/bin";
-
+/** The host's numbers of what `execvp` ends with, which Linux and Apple's systems share. */
 const ENOENT = 2;
 const EACCES = 13;
-
-/** What `execvp` goes on past to the next entry of its search path where `execve` fails with it;
- * `EACCES` too, which it names as its failure where no entry runs. */
-const SEARCHED_PAST: ReadonlySet<string> = new Set(["ENOENT", "ENOTDIR", "ESTALE", "ENODEV", "ETIMEDOUT"]);
 
 const UTF8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 
@@ -124,15 +103,6 @@ function spawnError(error: unknown): IoError {
 		if (code !== undefined) return hostError({ errno: code });
 	}
 	return hostError(error);
-}
-
-/** The wait status of a child that exited with `code`, or that the signal named ended. */
-function waitStatus(code: number | null, signal: string | null): ExitStatus {
-	if (signal !== null) {
-		const name = ALIASES[signal] ?? signal;
-		return SIGNALS.find(([, named]) => named === name)?.[0] ?? 0;
-	}
-	return ((code ?? 0) & 0xff) << 8;
 }
 
 /** The environment the child is given: what `capture` makes of it where it changes, in the order
@@ -202,10 +172,10 @@ function denoStdio(stdio: Stdio): DenoStdio {
 function denoRun(running: NonNullable<typeof Deno>, given: Handed): Result<Ran, IoError> {
 	let program = given.program;
 	if (!program.includes("/")) {
-		const found = searched(program, given.search, given.cwd);
-		if (!found.ok) return found;
+		const located = found(program, given.search, given.cwd);
+		if (!located.ok) return located;
 		const owner = typeof process === "undefined" ? undefined : process.env.PATH;
-		if ((given.env.PATH ?? owner ?? DEFAULT_PATH) !== given.search) program = found.value;
+		if ((given.env.PATH ?? owner ?? DEFAULT_PATH) !== given.search) program = located.value;
 	}
 	const options: DenoCommandOptions = {
 		args: given.args,
@@ -242,36 +212,13 @@ function denoRun(running: NonNullable<typeof Deno>, given: Handed): Result<Ran, 
 	});
 }
 
-/** Where `execvp` finds `program` in `path`: the first file it may run, or the error it ends
- * with, `EACCES` where it met one it may not and `ENOENT` where it met none. A directory of the
- * path that is relative is taken from where the child starts. */
-function searched(program: string, path: string, cwd: string | undefined): Result<string, IoError> {
-	const files = typeof process === "undefined" ? undefined : process.getBuiltinModule?.("node:fs");
-	if (files === undefined) return err(unsupported());
-	let refused = false;
-	for (const directory of path.split(":")) {
-		const relative = `${directory === "" ? "." : directory}/${program}`;
-		const candidate = cwd === undefined || relative.startsWith("/") ? relative : `${cwd}/${relative}`;
-		let failure: unknown;
-		try {
-			const stats = files.statSync(candidate);
-			files.accessSync(candidate, files.constants.X_OK);
-			if (stats.isFile()) return ok(candidate);
-			// `execve` refuses what is not a regular file as it does a file it may not run.
-			refused = true;
-			continue;
-		} catch (error) {
-			failure = error;
-		}
-		const code = typeof failure === "object" && failure !== null && "code" in failure ? failure.code : undefined;
-		if (code === "EACCES") {
-			refused = true;
-			continue;
-		}
-		if (typeof code === "string" && SEARCHED_PAST.has(code)) continue;
-		return err(hostError(failure));
-	}
-	return err(hostError({ errno: refused ? EACCES : ENOENT }));
+/** Where `execvp` finds `program` in `path`, or the error it ends with. */
+function found(program: string, path: string, cwd: string | undefined): Result<string, IoError> {
+	const result = searched(program, path, cwd);
+	if (typeof result === "string") return ok(result);
+	if ("unsupported" in result) return err(unsupported());
+	if ("code" in result) return err(hostError({ errno: result.code === "EACCES" ? EACCES : ENOENT }));
+	return err(hostError(result.error));
 }
 
 /** The command run by Node's `spawnSync`, its program found first where it is named without a
@@ -288,9 +235,9 @@ function nodeRun(host: NonNullable<SpawningProcess["getBuiltinModule"]>, given: 
 	if (given.streams[0] === "pipe") options.input = new Uint8Array(0);
 	let file = given.program;
 	if (!file.includes("/")) {
-		const found = searched(file, given.search, given.cwd);
-		if (!found.ok) return found;
-		file = found.value;
+		const located = found(file, given.search, given.cwd);
+		if (!located.ok) return located;
+		file = located.value;
 		options.argv0 = given.program;
 	}
 	const result = host("node:child_process").spawnSync(file, given.args, options);

@@ -8,16 +8,17 @@ import { closeDatagram, connectDatagram, bindDatagram, datagramLocalAddress, dat
 import { AF_INET, AF_INET6, endpointOf } from "./addresses.ts";
 import {
 	allocate, changeMode, changePathMode, closeFile, fdstat, fileFilestat, link, makeDirectory, open, pathFilestat, pathSetTimes, prestat, readdir, readFile, readlink,
-	removeDirectory, rename, rootDirectory, seek, setSize, setTimes, symlink, sync, unlink, writeFile,
+	readUnseekable, removeDirectory, rename, rootDirectory, seek, setSize, setTimes, symlink, sync, unlink, writeFile, writeUnseekable,
 } from "./files.ts";
 import { workerThreads } from "./node.ts";
 import { getOption, setOption } from "./options.ts";
 import { closePipe, makePipe, readPipe, writePipe } from "./pipes.ts";
+import { signal, spawn, wait } from "./processes.ts";
 import { poll } from "./poll.ts";
 import { ANSWERED, asked, type Call, Channel, ERRNO, Errno, FAILED, FdFlags, LENGTH, STATE } from "./protocol.ts";
 import { resolve } from "./resolve.ts";
 import { accept, bind, closeStream, connect, listen, receive, send, shutdown, streamLocalAddress, streamPeerAddress } from "./streams.ts";
-import { DatagramEntry, type Entry, FIRST, StreamEntry, Table } from "./table.ts";
+import { DatagramEntry, type Entry, FIRST, StdioEntry, StreamEntry, Table } from "./table.ts";
 
 const SOCK_DGRAM = 5;
 const SOCK_STREAM = 6;
@@ -41,6 +42,8 @@ function closeEntry(entry: Entry): Answer {
 			return closeDatagram(entry);
 		case "pipe":
 			return closePipe(entry);
+		case "stdio":
+			return { errno: Errno.SUCCESS };
 	}
 }
 
@@ -94,11 +97,26 @@ async function handle(call: Call): Promise<Answer> {
 			return resolve(textOf(call.node), textOf(call.service), call.family, call.type, call.flags, call.capacity);
 		case "pipe":
 			return makePipe(table, call.flags);
+		case "duplicate": {
+			const entry = table.get(call.fd);
+			return entry === undefined ? refused(Errno.BADF) : { errno: Errno.SUCCESS, numbers: [BigInt(table.add(entry, call.lowest))] };
+		}
+		case "duplicate_stream":
+			return { errno: Errno.SUCCESS, numbers: [BigInt(table.add(new StdioEntry(call.stream, 0), call.lowest))] };
+		case "release":
+			table.released.add(call.fd);
+			return { errno: Errno.SUCCESS };
+		case "spawn":
+			return spawn(table, call.request, call.streams);
+		case "wait":
+			return wait(call.id, call.block);
+		case "signal":
+			return signal(call.id, call.signal, call.group);
 		case "renumber": {
 			const moved = table.get(call.from);
 			if (moved === undefined || !table.entries.has(call.to)) return refused(Errno.BADF);
 			if (call.from === call.to) return { errno: Errno.SUCCESS };
-			const replaced = table.get(call.to);
+			const replaced = table.remove(call.to);
 			if (replaced !== undefined) closeEntry(replaced);
 			table.entries.set(call.to, moved);
 			table.entries.delete(call.from);
@@ -110,13 +128,14 @@ async function handle(call: Call): Promise<Answer> {
 }
 
 /** A call on one descriptor, by what the descriptor is. */
-async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path_filestat" | "path_set_times" | "mkdir" | "chmod" | "rmdir" | "unlink" | "rename" | "link" | "symlink" | "readlink" | "poll" | "socket" | "resolve" | "pipe" | "renumber" }>): Promise<Answer> {
+async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path_filestat" | "path_set_times" | "mkdir" | "chmod" | "rmdir" | "unlink" | "rename" | "link" | "symlink" | "readlink" | "poll" | "socket" | "resolve" | "pipe" | "renumber" | "duplicate" | "duplicate_stream" | "release" | "spawn" | "wait" | "signal" }>): Promise<Answer> {
 	const entry = table.get(call.fd);
 	if (entry === undefined) return refused(Errno.BADF);
 	switch (call.op) {
-		case "close":
-			table.entries.delete(call.fd);
-			return closeEntry(entry);
+		case "close": {
+			const last = table.remove(call.fd);
+			return last === undefined ? { errno: Errno.SUCCESS } : closeEntry(last);
+		}
 		case "fdstat":
 			return fdstat(entry);
 		case "set_flags":
@@ -129,14 +148,16 @@ async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path
 		case "tell":
 			return seek(entry, 0n, 1);
 		case "read":
-			if (entry.kind === "file") return readFile(entry, call.capacity, call.at);
+			if (entry.kind === "file") return entry.seekable || call.at !== null ? readFile(entry, call.capacity, call.at) : readUnseekable(entry.fd, call.capacity);
+			if (entry.kind === "stdio" && call.at === null) return readUnseekable(entry.stream, call.capacity);
 			if (call.at !== null) return refused(entry.kind === "directory" ? Errno.ISDIR : Errno.SPIPE);
 			if (entry.kind === "stream") return receive(entry, call.capacity, 0);
 			if (entry.kind === "datagram") return receiveDatagram(entry, call.capacity, 0);
 			if (entry.kind === "pipe") return readPipe(entry, call.capacity);
 			return refused(Errno.ISDIR);
 		case "write":
-			if (entry.kind === "file") return writeFile(entry, call.data, call.at);
+			if (entry.kind === "file") return entry.seekable || call.at !== null ? writeFile(entry, call.data, call.at) : writeUnseekable(entry.fd, call.data);
+			if (entry.kind === "stdio" && call.at === null) return writeUnseekable(entry.stream, call.data);
 			if (call.at !== null) return refused(entry.kind === "directory" ? Errno.ISDIR : Errno.SPIPE);
 			if (entry.kind === "stream") return send(entry, call.data, 0);
 			if (entry.kind === "datagram") return sendDatagram(entry, call.data, undefined);

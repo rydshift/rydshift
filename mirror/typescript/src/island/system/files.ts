@@ -3,7 +3,8 @@
 // reads and writes at an offset it is handed and has no `lseek`.
 
 import { DIR_OPTIONS, entryName, type HostFileSystem, type HostStats, hostFs, hostPath } from "../../fs/host.ts";
-import { type Answer, gives, hosted, refused, SUCCESS } from "./answer.ts";
+import { type Answer, errnoOf, gives, hosted, refused, SUCCESS } from "./answer.ts";
+import { fileCallbacks } from "./node.ts";
 import { Errno, FdFlags, Filetype, FstFlags, OFlags, READ_RIGHT, SYMLINK_FOLLOW, WRITE_RIGHT } from "./protocol.ts";
 import { DirectoryEntry, type Entry, FileEntry, type Table } from "./table.ts";
 
@@ -115,6 +116,7 @@ function kindOf(entry: Entry): number {
 		case "datagram":
 			return Filetype.SOCKET_DGRAM;
 		case "pipe":
+		case "stdio":
 			return Filetype.UNKNOWN;
 	}
 }
@@ -131,7 +133,7 @@ export function fileFilestat(entry: Entry): Answer {
 	}
 	// A socket or a pipe has no file the host can be asked of: only its kind, and the permissions
 	// the system gives one.
-	return gives([0n, 0n, BigInt(kindOf(entry)), 1n, 0n, 0n, 0n, 0n, entry.kind === "pipe" ? 0o600n : 0o777n]);
+	return gives([0n, 0n, BigInt(kindOf(entry)), 1n, 0n, 0n, 0n, 0n, entry.kind === "pipe" ? 0o600n : entry.kind === "stdio" ? 0n : 0o777n]);
 }
 
 /** A size or an offset the host takes as a number, which holds every one a file can have. */
@@ -207,6 +209,34 @@ export function readFile(entry: FileEntry, capacity: number, at: bigint | null):
 		const read = fileSystem().readSync(entry.fd, data, 0, capacity, position);
 		if (at === null && entry.seekable) entry.offset += BigInt(read);
 		return gives([BigInt(read)], data.subarray(0, read));
+	});
+}
+
+/** Reads up to `capacity` bytes of what has no offset, such as a terminal or a FIFO, which may
+ * wait: in Node's pool, not in the worker. */
+export function readUnseekable(fd: number, capacity: number): Promise<Answer> {
+	return new Promise((resolve, reject) => {
+		const data = new Uint8Array(capacity);
+		fileCallbacks().read(fd, data, 0, capacity, null, (error, read) => {
+			try {
+				resolve(error === null ? gives([BigInt(read)], data.subarray(0, read)) : refused(errnoOf(error)));
+			} catch (failure) {
+				reject(failure);
+			}
+		});
+	});
+}
+
+/** Writes `data` to what has no offset, which may wait: in Node's pool, not in the worker. */
+export function writeUnseekable(fd: number, data: Uint8Array): Promise<Answer> {
+	return new Promise((resolve, reject) => {
+		fileCallbacks().write(fd, data, 0, data.length, null, (error, written) => {
+			try {
+				resolve(error === null ? gives([BigInt(written)]) : refused(errnoOf(error)));
+			} catch (failure) {
+				reject(failure);
+			}
+		});
 	});
 }
 

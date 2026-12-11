@@ -98,6 +98,21 @@ const DARWIN_SIGNALS: readonly (readonly [number, string])[] = [
 /** The signals of the system the program runs on, by number and by name. */
 export const SIGNALS: readonly (readonly [number, string])[] = DARWIN ? DARWIN_SIGNALS : LINUX_SIGNALS;
 
+/** Names the host gives a signal beside the one Rust's table names it by. */
+const ALIASES: Readonly<Record<string, string>> = { SIGIOT: "SIGABRT", SIGPOLL: "SIGIO", SIGUNUSED: "SIGSYS" };
+
+/** The wait status of a child that exited with `code`, or that the signal named ended. */
+export function waitStatus(code: number | null, signal: string | null): ExitStatus {
+	if (signal !== null) {
+		const name = ALIASES[signal] ?? signal;
+		return SIGNALS.find(([, named]) => named === name)?.[0] ?? 0;
+	}
+	return ((code ?? 0) & 0xff) << 8;
+}
+
+/** Whether the system the program runs on lays out a wait status as Apple's systems do. */
+export const APPLE_WAIT_STATUS = DARWIN;
+
 /** `signal_string`: the name after a signal's number, or nothing for one it does not know. */
 function signalString(signal: number): string {
 	const named = SIGNALS.find(([number]) => number === signal);

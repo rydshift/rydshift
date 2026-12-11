@@ -136,7 +136,19 @@ export class PipeEnd {
 	) {}
 }
 
-export type Entry = FileEntry | DirectoryEntry | StreamEntry | DatagramEntry | PipeEnd;
+/** A duplicate of one of the process's standard streams, which the worker reads or writes as it is. */
+export class StdioEntry extends Watched {
+	readonly kind = "stdio";
+
+	constructor(
+		readonly stream: number,
+		public flags: number,
+	) {
+		super();
+	}
+}
+
+export type Entry = FileEntry | DirectoryEntry | StreamEntry | DatagramEntry | PipeEnd | StdioEntry;
 
 /** What a pipe end is watched by: its pipe. */
 export function watchedOf(entry: Entry): Watched {
@@ -146,19 +158,34 @@ export function watchedOf(entry: Entry): Watched {
 /** The first descriptor past the standard streams, which the host of each thread holds. */
 export const FIRST = 3;
 
-/** The island's descriptors by number. Each new one is the lowest free, as POSIX numbers them. */
+/**
+ * The island's descriptors by number. Each new one is the lowest free from where it is asked
+ * for, as POSIX numbers them: a standard stream's number is free once the island closed it. A
+ * duplicate is the same entry under another number, closed once no number holds it.
+ */
 export class Table {
 	readonly entries = new Map<number, Entry>();
+	/** The standard streams' numbers the island closed, which another descriptor may take. */
+	readonly released = new Set<number>();
 
-	/** Places `entry` at the lowest free number, and gives it. */
-	add(entry: Entry): number {
-		let fd = FIRST;
-		while (this.entries.has(fd)) fd += 1;
+	/** Places `entry` at the lowest free number from `lowest`, and gives it. */
+	add(entry: Entry, lowest = 0): number {
+		let fd = lowest;
+		while (this.entries.has(fd) || (fd < FIRST && !this.released.has(fd))) fd += 1;
 		this.entries.set(fd, entry);
 		return fd;
 	}
 
 	get(fd: number): Entry | undefined {
 		return this.entries.get(fd);
+	}
+
+	/** Takes `fd` away, and gives its entry where no other number holds it, which is then to be closed. */
+	remove(fd: number): Entry | undefined {
+		const entry = this.entries.get(fd);
+		this.entries.delete(fd);
+		if (entry === undefined) return undefined;
+		for (const held of this.entries.values()) if (held === entry) return undefined;
+		return entry;
 	}
 }

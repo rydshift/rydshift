@@ -93,7 +93,66 @@ export interface NodeWorker {
 	on(event: "message", listener: (data: unknown) => void): void;
 }
 
+/** What a child reads its standard input from. */
+export interface NodeWritable {
+	write(data: Uint8Array): boolean;
+	end(): void;
+	destroy(): void;
+	on(event: "drain" | "close", listener: () => void): void;
+	on(event: "error", listener: (error: Error) => void): void;
+}
+
+/** What a child writes its standard output or error to. */
+export interface NodeReadable {
+	pause(): void;
+	resume(): void;
+	destroy(): void;
+	on(event: "data", listener: (data: Uint8Array) => void): void;
+	on(event: "end" | "close", listener: () => void): void;
+	on(event: "error", listener: (error: Error) => void): void;
+}
+
+export interface NodeChild {
+	readonly pid?: number;
+	readonly stdin: NodeWritable | null;
+	readonly stdout: NodeReadable | null;
+	readonly stderr: NodeReadable | null;
+	on(event: "exit", listener: (code: number | null, signal: string | null) => void): void;
+	on(event: "error", listener: (error: Error) => void): void;
+}
+
+/** A child's standard stream: inherited, ignored, piped, a descriptor, or a socket. */
+export type NodeStdio = "inherit" | "ignore" | "pipe" | number | NodeSocket;
+
+export interface SpawnOptions {
+	argv0: string;
+	cwd?: string;
+	env: Record<string, string>;
+	stdio: [NodeStdio, NodeStdio, NodeStdio];
+	uid?: number;
+	gid?: number;
+	detached: boolean;
+}
+
+export interface ChildProcessModule {
+	spawn(file: string, args: readonly string[], options: SpawnOptions): NodeChild;
+}
+
+/** The calls of Node's `fs` that do not wait, for what may never be ready to read or write. */
+export interface FileCallbacks {
+	read(fd: number, buffer: Uint8Array, offset: number, length: number, position: null, done: (error: Error | null, read: number) => void): void;
+	write(fd: number, buffer: Uint8Array, offset: number, length: number, position: null, done: (error: Error | null, written: number) => void): void;
+}
+
+/** The process the worker runs in, which signals a child. */
+export interface HostProcess {
+	kill(pid: number, signal: number): void;
+}
+
 interface Builtins {
+	kill?(pid: number, signal: number): void;
+	getBuiltinModule?(name: "node:child_process"): ChildProcessModule;
+	getBuiltinModule?(name: "node:fs"): FileCallbacks;
 	getBuiltinModule?(name: "node:net"): NetModule;
 	getBuiltinModule?(name: "node:dgram"): DgramModule;
 	getBuiltinModule?(name: "node:dns"): DnsModule;
@@ -119,6 +178,26 @@ export function dnsModule(): DnsModule {
 	const found = typeof process === "undefined" ? undefined : process.getBuiltinModule?.("node:dns");
 	if (found === undefined) throw new Error("the worker of an island's descriptors runs where there is no `node:dns`");
 	return found;
+}
+
+export function childProcessModule(): ChildProcessModule {
+	const found = typeof process === "undefined" ? undefined : process.getBuiltinModule?.("node:child_process");
+	if (found === undefined) throw new Error("the worker of an island's descriptors runs where there is no `node:child_process`");
+	return found;
+}
+
+export function fileCallbacks(): FileCallbacks {
+	const found = typeof process === "undefined" ? undefined : process.getBuiltinModule?.("node:fs");
+	if (found === undefined) throw new Error("the worker of an island's descriptors runs where there is no `node:fs`");
+	return found;
+}
+
+/** Sends `signal` to the process `pid`, or to the group `-pid`. */
+export function signalProcess(pid: number, signal: number): undefined {
+	const kill = typeof process === "undefined" ? undefined : process.kill;
+	if (kill === undefined) throw new Error("the worker of an island's descriptors runs where no process can be signalled");
+	kill.call(process, pid, signal);
+	return undefined;
 }
 
 /** Node's `worker_threads`, where the program runs in a process that gives it. */

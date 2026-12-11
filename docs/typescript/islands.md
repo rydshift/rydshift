@@ -98,8 +98,18 @@ until one is ready or the earliest clock is due. The island's C library reads an
 process's working directory, changes a file's mode, and finds the account's home, through
 `current_directory`, `change_directory`, `change_mode` and `home_directory` of the module
 `rydshift`. WASI's `filestat` has no permissions, so the host writes them in the four bytes after
-the file's kind, which its layout leaves unused, and the C library reads them into `st_mode`. Where there is no process, the
-island is given the root and every call on it fails as unsupported, as the program's own do.
+the file's kind, which its layout leaves unused, and the C library reads them into `st_mode`.
+`duplicate` of the module `rydshift` is `F_DUPFD`: a duplicate is the same entry under another
+number of the worker's table, and a duplicate of a standard stream is one the worker reads or
+writes as the process's own. Which standard streams are open is a bit each in what the threads
+share, and a closed one's number is the worker's to give the next descriptor. The worker starts
+the children of the module `rydshift_process` with Node's `child_process` and keeps each until the
+island has its wait status, made as the host's system makes one. A child is handed a file,
+directory, socket or standard stream as it is; a pipe of the island's, and a regular file that
+does not append, go through a pipe of the host's the worker pumps, so the pipe's ends stay counted
+and the file's offset stays the island's, which the host's descriptor does not share. Where there
+is no process, the island is given the root and every call on it fails as unsupported, as the
+program's own do.
 
 An island compiled for threads imports its memory: `Island.load` makes it shared and addressed by 64
 bits, as large as the import section asks (`memory.ts`), and refuses one addressed by 32, and every

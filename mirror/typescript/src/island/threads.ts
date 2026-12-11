@@ -12,6 +12,10 @@ import { abort, ProcessAbort } from "../io/io.ts";
 const NEXT = 0;
 /** Where in `control` the count of threads asked for and not yet ended is, or `CLOSED`. */
 export const LIVE = 1;
+/** Where in `control` the bits of the standard streams that are open are. */
+const STREAMS = 2;
+/** Each standard stream open, as an island starts. */
+export const OPEN_STREAMS = 0b111;
 /** That no spawner runs: where there is a process, one runs only while a thread does. */
 export const CLOSED = -1;
 /** The largest id `wasi-threads` lets a thread have. */
@@ -96,9 +100,15 @@ export function start(data: unknown): Start {
 
 /** The control of a new island's threads: no thread started, and no spawner running. */
 export function control(): Int32Array {
-	const words = new Int32Array(new SharedArrayBuffer(2 * Int32Array.BYTES_PER_ELEMENT));
+	const words = new Int32Array(new SharedArrayBuffer(3 * Int32Array.BYTES_PER_ELEMENT));
 	Atomics.store(words, LIVE, CLOSED);
+	Atomics.store(words, STREAMS, OPEN_STREAMS);
 	return words;
+}
+
+/** The bits of the standard streams that are open, which every thread of the island shares. */
+export function streamsOf(words: Int32Array): Int32Array {
+	return new Int32Array(words.buffer, STREAMS * Int32Array.BYTES_PER_ELEMENT, 1);
 }
 
 /** The id of a thread about to be started, or nothing when every id is taken. */

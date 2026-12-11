@@ -15,6 +15,7 @@ interface HostFs {
 }
 
 interface HostProcess {
+	readonly ppid?: number;
 	argv: string[];
 	env: Record<string, string | undefined>;
 	cwd(): string;

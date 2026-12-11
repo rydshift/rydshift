@@ -7,9 +7,11 @@ import { ERROR_MODULE, errorImports, HostErrors } from "./host-errors.ts";
 import { buffer, bytes, place } from "./memory.ts";
 import { HostProxies, proxyImports } from "./proxies.ts";
 import type { SystemClient } from "./system/client.ts";
-import { type Reach, systemImports } from "./system/imports.ts";
+import { ask, guarded, type Reach, systemImports } from "./system/imports.ts";
 import { pollOneoff } from "./system/poll-oneoff.ts";
+import { processImports } from "./system/process-imports.ts";
 import { directoryImports, socketImports } from "./system/socket-imports.ts";
+import { OPEN_STREAMS } from "./threads.ts";
 import { argumentStrings, environmentStrings, stringSizes, writeStrings } from "./wasi-strings.ts";
 
 /**
@@ -25,6 +27,7 @@ const MEMORY_MODULE = "env";
 const MEMORY = "memory";
 /** The module an island makes its sockets, resolves names and makes pipes through. */
 const SOCKET_MODULE = "rydshift_sockets";
+const PROCESS_MODULE = "rydshift_process";
 
 // The error numbers of WASI the host answers with.
 const SUCCESS = 0;
@@ -100,6 +103,8 @@ export interface Threaded {
 	spawn(argument: bigint): number;
 	/** Whether the thread is one the island spawned, which is not the program's own. */
 	spawned: boolean;
+	/** Which standard streams are open, a bit each, as every thread sees them. */
+	streams: Int32Array;
 }
 
 /**
@@ -151,7 +156,9 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 		}],
 		[STDERR, { decoder: strictDecoder(), write: writeStderr }],
 	]);
-	const open = new Set([STDIN, STDOUT, STDERR]);
+	// Which standard streams are open, one bit each, which every thread of the island shares.
+	const open = threaded?.streams ?? Int32Array.of(OPEN_STREAMS);
+	const isOpen = (descriptor: number): boolean => (Atomics.load(open, 0) & (1 << descriptor)) !== 0;
 	/** The memory up to `end`, which another thread may have grown. */
 	const view = (end: number): DataView => new DataView(buffer(memory(), end));
 
@@ -166,15 +173,16 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 		},
 	};
 	const descriptors = systemImports(reach);
-	/** Whether `descriptor` is one of the standard streams, which this host holds. */
-	const isStream = (descriptor: number): boolean => descriptor <= STDERR;
+	/** Whether `descriptor` is one of the standard streams, open, which this host holds. Once one
+	 * is closed, its number is the worker's, which another descriptor may take. */
+	const isStream = (descriptor: number): boolean => descriptor >= STDIN && descriptor <= STDERR && isOpen(descriptor);
 	const host = new Host({
 		[MODULE]: {
 			...descriptors,
 			fd_write(descriptor: number, vectorsAt: bigint, countGiven: bigint, writtenAt: bigint): number {
 				if (!isStream(descriptor)) return descriptors.fd_write(descriptor, vectorsAt, countGiven, writtenAt);
 				const stream = streams.get(descriptor);
-				if (stream === undefined || !open.has(descriptor)) return BAD_DESCRIPTOR;
+				if (stream === undefined) return BAD_DESCRIPTOR;
 				const vectors = place(vectorsAt);
 				const count = place(countGiven);
 				const written = place(writtenAt);
@@ -215,7 +223,6 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 			 */
 			fd_fdstat_get(descriptor: number, statAt: bigint): number {
 				if (!isStream(descriptor)) return descriptors.fd_fdstat_get(descriptor, statAt);
-				if (!open.has(descriptor)) return BAD_DESCRIPTOR;
 				const stat = place(statAt);
 				const memoryView = view(stat + FDSTAT_SIZE);
 				memoryView.setUint8(stat, UNKNOWN_FILE);
@@ -227,7 +234,6 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 			/** What a standard stream is as a file: of no kind WASI names, its size and times none. */
 			fd_filestat_get(descriptor: number, statAt: bigint): number {
 				if (!isStream(descriptor)) return descriptors.fd_filestat_get(descriptor, statAt);
-				if (!open.has(descriptor)) return BAD_DESCRIPTOR;
 				const stat = place(statAt);
 				new Uint8Array(buffer(memory(), stat + FILESTAT_SIZE), stat, FILESTAT_SIZE).fill(0);
 				view(stat + FILESTAT_SIZE).setUint8(stat + FILESTAT_FILETYPE, UNKNOWN_FILE);
@@ -241,7 +247,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 			 */
 			fd_read(descriptor: number, vectorsAt: bigint, countGiven: bigint, readAt: bigint): number {
 				if (!isStream(descriptor)) return descriptors.fd_read(descriptor, vectorsAt, countGiven, readAt);
-				if (descriptor !== STDIN || !open.has(descriptor)) return BAD_DESCRIPTOR;
+				if (descriptor !== STDIN) return BAD_DESCRIPTOR;
 				const vectors = place(vectorsAt);
 				const count = place(countGiven);
 				const readTo = place(readAt);
@@ -266,16 +272,19 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 			},
 			fd_close(descriptor: number): number {
 				if (!isStream(descriptor)) return descriptors.fd_close(descriptor);
-				return open.delete(descriptor) ? SUCCESS : BAD_DESCRIPTOR;
+				const bit = 1 << descriptor;
+				if ((Atomics.and(open, 0, ~bit) & bit) === 0) return BAD_DESCRIPTOR;
+				// The worker may give the number to the next descriptor made.
+				return reach.client() === undefined ? SUCCESS : guarded(reach, () => ask(reach, { op: "release", fd: descriptor }).errno);
 			},
 			/** Standard streams have no position to move. */
 			fd_seek(descriptor: number, offset: bigint, whence: number, at: bigint): number {
 				if (!isStream(descriptor)) return descriptors.fd_seek(descriptor, offset, whence, at);
-				return open.has(descriptor) ? INVALID_SEEK : BAD_DESCRIPTOR;
+				return INVALID_SEEK;
 			},
 			fd_tell(descriptor: number, at: bigint): number {
 				if (!isStream(descriptor)) return descriptors.fd_tell(descriptor, at);
-				return open.has(descriptor) ? INVALID_SEEK : BAD_DESCRIPTOR;
+				return INVALID_SEEK;
 			},
 			/** The island runs in the program's process: its arguments and environment are the program's. */
 			args_sizes_get(countAt: bigint, sizeAt: bigint): number {
@@ -357,8 +366,15 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 			}),
 			...proxyImports(proxies, memory, threaded?.spawned === true),
 			...directoryImports(reach),
+			/** `F_DUPFD`: `fd` again at the lowest free descriptor from `lowest`. */
+			duplicate: (fd: number, lowest: number, at: bigint): number => guarded(reach, () => {
+				const answered = ask(reach, isStream(fd) ? { op: "duplicate_stream", stream: fd, lowest } : { op: "duplicate", fd, lowest });
+				if (answered.errno === SUCCESS) view(place(at) + 4).setInt32(place(at), Number(answered.numbers[0] ?? 0n), true);
+				return answered.errno;
+			}),
 		},
 		[SOCKET_MODULE]: socketImports(reach),
+		[PROCESS_MODULE]: processImports(reach),
 		...(threaded === undefined
 			? {}
 			: {

@@ -7,7 +7,7 @@ import { CANNOT_BLOCK, canBlock } from "./blocking.ts";
 import { buffer, bytes, bytesOf, importedMemory, type MemoryLimits, place, wideSharedMemory } from "./memory.ts";
 import { persistentSpawner, Spawner, spawnFromProgram } from "./spawning.ts";
 import { startSystem, type System } from "./system/client.ts";
-import { control } from "./threads.ts";
+import { control, streamsOf } from "./threads.ts";
 import { type Host, refuseToWait, wasiHost } from "./wasi.ts";
 import { thrownBy } from "./proxies.ts";
 import { Reader, Writer, written } from "./wire.ts";
@@ -92,6 +92,8 @@ function initialized(exports: WebAssembly.Exports): undefined {
 
 /** The calls of WASI that only an island with files, directories, sockets or pipes makes. */
 const SYSTEM_CALLS = new Set(["fd_prestat_get", "path_open", "fd_readdir"]);
+/** The calls of the module `rydshift` that reach the worker: a descriptor duplicated. */
+const SYSTEM_HOST_CALLS = new Set(["duplicate"]);
 
 /**
  * The worker that holds the descriptors of the island `module`, where the island makes any and
@@ -99,7 +101,10 @@ const SYSTEM_CALLS = new Set(["fd_prestat_get", "path_open", "fd_readdir"]);
  */
 async function systemOf(module: WebAssembly.Module): Promise<System | undefined> {
 	const needed = WebAssembly.Module.imports(module).some((imported) =>
-		imported.module === "rydshift_sockets" || (imported.module === "wasi_snapshot_preview1" && SYSTEM_CALLS.has(imported.name))
+		imported.module === "rydshift_sockets"
+		|| (imported.module === "rydshift_process" && (imported.name === "spawn" || imported.name === "wait" || imported.name === "signal"))
+		|| (imported.module === "wasi_snapshot_preview1" && SYSTEM_CALLS.has(imported.name))
+		|| (imported.module === "rydshift" && SYSTEM_HOST_CALLS.has(imported.name))
 	);
 	return needed ? startSystem() : undefined;
 }
@@ -153,7 +158,7 @@ async function instantiateThreaded(module: WebAssembly.Module, limits: MemoryLim
 		refuseToWait(host);
 		return -NOT_SUPPORTED;
 	};
-	const host: Host = wasiHost(() => memory, { memory, spawn, spawned: false }, () => system?.client);
+	const host: Host = wasiHost(() => memory, { memory, spawn, spawned: false, streams: streamsOf(shared.control) }, () => system?.client);
 	const instance = await WebAssembly.instantiate(module, host.imports);
 	initialized(instance.exports);
 	return new Instance(instance.exports, memory, host, true);

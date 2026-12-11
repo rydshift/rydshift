@@ -7,7 +7,7 @@ import { Errno, FdFlags } from "./protocol.ts";
 import { Pipe, PipeEnd, type Table, until } from "./table.ts";
 
 /** The bytes a pipe holds, as Linux's does. */
-const CAPACITY = 65_536;
+export const CAPACITY = 65_536;
 /** `O_NONBLOCK` as `pipe2` is given it. */
 const O_NONBLOCK = 4;
 

@@ -5,7 +5,7 @@ import { writeStderr } from "../io/io.ts";
 import { flushStdout } from "../io/streams.ts";
 import { workerScope } from "./scope.ts";
 import { type SystemClient, threadClient } from "./system/client.ts";
-import { type Request, aborted, spawnFromThread, start } from "./threads.ts";
+import { type Request, aborted, spawnFromThread, start, streamsOf } from "./threads.ts";
 import { wasiHost } from "./wasi.ts";
 
 /** What `wasi-threads` has every module compiled for threads export, which runs a thread. */
@@ -33,6 +33,7 @@ scope.onmessage = (event) => {
 		memory: shared.memory,
 		spawn: (argument) => spawnFromThread(shared, port, argument),
 		spawned: true,
+		streams: streamsOf(shared.control),
 	}, system);
 	try {
 		const instance = new WebAssembly.Instance(shared.module, host.imports);

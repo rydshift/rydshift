@@ -12,6 +12,7 @@ export const Errno = {
 	AGAIN: 6,
 	ALREADY: 7,
 	BADF: 8,
+	CHILD: 12,
 	CONNABORTED: 13,
 	CONNREFUSED: 14,
 	CONNRESET: 15,
@@ -34,6 +35,7 @@ export const Errno = {
 	PROTONOSUPPORT: 66,
 	PROTOTYPE: 67,
 	SPIPE: 70,
+	SRCH: 71,
 	TIMEDOUT: 73,
 } as const;
 
@@ -172,7 +174,13 @@ export type Call =
 	| { op: "get_option"; fd: number; level: number; name: number }
 	| { op: "set_option"; fd: number; level: number; name: number; value: Uint8Array }
 	| { op: "resolve"; node: Uint8Array | null; service: Uint8Array | null; family: number; type: number; flags: number; capacity: number }
-	| { op: "pipe"; flags: number };
+	| { op: "pipe"; flags: number }
+	| { op: "duplicate"; fd: number; lowest: number }
+	| { op: "duplicate_stream"; stream: number; lowest: number }
+	| { op: "release"; fd: number }
+	| { op: "spawn"; request: Uint8Array; streams: number[] }
+	| { op: "wait"; id: number; block: boolean }
+	| { op: "signal"; id: number; signal: number; group: boolean };
 
 /** What a thread sends: its channel, and what it asks. */
 export interface Asked {
@@ -202,6 +210,7 @@ const OPS = new Set([
 	"write", "seek", "tell", "readdir", "prestat", "open", "path_filestat", "path_set_times", "mkdir", "rmdir",
 	"unlink", "rename", "link", "symlink", "readlink", "poll", "socket", "connect", "bind", "listen", "accept",
 	"local_address", "peer_address", "send", "receive", "shutdown", "get_option", "set_option", "resolve", "pipe",
+	"duplicate", "duplicate_stream", "release", "spawn", "wait", "signal",
 ]);
 
 /** A call by its operation: the worker is sent only what `SystemClient` builds from a `Call`. */

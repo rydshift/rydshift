@@ -30,6 +30,7 @@ function event(table: Table, subscription: Readiness): Event | undefined {
 	switch (entry.kind) {
 		case "file":
 		case "directory":
+		case "stdio":
 			return { index, errno: Errno.SUCCESS, flags: 0, bytes: 0n };
 		case "stream":
 			if (write) return streamWritable(entry) ? { index, errno: Errno.SUCCESS, flags: 0, bytes: 0n } : undefined;

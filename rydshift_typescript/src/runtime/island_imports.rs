@@ -1,6 +1,6 @@
-//! What the runtime gives an island: the system interface, its sockets and pipes, the program's
-//! errors and the host's errors of the operating system, the program's values it holds as
-//! proxies, and what a threaded one starts threads and shares memory by.
+//! What the runtime gives an island: the system interface, its sockets, pipes and children, the
+//! program's errors and the host's errors of the operating system, the program's values it holds
+//! as proxies, and what a threaded one starts threads and shares memory by.
 
 use crate::island::wasm::HostImport;
 
@@ -225,6 +225,46 @@ impl SocketFunction {
     }
 }
 
+/// The module an island's standard library starts, waits on and signals children through, and
+/// reads the process's ids and the layout of a wait status by (`process-imports.ts`).
+const PROCESS_MODULE: &str = "rydshift_process";
+
+/// A function of the module `rydshift_process`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ProcessFunction {
+    Spawn,
+    Wait,
+    Signal,
+    ProcessId,
+    ParentId,
+    WaitLayout,
+    SignalName,
+}
+
+impl ProcessFunction {
+    pub const ALL: [Self; 7] = [
+        Self::Spawn,
+        Self::Wait,
+        Self::Signal,
+        Self::ProcessId,
+        Self::ParentId,
+        Self::WaitLayout,
+        Self::SignalName,
+    ];
+
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Spawn => "spawn",
+            Self::Wait => "wait",
+            Self::Signal => "signal",
+            Self::ProcessId => "process_id",
+            Self::ParentId => "parent_id",
+            Self::WaitLayout => "wait_layout",
+            Self::SignalName => "signal_name",
+        }
+    }
+}
+
 /// The module an island reaches the program's errors, the host's errors of the operating system
 /// and the program's values it holds as proxies through.
 const ERROR_MODULE: &str = "rydshift";
@@ -233,8 +273,8 @@ const ERROR_MODULE: &str = "rydshift";
 /// through the first six, asks whether the program holds a payload of a type of its crate as its
 /// value through the seventh, its standard library numbers, kinds and words an error of the
 /// operating system as the host does through the next three (`host-errors.ts`), and its C
-/// library reads and changes the process's working directory, changes a file's mode and finds the
-/// account's home directory through the last four.
+/// library reads and changes the process's working directory, changes a file's mode, finds the
+/// account's home directory and duplicates a descriptor through the last five.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ErrorFunction {
     ErrorFormat,
@@ -251,10 +291,11 @@ pub enum ErrorFunction {
     ChangeDirectory,
     ChangeMode,
     HomeDirectory,
+    Duplicate,
 }
 
 impl ErrorFunction {
-    pub const ALL: [Self; 14] = [
+    pub const ALL: [Self; 15] = [
         Self::ErrorFormat,
         Self::ErrorText,
         Self::ErrorSource,
@@ -269,6 +310,7 @@ impl ErrorFunction {
         Self::ChangeDirectory,
         Self::ChangeMode,
         Self::HomeDirectory,
+        Self::Duplicate,
     ];
 
     pub const fn as_str(self) -> &'static str {
@@ -287,6 +329,7 @@ impl ErrorFunction {
             Self::ChangeDirectory => "change_directory",
             Self::ChangeMode => "change_mode",
             Self::HomeDirectory => "home_directory",
+            Self::Duplicate => "duplicate",
         }
     }
 }
@@ -372,6 +415,10 @@ pub fn host_imports() -> Vec<HostImport> {
         }))
         .chain(SocketFunction::ALL.iter().map(|function| HostImport {
             module: SOCKET_MODULE.to_owned(),
+            name: function.as_str().to_owned(),
+        }))
+        .chain(ProcessFunction::ALL.iter().map(|function| HostImport {
+            module: PROCESS_MODULE.to_owned(),
             name: function.as_str().to_owned(),
         }))
         .chain(ThreadImport::ALL.iter().map(|import| HostImport {
