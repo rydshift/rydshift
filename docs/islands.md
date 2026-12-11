@@ -413,16 +413,23 @@ addresses only. Its C library, a fork of wasi-libc (`toolchain/wasi-libc.patch`)
 version's calls and gives the second's socket interface and constants, made over the host's
 module `rydshift_sockets` (`toolchain/sockets.c`); the working directory is the process's, which
 `getcwd` and `chdir` ask the host for, every path is under the root, a file's permissions are
-read and set as the host's are, and `F_DUPFD` and `dup` ask the host for a duplicate. Its standard
+read and set as the host's are, `F_DUPFD` and `dup` ask the host for a duplicate, and `nice`
+moves the calling thread's priority as the host's system does. Its standard
 library compiles unix's process code and `std::os::unix::process`, whose children the host starts,
 waits on and signals through the module `rydshift_process` (`toolchain/process.rs`), with pipes
 made through `pipe2`; a wait status is read as the host's system lays one out. What a child is
 made with in a process of its own before its program runs, supplementary groups, a process group,
 another root or code of `pre_exec`, no host gives, and `exec`, which would replace the island's
 process, no host does: each fails as unsupported. `home_dir` takes `HOME`,
-then the account's home as the host finds it. mio, tokio and dirs-sys assume less of a WASI system
-than the island's host gives, so the island compiles their WASI code as Unix's
+then the account's home as the host finds it. mio, tokio, dirs-sys and rustix assume less of a
+WASI system than the island's host gives, so the island compiles their WASI code as Unix's
 (`island/patched.rs`): mio and tokio wake a thread waiting in `poll` through a pipe, tokio's
-runtime of many threads is not refused, and dirs-sys reads the account's directories. Each patch
+runtime of many threads is not refused, dirs-sys reads the account's directories, and rustix has
+`nice`. wasmtime has no layer of its own for WASI and asks its embedder for one, which the island
+writes into it (`island/wasmtime_platform.rs.txt`): its thread-local slots are the standard
+library's, and its virtual memory, which its pooling allocator, shared memories and stacks of stack
+switching need, is the allocator's, zeroed and never protected. It keeps the defaults it has where
+there is no virtual memory, so each instance's memory is reserved no further than it grows, and
+it compiles WebAssembly to Pulley, its interpreter, which checks every access itself. Each patch
 names the text it replaces and how many times, and a version of a crate that holds it another
 number of times is refused, saying so.

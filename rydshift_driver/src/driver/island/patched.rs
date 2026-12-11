@@ -2,11 +2,14 @@
 //! widened WASI target as they are for unix: mio wakes a thread waiting on its poll through a
 //! pipe, as unix's `poll(2)` selector does, and tokio's I/O driver is woken through it; tokio's
 //! networking, files and threads are those of the second version of WASI, whose sockets the island
-//! has; and dirs-sys finds the home directory and the user's directories as on unix. Each text
+//! has; dirs-sys finds the home directory and the user's directories as on unix; wasmtime is given
+//! the platform it asks an embedder for; and rustix has `nice`. Each text
 //! replaced is held to be in its file as often as it says, so a version written otherwise is
 //! refused rather than compiled as it is.
 
 use std::path::{Path, PathBuf};
+
+use rydshift_ir::island::manifest::{Injection, Position};
 
 use super::random::{crate_root, widened_wasi};
 use super::session::value_of;
@@ -139,6 +142,40 @@ const DIRS_SYS: [Replacement; 4] = [
     ),
 ];
 
+/// Wasmtime's defaults for a platform without virtual memory, which an island keeps where it is
+/// given the layer of its own wasmtime needs for its features that map memory: no reservation, and
+/// so the allocator's memory for each instance's.
+const WASMTIME: [Replacement; 1] = [once(
+    &["config.rs"],
+    "            if !cfg!(has_virtual_memory) {\n                tunables.memory_reservation = 0;",
+    "            if !cfg!(has_virtual_memory) || cfg!(target_os = \"wasi\") {\n                tunables.memory_reservation = 0;",
+)];
+
+/// Wasmtime's platform, which it asks its embedder for on a system it has no layer of its own for,
+/// written at the end of its root; and the virtual memory that platform gives, which its pooling
+/// allocator, its shared memories and its stacks of stack switching map their memory with.
+const WASMTIME_PLATFORM: &str = include_str!("wasmtime_platform.rs.txt");
+const WASMTIME_FLAGS: [&str; 2] = ["--cfg", "has_virtual_memory"];
+
+/// rustix's `nice`, which the island's C library has and WASI's has not.
+const RUSTIX: [Replacement; 3] = [
+    once(
+        &["process", "mod.rs"],
+        "#[cfg(not(any(target_os = \"fuchsia\", target_os = \"vita\", target_os = \"wasi\")))]\n// WASI doesn't have [gs]etpriority.\nmod priority;",
+        "#[cfg(not(any(target_os = \"fuchsia\", target_os = \"vita\", target_os = \"wasi\")))]\n// WASI doesn't have [gs]etpriority.\nmod priority;\n#[cfg(target_os = \"wasi\")]\nmod priority {\n    /// `nice(inc)`—Adjust the scheduling priority of the current thread.\n    #[inline]\n    pub fn nice(inc: i32) -> crate::io::Result<i32> {\n        crate::backend::process::syscalls::nice(inc)\n    }\n}",
+    ),
+    once(
+        &["process", "mod.rs"],
+        "#[cfg(not(any(target_os = \"fuchsia\", target_os = \"vita\", target_os = \"wasi\")))]\npub use priority::*;",
+        "#[cfg(not(any(target_os = \"fuchsia\", target_os = \"vita\")))]\npub use priority::*;",
+    ),
+    once(
+        &["backend", "libc", "process", "syscalls.rs"],
+        "#[cfg(not(any(target_os = \"fuchsia\", target_os = \"vita\", target_os = \"wasi\")))]\n#[inline]\npub(crate) fn nice(inc: i32) -> io::Result<i32> {\n    libc_errno::set_errno(libc_errno::Errno(0));\n    let r = unsafe { c::nice(inc) };",
+        "#[cfg(not(any(target_os = \"fuchsia\", target_os = \"vita\")))]\n#[inline]\npub(crate) fn nice(inc: i32) -> io::Result<i32> {\n    #[cfg(target_os = \"wasi\")]\n    unsafe extern \"C\" {\n        fn nice(inc: c::c_int) -> c::c_int;\n    }\n    #[cfg(not(target_os = \"wasi\"))]\n    use c::nice;\n    libc_errno::set_errno(libc_errno::Errno(0));\n    let r = unsafe { nice(inc) };",
+    ),
+];
+
 /// The replacements of the crate cargo names `name`, which an island compiles for a widened WASI
 /// target.
 fn replacements(name: &str) -> &'static [Replacement] {
@@ -146,14 +183,19 @@ fn replacements(name: &str) -> &'static [Replacement] {
         "mio" => &MIO,
         "tokio" => &TOKIO,
         "dirs_sys" => &DIRS_SYS,
+        "wasmtime" => &WASMTIME,
+        "rustix" => &RUSTIX,
         _ => &[],
     }
 }
 
-/// What a crate is compiled with in place of its files: each file's replacements.
+/// What a crate is compiled with in place of its files: each file's replacements, the flags it is
+/// compiled with and what is written at the end of its root.
 pub(super) struct Patched {
     pub root: PathBuf,
     pub files: Vec<(PathBuf, Vec<(&'static str, &'static str, usize)>)>,
+    pub flags: Vec<String>,
+    pub injections: Vec<Injection>,
 }
 
 /// The patches of the crate these rustc arguments compile, where they compile it for a widened
@@ -178,7 +220,17 @@ pub(super) fn patched(args: &[String]) -> Result<Option<Patched>, String> {
             None => files.push((file, vec![edit])),
         }
     }
-    Ok(Some(Patched { root, files }))
+    let (flags, injections) = if name == "wasmtime" {
+        let injection = Injection {
+            file: root.clone(),
+            position: Position::End,
+            source: WASMTIME_PLATFORM.to_owned(),
+        };
+        (WASMTIME_FLAGS.map(str::to_owned).to_vec(), vec![injection])
+    } else {
+        (Vec::new(), Vec::new())
+    };
+    Ok(Some(Patched { root, files, flags, injections }))
 }
 
 /// `text`, the file `file` of a crate, with `edits` made in it: each text replaced is in it as
@@ -207,13 +259,15 @@ pub(super) fn replaced(
 mod tests {
     use std::path::Path;
 
-    use super::{DIRS_SYS, MIO, TOKIO, replaced, replacements};
+    use super::{DIRS_SYS, MIO, RUSTIX, TOKIO, WASMTIME, replaced, replacements};
 
     #[test]
     fn each_patched_crate_names_its_replacements() {
         assert_eq!(replacements("mio").len(), MIO.len());
         assert_eq!(replacements("tokio").len(), TOKIO.len());
         assert_eq!(replacements("dirs_sys").len(), DIRS_SYS.len());
+        assert_eq!(replacements("wasmtime").len(), WASMTIME.len());
+        assert_eq!(replacements("rustix").len(), RUSTIX.len());
         assert!(replacements("serde").is_empty());
     }
 

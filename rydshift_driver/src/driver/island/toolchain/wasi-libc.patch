@@ -364,7 +364,7 @@ index 8b0b0b7..048b0be 100644
    return buf;
  }
 diff --git a/libc-bottom-half/sources/posix.c b/libc-bottom-half/sources/posix.c
-index 47761d7..de92c32 100644
+index 47761d7..3e3f81a 100644
 --- a/libc-bottom-half/sources/posix.c
 +++ b/libc-bottom-half/sources/posix.c
 @@ -4,7 +4,9 @@
@@ -377,7 +377,7 @@ index 47761d7..de92c32 100644
  #include <sys/stat.h>
  #include <sys/statvfs.h>
  #include <unistd.h>
-@@ -303,36 +305,46 @@ int rename(const char *old, const char *new) {
+@@ -303,36 +305,61 @@ int rename(const char *old, const char *new) {
    return -1;
  }
  
@@ -415,6 +415,21 @@ index 47761d7..de92c32 100644
 -  errno = ENOSYS;
 -  return -1;
 +int dup(int fd) { return fcntl(fd, F_DUPFD, 0); }
++
++// The host moves the calling thread's scheduling priority by `increment` and gives the one it then
++// has.
++int32_t __rydshift_nice(int32_t increment, int32_t *priority)
++    __attribute__((__import_module__("rydshift"), __import_name__("nice")));
++
++int nice(int increment) {
++  int32_t priority;
++  int32_t error = __rydshift_nice(increment, &priority);
++  if (error) {
++    errno = error;
++    return -1;
++  }
++  return priority;
++}
 +
 +int chmod(const char *path, mode_t mode) {
 +  return fchmodat(AT_FDCWD, path, mode, 0);
@@ -527,7 +542,7 @@ index cf26baa..5cd1961 100644
  #ifdef __wasilibc_unmodified_upstream /* WASI has no sockatmark */
  int sockatmark (int);
 diff --git a/libc-top-half/musl/include/unistd.h b/libc-top-half/musl/include/unistd.h
-index c3158e6..3051f54 100644
+index c3158e6..8246e13 100644
 --- a/libc-top-half/musl/include/unistd.h
 +++ b/libc-top-half/musl/include/unistd.h
 @@ -51,8 +51,8 @@ int pipe2(int [2], int);
@@ -539,6 +554,16 @@ index c3158e6..3051f54 100644
 +#ifdef __wasilibc_unmodified_upstream /* WASI has no dup2 */
  int dup2(int, int);
  int dup3(int, int, int);
+ #endif
+@@ -216,8 +216,8 @@ int setregid(gid_t, gid_t);
+ int lockf(int, int, off_t);
+ #endif
+ long gethostid(void);
+-#ifdef __wasilibc_unmodified_upstream /* WASI has no nice, sync, or setpgrp */
+ int nice(int);
++#ifdef __wasilibc_unmodified_upstream /* WASI has no sync, or setpgrp */
+ void sync(void);
+ pid_t setpgrp(void);
  #endif
 diff --git a/libc-top-half/musl/src/thread/wasi-threads/wasi_thread_start64.s b/libc-top-half/musl/src/thread/wasi-threads/wasi_thread_start64.s
 new file mode 100644

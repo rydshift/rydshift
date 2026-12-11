@@ -266,6 +266,19 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         args.extend(backend.flags);
         injections.push(backend.injection);
     }
+    let replaced = match patched {
+        Some(Patched {
+            files,
+            flags,
+            injections: written,
+            ..
+        }) => {
+            args.extend(flags);
+            injections.extend(written);
+            files
+        }
+        None => Vec::new(),
+    };
     // The crate's lints ran when it was analysed, and what is written into it is not the
     // crate's to answer for.
     if !args.iter().any(|argument| argument == "--cap-lints") {
@@ -310,9 +323,7 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     };
     declare_tool(&mut args, &platforms);
     let mut loader = Loader::new(&root, injections, &files, given_root(&args, &root));
-    if let Some(Patched { files, .. }) = patched {
-        loader.replaced.extend(files);
-    }
+    loader.replaced.extend(replaced);
     let mut callbacks = Callbacks {
         loader: Some(loader),
         manifest,
