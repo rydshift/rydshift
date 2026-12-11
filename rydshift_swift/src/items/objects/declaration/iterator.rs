@@ -106,7 +106,12 @@ impl SwiftCodegen<'_> {
                         return Some(found);
                     }
                 }
-                Inherited::Any | Inherited::Error | Inherited::Standard(_) | Inherited::Held => {}
+                // A supertrait the object views the value as steps it through its own object.
+                Inherited::Any
+                | Inherited::Error
+                | Inherited::Standard(_)
+                | Inherited::Held
+                | Inherited::Viewed(_) => {}
             }
         }
         None
@@ -187,7 +192,12 @@ impl SwiftCodegen<'_> {
                         return Some(Some(item));
                     }
                 }
-                Inherited::Any | Inherited::Error | Inherited::Standard(_) | Inherited::Held => {}
+                // A supertrait the object views the value as steps it through its own object.
+                Inherited::Any
+                | Inherited::Error
+                | Inherited::Standard(_)
+                | Inherited::Held
+                | Inherited::Viewed(_) => {}
             }
         }
         Some(None)

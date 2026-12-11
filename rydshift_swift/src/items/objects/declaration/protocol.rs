@@ -175,6 +175,11 @@ impl<'ir> SwiftCodegen<'ir> {
             }));
         }
         for supertrait in &shape.supertraits {
+            if let Inherited::Viewed(symbol) = supertrait.inherited {
+                members.push(Declaration::Function(
+                    self.viewed_user_requirement(shape, supertrait, symbol, opened, place)?,
+                ));
+            }
             if let Inherited::Standard(standard) = supertrait.inherited {
                 for form in [ViewForm::Fixed, ViewForm::Erased] {
                     members.extend(

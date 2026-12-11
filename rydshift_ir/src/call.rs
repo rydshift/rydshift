@@ -232,6 +232,10 @@ pub enum ProofSource {
     },
     Vtable {
         supertraits: Vec<SupertraitStep>,
+        /// Where in `nested` the proofs start of the bounds the object's own trait and each
+        /// supertrait of the crate's it reaches declare of other than `Self`, at the types the
+        /// object gives each: what the object's witness of each is handed for the trait's own.
+        reached: usize,
     },
     /// The standard library's `Debug` of `PhantomData`, which writes `PhantomData<` and the name
     /// of the type it marks: that name, as rustc writes it.

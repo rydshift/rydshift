@@ -29,7 +29,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         // A trait object's identity is its vtable's, of the trait at `supertraits` from its own.
-        if let ProofSource::Vtable { supertraits } = &proof.source {
+        if let ProofSource::Vtable { supertraits, .. } = &proof.source {
             let Some(object) = self.operands(arguments).into_iter().next() else {
                 return self.rejected(span, "rydshift: `type_id` without its trait object");
             };

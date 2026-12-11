@@ -354,7 +354,7 @@ impl<'a> TsCodegen<'_, 'a> {
         proof: &Proof,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let ProofSource::Vtable { supertraits } = &proof.source else {
+        let ProofSource::Vtable { supertraits, .. } = &proof.source else {
             return self.rejected(span, "rydshift: trait-object upcast lacks vtable proof");
         };
         let Type::TraitObject(source) = proof.trait_ref.self_ty.peel_references() else {

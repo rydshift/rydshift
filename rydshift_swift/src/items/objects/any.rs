@@ -166,7 +166,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let (ProofSource::Vtable { supertraits }, Type::TraitObject(object)) =
+        let (ProofSource::Vtable { supertraits, .. }, Type::TraitObject(object)) =
             (&proof.source, &proof.trait_ref.self_ty)
         else {
             self.module.error(

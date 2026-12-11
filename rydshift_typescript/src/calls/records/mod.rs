@@ -184,7 +184,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 };
                 return self.supertrait_record(record, from, supertraits, span);
             }
-            ProofSource::Vtable { ref supertraits } => {
+            ProofSource::Vtable {
+                ref supertraits, ..
+            } => {
                 return self.vtable_record(bound, supertraits, span);
             }
             ProofSource::Local(symbol) => return self.local_record(symbol, bound, span),

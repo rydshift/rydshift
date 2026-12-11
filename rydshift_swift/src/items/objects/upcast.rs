@@ -40,7 +40,7 @@ impl<'ir> Lowering<'ir, '_> {
                 _ => Some(function),
             };
         }
-        let (ProofSource::Vtable { supertraits }, Type::TraitObject(object)) =
+        let (ProofSource::Vtable { supertraits, .. }, Type::TraitObject(object)) =
             (&proof.source, &proof.trait_ref.self_ty)
         else {
             self.module.error(
@@ -49,6 +49,8 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        // Past a view of the value as a supertrait's object, the upcast is of that object.
+        let viewed = self.module.viewed_source(object, supertraits, span)?;
         if let (Type::Std(StdType::Rc, sources), Type::Std(StdType::Rc, targets)) =
             (unpinned(&operand.ty), unpinned(ty))
             && let (Some(source @ Type::TraitObject(_)), Some(target @ Type::TraitObject(_))) =
@@ -66,7 +68,7 @@ impl<'ir> Lowering<'ir, '_> {
                 )],
             };
             let inner = self.supertrait_object(base, object, supertraits, Some(glue), span)?;
-            let inner = self.opened_upcast(inner, object, target, span, out)?;
+            let inner = self.opened_upcast(inner, &viewed, target, span, out)?;
             let making = SwiftExpression::Closure {
                 params: vec![(place, Runtime::MutRef.ty(vec![self.ty(source, span)?]))],
                 throws: None,
@@ -127,12 +129,12 @@ impl<'ir> Lowering<'ir, '_> {
                     )],
                 };
                 let inner = self.supertrait_object(base, object, supertraits, Some(glue), span)?;
-                let inner = self.opened_upcast(inner, object, ty, span, out)?;
+                let inner = self.opened_upcast(inner, &viewed, ty, span, out)?;
                 Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![inner]))
             }
             Pointer::Shared => {
                 let inner = self.supertrait_object(value, object, supertraits, None, span)?;
-                self.opened_upcast(inner, object, ty, span, out)
+                self.opened_upcast(inner, &viewed, ty, span, out)
             }
             Pointer::Mutable => {
                 let base = if reborrowed.is_some() || mutable_reference_is_object(pointee) {
@@ -141,7 +143,7 @@ impl<'ir> Lowering<'ir, '_> {
                     value.member("value")
                 };
                 let inner = self.supertrait_object(base, object, supertraits, None, span)?;
-                let inner = self.opened_upcast(inner, object, ty, span, out)?;
+                let inner = self.opened_upcast(inner, &viewed, ty, span, out)?;
                 self.unwritten_reference(inner, ty, span, out)
             }
         }

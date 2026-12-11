@@ -16,6 +16,7 @@ mod std_witnesses;
 mod supertraits;
 mod support;
 mod viewed;
+mod viewed_user;
 mod witness;
 
 use rydshift_ir::generics::{GenericParamId, ParamOwner, Placeholder};

@@ -27,6 +27,8 @@ pub(crate) use inherited::inherited_object;
 mod bound_items;
 mod bounds;
 mod fixed;
+mod parameter_bounds;
+pub(crate) use parameter_bounds::ParameterBound;
 mod reached;
 mod supertraits;
 pub(crate) use fixed::{fixing, opened_object};
@@ -63,6 +65,10 @@ pub(crate) struct ObjectMethod<'ir> {
 #[derive(Clone, Copy)]
 pub(crate) enum Inherited {
     User(SymbolId),
+    /// One of the crate's whose protocol, or one it refines, is refined already at other
+    /// arguments, as `Conv<String>` beside `Conv<u8>`: Swift refines a protocol once, so the
+    /// object gives its object instead, over the same value (`declaration/viewed_user.rs`).
+    Viewed(SymbolId),
     Any,
     Iterator,
     Error,
@@ -193,6 +199,9 @@ pub(crate) struct ObjectShape<'ir> {
     /// Methods Rust excludes from the vtable because they require `Self: Sized`.
     pub(crate) omitted_methods: Vec<&'ir TraitMethod>,
     pub(crate) supertraits: Vec<ObjectSupertrait>,
+    /// Each supertrait of the crate's whose protocol the object's refines, directly or through
+    /// another, at the trait's own parameters.
+    pub(crate) refined: Vec<TraitRef>,
     pub(crate) formats: Vec<Formatted>,
     /// Whether `Error` is a supertrait of the trait, directly or through one of the crate's: the
     /// object gives its source, and has a witness of it.
@@ -406,6 +415,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let opened = opened_object(symbol, &associated, &parameters, |_, _| Type::Unit);
         let supertraits::HeldSupertraits {
             supertraits,
+            refined,
             witnessed: witnessed_supertraits,
             callables,
             formats,
@@ -444,6 +454,8 @@ impl<'ir> SwiftCodegen<'ir> {
                             ) && supertrait.trait_ref == *bound
                         })
                         || !self.witnessed(bound)
+                        // One of other than `Self` the vtable proof carries the impl of.
+                        || !is_self(&bound.self_ty)
                 });
         let mut methods = Vec::new();
         let mut omitted_methods = Vec::new();
@@ -473,6 +485,7 @@ impl<'ir> SwiftCodegen<'ir> {
             methods,
             omitted_methods,
             supertraits,
+            refined,
             formats,
             errors,
             complete,

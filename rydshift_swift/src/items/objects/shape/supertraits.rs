@@ -4,7 +4,7 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::call::supertraits::SupertraitStep;
-use rydshift_ir::generics::TraitRef;
+use rydshift_ir::generics::{GenericParam, TraitRef};
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -15,11 +15,14 @@ use super::{
     Formatted, Inherited, ObjectAssociated, ObjectMember, ObjectSupertrait, ShapeRefusal, is_self,
 };
 use crate::SwiftCodegen;
+use crate::types::substituted::substituted_arguments;
 use crate::witnesses::associated::bound_member;
 
 /// What a trait object holds of its trait's supertraits.
 pub(super) struct HeldSupertraits {
     pub(super) supertraits: Vec<ObjectSupertrait>,
+    /// The supertraits of the crate's the object's protocol refines, directly or through another.
+    pub(super) refined: Vec<TraitRef>,
     /// The supertraits whose impl the object's witness names: those of the crate's whose own
     /// object has a witness.
     pub(super) witnessed: Vec<TraitRef>,
@@ -205,6 +208,7 @@ impl SwiftCodegen<'_> {
         use ShapeRefusal::{Internal, Unsupported};
         let mut held = HeldSupertraits {
             supertraits: Vec::new(),
+            refined: Vec::new(),
             witnessed: Vec::new(),
             callables: Vec::new(),
             formats: Vec::new(),
@@ -288,10 +292,6 @@ impl SwiftCodegen<'_> {
                 }
                 TraitId::User(inherited) => {
                     let inherited_shape = self.object_shape(inherited)?;
-                    for formatted in inherited_shape.formats.iter().copied() {
-                        add_format(&mut held.formats, formatted);
-                    }
-                    held.errors |= inherited_shape.errors;
                     // The witness of a supertrait whose associated types are bound is generic at
                     // their witnesses, which only an object of its own trait is handed.
                     if inherited_shape.complete
@@ -301,7 +301,38 @@ impl SwiftCodegen<'_> {
                     {
                         held.witnessed.push(supertrait.clone());
                     }
-                    Inherited::User(inherited)
+                    let Some(inherited_trait) = self.context.index.trait_item(inherited) else {
+                        return Err(Internal(
+                            "rydshift: a supertrait of a trait object's trait the crate does not have",
+                        ));
+                    };
+                    let reached: Vec<TraitRef> = std::iter::once(supertrait.clone())
+                        .chain(
+                            inherited_shape
+                                .refined
+                                .iter()
+                                .map(|refined| at_supertrait(refined, inherited_trait, supertrait)),
+                        )
+                        .collect();
+                    let conflicts = reached.iter().any(|candidate| {
+                        held.refined
+                            .iter()
+                            .any(|other| other.trait_id == candidate.trait_id && other != candidate)
+                    });
+                    if conflicts {
+                        Inherited::Viewed(inherited)
+                    } else {
+                        for candidate in reached {
+                            if !held.refined.contains(&candidate) {
+                                held.refined.push(candidate);
+                            }
+                        }
+                        for formatted in inherited_shape.formats.iter().copied() {
+                            add_format(&mut held.formats, formatted);
+                        }
+                        held.errors |= inherited_shape.errors;
+                        Inherited::User(inherited)
+                    }
                 }
                 // A supertrait whose methods take the value by value is held, and the types it
                 // leaves open are the object's: those the trait binds are named where they are
@@ -358,5 +389,27 @@ impl SwiftCodegen<'_> {
             });
         }
         Ok(held)
+    }
+}
+
+/// `refined`, a supertrait `inherited_trait` refines at its own parameters, at the arguments
+/// `supertrait`, the bound by `inherited_trait` of a trait it is a supertrait of, gives them.
+fn at_supertrait(refined: &TraitRef, inherited_trait: &Trait, supertrait: &TraitRef) -> TraitRef {
+    let params: Vec<GenericParam> = inherited_trait
+        .generics
+        .params
+        .iter()
+        .filter(|param| !param.id.is_self)
+        .cloned()
+        .collect();
+    let at = |ty: &Type| substituted_arguments(ty, &params, &supertrait.arguments);
+    TraitRef {
+        trait_id: refined.trait_id,
+        self_ty: at(&refined.self_ty),
+        arguments: refined
+            .arguments
+            .iter()
+            .map(|argument| argument.map_type(at))
+            .collect(),
     }
 }

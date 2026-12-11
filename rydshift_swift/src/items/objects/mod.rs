@@ -296,6 +296,10 @@ impl<'ir> SwiftCodegen<'ir> {
         for iterable in self.reached_iterables(shape, object, span)? {
             arguments.push(self.held_iterator_witness(proof, &iterable.types, span)?);
         }
+        for reached in self.parameter_bounds(shape, object, span)? {
+            let proved = self.reached_proof(proof, &reached.bound, span)?;
+            arguments.push(self.witness_type(proved, span)?);
+        }
         Some(arguments)
     }
 

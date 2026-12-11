@@ -420,6 +420,16 @@ impl<'ir> SwiftCodegen<'ir> {
                 // A held supertrait's methods take the value by value, which no object is called
                 // by, so its protocol requires nothing of the conformer.
                 Inherited::Held => {}
+                // The view of a supertrait the protocol does not refine is the original's.
+                Inherited::Viewed(symbol) => {
+                    let viewed =
+                        self.viewed_user_requirement(shape, supertrait, symbol, opened, span)?;
+                    if declared.seen.insert(viewed.name.clone()) {
+                        declared
+                            .functions
+                            .push(Declaration::Function(forwarded(viewed)));
+                    }
+                }
             }
         }
         Some(())

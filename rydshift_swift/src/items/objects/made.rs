@@ -351,8 +351,12 @@ impl<'ir> Lowering<'ir, '_> {
                 own: own.clone(),
                 layouts: *layouts,
             },
-            ProofSource::Vtable { supertraits } => ProofSource::Vtable {
+            ProofSource::Vtable {
+                supertraits,
+                reached,
+            } => ProofSource::Vtable {
                 supertraits: stepped(supertraits),
+                reached: *reached,
             },
             ProofSource::Local(_)
             | ProofSource::Standard

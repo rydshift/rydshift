@@ -147,7 +147,7 @@ impl SwiftCodegen<'_> {
                         types: self.held_types(shape, supertrait, object)?,
                     });
                 }
-                Inherited::User(symbol) if !seen.contains(&symbol) => {
+                Inherited::User(symbol) | Inherited::Viewed(symbol) if !seen.contains(&symbol) => {
                     seen.push(symbol);
                     let inherited_shape = self.object_shape_at(symbol, Some(place))?;
                     let inherited = inherited_object(
@@ -162,6 +162,7 @@ impl SwiftCodegen<'_> {
                 }
                 Inherited::Held
                 | Inherited::User(_)
+                | Inherited::Viewed(_)
                 | Inherited::Any
                 | Inherited::Iterator
                 | Inherited::Error

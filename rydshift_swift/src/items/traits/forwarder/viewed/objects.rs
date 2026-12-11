@@ -152,7 +152,9 @@ impl SwiftCodegen<'_> {
                 .supertraits
                 .iter()
                 .any(|supertrait| match supertrait.inherited {
-                    Inherited::User(inherited) => self.object_bounded(TraitId::User(inherited)),
+                    Inherited::User(inherited) | Inherited::Viewed(inherited) => {
+                        self.object_bounded(TraitId::User(inherited))
+                    }
                     Inherited::Any
                     | Inherited::Iterator
                     | Inherited::Error

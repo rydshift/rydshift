@@ -151,7 +151,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(bound) = self.program_iterator(impls, ty) else {
             return receiver;
         };
-        if let ProofSource::Vtable { supertraits } = &bound.source {
+        if let ProofSource::Vtable { supertraits, .. } = &bound.source {
             let object = self.spill("dyn", receiver, ty);
             let Some(member) =
                 self.vtable_record_of(self.js.ident(&object), bound, supertraits, span)

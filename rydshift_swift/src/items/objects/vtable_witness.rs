@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 use super::holding::HeldTypes;
 use super::shape::Formatted;
 use super::standard_kinds::Standard;
-use super::{ANY_WITNESS, ERROR_WITNESS, ITERATOR_VIEW, WITNESS, supertrait_witness_name};
+use super::{ANY_WITNESS, ERROR_WITNESS, ITERATOR_VIEW, WITNESS};
 use crate::SwiftCodegen;
 use crate::runtime::{Reading, Runtime, Viewed};
 use crate::swift::Type as SwiftType;
@@ -21,7 +21,7 @@ impl SwiftCodegen<'_> {
     /// object's `Witness` for its own trait, and its `Display` or `Debug` for a supertrait of
     /// `std::fmt`'s it has itself.
     pub(crate) fn object_witness(&self, proof: &Proof, span: SpanId) -> Option<SwiftType> {
-        let (ProofSource::Vtable { supertraits }, Type::TraitObject(object)) =
+        let (ProofSource::Vtable { supertraits, .. }, Type::TraitObject(object)) =
             (&proof.source, &proof.trait_ref.self_ty)
         else {
             self.error(
@@ -32,7 +32,7 @@ impl SwiftCodegen<'_> {
         };
         match (proof.trait_ref.trait_id, object.trait_id) {
             // A supertrait's is the witness of it the object's namespace declares.
-            (TraitId::User(symbol), TraitId::User(owner)) if !supertraits.is_empty() => {
+            (TraitId::User(_), TraitId::User(owner)) if !supertraits.is_empty() => {
                 let shape = self.object_shape_at(owner, Some(span))?;
                 if !shape.complete {
                     return self.unsupported(
@@ -40,15 +40,9 @@ impl SwiftCodegen<'_> {
                         "the impl of a supertrait for a trait object whose vtable does not hold all of it",
                     );
                 }
-                let Some(path) = self.context.index.path(self.context.krate, symbol) else {
-                    self.error(
-                        span,
-                        "rydshift: a supertrait the Swift back end cannot name",
-                    );
-                    return None;
-                };
+                let name = self.reached_witness_name(&shape, supertraits, span)?;
                 Some(self.object_namespace_type(owner, Some(span))?.member(
-                    &supertrait_witness_name(&path),
+                    &name,
                     self.object_witness_arguments(&shape, object, proof, span)?,
                 ))
             }

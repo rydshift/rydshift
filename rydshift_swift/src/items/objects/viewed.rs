@@ -291,7 +291,12 @@ impl SwiftCodegen<'_> {
                     stepped.push(supertrait.step);
                     self.reach_standards(&inherited_shape, &inherited, place, &stepped, reached)?;
                 }
-                Inherited::Any | Inherited::Iterator | Inherited::Error | Inherited::Held => {}
+                // One the object views the value as has its views in its own object.
+                Inherited::Any
+                | Inherited::Iterator
+                | Inherited::Error
+                | Inherited::Held
+                | Inherited::Viewed(_) => {}
             }
         }
         Some(())

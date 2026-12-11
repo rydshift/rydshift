@@ -66,52 +66,63 @@ impl<'ir> SwiftCodegen<'ir> {
         object: &TraitObject,
         bound: &AssociatedBound<'_>,
     ) -> (TraitRef, Vec<ProjectionEquality>) {
-        let fixed = |ty: &Type| {
-            fixing(ty, shape.symbol, &shape.associated, object).replaced(&|part| match part {
-                Type::Parameter(parameter) if parameter.is_self => {
-                    Some(Type::TraitObject(Box::new(object.clone())))
-                }
-                Type::Unit
-                | Type::Never
-                | Type::Bool
-                | Type::Char
-                | Type::Str
-                | Type::Int(_)
-                | Type::Float(_)
-                | Type::Reference { .. }
-                | Type::RawPointer { .. }
-                | Type::Parameter(_)
-                | Type::Projection { .. }
-                | Type::Tuple(_)
-                | Type::Array { .. }
-                | Type::Slice(_)
-                | Type::Function { .. }
-                | Type::Adt(..)
-                | Type::Std(..)
-                | Type::TraitObject(_)
-                | Type::Host(_) => None,
-            })
-        };
-        let trait_ref = TraitRef {
-            trait_id: bound.bound.trait_id,
-            self_ty: fixed(&bound.bound.self_ty),
-            arguments: bound
-                .bound
-                .arguments
-                .iter()
-                .map(|argument| argument.map_type(fixed))
-                .collect(),
-        };
         let projections = bound
             .projections
             .iter()
             .map(|equality| ProjectionEquality {
-                projection: fixed(&equality.projection),
-                value: fixed(&equality.value),
+                projection: fixed_at_object(shape, object, &equality.projection),
+                value: fixed_at_object(shape, object, &equality.value),
             })
             .collect();
-        (trait_ref, projections)
+        (fixed_trait_ref(shape, object, bound.bound), projections)
     }
+}
+
+/// `bound`, which `shape`'s trait declares, at the types `object` fixes, the trait object itself
+/// where it names `Self`.
+pub(crate) fn fixed_trait_ref(
+    shape: &ObjectShape<'_>,
+    object: &TraitObject,
+    bound: &TraitRef,
+) -> TraitRef {
+    TraitRef {
+        trait_id: bound.trait_id,
+        self_ty: fixed_at_object(shape, object, &bound.self_ty),
+        arguments: bound
+            .arguments
+            .iter()
+            .map(|argument| argument.map_type(|ty| fixed_at_object(shape, object, ty)))
+            .collect(),
+    }
+}
+
+/// `ty`, which `shape`'s trait names, at the types `object` fixes, the trait object itself where
+/// it names `Self`.
+fn fixed_at_object(shape: &ObjectShape<'_>, object: &TraitObject, ty: &Type) -> Type {
+    fixing(ty, shape.symbol, &shape.associated, object).replaced(&|part| match part {
+        Type::Parameter(parameter) if parameter.is_self => {
+            Some(Type::TraitObject(Box::new(object.clone())))
+        }
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::RawPointer { .. }
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::TraitObject(_)
+        | Type::Host(_) => None,
+    })
 }
 
 impl SwiftCodegen<'_> {

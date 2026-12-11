@@ -227,8 +227,11 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             Some(SelectedImpl::Vtable) => {
                 nested = self.vtable_associated_proofs(selected, span);
                 nested.extend(self.vtable_identity(selected, span));
+                let reached = nested.len();
+                nested.extend(self.vtable_reached_proofs(selected, span));
                 ProofSource::Vtable {
                     supertraits: self.vtable_supertrait_steps(selected, span),
+                    reached,
                 }
             }
             // What a requirement gives of a type generic code is handed, only the platform knows.

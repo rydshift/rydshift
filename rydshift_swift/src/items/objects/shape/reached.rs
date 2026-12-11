@@ -58,10 +58,12 @@ impl<'ir> SwiftCodegen<'ir> {
                 Inherited::User(symbol) => self
                     .object_shape(symbol)
                     .is_ok_and(|inherited| self.object_holds_any(&inherited)),
+                // One the object views the value as holds it in its own object.
                 Inherited::Iterator
                 | Inherited::Error
                 | Inherited::Standard(_)
-                | Inherited::Held => false,
+                | Inherited::Held
+                | Inherited::Viewed(_) => false,
             })
     }
 
@@ -76,9 +78,11 @@ impl<'ir> SwiftCodegen<'ir> {
                 Inherited::User(symbol) => self
                     .object_shape(symbol)
                     .is_ok_and(|inherited| self.object_holds_error(&inherited)),
-                Inherited::Iterator | Inherited::Any | Inherited::Standard(_) | Inherited::Held => {
-                    false
-                }
+                Inherited::Iterator
+                | Inherited::Any
+                | Inherited::Standard(_)
+                | Inherited::Held
+                | Inherited::Viewed(_) => false,
             })
     }
 
@@ -92,7 +96,9 @@ impl<'ir> SwiftCodegen<'ir> {
                     .supertraits
                     .iter()
                     .any(|supertrait| match supertrait.inherited {
-                        Inherited::User(symbol) => self.object_reads(symbol),
+                        Inherited::User(symbol) | Inherited::Viewed(symbol) => {
+                            self.object_reads(symbol)
+                        }
                         Inherited::Any
                         | Inherited::Iterator
                         | Inherited::Error

@@ -8,6 +8,7 @@ use rydshift_ir::types::{AssociatedTypeId, TraitObject, Ty, Type, Tys};
 
 pub(super) mod generics;
 mod omitted;
+mod reached;
 
 use self::generics::{
     associated_bound_drop_generic, associated_bound_generic, associated_drop_generic,
@@ -25,7 +26,6 @@ use crate::items::objects::holding::held_iterator_generic;
 use crate::items::objects::shape::{
     Inherited, ObjectMember, ObjectShape, Receiver, formatted_bound,
 };
-use crate::items::objects::supertrait_witness_name;
 use crate::items::objects::viewed::ViewForm;
 use crate::items::objects::vtable_witness::iterating_object;
 use crate::items::objects::{ERROR_WITNESS, ITERATOR_VIEW, WITNESS};
@@ -42,6 +42,9 @@ pub(super) struct Conformed<'shape, 'ir> {
     pub(super) shape: &'shape ObjectShape<'ir>,
     pub(super) object: TraitObject,
     pub(super) name: String,
+    /// The requirement of each object on the way from the owner's that views the value as the
+    /// next, which the witness calls the trait's methods through.
+    pub(super) route: Vec<String>,
 }
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -55,6 +58,7 @@ impl<'ir> SwiftCodegen<'ir> {
             shape,
             object: owner_opened(shape),
             name: WITNESS.to_owned(),
+            route: Vec::new(),
         };
         self.conformed_witness(shape, &conformed, span)
     }
@@ -211,6 +215,18 @@ impl<'ir> SwiftCodegen<'ir> {
         let associated_arguments = (0..owner.associated.len())
             .map(|index| self.swift_type(&owner_member(owner, index), span))
             .collect::<Option<Vec<_>>>()?;
+        let parameters = self.parameter_bounds(owner, &opened, place)?;
+        if !conformed.route.is_empty()
+            && shape
+                .methods
+                .iter()
+                .any(|method| matches!(method.receiver, Receiver::Counted))
+        {
+            return self.unsupported(
+                Some(place),
+                "a method taking `self: Rc<Self>` of a supertrait a trait object views its value as, beside one of the same trait at other arguments",
+            );
+        }
         for (position, bound) in trait_item.generics.bounds.iter().enumerate() {
             if let Some(formatted) = formatted_bound(bound, &shape.formats) {
                 members.push(Declaration::TypeAlias {
@@ -300,30 +316,14 @@ impl<'ir> SwiftCodegen<'ir> {
                         place,
                     )?,
                 });
-            } else if let Some(supertrait) = shape
-                .supertraits
-                .iter()
-                .find(|supertrait| supertrait.trait_ref == *bound)
-                && let Inherited::User(symbol) = supertrait.inherited
-            {
-                let Some(path) = self.context.index.path(self.context.krate, symbol) else {
-                    self.error(
-                        place,
-                        "rydshift: a supertrait the Swift back end cannot name",
-                    );
-                    return None;
-                };
-                let (generics, _) = self.object_witness_generics(owner, place)?;
-                members.push(Declaration::TypeAlias {
-                    name: bound_member(position),
-                    ty: SwiftType::Named {
-                        path: vec![supertrait_witness_name(&path)],
-                        arguments: generics
-                            .iter()
-                            .map(|generic| SwiftType::named(&generic.name, &[]))
-                            .collect(),
-                    },
-                });
+            } else {
+                members.extend(self.reached_bound_member(
+                    owner,
+                    conformed,
+                    (position, bound),
+                    &parameters,
+                    place,
+                )?);
             }
         }
         for method in &shape.methods {
@@ -352,6 +352,10 @@ impl<'ir> SwiftCodegen<'ir> {
                     Expression::name("param0").member("value"),
                 ),
             };
+            let held = conformed
+                .route
+                .iter()
+                .fold(held, |reached, view| reached.member(view).call(Vec::new()));
             let mut receiver_param = param("param0", self.swift_type(&receiver, span)?);
             receiver_param.inout = matches!(method.receiver, Receiver::Passed);
             let mut params = vec![receiver_param];

@@ -4,7 +4,8 @@
 
 use rustc_hir::def::DefKind;
 use rustc_middle::ty::{
-    IsRigid, TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt, Unnormalized,
+    EarlyBinder, GenericArgs, IsRigid, TraitRef as RustTraitRef, Ty, TyKind, TypeVisitableExt,
+    Unnormalized,
 };
 use rustc_span::Span;
 use rydshift_ir::call::supertraits::SupertraitStep;
@@ -58,6 +59,67 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 if holds {
                     self.associated_bound_proofs(supertrait, span, &mut proofs);
                 } else {
+                    pending.push(supertrait);
+                }
+            }
+        }
+        proofs
+    }
+
+    /// The proof of each bound the object's own trait, and each supertrait of the crate's it
+    /// reaches at each of the arguments it reaches it at, declares of other than `Self`, at the
+    /// types the object gives that trait: what the object's witness of each trait is handed for
+    /// the trait's own.
+    pub(super) fn vtable_reached_proofs(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Vec<Proof> {
+        let tcx = self.resolver.tcx;
+        let TyKind::Dynamic(predicates, ..) = selected.self_ty().kind() else {
+            return Vec::new();
+        };
+        let Some(principal) = predicates.principal() else {
+            return Vec::new();
+        };
+        let own = tcx
+            .instantiate_bound_regions_with_erased(principal)
+            .with_self_ty(tcx, selected.self_ty());
+        let mut proofs = Vec::new();
+        let mut pending = vec![own];
+        let mut seen = vec![own];
+        while let Some(current) = pending.pop() {
+            if !self.resolver.is_user(current.def_id) {
+                continue;
+            }
+            let identity = GenericArgs::identity_for_item(tcx, current.def_id);
+            let declared = self
+                .resolver
+                .with_implied_records(self.resolver.own_clauses(current.def_id, identity), true);
+            for (clause, _) in declared {
+                let Some(bound) = clause.as_trait_clause() else {
+                    continue;
+                };
+                let bound = tcx.instantiate_bound_regions_with_erased(bound).trait_ref;
+                if matches!(bound.self_ty().kind(), TyKind::Param(param) if param.index == 0)
+                    || !(self.resolver.is_user(bound.def_id) || self.runtime_trait(bound.def_id))
+                {
+                    continue;
+                }
+                let at_object = EarlyBinder::bind(tcx, bound)
+                    .instantiate(tcx, current.args)
+                    .skip_normalization();
+                let at_object = tcx
+                    .try_normalize_erasing_regions(
+                        self.typing_env,
+                        Unnormalized::new_wip(at_object),
+                    )
+                    .unwrap_or(at_object);
+                proofs.push(self.selected_proof(at_object, span));
+            }
+            for supertrait in self.record_supertraits(current) {
+                if !seen.contains(&supertrait) {
+                    seen.push(supertrait);
                     pending.push(supertrait);
                 }
             }

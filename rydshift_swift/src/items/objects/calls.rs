@@ -46,7 +46,9 @@ impl<'ir> Lowering<'ir, '_> {
             span,
         } = site;
         let (
-            ProofSource::Vtable { supertraits: steps },
+            ProofSource::Vtable {
+                supertraits: steps, ..
+            },
             Type::TraitObject(object),
             TraitId::User(called),
         ) = (
@@ -366,6 +368,21 @@ impl<'ir> Lowering<'ir, '_> {
             let last = position.saturating_add(1) == steps.len();
             reached = match supertrait.inherited {
                 Inherited::User(_) => reached,
+                // The object of a supertrait whose protocol the object's does not refine is its
+                // view of the value, which drops it as the object does where it owns it.
+                Inherited::Viewed(_) => {
+                    let Some(trait_name) =
+                        current.and_then(|symbol| self.module.symbol_name(symbol))
+                    else {
+                        self.module
+                            .error(span, "rydshift: a trait the symbol table does not name");
+                        return None;
+                    };
+                    glue = None;
+                    reached
+                        .member(&viewed_requirement(&trait_name, &supertrait.witness))
+                        .call(Vec::new())
+                }
                 Inherited::Any => reached.member("dynAny").call(Vec::new()),
                 Inherited::Iterator => reached
                     .member(if glue.take().is_some() {
@@ -408,7 +425,7 @@ impl<'ir> Lowering<'ir, '_> {
                 }
             };
             current = match supertrait.inherited {
-                Inherited::User(inherited) => Some(inherited),
+                Inherited::User(inherited) | Inherited::Viewed(inherited) => Some(inherited),
                 Inherited::Error => current,
                 Inherited::Any | Inherited::Iterator | Inherited::Standard(_) | Inherited::Held => {
                     None

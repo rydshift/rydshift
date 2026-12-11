@@ -13,6 +13,23 @@ supertrait's protocol with the object as its `Value`, and calls the supertrait's
 object as the object protocol inherits them. Generic code bound by a supertrait is handed that
 witness (`items/objects/declaration/supertraits.rs`).
 
+Swift refines a protocol once, so a supertrait whose protocol, or one it refines, the object's
+protocol already refines at other arguments (`Conv<String>` beside `Conv<u8>`, through `Right`
+beside `Left`) is viewed instead (`Inherited::Viewed`): the object protocol requires
+`<Trait>_viewed<Bound>`, which each conformer meets with the supertrait's `Placed` or `Lent`
+conformer over the same value, at the impl of the supertrait the value's impl names, with the
+conformer's layout and glue (`declaration/viewed_user.rs`). A call, an upcast and a borrow through
+such a supertrait go through the view, which drops the value where an owning object is upcast.
+`Dyn_<Trait>` declares a witness of each supertrait at each object it is reached at, the second and
+later of one trait suffixed by their count; one reached through a view calls the supertrait's
+methods on the view (`shape/parameter_bounds.rs`).
+
+A bound a trait or one of those supertraits declares on other than `Self`, as `Made: Debug` of
+`trait Conv<Made: Debug>`, is named by the impl's witness, so the object's witnesses are generic at
+the impl of each (`ObjectParameterBound<index>`). The vtable proof carries those impls at the
+object's types, after its other proofs (`ProofSource::Vtable::reached`), and whoever names a
+witness finds each by the bound at the object's types.
+
 ## Objects of the standard library's traits
 
 An object of one of the standard library's traits is the runtime's (`DynDebug`, `DynDisplay`, the

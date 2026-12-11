@@ -129,6 +129,18 @@ impl<'ir> SwiftCodegen<'ir> {
                 // The conformer's iterator is the iterator source's (`iterator_members`), and a
                 // held supertrait has nothing the conformer gives (`holding.rs`).
                 Inherited::Iterator | Inherited::Held => {}
+                Inherited::Viewed(symbol) => {
+                    let trait_name = self.symbol_name(shape.symbol)?;
+                    if seen.insert(viewed_requirement(&trait_name, &supertrait.witness)) {
+                        members.push(Declaration::Function(self.viewed_user_implementation(
+                            shape,
+                            supertrait,
+                            symbol,
+                            conformer,
+                            inherited_witness,
+                        )?));
+                    }
+                }
                 Inherited::Error => {
                     for method in ErrorMethod::ALL {
                         if seen.insert(method.requirement().to_owned()) {

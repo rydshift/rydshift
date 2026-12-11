@@ -60,6 +60,25 @@ impl SwiftCodegen<'_> {
                 });
             }
         }
+        // The impl of each bound of other than `Self` its trait and the supertraits its
+        // namespace declares witnesses of declare.
+        for (index, reached) in self
+            .parameter_bounds(shape, &opened, place)?
+            .into_iter()
+            .enumerate()
+        {
+            let name = parameter_bound_generic(index);
+            generics.push(Generic {
+                name: name.clone(),
+                conforms: Some(self.witness_protocol(reached.bound.trait_id, place)?),
+            });
+            requirements.extend(self.bound_requirements(
+                &SwiftType::named(&name, &[]),
+                &reached.bound,
+                &[],
+                place,
+            )?);
+        }
         // The impl of `Iterator` of what each held `IntoIterator` supertrait makes.
         for iterable in self.reached_iterables(shape, &opened, place)? {
             let Some(iterator) = iterable.types.iterator() else {
@@ -149,6 +168,12 @@ fn witness_generics(shape: &ObjectShape<'_>) -> (Vec<Generic>, Vec<Requirement>)
         }
     }
     (generics, requirements)
+}
+
+/// The generic of an object's witness that is the impl of the bound of other than `Self` at
+/// `index` of those its trait and its supertraits declare (`parameter_bounds`).
+pub(super) fn parameter_bound_generic(index: usize) -> String {
+    format!("ObjectParameterBound{index}")
 }
 
 pub(super) fn associated_generic_usize(index: usize) -> String {

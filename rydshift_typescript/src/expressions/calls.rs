@@ -158,7 +158,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 else {
                     return self.rejected(span, "rydshift: trait method without its proof");
                 };
-                if let ProofSource::Vtable { supertraits } = &proof.source {
+                if let ProofSource::Vtable { supertraits, .. } = &proof.source {
                     return self.call_vtable_method(
                         *method,
                         proof,
