@@ -232,6 +232,7 @@ impl<'tcx> Classified<'tcx> {
             modules: self.modules,
             island: selection.build,
             instantiated: selection.instantiated.into_iter().collect(),
+            island_threads: self.classification.runs_threads(),
             hosts: self.classification.session.hosts,
             origin: self.origin,
         })
@@ -246,6 +247,8 @@ pub struct Selected<'tcx> {
     island: Option<IslandBuild>,
     /// Its generic functions only an island runs, which the crates that name them instantiate.
     instantiated: Vec<SymbolId>,
+    /// Whether what it sets aside runs threads, its own or a linked crate's island code.
+    island_threads: bool,
     /// Whether the crate's island holds its dependencies' island functions.
     hosts: Hosting,
     origin: Origin,
@@ -285,6 +288,7 @@ impl<'tcx> Selected<'tcx> {
             spans: resolution.spans,
             island,
             island_only: self.instantiated,
+            island_threads: self.island_threads,
             failure: resolution.failure,
             keys: resolution.keys,
             failures: resolution.failures,
@@ -309,6 +313,8 @@ pub struct Resolved<'tcx> {
     island: Option<IslandBuild>,
     /// Its generic functions only an island runs, which the crates that name them instantiate.
     island_only: Vec<SymbolId>,
+    /// Whether what it sets aside runs threads, its own or a linked crate's island code.
+    island_threads: bool,
     failure: Option<ErrorGuaranteed>,
     keys: Vec<(ItemKey, SymbolId)>,
     failures: Vec<Failure>,
@@ -352,6 +358,7 @@ impl Resolved<'_> {
             keys: &self.keys,
             failures: &self.failures,
             island_only: &self.island_only,
+            island_threads: self.island_threads,
             island: self.island.as_ref(),
             layouts: &self.krate.layouts,
             needs: &self.needs,

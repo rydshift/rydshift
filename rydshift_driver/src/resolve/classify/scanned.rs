@@ -61,6 +61,7 @@ pub struct ScannedCrate {
     pub(super) enclosing: BTreeMap<SymbolId, SymbolId>,
     pub(super) forced: BTreeSet<SymbolId>,
     pub(super) island_callers: BTreeMap<Owner, (SymbolId, SpanId)>,
+    pub(super) linked_threads: bool,
     pub(super) session: Session,
     pub(super) island: Option<IslandScan>,
 }
@@ -115,6 +116,7 @@ impl ScannedCrate {
                 forced: self.forced.clone(),
                 anchored: BTreeSet::new(),
                 island_callers: self.island_callers.clone(),
+                linked_threads: self.linked_threads,
                 constructors: BTreeMap::new(),
                 foreign: Vec::new(),
                 platform: BTreeMap::new(),
@@ -283,6 +285,7 @@ impl ScannedCrate {
             forced: self.forced.clone(),
             anchored: super::crossing::proxies::values::anchored(resolver),
             island_callers: self.island_callers.clone(),
+            linked_threads: self.linked_threads,
             constructors,
             foreign: island.foreign.clone(),
             platform: island.platform.clone(),

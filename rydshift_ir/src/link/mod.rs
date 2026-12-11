@@ -292,6 +292,9 @@ pub struct Library {
     /// instantiates in its own island, none of which is in its modules.
     #[serde(default)]
     pub island_only: Vec<SymbolId>,
+    /// Whether what its island runs, or the island of a crate that calls what only an island
+    /// runs of it, runs threads: its own code set aside, or a linked crate's it calls there.
+    pub island_threads: bool,
     /// How its island is built, when it has island functions or hosts its dependencies'.
     pub island: Option<IslandBuild>,
     /// The layouts its items need and hand on.
@@ -362,6 +365,7 @@ impl Library {
             keys: self.keys,
             failures: self.failures,
             island_only: self.island_only,
+            island_threads: self.island_threads,
             identity_templates: self.identity_templates,
             composed_identities: self.composed_identities,
         })
@@ -375,6 +379,7 @@ pub struct LinkedParts {
     pub keys: Vec<(ItemKey, SymbolId)>,
     pub failures: Vec<Failure>,
     pub island_only: Vec<SymbolId>,
+    pub island_threads: bool,
     pub identity_templates: Vec<PortableTemplate>,
     pub composed_identities: Vec<IdentityEntry>,
 }
@@ -400,6 +405,7 @@ pub struct LibraryRef<'ir> {
     pub keys: &'ir [(ItemKey, SymbolId)],
     pub failures: &'ir [Failure],
     pub island_only: &'ir [SymbolId],
+    pub island_threads: bool,
     pub island: Option<&'ir IslandBuild>,
     pub layouts: &'ir Layouts,
     #[serde(skip)]

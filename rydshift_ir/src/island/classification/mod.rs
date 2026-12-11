@@ -5,7 +5,7 @@ use std::path::PathBuf;
 
 use super::manifest::{ForeignImport, LayoutFact, Unit};
 use crate::call::TypeIdentity;
-use crate::need::NeedSite;
+use crate::need::{Need, NeedSite};
 use crate::symbol::{ModuleId, SpanId, SymbolId};
 use crate::translation::Panics;
 
@@ -97,6 +97,9 @@ pub struct Classification {
     /// crate instantiates in its own island, with the first such function and where it is
     /// named: each is set aside with it.
     pub island_callers: BTreeMap<Owner, (SymbolId, SpanId)>,
+    /// Whether code of the crate calls what only an island runs of a linked crate whose island
+    /// code runs threads: it runs them in this crate's island too.
+    pub linked_threads: bool,
     /// The constructors of the types whose values may stay in the island, each with its type:
     /// each builds a value there of fields that cross, for code that cannot run in the island.
     /// One is a candidate, reached by what builds such a value.
@@ -113,6 +116,19 @@ pub struct Classification {
     /// The paths of the crate's items the code written into each module names them by.
     pub renamed: crate::island::renamed::Renamed,
     pub session: Session,
+}
+
+impl Classification {
+    /// Whether the crate's island runs threads: an item of the crate's needs them, which sets
+    /// it aside, or code of the crate runs a linked crate's island code that does.
+    pub fn runs_threads(&self) -> bool {
+        self.linked_threads
+            || self
+                .needs
+                .iter()
+                .flat_map(|item| &item.sites)
+                .any(|site| site.need == Need::Threads)
+    }
 }
 
 /// A host binding an item calls or names: an operation on the platform.

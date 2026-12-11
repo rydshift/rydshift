@@ -75,6 +75,7 @@ pub fn scan_crate(
     }
     let mut platform = BTreeMap::new();
     let mut island_callers = BTreeMap::new();
+    let mut linked_threads = false;
     let mut through = Through::new(resolver);
     for def in tcx.hir_body_owners() {
         // A binding's body is the platform's operation, and the poll and the drop of a future of
@@ -107,22 +108,28 @@ pub fn scan_crate(
             });
         }
         // What a linked crate could not translate runs in the island, which compiles that crate
-        // as it is, where the build has one: what calls it is set aside with it.
-        let island_only = scanned
+        // as it is, where the build has one: what calls it is set aside with it, and runs the
+        // threads that crate's island code runs.
+        let island_only: Vec<SymbolId> = scanned
             .linked
             .iter()
             .filter_map(|item| resolver.symbol_of(*item))
-            .find(|symbol| {
+            .filter(|symbol| {
                 resolver.is_linked_island_only(*symbol)
                     || (crossing.is_some() && resolver.is_linked_failure(*symbol))
             })
-            .or_else(|| {
+            .chain(
                 scanned
                     .bounds
                     .iter()
-                    .find_map(|(bound, ty)| through.island_only(*bound, *ty))
-            });
-        if let Some(symbol) = island_only {
+                    .filter_map(|(bound, ty)| through.island_only(*bound, *ty)),
+            )
+            .collect();
+        linked_threads = linked_threads
+            || island_only
+                .iter()
+                .any(|symbol| resolver.runs_threads_in_island(symbol.krate));
+        if let Some(symbol) = island_only.first().copied() {
             island_callers
                 .entry(by)
                 .or_insert_with(|| (symbol, resolver.span(tcx.def_span(def))));
@@ -261,6 +268,7 @@ pub fn scan_crate(
         enclosing,
         forced: forced.symbols,
         island_callers,
+        linked_threads,
         session,
         island,
     }

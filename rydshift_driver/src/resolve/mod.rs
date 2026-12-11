@@ -106,6 +106,8 @@ pub struct Resolver<'tcx> {
     linked_failure_list: Vec<Failure>,
     /// The generic functions of linked crates that only an island runs.
     linked_island_only: BTreeSet<SymbolId>,
+    /// The linked crates whose island code runs threads.
+    linked_threads: BTreeSet<CrateKey>,
     /// The items the published translation of the crate does not have.
     absent: BTreeSet<ItemPath>,
     /// What each site of the crate demands the layouts of (`layouts/`).
@@ -256,6 +258,11 @@ impl<'tcx> Resolver<'tcx> {
     /// Whether `symbol` is a linked crate's function that only an island runs.
     pub fn is_linked_island_only(&self, symbol: SymbolId) -> bool {
         self.linked_island_only.contains(&symbol)
+    }
+
+    /// Whether the island code of the linked crate `krate` runs threads.
+    pub fn runs_threads_in_island(&self, krate: CrateKey) -> bool {
+        self.linked_threads.contains(&krate)
     }
 
     /// Whether `def_id` is an item that is not translated.
