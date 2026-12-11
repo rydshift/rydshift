@@ -214,6 +214,7 @@ impl<'tcx> Resolver<'tcx> {
         self.set_aside = set_aside;
         self.islands = islands;
         self.opaque = opaque;
+        self.caches.island_only_impls.get_mut().clear();
         self
     }
 

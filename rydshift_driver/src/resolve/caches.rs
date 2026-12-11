@@ -1,7 +1,8 @@
 //! Per-session and per-`Resolver` memoization tables for hot rustc queries (`std_path`, `std_key`,
-//! `std_trait_def`, `core_trait_at`, `select_impl`, `holds`, `requirement_caller`, `decided_for`,
-//! `resolve_type`, `closure_cloning`, `type_layout`, `codec_needs_of`, `thread_local_part`,
-//! `mono::root_instances`, and MIR projection templates).
+//! the need of naming a standard function, `std_trait_def`, `core_trait_at`, `select_impl`,
+//! `holds`, `requirement_caller`, `decided_for`, `resolve_type`, `closure_cloning`,
+//! `type_layout`, `codec_needs_of`, `thread_local_part`, `mono::root_instances`, and MIR
+//! projection templates).
 
 use std::cell::{Cell, OnceCell, RefCell};
 use std::rc::Rc;
@@ -12,6 +13,7 @@ use rustc_middle::ty::{self, GenericArgsRef, TraitRef, Ty, TypingEnv};
 use rydshift_ir::decisions::Decided;
 use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::layout::TypeLayout;
+use rydshift_ir::need::Need;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{CrateKey, SymbolId};
 use rydshift_ir::types::{Cloning, Type};
@@ -25,6 +27,7 @@ struct SessionCaches {
     core_traits: FxHashMap<&'static str, Option<DefId>>,
     std_paths: FxHashMap<DefId, String>,
     std_keys: FxHashMap<DefId, String>,
+    std_function_needs: FxHashMap<DefId, Option<Need>>,
 }
 
 thread_local! {
@@ -84,6 +87,28 @@ pub(super) fn cached_std_key(def_id: DefId, compute: impl FnOnce() -> String) ->
         }
     });
     key
+}
+
+/// The need of naming the standard function `def_id`, which its path and signature decide.
+pub(super) fn cached_std_function_need(
+    def_id: DefId,
+    compute: impl FnOnce() -> Option<Need>,
+) -> Option<Need> {
+    let hit = SESSION.with_borrow(|session| {
+        session
+            .as_ref()
+            .and_then(|caches| caches.std_function_needs.get(&def_id).copied())
+    });
+    if let Some(found) = hit {
+        return found;
+    }
+    let need = compute();
+    SESSION.with_borrow_mut(|session| {
+        if let Some(caches) = session.as_mut() {
+            caches.std_function_needs.insert(def_id, need);
+        }
+    });
+    need
 }
 
 pub(super) fn cached_core_crate(compute: impl FnOnce() -> Option<CrateNum>) -> Option<CrateNum> {
@@ -176,6 +201,8 @@ pub(super) struct ResolverCaches<'tcx> {
     pub(super) mono_by_root: OnceCell<FxHashMap<DefId, Vec<GenericArgsRef<'tcx>>>>,
     /// Memoized uninstantiated MIR projection `(declaration, args)` pairs per `DefId`.
     pub(super) mir_projections: RefCell<FxHashMap<DefId, MirProjectionList<'tcx>>>,
+    /// Memoized `only_the_island_runs(implementation)`, which the items set aside decide.
+    pub(super) island_only_impls: RefCell<FxHashMap<DefId, bool>>,
     /// Keeps the thread-local `SessionCaches` alive for this `Resolver`.
     _session: SessionGuard,
 }
@@ -197,6 +224,7 @@ impl<'tcx> ResolverCaches<'tcx> {
             thread_local_initializers: OnceCell::new(),
             mono_by_root: OnceCell::new(),
             mir_projections: RefCell::default(),
+            island_only_impls: RefCell::default(),
             _session: SessionGuard::enter(),
         }
     }

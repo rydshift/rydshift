@@ -16,6 +16,7 @@ pub(super) use super::type_needs::type_needs;
 pub(in crate::resolve) use super::type_needs::{has_needs, static_mut_place};
 use super::type_needs::{pointer_cast_need, pointer_function_need};
 use crate::resolve::Resolver;
+use crate::resolve::caches::cached_std_function_need;
 use crate::resolve::host::has_host_attribute;
 use crate::resolve::paths::std_key;
 use crate::resolve::selection::revealed;
@@ -223,8 +224,10 @@ impl<'tcx> BodyScan<'_, 'tcx> {
             {
                 return Some(Need::RawPointer);
             }
-            Need::of_std_function(&path)
-                .or_else(|| pointer_function_need(self.tcx, *function, &path))
+            cached_std_function_need(*function, || {
+                Need::of_std_function(&path)
+                    .or_else(|| pointer_function_need(self.tcx, *function, &path))
+            })
         }
     }
 }

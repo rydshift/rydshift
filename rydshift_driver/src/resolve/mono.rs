@@ -94,7 +94,18 @@ impl<'tcx> Resolver<'tcx> {
     /// or the impl of a supertrait for its type is one, whose record its own holds. Whatever
     /// reaches the impl through its trait reaches the supertrait's methods too.
     pub(in crate::resolve) fn only_the_island_runs(&self, implementation: DefId) -> bool {
-        !self.set_aside.is_empty() && self.island_runs(implementation, ISLAND_BOUND_DEPTH)
+        if self.set_aside.is_empty() {
+            return false;
+        }
+        if let Some(known) = self.caches.island_only_impls.borrow().get(&implementation) {
+            return *known;
+        }
+        let runs = self.island_runs(implementation, ISLAND_BOUND_DEPTH);
+        self.caches
+            .island_only_impls
+            .borrow_mut()
+            .insert(implementation, runs);
+        runs
     }
 
     fn island_runs(&self, implementation: DefId, depth: u8) -> bool {
