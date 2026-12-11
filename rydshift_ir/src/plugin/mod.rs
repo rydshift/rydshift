@@ -232,10 +232,11 @@ fn answer(back_end: &dyn Codegen, request: Request) -> Result<Answer, String> {
 
 /// Asks the plugin at `path` `envelope`, and gives its answer, or why there is none. A plugin is
 /// given no deadline: what it does is bounded by what it is handed, as what rustc compiles is.
-pub fn ask(path: &Path, envelope: &Envelope) -> Result<Answer, String> {
+pub fn ask(path: &Path, envelope: Envelope) -> Result<Answer, String> {
     // A proof the request holds in many places is written once, and read back shared.
-    let bytes = crate::shared::sharing(|| crate::wire::to_vec(envelope))
+    let bytes = crate::shared::sharing(|| crate::wire::to_vec(&envelope))
         .map_err(|error| format!("cannot write the request to the back end: {error}"))?;
+    drop(envelope);
     let mut child = Command::new(path)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())

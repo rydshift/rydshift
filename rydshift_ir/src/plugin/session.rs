@@ -62,10 +62,12 @@ impl PluginSession {
         })
     }
 
-    /// Sends one request envelope to the live plugin worker and reads its framed answer.
-    pub fn ask(&mut self, envelope: &Envelope) -> Result<Answer, String> {
-        let bytes = crate::shared::sharing(|| crate::wire::to_vec(envelope))
+    /// Sends one request envelope to the live plugin worker and reads its framed answer. Neither
+    /// the request nor its bytes are kept while the plugin answers, which a crate's are large.
+    pub fn ask(&mut self, envelope: Envelope) -> Result<Answer, String> {
+        let bytes = crate::shared::sharing(|| crate::wire::to_vec(&envelope))
             .map_err(|error| format!("cannot write the request to the back end: {error}"))?;
+        drop(envelope);
         let len = u64::try_from(bytes.len())
             .map_err(|error| format!("cannot write the request to the back end: {error}"))?;
         let Some(stdin) = self.stdin.as_mut() else {
@@ -80,6 +82,7 @@ impl PluginSession {
                 self.failed_or(format!("cannot write the request to the back end: {error}"))
             );
         }
+        drop(bytes);
         let mut header = [0u8; 8];
         if let Err(error) = self.stdout.read_exact(&mut header) {
             return Err(self.failed_or(format!(
@@ -176,6 +179,9 @@ pub(super) fn serve_loop<B: Codegen>(make: impl Fn(Options) -> B) -> ExitCode {
                 return ExitCode::FAILURE;
             }
         };
+        // A crate's request is large, and is not kept while it is answered.
+        buffer.clear();
+        buffer.shrink_to_fit();
         let back_end = match &cached {
             Some((options, _)) if *options == envelope.options => None,
             _ => Some((envelope.options, make(envelope.options))),

@@ -77,7 +77,7 @@ use call::Proof;
 use decisions::Decisions;
 use item::Item;
 use layout::Layouts;
-use symbol::{CrateKey, Location, ModuleId, SpanId, SymbolId, SymbolTable};
+use symbol::{CrateKey, Location, ModuleId, SpanId, SpanLocations, SymbolId, SymbolTable};
 
 /// What a crate is built as.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
@@ -291,11 +291,11 @@ impl Crate {
 
 /// Where the spans of the crates a crate links are in their sources.
 #[derive(Debug, Default)]
-pub struct LinkedLocations(BTreeMap<CrateKey, Vec<Location>>);
+pub struct LinkedLocations(BTreeMap<CrateKey, SpanLocations>);
 
 impl LinkedLocations {
     /// Where `span` is in the source of the linked crate it belongs to.
-    pub fn get(&self, span: SpanId) -> Option<&Location> {
+    pub fn get(&self, span: SpanId) -> Option<Location> {
         self.0.get(&span.krate)?.get(span.index)
     }
 }
@@ -317,7 +317,7 @@ pub struct Linked {
     /// (`host::swift::isolation::bound_types`).
     pub bound: Vec<SymbolId>,
     /// Where each of its spans is in its source.
-    pub spans: Vec<Location>,
+    pub spans: SpanLocations,
     /// The layouts its items need and hand on.
     pub layouts: Layouts,
     /// The closures of its own a worker's message may hold, by where each is written.

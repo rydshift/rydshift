@@ -152,7 +152,7 @@ impl Plugin {
         let Answer::Generated {
             generated,
             reported,
-        } = session.ask(&Envelope {
+        } = session.ask(Envelope {
             options: self.options,
             request,
         })?
@@ -169,7 +169,7 @@ impl Plugin {
     fn ask(&self, request: Request) -> Result<Answer, String> {
         ask(
             &self.path,
-            &Envelope {
+            Envelope {
                 options: self.options,
                 request,
             },

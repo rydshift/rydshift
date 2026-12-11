@@ -25,7 +25,7 @@ use crate::island::manifest::IslandBuild;
 use crate::layout::{IdentityEntry, Layouts};
 use crate::reach::ReachUnit;
 use crate::shared::{PoolReader, RecordPlace};
-use crate::symbol::{CrateKey, Location, SpanId, Symbol, SymbolId};
+use crate::symbol::{CrateKey, Location, SpanId, SpanLocations, Symbol, SymbolId};
 use crate::types::{FloatType, IntType};
 use crate::{Linked, Module, Origin, TableGroup, TargetFamily};
 
@@ -281,7 +281,7 @@ pub struct Library {
     /// Its modules, with where the record of each item is.
     pub modules: Vec<ModuleEntry>,
     /// Where each of its spans is in its source.
-    pub spans: Vec<Location>,
+    pub spans: SpanLocations,
     /// Its items, by the index of their ids.
     pub symbols: Vec<Symbol>,
     /// The key of each of its items.
@@ -395,7 +395,7 @@ pub struct LibraryRef<'ir> {
     pub links: Vec<CrateKey>,
     #[serde(skip)]
     pub modules: &'ir [Module],
-    pub spans: &'ir [Location],
+    pub spans: &'ir SpanLocations,
     pub symbols: &'ir [Symbol],
     pub keys: &'ir [(ItemKey, SymbolId)],
     pub failures: &'ir [Failure],

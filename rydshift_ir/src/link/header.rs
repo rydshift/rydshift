@@ -19,7 +19,7 @@ use crate::island::manifest::IslandBuild;
 use crate::layout::{IdentityEntry, Layouts};
 use crate::reach::ReachUnit;
 use crate::shared::{PoolReader, RecordPlace};
-use crate::symbol::{CrateKey, Location, SpanId, Symbol, SymbolId};
+use crate::symbol::{CrateKey, SpanId, SpanLocations, Symbol, SymbolId};
 use crate::{Origin, TableGroup, TargetFamily};
 
 /// What the crates that call an item read of it beside the item, as written.
@@ -54,7 +54,7 @@ struct LibraryCore {
     target_family: TargetFamily,
     table_group: TableGroup,
     links: Vec<CrateKey>,
-    spans: Vec<Location>,
+    spans: SpanLocations,
     symbols: Vec<Symbol>,
     keys: Vec<(ItemKey, SymbolId)>,
     failures: Vec<Failure>,

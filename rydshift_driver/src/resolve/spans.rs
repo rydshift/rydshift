@@ -2,8 +2,10 @@
 
 use rustc_data_structures::fx::FxHashMap;
 use rustc_middle::ty::TyCtxt;
-use rustc_span::{RemapPathScopeComponents, Span};
-use rydshift_ir::symbol::{CrateKey, Location, PanicLocation, SourceFileId, SpanId};
+use rustc_span::{BytePos, RemapPathScopeComponents, Span};
+use rydshift_ir::symbol::{
+    CrateKey, FileOfSpans, PanicLocation, SourceFileId, SpanId, SpanLocations,
+};
 
 /// The source positions of the crate's IR that it refers to by `SpanId`.
 pub struct SpanTable {
@@ -70,21 +72,23 @@ impl SpanTable {
 
     /// Where each span is in its file, for the sessions of the crates that link this one, which
     /// do not have its source.
-    pub fn locations(&self, tcx: TyCtxt<'_>) -> Vec<Location> {
+    pub fn locations(&self, tcx: TyCtxt<'_>) -> SpanLocations {
         let source_map = tcx.sess.source_map();
-        self.spans
-            .iter()
-            .map(|span| {
-                let start = source_map.lookup_char_pos(span.lo());
-                Location {
-                    file: source_map
+        let mut locations = SpanLocations::default();
+        // Each file by where it begins, which no other file shares.
+        let mut files: FxHashMap<BytePos, FileOfSpans> = FxHashMap::default();
+        for span in &self.spans {
+            let start = source_map.lookup_char_pos(span.lo());
+            let file = *files.entry(start.file.start_pos).or_insert_with(|| {
+                locations.file(
+                    source_map
                         .filename_for_diagnostics(&start.file.name)
                         .to_string(),
-                    line: start.line,
-                    column: start.col.0.saturating_add(1),
-                }
-            })
-            .collect()
+                )
+            });
+            locations.push(file, start.line, start.col.0.saturating_add(1));
+        }
+        locations
     }
 }
 

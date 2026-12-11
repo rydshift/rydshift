@@ -111,13 +111,16 @@ pub(crate) fn install(arguments: &[String]) -> Result<(), String> {
         ));
     }
     let built = executable(&staging)?;
-    let envelope = Envelope {
-        options: Options {
-            islands: Islands::Disabled,
+    let Answer::Capabilities(capabilities) = ask(
+        &built,
+        Envelope {
+            options: Options {
+                islands: Islands::Disabled,
+            },
+            request: Request::Capabilities,
         },
-        request: Request::Capabilities,
-    };
-    let Answer::Capabilities(capabilities) = ask(&built, &envelope)? else {
+    )?
+    else {
         return Err(
             "rydshift: the plugin answered a request for its capabilities with something else"
                 .to_owned(),

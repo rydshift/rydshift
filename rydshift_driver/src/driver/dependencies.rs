@@ -15,7 +15,7 @@ use rydshift_ir::island::home::{IslandHome, reaches_island_functions};
 use rydshift_ir::island::manifest::{IslandBuild, Manifest, Unit};
 use rydshift_ir::link::{Library, read_crate_declarations, read_library};
 use rydshift_ir::reach::{UnitIndex, instance_uses, reach_from};
-use rydshift_ir::symbol::{CrateKey, Location, SpanId, SymbolId, SymbolTable};
+use rydshift_ir::symbol::{CrateKey, Location, SpanId, SpanLocations, SymbolId, SymbolTable};
 use rydshift_ir::{Crate, CrateKind, LinkedLocations, Origin};
 
 use super::back_end::Plugin;
@@ -291,7 +291,7 @@ fn program_island(reaches: &[Reach]) -> Option<PathBuf> {
 }
 
 /// A dependency as a crate of its own, where its spans are, and how its island is built.
-type Assembled = (Crate, Vec<Location>, Option<IslandBuild>);
+type Assembled = (Crate, SpanLocations, Option<IslandBuild>);
 
 /// The crates of the build, read from their link files as they are needed.
 struct Crates<'path> {
@@ -421,14 +421,14 @@ fn not_kept(key: CrateKey) -> String {
 /// reporting across parallel workers.
 struct Buffered<'krate> {
     key: CrateKey,
-    locations: &'krate [Location],
+    locations: &'krate SpanLocations,
     linked: &'krate LinkedLocations,
     failed: Cell<bool>,
     lines: RefCell<Vec<String>>,
 }
 
 impl Buffered<'_> {
-    fn location(&self, span: SpanId) -> Option<&Location> {
+    fn location(&self, span: SpanId) -> Option<Location> {
         if span.krate == self.key {
             return self.locations.get(span.index);
         }

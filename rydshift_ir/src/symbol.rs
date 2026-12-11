@@ -109,6 +109,53 @@ impl std::fmt::Display for Location {
     }
 }
 
+/// Where each span of a crate is in its source, kept for the sessions of the crates that link
+/// it: each file is named once, and each span names its file by its place among them, as a
+/// crate's spans are hundreds of thousands in a few files.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug, Default)]
+pub struct SpanLocations {
+    files: Vec<String>,
+    positions: Vec<SpanPosition>,
+}
+
+/// A file a crate's spans are in, by its place among them.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct FileOfSpans(usize);
+
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+struct SpanPosition {
+    file: usize,
+    line: usize,
+    column: usize,
+}
+
+impl SpanLocations {
+    /// Names a file the crate's spans are in, which `push` refers to by the place this gives.
+    pub fn file(&mut self, name: String) -> FileOfSpans {
+        self.files.push(name);
+        FileOfSpans(self.files.len().saturating_sub(1))
+    }
+
+    /// The next span is in `file`, at `line` and `column`.
+    pub fn push(&mut self, file: FileOfSpans, line: usize, column: usize) {
+        self.positions.push(SpanPosition {
+            file: file.0,
+            line,
+            column,
+        });
+    }
+
+    /// Where the span at `index` is.
+    pub fn get(&self, index: usize) -> Option<Location> {
+        let position = self.positions.get(index)?;
+        Some(Location {
+            file: self.files.get(position.file)?.clone(),
+            line: position.line,
+            column: position.column,
+        })
+    }
+}
+
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub struct Symbol {
     /// The item's Rust name, as written.
@@ -172,8 +219,37 @@ impl SymbolTable {
 
 #[cfg(test)]
 mod tests {
-    use super::{CallerLocation, PanicLocation, SourceFileId};
+    use super::{CallerLocation, Location, PanicLocation, SourceFileId, SpanLocations};
     use crate::item::{CallerKind, RequirementCaller};
+
+    #[test]
+    fn spans_name_their_file_once_and_read_back_where_they_are() -> Result<(), String> {
+        let mut locations = SpanLocations::default();
+        let first = locations.file("src/lib.rs".to_owned());
+        let second = locations.file("src/other.rs".to_owned());
+        locations.push(first, 3, 1);
+        locations.push(second, 7, 9);
+        locations.push(first, 4, 2);
+        let bytes = crate::wire::to_vec(&locations).map_err(|error| error.to_string())?;
+        let read: SpanLocations =
+            crate::wire::from_slice(&bytes).map_err(|error| error.to_string())?;
+        assert_eq!(read, locations);
+        assert_eq!(read.files.len(), 2);
+        assert_eq!(
+            read.get(2),
+            Some(Location {
+                file: "src/lib.rs".to_owned(),
+                line: 4,
+                column: 2,
+            })
+        );
+        assert_eq!(
+            read.get(1).map(|location| location.to_string()),
+            Some("src/other.rs:7:9".to_owned())
+        );
+        assert_eq!(read.get(3), None);
+        Ok(())
+    }
 
     #[test]
     fn panic_locations_round_trip_through_json() -> Result<(), serde_json::Error> {

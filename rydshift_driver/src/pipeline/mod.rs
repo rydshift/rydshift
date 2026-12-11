@@ -29,7 +29,7 @@ use rydshift_ir::link::{
     BodyWriter, Failure, ItemKey, ItemPath, LibraryRef, LinkedParts, PortableNeed,
     PortableTemplate, PortableType,
 };
-use rydshift_ir::symbol::{Location, SymbolId};
+use rydshift_ir::symbol::{SpanLocations, SymbolId};
 use rydshift_ir::translation::Translation;
 use rydshift_ir::{Crate, CrateKind, Origin};
 
@@ -328,12 +328,12 @@ pub struct Resolved<'tcx> {
 
 impl Resolved<'_> {
     /// Where each span of the crate is in its source.
-    pub fn locations(&self) -> Vec<Location> {
+    pub fn locations(&self) -> SpanLocations {
         self.spans.locations(self.tcx)
     }
 
     /// The crate as the crates that link it read it, its spans at `locations`.
-    pub fn library<'r>(&'r self, locations: &'r [Location]) -> LibraryRef<'r> {
+    pub fn library<'r>(&'r self, locations: &'r SpanLocations) -> LibraryRef<'r> {
         LibraryRef {
             key: self.krate.key,
             name: &self.krate.name,
