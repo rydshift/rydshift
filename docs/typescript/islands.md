@@ -99,7 +99,9 @@ process's working directory, changes a file's mode, and finds the account's home
 `current_directory`, `change_directory`, `change_mode` and `home_directory` of the module
 `rydshift`. WASI's `filestat` has no permissions, so the host writes them in the four bytes after
 the file's kind, which its layout leaves unused, and the C library reads them into `st_mode`.
-`duplicate` of the module `rydshift` is `F_DUPFD`: a duplicate is the same entry under another
+`nice` of the module `rydshift` runs on the calling thread, a worker of its own, through Node's
+`os.setPriority`, as musl's `nice` moves a priority. `duplicate` of the module `rydshift` is
+`F_DUPFD`: a duplicate is the same entry under another
 number of the worker's table, and a duplicate of a standard stream is one the worker reads or
 writes as the process's own. Which standard streams are open is a bit each in what the threads
 share, and a closed one's number is the worker's to give the next descriptor. The worker starts

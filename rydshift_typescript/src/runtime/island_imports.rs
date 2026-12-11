@@ -274,7 +274,8 @@ const ERROR_MODULE: &str = "rydshift";
 /// value through the seventh, its standard library numbers, kinds and words an error of the
 /// operating system as the host does through the next three (`host-errors.ts`), and its C
 /// library reads and changes the process's working directory, changes a file's mode, finds the
-/// account's home directory and duplicates a descriptor through the last five.
+/// account's home directory, duplicates a descriptor and moves the calling thread's scheduling
+/// priority through the last six.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ErrorFunction {
     ErrorFormat,
@@ -292,10 +293,11 @@ pub enum ErrorFunction {
     ChangeMode,
     HomeDirectory,
     Duplicate,
+    Nice,
 }
 
 impl ErrorFunction {
-    pub const ALL: [Self; 15] = [
+    pub const ALL: [Self; 16] = [
         Self::ErrorFormat,
         Self::ErrorText,
         Self::ErrorSource,
@@ -311,6 +313,7 @@ impl ErrorFunction {
         Self::ChangeMode,
         Self::HomeDirectory,
         Self::Duplicate,
+        Self::Nice,
     ];
 
     pub const fn as_str(self) -> &'static str {
@@ -330,6 +333,7 @@ impl ErrorFunction {
             Self::ChangeMode => "change_mode",
             Self::HomeDirectory => "home_directory",
             Self::Duplicate => "duplicate",
+            Self::Nice => "nice",
         }
     }
 }

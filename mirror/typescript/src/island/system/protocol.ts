@@ -31,6 +31,7 @@ export const Errno = {
 	NOTDIR: 54,
 	NOTSOCK: 57,
 	NOTSUP: 58,
+	PERM: 63,
 	PIPE: 64,
 	PROTONOSUPPORT: 66,
 	PROTOTYPE: 67,

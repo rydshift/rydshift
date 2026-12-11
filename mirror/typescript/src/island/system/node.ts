@@ -157,6 +157,13 @@ interface Builtins {
 	getBuiltinModule?(name: "node:dgram"): DgramModule;
 	getBuiltinModule?(name: "node:dns"): DnsModule;
 	getBuiltinModule?(name: "node:worker_threads"): WorkerThreadsModule;
+	getBuiltinModule?(name: "node:os"): OsModule;
+}
+
+/** Node's `os`, by what an island asks of it: the calling thread's scheduling priority. */
+export interface OsModule {
+	getPriority(pid: number): number;
+	setPriority(pid: number, priority: number): void;
 }
 
 declare const process: Builtins | undefined;
@@ -178,6 +185,11 @@ export function dnsModule(): DnsModule {
 	const found = typeof process === "undefined" ? undefined : process.getBuiltinModule?.("node:dns");
 	if (found === undefined) throw new Error("the worker of an island's descriptors runs where there is no `node:dns`");
 	return found;
+}
+
+/** Node's `os`, where there is a process. */
+export function osModule(): OsModule | undefined {
+	return typeof process === "undefined" ? undefined : process.getBuiltinModule?.("node:os");
 }
 
 export function childProcessModule(): ChildProcessModule {

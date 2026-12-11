@@ -9,7 +9,7 @@ import { HostProxies, proxyImports } from "./proxies.ts";
 import type { SystemClient } from "./system/client.ts";
 import { ask, guarded, type Reach, systemImports } from "./system/imports.ts";
 import { pollOneoff } from "./system/poll-oneoff.ts";
-import { processImports } from "./system/process-imports.ts";
+import { priorityImports, processImports } from "./system/process-imports.ts";
 import { directoryImports, socketImports } from "./system/socket-imports.ts";
 import { OPEN_STREAMS } from "./threads.ts";
 import { argumentStrings, environmentStrings, stringSizes, writeStrings } from "./wasi-strings.ts";
@@ -366,6 +366,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 			}),
 			...proxyImports(proxies, memory, threaded?.spawned === true),
 			...directoryImports(reach),
+			...priorityImports(reach),
 			/** `F_DUPFD`: `fd` again at the lowest free descriptor from `lowest`. */
 			duplicate: (fd: number, lowest: number, at: bigint): number => guarded(reach, () => {
 				const answered = ask(reach, isStream(fd) ? { op: "duplicate_stream", stream: fd, lowest } : { op: "duplicate", fd, lowest });
