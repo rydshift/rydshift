@@ -426,8 +426,12 @@ fn rewrite_binary(args: &mut Vec<String>, unit: Unit, crate_name: &str) -> Resul
 
 /// Runs rustc on `args` as cargo asked, with nothing written into the crate: the code the
 /// analysis read, so a crate for the target is told of the tool as the analysis told it, and
-/// its traits are proved as the analysis proved them.
+/// its traits are proved as the analysis proved them. Its lints ran when it was analysed, and a
+/// package the island compiles from a copy is a path dependency, whose lints cargo leaves on.
 fn compiled_as_it_is(mut args: Vec<String>) -> ExitCode {
+    if !args.iter().any(|argument| argument == "--cap-lints") {
+        args.extend(["--cap-lints".to_owned(), "allow".to_owned()]);
+    }
     if for_target(&args) {
         let platforms = match island_platforms() {
             Ok(platforms) => platforms,

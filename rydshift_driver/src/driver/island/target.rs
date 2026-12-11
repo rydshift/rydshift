@@ -34,16 +34,6 @@ impl CompiledTarget {
         ]
     }
 
-    /// What the crate the island is built from is linked with besides: the libraries and objects
-    /// of a target rustc lacks, which rustc looks for under the target's own name.
-    pub fn link_flags(&self) -> Vec<String> {
-        self.island
-            .native()
-            .map(|native| format!("-Lnative={}", native.display()))
-            .into_iter()
-            .collect()
-    }
-
     /// What a build script that compiles C for the island is told, with threads where `threads`
     /// says.
     pub fn c_environment(&self, threads: bool) -> Vec<(String, OsString)> {
@@ -51,12 +41,20 @@ impl CompiledTarget {
     }
 
     /// The flags every crate of the island is compiled with besides: the sysroot whose standard
-    /// library panics as `panics` says.
+    /// library panics as `panics` says, and the libraries and objects of a target rustc lacks,
+    /// which rustc looks for under the target's own name. A dependency that declares a library of
+    /// its own to link, as cargo builds every crate type a package declares, links with them too.
     pub fn rust_flags(&self, panics: Panics) -> Vec<String> {
-        vec![
+        let mut flags = vec![
             "--sysroot".to_owned(),
             self.island.sysroot(panics).display().to_string(),
-        ]
+        ];
+        flags.extend(
+            self.island
+                .native()
+                .map(|native| format!("-Lnative={}", native.display())),
+        );
+        flags
     }
 }
 

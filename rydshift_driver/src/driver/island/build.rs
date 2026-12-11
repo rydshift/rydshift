@@ -153,9 +153,8 @@ fn build_island(
         PanicFlags::Environment { name, value } => build.env(name, value),
         PanicFlags::Configuration(setting) => build.args(["--config", &setting]),
     };
-    let linked = compiled.link_flags();
-    if !artifact.flags.is_empty() || !linked.is_empty() {
-        build.arg("--").args(&artifact.flags).args(linked);
+    if !artifact.flags.is_empty() {
+        build.arg("--").args(&artifact.flags);
     }
     // Every crate of the island goes through the wrapper, a dependency with island functions
     // the package reaches too.
