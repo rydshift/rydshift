@@ -78,6 +78,7 @@ export interface HostFileSystem {
 	rmdirSync(path: HostPath): void;
 	rmSync(path: HostPath, options: { recursive: true }): void;
 	unlinkSync(path: HostPath): void;
+	readFileSync(path: HostPath): Uint8Array;
 	opendirSync(path: HostPath, options: DirOptions): HostDir;
 	realpathSync: { native(path: HostPath, options: BufferOptions): Uint8Array };
 	constants: Readonly<Record<string, number>>;

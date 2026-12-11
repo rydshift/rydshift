@@ -81,6 +81,26 @@ own do (`docs/islands.md`). `proc_exit` is the one that cannot return, so
 `std::process::exit` inside an island is exact where there is a process to end and not in a browser,
 where it unwinds through the island.
 
+The host gives an island every call of WASI's first version, and the module `rydshift_sockets`,
+which the island's C library makes sockets, resolves names and makes pipes through
+(`docs/islands.md`). The standard streams are each thread's host's own; every other descriptor is
+held by one worker of the island's, started as the island is made where it makes any and the
+program runs in a process (`system/`). The worker never waits: a thread sends it a call with a
+shared channel and waits on the channel, and the worker answers into it at once or once the event
+the call needs has come. The program's thread sends to it directly, and each thread of the island
+through a broadcast channel named in what the threads share. The worker holds files and
+directories by the host's descriptors, every path under the root, which is the island's one
+preopened directory, and each file's offset, since Node has no `lseek`; sockets through Node's
+`net` and `dgram`, what arrives held until the island reads it; names through `dns.lookup`, each
+failure the `EAI_` code of the island's C library with the host's own text of it; and pipes,
+which Node makes none of, in its own memory. `poll_oneoff` on any of them waits in the worker
+until one is ready or the earliest clock is due. The island's C library reads and changes the
+process's working directory, changes a file's mode, and finds the account's home, through
+`current_directory`, `change_directory`, `change_mode` and `home_directory` of the module
+`rydshift`. WASI's `filestat` has no permissions, so the host writes them in the four bytes after
+the file's kind, which its layout leaves unused, and the C library reads them into `st_mode`. Where there is no process, the
+island is given the root and every call on it fails as unsupported, as the program's own do.
+
 An island compiled for threads imports its memory: `Island.load` makes it shared and addressed by 64
 bits, as large as the import section asks (`memory.ts`), and refuses one addressed by 32, and every
 thread is a worker of the runtime's (`thread.ts`) over the same module and memory, started by the

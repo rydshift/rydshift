@@ -6,6 +6,7 @@ import { at, type Location } from "../lang/location.ts";
 import { CANNOT_BLOCK, canBlock } from "./blocking.ts";
 import { buffer, bytes, bytesOf, importedMemory, type MemoryLimits, place, wideSharedMemory } from "./memory.ts";
 import { persistentSpawner, Spawner, spawnFromProgram } from "./spawning.ts";
+import { startSystem, type System } from "./system/client.ts";
 import { control } from "./threads.ts";
 import { type Host, refuseToWait, wasiHost } from "./wasi.ts";
 import { thrownBy } from "./proxies.ts";
@@ -89,16 +90,32 @@ function initialized(exports: WebAssembly.Exports): undefined {
 	if (typeof initialize === "function") initialize();
 }
 
+/** The calls of WASI that only an island with files, directories, sockets or pipes makes. */
+const SYSTEM_CALLS = new Set(["fd_prestat_get", "path_open", "fd_readdir"]);
+
+/**
+ * The worker that holds the descriptors of the island `module`, where the island makes any and
+ * the program runs in a process.
+ */
+async function systemOf(module: WebAssembly.Module): Promise<System | undefined> {
+	const needed = WebAssembly.Module.imports(module).some((imported) =>
+		imported.module === "rydshift_sockets" || (imported.module === "wasi_snapshot_preview1" && SYSTEM_CALLS.has(imported.name))
+	);
+	return needed ? startSystem() : undefined;
+}
+
 /** Instantiates the island in `bytes` and runs its initialisation. */
 export async function instantiate(bytes: BufferSource): Promise<Instance> {
+	const module = await WebAssembly.compile(bytes);
 	const imported = importedMemory(bytesOf(bytes));
-	if (imported !== undefined) return instantiateThreaded(await WebAssembly.compile(bytes), imported);
+	if (imported !== undefined) return instantiateThreaded(module, imported);
+	const system = await systemOf(module);
 	let memory: WebAssembly.Memory | undefined;
 	const host = wasiHost(() => {
 		if (memory === undefined) throw new Error("the island reached its host before it had a memory");
 		return memory;
-	});
-	const { instance } = await WebAssembly.instantiate(bytes, host.imports);
+	}, undefined, () => system?.client);
+	const instance = await WebAssembly.instantiate(module, host.imports);
 	if (!(instance.exports.memory instanceof WebAssembly.Memory)) {
 		throw new Error("the island exports no memory");
 	}
@@ -126,7 +143,8 @@ function sharedMemory(limits: MemoryLimits): WebAssembly.Memory {
  */
 async function instantiateThreaded(module: WebAssembly.Module, limits: MemoryLimits): Promise<Instance> {
 	const memory = sharedMemory(limits);
-	const shared = { module, memory, control: control() };
+	const system = await systemOf(module);
+	const shared = { module, memory, control: control(), system: system?.name };
 	// A thread that may not wait starts no thread: nothing of the island then waits on it.
 	const waits = canBlock();
 	const spawner = inProcess() || !waits ? new Spawner(shared, false) : await persistentSpawner(shared);
@@ -135,7 +153,7 @@ async function instantiateThreaded(module: WebAssembly.Module, limits: MemoryLim
 		refuseToWait(host);
 		return -NOT_SUPPORTED;
 	};
-	const host: Host = wasiHost(() => memory, { memory, spawn, spawned: false });
+	const host: Host = wasiHost(() => memory, { memory, spawn, spawned: false }, () => system?.client);
 	const instance = await WebAssembly.instantiate(module, host.imports);
 	initialized(instance.exports);
 	return new Instance(instance.exports, memory, host, true);

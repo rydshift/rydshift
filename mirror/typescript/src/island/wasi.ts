@@ -6,6 +6,10 @@ import { CANNOT_BLOCK, block, canBlock } from "./blocking.ts";
 import { ERROR_MODULE, errorImports, HostErrors } from "./host-errors.ts";
 import { buffer, bytes, place } from "./memory.ts";
 import { HostProxies, proxyImports } from "./proxies.ts";
+import type { SystemClient } from "./system/client.ts";
+import { type Reach, systemImports } from "./system/imports.ts";
+import { pollOneoff } from "./system/poll-oneoff.ts";
+import { directoryImports, socketImports } from "./system/socket-imports.ts";
 import { argumentStrings, environmentStrings, stringSizes, writeStrings } from "./wasi-strings.ts";
 
 /**
@@ -19,6 +23,8 @@ const THREAD_SPAWN = "thread-spawn";
 /** Where an island compiled for threads imports its memory from, and that import's name. */
 const MEMORY_MODULE = "env";
 const MEMORY = "memory";
+/** The module an island makes its sockets, resolves names and makes pipes through. */
+const SOCKET_MODULE = "rydshift_sockets";
 
 // The error numbers of WASI the host answers with.
 const SUCCESS = 0;
@@ -28,7 +34,6 @@ const ILLEGAL_SEQUENCE = 25;
 const INTERRUPTED = 27;
 const INVALID = 28;
 const IO = 29;
-const NOT_A_DIRECTORY = 54;
 const NOT_SUPPORTED = 58;
 const INVALID_SEEK = 70;
 
@@ -61,17 +66,6 @@ const FILESTAT_SIZE = 64;
 const FILESTAT_FILETYPE = 16;
 /** The most bytes the platform's random generator fills at a time. */
 const RANDOM_CHUNK = 65_536;
-
-// A subscription of `poll_oneoff`, and the event it answers one with.
-const SUBSCRIPTION_SIZE = 48;
-const EVENT_SIZE = 32;
-const CLOCK_EVENT = 0;
-const CLOCK_ID = 16;
-const CLOCK_TIMEOUT = 24;
-const CLOCK_FLAGS = 40;
-const ABSOLUTE_TIME = 1;
-const EVENT_ERROR = 8;
-const EVENT_TYPE = 10;
 
 /** One of the program's output streams, as an island writes to it: in bytes. */
 interface Stream {
@@ -140,9 +134,10 @@ function now(clock: number): bigint | undefined {
 /**
  * The host of an island whose memory `memory` returns. The memory is an export of an island
  * compiled without threads and is not there until the island is, so it is asked for at each
- * call. An island compiled for threads imports it, and is given `threaded`.
+ * call. An island compiled for threads imports it, and is given `threaded`. A descriptor past the
+ * standard streams is the worker's that `system` gives the way to, where there is one.
  */
-export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded): Host {
+export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, system: () => SystemClient | undefined = () => undefined): Host {
 	const streams = new Map<number, Stream>([
 		// What the island writes to standard output is the program's, behind what its line
 		// writer holds; a failure of it is the stream's.
@@ -162,9 +157,22 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 
 	const errors = new HostErrors();
 	const proxies = new HostProxies();
+	const reach: Reach = {
+		memory,
+		client: system,
+		fail: (cause) => {
+			host.failure = { cause };
+			return undefined;
+		},
+	};
+	const descriptors = systemImports(reach);
+	/** Whether `descriptor` is one of the standard streams, which this host holds. */
+	const isStream = (descriptor: number): boolean => descriptor <= STDERR;
 	const host = new Host({
 		[MODULE]: {
+			...descriptors,
 			fd_write(descriptor: number, vectorsAt: bigint, countGiven: bigint, writtenAt: bigint): number {
+				if (!isStream(descriptor)) return descriptors.fd_write(descriptor, vectorsAt, countGiven, writtenAt);
 				const stream = streams.get(descriptor);
 				if (stream === undefined || !open.has(descriptor)) return BAD_DESCRIPTOR;
 				const vectors = place(vectorsAt);
@@ -206,6 +214,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 			 * none a test for a terminal takes for one, as `IsTerminal` asks it.
 			 */
 			fd_fdstat_get(descriptor: number, statAt: bigint): number {
+				if (!isStream(descriptor)) return descriptors.fd_fdstat_get(descriptor, statAt);
 				if (!open.has(descriptor)) return BAD_DESCRIPTOR;
 				const stat = place(statAt);
 				const memoryView = view(stat + FDSTAT_SIZE);
@@ -217,6 +226,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 			},
 			/** What a standard stream is as a file: of no kind WASI names, its size and times none. */
 			fd_filestat_get(descriptor: number, statAt: bigint): number {
+				if (!isStream(descriptor)) return descriptors.fd_filestat_get(descriptor, statAt);
 				if (!open.has(descriptor)) return BAD_DESCRIPTOR;
 				const stat = place(statAt);
 				new Uint8Array(buffer(memory(), stat + FILESTAT_SIZE), stat, FILESTAT_SIZE).fill(0);
@@ -230,6 +240,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 			 * holds none its code has not read, which the program reads next.
 			 */
 			fd_read(descriptor: number, vectorsAt: bigint, countGiven: bigint, readAt: bigint): number {
+				if (!isStream(descriptor)) return descriptors.fd_read(descriptor, vectorsAt, countGiven, readAt);
 				if (descriptor !== STDIN || !open.has(descriptor)) return BAD_DESCRIPTOR;
 				const vectors = place(vectorsAt);
 				const count = place(countGiven);
@@ -253,43 +264,18 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 				view(readTo + SIZE_BYTES).setBigUint64(readTo, BigInt(read), true);
 				return SUCCESS;
 			},
-			/** No directory is open for the island, and a standard stream is none to list. */
-			fd_readdir(descriptor: number): number {
-				return open.has(descriptor) ? NOT_A_DIRECTORY : BAD_DESCRIPTOR;
-			},
-			/** A path is opened, asked of, made or removed in a directory, and no descriptor is one. */
-			path_open(descriptor: number): number {
-				return open.has(descriptor) ? NOT_A_DIRECTORY : BAD_DESCRIPTOR;
-			},
-			path_filestat_get(descriptor: number): number {
-				return open.has(descriptor) ? NOT_A_DIRECTORY : BAD_DESCRIPTOR;
-			},
-			path_create_directory(descriptor: number): number {
-				return open.has(descriptor) ? NOT_A_DIRECTORY : BAD_DESCRIPTOR;
-			},
-			path_remove_directory(descriptor: number): number {
-				return open.has(descriptor) ? NOT_A_DIRECTORY : BAD_DESCRIPTOR;
-			},
-			path_unlink_file(descriptor: number): number {
-				return open.has(descriptor) ? NOT_A_DIRECTORY : BAD_DESCRIPTOR;
-			},
-			/** A rename is from a path in one directory to one in another, and neither is open. */
-			path_rename(from: number, _fromAt: bigint, _fromLength: bigint, to: number): number {
-				return open.has(from) && open.has(to) ? NOT_A_DIRECTORY : BAD_DESCRIPTOR;
-			},
 			fd_close(descriptor: number): number {
+				if (!isStream(descriptor)) return descriptors.fd_close(descriptor);
 				return open.delete(descriptor) ? SUCCESS : BAD_DESCRIPTOR;
 			},
 			/** Standard streams have no position to move. */
-			fd_seek(descriptor: number): number {
+			fd_seek(descriptor: number, offset: bigint, whence: number, at: bigint): number {
+				if (!isStream(descriptor)) return descriptors.fd_seek(descriptor, offset, whence, at);
 				return open.has(descriptor) ? INVALID_SEEK : BAD_DESCRIPTOR;
 			},
-			/** No directory is open for the island, which is how it finds that out. */
-			fd_prestat_get(): number {
-				return BAD_DESCRIPTOR;
-			},
-			fd_prestat_dir_name(): number {
-				return BAD_DESCRIPTOR;
+			fd_tell(descriptor: number, at: bigint): number {
+				if (!isStream(descriptor)) return descriptors.fd_tell(descriptor, at);
+				return open.has(descriptor) ? INVALID_SEEK : BAD_DESCRIPTOR;
 			},
 			/** The island runs in the program's process: its arguments and environment are the program's. */
 			args_sizes_get(countAt: bigint, sizeAt: bigint): number {
@@ -315,55 +301,19 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 				view(time + 8).setBigUint64(time, nanoseconds, true);
 				return SUCCESS;
 			},
-			/**
-			 * Waits until the first of the clocks subscribed to is due, which is how a thread
-			 * sleeps. A subscription to a stream is not one the host can wait on, and is answered
-			 * at once with an error.
-			 */
+			/** Waits for a clock, or for a descriptor that can be read or written. */
 			poll_oneoff(subscriptionsAt: bigint, eventsAt: bigint, countGiven: bigint, eventCountAt: bigint): number {
-				const subscriptions = place(subscriptionsAt);
-				const events = place(eventsAt);
-				const count = place(countGiven);
-				const eventCount = place(eventCountAt);
-				if (count === 0) return INVALID;
-				const memoryView = view(Math.max(subscriptions + count * SUBSCRIPTION_SIZE, events + count * EVENT_SIZE, eventCount + SIZE_BYTES));
-				const due: bigint[] = [];
-				const answered: { index: number; error: number }[] = [];
-				for (let index = 0; index < count; index += 1) {
-					const at = subscriptions + index * SUBSCRIPTION_SIZE;
-					const tag = memoryView.getUint8(at + 8);
-					const clock = memoryView.getUint32(at + CLOCK_ID, true);
-					const current = now(clock);
-					if (tag !== CLOCK_EVENT) answered.push({ index, error: NOT_SUPPORTED });
-					else if (current === undefined) answered.push({ index, error: INVALID });
-					else {
-						const timeout = memoryView.getBigUint64(at + CLOCK_TIMEOUT, true);
-						const absolute = (memoryView.getUint16(at + CLOCK_FLAGS, true) & ABSOLUTE_TIME) !== 0;
-						due[index] = absolute ? timeout - current : timeout;
-					}
-				}
-				if (answered.length === 0) {
-					const first = due.reduce((least, left) => (left < least ? left : least));
-					if (first > 0n) {
+				return pollOneoff(reach, {
+					now,
+					sleep: (nanoseconds) => {
 						if (!canBlock()) {
 							refuseToWait(host);
-							return NOT_SUPPORTED;
+							return false;
 						}
-						block(Number(first) / NANOSECONDS_PER_MILLISECOND);
-					}
-					due.forEach((left, index) => {
-						if (left <= first) answered.push({ index, error: SUCCESS });
-					});
-				}
-				answered.forEach(({ index, error }, written) => {
-					const at = events + written * EVENT_SIZE;
-					const subscription = subscriptions + index * SUBSCRIPTION_SIZE;
-					memoryView.setBigUint64(at, memoryView.getBigUint64(subscription, true), true);
-					memoryView.setUint16(at + EVENT_ERROR, error, true);
-					memoryView.setUint8(at + EVENT_TYPE, memoryView.getUint8(subscription + 8));
-				});
-				memoryView.setBigUint64(eventCount, BigInt(answered.length), true);
-				return SUCCESS;
+						block(Number(nanoseconds) / NANOSECONDS_PER_MILLISECOND);
+						return true;
+					},
+				}, subscriptionsAt, eventsAt, countGiven, eventCountAt);
 			},
 			/**
 			 * Fills the `lengthGiven` bytes at `at` with random ones from the platform's generator,
@@ -385,6 +335,10 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 			sched_yield(): number {
 				return SUCCESS;
 			},
+			/** A signal raised in the island: none is sent to a process whose signals are its host's. */
+			proc_raise(): number {
+				return NOT_SUPPORTED;
+			},
 			/** `std::process::exit` inside the island: the program ends here, as it does outside. */
 			proc_exit(code: number): never {
 				if (threaded?.spawned === true) {
@@ -402,7 +356,9 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded):
 				return undefined;
 			}),
 			...proxyImports(proxies, memory, threaded?.spawned === true),
+			...directoryImports(reach),
 		},
+		[SOCKET_MODULE]: socketImports(reach),
 		...(threaded === undefined
 			? {}
 			: {

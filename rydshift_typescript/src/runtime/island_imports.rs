@@ -1,101 +1,226 @@
-//! What the runtime gives an island: the system interface, the program's errors and the host's
-//! errors of the operating system, the program's values it holds as proxies, and what a threaded
-//! one starts threads and shares memory by.
+//! What the runtime gives an island: the system interface, its sockets and pipes, the program's
+//! errors and the host's errors of the operating system, the program's values it holds as
+//! proxies, and what a threaded one starts threads and shares memory by.
 
 use crate::island::wasm::HostImport;
 
 /// The module an island takes its system interface from.
 const WASI_MODULE: &str = "wasi_snapshot_preview1";
 
-/// A function of the system interface the runtime gives an island.
+/// A function of the system interface the runtime gives an island: all of WASI's first version,
+/// whose descriptors are the host's files, directories, sockets and pipes (`system/`).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum WasiFunction {
-    /// The program's arguments, which `std::env::args` reads.
     ArgsGet,
     ArgsSizesGet,
+    ClockResGet,
     ClockTimeGet,
     EnvironGet,
     EnvironSizesGet,
+    FdAdvise,
+    FdAllocate,
     FdClose,
-    /// What a descriptor is, which `IsTerminal` asks of a standard stream.
+    FdDatasync,
     FdFdstatGet,
+    FdFdstatSetFlags,
+    FdFdstatSetRights,
     FdFilestatGet,
+    FdFilestatSetSize,
+    FdFilestatSetTimes,
+    FdPread,
     FdPrestatDirName,
     FdPrestatGet,
-    /// Standard input, through the program's buffer of it.
+    FdPwrite,
     FdRead,
     FdReaddir,
+    FdRenumber,
     FdSeek,
+    FdSync,
+    FdTell,
     FdWrite,
-    /// What `std::fs` asks of a path, in a directory the island has none of.
     PathCreateDirectory,
     PathFilestatGet,
+    PathFilestatSetTimes,
+    PathLink,
     PathOpen,
+    PathReadlink,
     PathRemoveDirectory,
     PathRename,
+    PathSymlink,
     PathUnlinkFile,
-    /// Waiting for a time, which is how a thread sleeps.
     PollOneoff,
     ProcExit,
-    /// Random bytes, which the standard library keys a `HashMap` with and getrandom reads.
+    ProcRaise,
     RandomGet,
     SchedYield,
+    SockAccept,
+    SockRecv,
+    SockSend,
+    SockShutdown,
 }
 
 impl WasiFunction {
-    pub const ALL: [Self; 24] = [
+    pub const ALL: [Self; 46] = [
         Self::ArgsGet,
         Self::ArgsSizesGet,
+        Self::ClockResGet,
         Self::ClockTimeGet,
         Self::EnvironGet,
         Self::EnvironSizesGet,
+        Self::FdAdvise,
+        Self::FdAllocate,
         Self::FdClose,
+        Self::FdDatasync,
         Self::FdFdstatGet,
+        Self::FdFdstatSetFlags,
+        Self::FdFdstatSetRights,
         Self::FdFilestatGet,
+        Self::FdFilestatSetSize,
+        Self::FdFilestatSetTimes,
+        Self::FdPread,
         Self::FdPrestatDirName,
         Self::FdPrestatGet,
+        Self::FdPwrite,
         Self::FdRead,
         Self::FdReaddir,
+        Self::FdRenumber,
         Self::FdSeek,
+        Self::FdSync,
+        Self::FdTell,
         Self::FdWrite,
         Self::PathCreateDirectory,
         Self::PathFilestatGet,
+        Self::PathFilestatSetTimes,
+        Self::PathLink,
         Self::PathOpen,
+        Self::PathReadlink,
         Self::PathRemoveDirectory,
         Self::PathRename,
+        Self::PathSymlink,
         Self::PathUnlinkFile,
         Self::PollOneoff,
         Self::ProcExit,
+        Self::ProcRaise,
         Self::RandomGet,
         Self::SchedYield,
+        Self::SockAccept,
+        Self::SockRecv,
+        Self::SockSend,
+        Self::SockShutdown,
     ];
 
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::ArgsGet => "args_get",
             Self::ArgsSizesGet => "args_sizes_get",
+            Self::ClockResGet => "clock_res_get",
             Self::ClockTimeGet => "clock_time_get",
             Self::EnvironGet => "environ_get",
             Self::EnvironSizesGet => "environ_sizes_get",
+            Self::FdAdvise => "fd_advise",
+            Self::FdAllocate => "fd_allocate",
             Self::FdClose => "fd_close",
+            Self::FdDatasync => "fd_datasync",
             Self::FdFdstatGet => "fd_fdstat_get",
+            Self::FdFdstatSetFlags => "fd_fdstat_set_flags",
+            Self::FdFdstatSetRights => "fd_fdstat_set_rights",
             Self::FdFilestatGet => "fd_filestat_get",
+            Self::FdFilestatSetSize => "fd_filestat_set_size",
+            Self::FdFilestatSetTimes => "fd_filestat_set_times",
+            Self::FdPread => "fd_pread",
             Self::FdPrestatDirName => "fd_prestat_dir_name",
             Self::FdPrestatGet => "fd_prestat_get",
+            Self::FdPwrite => "fd_pwrite",
             Self::FdRead => "fd_read",
             Self::FdReaddir => "fd_readdir",
+            Self::FdRenumber => "fd_renumber",
             Self::FdSeek => "fd_seek",
+            Self::FdSync => "fd_sync",
+            Self::FdTell => "fd_tell",
             Self::FdWrite => "fd_write",
             Self::PathCreateDirectory => "path_create_directory",
             Self::PathFilestatGet => "path_filestat_get",
+            Self::PathFilestatSetTimes => "path_filestat_set_times",
+            Self::PathLink => "path_link",
             Self::PathOpen => "path_open",
+            Self::PathReadlink => "path_readlink",
             Self::PathRemoveDirectory => "path_remove_directory",
             Self::PathRename => "path_rename",
+            Self::PathSymlink => "path_symlink",
             Self::PathUnlinkFile => "path_unlink_file",
             Self::PollOneoff => "poll_oneoff",
             Self::ProcExit => "proc_exit",
+            Self::ProcRaise => "proc_raise",
             Self::RandomGet => "random_get",
             Self::SchedYield => "sched_yield",
+            Self::SockAccept => "sock_accept",
+            Self::SockRecv => "sock_recv",
+            Self::SockSend => "sock_send",
+            Self::SockShutdown => "sock_shutdown",
+        }
+    }
+}
+
+/// The module an island reaches its host's sockets and pipes through, which WASI's first version
+/// has no calls to make (`sockets.c` of the driver's C library).
+const SOCKET_MODULE: &str = "rydshift_sockets";
+
+/// A function of the module `rydshift_sockets`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum SocketFunction {
+    Open,
+    Connect,
+    Bind,
+    Listen,
+    Accept,
+    LocalAddress,
+    PeerAddress,
+    Send,
+    Receive,
+    Shutdown,
+    GetOption,
+    SetOption,
+    Resolve,
+    ResolveMessage,
+    Pipe,
+}
+
+impl SocketFunction {
+    pub const ALL: [Self; 15] = [
+        Self::Open,
+        Self::Connect,
+        Self::Bind,
+        Self::Listen,
+        Self::Accept,
+        Self::LocalAddress,
+        Self::PeerAddress,
+        Self::Send,
+        Self::Receive,
+        Self::Shutdown,
+        Self::GetOption,
+        Self::SetOption,
+        Self::Resolve,
+        Self::ResolveMessage,
+        Self::Pipe,
+    ];
+
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Open => "open",
+            Self::Connect => "connect",
+            Self::Bind => "bind",
+            Self::Listen => "listen",
+            Self::Accept => "accept",
+            Self::LocalAddress => "local_address",
+            Self::PeerAddress => "peer_address",
+            Self::Send => "send",
+            Self::Receive => "receive",
+            Self::Shutdown => "shutdown",
+            Self::GetOption => "get_option",
+            Self::SetOption => "set_option",
+            Self::Resolve => "resolve",
+            Self::ResolveMessage => "resolve_message",
+            Self::Pipe => "pipe",
         }
     }
 }
@@ -106,8 +231,10 @@ const ERROR_MODULE: &str = "rydshift";
 
 /// A function of the module `rydshift`: the island's support reaches an error of the program's
 /// through the first six, asks whether the program holds a payload of a type of its crate as its
-/// value through the seventh, and its standard library numbers, kinds and words an error of the
-/// operating system as the host does through the rest (`host-errors.ts`).
+/// value through the seventh, its standard library numbers, kinds and words an error of the
+/// operating system as the host does through the next three (`host-errors.ts`), and its C
+/// library reads and changes the process's working directory, changes a file's mode and finds the
+/// account's home directory through the last four.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ErrorFunction {
     ErrorFormat,
@@ -120,10 +247,14 @@ pub enum ErrorFunction {
     OsCode,
     OsKind,
     OsText,
+    CurrentDirectory,
+    ChangeDirectory,
+    ChangeMode,
+    HomeDirectory,
 }
 
 impl ErrorFunction {
-    pub const ALL: [Self; 10] = [
+    pub const ALL: [Self; 14] = [
         Self::ErrorFormat,
         Self::ErrorText,
         Self::ErrorSource,
@@ -134,6 +265,10 @@ impl ErrorFunction {
         Self::OsCode,
         Self::OsKind,
         Self::OsText,
+        Self::CurrentDirectory,
+        Self::ChangeDirectory,
+        Self::ChangeMode,
+        Self::HomeDirectory,
     ];
 
     pub const fn as_str(self) -> &'static str {
@@ -148,6 +283,10 @@ impl ErrorFunction {
             Self::OsCode => "os_code",
             Self::OsKind => "os_kind",
             Self::OsText => "os_text",
+            Self::CurrentDirectory => "current_directory",
+            Self::ChangeDirectory => "change_directory",
+            Self::ChangeMode => "change_mode",
+            Self::HomeDirectory => "home_directory",
         }
     }
 }
@@ -229,6 +368,10 @@ pub fn host_imports() -> Vec<HostImport> {
         }))
         .chain(ProxyFunction::ALL.iter().map(|function| HostImport {
             module: ERROR_MODULE.to_owned(),
+            name: function.as_str().to_owned(),
+        }))
+        .chain(SocketFunction::ALL.iter().map(|function| HostImport {
+            module: SOCKET_MODULE.to_owned(),
             name: function.as_str().to_owned(),
         }))
         .chain(ThreadImport::ALL.iter().map(|import| HostImport {

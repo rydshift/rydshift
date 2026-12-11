@@ -25,6 +25,8 @@ export interface Shared {
 	memory: WebAssembly.Memory;
 	/** The id of the last thread started, and how many threads run, by `NEXT` and `LIVE`. */
 	control: Int32Array;
+	/** The name the worker that holds the island's descriptors is reached by, where there is one. */
+	system: string | undefined;
 }
 
 /**
@@ -49,7 +51,8 @@ function isShared(value: unknown): value is Shared {
 	return isRecord(value)
 		&& value.module instanceof WebAssembly.Module
 		&& value.memory instanceof WebAssembly.Memory
-		&& value.control instanceof Int32Array;
+		&& value.control instanceof Int32Array
+		&& (value.system === undefined || typeof value.system === "string");
 }
 
 /** The request a message to the spawner carries. */

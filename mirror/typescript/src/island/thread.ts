@@ -4,6 +4,7 @@
 import { writeStderr } from "../io/io.ts";
 import { flushStdout } from "../io/streams.ts";
 import { workerScope } from "./scope.ts";
+import { type SystemClient, threadClient } from "./system/client.ts";
 import { type Request, aborted, spawnFromThread, start } from "./threads.ts";
 import { wasiHost } from "./wasi.ts";
 
@@ -23,11 +24,16 @@ scope.onmessage = (event) => {
 		aborted();
 		scope.close();
 	};
+	let client: SystemClient | undefined;
+	const system = (): SystemClient | undefined => {
+		if (shared.system !== undefined) client ??= threadClient(shared.system);
+		return client;
+	};
 	const host = wasiHost(() => shared.memory, {
 		memory: shared.memory,
 		spawn: (argument) => spawnFromThread(shared, port, argument),
 		spawned: true,
-	});
+	}, system);
 	try {
 		const instance = new WebAssembly.Instance(shared.module, host.imports);
 		const run = instance.exports[THREAD_START];

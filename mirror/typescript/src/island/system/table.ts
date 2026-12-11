@@ -1,0 +1,164 @@
+// The descriptors of an island, as the worker that holds them keeps them: files and directories
+// by the host's descriptor of each, sockets by the host's objects, and pipes by what they hold.
+// Each is watched: what changes whether it can be read or written wakes whoever waits on it.
+
+import type { NodeServer, NodeSocket, NodeUdpSocket } from "./node.ts";
+
+/** What can be waited on: whatever changes it runs each watcher. */
+export class Watched {
+	readonly watchers = new Set<() => undefined>();
+
+	/** Runs each watcher, which looks again at what it waits for. */
+	changed(): undefined {
+		for (const watcher of [...this.watchers]) watcher();
+	}
+}
+
+/**
+ * Waits until `ready` holds, looked at whenever one of `watched` changes, or until `milliseconds`
+ * pass: whether it held.
+ */
+export function until(watched: readonly Watched[], ready: () => boolean, milliseconds?: number): Promise<boolean> {
+	if (ready()) return Promise.resolve(true);
+	return new Promise((resolve) => {
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		const finish = (held: boolean): undefined => {
+			for (const each of watched) each.watchers.delete(check);
+			if (timer !== undefined) clearTimeout(timer);
+			resolve(held);
+		};
+		const check = (): undefined => {
+			if (ready()) finish(true);
+		};
+		for (const each of watched) each.watchers.add(check);
+		if (milliseconds !== undefined) timer = setTimeout(() => finish(ready()), milliseconds);
+	});
+}
+
+/** A file the host opened, and the offset Node keeps none of. */
+export class FileEntry extends Watched {
+	readonly kind = "file";
+	offset = 0n;
+
+	constructor(
+		readonly fd: number,
+		public flags: number,
+		/** Whether the file has an offset: a regular file or a block device. */
+		readonly seekable: boolean,
+		readonly filetype: number,
+	) {
+		super();
+	}
+}
+
+/** A directory the host opened, by its path, which what is opened in it is found under. */
+export class DirectoryEntry extends Watched {
+	readonly kind = "directory";
+
+	constructor(
+		readonly fd: number,
+		/** The directory's path, without a trailing slash but for the root's. */
+		readonly path: Uint8Array,
+		public flags: number,
+		/** The name the island's C library is given it by, for a directory opened before the island ran. */
+		readonly preopened: Uint8Array | undefined,
+	) {
+		super();
+	}
+}
+
+/** The options a socket was set, by their level and name, as `getsockopt` reads them back. */
+export type Options = Map<string, Uint8Array>;
+
+/** A stream socket: made, bound, connecting, connected or listening. */
+export class StreamEntry extends Watched {
+	readonly kind = "stream";
+	/** The host's address and port it was bound to, which a connection or a listener takes. */
+	bound: { host: string; port: number } | undefined = undefined;
+	socket: NodeSocket | undefined = undefined;
+	server: NodeServer | undefined = undefined;
+	connecting = false;
+	/** What arrived and was not yet read, oldest first. */
+	readonly received: Uint8Array[] = [];
+	receivedBytes = 0;
+	/** That the peer sent no more, or that reading was shut. */
+	ended = false;
+	readShut = false;
+	writeShut = false;
+	/** WASI's number of the error the socket met, which `SO_ERROR` reads and clears. */
+	error = 0;
+	/** The connections a listener accepted and the island has not taken. */
+	readonly accepted: NodeSocket[] = [];
+	readonly options: Options = new Map();
+
+	constructor(
+		readonly family: number,
+		public flags: number,
+	) {
+		super();
+	}
+}
+
+/** A datagram socket, and the datagrams it received. */
+export class DatagramEntry extends Watched {
+	readonly kind = "datagram";
+	socket: NodeUdpSocket | undefined = undefined;
+	/** The peer of a connected socket, which every datagram goes to and comes from. */
+	peer: { host: string; port: number } | undefined = undefined;
+	readonly received: { data: Uint8Array; host: string; port: number }[] = [];
+	error = 0;
+	readonly options: Options = new Map();
+
+	constructor(
+		readonly family: number,
+		public flags: number,
+	) {
+		super();
+	}
+}
+
+/** What a pipe holds between its ends, and how many of each end are open. */
+export class Pipe extends Watched {
+	readonly chunks: Uint8Array[] = [];
+	size = 0;
+	readers = 1;
+	writers = 1;
+}
+
+/** One end of a pipe. */
+export class PipeEnd {
+	readonly kind = "pipe";
+
+	constructor(
+		readonly pipe: Pipe,
+		readonly reading: boolean,
+		public flags: number,
+	) {}
+}
+
+export type Entry = FileEntry | DirectoryEntry | StreamEntry | DatagramEntry | PipeEnd;
+
+/** What a pipe end is watched by: its pipe. */
+export function watchedOf(entry: Entry): Watched {
+	return entry.kind === "pipe" ? entry.pipe : entry;
+}
+
+/** The first descriptor past the standard streams, which the host of each thread holds. */
+export const FIRST = 3;
+
+/** The island's descriptors by number. Each new one is the lowest free, as POSIX numbers them. */
+export class Table {
+	readonly entries = new Map<number, Entry>();
+
+	/** Places `entry` at the lowest free number, and gives it. */
+	add(entry: Entry): number {
+		let fd = FIRST;
+		while (this.entries.has(fd)) fd += 1;
+		this.entries.set(fd, entry);
+		return fd;
+	}
+
+	get(fd: number): Entry | undefined {
+		return this.entries.get(fd);
+	}
+}
