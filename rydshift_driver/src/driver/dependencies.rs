@@ -19,6 +19,7 @@ use rydshift_ir::symbol::{CrateKey, Location, SpanId, SpanLocations, SymbolId, S
 use rydshift_ir::{Crate, CrateKind, LinkedLocations, Origin};
 
 use super::back_end::Plugin;
+use super::jobs;
 use super::link::{Reach, read_reach};
 
 /// What generating a build's dependencies did.
@@ -158,9 +159,7 @@ fn generate_all(
         }
         return Ok(outcomes);
     }
-    let workers = std::thread::available_parallelism()
-        .map_or(1, usize::from)
-        .min(tasks.len());
+    let workers = jobs::jobs()?.get().min(tasks.len());
     let next = AtomicUsize::new(0);
     let results: Mutex<Vec<Option<Result<DependencyOutcome, String>>>> =
         Mutex::new((0..tasks.len()).map(|_| None).collect());

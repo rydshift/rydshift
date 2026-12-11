@@ -8,6 +8,7 @@ use std::process::Command as Process;
 
 use super::fetch::Pinned;
 use super::ran;
+use crate::driver::jobs::jobs;
 
 /// wasi-libc, of the fork that builds it for 64-bit memory.
 pub(super) const WASI_LIBC: Pinned = Pinned {
@@ -184,7 +185,7 @@ pub(super) fn build_libc(
         configure,
         &format!("cmake's configuration of wasi-libc for {triple}"),
     )?;
-    let jobs = std::thread::available_parallelism().map_or(1, std::num::NonZero::get);
+    let jobs = jobs()?;
     let mut compile = cross("cmake");
     compile
         .arg("--build")

@@ -29,7 +29,7 @@ environment: rydshift: the C# back end cannot translate this Rust ({need}) and h
 environment: rydshift: the C# back end generates no code yet, and the build asked it for the crate `{}`: build with another back end
 environment: rydshift: the C# back end writes no NuGet package yet
 environment: rydshift: rustc does not know the island's target `{triple}`: {error}
-environment: rydshift: rustc's specification of `{triple}` is not an object
+environment: rydshift: rustc's specification of `{}` is not an object
 environment: rydshift: RUSTFLAGS is not text, which cargo reads it as
 environment: rydshift: cannot run cargo to build the island's standard library: {error}
 environment: rydshift: cannot run {what}: {error}
@@ -1371,3 +1371,7 @@ internal: rydshift: the associated types of a bound's associated types are not k
 internal: rydshift: the associated types of an impl's bounds' associated types are not known where its record is made; this is a bug in rydshift
 internal: rydshift: the associated types of a default method's bounds' associated types are not known where the impl calls it; this is a bug in rydshift
 internal: rydshift: an impl's supertrait has no proof among its trait's bounds; this is a bug in rydshift
+environment: rydshift: CARGO_BUILD_JOBS is not UTF-8
+environment: rydshift: CARGO_BUILD_JOBS is `{text}`, not a number of jobs: {error}
+environment: rydshift: CARGO_BUILD_JOBS is 0, and cargo runs no job at 0
+environment: rydshift: cannot read how many threads this machine runs: {error}

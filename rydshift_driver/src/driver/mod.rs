@@ -8,6 +8,7 @@ mod dependencies;
 mod freshness;
 mod injected;
 mod island;
+mod jobs;
 mod kept;
 mod link;
 mod packaging;
