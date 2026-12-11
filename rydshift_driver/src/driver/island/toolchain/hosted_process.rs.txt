@@ -167,7 +167,7 @@ impl Command {
             request.text(cwd.to_bytes())?;
         }
         if let Some(path) = &own_path {
-            request.text(path.as_bytes())?;
+            request.text(path.as_encoded_bytes())?;
         }
         // The environment as `execve` is handed it, each pair `name=value`: the command's where it
         // changes it, in the order of its names, and the island's own in its order otherwise.
