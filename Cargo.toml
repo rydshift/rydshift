@@ -119,6 +119,20 @@ string_slice = "deny"
 [profile.dev.package."*"]
 opt-level = 2
 
+# The compiler and the back ends run for as long as a large program's analysis and generation
+# take, so they are optimized as their dependencies are; the rest of the workspace is not.
+[profile.dev.package.rydshift_driver]
+opt-level = 2
+
+[profile.dev.package.rydshift_ir]
+opt-level = 2
+
+[profile.dev.package.rydshift_typescript]
+opt-level = 2
+
+[profile.dev.package.rydshift_swift]
+opt-level = 2
+
 # What a release build is: an integer that overflows wraps.
 [profile.dev.package.fixtures_wrapping]
 overflow-checks = false
