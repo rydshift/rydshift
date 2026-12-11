@@ -12,6 +12,7 @@ use rydshift_ir::island::manifest::{Manifest, held_target};
 use super::super::toolchain::Toolchain;
 use super::binary::BinaryArtifact;
 use super::panics::{PanicFlags, panic_flags};
+use super::patched::hash_patches;
 use super::target::compiled_target;
 use super::{DEPENDENCIES, HOSTED};
 use crate::driver::tool::PLATFORMS_ENV;
@@ -232,6 +233,7 @@ fn island_cache_stamp(manifest: &Manifest, rust_flags: &[String]) -> String {
     manifest.overflow_checks.hash(&mut hasher);
     manifest.debug_assertions.hash(&mut hasher);
     rust_flags.hash(&mut hasher);
+    hash_patches(&mut hasher);
     format!("{:016x}", hasher.finish())
 }
 

@@ -10,8 +10,8 @@ mod fetch;
 mod host_errors;
 mod libc;
 mod process;
-mod second;
 pub(in crate::driver) mod provided;
+mod second;
 pub(in crate::driver) mod spec;
 mod standard;
 mod tables;
@@ -32,7 +32,9 @@ use rydshift_ir::translation::{Panics, Strategy};
 
 use super::super::toolchain::Toolchain;
 use fetch::{Pinned, fetch};
-use libc::{LIBUNWIND, NativeTools, PATCH, SOCKETS, WASI_LIBC, build_libc, build_libunwind, patch};
+use libc::{
+    FORCED, LIBUNWIND, NativeTools, PATCH, SOCKETS, WASI_LIBC, build_libc, build_libunwind, patch,
+};
 use standard::{CompiledFor, SYSROOT_ROOT, build_sysroot};
 
 /// Names where the island toolchains are kept, in place of the launcher's home.
@@ -124,12 +126,18 @@ fn kept() -> Result<PathBuf, String> {
     }
     PATCH.hash(&mut sources);
     SOCKETS.hash(&mut sources);
+    FORCED.hash(&mut sources);
     SYSROOT_ROOT.hash(&mut sources);
     host_errors::PATCHED.hash(&mut sources);
     tables::patched(&mut sources);
     unix_shared::SHARED.hash(&mut sources);
     (second::EDITS, second::HOME).hash(&mut sources);
-    (process::EDITS, process::PROCESS_SOURCE, process::PIPE_SOURCE).hash(&mut sources);
+    (
+        process::EDITS,
+        process::PROCESS_SOURCE,
+        process::PIPE_SOURCE,
+    )
+        .hash(&mut sources);
     Ok(root.join(format!("{version}-{:016x}", sources.finish())))
 }
 
@@ -391,7 +399,13 @@ fn widened_toolchain(
             specification: &file,
             native: made.native(),
         };
-        sysroots(toolchain, &sources.join("library"), (&compiled, group), &build, &made)
+        sysroots(
+            toolchain,
+            &sources.join("library"),
+            (&compiled, group),
+            &build,
+            &made,
+        )
     })?;
     Ok(island)
 }

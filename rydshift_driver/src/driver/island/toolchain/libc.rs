@@ -18,11 +18,19 @@ pub(super) const WASI_LIBC: Pinned = Pinned {
 
 /// What the fork lacks for threads, the start of a thread and the argument `thread-spawn` hands
 /// it as wide as a pointer, and for sockets: the calls and constants of WASI's second version,
-/// which `SOCKETS` implements over the first's.
+/// which `SOCKETS` implements over the first's, and Linux's sizes of a Unix socket's address and
+/// of the storage that holds any address.
 pub(super) const PATCH: &str = include_str!("wasi-libc.patch");
 
 /// The sockets of an island, which its host makes, written into the fork where the patch lists it.
 pub(super) const SOCKETS: &str = include_str!("sockets.c");
+
+/// The header included before each C file a build script compiles for an island, which keeps what
+/// libraries that assume less of WASI would leave out.
+pub(super) const FORCED: &str = include_str!("forced.h");
+
+/// Where `FORCED` is under the prefix the C library is installed in.
+const FORCED_PATH: [&str; 3] = ["include", "rydshift", "forced.h"];
 
 /// LLVM's libunwind, at the release of the clang that compiles it, 23.1.4, whose unwinder defines
 /// the tag the compiler's exceptions throw.
@@ -72,6 +80,12 @@ impl NativeTools {
         if threads {
             flags.push(" -pthread");
         }
+        flags.push(" -include ");
+        flags.push(
+            FORCED_PATH
+                .iter()
+                .fold(prefix.to_path_buf(), |path, part| path.join(part)),
+        );
         vec![
             (named("CC"), self.clang.clone()),
             (named("AR"), self.archiver.clone()),
@@ -180,7 +194,15 @@ pub(super) fn build_libc(
     ran(
         install,
         &format!("cmake's install of wasi-libc for {triple}"),
-    )
+    )?;
+    let forced = FORCED_PATH
+        .iter()
+        .fold(prefix.to_path_buf(), |path, part| path.join(part));
+    let directory = forced.parent().unwrap_or(prefix);
+    std::fs::create_dir_all(directory)
+        .map_err(|error| format!("cannot create {}: {error}", directory.display()))?;
+    std::fs::write(&forced, FORCED)
+        .map_err(|error| format!("cannot write {}: {error}", forced.display()))
 }
 
 /// Builds the WebAssembly unwinder of `libunwind`, LLVM's source of it, for `triple` against the
@@ -219,7 +241,44 @@ pub(super) fn build_libunwind(
 
 #[cfg(test)]
 mod tests {
-    use super::{OF_THE_MACHINE, cross};
+    use std::ffi::OsString;
+    use std::path::Path;
+
+    use super::{NativeTools, OF_THE_MACHINE, cross};
+
+    #[test]
+    fn a_build_script_compiles_c_with_the_forced_header_and_threads_where_the_target_has_them() {
+        let tools = NativeTools {
+            clang: OsString::from("clang"),
+            archiver: OsString::from("llvm-ar"),
+            indexer: OsString::from("llvm-ranlib"),
+        };
+        let prefix = Path::new("/islands/libc");
+        let flags = |threads| {
+            tools
+                .for_target(
+                    "wasm64-wasip1-threads",
+                    "wasm64-wasip1-threads",
+                    prefix,
+                    threads,
+                )
+                .into_iter()
+                .find(|(name, _)| name == "CFLAGS_wasm64_wasip1_threads")
+                .map(|(_, value)| value)
+        };
+        assert_eq!(
+            flags(true),
+            Some(OsString::from(
+                "--target=wasm64-wasip1-threads --sysroot=/islands/libc -pthread -include /islands/libc/include/rydshift/forced.h"
+            ))
+        );
+        assert_eq!(
+            flags(false),
+            Some(OsString::from(
+                "--target=wasm64-wasip1-threads --sysroot=/islands/libc -include /islands/libc/include/rydshift/forced.h"
+            ))
+        );
+    }
 
     #[test]
     fn a_build_for_the_target_takes_no_flags_of_the_machine() {

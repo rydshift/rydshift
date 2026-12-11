@@ -131,6 +131,31 @@ index a7ee66e..a522440 100644
  #define MSG_DONTWAIT 0x0040
  #define MSG_NOSIGNAL 0x4000
  #define MSG_PEEK 0x0002
+diff --git a/libc-bottom-half/headers/public/__struct_sockaddr_storage.h b/libc-bottom-half/headers/public/__struct_sockaddr_storage.h
+index 38f71ed..18181b8 100644
+--- a/libc-bottom-half/headers/public/__struct_sockaddr_storage.h
++++ b/libc-bottom-half/headers/public/__struct_sockaddr_storage.h
+@@ -5,7 +5,7 @@
+ 
+ struct sockaddr_storage {
+   __attribute__((aligned(__BIGGEST_ALIGNMENT__))) sa_family_t ss_family;
+-  char __ss_data[32];
++  char __ss_data[126];
+ };
+ 
+ #endif
+diff --git a/libc-bottom-half/headers/public/__struct_sockaddr_un.h b/libc-bottom-half/headers/public/__struct_sockaddr_un.h
+index 845b787..7b9152b 100644
+--- a/libc-bottom-half/headers/public/__struct_sockaddr_un.h
++++ b/libc-bottom-half/headers/public/__struct_sockaddr_un.h
+@@ -5,6 +5,7 @@
+ 
+ struct sockaddr_un {
+   __attribute__((aligned(__BIGGEST_ALIGNMENT__))) sa_family_t sun_family;
++  char sun_path[108];
+ };
+ 
+ #endif
 diff --git a/libc-bottom-half/sources/__wasilibc_real.c b/libc-bottom-half/sources/__wasilibc_real.c
 index b008418..58d0132 100644
 --- a/libc-bottom-half/sources/__wasilibc_real.c

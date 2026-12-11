@@ -404,33 +404,39 @@ so no panic of the library moves from where Rust reports it. What these change i
 the island toolchain is kept, so a change to them builds the toolchain again.
 
 A WebAssembly island reaches the program's file system, sockets, working directory and child
-processes as a program compiled for a Unix does. Its target is WASI's first version, whose calls carry every
-descriptor, with the environment `p2`, so the standard library, its C library and crates such as
-mio, socket2 and tokio take the paths of a system with sockets. The standard library is patched to
-keep the first version's calls for its arguments, its randomness and its descriptors
+processes as a program compiled for a Unix does. Its target is WASI's first version, whose calls
+carry every descriptor, with the environment `p2`, so the standard library, its C library and
+crates such as mio, socket2 and tokio take the paths of a system with sockets. The standard library
+is patched to keep the first version's calls for its arguments, its randomness and its descriptors
 (`toolchain/second.rs`): the bindings of the second version's interfaces compile for 32-bit
 addresses only. Its C library, a fork of wasi-libc (`toolchain/wasi-libc.patch`), keeps the first
-version's calls and gives the second's socket interface and constants, made over the host's
-module `rydshift_sockets` (`toolchain/sockets.c`); the working directory is the process's, which
-`getcwd` and `chdir` ask the host for, every path is under the root, a file's permissions are
-read and set as the host's are, `F_DUPFD` and `dup` ask the host for a duplicate (it declares no `dup2` or `dup3`: the standard
-streams are the program's own, which an island cannot put another descriptor in place of), and `nice`
-moves the calling thread's priority as the host's system does. Its standard
-library compiles unix's process code and `std::os::unix::process`, whose children the host starts,
-waits on and signals through the module `rydshift_process` (`toolchain/process.rs`), with pipes
-made through `pipe2`; a wait status is read as the host's system lays one out. What a child is
-made with in a process of its own before its program runs, supplementary groups, a process group,
-another root or code of `pre_exec`, no host gives, and `exec`, which would replace the island's
-process, no host does: each fails as unsupported. `home_dir` takes `HOME`,
-then the account's home as the host finds it. mio, tokio, dirs-sys and rustix assume less of a
-WASI system than the island's host gives, so the island compiles their WASI code as Unix's
-(`island/patched.rs`): mio and tokio wake a thread waiting in `poll` through a pipe, tokio's
-runtime of many threads is not refused and its TCP stream has the descriptor `socket2` reads its
-options through, dirs-sys reads the account's directories, and rustix has `nice`. wasmtime has no layer of its own for WASI and asks its embedder for one, which the island
-writes into it (`island/wasmtime_platform.rs.txt`): its thread-local slots are the standard
-library's, and its virtual memory, which its pooling allocator, shared memories and stacks of stack
-switching need, is the allocator's, zeroed and never protected. It keeps the defaults it has where
-there is no virtual memory, so each instance's memory is reserved no further than it grows, and
-it compiles WebAssembly to Pulley, its interpreter, which checks every access itself. Each patch
-names the text it replaces and how many times, and a version of a crate that holds it another
-number of times is refused, saying so.
+version's calls and gives the second's socket interface and constants, made over the host's module
+`rydshift_sockets` (`toolchain/sockets.c`); the working directory is the process's, which `getcwd`
+and `chdir` ask the host for, every path is under the root, a file's permissions are read and set
+as the host's are, `F_DUPFD` and `dup` ask the host for a duplicate (it declares no `dup2` or
+`dup3`: the standard streams are the program's own, which an island cannot put another descriptor
+in place of), and `nice` moves the calling thread's priority as the host's system does. A build
+script's C is compiled against that library with `toolchain/forced.h` included first: a library of
+the BoringSSL family, AWS-LC among them, takes WASI to have no sockets or threads and drops its
+locks, and keeps both in an island, its locks where the target has threads. Its standard library
+compiles unix's process code and `std::os::unix::process`, whose children the host starts, waits on
+and signals through the module `rydshift_process` (`toolchain/process.rs`), with pipes made through
+`pipe2`; a wait status is read as the host's system lays one out. What a child is made with in a
+process of its own before its program runs, supplementary groups, a process group, another root or
+code of `pre_exec`, no host gives, and `exec`, which would replace the island's process, no host
+does: each fails as unsupported. `home_dir` takes `HOME`, then the account's home as the host finds
+it. mio, tokio, dirs-sys, rustix and ring assume less of a WASI system than the island's host
+gives, so the island compiles their WASI code as Unix's (`island/patched.rs`): mio and tokio wake a
+thread waiting in `poll` through a pipe, tokio's runtime of many threads is not refused and its TCP
+stream has the descriptor `socket2` reads its options through, dirs-sys reads the account's
+directories, rustix has `nice`, and ring reads its randomness through getrandom, as it does on WASI
+for 32-bit memory. wasmtime has no layer of its own for WASI and asks its embedder for one, which
+the island writes into it (`island/wasmtime_platform.rs.txt`): its thread-local slots are the
+standard library's, and its virtual memory, which its pooling allocator, shared memories and stacks
+of stack switching need, is the allocator's, zeroed and never protected. It keeps the defaults it
+has where there is no virtual memory, so each instance's memory is reserved no further than it
+grows, and it compiles WebAssembly to Pulley, its interpreter, which checks every access itself.
+Each patch names the text it replaces and how many times, and a version of a crate that holds it
+another number of times is refused, saying so. The island's build is kept under a stamp that holds
+every patch, so a change to one compiles the island again, as cargo sees no file or flag of the
+crate change.

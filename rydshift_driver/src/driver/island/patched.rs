@@ -2,11 +2,13 @@
 //! widened WASI target as they are for unix: mio wakes a thread waiting on its poll through a
 //! pipe, as unix's `poll(2)` selector does, and tokio's I/O driver is woken through it; tokio's
 //! networking, files and threads are those of the second version of WASI, whose sockets the island
-//! has; dirs-sys finds the home directory and the user's directories as on unix; wasmtime is given
-//! the platform it asks an embedder for; and rustix has `nice`. Each text
-//! replaced is held to be in its file as often as it says, so a version written otherwise is
-//! refused rather than compiled as it is.
+//! has, and its TCP stream has a descriptor; dirs-sys finds the home directory and the user's
+//! directories as on unix; wasmtime is given the platform it asks an embedder for; rustix has
+//! `nice`; and ring reads its randomness through getrandom. Each text replaced is held to be in its
+//! file as often as it says, so a version written otherwise is refused rather than compiled as it
+//! is.
 
+use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::island::manifest::{Injection, Position};
@@ -16,6 +18,7 @@ use super::session::value_of;
 
 /// A text of a file under a crate's root directory, how often the file holds it, and what it
 /// becomes.
+#[derive(Hash)]
 struct Replacement {
     file: &'static [&'static str],
     from: &'static str,
@@ -24,7 +27,12 @@ struct Replacement {
 }
 
 const fn once(file: &'static [&'static str], from: &'static str, to: &'static str) -> Replacement {
-    Replacement { file, from, to, times: 1 }
+    Replacement {
+        file,
+        from,
+        to,
+        times: 1,
+    }
 }
 
 /// Mio's waker, which another thread wakes a poll through, and the pipe it is made of.
@@ -182,17 +190,38 @@ const RUSTIX: [Replacement; 3] = [
     ),
 ];
 
+/// ring's system source of randomness, which it reads through getrandom on WASI for 32-bit memory
+/// alone, and the island's getrandom serves for 64-bit memory too.
+const RING: [Replacement; 1] = [once(
+    &["rand.rs"],
+    "    all(\n        target_arch = \"wasm32\",\n        any(\n            target_os = \"wasi\",",
+    "    target_os = \"wasi\",\n    all(\n        target_arch = \"wasm32\",\n        any(\n            target_os = \"wasi\",",
+)];
+
+/// Each crate an island patches, as cargo names it, with its replacements.
+const PATCHES: [(&str, &[Replacement]); 6] = [
+    ("mio", &MIO),
+    ("tokio", &TOKIO),
+    ("dirs_sys", &DIRS_SYS),
+    ("wasmtime", &WASMTIME),
+    ("rustix", &RUSTIX),
+    ("ring", &RING),
+];
+
 /// The replacements of the crate cargo names `name`, which an island compiles for a widened WASI
 /// target.
 fn replacements(name: &str) -> &'static [Replacement] {
-    match name {
-        "mio" => &MIO,
-        "tokio" => &TOKIO,
-        "dirs_sys" => &DIRS_SYS,
-        "wasmtime" => &WASMTIME,
-        "rustix" => &RUSTIX,
-        _ => &[],
-    }
+    PATCHES
+        .iter()
+        .find(|(patched, _)| *patched == name)
+        .map_or(&[], |(_, replacements)| replacements)
+}
+
+/// Hashes every patch, so an island compiled with others is compiled again: cargo sees no file
+/// or flag of a crate change when its patch does.
+pub(super) fn hash_patches(hasher: &mut impl Hasher) {
+    PATCHES.hash(hasher);
+    (WASMTIME_PLATFORM, WASMTIME_FLAGS).hash(hasher);
 }
 
 /// What a crate is compiled with in place of its files: each file's replacements, the flags it is
@@ -236,7 +265,12 @@ pub(super) fn patched(args: &[String]) -> Result<Option<Patched>, String> {
     } else {
         (Vec::new(), Vec::new())
     };
-    Ok(Some(Patched { root, files, flags, injections }))
+    Ok(Some(Patched {
+        root,
+        files,
+        flags,
+        injections,
+    }))
 }
 
 /// `text`, the file `file` of a crate, with `edits` made in it: each text replaced is in it as
@@ -265,7 +299,7 @@ pub(super) fn replaced(
 mod tests {
     use std::path::Path;
 
-    use super::{DIRS_SYS, MIO, RUSTIX, TOKIO, WASMTIME, replaced, replacements};
+    use super::{DIRS_SYS, MIO, RING, RUSTIX, TOKIO, WASMTIME, replaced, replacements};
 
     #[test]
     fn each_patched_crate_names_its_replacements() {
@@ -274,6 +308,7 @@ mod tests {
         assert_eq!(replacements("dirs_sys").len(), DIRS_SYS.len());
         assert_eq!(replacements("wasmtime").len(), WASMTIME.len());
         assert_eq!(replacements("rustix").len(), RUSTIX.len());
+        assert_eq!(replacements("ring").len(), RING.len());
         assert!(replacements("serde").is_empty());
     }
 
