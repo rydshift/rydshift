@@ -9,6 +9,7 @@ mod bindings;
 mod fetch;
 mod host_errors;
 mod libc;
+mod second;
 pub(in crate::driver) mod provided;
 pub(in crate::driver) mod spec;
 mod standard;
@@ -30,7 +31,7 @@ use rydshift_ir::translation::{Panics, Strategy};
 
 use super::super::toolchain::Toolchain;
 use fetch::{Pinned, fetch};
-use libc::{LIBUNWIND, NativeTools, PATCH, WASI_LIBC, build_libc, build_libunwind, patch};
+use libc::{LIBUNWIND, NativeTools, PATCH, SOCKETS, WASI_LIBC, build_libc, build_libunwind, patch};
 use standard::{CompiledFor, SYSROOT_ROOT, build_sysroot};
 
 /// Names where the island toolchains are kept, in place of the launcher's home.
@@ -121,10 +122,12 @@ fn kept() -> Result<PathBuf, String> {
         (pinned.repository, pinned.commit, pinned.paths).hash(&mut sources);
     }
     PATCH.hash(&mut sources);
+    SOCKETS.hash(&mut sources);
     SYSROOT_ROOT.hash(&mut sources);
     host_errors::PATCHED.hash(&mut sources);
     tables::patched(&mut sources);
     unix_shared::SHARED.hash(&mut sources);
+    (second::EDITS, second::HOME).hash(&mut sources);
     Ok(root.join(format!("{version}-{:016x}", sources.finish())))
 }
 
@@ -210,6 +213,7 @@ fn sources(toolchain: &Toolchain, kept: &Path) -> Result<PathBuf, String> {
         widen_bindings(&library, &libc)?;
         tables::tabled(&library)?;
         host_errors::hosted(&library)?;
+        second::second(&library)?;
         unix_shared::shared(&library)
     })?;
     Ok(sources)

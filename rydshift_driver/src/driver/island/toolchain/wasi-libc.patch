@@ -10,6 +10,66 @@ index b0378ae..cfc26c9 100644
  else()
    message(FATAL_ERROR "Unknown WASI target triple: ${TARGET_TRIPLE}")
  endif()
+diff --git a/libc-bottom-half/CMakeLists.txt b/libc-bottom-half/CMakeLists.txt
+index 4a00cda..1ead3ba 100644
+--- a/libc-bottom-half/CMakeLists.txt
++++ b/libc-bottom-half/CMakeLists.txt
+@@ -136,11 +136,7 @@ set(bottom_half_sources
+ 
+ if (WASI STREQUAL "p1")
+   list(APPEND bottom_half_sources
+-    cloudlibc/src/libc/sys/socket/getsockopt.c
+-    cloudlibc/src/libc/sys/socket/recv.c
+-    cloudlibc/src/libc/sys/socket/send.c
+-    cloudlibc/src/libc/sys/socket/shutdown.c
+-    sources/accept-wasip1.c
++    sources/rydshift_sockets.c
+   )
+ else()
+   list(APPEND bottom_half_sources
+diff --git a/libc-bottom-half/cloudlibc/src/libc/sys/stat/stat_impl.h b/libc-bottom-half/cloudlibc/src/libc/sys/stat/stat_impl.h
+index c55075f..67323a5 100644
+--- a/libc-bottom-half/cloudlibc/src/libc/sys/stat/stat_impl.h
++++ b/libc-bottom-half/cloudlibc/src/libc/sys/stat/stat_impl.h
+@@ -10,6 +10,8 @@
+ #include <assert.h>
+ #include <wasi/api.h>
+ #include <stdbool.h>
++#include <stdint.h>
++#include <string.h>
+ 
+ static_assert(S_ISBLK(S_IFBLK), "Value mismatch");
+ static_assert(S_ISCHR(S_IFCHR), "Value mismatch");
+@@ -64,6 +66,11 @@ static inline void to_public_stat(const __wasi_filestat_t *in,
+        out->st_mode |= S_IFLNK;
+        break;
+    }
++  // The host gives the file's permissions in the four bytes after its kind,
++  // which WASI's layout leaves unused.
++  uint32_t permissions;
++  memcpy(&permissions, (const char *)in + 20, sizeof permissions);
++  out->st_mode |= permissions & 07777;
+ }
+ #elif defined(__wasip2__) || defined(__wasip3__)
+ #ifdef __wasip3__
+diff --git a/libc-bottom-half/headers/public/__header_sys_socket.h b/libc-bottom-half/headers/public/__header_sys_socket.h
+index a7ee66e..a522440 100644
+--- a/libc-bottom-half/headers/public/__header_sys_socket.h
++++ b/libc-bottom-half/headers/public/__header_sys_socket.h
+@@ -11,12 +11,7 @@
+ #define SHUT_WR 2
+ #define SHUT_RDWR (SHUT_RD | SHUT_WR)
+ 
+-#if defined(__wasip1__)
+-#include <wasi/api.h>
+-#define MSG_PEEK __WASI_RIFLAGS_RECV_PEEK
+-#define MSG_WAITALL __WASI_RIFLAGS_RECV_WAITALL
+-#define MSG_TRUNC __WASI_ROFLAGS_RECV_DATA_TRUNCATED
+-#elif defined(__wasip2__) || defined(__wasip3__)
++#if defined(__wasip1__) || defined(__wasip2__) || defined(__wasip3__)
+ #define MSG_DONTWAIT 0x0040
+ #define MSG_NOSIGNAL 0x4000
+ #define MSG_PEEK 0x0002
 diff --git a/libc-bottom-half/sources/__wasilibc_real.c b/libc-bottom-half/sources/__wasilibc_real.c
 index b008418..58d0132 100644
 --- a/libc-bottom-half/sources/__wasilibc_real.c
@@ -28,11 +88,323 @@ index b008418..58d0132 100644
  }
  #endif
  
+diff --git a/libc-bottom-half/sources/chdir.c b/libc-bottom-half/sources/chdir.c
+index 28f10b0..e139f6d 100644
+--- a/libc-bottom-half/sources/chdir.c
++++ b/libc-bottom-half/sources/chdir.c
+@@ -1,6 +1,7 @@
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <limits.h>
++#include <stdint.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <sys/stat.h>
+@@ -8,15 +9,10 @@
+ #include <wasi/libc-find-relpath.h>
+ #include <wasi/libc.h>
+ 
+-#ifdef _REENTRANT
+-void __wasilibc_cwd_lock(void);
+-void __wasilibc_cwd_unlock(void);
+-#else
+-#define __wasilibc_cwd_lock() (void)0
+-#define __wasilibc_cwd_unlock() (void)0
+-#endif
+-extern char *__wasilibc_cwd;
+-static int __wasilibc_cwd_mallocd = 0;
++const char *__wasilibc_current_cwd(void);
++int32_t __rydshift_change_directory(const char *path, size_t length)
++    __attribute__((__import_module__("rydshift"),
++                   __import_name__("change_directory")));
+ 
+ int chdir(const char *path) {
+   static char *relative_buf = NULL;
+@@ -62,34 +58,34 @@ int chdir(const char *path) {
+   if (copy_relative)
+     strcpy(new_cwd + 1 + abs_len + mid, relative_buf);
+ 
+-  // And set our new malloc'd buffer into the global cwd, freeing the
+-  // previous one if necessary.
+-  __wasilibc_cwd_lock();
+-  char *prev_cwd = __wasilibc_cwd;
+-  __wasilibc_cwd = new_cwd;
+-  __wasilibc_cwd_unlock();
+-  if (__wasilibc_cwd_mallocd)
+-    free(prev_cwd);
+-  __wasilibc_cwd_mallocd = 1;
++  // The host makes it the process's working directory.
++  int32_t error = __rydshift_change_directory(new_cwd, strlen(new_cwd));
++  free(new_cwd);
++  if (error) {
++    errno = error;
++    return -1;
++  }
+   return 0;
+ }
+ 
+ static const char *make_absolute(const char *path) {
+-  static char *make_absolute_buf = NULL;
+-  static size_t make_absolute_len = 0;
++  static _Thread_local char *make_absolute_buf = NULL;
++  static _Thread_local size_t make_absolute_len = 0;
+ 
+   // If this path is absolute, then we return it as-is.
+   if (path[0] == '/') {
+     return path;
+   }
+ 
+-#ifndef _REENTRANT
++  const char *cwd = __wasilibc_current_cwd();
++  if (cwd == NULL)
++    return NULL;
++
+   // If the path is empty, or points to the current directory, then return
+   // the current directory.
+   if (path[0] == 0 || !strcmp(path, ".") || !strcmp(path, "./")) {
+-    return __wasilibc_cwd;
++    return cwd;
+   }
+-#endif
+ 
+   // If the path starts with `./` then we won't be appending that to the cwd.
+   if (path[0] == '.' && path[1] == '/')
+@@ -98,29 +94,20 @@ static const char *make_absolute(const char *path) {
+   // Otherwise we'll take the current directory, add a `/`, and then add the
+   // input `path`. Note that this doesn't do any normalization (like removing
+   // `/./`).
+-  __wasilibc_cwd_lock();
+-  size_t cwd_len = strlen(__wasilibc_cwd);
+-  size_t path_len = path ? strlen(path) : 0;
+-  int need_slash = __wasilibc_cwd[cwd_len - 1] == '/' ? 0 : 1;
++  size_t cwd_len = strlen(cwd);
++  size_t path_len = strlen(path);
++  int need_slash = cwd[cwd_len - 1] == '/' ? 0 : 1;
+   size_t alloc_len = cwd_len + path_len + 1 + need_slash;
+   if (alloc_len > make_absolute_len) {
+     char *tmp = realloc(make_absolute_buf, alloc_len);
+     if (tmp == NULL) {
+-      __wasilibc_cwd_unlock();
++      errno = ENOMEM;
+       return NULL;
+     }
+     make_absolute_buf = tmp;
+     make_absolute_len = alloc_len;
+   }
+-  strcpy(make_absolute_buf, __wasilibc_cwd);
+-  __wasilibc_cwd_unlock();
+-
+-#ifdef _REENTRANT
+-  if (path[0] == 0 || !strcmp(path, ".") || !strcmp(path, "./")) {
+-    return make_absolute_buf;
+-  }
+-#endif
+-
++  strcpy(make_absolute_buf, cwd);
+   if (need_slash)
+     strcpy(make_absolute_buf + cwd_len, "/");
+   strcpy(make_absolute_buf + cwd_len + need_slash, path);
+@@ -135,10 +122,8 @@ int __wasilibc_find_relpath_alloc(const char *path, const char **abs_prefix,
+                                   int can_realloc) {
+   // First, make our path absolute taking the cwd into account.
+   const char *abspath = make_absolute(path);
+-  if (abspath == NULL) {
+-    errno = ENOMEM;
++  if (abspath == NULL)
+     return -1;
+-  }
+ 
+   // Next use our absolute path and split it. Find the preopened `fd` parent
+   // directory and set `abs_prefix`. Next up we'll be trying to fit `rel`
+diff --git a/libc-bottom-half/sources/getcwd.c b/libc-bottom-half/sources/getcwd.c
+index 8b0b0b7..048b0be 100644
+--- a/libc-bottom-half/sources/getcwd.c
++++ b/libc-bottom-half/sources/getcwd.c
+@@ -1,38 +1,55 @@
+ #include <errno.h>
++#include <stdint.h>
++#include <stdlib.h>
+ #include <string.h>
+ #include <unistd.h>
+ 
+-#include "lock.h"
++// The working directory is the process's, which the host keeps: the program and its island read
++// and change one.
++int32_t __rydshift_current_directory(char *into, size_t capacity,
++                                     size_t *length)
++    __attribute__((__import_module__("rydshift"),
++                   __import_name__("current_directory")));
+ 
+-char *__wasilibc_cwd = "/";
+-
+-#ifdef _REENTRANT
+-static volatile int lock[1];
+-void __wasilibc_cwd_lock(void) { LOCK(lock); }
+-void __wasilibc_cwd_unlock(void) { UNLOCK(lock); }
+-#else
+-#define __wasilibc_cwd_lock() (void)0
+-#define __wasilibc_cwd_unlock() (void)0
+-#endif
+-
+-char *getcwd(char *buf, size_t size) {
+-  __wasilibc_cwd_lock();
+-  if (!buf) {
+-    buf = strdup(__wasilibc_cwd);
+-    if (!buf) {
+-      errno = ENOMEM;
+-      __wasilibc_cwd_unlock();
++// The working directory, in a buffer of the thread's that the next call overwrites.
++const char *__wasilibc_current_cwd(void) {
++  static _Thread_local char *held = NULL;
++  static _Thread_local size_t capacity = 0;
++  for (;;) {
++    size_t length = 0;
++    int32_t error = __rydshift_current_directory(held, capacity, &length);
++    if (error) {
++      errno = error;
+       return NULL;
+     }
+-  } else {
+-    size_t len = strlen(__wasilibc_cwd);
+-    if (size < len + 1) {
+-      errno = ERANGE;
+-      __wasilibc_cwd_unlock();
++    if (length < capacity) {
++      held[length] = '\0';
++      return held;
++    }
++    char *grown = realloc(held, length + 1);
++    if (grown == NULL) {
++      errno = ENOMEM;
+       return NULL;
+     }
+-    strcpy(buf, __wasilibc_cwd);
++    held = grown;
++    capacity = length + 1;
++  }
++}
++
++char *getcwd(char *buf, size_t size) {
++  const char *cwd = __wasilibc_current_cwd();
++  if (cwd == NULL)
++    return NULL;
++  if (!buf) {
++    buf = strdup(cwd);
++    if (!buf)
++      errno = ENOMEM;
++    return buf;
++  }
++  if (size < strlen(cwd) + 1) {
++    errno = ERANGE;
++    return NULL;
+   }
+-  __wasilibc_cwd_unlock();
++  strcpy(buf, cwd);
+   return buf;
+ }
+diff --git a/libc-bottom-half/sources/posix.c b/libc-bottom-half/sources/posix.c
+index 47761d7..58d94e5 100644
+--- a/libc-bottom-half/sources/posix.c
++++ b/libc-bottom-half/sources/posix.c
+@@ -4,7 +4,9 @@
+ #include <dirent.h>
+ #include <errno.h>
+ #include <fcntl.h>
++#include <stdint.h>
+ #include <stdlib.h>
++#include <string.h>
+ #include <sys/stat.h>
+ #include <sys/statvfs.h>
+ #include <unistd.h>
+@@ -303,36 +305,44 @@ int rename(const char *old, const char *new) {
+   return -1;
+ }
+ 
+-int chmod(const char *path, mode_t mode) {
+-  (void)path;
+-  (void)mode;
+-  // TODO: We plan to support this eventually in WASI, but not yet.
+-  // Meanwhile, we provide a stub so that libc++'s `<filesystem>`
+-  // implementation will build unmodified.
+-  errno = ENOSYS;
+-  return -1;
++// The host sets the mode of the file at `path` under the directory `fd`, or of `fd` itself where
++// `path` is NULL, following a last link where `follow` is not 0.
++int32_t __rydshift_change_mode(int32_t fd, const char *path, size_t length,
++                               uint32_t mode, int32_t follow)
++    __attribute__((__import_module__("rydshift"),
++                   __import_name__("change_mode")));
++
++static int change_mode(int fd, const char *path, mode_t mode, int follow) {
++  int32_t error = __rydshift_change_mode(
++      fd, path, path == NULL ? 0 : strlen(path), mode, follow);
++  if (error) {
++    errno = error;
++    return -1;
++  }
++  return 0;
+ }
+ 
+-int fchmod(int fd, mode_t mode) {
+-  (void)fd;
+-  (void)mode;
+-  // TODO: We plan to support this eventually in WASI, but not yet.
+-  // Meanwhile, we provide a stub so that libc++'s `<filesystem>`
+-  // implementation will build unmodified.
+-  errno = ENOSYS;
+-  return -1;
++int chmod(const char *path, mode_t mode) {
++  return fchmodat(AT_FDCWD, path, mode, 0);
+ }
+ 
++int fchmod(int fd, mode_t mode) { return change_mode(fd, NULL, mode, 1); }
++
+ int fchmodat(int fd, const char *path, mode_t mode, int flag) {
+-  (void)fd;
+-  (void)path;
+-  (void)mode;
+-  (void)flag;
+-  // TODO: We plan to support this eventually in WASI, but not yet.
+-  // Meanwhile, we provide a stub so that libc++'s `<filesystem>`
+-  // implementation will build unmodified.
+-  errno = ENOSYS;
+-  return -1;
++  if ((flag & ~AT_SYMLINK_NOFOLLOW) != 0) {
++    errno = EINVAL;
++    return -1;
++  }
++  if (fd == AT_FDCWD) {
++    char *relative_path;
++    fd = find_relpath(path, &relative_path);
++    if (fd == -1) {
++      errno = ENOENT;
++      return -1;
++    }
++    path = relative_path;
++  }
++  return change_mode(fd, path, mode, (flag & AT_SYMLINK_NOFOLLOW) == 0);
+ }
+ 
+ int statvfs(const char *__restrict path, struct statvfs *__restrict buf) {
 diff --git a/libc-top-half/CMakeLists.txt b/libc-top-half/CMakeLists.txt
-index 716a6ff..d1d67df 100644
+index 716a6ff..8b78e40 100644
 --- a/libc-top-half/CMakeLists.txt
 +++ b/libc-top-half/CMakeLists.txt
-@@ -446,7 +446,7 @@ if (THREADS)
+@@ -155,13 +155,6 @@ list(REMOVE_ITEM globbed_headers
+   musl/include/wordexp.h
+ )
+ 
+-# Exclude `netdb.h` from all of the p1 targets.
+-if(WASI STREQUAL "p1")
+-  list(REMOVE_ITEM globbed_headers
+-    musl/include/netdb.h
+-  )
+-endif()
+-
+ foreach(header ${globbed_headers})
+   if(${header} MATCHES "^musl/include/")
+     string(REPLACE "musl/include/" "" dst ${header})
+@@ -446,7 +439,7 @@ if (THREADS)
      musl/src/thread/wasi-threads/sem_timedwait.c
      musl/src/thread/wasi-threads/sem_trywait.c
      musl/src/thread/wasi-threads/sem_wait.c
@@ -41,6 +413,56 @@ index 716a6ff..d1d67df 100644
      musl/src/thread/wasi-threads/__wasilibc_busywait.c
    )
  else()
+diff --git a/libc-top-half/musl/include/sys/socket.h b/libc-top-half/musl/include/sys/socket.h
+index cf26baa..5cd1961 100644
+--- a/libc-top-half/musl/include/sys/socket.h
++++ b/libc-top-half/musl/include/sys/socket.h
+@@ -398,9 +398,7 @@ struct sockaddr_storage {
+ #include <__struct_sockaddr_storage.h>
+ #endif
+ 
+-#if (defined __wasilibc_unmodified_upstream) || !(defined __wasip1__)
+ int socket (int, int, int);
+-#endif
+ 
+ #ifdef __wasilibc_unmodified_upstream /* WASI has no socketpair */
+ int socketpair (int, int, int, int [2]);
+@@ -408,35 +406,27 @@ int socketpair (int, int, int, int [2]);
+ 
+ int shutdown (int, int);
+ 
+-#if (defined __wasilibc_unmodified_upstream) || !(defined __wasip1__)
+ int connect (int, const struct sockaddr *, socklen_t);
+ int bind (int, const struct sockaddr *, socklen_t);
+ int listen (int, int);
+-#endif
+ 
+ int accept (int, struct sockaddr *__restrict, socklen_t *__restrict);
+ int accept4(int, struct sockaddr *__restrict, socklen_t *__restrict, int);
+ 
+-#if (defined __wasilibc_unmodified_upstream) || !(defined __wasip1__)
+ int getsockname (int, struct sockaddr *__restrict, socklen_t *__restrict);
+ int getpeername (int, struct sockaddr *__restrict, socklen_t *__restrict);
+-#endif
+ 
+ ssize_t send (int, const void *, size_t, int);
+ ssize_t recv (int, void *, size_t, int);
+-#if (defined __wasilibc_unmodified_upstream) || !(defined __wasip1__)
+ ssize_t sendto (int, const void *, size_t, int, const struct sockaddr *, socklen_t);
+ ssize_t recvfrom (int, void *__restrict, size_t, int, struct sockaddr *__restrict, socklen_t *__restrict);
+-#endif
+ #ifdef __wasilibc_unmodified_upstream /* WASI has no sendmsg/recvmsg */
+ ssize_t sendmsg (int, const struct msghdr *, int);
+ ssize_t recvmsg (int, struct msghdr *, int);
+ #endif
+ 
+ int getsockopt (int, int, int, void *__restrict, socklen_t *__restrict);
+-#if (defined __wasilibc_unmodified_upstream) || !(defined __wasip1__)
+ int setsockopt (int, int, int, const void *, socklen_t);
+-#endif
+ 
+ #ifdef __wasilibc_unmodified_upstream /* WASI has no sockatmark */
+ int sockatmark (int);
 diff --git a/libc-top-half/musl/src/thread/wasi-threads/wasi_thread_start64.s b/libc-top-half/musl/src/thread/wasi-threads/wasi_thread_start64.s
 new file mode 100644
 index 0000000..abe4012

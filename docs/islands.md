@@ -402,3 +402,21 @@ any moves, and `RandomState` hands over its keys and is made from them (`rydshif
 standard library is compiled to call (`--cfg rydshift_tables`). Every edit keeps the lines it is on,
 so no panic of the library moves from where Rust reports it. What these change is hashed into where
 the island toolchain is kept, so a change to them builds the toolchain again.
+
+A WebAssembly island reaches the program's file system, sockets and processes' working directory
+as a program compiled for a Unix does. Its target is WASI's first version, whose calls carry every
+descriptor, with the environment `p2`, so the standard library, its C library and crates such as
+mio, socket2 and tokio take the paths of a system with sockets. The standard library is patched to
+keep the first version's calls for its arguments, its randomness and its descriptors
+(`toolchain/second.rs`): the bindings of the second version's interfaces compile for 32-bit
+addresses only. Its C library, a fork of wasi-libc (`toolchain/wasi-libc.patch`), keeps the first
+version's calls and gives the second's socket interface and constants, made over the host's
+module `rydshift_sockets` (`toolchain/sockets.c`); the working directory is the process's, which
+`getcwd` and `chdir` ask the host for, every path is under the root, and a file's permissions are
+read and set as the host's are. `home_dir` takes `HOME`,
+then the account's home as the host finds it. mio, tokio and dirs-sys assume less of a WASI system
+than the island's host gives, so the island compiles their WASI code as Unix's
+(`island/patched.rs`): mio and tokio wake a thread waiting in `poll` through a pipe, tokio's
+runtime of many threads is not refused, and dirs-sys reads the account's directories. Each patch
+names the text it replaces and how many times, and a version of a crate that holds it another
+number of times is refused, saying so.

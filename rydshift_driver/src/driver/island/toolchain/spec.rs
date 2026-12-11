@@ -66,6 +66,9 @@ pub(in crate::driver) fn widened(
     fields.insert("llvm-target".to_owned(), llvm_target.into());
     fields.insert("target-pointer-width".to_owned(), WIDENED.into());
     fields.insert("max-atomic-width".to_owned(), atomic_width.into());
+    // Its sockets are WASI's second version's, which a crate compiles its unix code for, and the
+    // standard library reaches everything else through the first's.
+    fields.insert("env".to_owned(), "p2".into());
     // The linker is told the memory it lays out is addressed by 64 bits.
     if let Some(Value::Object(linkers)) = fields.get_mut("pre-link-args") {
         for (linker, arguments) in linkers.iter_mut() {

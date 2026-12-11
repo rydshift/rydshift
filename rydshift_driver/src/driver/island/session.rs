@@ -23,6 +23,7 @@ use rydshift_ir::island::shim::{
 use super::super::BINARY_ENV;
 use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
 use super::binary::BinaryArtifact;
+use super::patched::{self, Patched};
 use super::random;
 use super::toolchain::TABLES;
 use super::{DEPENDENCIES, HOSTED, read_json};
@@ -35,6 +36,8 @@ struct Loader {
     injections: BTreeMap<PathBuf, Vec<Injection>>,
     /// The source of each file that is not on disk, by where it would be.
     files: BTreeMap<PathBuf, String>,
+    /// What is replaced in each file of a crate whose WASI code the island patches.
+    replaced: BTreeMap<PathBuf, Vec<(&'static str, &'static str, usize)>>,
 }
 
 impl Loader {
@@ -72,7 +75,11 @@ impl Loader {
                 (path, file.source.clone())
             })
             .collect();
-        Loader { injections, files }
+        Loader {
+            injections,
+            files,
+            replaced: BTreeMap::new(),
+        }
     }
 
     /// The source of the file at `path` when it is one of those that are not on disk. Such
@@ -110,9 +117,14 @@ impl FileLoader for Loader {
             return Ok(source.clone());
         }
         let text = RealFileLoader.read_file(path)?;
-        match self.injections.get(&std::fs::canonicalize(path)?) {
+        let file = std::fs::canonicalize(path)?;
+        let text = match self.injections.get(&file) {
             Some(injections) => inject(text, injections)
-                .map_err(|misplaced| io::Error::other(format!("rydshift: {misplaced}"))),
+                .map_err(|misplaced| io::Error::other(format!("rydshift: {misplaced}")))?,
+            None => text,
+        };
+        match self.replaced.get(&file) {
+            Some(edits) => patched::replaced(text, &file, edits).map_err(io::Error::other),
             None => Ok(text),
         }
     }
@@ -227,16 +239,25 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
             return ExitCode::FAILURE;
         }
     };
+    // A crate whose WASI code assumes less than the island's host gives is compiled as unix's.
+    let patched = match patched::patched(&args) {
+        Ok(patched) => patched,
+        Err(message) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+    };
     // A crate of the package's manifest, or else a dependency's, or else one that has only
-    // codecs written into it, or only a backend.
+    // codecs written into it, or only a backend, or only patches.
     let (manifest, root, mut injections, files) =
-        match (find_written(manifests, &name, &args), &backend) {
-            (Ok(Some(found)), _) => found,
-            (Ok(None), Some(backend)) => {
+        match (find_written(manifests, &name, &args), &backend, &patched) {
+            (Ok(Some(found)), _, _) => found,
+            (Ok(None), Some(backend), _) => {
                 (None, backend.injection.file.clone(), Vec::new(), Vec::new())
             }
-            (Ok(None), None) => return compiled_as_it_is(args),
-            (Err(message), _) => {
+            (Ok(None), None, Some(patched)) => (None, patched.root.clone(), Vec::new(), Vec::new()),
+            (Ok(None), None, None) => return compiled_as_it_is(args),
+            (Err(message), _, _) => {
                 eprintln!("error: {message}");
                 return ExitCode::FAILURE;
             }
@@ -288,13 +309,12 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         }
     };
     declare_tool(&mut args, &platforms);
+    let mut loader = Loader::new(&root, injections, &files, given_root(&args, &root));
+    if let Some(Patched { files, .. }) = patched {
+        loader.replaced.extend(files);
+    }
     let mut callbacks = Callbacks {
-        loader: Some(Loader::new(
-            &root,
-            injections,
-            &files,
-            given_root(&args, &root),
-        )),
+        loader: Some(loader),
         manifest,
         failed: false,
     };

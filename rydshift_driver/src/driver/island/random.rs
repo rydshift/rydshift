@@ -44,7 +44,7 @@ pub(super) fn backend(args: &[String]) -> Result<Option<Backend>, String> {
     let Some(version) = version.and_then(|(major, minor)| Version::of(&major, &minor)) else {
         return Ok(None);
     };
-    let root = crate_root(args)?;
+    let root = crate_root(args, "getrandom")?;
     Ok(Some(Backend {
         flags: vec!["--cfg".to_owned(), flag(version).to_owned()],
         injection: Injection {
@@ -100,7 +100,7 @@ fn source(version: Version) -> String {
 
 /// Whether the arguments compile for a target the driver widened from a 32-bit WASI one: its
 /// specification is a file, which says so.
-fn widened_wasi(args: &[String]) -> Result<bool, String> {
+pub(super) fn widened_wasi(args: &[String]) -> Result<bool, String> {
     let Some(target) = value_of(args, "--target").filter(|target| target.ends_with(".json")) else {
         return Ok(false);
     };
@@ -116,15 +116,17 @@ fn is_widened_wasi(specification: &Value) -> bool {
     field("arch") == Some("wasm64") && field("os") == Some("wasi")
 }
 
-/// The crate's root module, as rustc is given it, resolved.
-fn crate_root(args: &[String]) -> Result<PathBuf, String> {
+/// The root module of the crate `name`, as rustc is given it, resolved.
+pub(super) fn crate_root(args: &[String], name: &str) -> Result<PathBuf, String> {
     let given = args
         .iter()
         .map(Path::new)
         .find(|path| path.extension().is_some_and(|extension| extension == "rs"))
-        .ok_or("rydshift: getrandom is compiled for an island without its root module")?;
+        .ok_or_else(|| {
+            format!("rydshift: {name} is compiled for an island without its root module")
+        })?;
     std::fs::canonicalize(given)
-        .map_err(|error| format!("cannot find getrandom's root {}: {error}", given.display()))
+        .map_err(|error| format!("cannot find {name}'s root {}: {error}", given.display()))
 }
 
 #[cfg(test)]
@@ -196,7 +198,10 @@ mod tests {
 
     #[test]
     fn a_compilation_without_its_root_is_refused() {
-        let refused = crate_root(&["--crate-name".to_owned(), "getrandom".to_owned()]);
+        let refused = crate_root(
+            &["--crate-name".to_owned(), "getrandom".to_owned()],
+            "getrandom",
+        );
         assert!(refused.unwrap_err().contains("without its root module"));
     }
 }

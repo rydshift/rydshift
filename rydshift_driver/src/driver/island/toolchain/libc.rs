@@ -16,9 +16,13 @@ pub(super) const WASI_LIBC: Pinned = Pinned {
     paths: &[],
 };
 
-/// What the fork lacks for threads: the start of a thread and the argument `thread-spawn` hands
-/// it are as wide as a pointer.
+/// What the fork lacks for threads, the start of a thread and the argument `thread-spawn` hands
+/// it as wide as a pointer, and for sockets: the calls and constants of WASI's second version,
+/// which `SOCKETS` implements over the first's.
 pub(super) const PATCH: &str = include_str!("wasi-libc.patch");
+
+/// The sockets of an island, which its host makes, written into the fork where the patch lists it.
+pub(super) const SOCKETS: &str = include_str!("sockets.c");
 
 /// LLVM's libunwind, at the release of the clang that compiles it, 23.1.4, whose unwinder defines
 /// the tag the compiler's exceptions throw.
@@ -114,8 +118,14 @@ pub(super) fn patch(source: &Path, work: &Path) -> Result<(), String> {
     apply.arg("apply").arg(&file).current_dir(source);
     ran(
         apply,
-        "`git apply` of what wasi-libc lacks for 64-bit threads",
-    )
+        "`git apply` of what wasi-libc lacks for 64-bit threads and sockets",
+    )?;
+    let sockets = source
+        .join("libc-bottom-half")
+        .join("sources")
+        .join("rydshift_sockets.c");
+    std::fs::write(&sockets, SOCKETS)
+        .map_err(|error| format!("cannot write {}: {error}", sockets.display()))
 }
 
 /// Builds wasi-libc of `source` for `triple` in `build`, and installs it in `prefix`, whose
