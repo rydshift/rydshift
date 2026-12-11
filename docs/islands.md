@@ -425,8 +425,8 @@ process, no host does: each fails as unsupported. `home_dir` takes `HOME`,
 then the account's home as the host finds it. mio, tokio, dirs-sys and rustix assume less of a
 WASI system than the island's host gives, so the island compiles their WASI code as Unix's
 (`island/patched.rs`): mio and tokio wake a thread waiting in `poll` through a pipe, tokio's
-runtime of many threads is not refused, dirs-sys reads the account's directories, and rustix has
-`nice`. wasmtime has no layer of its own for WASI and asks its embedder for one, which the island
+runtime of many threads is not refused and its TCP stream has the descriptor `socket2` reads its
+options through, dirs-sys reads the account's directories, and rustix has `nice`. wasmtime has no layer of its own for WASI and asks its embedder for one, which the island
 writes into it (`island/wasmtime_platform.rs.txt`): its thread-local slots are the standard
 library's, and its virtual memory, which its pooling allocator, shared memories and stacks of stack
 switching need, is the allocator's, zeroed and never protected. It keeps the defaults it has where

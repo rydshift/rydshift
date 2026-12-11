@@ -82,9 +82,10 @@ const MIO: [Replacement; 10] = [
     ),
 ];
 
-/// Tokio's features of WebAssembly that WASI's second version has, its I/O driver's waker, and
-/// what it leaves out on WASI alone.
-const TOKIO: [Replacement; 6] = [
+/// Tokio's features of WebAssembly that WASI's second version has, its I/O driver's waker, what it
+/// leaves out on WASI alone, and the descriptor of a TCP stream, which `socket2` reads the
+/// options of what it keeps in.
+const TOKIO: [Replacement; 7] = [
     once(
         &["lib.rs"],
         "    not(tokio_unstable),\n    target_family = \"wasm\",\n    not(target_os = \"emscripten\"),\n",
@@ -114,6 +115,11 @@ const TOKIO: [Replacement; 6] = [
         &["macros", "cfg.rs"],
         "macro_rules! cfg_not_wasi {\n    ($($item:item)*) => {\n        $(\n            #[cfg(not(target_os = \"wasi\"))]\n            $item",
         "macro_rules! cfg_not_wasi {\n    ($($item:item)*) => {\n        $(\n            $item",
+    ),
+    once(
+        &["net", "tcp", "stream.rs"],
+        "#[cfg(all(tokio_unstable, target_os = \"wasi\"))]\nmod sys {",
+        "#[cfg(target_os = \"wasi\")]\nmod sys {",
     ),
 ];
 
