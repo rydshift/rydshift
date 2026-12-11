@@ -11,7 +11,9 @@
 //! trait for text that gives a kept value borrowing the text, and a list only it can build,
 //! generic over what it holds, lent with such values in it, and a failure boxing one, generic over
 //! its style by a marker alone, lent to its style's island function; a function of a dependency that cannot
-//! be translated, which sets what calls it aside; a library's island state its binaries share
+//! be translated, which sets what calls it aside; a dependency nothing is written into, compiled
+//! as cargo asks, whose generic code holds only where traits are proved as stable Rust does; a
+//! library's island state its binaries share
 //! (`tickets`); what only island code names (raw pointers, a generic reader, a constant and a
 //! static sized by layouts, and a routine kept as a raw pointer in a static declared, with the
 //! aliases that name it, in a function's body), which needs no export of its own; and the float functions the
@@ -26,6 +28,7 @@ use fixtures_islands_handle_dependency::{
     Bag, Failure, IslandValue, Lettered, Listed, Marked, Plain, Sack, Style, fill, first_letter,
 };
 use fixtures_islands_no_std_dependency::{inside_macro, weigh};
+use fixtures_islands_plain_dependency::shared_total;
 use std::fmt::Display;
 use std::ptr::NonNull;
 use std::sync::atomic::{AtomicPtr, AtomicU32, Ordering};
@@ -64,6 +67,13 @@ fn stamp() -> usize {
 /// Calls what the dependency could not translate, which this crate's island calls as it is.
 fn allocated_by(word: &str) -> String {
     allocator(word)
+}
+
+/// Totals through a dependency nothing is written into, which this crate's island compiles as
+/// cargo asks: its generic code holds only where traits are proved as stable Rust proves them.
+fn plain_total(values: Vec<u32>) -> u32 {
+    set_aside!();
+    shared_total(values)
 }
 
 /// Instantiates the dependency's generic method of its own type, in this crate's island.
@@ -341,6 +351,7 @@ pub fn main() {
     println!("{} {} {}", weigh(b"island"), weigh(&[]), inside_macro());
     println!("{} {}", weighed_in(&parcel), stamp());
     println!("{}", allocated_by("named"));
+    println!("{}", plain_total(vec![1, 2, 3]));
     let mut first = IslandValue::new("first");
     first.rename("renamed");
     let second = moved(first);

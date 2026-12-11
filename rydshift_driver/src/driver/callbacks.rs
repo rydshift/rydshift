@@ -119,6 +119,10 @@ pub(super) fn run_rustc(mut args: Vec<String>, mut callbacks: Callbacks) -> Exit
     code
 }
 
+/// The flag that has rustc prove traits as `stable_solver` has a session prove them, last
+/// among its arguments so that it is the one that holds.
+pub(super) const STABLE_SOLVER: &str = "-Znext-solver=coherence";
+
 /// Has `config` prove traits as stable Rust does, with the next solver for coherence alone: a
 /// nightly's default proves with it everywhere, which infers otherwise than the compiler a
 /// crate is built with, and rejects crates that compiler accepts.

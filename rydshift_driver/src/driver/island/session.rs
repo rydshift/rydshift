@@ -21,6 +21,7 @@ use rydshift_ir::island::shim::{
 };
 
 use super::super::BINARY_ENV;
+use super::super::callbacks::STABLE_SOLVER;
 use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
 use super::binary::BinaryArtifact;
 use super::patched::{self, Patched};
@@ -424,7 +425,8 @@ fn rewrite_binary(args: &mut Vec<String>, unit: Unit, crate_name: &str) -> Resul
 }
 
 /// Runs rustc on `args` as cargo asked, with nothing written into the crate: the code the
-/// analysis read, so a crate for the target is told of the tool as the analysis told it.
+/// analysis read, so a crate for the target is told of the tool as the analysis told it, and
+/// its traits are proved as the analysis proved them.
 fn compiled_as_it_is(mut args: Vec<String>) -> ExitCode {
     if for_target(&args) {
         let platforms = match island_platforms() {
@@ -436,6 +438,7 @@ fn compiled_as_it_is(mut args: Vec<String>) -> ExitCode {
         };
         declare_tool(&mut args, &platforms);
     }
+    args.push(STABLE_SOLVER.to_owned());
     let Some((rustc, rustc_args)) = args.split_first() else {
         eprintln!("error: the rustc wrapper was run without a compiler");
         return ExitCode::FAILURE;
