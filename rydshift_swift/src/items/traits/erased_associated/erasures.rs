@@ -212,6 +212,7 @@ pub(crate) fn erasure(trait_id: TraitId) -> Option<Erasure> {
             held: &[],
         },
         StdTrait::Extend | StdTrait::FromIterator | StdTrait::Sum | StdTrait::Product => ITEMS,
+        StdTrait::Future => of(&["Output"]),
         StdTrait::Error => Erasure {
             members: &[
                 ErasedMember {
@@ -233,7 +234,6 @@ pub(crate) fn erasure(trait_id: TraitId) -> Option<Erasure> {
         | StdTrait::Assign(
             BinaryOp::Eq | BinaryOp::Ne | BinaryOp::Lt | BinaryOp::Le | BinaryOp::Gt | BinaryOp::Ge,
         )
-        | StdTrait::Future
         | StdTrait::Hasher
         | StdTrait::BuildHasher
         | StdTrait::FmtWrite

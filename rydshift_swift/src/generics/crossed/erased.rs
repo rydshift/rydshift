@@ -48,7 +48,8 @@ impl SwiftCodegen<'_> {
     }
 
     /// The type `projection`, of an associated type generic over parameters of its own, is, of
-    /// the impl of the crate's one of `proofs` selects for its trait.
+    /// the impl of the crate's one of `proofs` selects for its trait, through as many impls as
+    /// give such a type in turn.
     fn selected_associated<'proof>(
         &self,
         projection: &Type,
@@ -76,7 +77,13 @@ impl SwiftCodegen<'_> {
             &implementation.generics.params,
             &proof.type_arguments,
         );
-        Some(substituted_arguments(&at_impl, &value.own_params, &own))
+        let known = substituted_arguments(&at_impl, &value.own_params, &own);
+        // What the impl gives may be such a type of another impl, as a wrapper's is what it
+        // forwards to, which the proofs of the selected impl's own bounds select.
+        Some(
+            self.selected_associated(&known, proof.nested.iter())
+                .unwrap_or(known),
+        )
     }
 }
 
