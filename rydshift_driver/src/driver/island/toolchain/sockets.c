@@ -1,7 +1,7 @@
 // The sockets of an island, which WASI's first version has no calls for: each is its host's, asked
 // for through the module `rydshift_sockets`. A socket is a descriptor of the host's, so `read`,
 // `write`, `close`, `poll` and `fcntl` reach it through WASI's own calls. An address crosses as
-// the bytes of its `sockaddr`.
+// the bytes of its `sockaddr`, of the internet's families or the Unix family.
 
 #include <errno.h>
 #include <netdb.h>
@@ -57,6 +57,8 @@ int32_t __rydshift_socket_resolve_message(int32_t code, char *text,
                                           size_t capacity, size_t *length)
     HOST(resolve_message);
 int32_t __rydshift_socket_pipe(int32_t flags, int32_t *ends) HOST(pipe);
+int32_t __rydshift_socket_pair(int32_t family, int32_t type, int32_t protocol,
+                               int32_t *ends) HOST(pair);
 
 static int failed(int32_t error) {
   errno = error;
@@ -66,7 +68,8 @@ static int failed(int32_t error) {
 // Gives the caller's `address` of `*length` bytes the address the host wrote, as much as fits, and
 // says in `*length` how long the whole is.
 static void given(struct sockaddr *restrict address, socklen_t *restrict length,
-                  const struct sockaddr_in6 *written, uint32_t written_length) {
+                  const struct sockaddr_storage *written,
+                  uint32_t written_length) {
   if (address == NULL || length == NULL)
     return;
   size_t fits = written_length < *length ? written_length : *length;
@@ -99,7 +102,7 @@ int accept4(int fd, struct sockaddr *restrict address,
             socklen_t *restrict length, int flags) {
   if (flags & ~(SOCK_NONBLOCK | SOCK_CLOEXEC))
     return failed(EINVAL);
-  struct sockaddr_in6 peer;
+  struct sockaddr_storage peer;
   uint32_t peer_length = sizeof peer;
   int32_t accepted;
   int32_t error =
@@ -117,7 +120,7 @@ int accept(int fd, struct sockaddr *restrict address,
 
 int getsockname(int fd, struct sockaddr *restrict address,
                 socklen_t *restrict length) {
-  struct sockaddr_in6 local;
+  struct sockaddr_storage local;
   uint32_t local_length = sizeof local;
   int32_t error = __rydshift_socket_local_address(fd, &local, &local_length);
   if (error)
@@ -128,7 +131,7 @@ int getsockname(int fd, struct sockaddr *restrict address,
 
 int getpeername(int fd, struct sockaddr *restrict address,
                 socklen_t *restrict length) {
-  struct sockaddr_in6 peer;
+  struct sockaddr_storage peer;
   uint32_t peer_length = sizeof peer;
   int32_t error = __rydshift_socket_peer_address(fd, &peer, &peer_length);
   if (error)
@@ -153,7 +156,7 @@ ssize_t send(int fd, const void *data, size_t length, int flags) {
 ssize_t recvfrom(int fd, void *restrict data, size_t length, int flags,
                  struct sockaddr *restrict address,
                  socklen_t *restrict address_length) {
-  struct sockaddr_in6 from;
+  struct sockaddr_storage from;
   uint32_t from_length = sizeof from;
   size_t received;
   int32_t error = __rydshift_socket_receive(fd, data, length, flags, &from,
@@ -201,6 +204,16 @@ int pipe2(int ends[2], int flags) {
 }
 
 int pipe(int ends[2]) { return pipe2(ends, 0); }
+
+int socketpair(int family, int type, int protocol, int ends[2]) {
+  int32_t opened[2];
+  int32_t error = __rydshift_socket_pair(family, type, protocol, opened);
+  if (error)
+    return failed(error);
+  ends[0] = opened[0];
+  ends[1] = opened[1];
+  return 0;
+}
 
 // One entry of the list `getaddrinfo` answers, with its address beside it, freed as one.
 struct entry {

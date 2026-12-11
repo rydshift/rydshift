@@ -121,6 +121,8 @@ function kindOf(entry: Entry): number {
 			return Filetype.SOCKET_STREAM;
 		case "datagram":
 			return Filetype.SOCKET_DGRAM;
+		case "pair":
+			return entry.pair.datagrams ? Filetype.SOCKET_DGRAM : Filetype.SOCKET_STREAM;
 		case "pipe":
 		case "stdio":
 			return Filetype.UNKNOWN;

@@ -2,6 +2,7 @@
 // by the host's descriptor of each, sockets by the host's objects, and pipes by what they hold.
 // Each is watched: what changes whether it can be read or written wakes whoever waits on it.
 
+import type { UnixName } from "./addresses.ts";
 import type { NodeServer, NodeSocket, NodeUdpSocket } from "./node.ts";
 
 /** What can be waited on: whatever changes it runs each watcher. */
@@ -75,6 +76,9 @@ export class StreamEntry extends Watched {
 	readonly kind = "stream";
 	/** The host's address and port it was bound to, which a connection or a listener takes. */
 	bound: { host: string; port: number } | undefined = undefined;
+	/** A Unix socket's own name, which its listener takes, and the name it connected to. */
+	name: UnixName | undefined = undefined;
+	peerName: UnixName | undefined = undefined;
 	socket: NodeSocket | undefined = undefined;
 	server: NodeServer | undefined = undefined;
 	connecting = false;
@@ -136,6 +140,47 @@ export class PipeEnd {
 	) {}
 }
 
+/** What one end of a socket pair is sent: bytes of a stream, or whole datagrams. */
+export class PairQueue {
+	readonly chunks: Uint8Array[] = [];
+	size = 0;
+	/** That the end sending it shut its writing or closed. */
+	ended = false;
+}
+
+/** Which end of a pair. */
+export type PairSide = 0 | 1;
+
+/** Two connected sockets the host holds both ends of, as `socketpair` makes them. */
+export class SocketPair extends Watched {
+	/** What each end is sent, by the end. */
+	readonly queues: readonly [PairQueue, PairQueue] = [new PairQueue(), new PairQueue()];
+	/** What holds each end, its descriptor and a child given it, and whether it shut its reading. */
+	readonly holders: [number, number] = [1, 1];
+	readonly readShut: [boolean, boolean] = [false, false];
+
+	constructor(
+		/** Whether the pair moves datagrams rather than a stream of bytes. */
+		readonly datagrams: boolean,
+	) {
+		super();
+	}
+}
+
+/** One end of a socket pair, of the Unix family. */
+export class PairEnd {
+	readonly kind = "pair";
+	readonly options: Options = new Map();
+	error = 0;
+
+	constructor(
+		readonly pair: SocketPair,
+		readonly side: PairSide,
+		readonly family: number,
+		public flags: number,
+	) {}
+}
+
 /** A duplicate of one of the process's standard streams, which the worker reads or writes as it is. */
 export class StdioEntry extends Watched {
 	readonly kind = "stdio";
@@ -148,11 +193,11 @@ export class StdioEntry extends Watched {
 	}
 }
 
-export type Entry = FileEntry | DirectoryEntry | StreamEntry | DatagramEntry | PipeEnd | StdioEntry;
+export type Entry = FileEntry | DirectoryEntry | StreamEntry | DatagramEntry | PipeEnd | PairEnd | StdioEntry;
 
-/** What a pipe end is watched by: its pipe. */
+/** What a pipe end or a pair end is watched by: its pipe or its pair. */
 export function watchedOf(entry: Entry): Watched {
-	return entry.kind === "pipe" ? entry.pipe : entry;
+	return entry.kind === "pipe" ? entry.pipe : entry.kind === "pair" ? entry.pair : entry;
 }
 
 /** The first descriptor past the standard streams, which the host of each thread holds. */

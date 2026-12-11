@@ -9,6 +9,7 @@ import { DEFAULT_PATH, searched } from "../../process/search.ts";
 import { type Answer, errnoOf, gives, refused, SUCCESS } from "./answer.ts";
 import { readFile, writeFile } from "./files.ts";
 import { childProcessModule, type NodeChild, type NodeReadable, type NodeStdio, type NodeWritable, signalProcess, type SpawnOptions } from "./node.ts";
+import { pairIn, pairOut } from "./pairs.ts";
 import { CAPACITY } from "./pipes.ts";
 import { Errno, errnoNamed, FdFlags } from "./protocol.ts";
 import { type FileEntry, type PipeEnd, type Table, until, Watched } from "./table.ts";
@@ -207,6 +208,12 @@ function given(table: Table, slot: number, fd: number): Given {
 		case "datagram":
 			// Node gives no datagram socket's descriptor, nor any way to hand one to a child.
 			return { errno: Errno.NOTSUP };
+		case "pair":
+			// The child reads what the end is sent and writes what it sends, through a pipe of Node's.
+			return {
+				stdio: "pipe",
+				pump: (child) => input ? pairIn(entry, streamOf(child.stdin)) : pairOut(entry, streamOf(slot === 1 ? child.stdout : child.stderr)),
+			};
 		case "pipe":
 			if (entry.reading !== input) return { errno: Errno.NOTSUP };
 			return {

@@ -16,6 +16,7 @@ pub(in crate::driver) mod spec;
 mod standard;
 mod tables;
 mod unix_fs;
+mod unix_net;
 mod unix_shared;
 
 pub(in crate::driver::island) use tables::TABLES;
@@ -133,6 +134,7 @@ fn kept() -> Result<PathBuf, String> {
     tables::patched(&mut sources);
     unix_shared::SHARED.hash(&mut sources);
     (unix_fs::EDITS, unix_fs::OWNERS, unix_fs::PLATFORM_SOURCE).hash(&mut sources);
+    (unix_net::EDITS, unix_net::LIBC).hash(&mut sources);
     (second::EDITS, second::PATHS).hash(&mut sources);
     (
         process::EDITS,
@@ -228,6 +230,7 @@ fn sources(toolchain: &Toolchain, kept: &Path) -> Result<PathBuf, String> {
         second::second(&library)?;
         process::hosted(&library)?;
         unix_fs::unix_files(&library)?;
+        unix_net::unix_sockets(&library)?;
         unix_shared::shared(&library)
     })?;
     Ok(sources)

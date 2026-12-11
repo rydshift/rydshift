@@ -1,10 +1,12 @@
-// The island's stream sockets, as Node's `net` runs them. Node connects, accepts and moves bytes
-// only by events, so what arrives is held here until the island reads it, a socket stops reading
-// while that is more than it holds, and a call that blocks waits for the event it needs.
+// The island's stream sockets, of the internet's families and the Unix family, as Node's `net` runs
+// them. Node connects, accepts and moves bytes only by events, so what arrives is held here until
+// the island reads it, a socket stops reading while that is more than it holds, and a call that
+// blocks waits for the event it needs.
 
 import { type Answer, errnoOf, gives, refused, SUCCESS } from "./answer.ts";
-import { AF_INET6, addressBytes, anyHost, type Endpoint, nodeAddressBytes, nodeFamily, unspecified } from "./addresses.ts";
-import { netModule, type NodeSocket } from "./node.ts";
+import { AF_UNIX, addressBytes, anyHost, autobound, type Endpoint, nodeAddressBytes, nodeFamily, type UnixName, unnamedBytes, unspecified } from "./addresses.ts";
+import { closeServer } from "./unix-names.ts";
+import { netModule, type NodeServer, type NodeSocket } from "./node.ts";
 import { applyStreamOptions, timeout, v6Only } from "./options.ts";
 import { Errno, FdFlags } from "./protocol.ts";
 import { StreamEntry, type Table, until } from "./table.ts";
@@ -88,6 +90,24 @@ export async function connect(entry: StreamEntry, endpoint: Endpoint): Promise<A
 	return takeError(entry) ?? SUCCESS;
 }
 
+/**
+ * `connect` of a Unix socket to the listener of `name`. Node connects no socket with a name of its
+ * own, which one that was bound has: that is unsupported.
+ */
+export async function connectUnix(entry: StreamEntry, name: UnixName): Promise<Answer> {
+	if (entry.server !== undefined) return refused(Errno.INVAL);
+	if (entry.socket !== undefined) return refused(entry.connecting ? Errno.ALREADY : Errno.ISCONN);
+	if (entry.name !== undefined) return refused(Errno.NOTSUP);
+	const socket = new (netModule().Socket)({ allowHalfOpen: true });
+	entry.connecting = true;
+	entry.peerName = name;
+	adopt(entry, socket);
+	socket.connect({ path: name.path });
+	if (nonblocking(entry)) return refused(Errno.INPROGRESS);
+	await until([entry], () => !entry.connecting);
+	return takeError(entry) ?? SUCCESS;
+}
+
 /** The error the socket met, which reading it clears, as `SO_ERROR` does. */
 export function takeError(entry: { error: number }): Answer | undefined {
 	if (entry.error === 0) return undefined;
@@ -98,15 +118,34 @@ export function takeError(entry: { error: number }): Answer | undefined {
 
 /** `bind`: the address held for the connection or the listener that takes it. */
 export function bind(entry: StreamEntry, endpoint: Endpoint): Answer {
-	if (entry.bound !== undefined || entry.socket !== undefined || entry.server !== undefined) return refused(Errno.INVAL);
+	if (entry.bound !== undefined || entry.name !== undefined || entry.socket !== undefined || entry.server !== undefined) return refused(Errno.INVAL);
 	entry.bound = { host: endpoint.host, port: endpoint.port };
 	return SUCCESS;
 }
 
-/** `listen`: a server on the address bound, or on any, which is listening once this returns. */
+/** `bind` of a Unix socket: the name held for its listener, or one of Linux's own where it gives none. */
+export function bindUnix(entry: StreamEntry, name: UnixName | undefined): Answer {
+	if (entry.name !== undefined || entry.socket !== undefined || entry.server !== undefined) return refused(Errno.INVAL);
+	entry.name = name ?? autobound();
+	return SUCCESS;
+}
+
+/** `listen`: a server on the address or name bound, or on any, which is listening once this returns. */
 export async function listen(entry: StreamEntry, backlog: number): Promise<Answer> {
 	if (entry.server !== undefined) return SUCCESS;
 	if (entry.socket !== undefined) return refused(Errno.INVAL);
+	const queued = Math.max(backlog, 1);
+	if (entry.family === AF_UNIX) {
+		const name = entry.name ?? autobound();
+		entry.name = name;
+		return listening(entry, (server) => server.listen({ path: name.path, backlog: queued, exclusive: true }));
+	}
+	const bound = entry.bound ?? { host: anyHost(entry.family), port: 0 };
+	return listening(entry, (server) => server.listen({ port: bound.port, host: bound.host, backlog: queued, exclusive: true, ipv6Only: v6Only(entry) }));
+}
+
+/** A server of `entry`, listening once this returns, as `listen` starts it. */
+async function listening(entry: StreamEntry, listen: (server: NodeServer) => NodeServer): Promise<Answer> {
 	const server = netModule().createServer({ allowHalfOpen: true, pauseOnConnect: true });
 	let listening = false;
 	server.on("connection", (socket) => {
@@ -122,8 +161,7 @@ export async function listen(entry: StreamEntry, backlog: number): Promise<Answe
 		entry.changed();
 	});
 	entry.server = server;
-	const bound = entry.bound ?? { host: anyHost(entry.family), port: 0 };
-	server.listen({ port: bound.port, host: bound.host, backlog: Math.max(backlog, 1), exclusive: true, ipv6Only: v6Only(entry) });
+	listen(server);
 	await until([entry], () => listening || entry.error !== 0);
 	const failed = takeError(entry);
 	if (failed !== undefined) {
@@ -144,6 +182,7 @@ export async function accept(table: Table, entry: StreamEntry, flags: number): P
 	const socket = entry.accepted.shift();
 	if (socket === undefined) return refused(Errno.AGAIN);
 	const accepted = new StreamEntry(entry.family, (flags & 0x4000) !== 0 ? FdFlags.NONBLOCK : 0);
+	accepted.name = entry.name;
 	for (const [key, value] of entry.options) accepted.options.set(key, value);
 	adopt(accepted, socket);
 	socket.resume();
@@ -151,13 +190,16 @@ export async function accept(table: Table, entry: StreamEntry, flags: number): P
 	return gives([BigInt(fd)], peerBytes(accepted, socket));
 }
 
+/** The address of the peer of `socket`: a Unix socket's is the name it connected to, or none. */
 function peerBytes(entry: StreamEntry, socket: NodeSocket): Uint8Array {
+	if (entry.family === AF_UNIX) return entry.peerName?.bytes ?? unnamedBytes();
 	const host = socket.remoteAddress;
 	const port = socket.remotePort;
 	return host === undefined || port === undefined ? unspecified(entry.family) : addressBytes(entry.family, host, port);
 }
 
 export function streamLocalAddress(entry: StreamEntry): Answer {
+	if (entry.family === AF_UNIX) return gives([], entry.name?.bytes ?? unnamedBytes());
 	if (entry.server !== undefined) return gives([], nodeAddressBytes(entry.family, entry.server.address()));
 	if (entry.socket !== undefined && !entry.connecting) return gives([], nodeAddressBytes(entry.family, entry.socket.address()));
 	if (entry.bound !== undefined) return gives([], addressBytes(entry.family, entry.bound.host, entry.bound.port));
@@ -165,7 +207,7 @@ export function streamLocalAddress(entry: StreamEntry): Answer {
 }
 
 export function streamPeerAddress(entry: StreamEntry): Answer {
-	if (entry.socket === undefined || entry.connecting || entry.socket.remoteAddress === undefined) return refused(Errno.NOTCONN);
+	if (entry.socket === undefined || entry.connecting || (entry.family !== AF_UNIX && entry.socket.remoteAddress === undefined)) return refused(Errno.NOTCONN);
 	return gives([], peerBytes(entry, entry.socket));
 }
 
@@ -250,14 +292,9 @@ export function shutdown(entry: StreamEntry, how: number): Answer {
 
 export function closeStream(entry: StreamEntry): Answer {
 	entry.socket?.destroy();
-	entry.server?.close();
+	if (entry.server !== undefined) closeServer(entry.server, entry.family === AF_UNIX ? entry.name : undefined);
 	for (const socket of entry.accepted) socket.destroy();
 	entry.accepted.length = 0;
 	entry.changed();
 	return SUCCESS;
-}
-
-/** Whether `family` is one a stream socket of the host's has. */
-export function streamFamily(family: number): boolean {
-	return family === AF_INET6 || family === 1;
 }

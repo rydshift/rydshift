@@ -693,10 +693,10 @@ index 716a6ff..8b78e40 100644
    )
  else()
 diff --git a/libc-top-half/musl/include/sys/socket.h b/libc-top-half/musl/include/sys/socket.h
-index cf26baa..5cd1961 100644
+index cf26baa..a6de438 100644
 --- a/libc-top-half/musl/include/sys/socket.h
 +++ b/libc-top-half/musl/include/sys/socket.h
-@@ -398,9 +398,7 @@ struct sockaddr_storage {
+@@ -398,45 +398,33 @@ struct sockaddr_storage {
  #include <__struct_sockaddr_storage.h>
  #endif
  
@@ -704,9 +704,9 @@ index cf26baa..5cd1961 100644
  int socket (int, int, int);
 -#endif
  
- #ifdef __wasilibc_unmodified_upstream /* WASI has no socketpair */
+-#ifdef __wasilibc_unmodified_upstream /* WASI has no socketpair */
  int socketpair (int, int, int, int [2]);
-@@ -408,35 +406,27 @@ int socketpair (int, int, int, int [2]);
+-#endif
  
  int shutdown (int, int);
  

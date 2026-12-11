@@ -1,11 +1,12 @@
 // The options of the island's sockets. Each set is kept, as `getsockopt` reads it back, and
-// applied to Node's socket where Node has a call for it, at once or once the socket exists.
+// applied to Node's socket where Node has a call for it, at once or once the socket exists. A
+// socket of the Unix family has the socket's own level alone, as on Linux.
 
 import { type Answer, gives, refused, SUCCESS } from "./answer.ts";
-import { AF_INET6 } from "./addresses.ts";
+import { AF_INET6, AF_UNIX } from "./addresses.ts";
 import { HOST_OS } from "../../fs/host.ts";
 import { Errno } from "./protocol.ts";
-import type { DatagramEntry, StreamEntry } from "./table.ts";
+import type { DatagramEntry, PairEnd, StreamEntry } from "./table.ts";
 
 const SOL_SOCKET = 0x7fffffff;
 const IPPROTO_IP = 0;
@@ -48,7 +49,23 @@ const TIMEVAL_BYTES = 16;
 /** A `linger`: whether, then how long, each 4 bytes. */
 const LINGER_BYTES = 8;
 
-type Socket = StreamEntry | DatagramEntry;
+type Socket = StreamEntry | DatagramEntry | PairEnd;
+
+/** Whether `socket` moves a stream of bytes rather than datagrams. */
+function streams(socket: Socket): boolean {
+	return socket.kind === "pair" ? !socket.pair.datagrams : socket.kind === "stream";
+}
+
+/** The protocol `SO_PROTOCOL` gives: TCP's or UDP's, and none of the Unix family. */
+function protocolOf(socket: Socket): number {
+	if (socket.family === AF_UNIX) return 0;
+	return streams(socket) ? TCP : UDP;
+}
+
+/** Whether `level` is one `socket` has options of: a Unix socket's own alone. */
+function hasLevel(socket: Socket, level: number): boolean {
+	return socket.family !== AF_UNIX || level === SOL_SOCKET;
+}
 
 /** The key an option is kept by: its level and name, the timeouts by Rust's numbers. */
 function keyOf(level: number, name: number): string {
@@ -98,14 +115,15 @@ function intOf(value: Uint8Array | undefined): number | undefined {
 
 /** The value an option has that was never set, as the system gives it. */
 function initial(socket: Socket, key: string): Uint8Array {
-	const stream = socket.kind === "stream";
+	const stream = streams(socket);
+	const unix = socket.family === AF_UNIX;
 	switch (key) {
 		case keyOf(SOL_SOCKET, SO_TYPE):
 			return int(stream ? SOCK_STREAM : SOCK_DGRAM);
 		case keyOf(SOL_SOCKET, SO_ACCEPTCONN):
-			return int(stream && socket.server !== undefined ? 1 : 0);
+			return int(socket.kind === "stream" && socket.server !== undefined ? 1 : 0);
 		case keyOf(SOL_SOCKET, SO_PROTOCOL):
-			return int(stream ? TCP : UDP);
+			return int(protocolOf(socket));
 		case keyOf(SOL_SOCKET, SO_DOMAIN):
 			return int(socket.family);
 		case keyOf(IPPROTO_IP, IP_TTL):
@@ -116,9 +134,9 @@ function initial(socket: Socket, key: string): Uint8Array {
 		case keyOf(IPPROTO_IP, IP_MULTICAST_LOOP):
 			return int(1);
 		case keyOf(SOL_SOCKET, SO_SNDBUF):
-			return int(stream ? 16_384 : 212_992);
+			return int(stream && !unix ? 16_384 : 212_992);
 		case keyOf(SOL_SOCKET, SO_RCVBUF):
-			return int(stream ? 131_072 : 212_992);
+			return int(stream && !unix ? 131_072 : 212_992);
 		case keyOf(IPPROTO_TCP, TCP_KEEPIDLE):
 			return int(7200);
 		case keyOf(IPPROTO_TCP, TCP_KEEPINTVL):
@@ -132,6 +150,7 @@ function initial(socket: Socket, key: string): Uint8Array {
 
 /** `getsockopt`: the value set, or the system's own, as many bytes as `capacity` holds. */
 export function getOption(socket: Socket, level: number, name: number, capacity: number): Answer {
+	if (!hasLevel(socket, level)) return refused(Errno.NOTSUP);
 	const key = keyOf(level, name);
 	if (!SIZES.has(key)) return refused(Errno.NOPROTOOPT);
 	let value: Uint8Array;
@@ -153,6 +172,7 @@ function buffered(value: Uint8Array): Uint8Array {
 
 /** `setsockopt`: kept, and applied to Node's socket where it exists and Node has a call for it. */
 export function setOption(socket: Socket, level: number, name: number, value: Uint8Array): Answer {
+	if (!hasLevel(socket, level)) return refused(Errno.NOTSUP);
 	const key = keyOf(level, name);
 	const size = SIZES.get(key);
 	if (size === undefined) return refused(Errno.NOPROTOOPT);
@@ -162,7 +182,7 @@ export function setOption(socket: Socket, level: number, name: number, value: Ui
 	const kept = key === keyOf(SOL_SOCKET, SO_SNDBUF) || key === keyOf(SOL_SOCKET, SO_RCVBUF) ? buffered(value) : Uint8Array.from(value.subarray(0, size));
 	socket.options.set(key, kept);
 	if (socket.kind === "stream") applyStreamOptions(socket);
-	else applyDatagramOptions(socket);
+	else if (socket.kind === "datagram") applyDatagramOptions(socket);
 	return SUCCESS;
 }
 

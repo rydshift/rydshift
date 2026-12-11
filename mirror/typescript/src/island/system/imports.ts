@@ -6,7 +6,7 @@
 
 import { buffer, bytes, place } from "../memory.ts";
 import type { Answered, SystemClient } from "./client.ts";
-import { V6_LENGTH } from "./addresses.ts";
+import { STORAGE_LENGTH } from "./addresses.ts";
 import { type Call, Errno, FdFlags } from "./protocol.ts";
 import type { ThreadFiles } from "./thread-files.ts";
 
@@ -238,7 +238,7 @@ export function systemImports(reach: Reach, files: ThreadFiles) {
 			const parts = vectors(memory(), iovs, count);
 			const room = Math.min(LARGEST_READ, parts.reduce((sum, part) => sum + part.length, 0));
 			const asked = ((flags & RECV_PEEK) !== 0 ? MSG_PEEK : 0) | ((flags & RECV_WAITALL) !== 0 ? MSG_WAITALL : 0);
-			const answered = ask(reach, { op: "receive", fd, capacity: room, flags: asked }, room + V6_LENGTH);
+			const answered = ask(reach, { op: "receive", fd, capacity: room, flags: asked }, room + STORAGE_LENGTH);
 			if (answered.errno !== Errno.SUCCESS) return answered.errno;
 			const copied = Number(numberOf(answered, 1));
 			scattered(memory(), parts, answered.bytes.subarray(0, copied));

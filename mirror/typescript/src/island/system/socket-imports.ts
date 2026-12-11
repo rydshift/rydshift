@@ -7,7 +7,7 @@
 import { errnoOf } from "./answer.ts";
 import { hostHome, hostProcess } from "../../env/host.ts";
 import { buffer, place } from "../memory.ts";
-import { V6_LENGTH } from "./addresses.ts";
+import { STORAGE_LENGTH, V6_LENGTH } from "./addresses.ts";
 import type { Answered } from "./client.ts";
 import { EAI_SYSTEM, resolveMessage } from "./eai.ts";
 import { ask, guarded, pathAt, type Reach, writeBytes, writeU64 } from "./imports.ts";
@@ -50,6 +50,13 @@ export function socketImports(reach: Reach) {
 		writeU32(memory(), lengthAt, answered.bytes.length);
 		return Errno.SUCCESS;
 	});
+	/** Writes the two descriptors of a pipe or a socket pair answered at `at`. */
+	const ends = (answered: Answered, at: bigint): number => {
+		if (answered.errno !== Errno.SUCCESS) return answered.errno;
+		writeI32(memory(), at, Number(numberOf(answered, 0)));
+		writeI32(memory(), at + 4n, Number(numberOf(answered, 1)));
+		return Errno.SUCCESS;
+	};
 	return {
 		open: (family: number, type: number, protocol: number, at: bigint) => guarded(reach, () => {
 			const answered = ask(reach, { op: "socket", family, type, protocol });
@@ -77,7 +84,7 @@ export function socketImports(reach: Reach) {
 		}),
 		receive: (fd: number, data: bigint, length: bigint, flags: number, at: bigint, lengthAt: bigint, receivedAt: bigint) => guarded(reach, () => {
 			const room = Math.min(LARGEST_READ, place(length));
-			const answered = ask(reach, { op: "receive", fd, capacity: room, flags }, room + V6_LENGTH);
+			const answered = ask(reach, { op: "receive", fd, capacity: room, flags }, room + STORAGE_LENGTH);
 			if (answered.errno !== Errno.SUCCESS) return answered.errno;
 			const copied = Number(numberOf(answered, 1));
 			writeBytes(memory(), data, answered.bytes.subarray(0, copied));
@@ -126,13 +133,8 @@ export function socketImports(reach: Reach) {
 			writeU64(memory(), lengthAt, BigInt(text.length));
 			return Errno.SUCCESS;
 		}),
-		pipe: (flags: number, at: bigint) => guarded(reach, () => {
-			const answered = ask(reach, { op: "pipe", flags });
-			if (answered.errno !== Errno.SUCCESS) return answered.errno;
-			writeI32(memory(), at, Number(numberOf(answered, 0)));
-			writeI32(memory(), at + 4n, Number(numberOf(answered, 1)));
-			return Errno.SUCCESS;
-		}),
+		pipe: (flags: number, at: bigint) => ends(ask(reach, { op: "pipe", flags }), at),
+		pair: (family: number, type: number, protocol: number, at: bigint) => ends(ask(reach, { op: "pair", family, type, protocol }), at),
 	};
 }
 

@@ -429,7 +429,13 @@ code of `pre_exec`, no host gives, and `exec`, which would replace the island's 
 does: each fails as unsupported. It compiles `std::os::unix::fs` too, with the status of a file
 read from the C library's (`toolchain/unix_fs.rs`), so a copy keeps its source's permissions and
 `chown`, `fchown` and `lchown` set the host's owners; no host makes a FIFO or changes its root, and
-`mkfifo` and `chroot` fail as unsupported. `home_dir` takes `HOME`, then the account's home as the
+`mkfifo` and `chroot` fail as unsupported. It compiles `std::os::unix::net` too
+(`toolchain/unix_net.rs`), with the `libc` crate it is compiled with given the Unix family's
+address and `socketpair`, and an address's storage as large as the C library's: a stream socket at
+a path or an abstract name, which its listener leaves the file of as Linux does, and connected
+pairs of streams and of datagrams. No host binds a Unix datagram socket to a name, so making one
+other than a pair's fails as unsupported, and a stream socket bound to a name of its own connects
+to none. `home_dir` takes `HOME`, then the account's home as the
 host finds it, `current_exe` is the program's file, and `split_paths` and `join_paths` work at
 unix's `:`. mio, tokio, dirs-sys, rustix and ring assume less of a WASI system than the island's host
 gives, so the island compiles their WASI code as Unix's (`island/patched.rs`): mio and tokio wake a

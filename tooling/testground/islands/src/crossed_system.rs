@@ -1,11 +1,12 @@
 //! Covers: fixtures_islands::island_files, fixtures_islands::island_processes, fixtures_islands::island_sockets.
 //! An island's files, children and sockets are the host's: what it writes is there to read, a
 //! child it starts reads what it pipes and ends as the host's do, and a connection it makes over
-//! loopback carries bytes both ways.
+//! loopback or a Unix socket's path, or between a pair, carries bytes both ways.
 
 use std::io::{self, Read, Seek, SeekFrom, Write};
 use std::net::{Shutdown, TcpListener, TcpStream, UdpSocket};
 use std::os::unix::fs::PermissionsExt;
+use std::os::unix::net::{UnixDatagram, UnixListener, UnixStream};
 use std::os::unix::process::ExitStatusExt;
 use std::path::Path;
 use std::process::{Command, Stdio};
@@ -123,8 +124,43 @@ fn sockets() -> String {
     shown(done)
 }
 
+/// A connection over a Unix socket's path, whose file stays once its listener is gone, and pairs
+/// of streams and of datagrams.
+fn unix_sockets() -> String {
+    set_aside!();
+    let path = std::env::temp_dir().join(format!("rydshift-crossed-{}.sock", std::process::id()));
+    let done = (|| -> io::Result<_> {
+        let listener = UnixListener::bind(&path)?;
+        let mut client = UnixStream::connect(&path)?;
+        let (mut server, _) = listener.accept()?;
+        client.write_all(b"ping")?;
+        client.shutdown(Shutdown::Write)?;
+        let mut request = String::new();
+        server.read_to_string(&mut request)?;
+        drop(listener);
+        let kept = path.exists();
+        std::fs::remove_file(&path)?;
+        let (mut first, mut second) = UnixStream::pair()?;
+        first.write_all(b"pair")?;
+        let mut paired = [0_u8; 4];
+        second.read_exact(&mut paired)?;
+        let (sender, receiver) = UnixDatagram::pair()?;
+        sender.send(b"whole")?;
+        let mut buffer = [0_u8; 3];
+        let cut = receiver.recv(&mut buffer)?;
+        Ok((
+            request,
+            kept,
+            String::from_utf8_lossy(&paired).into_owned(),
+            cut,
+        ))
+    })();
+    shown(done)
+}
+
 pub fn main() {
     println!("files: {}", files());
     println!("children: {}", children());
     println!("sockets: {}", sockets());
+    println!("unix sockets: {}", unix_sockets());
 }

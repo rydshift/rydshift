@@ -3,6 +3,7 @@
 
 import { type Answer, gives } from "./answer.ts";
 import { datagramReadable } from "./datagrams.ts";
+import { pairHungUp, pairReadable, pairWaiting, pairWritable } from "./pairs.ts";
 import { pipeReadable, pipeWritable } from "./pipes.ts";
 import { Errno } from "./protocol.ts";
 import type { Readiness } from "./protocol.ts";
@@ -38,6 +39,9 @@ function event(table: Table, subscription: Readiness): Event | undefined {
 		case "datagram":
 			if (write) return { index, errno: Errno.SUCCESS, flags: 0, bytes: 0n };
 			return datagramReadable(entry) ? { index, errno: Errno.SUCCESS, flags: 0, bytes: BigInt(entry.received[0]?.data.length ?? 0) } : undefined;
+		case "pair":
+			if (write) return pairWritable(entry) ? { index, errno: Errno.SUCCESS, flags: pairHungUp(entry) ? HANGUP : 0, bytes: 0n } : undefined;
+			return pairReadable(entry) ? { index, errno: Errno.SUCCESS, flags: pairHungUp(entry) ? HANGUP : 0, bytes: BigInt(pairWaiting(entry)) } : undefined;
 		case "pipe":
 			if (write) return pipeWritable(entry) ? { index, errno: Errno.SUCCESS, flags: entry.pipe.readers === 0 ? HANGUP : 0, bytes: 0n } : undefined;
 			return pipeReadable(entry) ? { index, errno: Errno.SUCCESS, flags: entry.pipe.writers === 0 ? HANGUP : 0, bytes: BigInt(entry.pipe.size) } : undefined;

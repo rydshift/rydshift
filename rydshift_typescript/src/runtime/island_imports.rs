@@ -161,8 +161,8 @@ impl WasiFunction {
     }
 }
 
-/// The module an island reaches its host's sockets and pipes through, which WASI's first version
-/// has no calls to make (`sockets.c` of the driver's C library).
+/// The module an island reaches its host's sockets, socket pairs and pipes through, which WASI's
+/// first version has no calls to make (`sockets.c` of the driver's C library).
 const SOCKET_MODULE: &str = "rydshift_sockets";
 
 /// A function of the module `rydshift_sockets`.
@@ -183,10 +183,11 @@ pub enum SocketFunction {
     Resolve,
     ResolveMessage,
     Pipe,
+    Pair,
 }
 
 impl SocketFunction {
-    pub const ALL: [Self; 15] = [
+    pub const ALL: [Self; 16] = [
         Self::Open,
         Self::Connect,
         Self::Bind,
@@ -202,6 +203,7 @@ impl SocketFunction {
         Self::Resolve,
         Self::ResolveMessage,
         Self::Pipe,
+        Self::Pair,
     ];
 
     pub const fn as_str(self) -> &'static str {
@@ -221,6 +223,7 @@ impl SocketFunction {
             Self::Resolve => "resolve",
             Self::ResolveMessage => "resolve_message",
             Self::Pipe => "pipe",
+            Self::Pair => "pair",
         }
     }
 }

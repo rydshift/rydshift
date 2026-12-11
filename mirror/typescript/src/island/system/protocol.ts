@@ -178,6 +178,7 @@ export type Call =
 	| { op: "set_option"; fd: number; level: number; name: number; value: Uint8Array }
 	| { op: "resolve"; node: Uint8Array | null; service: Uint8Array | null; family: number; type: number; flags: number; capacity: number }
 	| { op: "pipe"; flags: number }
+	| { op: "pair"; family: number; type: number; protocol: number }
 	| { op: "duplicate"; fd: number; lowest: number }
 	| { op: "duplicate_stream"; stream: number; lowest: number }
 	| { op: "release"; fd: number }
@@ -212,7 +213,7 @@ const OPS = new Set([
 	"close", "renumber", "fdstat", "set_flags", "filestat", "set_size", "fchmod", "chmod", "fchown", "chown", "set_times", "allocate", "sync", "read",
 	"write", "seek", "tell", "readdir", "prestat", "open", "path_filestat", "path_set_times", "mkdir", "rmdir",
 	"unlink", "rename", "link", "symlink", "readlink", "poll", "socket", "connect", "bind", "listen", "accept",
-	"local_address", "peer_address", "send", "receive", "shutdown", "get_option", "set_option", "resolve", "pipe",
+	"local_address", "peer_address", "send", "receive", "shutdown", "get_option", "set_option", "resolve", "pipe", "pair",
 	"duplicate", "duplicate_stream", "release", "spawn", "wait", "signal",
 ]);
 

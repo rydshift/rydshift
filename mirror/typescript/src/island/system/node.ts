@@ -12,7 +12,7 @@ export interface NodeSocket {
 	readonly remotePort?: number;
 	readonly writableLength: number;
 	address(): NodeAddress | Record<string, never>;
-	connect(options: { port: number; host: string; family: number; localAddress?: string; localPort?: number }): NodeSocket;
+	connect(options: { port: number; host: string; family: number; localAddress?: string; localPort?: number } | { path: string }): NodeSocket;
 	write(data: Uint8Array, done?: (error?: Error | null) => void): boolean;
 	end(): NodeSocket;
 	destroy(): NodeSocket;
@@ -27,7 +27,7 @@ export interface NodeSocket {
 
 export interface NodeServer {
 	address(): NodeAddress | string | null;
-	listen(options: { port: number; host: string; backlog: number; exclusive: boolean; ipv6Only: boolean }): NodeServer;
+	listen(options: { port: number; host: string; backlog: number; exclusive: boolean; ipv6Only: boolean } | { path: string; backlog: number; exclusive: boolean }): NodeServer;
 	close(): NodeServer;
 	on(event: "connection", listener: (socket: NodeSocket) => void): NodeServer;
 	on(event: "listening", listener: () => void): NodeServer;

@@ -5,20 +5,21 @@
 
 import { type Answer, refused } from "./answer.ts";
 import { closeDatagram, connectDatagram, bindDatagram, datagramLocalAddress, datagramPeerAddress, receiveDatagram, sendDatagram } from "./datagrams.ts";
-import { AF_INET, AF_INET6, endpointOf } from "./addresses.ts";
+import { AF_INET, AF_INET6, AF_UNIX, endpointOf, unixNameOf } from "./addresses.ts";
 import {
 	allocate, changeMode, changeOwner, changePathMode, changePathOwner, closeFile, fdstat, fileFilestat, link, makeDirectory, open, pathFilestat, pathSetTimes, prestat, readdir, readFile, readlink,
 	readUnseekable, removeDirectory, rename, rootDirectory, seek, setSize, setTimes, symlink, sync, unlink, writeFile, writeUnseekable,
 } from "./files.ts";
 import { workerThreads } from "./node.ts";
 import { getOption, setOption } from "./options.ts";
+import { closePair, makePair, pairAddress, receivePair, sendPair, shutdownPair } from "./pairs.ts";
 import { closePipe, makePipe, readPipe, writePipe } from "./pipes.ts";
 import { signal, spawn, wait } from "./processes.ts";
 import { poll } from "./poll.ts";
 import { ANSWERED, asked, type Call, Channel, ERRNO, Errno, FAILED, FdFlags, LENGTH, STATE } from "./protocol.ts";
 import { resolve } from "./resolve.ts";
-import { accept, bind, closeStream, connect, listen, receive, send, shutdown, streamLocalAddress, streamPeerAddress } from "./streams.ts";
-import { DatagramEntry, type Entry, FIRST, StdioEntry, StreamEntry, Table } from "./table.ts";
+import { accept, bind, bindUnix, closeStream, connect, connectUnix, listen, receive, send, shutdown, streamLocalAddress, streamPeerAddress } from "./streams.ts";
+import { DatagramEntry, type Entry, FIRST, type PairEnd, StdioEntry, StreamEntry, Table } from "./table.ts";
 
 const SOCK_DGRAM = 5;
 const SOCK_STREAM = 6;
@@ -42,20 +43,46 @@ function closeEntry(entry: Entry): Answer {
 			return closeDatagram(entry);
 		case "pipe":
 			return closePipe(entry);
+		case "pair":
+			return closePair(entry);
 		case "stdio":
 			return { errno: Errno.SUCCESS };
 	}
 }
 
-/** `socket`: a stream or datagram socket of version four or six, its descriptor. */
+/**
+ * `socket`: a stream or datagram socket of version four or six, or a stream socket of the Unix
+ * family, its descriptor. Node has no datagram socket of the Unix family but the ends of a pair.
+ */
 function socket(family: number, type: number, protocol: number): Answer {
-	if (family !== AF_INET && family !== AF_INET6) return refused(Errno.AFNOSUPPORT);
 	const kind = type & ~(SOCK_NONBLOCK | SOCK_CLOEXEC);
 	const flags = (type & SOCK_NONBLOCK) !== 0 ? FdFlags.NONBLOCK : 0;
+	if (family === AF_UNIX) {
+		if (kind !== SOCK_STREAM && kind !== SOCK_DGRAM) return refused(Errno.PROTOTYPE);
+		if (protocol !== 0 && protocol !== AF_UNIX) return refused(Errno.PROTONOSUPPORT);
+		if (kind === SOCK_DGRAM) return refused(Errno.NOTSUP);
+		return { errno: Errno.SUCCESS, numbers: [BigInt(table.add(new StreamEntry(family, flags)))] };
+	}
+	if (family !== AF_INET && family !== AF_INET6) return refused(Errno.AFNOSUPPORT);
 	if (kind === SOCK_STREAM && (protocol === 0 || protocol === TCP)) return { errno: Errno.SUCCESS, numbers: [BigInt(table.add(new StreamEntry(family, flags)))] };
 	if (kind === SOCK_DGRAM && (protocol === 0 || protocol === UDP)) return { errno: Errno.SUCCESS, numbers: [BigInt(table.add(new DatagramEntry(family, flags)))] };
 	if (kind !== SOCK_STREAM && kind !== SOCK_DGRAM) return refused(Errno.PROTOTYPE);
 	return refused(Errno.PROTONOSUPPORT);
+}
+
+/** `socketpair`: the ends of a connected pair of stream or datagram sockets of the Unix family. */
+function pair(family: number, type: number, protocol: number): Answer {
+	const kind = type & ~(SOCK_NONBLOCK | SOCK_CLOEXEC);
+	if (kind !== SOCK_STREAM && kind !== SOCK_DGRAM) return refused(Errno.PROTOTYPE);
+	if (family === AF_UNIX && protocol !== 0 && protocol !== AF_UNIX) return refused(Errno.PROTONOSUPPORT);
+	return makePair(table, family, kind === SOCK_DGRAM, (type & SOCK_NONBLOCK) !== 0 ? FdFlags.NONBLOCK : 0);
+}
+
+/** What a read of a socket gives: the bytes received, without the sender `recv` gives beside them. */
+function received(answer: Answer): Answer {
+	if (answer.bytes === undefined) return answer;
+	const copied = Number(answer.numbers?.[1] ?? 0n);
+	return { ...answer, bytes: answer.bytes.subarray(0, copied) };
 }
 
 /** The text a name crosses as, where it is given. */
@@ -99,6 +126,8 @@ async function handle(call: Call): Promise<Answer> {
 			return resolve(textOf(call.node), textOf(call.service), call.family, call.type, call.flags, call.capacity);
 		case "pipe":
 			return makePipe(table, call.flags);
+		case "pair":
+			return pair(call.family, call.type, call.protocol);
 		case "duplicate": {
 			const entry = table.get(call.fd);
 			return entry === undefined ? refused(Errno.BADF) : { errno: Errno.SUCCESS, numbers: [BigInt(table.add(entry, call.lowest))] };
@@ -130,7 +159,7 @@ async function handle(call: Call): Promise<Answer> {
 }
 
 /** A call on one descriptor, by what the descriptor is. */
-async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path_filestat" | "path_set_times" | "mkdir" | "chmod" | "chown" | "rmdir" | "unlink" | "rename" | "link" | "symlink" | "readlink" | "poll" | "socket" | "resolve" | "pipe" | "renumber" | "duplicate" | "duplicate_stream" | "release" | "spawn" | "wait" | "signal" }>): Promise<Answer> {
+async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path_filestat" | "path_set_times" | "mkdir" | "chmod" | "chown" | "rmdir" | "unlink" | "rename" | "link" | "symlink" | "readlink" | "poll" | "socket" | "resolve" | "pipe" | "pair" | "renumber" | "duplicate" | "duplicate_stream" | "release" | "spawn" | "wait" | "signal" }>): Promise<Answer> {
 	const entry = table.get(call.fd);
 	if (entry === undefined) return refused(Errno.BADF);
 	switch (call.op) {
@@ -154,8 +183,9 @@ async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path
 			if (entry.kind === "stdio" && call.at === null) return readUnseekable(entry.stream, call.capacity);
 			if (call.at !== null) return refused(entry.kind === "directory" ? Errno.ISDIR : Errno.SPIPE);
 			if (entry.kind === "stream") return receive(entry, call.capacity, 0);
-			if (entry.kind === "datagram") return receiveDatagram(entry, call.capacity, 0);
+			if (entry.kind === "datagram") return received(await receiveDatagram(entry, call.capacity, 0));
 			if (entry.kind === "pipe") return readPipe(entry, call.capacity);
+			if (entry.kind === "pair") return received(await receivePair(entry, call.capacity, 0));
 			return refused(Errno.ISDIR);
 		case "write":
 			if (entry.kind === "file") return entry.seekable || call.at !== null ? writeFile(entry, call.data, call.at) : writeUnseekable(entry.fd, call.data);
@@ -164,6 +194,7 @@ async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path
 			if (entry.kind === "stream") return send(entry, call.data, 0);
 			if (entry.kind === "datagram") return sendDatagram(entry, call.data, undefined);
 			if (entry.kind === "pipe") return writePipe(entry, call.data);
+			if (entry.kind === "pair") return sendPair(entry, call.data, 0, false);
 			return refused(Errno.ISDIR);
 		case "readdir":
 			return entry.kind === "directory" ? readdir(entry, call.capacity, call.cookie) : refused(Errno.NOTDIR);
@@ -184,12 +215,22 @@ async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path
 	}
 }
 
+/** The calls on a socket. */
+type SocketOp = "connect" | "bind" | "listen" | "accept" | "local_address" | "peer_address" | "send" | "receive" | "shutdown" | "get_option" | "set_option";
+
 /** A call on a socket. */
-async function onSocket(entry: Entry, call: Extract<Call, { op: "connect" | "bind" | "listen" | "accept" | "local_address" | "peer_address" | "send" | "receive" | "shutdown" | "get_option" | "set_option" }>): Promise<Answer> {
+async function onSocket(entry: Entry, call: Extract<Call, { op: SocketOp }>): Promise<Answer> {
+	if (entry.kind === "pair") return onPair(entry, call);
 	if (entry.kind !== "stream" && entry.kind !== "datagram") return refused(Errno.NOTSOCK);
 	switch (call.op) {
 		case "connect":
 		case "bind": {
+			if (entry.family === AF_UNIX && entry.kind === "stream") {
+				const name = unixNameOf(call.address);
+				if (typeof name === "number") return refused(name);
+				if (call.op === "bind") return bindUnix(entry, name);
+				return name === undefined ? refused(Errno.INVAL) : connectUnix(entry, name);
+			}
 			const endpoint = endpointOf(call.address);
 			if (typeof endpoint === "number") return refused(endpoint);
 			if (endpoint.family !== entry.family) return refused(Errno.AFNOSUPPORT);
@@ -214,6 +255,35 @@ async function onSocket(entry: Entry, call: Extract<Call, { op: "connect" | "bin
 			return entry.kind === "stream" ? receive(entry, call.capacity, call.flags) : receiveDatagram(entry, call.capacity, call.flags);
 		case "shutdown":
 			return entry.kind === "stream" ? shutdown(entry, call.how) : refused(Errno.NOTCONN);
+		case "get_option":
+			return getOption(entry, call.level, call.name, Number.MAX_SAFE_INTEGER);
+		case "set_option":
+			return setOption(entry, call.level, call.name, call.value);
+	}
+}
+
+/**
+ * A call on an end of a socket pair, which is connected and stays so: it takes no address of its
+ * own, connects to no other, and listens for none.
+ */
+async function onPair(entry: PairEnd, call: Extract<Call, { op: SocketOp }>): Promise<Answer> {
+	switch (call.op) {
+		case "connect":
+			return refused(Errno.ISCONN);
+		case "bind":
+			return refused(Errno.NOTSUP);
+		case "listen":
+		case "accept":
+			return refused(Errno.INVAL);
+		case "local_address":
+		case "peer_address":
+			return pairAddress();
+		case "send":
+			return sendPair(entry, call.data, call.flags, call.address !== null);
+		case "receive":
+			return receivePair(entry, call.capacity, call.flags);
+		case "shutdown":
+			return shutdownPair(entry, call.how);
 		case "get_option":
 			return getOption(entry, call.level, call.name, Number.MAX_SAFE_INTEGER);
 		case "set_option":
