@@ -1,8 +1,6 @@
 //! The cargo run that compiles a crate's island, and what is checked of the result before it
 //! is put beside the generated code.
 
-use std::collections::BTreeSet;
-use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::Path;
 use std::process::Command as Process;
 
@@ -11,11 +9,10 @@ use rydshift_ir::island::manifest::{Manifest, held_target};
 
 use super::super::toolchain::Toolchain;
 use super::binary::BinaryArtifact;
-use super::copies::{copies, hash_copies};
+use super::cache::{island_cache_stamp, prepare_island_target_dir};
+use super::copies::copies;
 use super::panics::{PanicFlags, panic_flags};
-use super::patched::hash_patches;
 use super::target::compiled_target;
-use super::{DEPENDENCIES, HOSTED};
 use crate::driver::tool::PLATFORMS_ENV;
 use crate::driver::{BINARY_ENV, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
 
@@ -100,7 +97,7 @@ fn build_island(
         .join("debug")
         .join(file);
     let island_stamp = island_cache_stamp(manifest, &compiled.rust_flags(manifest.panics));
-    prepare_island_target_dir(&kept, manifests, held, cargo.package, &path, &island_stamp)?;
+    prepare_island_target_dir(&kept, manifests, cargo.package, &path, &island_stamp)?;
     // A package whose manifest leaves WASI without what unix has is compiled from a copy.
     build.args(copies(cargo.toolchain, cargo.manifest_path, &kept)?);
     match (built, artifact.crate_type) {
@@ -143,6 +140,10 @@ fn build_island(
         "profile.dev.debug=false",
         "--config",
         "profile.dev.opt-level=3",
+        // A package compiled from a copy is a path dependency, which the profile would compile
+        // incrementally: a session that only grows the memory of an optimized compilation.
+        "--config",
+        "profile.dev.incremental=false",
     ]);
     match panic_flags(
         manifest.panics,
@@ -229,155 +230,3 @@ pub(super) fn build_or_leave_out(
     })
 }
 
-fn island_cache_stamp(manifest: &Manifest, rust_flags: &[String]) -> String {
-    let mut hasher = DefaultHasher::new();
-    std::mem::discriminant(&manifest.panics).hash(&mut hasher);
-    manifest.atomic_width.hash(&mut hasher);
-    std::mem::discriminant(&manifest.table_group).hash(&mut hasher);
-    manifest.overflow_checks.hash(&mut hasher);
-    manifest.debug_assertions.hash(&mut hasher);
-    rust_flags.hash(&mut hasher);
-    hash_patches(&mut hasher);
-    hash_copies(&mut hasher);
-    format!("{:016x}", hasher.finish())
-}
-
-fn prepare_island_target_dir(
-    kept: &Path,
-    manifests: &Path,
-    held: &[&Manifest],
-    package: &str,
-    artifact_path: &Path,
-    stamp: &str,
-) -> Result<(), String> {
-    let stamp_file = kept.join("island.stamp");
-    let injected_file = kept.join("injected.txt");
-    let current = injected_crate_names(manifests, held, package);
-    let stamp_matches = std::fs::read_to_string(&stamp_file)
-        .ok()
-        .is_some_and(|existing| existing == stamp);
-    if !stamp_matches {
-        match std::fs::remove_dir_all(kept) {
-            Ok(()) => {}
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-            Err(error) => return Err(format!("cannot remove {}: {error}", kept.display())),
-        }
-        std::fs::create_dir_all(kept)
-            .map_err(|error| format!("cannot create {}: {error}", kept.display()))?;
-        std::fs::write(&stamp_file, stamp)
-            .map_err(|error| format!("cannot write {}: {error}", stamp_file.display()))?;
-    } else {
-        let mut purge = current.clone();
-        if let Ok(previous) = std::fs::read_to_string(&injected_file) {
-            for line in previous.lines().filter(|line| !line.is_empty()) {
-                purge.insert(line.to_owned());
-            }
-        }
-        purge_injected_crates(kept, artifact_path, &purge)?;
-    }
-    let list: String = current
-        .into_iter()
-        .map(|name| format!("{name}\n"))
-        .collect();
-    std::fs::write(&injected_file, list)
-        .map_err(|error| format!("cannot write {}: {error}", injected_file.display()))
-}
-
-fn injected_crate_names(manifests: &Path, held: &[&Manifest], package: &str) -> BTreeSet<String> {
-    let mut names = BTreeSet::new();
-    names.insert(package.replace('-', "_"));
-    for manifest in held {
-        names.insert(manifest.crate_name.replace('-', "_"));
-    }
-    for dir in [
-        manifests.to_path_buf(),
-        manifests.join(DEPENDENCIES),
-        manifests.join(HOSTED),
-    ] {
-        let Ok(entries) = std::fs::read_dir(&dir) else {
-            continue;
-        };
-        for entry in entries.flatten() {
-            let file_name = entry.file_name();
-            let Some(name) = file_name.to_str() else {
-                continue;
-            };
-            let Some(stem) = name.strip_suffix(".json") else {
-                continue;
-            };
-            if let Some(crate_name) = stem
-                .strip_prefix("lib-")
-                .or_else(|| stem.strip_prefix("bin-"))
-            {
-                names.insert(crate_name.replace('-', "_"));
-            }
-        }
-    }
-    names
-}
-
-fn purge_injected_crates(
-    kept: &Path,
-    artifact_path: &Path,
-    crates: &BTreeSet<String>,
-) -> Result<(), String> {
-    match std::fs::remove_file(artifact_path) {
-        Ok(()) => {}
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-        Err(error) => {
-            return Err(format!(
-                "cannot remove {}: {error}",
-                artifact_path.display()
-            ));
-        }
-    }
-    let debug = kept.join("debug");
-    for sub in ["deps", ".fingerprint", "incremental"] {
-        let dir = debug.join(sub);
-        let Ok(entries) = std::fs::read_dir(&dir) else {
-            continue;
-        };
-        for entry in entries.flatten() {
-            let file_name = entry.file_name();
-            let Some(name) = file_name.to_str() else {
-                continue;
-            };
-            if entry_matches_any_crate(name, crates) {
-                let path = entry.path();
-                let removed = if path.is_dir() {
-                    std::fs::remove_dir_all(&path)
-                } else {
-                    std::fs::remove_file(&path)
-                };
-                match removed {
-                    Ok(()) => {}
-                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-                    Err(error) => return Err(format!("cannot remove {}: {error}", path.display())),
-                }
-            }
-        }
-    }
-    Ok(())
-}
-
-fn entry_matches_any_crate(entry_name: &str, crates: &BTreeSet<String>) -> bool {
-    let trimmed = entry_name.strip_prefix("lib").unwrap_or(entry_name);
-    let prefix = trimmed
-        .split(['-', '.'])
-        .next()
-        .map(|part| part.replace('-', "_"));
-    if let Some(prefix) = prefix
-        && crates.contains(&prefix)
-    {
-        return true;
-    }
-    // Cargo `.fingerprint/<pkg>-<hash>` uses hyphens for package names, while crate names use `_`.
-    let normalized = trimmed.replace('-', "_");
-    crates.iter().any(|krate| {
-        normalized.starts_with(krate)
-            && matches!(
-                normalized.as_bytes().get(krate.len()),
-                Some(b'_' | b'.') | None
-            )
-    })
-}

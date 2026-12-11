@@ -2,6 +2,7 @@
 //! written in, and the cargo run around it.
 
 mod binary;
+mod cache;
 mod copies;
 pub(in crate::driver) mod build;
 pub(in crate::driver) mod file;
