@@ -1,7 +1,9 @@
 //! What the analysis of a build's crates depends on besides their source: the compiler that
 //! analysed them and how the build is configured. Cargo keeps a dependency it compiled once as
 //! long as its source is the same, so a target directory analysed by another compiler, or for
-//! another configuration, has its analysis cleared.
+//! another configuration, has its analysis cleared. The driver is known by the sources its
+//! analysis is compiled from, which its build script hashes (`build/sources.rs`), so a driver
+//! rebuilt for the island's build alone keeps what it analysed; the back end by its executable.
 
 use std::fs::File;
 use std::hash::{DefaultHasher, Hash, Hasher};
@@ -47,6 +49,9 @@ fn hash_executable(path: &Path, hasher: &mut DefaultHasher) -> Result<(), String
     Ok(())
 }
 
+/// The hash of the sources the driver's analysis is compiled from.
+pub(super) const ANALYSIS_SOURCES: &str = env!("RYDSHIFT_ANALYSIS_SOURCES");
+
 /// Short deterministic directory key for a build configuration so switching backends,
 /// island modes, features, or translation settings does not wipe other configurations' caches.
 pub(super) fn configuration_key(configuration: &[&str]) -> String {
@@ -55,8 +60,8 @@ pub(super) fn configuration_key(configuration: &[&str]) -> String {
     format!("{:016x}", hasher.finish())
 }
 
-/// The stamp of an analysis by the executables at `executables`, the driver and its back end, of
-/// a build configured as `configuration`.
+/// The stamp of an analysis by the executables at `executables`, the back end, of a build
+/// configured as `configuration`, which names the driver by `ANALYSIS_SOURCES`.
 pub(super) fn analysis_stamp(
     executables: &[&Path],
     configuration: &[&str],
@@ -107,11 +112,16 @@ pub(super) fn keep(target_dir: &Path, stamp: &str) -> Result<(), String> {
         .map_err(|error| format!("cannot write {}: {error}", stamp_file.display()))
 }
 
+/// The build script's hashing of the sources, which the tests hold to its rules.
+#[cfg(test)]
+#[path = "../../build/sources.rs"]
+mod sources;
+
 #[cfg(test)]
 mod tests {
     use std::path::{Path, PathBuf};
 
-    use super::{analysis_stamp, keep, refresh};
+    use super::{analysis_stamp, keep, refresh, sources};
 
     /// A directory of its own for `test`, empty.
     fn scratch(test: &str) -> Result<PathBuf, String> {
@@ -196,5 +206,66 @@ mod tests {
         // Nothing to clear is not a failure.
         refresh(&target, "host-triple", &links, "third")?;
         std::fs::remove_dir_all(&target).map_err(|error| error.to_string())
+    }
+
+    #[test]
+    fn a_comment_or_a_blank_line_changes_no_source() {
+        let source =
+            "/// A doc.\nfn one() -> u8 { // trailing\n\n    /* a /* nested */ block */ 1 }\n";
+        assert_eq!(
+            sources::without_comments(source),
+            "fn one() -> u8 {\n     1 }\n"
+        );
+    }
+
+    #[test]
+    fn a_literal_keeps_what_looks_like_a_comment() {
+        let source = "let a = \"// kept\";\nlet b = r#\"/* kept \"# */\"#;\nlet c = '/'; let d: &'static str = \"x\\\"// kept\";\n";
+        assert_eq!(sources::without_comments(source), source);
+    }
+
+    #[test]
+    fn a_comment_edit_keeps_the_hash_and_a_code_edit_changes_it() -> Result<(), String> {
+        let directory = scratch("sources")?;
+        let file = directory.join("one.rs");
+        let hash = |text: &str| -> Result<u64, String> {
+            write(&file, text)?;
+            let mut hasher = std::hash::DefaultHasher::new();
+            sources::hash_file("one.rs", &file, &mut hasher)?;
+            Ok(std::hash::Hasher::finish(&hasher))
+        };
+        let first = hash("fn one() -> u8 { 1 }\n")?;
+        assert_eq!(
+            hash("/// Says one.\nfn one() -> u8 { 1 } // here\n\n")?,
+            first
+        );
+        assert_ne!(hash("fn one() -> u8 { 2 }\n")?, first);
+        std::fs::remove_dir_all(&directory).map_err(|error| error.to_string())
+    }
+
+    #[test]
+    fn the_island_build_is_not_analysed() {
+        assert!(!sources::analysed("driver/island/session.rs"));
+        assert!(!sources::analysed("driver/island/toolchain/unix_net.rs"));
+        assert!(sources::analysed("driver/island/toolchain/spec.rs"));
+        assert!(sources::analysed("driver/island/mod.rs"));
+        assert!(sources::analysed("driver/island/file.rs"));
+        assert!(sources::analysed("resolve/mono.rs"));
+    }
+
+    #[test]
+    fn every_file_left_out_is_in_the_tree() -> Result<(), String> {
+        let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+        let names: Vec<String> = sources::files(&source)?
+            .into_iter()
+            .map(|(name, _)| name)
+            .collect();
+        for left_out in sources::ISLAND_STAGE
+            .iter()
+            .chain(&sources::ISLAND_TOOLCHAIN_READ)
+        {
+            assert!(names.iter().any(|name| name == left_out), "{left_out}");
+        }
+        Ok(())
     }
 }

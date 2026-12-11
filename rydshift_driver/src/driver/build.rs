@@ -280,8 +280,9 @@ pub(super) fn build(
     let packaged = analysis_dir.join("packaged.json");
     let plugin = plugin.linking(Some(links.clone()));
     let stamp = freshness::analysis_stamp(
-        &[&exe, plugin.path()],
+        &[plugin.path()],
         &[
+            freshness::ANALYSIS_SOURCES,
             islands_setting,
             &capabilities_json,
             &forced,
