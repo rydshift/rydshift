@@ -374,7 +374,7 @@ fn assemble_crate(links: &Path, key: CrateKey) -> Result<Assembled, String> {
     let integer_sites = own.integer_sites.clone();
     let target_family = own.target_family;
     let table_group = own.table_group;
-    let built = own.island.clone();
+    let built = own.island_build()?;
     let parts = own.into_linked()?;
     symbols.link(key, parts.symbols);
     let krate = Crate {

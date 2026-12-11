@@ -15,7 +15,6 @@ use crate::capacity::CapacityReads;
 use crate::crossing::{IntegerSites, StdCallee};
 use crate::decisions::Decisions;
 use crate::host::swift::isolation::BodyDigest;
-use crate::island::manifest::IslandBuild;
 use crate::layout::{IdentityEntry, Layouts};
 use crate::reach::ReachUnit;
 use crate::shared::{PoolReader, RecordPlace};
@@ -38,6 +37,8 @@ pub(super) struct Header<'ir, 'library> {
     pub(super) extras: Vec<(SymbolId, RecordPlace)>,
     pub(super) island_symbols: Vec<SymbolId>,
     pub(super) opaque: Vec<SymbolId>,
+    /// How the crate's island is built, a record that only the crate's own generation reads.
+    pub(super) island: Option<RecordPlace>,
 }
 
 /// Owned counterpart of `LibraryRef`'s serialized fields (exact same field order).
@@ -60,7 +61,6 @@ struct LibraryCore {
     failures: Vec<Failure>,
     island_only: Vec<SymbolId>,
     island_threads: bool,
-    island: Option<IslandBuild>,
     layouts: Layouts,
     identity_templates: Vec<PortableTemplate>,
     composed_identities: Vec<IdentityEntry>,
@@ -82,6 +82,7 @@ pub(super) struct StoredHeader {
     extras: Vec<(SymbolId, RecordPlace)>,
     island_symbols: Vec<SymbolId>,
     opaque: Vec<SymbolId>,
+    island: Option<RecordPlace>,
 }
 
 impl StoredHeader {
@@ -106,7 +107,7 @@ impl StoredHeader {
             failures: core.failures,
             island_only: core.island_only,
             island_threads: core.island_threads,
-            island: core.island,
+            island: self.island,
             layouts: core.layouts,
             extras: self.extras,
             island_symbols: self.island_symbols,

@@ -7,6 +7,13 @@ use super::WireError;
 
 pub(super) struct WireDeserializer<'de> {
     pub(super) bytes: &'de [u8],
+    pub(super) depth: u32,
+}
+
+impl super::Nesting for WireDeserializer<'_> {
+    fn depth(&mut self) -> &mut u32 {
+        &mut self.depth
+    }
 }
 
 impl<'de> WireDeserializer<'de> {
@@ -201,7 +208,7 @@ impl<'de> Deserializer<'de> for &mut WireDeserializer<'de> {
     fn deserialize_option<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireError> {
         match self.read_byte()? {
             0 => visitor.visit_none(),
-            1 => super::nested(|| visitor.visit_some(self)),
+            1 => super::nested(self, |codec| visitor.visit_some(codec)),
             _ => Err(WireError::new("invalid Option tag")),
         }
     }
@@ -223,7 +230,7 @@ impl<'de> Deserializer<'de> for &mut WireDeserializer<'de> {
         _name: &'static str,
         visitor: V,
     ) -> Result<V::Value, WireError> {
-        super::nested(|| visitor.visit_newtype_struct(self))
+        super::nested(self, |codec| visitor.visit_newtype_struct(codec))
     }
 
     fn deserialize_seq<V: Visitor<'de>>(self, visitor: V) -> Result<V::Value, WireError> {
@@ -313,7 +320,7 @@ impl<'de> SeqAccess<'de> for FixedSeq<'_, 'de> {
             return Ok(None);
         }
         self.remaining = self.remaining.saturating_sub(1);
-        super::nested(|| seed.deserialize(&mut *self.de)).map(Some)
+        super::nested(&mut *self.de, |codec| seed.deserialize(codec)).map(Some)
     }
 
     fn size_hint(&self) -> Option<usize> {
@@ -337,11 +344,11 @@ impl<'de> MapAccess<'de> for FixedMap<'_, 'de> {
             return Ok(None);
         }
         self.remaining = self.remaining.saturating_sub(1);
-        super::nested(|| seed.deserialize(&mut *self.de)).map(Some)
+        super::nested(&mut *self.de, |codec| seed.deserialize(codec)).map(Some)
     }
 
     fn next_value_seed<V: DeserializeSeed<'de>>(&mut self, seed: V) -> Result<V::Value, WireError> {
-        super::nested(|| seed.deserialize(&mut *self.de))
+        super::nested(&mut *self.de, |codec| seed.deserialize(codec))
     }
 
     fn size_hint(&self) -> Option<usize> {
@@ -377,7 +384,7 @@ impl<'de> VariantAccess<'de> for WireEnum<'_, 'de> {
     }
 
     fn newtype_variant_seed<T: DeserializeSeed<'de>>(self, seed: T) -> Result<T::Value, WireError> {
-        super::nested(|| seed.deserialize(&mut *self.de))
+        super::nested(&mut *self.de, |codec| seed.deserialize(codec))
     }
 
     fn tuple_variant<V: Visitor<'de>>(self, len: usize, visitor: V) -> Result<V::Value, WireError> {

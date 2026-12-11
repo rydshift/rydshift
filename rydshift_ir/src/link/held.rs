@@ -168,6 +168,7 @@ fn write_header(path: &Path, library: &LibraryRef<'_>) -> Result<(), String> {
         modules,
         extras,
         island_symbols: island_symbols(items()),
+        island: library.island.map(written_record).transpose()?,
         opaque: items()
             .filter_map(|item| match item {
                 Item::Adt(adt) if matches!(adt.representation, Representation::Opaque(_)) => {

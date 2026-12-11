@@ -295,8 +295,10 @@ pub struct Library {
     /// Whether what its island runs, or the island of a crate that calls what only an island
     /// runs of it, runs threads: its own code set aside, or a linked crate's it calls there.
     pub island_threads: bool,
-    /// How its island is built, when it has island functions or hosts its dependencies'.
-    pub island: Option<IslandBuild>,
+    /// Where how its island is built is, when it has island functions or hosts its
+    /// dependencies': read only by its own generation (`island_build`), as a crate that links it
+    /// has no use for it.
+    pub island: Option<RecordPlace>,
     /// The layouts its items need and hand on.
     pub layouts: Layouts,
     /// Where what the crates that call each of its items read of it beside the item is: the
@@ -337,6 +339,18 @@ pub struct Library {
 }
 
 impl Library {
+    /// How its island is built, when it has island functions or hosts its dependencies'.
+    pub fn island_build(&self) -> Result<Option<IslandBuild>, String> {
+        let Some(place) = self.island else {
+            return Ok(None);
+        };
+        let pool = self
+            .pool
+            .as_ref()
+            .ok_or_else(|| format!("the library of `{}` was read without its pool", self.name))?;
+        PoolReader::read(pool, place).map(Some)
+    }
+
     /// The crate as the crate that links it holds it, and its items.
     pub fn into_linked(self) -> Result<LinkedParts, String> {
         let pool = self
@@ -406,6 +420,8 @@ pub struct LibraryRef<'ir> {
     pub failures: &'ir [Failure],
     pub island_only: &'ir [SymbolId],
     pub island_threads: bool,
+    /// Written as a record of its own, beside the header (`Header::island`).
+    #[serde(skip)]
     pub island: Option<&'ir IslandBuild>,
     pub layouts: &'ir Layouts,
     #[serde(skip)]

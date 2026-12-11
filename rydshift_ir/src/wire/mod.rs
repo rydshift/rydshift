@@ -46,9 +46,27 @@ impl serde::de::Error for WireError {
 const RED_ZONE: usize = 100 * 1024;
 const GROWN_BY: usize = 1024 * 1024;
 
-/// Runs `enter`, which encodes or decodes a nested value, on a stack grown where it runs low.
-fn nested<R>(enter: impl FnOnce() -> R) -> R {
-    stacker::maybe_grow(RED_ZONE, GROWN_BY, enter)
+/// How many levels of nesting the codec enters between two looks at the stack, whose frames the
+/// red zone holds many times over: a leaf value, most of what is coded, is entered without one.
+const LEVELS_BETWEEN_LOOKS: u32 = 8;
+
+/// A codec that counts how deep it is in the value it codes.
+trait Nesting {
+    fn depth(&mut self) -> &mut u32;
+}
+
+/// Runs `enter`, which encodes or decodes a nested value with `codec`, on a stack grown where it
+/// runs low, looked at every `LEVELS_BETWEEN_LOOKS` levels.
+fn nested<Codec: Nesting, R>(codec: &mut Codec, enter: impl FnOnce(&mut Codec) -> R) -> R {
+    let depth = codec.depth().wrapping_add(1);
+    *codec.depth() = depth;
+    let entered = if depth % LEVELS_BETWEEN_LOOKS == 0 {
+        stacker::maybe_grow(RED_ZONE, GROWN_BY, || enter(&mut *codec))
+    } else {
+        enter(&mut *codec)
+    };
+    *codec.depth() = depth.wrapping_sub(1);
+    entered
 }
 
 /// Encodes `value` into a newly allocated byte buffer.
@@ -60,13 +78,13 @@ pub fn to_vec<T: Serialize + ?Sized>(value: &T) -> Result<Vec<u8>, WireError> {
 
 /// Appends the binary encoding of `value` into `out`.
 pub fn to_buf<T: Serialize + ?Sized>(value: &T, out: &mut Vec<u8>) -> Result<(), WireError> {
-    let mut serializer = ser::WireSerializer { out };
+    let mut serializer = ser::WireSerializer { out, depth: 0 };
     value.serialize(&mut serializer)
 }
 
 /// Decodes a value of `T` from the full byte slice `bytes`.
 pub fn from_slice<'de, T: Deserialize<'de>>(bytes: &'de [u8]) -> Result<T, WireError> {
-    let mut deserializer = de::WireDeserializer { bytes };
+    let mut deserializer = de::WireDeserializer { bytes, depth: 0 };
     let value = T::deserialize(&mut deserializer)?;
     if !deserializer.bytes.is_empty() {
         return Err(WireError::new("trailing bytes in binary IR payload"));
