@@ -48,17 +48,24 @@ export class HashMap<K, V, S> implements Iterable<[K, V]> {
   }
 }
 
-/** A map for `capacity` entries, kept where `build` says a map of its hashes keeps them. */
-function made<K, V, S>(
+/** The size of an entry of `layout`, where the code that made the table was handed one. */
+function itemSize(layout: SortLayout | undefined): number | undefined {
+  return layout === undefined ? undefined : Number(layout.size);
+}
+
+/**
+ * A map for `capacity` entries of `size` bytes, kept where `build` says a map of its hashes keeps
+ * them.
+ */
+export function withItemSize<K, V, S>(
   capacity: Count,
   state: S,
   keyHash: Hash<K>,
   keyEq: PartialEq<K>,
   build: BuildHasher<S>,
-  layout: SortLayout | undefined,
+  size: number | undefined,
   group: Group,
 ): HashMap<K, V, S> {
-  const size = layout === undefined ? undefined : Number(layout.size);
   let store: Store<K, V>;
   if (build.random === true) {
     const empty = exactCount(capacity) === 0n;
@@ -72,7 +79,7 @@ function made<K, V, S>(
 }
 
 export function newHashMap<K, V>(keyHash: Hash<K>, keyEq: PartialEq<K>, layout: SortLayout | undefined, group: Group): HashMap<K, V, RandomState> {
-  return made(0, newRandomState(), keyHash, keyEq, BuildHasherRandomState, layout, group);
+  return withItemSize(0, newRandomState(), keyHash, keyEq, BuildHasherRandomState, itemSize(layout), group);
 }
 
 export function withCapacity<K, V>(
@@ -82,7 +89,7 @@ export function withCapacity<K, V>(
   layout: SortLayout | undefined,
   group: Group,
 ): HashMap<K, V, RandomState> {
-  return made(capacity, newRandomState(), keyHash, keyEq, BuildHasherRandomState, layout, group);
+  return withItemSize(capacity, newRandomState(), keyHash, keyEq, BuildHasherRandomState, itemSize(layout), group);
 }
 
 export function withHasher<K, V, S>(
@@ -93,7 +100,7 @@ export function withHasher<K, V, S>(
   layout: SortLayout | undefined,
   group: Group,
 ): HashMap<K, V, S> {
-  return made(0, state, keyHash, keyEq, build, layout, group);
+  return withItemSize(0, state, keyHash, keyEq, build, itemSize(layout), group);
 }
 
 export function withCapacityAndHasher<K, V, S>(
@@ -105,7 +112,7 @@ export function withCapacityAndHasher<K, V, S>(
   layout: SortLayout | undefined,
   group: Group,
 ): HashMap<K, V, S> {
-  return made(capacity, state, keyHash, keyEq, build, layout, group);
+  return withItemSize(capacity, state, keyHash, keyEq, build, itemSize(layout), group);
 }
 
 /** A map of a hasher `S::default()` makes. */
@@ -117,7 +124,7 @@ export function withDefaultHasher<K, V, S>(
   layout: SortLayout | undefined,
   group: Group,
 ): HashMap<K, V, S> {
-  return made(0, stateDefault.default(), keyHash, keyEq, build, layout, group);
+  return withItemSize(0, stateDefault.default(), keyHash, keyEq, build, itemSize(layout), group);
 }
 
 /** The hash of `key`: for a store that reads none, none, which nothing can see. */

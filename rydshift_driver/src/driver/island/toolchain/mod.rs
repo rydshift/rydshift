@@ -1,9 +1,9 @@
-//! What an island is compiled with where rustc lacks its target: the target's specification, the
-//! C library and unwinder it links, and the standard library compiled for it once for each way a
-//! program panics. The driver makes them the first time a build needs them, once for the rustc it
-//! is built against, under the launcher's home or where `RYDSHIFT_ISLAND_TOOLCHAIN` says. Each is
-//! made in a directory of its own and put in place whole, so a build that stops part way, or one
-//! that runs beside it, leaves nothing half made.
+//! What an island is compiled with: the target's specification, the standard library compiled for
+//! it once for each way a program panics, with hash tables of the driver's (`tables`), and, where
+//! rustc lacks the target, the C library and unwinder it links. The driver makes them the first
+//! time a build needs them, once for the rustc it is built against, under the launcher's home or
+//! where `RYDSHIFT_ISLAND_TOOLCHAIN` says. Each is made in a directory of its own and put in place
+//! whole, so a build that stops part way, or one that runs beside it, leaves nothing half made.
 
 mod bindings;
 mod fetch;
@@ -21,6 +21,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::{Path, PathBuf};
 use std::process::Command as Process;
 
+use rustc_target::json::ToJson;
 use rydshift_ir::TableGroup;
 use rydshift_ir::backend::IslandTarget;
 use rydshift_ir::plugin::home;
@@ -34,21 +35,30 @@ use standard::{CompiledFor, SYSROOT_ROOT, build_sysroot};
 /// Names where the island toolchains are kept, in place of the launcher's home.
 const TOOLCHAIN_ENV: &str = "RYDSHIFT_ISLAND_TOOLCHAIN";
 
-/// What an island of one target rustc lacks is compiled with.
+/// What an island of one target is compiled with.
 pub(super) struct IslandToolchain {
     root: PathBuf,
-    triple: String,
+    /// The target as its specification names it, which its standard library is kept under.
+    name: String,
+    /// Where the C library, its start files and the unwinder are where rustc lacks the target;
+    /// one rustc has links the machine's own.
+    native: Option<PathBuf>,
 }
 
 impl IslandToolchain {
     /// The file that specifies the target to rustc, named as the target is.
     pub fn specification(&self) -> PathBuf {
-        self.root.join(format!("{}.json", self.triple))
+        self.root.join(format!("{}.json", self.name))
     }
 
-    /// Where the C library, its start files and the unwinder are.
-    pub fn native(&self) -> PathBuf {
-        self.root.join("libc").join("lib").join(&self.triple)
+    /// The target as its specification names it, which cargo builds into a directory of.
+    pub fn name(&self) -> &str {
+        &self.name
+    }
+
+    /// Where the C library, its start files and the unwinder are, unless they are the machine's.
+    pub fn native(&self) -> Option<&Path> {
+        self.native.as_deref()
     }
 
     /// The sysroot whose standard library panics as `panics` says.
@@ -190,6 +200,18 @@ fn sources(toolchain: &Toolchain, kept: &Path) -> Result<PathBuf, String> {
     Ok(sources)
 }
 
+/// The standard library every island toolchain of a target rustc has is made of, made once: the
+/// toolchain's, with the driver's hash tables. Its WASI changes are of no such target.
+fn native_sources(toolchain: &Toolchain, kept: &Path) -> Result<PathBuf, String> {
+    let sources = kept.join("native-sources");
+    made_whole(&sources, |partial| {
+        let library = partial.join("library");
+        copied(&toolchain.library(), &library)?;
+        tables::tabled(&library)
+    })?;
+    Ok(sources)
+}
+
 /// Makes the bindings of WASI in `library`, the standard library's source, as wide as the
 /// target's pointers, by what the C library of `libc` declares.
 fn widen_bindings(library: &Path, libc: &Path) -> Result<(), String> {
@@ -253,10 +275,44 @@ fn unchecked(vendored: &Path) -> Result<(), String> {
         .map_err(|error| format!("cannot write {}: {error}", checksums.display()))
 }
 
-/// What an island for `target`, which widens `base`, with atomics of `atomic_width` bits at the
-/// widest and hash tables that read groups of `table_group`, is compiled with: made the first
-/// time it is asked for.
+/// What an island for `target`, with atomics of `atomic_width` bits at the widest and hash tables
+/// that read groups of `table_group`, is compiled with: made the first time it is asked for.
 pub(super) fn island_toolchain(
+    toolchain: &Toolchain,
+    target: &IslandTarget,
+    (atomic_width, table_group): (u64, TableGroup),
+) -> Result<IslandToolchain, String> {
+    match &target.widens {
+        Some(base) => widened_toolchain(toolchain, target, base, (atomic_width, table_group)),
+        None => native_toolchain(toolchain, target, (atomic_width, table_group)),
+    }
+}
+
+/// Builds the standard library of `library` for `compiled` into a sysroot of `made` for each way
+/// a program panics, in `build`.
+fn sysroots(
+    toolchain: &Toolchain,
+    library: &Path,
+    (compiled, group): (&CompiledFor<'_>, &str),
+    build: &Path,
+    made: &IslandToolchain,
+) -> Result<(), String> {
+    for panics in Panics::ALL {
+        build_sysroot(
+            toolchain,
+            library,
+            (compiled, group),
+            *panics,
+            &build.join(format!("std-{}", panics.as_text())),
+            &made.sysroot(*panics),
+        )?;
+    }
+    std::fs::remove_dir_all(build)
+        .map_err(|error| format!("cannot remove {}: {error}", build.display()))
+}
+
+/// What an island for `target`, which widens `base`, is compiled with.
+fn widened_toolchain(
     toolchain: &Toolchain,
     target: &IslandTarget,
     base: &str,
@@ -264,9 +320,12 @@ pub(super) fn island_toolchain(
 ) -> Result<IslandToolchain, String> {
     let kept = kept()?;
     let group = tables::group_cfg(table_group);
+    let root = kept.join(format!("{}-atomics-{atomic_width}-{group}", target.triple));
+    let native = |root: &Path| root.join("libc").join("lib").join(&target.triple);
     let island = IslandToolchain {
-        root: kept.join(format!("{}-atomics-{atomic_width}-{group}", target.triple)),
-        triple: target.triple.clone(),
+        native: Some(native(&root)),
+        root,
+        name: target.triple.clone(),
     };
     if island.root.is_dir() {
         return Ok(island);
@@ -280,7 +339,8 @@ pub(super) fn island_toolchain(
     made_whole(&island.root, |partial| {
         let made = IslandToolchain {
             root: partial.to_path_buf(),
-            triple: target.triple.clone(),
+            name: target.triple.clone(),
+            native: Some(native(partial)),
         };
         let specification = spec::widened(target, base, atomic_width)?;
         let file = made.specification();
@@ -302,24 +362,69 @@ pub(super) fn island_toolchain(
             &build.join("unwind"),
             &target.triple,
         )?;
-        let native = made.native();
         let compiled = CompiledFor {
             triple: &target.triple,
             specification: &file,
-            native: &native,
+            native: made.native(),
         };
-        for panics in Panics::ALL {
-            build_sysroot(
-                toolchain,
-                &sources.join("library"),
-                (&compiled, group),
-                *panics,
-                &build.join(format!("std-{}", panics.as_text())),
-                &made.sysroot(*panics),
-            )?;
-        }
-        std::fs::remove_dir_all(&build)
-            .map_err(|error| format!("cannot remove {}: {error}", build.display()))
+        sysroots(toolchain, &sources.join("library"), (&compiled, group), &build, &made)
+    })?;
+    Ok(island)
+}
+
+/// What an island for `target`, a machine rustc has, is compiled with: rustc's specification of
+/// it with atomics of `atomic_width` bits at the widest, named for them, and the standard library
+/// with the driver's hash tables, which links the machine's own C library.
+fn native_toolchain(
+    toolchain: &Toolchain,
+    target: &IslandTarget,
+    (atomic_width, table_group): (u64, TableGroup),
+) -> Result<IslandToolchain, String> {
+    let kept = kept()?;
+    let group = tables::group_cfg(table_group);
+    let name = format!("{}-atomics-{atomic_width}", target.triple);
+    let island = IslandToolchain {
+        root: kept.join(format!("{name}-{group}")),
+        name: name.clone(),
+        native: None,
+    };
+    if island.root.is_dir() {
+        return Ok(island);
+    }
+    eprintln!(
+        "note: building what islands for {} are compiled with, once for this rustc",
+        target.triple
+    );
+    let sources = native_sources(toolchain, &kept)?;
+    made_whole(&island.root, |partial| {
+        let made = IslandToolchain {
+            root: partial.to_path_buf(),
+            name: name.clone(),
+            native: None,
+        };
+        let mut specification = spec::known(&target.triple)?.to_json();
+        let Some(fields) = specification.as_object_mut() else {
+            return Err(format!(
+                "rydshift: rustc's specification of `{}` is not an object",
+                target.triple
+            ));
+        };
+        fields.insert("max-atomic-width".to_owned(), atomic_width.into());
+        let file = made.specification();
+        std::fs::write(&file, specification.to_string())
+            .map_err(|error| format!("cannot write {}: {error}", file.display()))?;
+        let compiled = CompiledFor {
+            triple: &name,
+            specification: &file,
+            native: made.native(),
+        };
+        sysroots(
+            toolchain,
+            &sources.join("library"),
+            (&compiled, group),
+            &partial.join("build"),
+            &made,
+        )
     })?;
     Ok(island)
 }

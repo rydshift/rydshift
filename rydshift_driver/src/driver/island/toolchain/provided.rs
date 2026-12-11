@@ -1,6 +1,6 @@
-//! `rydshift island-toolchain`: what a back end's islands are compiled with, for each target of its
-//! that rustc lacks, made where it is not yet and said as JSON, so a crate written by hand can be
-//! compiled as an island is.
+//! `rydshift island-toolchain`: what a back end's islands are compiled with, for each of its
+//! targets, made where it is not yet and said as JSON, so a crate written by hand can be compiled
+//! as an island is.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -22,7 +22,8 @@ use super::tables;
 struct Provided {
     triple: String,
     specification: PathBuf,
-    native: PathBuf,
+    /// Where the C library is, unless it is the machine's own.
+    native: Option<PathBuf>,
     /// The sysroot of each way a program panics, by the name a build's configuration gives it.
     sysroots: BTreeMap<&'static str, PathBuf>,
 }
@@ -46,14 +47,11 @@ pub(in crate::driver) fn provide(name: &str, out: &Path) -> Result<ExitCode, Str
     let table_group = tables::host_group();
     let mut provided = Vec::new();
     for target in [&host.target, &host.threaded] {
-        let Some(base) = &target.widens else {
-            continue;
-        };
-        let island = island_toolchain(&toolchain, target, base, (atomic_width, table_group))?;
+        let island = island_toolchain(&toolchain, target, (atomic_width, table_group))?;
         provided.push(Provided {
-            triple: target.triple.clone(),
+            triple: island.name().to_owned(),
             specification: island.specification(),
-            native: island.native(),
+            native: island.native().map(Path::to_path_buf),
             sysroots: Panics::ALL
                 .iter()
                 .map(|panics| (panics.as_text(), island.sysroot(*panics)))

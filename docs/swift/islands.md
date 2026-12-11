@@ -15,7 +15,10 @@ where every value of the function crosses as itself, as where its elements start
 are: the island borrows them where the program holds them, and changes a `&mut [T]`'s in place
 (`island/binding/slices.rs`, the runtime's `Island.lendSlice` and its kin). Anything more crosses
 through the byte codec (`island/binding.rs`, `island/wire.rs`, the codec of each struct and enum
-that crosses its `_islandCodec()`); a type whose values stay in the island is a struct of its
+that crosses its `_islandCodec()`). An ordered collection's codec is handed its keys' `Ord`, and a
+hash map's or set's of `RandomState` their `Hash` and `PartialEq` and the group its table reads,
+each from the key's type alone (`witnesses/keys.rs`, `IslandOrdered.swift`, `IslandHashed.swift`).
+A type whose values stay in the island is a struct of its
 `IslandHandle`, whose glue releases it through its drop export. A built island is checked by its
 archive's symbol table, a BSD one on a Mac and a GNU one on Linux (`island/archive.rs`,
 `island/check.rs`), and the conformance check links the archive of each program it compiles

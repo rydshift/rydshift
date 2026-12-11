@@ -22,6 +22,7 @@ use crate::runtime::island::{Codec, IslandMember};
 use crate::runtime::{IslandType, Runtime};
 use crate::swift::{Argument, Expression, Statement};
 use crate::types::stepped;
+use crate::witnesses::Witnessed;
 
 /// The field of a value that stays in an island: the handle it is held by.
 pub(crate) const HANDLE: &str = "_handle";
@@ -190,9 +191,37 @@ impl SwiftCodegen<'_> {
                 for part in arguments.iter().take(held) {
                     parts.push(self.island_codec(part, span)?);
                 }
-                parts.push(Expression::Metatype(self.key_ord_witness(key, span)?));
+                parts.push(Expression::Metatype(self.key_witness(Witnessed::Ord, key, span)?));
                 Some(codecs(codec).call(parts))
             }
+            // A hashed collection of the default hasher is built again from its entries in the
+            // order they were inserted, with how its keys hash and compare.
+            Type::Std(standard @ (StdType::HashMap | StdType::HashSet), arguments) => {
+                let (held, codec) = if *standard == StdType::HashMap {
+                    (2, Codec::HashMap)
+                } else {
+                    (1, Codec::HashSet)
+                };
+                let (Some(values @ [key, ..]), Some(Type::Std(StdType::RandomState, _))) =
+                    (arguments.get(..held), arguments.get(held))
+                else {
+                    return self.uncrossed(
+                        span,
+                        "a hash map or set without its default randomized state",
+                    );
+                };
+                let mut parts = Vec::new();
+                for value in values {
+                    parts.push(self.island_codec(value, span)?);
+                }
+                parts.push(Expression::Metatype(self.key_witness(Witnessed::Hash, key, span)?));
+                parts.push(Expression::Metatype(
+                    self.key_witness(Witnessed::PartialEq, key, span)?,
+                ));
+                parts.push(self.table_group());
+                Some(codecs(codec).call(parts))
+            }
+            Type::Std(StdType::RandomState, _) => Some(codecs(Codec::RandomState)),
             Type::Std(StdType::Ordering, _) => Some(codecs(Codec::Ordering)),
             Type::Std(StdType::ExitCode, _) => Some(codecs(Codec::ExitCode)),
             // A range is its ends, as the runtime holds it: stepped or as a value.

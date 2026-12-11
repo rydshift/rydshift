@@ -359,9 +359,6 @@ pub enum Why {
     /// It is a hash map or set whose entries an island keeps where their hashes put them, and a
     /// copy of its entries rebuilt on the other side puts elsewhere.
     HashedPlaces,
-    /// It is the standard library's `RandomState`, which hands over the keys it hashes with only
-    /// in an island whose standard library rydshift compiles.
-    HiddenKeys,
     /// It is the value of an allocation the program and the island share, and may change
     /// through a shared reference, which the other side's copy would not.
     SharedInterior,
@@ -406,9 +403,6 @@ impl fmt::Display for Why {
             ),
             Why::HashedPlaces => formatter.write_str(
                 "keeps its entries where their hashes put them, and a copy rebuilt on the other side puts them elsewhere",
-            ),
-            Why::HiddenKeys => formatter.write_str(
-                "hides the keys it hashes with, which only an island's standard library that rydshift compiles hands over",
             ),
             Why::SharedInterior => formatter.write_str(
                 "is shared by the program and the island, and may change through a shared reference, which the other side's copy would not",

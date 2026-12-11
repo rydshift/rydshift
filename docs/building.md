@@ -115,7 +115,7 @@ makes the rest (`driver/island/toolchain/`): the target's specification, wasi-li
 from a fork that supports 64-bit memory with what that fork lacks for threads applied, LLVM's
 WebAssembly unwinder, and the standard library, its bindings of WASI made as wide as a pointer,
 compiled once for each way a program panics into a sysroot of its own, with `proc_macro`, which a
-crate may link though no macro runs (`-Zbuild-std` names it too, for the targets rustc has). The first island build
+crate may link though no macro runs. The first island build
 of each rustc makes them, which needs the network, `git`, `cmake`, a clang that targets
 WebAssembly and LLVM's archiver (`RYDSHIFT_CLANG`, `RYDSHIFT_LLVM_AR` and `RYDSHIFT_LLVM_RANLIB`
 name others), takes no `CFLAGS`, `LDFLAGS` or the like of the environment, which are the
@@ -127,9 +127,10 @@ defines the tag in each object instead, which the unwinder's definition takes th
 is made in a directory of its own and put in place whole. `rydshift island-toolchain --backend
 <name> --out <file>` makes them and writes where they are. The island's second run is `cargo
 rustc --lib --crate-type cdylib` against that sysroot with the flags of the build's panic
-strategy, through the same wrapper. For Swift it is the host's own target, a static library whose standard library is
-the toolchain's, built only where a profile aborts immediately, as every crate linked with one
-must be. An island is always optimized (`opt-level = 3`), the standard
+strategy, through the same wrapper. For Swift it is the host's own target, a static library: the
+driver makes it of rustc's specification of the target, named for its atomics, and compiles the
+standard library with the driver's hash tables for it once for each way a program panics, against
+the machine's own C library, which needs no network. An island is always optimized (`opt-level = 3`), the standard
 library compiled for it too, with the overflow checks and debug assertions of the profile the
 crate was analysed with: run time is worth more than build time. The panic strategy's flags, and
 the sysroot of a target rustc lacks, join `CARGO_ENCODED_RUSTFLAGS` when the build has flags

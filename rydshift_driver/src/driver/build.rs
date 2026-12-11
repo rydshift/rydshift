@@ -429,7 +429,6 @@ pub(super) fn build(
         platforms: &platforms_written(&capabilities.hosts),
         package: &package,
         target_dir: &analysis_dir,
-        targets: &target_dir.join("targets"),
         binaries: &binaries,
     };
     island::program::build_islands(&cargo, &manifests, &out, &dependency_islands)?;

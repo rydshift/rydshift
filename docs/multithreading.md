@@ -31,9 +31,8 @@ with threads compiles the program's island for them.
 An island's atomics are as wide as those of the target the crate was analysed for, so
 `target_has_atomic` answers in the island as it did there (`Manifest::atomic_width`). rustc's
 WebAssembly targets have no atomics of 128 bits, so where the analysed target has them the target
-an island is compiled for declares them (`driver/island/toolchain/spec.rs`, and
-`driver/island/target.rs` for a target of rustc's own), and the island toolchain is kept for
-each width. LLVM makes each operation of an
+an island is compiled for declares them (`driver/island/toolchain/`), and the island toolchain is
+kept for each width. LLVM makes each operation of an
 `AtomicU128` or `AtomicI128` a call of an `__atomic_*_16` function, which the island's support
 implements behind one lock in the shared memory (`rydshift_island/src/wide_atomics.rs`), each
 crate of the island writing them weakly. An operation behind a lock is as indivisible and as

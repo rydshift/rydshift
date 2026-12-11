@@ -1,4 +1,3 @@
-//@ backend: typescript
 //@ flags: --islands
 // A hash map or set crosses to an island as its entries, which the other side hashes and
 // compares again as it rebuilds the collection: a key the program hashes or compares with code

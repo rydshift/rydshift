@@ -21,8 +21,9 @@ it crosses names it; one inside a record that holds itself refers to that record
 a mutable slice view and decodes an owned array; `Option` and `Result` preserve that distinction for
 nested slices. Only the `write*` functions of `wire.ts` touch a writer's buffer, since making room
 may replace it. A `HashMap` or a `HashSet` of `RandomState` crosses as its state's keys, its room,
-its length and its entries in the order it iterates, and is read back by inserting them in that
-order into a map of the same state and room (`hashed.ts`: `Island.hashMap`, `Island.hashSet`), which
+its length and its entries in the order it iterates, and from the island the size of an entry, and
+is read back by inserting them in that order into a map of the same state, room and entry size
+(`hashed.ts`: `Island.hashMap`, `Island.hashSet`), which
 the island's standard library keeps in insertion order as `InsertedStore` does
 (`docs/islands.md`).
 

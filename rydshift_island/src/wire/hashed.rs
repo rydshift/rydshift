@@ -1,6 +1,7 @@
 //! A hash map or set of the standard library's `RandomState`, and the state itself: the state's
-//! keys, the room the collection has, its length as a `u32`, then each key and its value, or
-//! each element, in the order it iterates. An island's tables keep such a collection's entries
+//! keys, the room the collection has, from the island the size of an entry, whose table's room
+//! follows it, its length as a `u32`, then each key and its value, or each element, in the order
+//! it iterates. An island's tables keep such a collection's entries
 //! in the order they were inserted, as a translated one keeps them, so its entries inserted
 //! again in that order, with the same keys and room, are the same collection. Its keys are
 //! hashed and compared by the standard library alone.
@@ -9,6 +10,7 @@ use crate::__rydshift_extern_std::collections::hash_map::Entry;
 use crate::__rydshift_extern_std::collections::{HashMap, HashSet, TryReserveError};
 use crate::__rydshift_extern_std::convert::TryFrom;
 use crate::__rydshift_extern_std::hash::{Hash, RandomState};
+use crate::__rydshift_extern_std::mem::size_of;
 use crate::__rydshift_extern_std::vec::Vec;
 
 use super::forget::Forget;
@@ -30,8 +32,9 @@ impl Decode for RandomState {
     }
 }
 
-/// What comes before a collection's entries: its state, its room and its length.
-fn encode_room(
+/// What comes before a collection's entries of `Entry`: its state, its room, the size of an
+/// entry and its length.
+fn encode_room<Entry>(
     state: &RandomState,
     capacity: usize,
     length: usize,
@@ -40,6 +43,9 @@ fn encode_room(
     state.encode(output)?;
     u64::try_from(capacity)
         .map_err(|_| TooLong(capacity))?
+        .encode(output)?;
+    u64::try_from(size_of::<Entry>())
+        .map_err(|_| TooLong(size_of::<Entry>()))?
         .encode(output)?;
     encode_length(length, output)
 }
@@ -73,7 +79,7 @@ fn made_room(
 
 impl<Key: Encode, Value: Encode> Encode for HashMap<Key, Value, RandomState> {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        encode_room(self.hasher(), self.capacity(), self.len(), output)?;
+        encode_room::<(Key, Value)>(self.hasher(), self.capacity(), self.len(), output)?;
         self.iter().try_for_each(|(key, value)| {
             key.encode(output)?;
             value.encode(output)
@@ -103,7 +109,7 @@ impl<Key: Decode + Eq + Hash, Value: Decode> Decode for HashMap<Key, Value, Rand
 /// A map's keys are hashed by the standard library alone, so only its values move.
 impl<Key: Encode, Value: Give> Give for HashMap<Key, Value, RandomState> {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        encode_room(self.hasher(), self.capacity(), self.len(), output)?;
+        encode_room::<(Key, Value)>(self.hasher(), self.capacity(), self.len(), output)?;
         self.into_iter().try_for_each(|(key, value)| {
             key.encode(output)?;
             value.give(output)
@@ -122,7 +128,7 @@ impl<Key: Forget, Value: Forget> Forget for HashMap<Key, Value, RandomState> {
 
 impl<Element: Encode> Encode for HashSet<Element, RandomState> {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        encode_room(self.hasher(), self.capacity(), self.len(), output)?;
+        encode_room::<(Element, ())>(self.hasher(), self.capacity(), self.len(), output)?;
         self.iter().try_for_each(|element| element.encode(output))
     }
 }

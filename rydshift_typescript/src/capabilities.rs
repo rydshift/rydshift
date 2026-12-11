@@ -73,7 +73,7 @@ pub(super) struct WasmTarget {
 }
 
 /// An island compiled for the WASI target `target`. Its standard library reaches the host for
-/// output, time and the environment, and is compiled to unwind, since the target's own aborts.
+/// output, time and the environment.
 /// What the crate declares and nothing defines is asked of the host, which the check of the
 /// island's imports then names. A binary's island is called into and does not run its `main`:
 /// it is built as one that initialises itself and waits.
@@ -83,7 +83,6 @@ pub(super) fn wasm_target(target: WasmTarget) -> IslandTarget {
         triple: target.triple.to_owned(),
         pointer_width: 64,
         widens: Some(target.widens.to_owned()),
-        build_std: true,
         library: IslandArtifact {
             crate_type: Some(CrateType::Cdylib),
             flags: vec![undefined.clone()],

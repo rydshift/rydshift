@@ -25,7 +25,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_generics` | held | held | not held | not held |
 | `fixtures_islands::island_given_handles` | held | held | not held | not held |
 | `fixtures_islands::island_handles` | held | held | not held | not held |
-| `fixtures_islands::island_hashed` | held | not held | not held | not held |
+| `fixtures_islands::island_hashed` | held | held | not held | not held |
 | `fixtures_islands::island_helpers` | held | held | not held | not held |
 | `fixtures_islands::island_hosted` | held | held | not held | not held |
 | `fixtures_islands::island_impl_handles` | held | held | not held | not held |
@@ -74,7 +74,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::crossed_failures` | held | held | not held | not held |
 | `testground_islands::crossed_generics` | held | held | not held | not held |
 | `testground_islands::crossed_given_handles` | held | held | not held | not held |
-| `testground_islands::crossed_hashed` | held | not held | not held | not held |
+| `testground_islands::crossed_hashed` | held | held | not held | not held |
 | `testground_islands::crossed_hosted` | held | held | not held | not held |
 | `testground_islands::crossed_linked` | held | held | not held | not held |
 | `testground_islands::crossed_ordered` | held | held | not held | not held |

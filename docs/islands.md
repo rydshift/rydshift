@@ -97,7 +97,7 @@ those, 128-bit integers, a `NonZero` as its integer (which the island reads back
 equality, as the standard library reads it only with an internal feature, and reads back refusing
 a status no byte makes, `Malformed::Status`), `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`,
 `ControlFlow`, `Box`, a `Box` of text or of a slice, `Range`, `BTreeMap` and `BTreeSet`, `HashMap`,
-`HashSet` and `RandomState` where the island's tables keep insertion order (below), `OsString` and `PathBuf`,
+`HashSet` and `RandomState` (below), `OsString` and `PathBuf`,
 `io::Error` and `FromUtf8Error` (below), and a struct or an enum of the crate made of the same,
 its codec generic over what the type is, as a linked crate's is (below), and checked at each
 instantiation that crosses, holding itself behind a box or in a collection among them: its codec reaches
@@ -145,15 +145,16 @@ codec, lent at one instantiation and given back at another. An ordered collectio
 the other side from its keys in that order, so its keys must be ones the standard library
 compares, with no code of the program a comparison could run (`Why::ComparedKey`); the island
 refuses keys that are out of order. A hash map or set of `RandomState` crosses as its hasher's keys,
-its room, its length and its entries in the order it iterates, and is built again on the other side
-by inserting them in that order into one of the same keys and room (`wire/hashed.rs`,
-`island/hashed.ts`), so its keys, too, must be ones the standard library hashes and compares; the
-island refuses a key that is there twice (`Malformed::Repeated`) and a room no table of that many
-entries has. That is the same map only where both sides keep such a map's entries in the order they
-were inserted, as a translated map of a hasher no program sees keeps them, which an island does
-where the driver compiles its standard library (`IslandHost::tables`, `IslandTables`): the
-TypeScript back end's. Elsewhere, and for a map of any other hasher, whose entries are where their
-hashes put them, neither crosses (`Why::HashedPlaces`, `Why::HiddenKeys`). An `Rc` or an `Arc` whose value is `Freeze`, text or a slice
+its room, its length and its entries in the order it iterates, and from the island the size of an
+entry its table grows by, which a small table's room follows; it is built again on the other side
+by inserting its entries in that order into one of the same keys and room (`wire/hashed.rs`,
+`island/hashed.ts`, `IslandHashed.swift`), so its keys, too, must be ones the standard library
+hashes and compares; the island refuses a key that is there twice (`Malformed::Repeated`) and a
+room no table of that many entries has. That is the same map because both sides keep such a map's
+entries in the order they were inserted, as a translated map of a hasher no program sees keeps
+them, and every island's standard library is one the driver compiles to keep them so
+(`IslandCrossing`). A map of any other hasher, whose entries are where their hashes put them, does
+not cross (`Why::HashedPlaces`). An `Rc` or an `Arc` whose value is `Freeze`, text or a slice
 among them, crosses as one allocation the program and the island share, by a link either side
 names it by (`wire/shared.rs`, `island/shared.ts`, `IslandShared.swift`). Each side keeps a copy of
 the value, and the island holds a phantom reference for each strong and weak one the program

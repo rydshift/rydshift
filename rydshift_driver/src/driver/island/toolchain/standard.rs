@@ -24,11 +24,11 @@ struct Message {
 }
 
 /// A target the standard library is compiled for: its name, the file that specifies it, and
-/// where the C library it links is.
+/// where the C library it links is, unless it is the machine's own.
 pub(super) struct CompiledFor<'target> {
     pub triple: &'target str,
     pub specification: &'target Path,
-    pub native: &'target Path,
+    pub native: Option<&'target Path>,
 }
 
 /// Compiles the standard library of `library` for `target`, to panic as `panics` says, in
@@ -48,11 +48,11 @@ pub(super) fn build_sysroot(
     } = *target;
     let mut rust_flags = vec![
         "-Zforce-unstable-if-unmarked".to_owned(),
-        format!("-Lnative={}", native.display()),
         // The island's hashbrown reads the groups the crate's target reads.
         "--cfg".to_owned(),
         format!("{GROUP_CFG}=\"{table_group}\""),
     ];
+    rust_flags.extend(native.map(|native| format!("-Lnative={}", native.display())));
     rust_flags.extend(flags(panics).iter().map(|flag| (*flag).to_owned()));
     let mut cargo = toolchain.cargo();
     // The library's own configuration replaces crates.io with its vendored crates, and cargo

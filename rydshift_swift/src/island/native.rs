@@ -69,8 +69,7 @@ impl Native {
         }
     }
 
-    /// Its island: a static library, a binary's too, which the Swift program links and whose
-    /// standard library is the target's own, which unwinds.
+    /// Its island: a static library, a binary's too, which the Swift program links.
     pub(crate) fn target(self) -> IslandTarget {
         let archive = IslandArtifact {
             crate_type: Some(CrateType::Staticlib),
@@ -82,7 +81,6 @@ impl Native {
             triple: self.triple().to_owned(),
             pointer_width: 64,
             widens: None,
-            build_std: false,
             library: archive.clone(),
             binary: archive,
         }

@@ -13,6 +13,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Type, Tys};
 
 use super::map_halves::Half;
+use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::calls::iterators::owning::Called;
 use crate::runtime::Runtime;
@@ -363,7 +364,7 @@ impl<'ir> Lowering<'ir, '_> {
                 .map(SwiftExpression::Metatype),
         );
         values.push(self.entry_size(call.layouts, span)?);
-        values.push(self.table_group());
+        values.push(self.module.table_group());
         let made = SwiftExpression::TypeName(self.ty(output, span)?);
         Some(made.member(name).call(values).tried())
     }
@@ -418,13 +419,6 @@ impl<'ir> Lowering<'ir, '_> {
         }
     }
 
-    /// How the target's hash tables read their control bytes.
-    pub(super) fn table_group(&self) -> SwiftExpression {
-        Runtime::TableGroup
-            .value()
-            .member(group_name(self.module.context.krate.table_group))
-    }
-
     /// The key a method is given, `value`, as the map's own: a `str` looked up in a map of
     /// `String`s is one, which hashes and compares as the text does.
     pub(super) fn key_argument(
@@ -454,5 +448,14 @@ impl<'ir> Lowering<'ir, '_> {
             "rydshift: a map's owned key handed as one of another type",
         );
         None
+    }
+}
+
+impl SwiftCodegen<'_> {
+    /// How the target's hash tables read their control bytes.
+    pub(crate) fn table_group(&self) -> SwiftExpression {
+        Runtime::TableGroup
+            .value()
+            .member(group_name(self.context.krate.table_group))
     }
 }

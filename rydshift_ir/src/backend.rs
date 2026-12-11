@@ -109,41 +109,18 @@ impl IslandSupport {
             IslandSupport::OptIn(_) => None,
             IslandSupport::Enabled(host) => Some(IslandCrossing {
                 memory: host.memory,
-                tables: host.tables(),
             }),
         }
     }
 }
 
-/// What of a back end's islands decides what crosses to them.
+/// What of a back end's islands decides what crosses to them. Every island's standard library is
+/// one the driver compiles, whose maps of `RandomState` keep the order their entries were
+/// inserted in, as a translated map of that hasher keeps them, and whose state hands over its
+/// keys: such a map crosses as its entries and is the same map on the other side.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct IslandCrossing {
     pub memory: IslandMemory,
-    pub tables: IslandTables,
-}
-
-/// How the hash maps of the standard library's `RandomState` keep their entries in an island.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum IslandTables {
-    /// In the order they were inserted, as a translated map of that hasher keeps them, so a map
-    /// crosses as its entries and is the same map on the other side.
-    InsertionOrdered,
-    /// Where their hashes put them, which a map's keys rebuilt on the other side with the same
-    /// keys of the hasher put elsewhere.
-    Hashed,
-}
-
-impl IslandHost {
-    /// How an island's maps keep their entries: the driver compiles the standard library of a
-    /// target it widens from sources of its own, whose maps of `RandomState` keep insertion
-    /// order, and every other island has rustc's.
-    pub fn tables(&self) -> IslandTables {
-        if self.target.widens.is_some() && self.threaded.widens.is_some() {
-            IslandTables::InsertionOrdered
-        } else {
-            IslandTables::Hashed
-        }
-    }
 }
 
 /// What hosts a back end's islands: what rustc compiles them for, and how.
@@ -202,9 +179,6 @@ pub struct IslandTarget {
     /// The target rustc knows that this one is with pointers `pointer_width` bits wide, where
     /// rustc has no target by `triple` of its own: the driver makes it of that one.
     pub widens: Option<String>,
-    /// Whether the standard library is compiled for the island, with the runtime of the build's
-    /// panic strategy: one whose own standard library aborts on a panic cannot unwind otherwise.
-    pub build_std: bool,
     /// How the island of a library is built.
     pub library: IslandArtifact,
     /// How the island of a binary is built: the program's.

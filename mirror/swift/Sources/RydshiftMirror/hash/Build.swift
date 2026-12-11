@@ -42,6 +42,12 @@ public struct RandomState {
         self.k1 = k1
     }
 
+    /// The state of the keys `k0` and `k1`, as an island hands one over.
+    init(k0: UInt64, k1: UInt64) {
+        self.k0 = k0
+        self.k1 = k1
+    }
+
     public enum BuildHasher: BuildHasherWitness {
         public typealias Value = RandomState
         public typealias Hashing = DefaultHasher.Hasher

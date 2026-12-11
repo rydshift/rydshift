@@ -6,16 +6,16 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::Path;
 use std::process::Command as Process;
 
-use rydshift_ir::backend::{BuiltIsland, Codegen, IslandTables};
+use rydshift_ir::backend::{BuiltIsland, Codegen};
 use rydshift_ir::island::manifest::{Manifest, held_target};
 
 use super::super::toolchain::Toolchain;
 use super::binary::BinaryArtifact;
-use super::panics::{PanicFlags, build_std, panic_flags};
+use super::panics::{PanicFlags, panic_flags};
 use super::target::compiled_target;
 use super::{DEPENDENCIES, HOSTED};
 use crate::driver::tool::PLATFORMS_ENV;
-use crate::driver::{BINARY_ENV, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV, TABLES_ENV};
+use crate::driver::{BINARY_ENV, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
 
 /// How cargo is run for the package being built.
 pub(in crate::driver) struct Cargo<'build> {
@@ -33,9 +33,6 @@ pub(in crate::driver) struct Cargo<'build> {
     pub platforms: &'build str,
     pub package: &'build str,
     pub target_dir: &'build Path,
-    /// Where the driver writes the specifications of the targets it makes, which is no directory
-    /// cargo cleans.
-    pub targets: &'build Path,
     /// The package's binary targets, by the names cargo knows them by.
     pub binaries: &'build [String],
 }
@@ -74,13 +71,12 @@ fn build_island(
     let compiled = compiled_target(
         cargo.toolchain,
         target,
-        cargo.targets,
         manifest.atomic_width,
         manifest.table_group,
     )?;
     // Cargo does not know what is written into crates that hold island code or codecs. Keep
-    // `-Zbuild-std` and untouched dependencies cached while purging every previously or currently
-    // injected crate whenever the island build settings match.
+    // untouched dependencies cached while purging every previously or currently injected crate
+    // whenever the island build settings match.
     let kept = cargo.target_dir.join(&compiled.directory);
     let mut build = cargo.toolchain.cargo();
     build.arg("rustc").args(cargo.common).args(cargo.features);
@@ -99,12 +95,7 @@ fn build_island(
         .join(&compiled.directory)
         .join("debug")
         .join(file);
-    let island_stamp = island_cache_stamp(
-        manifest,
-        compiled.tables(),
-        &compiled.rust_flags(manifest.panics),
-        compiled.has_standard_library(),
-    );
+    let island_stamp = island_cache_stamp(manifest, &compiled.rust_flags(manifest.panics));
     prepare_island_target_dir(&kept, manifests, held, cargo.package, &path, &island_stamp)?;
     match (built, artifact.crate_type) {
         (Built::Library, Some(crate_type)) => {
@@ -131,15 +122,6 @@ fn build_island(
         }
     }
     build.args(compiled.arguments());
-    match compiled.tables() {
-        IslandTables::InsertionOrdered => build.env(TABLES_ENV, "1"),
-        IslandTables::Hashed => build.env_remove(TABLES_ENV),
-    };
-    if let Some(standard) =
-        build_std(manifest.panics, target).filter(|_| !compiled.has_standard_library())
-    {
-        build.arg(standard);
-    }
     build.args([
         // The island is compiled by LLVM whatever the profile's code generator is, carries no
         // debug information, and is optimized: what runs in it is code no back end could
@@ -240,21 +222,14 @@ pub(super) fn build_or_leave_out(
     })
 }
 
-fn island_cache_stamp(
-    manifest: &Manifest,
-    tables: IslandTables,
-    rust_flags: &[String],
-    has_std: bool,
-) -> String {
+fn island_cache_stamp(manifest: &Manifest, rust_flags: &[String]) -> String {
     let mut hasher = DefaultHasher::new();
     std::mem::discriminant(&manifest.panics).hash(&mut hasher);
     manifest.atomic_width.hash(&mut hasher);
     std::mem::discriminant(&manifest.table_group).hash(&mut hasher);
     manifest.overflow_checks.hash(&mut hasher);
     manifest.debug_assertions.hash(&mut hasher);
-    matches!(tables, IslandTables::InsertionOrdered).hash(&mut hasher);
     rust_flags.hash(&mut hasher);
-    has_std.hash(&mut hasher);
     format!("{:016x}", hasher.finish())
 }
 

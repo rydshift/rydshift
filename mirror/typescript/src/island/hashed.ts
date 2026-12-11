@@ -1,8 +1,9 @@
 // A hash map or set of Rust's default randomized hasher as an island reads it: the hasher's keys,
-// the room it has, its length, then its entries in the order it iterates. The island keeps such a
-// map in insertion order as the program does, so its entries inserted again in that order, with
-// the same keys and room, are the same map.
-import { capacity, HashMap, insert, withCapacityAndHasher } from "../collections/hash-map/hash-map.ts";
+// the room it has, then, from the island, the size of an entry its table grows by, then its length
+// and its entries in the order it iterates. The island keeps such a map in insertion order as the
+// program does, so its entries inserted again in that order, with the same keys and room, are the
+// same map.
+import { capacity, HashMap, insert, withItemSize } from "../collections/hash-map/hash-map.ts";
 import type { Group } from "../collections/hash-map/raw/group.ts";
 import { HashSet } from "../collections/hash-set/hash-set.ts";
 import { BuildHasherRandomState, RandomState } from "../hash/random.ts";
@@ -30,13 +31,14 @@ export function hashMap<K, V>(
     },
     decode(reader) {
       const state = new RandomState(readU64(reader), readU64(reader));
-      const map = withCapacityAndHasher<K, V, RandomState>(
-        Number(readU64(reader)),
+      const room = Number(readU64(reader));
+      const map = withItemSize<K, V, RandomState>(
+        room,
         state,
         keyHash,
         keyEq,
         BuildHasherRandomState,
-        undefined,
+        Number(readU64(reader)),
         group,
       );
       const length = readU32(reader);

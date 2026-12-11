@@ -271,7 +271,7 @@ impl<'ir> Lowering<'ir, '_> {
                         .member("BuildHasher", Vec::new()),
                 ));
                 handed.push(self.entry_size(layouts, span)?);
-                handed.push(self.table_group());
+                handed.push(self.module.table_group());
                 handed.extend(self.gathered_drops(hashed, output, span)?);
                 ("gathered", handed)
             }
@@ -307,7 +307,7 @@ impl<'ir> Lowering<'ir, '_> {
                 let mut handed = vec![iterator, state];
                 handed.extend(metatypes(vec![hashing, comparing, building]));
                 handed.push(self.entry_size(layouts, span)?);
-                handed.push(self.table_group());
+                handed.push(self.module.table_group());
                 handed.extend(self.gathered_drops(hashed, output, span)?);
                 ("gathered", handed)
             }

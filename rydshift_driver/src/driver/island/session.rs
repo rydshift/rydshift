@@ -20,8 +20,8 @@ use rydshift_ir::island::shim::{
     ISLAND_FEATURES, PROXY_FEATURES, payloads_module, record_injections, wire_files, wire_module,
 };
 
+use super::super::BINARY_ENV;
 use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
-use super::super::{BINARY_ENV, TABLES_ENV};
 use super::binary::BinaryArtifact;
 use super::random;
 use super::toolchain::TABLES;
@@ -267,15 +267,13 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
             .flat_map(|manifest| manifest.features.iter())
             .map(|feature| format!("-Zcrate-attr=feature({feature})")),
     );
-    // The codec of a map of `RandomState` reads its hasher's keys, which only the island
-    // toolchain's standard library hands over.
-    if std::env::var_os(TABLES_ENV).is_some() {
-        args.extend([
-            "--cfg".to_owned(),
-            TABLES.to_owned(),
-            format!("-Zcrate-attr=feature({TABLES})"),
-        ]);
-    }
+    // The codec of a map of `RandomState` reads its hasher's keys, which the island toolchain's
+    // standard library hands over.
+    args.extend([
+        "--cfg".to_owned(),
+        TABLES.to_owned(),
+        format!("-Zcrate-attr=feature({TABLES})"),
+    ]);
     // The support's atomics of 128 bits are written by every crate of the island, weakly.
     args.push("-Zcrate-attr=feature(linkage)".to_string());
     // What is written into the crate names the standard library, which a crate without it does

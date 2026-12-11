@@ -41,8 +41,6 @@ pub(in crate::driver) struct FileCrate {
     kind: CrateKind,
     /// The directory of the package written around the file.
     package: PathBuf,
-    /// The directory every file's package is under, and the target specifications they share.
-    shared: PathBuf,
 }
 
 impl FileCrate {
@@ -83,7 +81,6 @@ impl FileCrate {
             crate_name,
             kind,
             package,
-            shared,
         })
     }
 
@@ -138,7 +135,6 @@ impl FileCrate {
         std::fs::write(&cargo_toml, self.cargo_manifest()?)
             .map_err(|error| format!("cannot write {}: {error}", cargo_toml.display()))?;
         let target_dir = self.package.join("target");
-        let targets = self.shared.join("targets");
         let common = vec![
             "-p".to_string(),
             self.crate_name.clone(),
@@ -161,7 +157,6 @@ impl FileCrate {
             platforms: &platforms,
             package: &self.crate_name,
             target_dir: &target_dir,
-            targets: &targets,
             binaries: &binaries,
         };
         // A single file has no dependencies.

@@ -39,8 +39,8 @@ The compiler, a rustc driver and a pipeline of stages. Its binary is
     crate's island: `build.rs` is the second cargo run and the checks on what it produced,
     `session.rs` the rustc session inside it, whose file loader writes the exports into the
     source as it is read, `file.rs` the package written around a file `compile` is given,
-    `target.rs` the target as cargo is told it, and `toolchain/` what an island of a target
-    rustc lacks is compiled with, made the first time a build needs it and kept under the
+    `target.rs` the target as cargo is told it, and `toolchain/` what an island of each target
+    is compiled with, made the first time a build needs it and kept under the
     launcher's home (`RYDSHIFT_ISLAND_TOOLCHAIN` moves it), which `rydshift island-toolchain`
     makes and lists (`docs/building.md`).
     `link.rs` keeps each crate's IR for the crates that link it and finds it for one, and

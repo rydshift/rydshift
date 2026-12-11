@@ -390,7 +390,8 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                     Some(StdType::Rc) => return self.shared(ty, arguments, walked),
                     Some(StdType::HashMap) => return self.hashed(ty, arguments, 2, walked, ways),
                     Some(StdType::HashSet) => return self.hashed(ty, arguments, 1, walked, ways),
-                    Some(StdType::RandomState) => return self.random_state(ty),
+                    // The state crosses as its keys, which an island's state hands over.
+                    Some(StdType::RandomState) => return Ok(()),
                     // A linked crate's own type crosses field by field.
                     None => return self.record(ty, *adt, arguments, walked, ways),
                     Some(_) => return Err(Refused::of(ty, None)),

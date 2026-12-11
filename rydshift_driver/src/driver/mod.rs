@@ -59,9 +59,6 @@ const ISLAND_ENV: &str = "RYDSHIFT_ISLAND";
 /// The binary whose island is a crate type cargo cannot be asked for, as JSON; set for the
 /// cargo run that builds its island, whose session compiles the binary as that type.
 const BINARY_ENV: &str = "RYDSHIFT_ISLAND_BINARY";
-/// Set for the cargo run that builds an island whose standard library keeps the maps of
-/// `RandomState` in insertion order, whose session writes the codec of those maps.
-const TABLES_ENV: &str = "RYDSHIFT_ISLAND_TABLES";
 /// What `[island]` sets aside, for the wrapper, as JSON.
 const ISLANDS_ENV: &str = "RYDSHIFT_ISLANDS";
 /// What `[translation]` decides, for the wrapper, as JSON.

@@ -170,6 +170,14 @@ pub(crate) enum Codec {
     BTreeMap,
     /// `BTreeSet`, of the codec of its elements and their `Ord`.
     BTreeSet,
+    /// `HashMap` of `RandomState`, of the codecs of its keys and values, their `Hash` and
+    /// `PartialEq`, and the group its table reads.
+    HashMap,
+    /// `HashSet` of `RandomState`, of the codec of its elements, their `Hash` and `PartialEq`,
+    /// and the group its table reads.
+    HashSet,
+    /// `RandomState`, its keys.
+    RandomState,
     /// `&OsStr` or `&Path`, the runtime's vector of its bytes, as its bytes.
     OsBytes,
     /// `Cow`, of the codecs of what it borrows and what it owns.
@@ -218,6 +226,9 @@ impl Codec {
             Codec::WideHandle => "wideHandle",
             Codec::BTreeMap => "btreeMap",
             Codec::BTreeSet => "btreeSet",
+            Codec::HashMap => "hashMap",
+            Codec::HashSet => "hashSet",
+            Codec::RandomState => "randomState",
             Codec::OsBytes => "osBytes",
             Codec::Cow => "cow",
             Codec::IoError => "ioError",
