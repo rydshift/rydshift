@@ -1,10 +1,12 @@
 //! An island's files, directories and working directory are the host's: what one island function
-//! writes another reads, a file's permissions are set and read as the host's are, the working
-//! directory it changes is the process's, and its home is the host's.
+//! writes another reads, a file's permissions are set and read as the host's are, files and
+//! directories are created with the modes asked for, a file's whole status and owners are the
+//! host's, the working directory it changes is the process's, and its home, its program and its
+//! lists of paths are unix's.
 
 use std::fs;
 use std::io::{self, Read, Seek, SeekFrom, Write};
-use std::os::unix::fs::PermissionsExt;
+use std::os::unix::fs::{DirBuilderExt, FileTypeExt, MetadataExt, OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 
 /// Makes a raw pointer, which is what sets the function around it aside.
@@ -110,6 +112,74 @@ pub fn island_moved(directory: &str) -> String {
     shown(moved)
 }
 
+/// What unix's status of the file at `path` says, beside its directory's and `std`'s own.
+pub fn island_status(path: &str) -> String {
+    set_aside!();
+    let status = (|| -> io::Result<_> {
+        let file = fs::symlink_metadata(path)?;
+        let directory = fs::metadata(Path::new(path).parent().unwrap_or(Path::new("/")))?;
+        let modified = file.modified()?.duration_since(std::time::UNIX_EPOCH).map_err(io::Error::other)?;
+        Ok((
+            (file.ino() != 0, file.ino() != directory.ino(), file.dev() == directory.dev()),
+            (format!("{:o}", file.mode()), format!("{:o}", directory.mode() & 0o170_000), file.nlink()),
+            (file.uid() == directory.uid(), file.gid() == directory.gid(), file.rdev()),
+            (file.size() == file.len(), file.blksize() > 0, file.blocks() > 0),
+            (i64::try_from(modified.as_secs()).ok() == Some(file.mtime()), i64::from(modified.subsec_nanos()) == file.mtime_nsec()),
+            (file.file_type().is_block_device(), file.file_type().is_char_device(), file.file_type().is_fifo(), file.file_type().is_socket()),
+        ))
+    })();
+    shown(status)
+}
+
+/// Creates a file and a directory with the modes given, and a copy of a file whose permissions
+/// are not the default, and gives the permissions of each.
+pub fn island_created(directory: &str) -> String {
+    set_aside!();
+    let directory = Path::new(directory);
+    let created = (|| -> io::Result<_> {
+        let private = directory.join("private.txt");
+        fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(&private)?.write_all(b"kept\n")?;
+        let closed = directory.join("closed");
+        fs::DirBuilder::new().mode(0o700).create(&closed)?;
+        fs::set_permissions(&private, fs::Permissions::from_mode(0o640))?;
+        let copy = directory.join("copy.txt");
+        fs::copy(&private, &copy)?;
+        let mode = |path: &Path| fs::metadata(path).map(|metadata| format!("{:o}", metadata.permissions().mode() & 0o7777));
+        let result = (mode(&private)?, mode(&closed)?, mode(&copy)?);
+        fs::remove_file(&private)?;
+        fs::remove_file(&copy)?;
+        fs::remove_dir(&closed)?;
+        Ok(result)
+    })();
+    shown(created)
+}
+
+/// Sets the owner and group of the file at `path` to the ones it has, by its path, its link and
+/// its handle, and gives what each gave and whether they stayed.
+pub fn island_owned(path: &str) -> String {
+    set_aside!();
+    let owned = (|| -> io::Result<_> {
+        let before = fs::metadata(path)?;
+        let by_path = std::os::unix::fs::chown(path, Some(before.uid()), Some(before.gid()));
+        let by_link = std::os::unix::fs::lchown(path, None, Some(before.gid()));
+        let by_handle = std::os::unix::fs::fchown(fs::File::open(path)?, Some(before.uid()), None);
+        let after = fs::metadata(path)?;
+        Ok((shown(by_path), shown(by_link), shown(by_handle), after.uid() == before.uid() && after.gid() == before.gid()))
+    })();
+    shown(owned)
+}
+
+/// A list of paths split and joined at unix's separator, and the program's file as an island
+/// gives it.
+pub fn island_paths(paths: &str) -> String {
+    set_aside!();
+    let split: Vec<PathBuf> = std::env::split_paths(paths).collect();
+    let joined = std::env::join_paths(["/usr/bin", "/opt/tools"]).map(|joined| joined.to_string_lossy().into_owned());
+    let refused = std::env::join_paths(["/usr/bin", "/a:b"]).map_err(|error| error.to_string());
+    let program = std::env::current_exe().map(|program| program.to_string_lossy().into_owned());
+    format!("{split:?} {joined:?} {refused:?}|{}", shown(program))
+}
+
 /// Changes the working directory to `directory`, reads a file by a path relative to it, and
 /// changes back.
 pub fn island_change_directory(directory: &str) -> String {
@@ -162,6 +232,14 @@ pub fn main() {
     println!("mode: {}", island_mode(&note, 0o640));
     println!("read-only: {}", island_mode(&note, 0o444));
     println!("mode again: {}", island_mode(&note, 0o600));
+    println!("status: {}", island_status(&note));
+    println!("created: {}", island_created(&directory));
+    println!("owned: {}", island_owned(&note));
+    let paths = island_paths("/usr/local/bin::/bin:");
+    let (lists, program) = paths.split_once('|').unwrap_or((&paths, ""));
+    println!("paths: {lists}");
+    let own = std::env::current_exe().map(|own| own.to_string_lossy().into_owned());
+    println!("program: {}", program == shown(own));
     println!("listed: {}", island_listed(&directory));
     println!("moved: {}", island_moved(&directory));
     println!("listed again: {}", island_listed(&directory));

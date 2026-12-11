@@ -70,7 +70,7 @@ index da9051a..b28ff65 100644
        // Act as if the close-on-exec flag is always set.
        return FD_CLOEXEC;
 diff --git a/libc-bottom-half/cloudlibc/src/libc/sys/stat/stat_impl.h b/libc-bottom-half/cloudlibc/src/libc/sys/stat/stat_impl.h
-index c55075f..67323a5 100644
+index c55075f..89a64a9 100644
 --- a/libc-bottom-half/cloudlibc/src/libc/sys/stat/stat_impl.h
 +++ b/libc-bottom-half/cloudlibc/src/libc/sys/stat/stat_impl.h
 @@ -10,6 +10,8 @@
@@ -82,15 +82,38 @@ index c55075f..67323a5 100644
  
  static_assert(S_ISBLK(S_IFBLK), "Value mismatch");
  static_assert(S_ISCHR(S_IFCHR), "Value mismatch");
-@@ -64,6 +66,11 @@ static inline void to_public_stat(const __wasi_filestat_t *in,
+@@ -20,6 +22,12 @@ static_assert(S_ISREG(S_IFREG), "Value mismatch");
+ static_assert(S_ISSOCK(S_IFSOCK), "Value mismatch");
+ 
+ #if defined(__wasip1__)
++// Writes the owner, group, device a special file is, block size and blocks of
++// the file the calling thread last read the status of, or zeros.
++void __rydshift_stat_rest(uint64_t rest[5])
++    __attribute__((__import_module__("rydshift"),
++                   __import_name__("stat_rest")));
++
+ static inline void to_public_stat(const __wasi_filestat_t *in,
+                                   struct stat *out) {
+   // Ensure that we don't truncate any values.
+@@ -64,6 +72,21 @@ static inline void to_public_stat(const __wasi_filestat_t *in,
         out->st_mode |= S_IFLNK;
         break;
     }
-+  // The host gives the file's permissions in the four bytes after its kind,
-+  // which WASI's layout leaves unused.
-+  uint32_t permissions;
-+  memcpy(&permissions, (const char *)in + 20, sizeof permissions);
-+  out->st_mode |= permissions & 07777;
++  // The host gives the file's whole mode, its type and permissions, in the
++  // four bytes after its kind, which WASI's layout leaves unused, and the rest
++  // of its status through its own call. A mode of 0 is a file the host has no
++  // status of, whose kind alone is known.
++  uint32_t mode;
++  memcpy(&mode, (const char *)in + 20, sizeof mode);
++  if (mode != 0)
++    out->st_mode = mode;
++  uint64_t rest[5];
++  __rydshift_stat_rest(rest);
++  out->st_uid = rest[0];
++  out->st_gid = rest[1];
++  out->st_rdev = rest[2];
++  out->st_blksize = rest[3];
++  out->st_blocks = rest[4];
  }
  #elif defined(__wasip2__) || defined(__wasip3__)
  #ifdef __wasip3__
@@ -174,6 +197,61 @@ index b008418..58d0132 100644
  }
  #endif
  
+diff --git a/libc-bottom-half/sources/at_fdcwd.c b/libc-bottom-half/sources/at_fdcwd.c
+index 3e9bac0..b0eedaf 100644
+--- a/libc-bottom-half/sources/at_fdcwd.c
++++ b/libc-bottom-half/sources/at_fdcwd.c
+@@ -8,6 +8,7 @@
+ 
+ #include <dirent.h>
+ #include <fcntl.h>
++#include <stdarg.h>
+ #include <stdio.h>
+ #include <sys/stat.h>
+ #include <sys/types.h>
+@@ -20,12 +21,28 @@
+ #define O_TMPFILE 0
+ #endif
+ 
++// Tells the host the mode, under its umask, that the calling thread's next `path_open` or
++// `path_create_directory` creates what it creates with; `(mode_t)-1` forgets it.
++void __rydshift_creation_mode(mode_t mode)
++    __attribute__((__import_module__("rydshift"),
++                   __import_name__("creation_mode")));
++
+ int openat(int dirfd, const char *pathname, int flags, ...) {
++  mode_t mode = 0;
++  if (flags & O_CREAT) {
++    va_list arguments;
++    va_start(arguments, flags);
++    mode = va_arg(arguments, int);
++    va_end(arguments);
++  }
+   if (dirfd == AT_FDCWD || pathname[0] == '/') {
+-    return open(pathname, flags);
++    return open(pathname, flags, mode);
+   }
+ 
+-  return __wasilibc_nocwd_openat_nomode(dirfd, pathname, flags);
++  __rydshift_creation_mode(mode);
++  int fd = __wasilibc_nocwd_openat_nomode(dirfd, pathname, flags);
++  __rydshift_creation_mode((mode_t)-1);
++  return fd;
+ }
+ 
+ int symlinkat(const char *target, int dirfd, const char *linkpath) {
+@@ -50,7 +67,10 @@ int mkdirat(int dirfd, const char *pathname, mode_t mode) {
+     return mkdir(pathname, mode);
+   }
+ 
+-  return __wasilibc_nocwd_mkdirat_nomode(dirfd, pathname);
++  __rydshift_creation_mode(mode);
++  int result = __wasilibc_nocwd_mkdirat_nomode(dirfd, pathname);
++  __rydshift_creation_mode((mode_t)-1);
++  return result;
+ }
+ 
+ DIR *opendirat(int dirfd, const char *path) {
 diff --git a/libc-bottom-half/sources/chdir.c b/libc-bottom-half/sources/chdir.c
 index 28f10b0..e139f6d 100644
 --- a/libc-bottom-half/sources/chdir.c
@@ -389,20 +467,69 @@ index 8b0b0b7..048b0be 100644
    return buf;
  }
 diff --git a/libc-bottom-half/sources/posix.c b/libc-bottom-half/sources/posix.c
-index 47761d7..3e3f81a 100644
+index 47761d7..ab238a5 100644
 --- a/libc-bottom-half/sources/posix.c
 +++ b/libc-bottom-half/sources/posix.c
-@@ -4,7 +4,9 @@
+@@ -4,7 +4,10 @@
  #include <dirent.h>
  #include <errno.h>
  #include <fcntl.h>
++#include <stdarg.h>
 +#include <stdint.h>
  #include <stdlib.h>
 +#include <string.h>
  #include <sys/stat.h>
  #include <sys/statvfs.h>
  #include <unistd.h>
-@@ -303,36 +305,61 @@ int rename(const char *old, const char *new) {
+@@ -45,10 +48,24 @@ static int find_relpath_alt(const char *path, char **relative) {
+   return fd;
+ }
+ 
++// Tells the host the mode, under its umask, that the calling thread's next `path_open` or
++// `path_create_directory` creates what it creates with; `(mode_t)-1` forgets it.
++void __rydshift_creation_mode(mode_t mode)
++    __attribute__((__import_module__("rydshift"),
++                   __import_name__("creation_mode")));
++
+ int open(const char *path, int oflag, ...) {
+-  // WASI libc's `openat` ignores the mode argument, so call a special
+-  // entrypoint which avoids the varargs calling convention.
+-  return __wasilibc_open_nomode(path, oflag);
++  mode_t mode = 0;
++  if (oflag & O_CREAT) {
++    va_list arguments;
++    va_start(arguments, oflag);
++    mode = va_arg(arguments, int);
++    va_end(arguments);
++  }
++  __rydshift_creation_mode(mode);
++  int fd = __wasilibc_open_nomode(path, oflag);
++  __rydshift_creation_mode((mode_t)-1);
++  return fd;
+ }
+ 
+ // See the documentation in libc.h
+@@ -212,7 +229,6 @@ int remove(const char *path) {
+ }
+ 
+ int mkdir(const char *path, mode_t mode) {
+-  (void)mode;
+   char *relative_path;
+   int dirfd = find_relpath(path, &relative_path);
+ 
+@@ -222,7 +238,10 @@ int mkdir(const char *path, mode_t mode) {
+     return -1;
+   }
+ 
+-  return __wasilibc_nocwd_mkdirat_nomode(dirfd, relative_path);
++  __rydshift_creation_mode(mode);
++  int result = __wasilibc_nocwd_mkdirat_nomode(dirfd, relative_path);
++  __rydshift_creation_mode((mode_t)-1);
++  return result;
+ }
+ 
+ DIR *opendir(const char *dirname) {
+@@ -303,36 +322,110 @@ int rename(const char *old, const char *new) {
    return -1;
  }
  
@@ -476,7 +603,7 @@ index 47761d7..3e3f81a 100644
 +    errno = EINVAL;
 +    return -1;
 +  }
-+  if (fd == AT_FDCWD) {
++  if (fd == AT_FDCWD || path[0] == '/') {
 +    char *relative_path;
 +    fd = find_relpath(path, &relative_path);
 +    if (fd == -1) {
@@ -486,6 +613,55 @@ index 47761d7..3e3f81a 100644
 +    path = relative_path;
 +  }
 +  return change_mode(fd, path, mode, (flag & AT_SYMLINK_NOFOLLOW) == 0);
++}
++
++// The host sets the owner and group of the file at `path` under the directory `fd`, or of `fd`
++// itself where `path` is NULL, following a last link where `follow` is not 0. An id of -1 leaves
++// that one as it is.
++int32_t __rydshift_change_owner(int32_t fd, const char *path, size_t length,
++                                uint32_t owner, uint32_t group, int32_t follow)
++    __attribute__((__import_module__("rydshift"),
++                   __import_name__("change_owner")));
++
++static int change_owner(int fd, const char *path, uid_t owner, gid_t group,
++                        int follow) {
++  int32_t error = __rydshift_change_owner(
++      fd, path, path == NULL ? 0 : strlen(path), owner, group, follow);
++  if (error) {
++    errno = error;
++    return -1;
++  }
++  return 0;
++}
++
++int fchownat(int fd, const char *path, uid_t owner, gid_t group, int flag) {
++  if ((flag & ~AT_SYMLINK_NOFOLLOW) != 0) {
++    errno = EINVAL;
++    return -1;
++  }
++  if (fd == AT_FDCWD || path[0] == '/') {
++    char *relative_path;
++    fd = find_relpath(path, &relative_path);
++    if (fd == -1) {
++      errno = ENOENT;
++      return -1;
++    }
++    path = relative_path;
++  }
++  return change_owner(fd, path, owner, group,
++                      (flag & AT_SYMLINK_NOFOLLOW) == 0);
++}
++
++int chown(const char *path, uid_t owner, gid_t group) {
++  return fchownat(AT_FDCWD, path, owner, group, 0);
++}
++
++int lchown(const char *path, uid_t owner, gid_t group) {
++  return fchownat(AT_FDCWD, path, owner, group, AT_SYMLINK_NOFOLLOW);
++}
++
++int fchown(int fd, uid_t owner, gid_t group) {
++  return change_owner(fd, NULL, owner, group, 1);
  }
  
  int statvfs(const char *__restrict path, struct statvfs *__restrict buf) {
@@ -567,7 +743,7 @@ index cf26baa..5cd1961 100644
  #ifdef __wasilibc_unmodified_upstream /* WASI has no sockatmark */
  int sockatmark (int);
 diff --git a/libc-top-half/musl/include/unistd.h b/libc-top-half/musl/include/unistd.h
-index c3158e6..8246e13 100644
+index c3158e6..b43a255 100644
 --- a/libc-top-half/musl/include/unistd.h
 +++ b/libc-top-half/musl/include/unistd.h
 @@ -51,8 +51,8 @@ int pipe2(int [2], int);
@@ -580,7 +756,20 @@ index c3158e6..8246e13 100644
  int dup2(int, int);
  int dup3(int, int, int);
  #endif
-@@ -216,8 +216,8 @@ int setregid(gid_t, gid_t);
+@@ -93,12 +93,10 @@ ssize_t write(int, const void *, size_t);
+ ssize_t pread(int, void *, size_t, off_t);
+ ssize_t pwrite(int, const void *, size_t, off_t);
+ 
+-#ifdef __wasilibc_unmodified_upstream /* WASI has no chown */
+ int chown(const char *, uid_t, gid_t);
+ int fchown(int, uid_t, gid_t);
+ int lchown(const char *, uid_t, gid_t);
+ int fchownat(int, const char *, uid_t, gid_t, int);
+-#endif
+ 
+ int link(const char *, const char *);
+ int linkat(int, const char *, int, const char *, int);
+@@ -216,8 +214,8 @@ int setregid(gid_t, gid_t);
  int lockf(int, int, off_t);
  #endif
  long gethostid(void);

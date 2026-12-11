@@ -7,7 +7,7 @@ import { type Answer, refused } from "./answer.ts";
 import { closeDatagram, connectDatagram, bindDatagram, datagramLocalAddress, datagramPeerAddress, receiveDatagram, sendDatagram } from "./datagrams.ts";
 import { AF_INET, AF_INET6, endpointOf } from "./addresses.ts";
 import {
-	allocate, changeMode, changePathMode, closeFile, fdstat, fileFilestat, link, makeDirectory, open, pathFilestat, pathSetTimes, prestat, readdir, readFile, readlink,
+	allocate, changeMode, changeOwner, changePathMode, changePathOwner, closeFile, fdstat, fileFilestat, link, makeDirectory, open, pathFilestat, pathSetTimes, prestat, readdir, readFile, readlink,
 	readUnseekable, removeDirectory, rename, rootDirectory, seek, setSize, setTimes, symlink, sync, unlink, writeFile, writeUnseekable,
 } from "./files.ts";
 import { workerThreads } from "./node.ts";
@@ -68,15 +68,17 @@ async function handle(call: Call): Promise<Answer> {
 		case "prestat":
 			return prestat(table.get(call.fd));
 		case "open":
-			return open(table, call.at, call.path, call.lookup, call.oflags, call.rights, call.fdflags);
+			return open(table, call.at, call.path, call.lookup, call.oflags, call.rights, call.fdflags, call.mode);
 		case "path_filestat":
 			return pathFilestat(table, call.at, call.path, call.lookup);
 		case "path_set_times":
 			return pathSetTimes(table, call.at, call.path, call.lookup, call.access, call.modify, call.flags);
 		case "mkdir":
-			return makeDirectory(table, call.at, call.path);
+			return makeDirectory(table, call.at, call.path, call.mode);
 		case "chmod":
 			return changePathMode(table, call.at, call.path, call.mode, call.follow);
+		case "chown":
+			return changePathOwner(table, call.at, call.path, call.owner, call.group, call.follow);
 		case "rmdir":
 			return removeDirectory(table, call.at, call.path);
 		case "unlink":
@@ -128,7 +130,7 @@ async function handle(call: Call): Promise<Answer> {
 }
 
 /** A call on one descriptor, by what the descriptor is. */
-async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path_filestat" | "path_set_times" | "mkdir" | "chmod" | "rmdir" | "unlink" | "rename" | "link" | "symlink" | "readlink" | "poll" | "socket" | "resolve" | "pipe" | "renumber" | "duplicate" | "duplicate_stream" | "release" | "spawn" | "wait" | "signal" }>): Promise<Answer> {
+async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path_filestat" | "path_set_times" | "mkdir" | "chmod" | "chown" | "rmdir" | "unlink" | "rename" | "link" | "symlink" | "readlink" | "poll" | "socket" | "resolve" | "pipe" | "renumber" | "duplicate" | "duplicate_stream" | "release" | "spawn" | "wait" | "signal" }>): Promise<Answer> {
 	const entry = table.get(call.fd);
 	if (entry === undefined) return refused(Errno.BADF);
 	switch (call.op) {
@@ -169,6 +171,8 @@ async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path
 			return entry.kind === "file" ? setSize(entry, call.size) : refused(Errno.INVAL);
 		case "fchmod":
 			return entry.kind === "file" || entry.kind === "directory" ? changeMode(entry, call.mode) : refused(Errno.INVAL);
+		case "fchown":
+			return entry.kind === "file" || entry.kind === "directory" ? changeOwner(entry, call.owner, call.group) : refused(Errno.INVAL);
 		case "set_times":
 			return entry.kind === "file" || entry.kind === "directory" ? setTimes(entry, call.access, call.modify, call.flags) : refused(Errno.INVAL);
 		case "allocate":

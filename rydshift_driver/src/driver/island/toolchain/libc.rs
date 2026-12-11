@@ -17,9 +17,11 @@ pub(super) const WASI_LIBC: Pinned = Pinned {
 };
 
 /// What the fork lacks for threads, the start of a thread and the argument `thread-spawn` hands
-/// it as wide as a pointer, and for sockets: the calls and constants of WASI's second version,
-/// which `SOCKETS` implements over the first's, and Linux's sizes of a Unix socket's address and
-/// of the storage that holds any address.
+/// it as wide as a pointer; for sockets, the calls and constants of WASI's second version, which
+/// `SOCKETS` implements over the first's, and Linux's sizes of a Unix socket's address and of the
+/// storage that holds any address; and for files, as Linux has them, the working directory, the
+/// mode a file and a directory are created with, a file's whole status, and its mode and owner
+/// set, each of which the host is asked for through the module `rydshift`.
 pub(super) const PATCH: &str = include_str!("wasi-libc.patch");
 
 /// The sockets of an island, which its host makes, written into the fork where the patch lists it.

@@ -66,6 +66,9 @@ export interface HostFileSystem {
 	fchmodSync(fd: number, mode: number): void;
 	chmodSync(path: HostPath, mode: number): void;
 	lchmodSync?(path: HostPath, mode: number): void;
+	fchownSync(fd: number, owner: number, group: number): void;
+	chownSync(path: HostPath, owner: number, group: number): void;
+	lchownSync(path: HostPath, owner: number, group: number): void;
 	futimesSync(fd: number, atime: number, mtime: number): void;
 	utimesSync(path: HostPath, atime: number, mtime: number): void;
 	lutimesSync(path: HostPath, atime: number, mtime: number): void;

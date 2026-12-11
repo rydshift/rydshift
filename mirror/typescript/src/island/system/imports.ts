@@ -8,6 +8,7 @@ import { buffer, bytes, place } from "../memory.ts";
 import type { Answered, SystemClient } from "./client.ts";
 import { V6_LENGTH } from "./addresses.ts";
 import { type Call, Errno, FdFlags } from "./protocol.ts";
+import type { ThreadFiles } from "./thread-files.ts";
 
 /** The most bytes one read asks the worker for, which the island reads on past. */
 const LARGEST_READ = 16 * 1024 * 1024;
@@ -27,6 +28,11 @@ const RECV_WAITALL = 2;
 const MSG_PEEK = 0x2;
 const MSG_WAITALL = 0x100;
 const SOCK_NONBLOCK = 0x4000;
+/** What a file or directory is created with where the C library gave no mode, as `open` and `mkdir` default. */
+const FILE_MODE = 0o666;
+const DIRECTORY_MODE = 0o777;
+/** Where the numbers of a `filestat` answer past WASI's own and the mode start. */
+const REST_FROM = 9;
 
 /** What the imports of a thread reach: the island's memory, the worker, and where a failure of the host goes. */
 export interface Reach {
@@ -115,7 +121,7 @@ function numberOf(answered: Answered, index: number): bigint {
 }
 
 /** The WASI calls on descriptors past the standard streams, and on paths, by their names. */
-export function systemImports(reach: Reach) {
+export function systemImports(reach: Reach, files: ThreadFiles) {
 	const memory = (): WebAssembly.Memory => reach.memory();
 	/** The error of `call`, which gives no more. */
 	const plain = (call: Call): number => guarded(reach, () => ask(reach, call).errno);
@@ -138,10 +144,11 @@ export function systemImports(reach: Reach) {
 		one({ op: "write", fd, data: gathered(memory(), vectors(memory(), iovs, count)), at }, writtenAt);
 	const filestat = (call: Call, at: bigint): number => guarded(reach, () => {
 		const answered = ask(reach, call);
+		files.read(answered.errno === Errno.SUCCESS ? answered.numbers.slice(REST_FROM) : undefined);
 		if (answered.errno !== Errno.SUCCESS) return answered.errno;
 		const where = place(at);
 		const view = new DataView(buffer(memory(), where + FILESTAT_SIZE));
-		// Device, inode, the kind at 16 and the permissions at 20, then links, size and the three times.
+		// Device, inode, the kind at 16 and the whole mode at 20, then links, size and the three times.
 		view.setBigUint64(where, numberOf(answered, 0), true);
 		view.setBigUint64(where + 8, numberOf(answered, 1), true);
 		view.setBigUint64(where + 16, 0n, true);
@@ -202,7 +209,8 @@ export function systemImports(reach: Reach) {
 		fd_renumber: (from: number, to: number) => plain({ op: "renumber", from, to }),
 		fd_seek: (fd: number, offset: bigint, whence: number, at: bigint) => one({ op: "seek", fd, offset, whence }, at),
 		fd_tell: (fd: number, at: bigint) => one({ op: "tell", fd }, at),
-		path_create_directory: (fd: number, path: bigint, length: bigint) => plain({ op: "mkdir", at: fd, path: pathAt(memory(), path, length) }),
+		path_create_directory: (fd: number, path: bigint, length: bigint) =>
+			plain({ op: "mkdir", at: fd, path: pathAt(memory(), path, length), mode: files.created(DIRECTORY_MODE) }),
 		path_filestat_get: (fd: number, lookup: number, path: bigint, length: bigint, at: bigint) =>
 			filestat({ op: "path_filestat", at: fd, path: pathAt(memory(), path, length), lookup }, at),
 		path_filestat_set_times: (fd: number, lookup: number, path: bigint, length: bigint, access: bigint, modify: bigint, flags: number) =>
@@ -210,7 +218,7 @@ export function systemImports(reach: Reach) {
 		path_link: (fd: number, lookup: number, path: bigint, length: bigint, to: number, toPath: bigint, toLength: bigint) =>
 			plain({ op: "link", at: fd, path: pathAt(memory(), path, length), lookup, to, toPath: pathAt(memory(), toPath, toLength) }),
 		path_open: (fd: number, lookup: number, path: bigint, length: bigint, oflags: number, rights: bigint, _inheriting: bigint, fdflags: number, at: bigint) =>
-			one({ op: "open", at: fd, path: pathAt(memory(), path, length), lookup, oflags, rights, fdflags }, at),
+			one({ op: "open", at: fd, path: pathAt(memory(), path, length), lookup, oflags, rights, fdflags, mode: files.created(FILE_MODE) }, at),
 		path_readlink: (fd: number, path: bigint, length: bigint, at: bigint, capacity: bigint, usedAt: bigint) => guarded(reach, () => {
 			const room = place(capacity);
 			const answered = ask(reach, { op: "readlink", at: fd, path: pathAt(memory(), path, length), capacity: room }, room);

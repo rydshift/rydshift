@@ -20,6 +20,8 @@ interface HostProcess {
 	env: Record<string, string | undefined>;
 	cwd(): string;
 	chdir(directory: string): void;
+	getuid?(): number;
+	getgid?(): number;
 	getBuiltinModule?(name: "node:os"): HostOs;
 	getBuiltinModule?(name: "node:fs"): HostFs;
 }

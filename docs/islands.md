@@ -412,8 +412,10 @@ is patched to keep the first version's calls for its arguments, its randomness a
 addresses only. Its C library, a fork of wasi-libc (`toolchain/wasi-libc.patch`), keeps the first
 version's calls and gives the second's socket interface and constants, made over the host's module
 `rydshift_sockets` (`toolchain/sockets.c`); the working directory is the process's, which `getcwd`
-and `chdir` ask the host for, every path is under the root, a file's permissions are read and set
-as the host's are, `F_DUPFD` and `dup` ask the host for a duplicate (it declares no `dup2` or
+and `chdir` ask the host for, every path is under the root, a file and a directory are created
+with the mode `open` and `mkdir` are given, under the host's umask, a file's status is the host's
+whole status of it, its owner, group, device and blocks included, its mode and owner are set as
+the host's are, `F_DUPFD` and `dup` ask the host for a duplicate (it declares no `dup2` or
 `dup3`: the standard streams are the program's own, which an island cannot put another descriptor
 in place of), and `nice` moves the calling thread's priority as the host's system does. A build
 script's C is compiled against that library with `toolchain/forced.h` included first: a library of
@@ -424,8 +426,12 @@ and signals through the module `rydshift_process` (`toolchain/process.rs`), with
 `pipe2`; a wait status is read as the host's system lays one out. What a child is made with in a
 process of its own before its program runs, supplementary groups, a process group, another root or
 code of `pre_exec`, no host gives, and `exec`, which would replace the island's process, no host
-does: each fails as unsupported. `home_dir` takes `HOME`, then the account's home as the host finds
-it. mio, tokio, dirs-sys, rustix and ring assume less of a WASI system than the island's host
+does: each fails as unsupported. It compiles `std::os::unix::fs` too, with the status of a file
+read from the C library's (`toolchain/unix_fs.rs`), so a copy keeps its source's permissions and
+`chown`, `fchown` and `lchown` set the host's owners; no host makes a FIFO or changes its root, and
+`mkfifo` and `chroot` fail as unsupported. `home_dir` takes `HOME`, then the account's home as the
+host finds it, `current_exe` is the program's file, and `split_paths` and `join_paths` work at
+unix's `:`. mio, tokio, dirs-sys, rustix and ring assume less of a WASI system than the island's host
 gives, so the island compiles their WASI code as Unix's (`island/patched.rs`): mio and tokio wake a
 thread waiting in `poll` through a pipe, tokio's runtime of many threads is not refused and its TCP
 stream has the descriptor `socket2` reads its options through, dirs-sys reads the account's

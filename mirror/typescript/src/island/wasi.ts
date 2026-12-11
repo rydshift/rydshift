@@ -11,6 +11,7 @@ import { ask, guarded, type Reach, systemImports } from "./system/imports.ts";
 import { pollOneoff } from "./system/poll-oneoff.ts";
 import { priorityImports, processImports } from "./system/process-imports.ts";
 import { directoryImports, socketImports } from "./system/socket-imports.ts";
+import { ThreadFiles } from "./system/thread-files.ts";
 import { OPEN_STREAMS } from "./threads.ts";
 import { argumentStrings, environmentStrings, stringSizes, writeStrings } from "./wasi-strings.ts";
 
@@ -172,7 +173,8 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 			return undefined;
 		},
 	};
-	const descriptors = systemImports(reach);
+	const files = new ThreadFiles();
+	const descriptors = systemImports(reach, files);
 	/** Whether `descriptor` is one of the standard streams, open, which this host holds. Once one
 	 * is closed, its number is the worker's, which another descriptor may take. */
 	const isStream = (descriptor: number): boolean => descriptor >= STDIN && descriptor <= STDERR && isOpen(descriptor);
@@ -234,6 +236,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 			/** What a standard stream is as a file: of no kind WASI names, its size and times none. */
 			fd_filestat_get(descriptor: number, statAt: bigint): number {
 				if (!isStream(descriptor)) return descriptors.fd_filestat_get(descriptor, statAt);
+				files.read(undefined);
 				const stat = place(statAt);
 				new Uint8Array(buffer(memory(), stat + FILESTAT_SIZE), stat, FILESTAT_SIZE).fill(0);
 				view(stat + FILESTAT_SIZE).setUint8(stat + FILESTAT_FILETYPE, UNKNOWN_FILE);
@@ -366,7 +369,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 				return undefined;
 			}),
 			...proxyImports(proxies, memory, threaded?.spawned === true),
-			...directoryImports(reach),
+			...directoryImports(reach, files),
 			...priorityImports(reach),
 			/** `F_DUPFD`: `fd` again at the lowest free descriptor from `lowest`. */
 			duplicate: (fd: number, lowest: number, at: bigint): number => guarded(reach, () => {

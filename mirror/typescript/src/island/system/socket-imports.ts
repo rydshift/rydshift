@@ -1,6 +1,8 @@
 // The module `rydshift_sockets`, which the island's C library makes its sockets, resolves names
 // and makes pipes through (`sockets.c` of the driver), and the calls of the module `rydshift` that
-// read and change the process's working directory and find the account's home.
+// read and change the process's working directory, find the account's home, set a file's mode and
+// owner, and carry what WASI's calls have no room for: the mode a file is created with and the
+// rest of a file's status.
 
 import { errnoOf } from "./answer.ts";
 import { hostHome, hostProcess } from "../../env/host.ts";
@@ -10,6 +12,7 @@ import type { Answered } from "./client.ts";
 import { EAI_SYSTEM, resolveMessage } from "./eai.ts";
 import { ask, guarded, pathAt, type Reach, writeBytes, writeU64 } from "./imports.ts";
 import { type Call, Errno } from "./protocol.ts";
+import type { ThreadFiles } from "./thread-files.ts";
 
 const U32_BYTES = 4;
 const LARGEST_READ = 16 * 1024 * 1024;
@@ -133,8 +136,8 @@ export function socketImports(reach: Reach) {
 	};
 }
 
-/** The calls of the module `rydshift` on the process's working directory, a file's mode, and the account's home. */
-export function directoryImports(reach: Reach) {
+/** The calls of the module `rydshift` on the process's working directory and its program, a file's mode and owner, and the account's home. */
+export function directoryImports(reach: Reach, files: ThreadFiles) {
 	const memory = (): WebAssembly.Memory => reach.memory();
 	return {
 		/** Writes as much of the working directory as `capacity` holds, and its whole length. */
@@ -165,6 +168,37 @@ export function directoryImports(reach: Reach) {
 		/** The mode of the file at `path` under the directory `fd`, or of `fd` where there is no path. */
 		change_mode: (fd: number, path: bigint, length: bigint, mode: number, follow: number) =>
 			guarded(reach, () => ask(reach, path === 0n ? { op: "fchmod", fd, mode } : { op: "chmod", at: fd, path: pathAt(memory(), path, length), mode, follow: follow !== 0 }).errno),
+		/** The owner and group of the file at `path` under the directory `fd`, or of `fd` where there is no path. */
+		change_owner: (fd: number, path: bigint, length: bigint, owner: number, group: number, follow: number) =>
+			guarded(reach, () => ask(reach, path === 0n
+				? { op: "fchown", fd, owner: owner >>> 0, group: group >>> 0 }
+				: { op: "chown", at: fd, path: pathAt(memory(), path, length), owner: owner >>> 0, group: group >>> 0, follow: follow !== 0 }).errno),
+		/** The mode the thread's next `path_open` or `path_create_directory` creates with. */
+		creation_mode: (mode: number): undefined => files.creating(mode >>> 0),
+		/** Writes the owner, group, device, block size and blocks of the last file the thread read the status of. */
+		stat_rest: (at: bigint): undefined => {
+			const where = place(at);
+			const view = new DataView(buffer(memory(), where + files.rest.length * 8));
+			files.rest.forEach((value, index) => view.setBigUint64(where + index * 8, BigInt.asUintN(64, value), true));
+			return undefined;
+		},
+		/** Writes as much of the program's own file, its links followed, as `capacity` holds, and its whole length. */
+		current_program: (at: bigint, capacity: bigint, lengthAt: bigint) => guarded(reach, () => {
+			const host = hostProcess();
+			const program = host?.argv[1];
+			const fs = host?.getBuiltinModule?.("node:fs");
+			if (program === undefined || fs === undefined) return Errno.NOTSUP;
+			let text: string;
+			try {
+				text = fs.realpathSync(program);
+			} catch (error) {
+				return errnoOf(error);
+			}
+			const bytes = encoder.encode(text);
+			writeBytes(memory(), at, bytes.subarray(0, place(capacity)));
+			writeU64(memory(), lengthAt, BigInt(bytes.length));
+			return Errno.SUCCESS;
+		}),
 		/** The account's home, as much of it as `capacity` holds, and its length; -1 where it has none. */
 		home_directory: (at: bigint, capacity: bigint): bigint => {
 			try {

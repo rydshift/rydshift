@@ -142,6 +142,8 @@ export type Call =
 	| { op: "set_size"; fd: number; size: bigint }
 	| { op: "fchmod"; fd: number; mode: number }
 	| { op: "chmod"; at: number; path: Uint8Array; mode: number; follow: boolean }
+	| { op: "fchown"; fd: number; owner: number; group: number }
+	| { op: "chown"; at: number; path: Uint8Array; owner: number; group: number; follow: boolean }
 	| { op: "set_times"; fd: number; access: bigint; modify: bigint; flags: number }
 	| { op: "allocate"; fd: number; offset: bigint; length: bigint }
 	| { op: "sync"; fd: number; data: boolean }
@@ -151,10 +153,10 @@ export type Call =
 	| { op: "tell"; fd: number }
 	| { op: "readdir"; fd: number; capacity: number; cookie: bigint }
 	| { op: "prestat"; fd: number }
-	| { op: "open"; at: number; path: Uint8Array; lookup: number; oflags: number; rights: bigint; fdflags: number }
+	| { op: "open"; at: number; path: Uint8Array; lookup: number; oflags: number; rights: bigint; fdflags: number; mode: number }
 	| { op: "path_filestat"; at: number; path: Uint8Array; lookup: number }
 	| { op: "path_set_times"; at: number; path: Uint8Array; lookup: number; access: bigint; modify: bigint; flags: number }
-	| { op: "mkdir"; at: number; path: Uint8Array }
+	| { op: "mkdir"; at: number; path: Uint8Array; mode: number }
 	| { op: "rmdir"; at: number; path: Uint8Array }
 	| { op: "unlink"; at: number; path: Uint8Array }
 	| { op: "rename"; at: number; path: Uint8Array; to: number; toPath: Uint8Array }
@@ -207,7 +209,7 @@ function callOf(call: unknown): Call {
 }
 
 const OPS = new Set([
-	"close", "renumber", "fdstat", "set_flags", "filestat", "set_size", "fchmod", "chmod", "set_times", "allocate", "sync", "read",
+	"close", "renumber", "fdstat", "set_flags", "filestat", "set_size", "fchmod", "chmod", "fchown", "chown", "set_times", "allocate", "sync", "read",
 	"write", "seek", "tell", "readdir", "prestat", "open", "path_filestat", "path_set_times", "mkdir", "rmdir",
 	"unlink", "rename", "link", "symlink", "readlink", "poll", "socket", "connect", "bind", "listen", "accept",
 	"local_address", "peer_address", "send", "receive", "shutdown", "get_option", "set_option", "resolve", "pipe",

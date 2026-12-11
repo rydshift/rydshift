@@ -3,6 +3,7 @@
 // reads and writes at an offset it is handed and has no `lseek`.
 
 import { DIR_OPTIONS, entryName, type HostFileSystem, type HostStats, hostFs, hostPath } from "../../fs/host.ts";
+import { hostProcess } from "../../env/host.ts";
 import { type Answer, errnoOf, gives, hosted, refused, SUCCESS } from "./answer.ts";
 import { fileCallbacks } from "./node.ts";
 import { Errno, FdFlags, Filetype, FstFlags, OFlags, READ_RIGHT, SYMLINK_FOLLOW, WRITE_RIGHT } from "./protocol.ts";
@@ -42,15 +43,19 @@ export function filetypeOf(mode: bigint): number {
 	}
 }
 
-/** The bits of a mode that are a file's permissions. */
-const PERMISSIONS = 0o7777n;
+/** The bits of a mode that are a file's type and permissions. */
+const MODE = 0o177777n;
 
 /**
  * A `filestat`: device, inode, kind, links, size and the three times, as numbers, then the
- * permissions, which the island's C library reads where WASI's layout leaves room.
+ * whole mode, which the island's C library reads where WASI's layout leaves room, and the owner,
+ * group, device a special file is, block size and blocks, which it asks its thread for after.
  */
 export function filestat(stats: HostStats): Answer {
-	return gives([stats.dev, stats.ino, BigInt(filetypeOf(stats.mode)), stats.nlink, stats.size, stats.atimeNs, stats.mtimeNs, stats.ctimeNs, stats.mode & PERMISSIONS]);
+	return gives([
+		stats.dev, stats.ino, BigInt(filetypeOf(stats.mode)), stats.nlink, stats.size, stats.atimeNs, stats.mtimeNs, stats.ctimeNs,
+		stats.mode & MODE, stats.uid, stats.gid, stats.rdev, stats.blksize, stats.blocks,
+	]);
 }
 
 /** The path `path` names under the directory at `at`, as bytes. */
@@ -92,9 +97,10 @@ function openFlags(fs: HostFileSystem, oflags: number, rights: bigint, fdflags: 
 	return flags;
 }
 
-export function open(table: Table, at: number, path: Uint8Array, lookup: number, oflags: number, rights: bigint, fdflags: number): Answer {
+/** `path_open`, creating with `mode` under the host's umask where it creates. */
+export function open(table: Table, at: number, path: Uint8Array, lookup: number, oflags: number, rights: bigint, fdflags: number, mode: number): Answer {
 	return onPath(table, at, path, (fs, full, bytes) => {
-		const fd = fs.openSync(full, openFlags(fs, oflags, rights, fdflags, lookup), 0o666);
+		const fd = fs.openSync(full, openFlags(fs, oflags, rights, fdflags, lookup), mode);
 		const filetype = filetypeOf(fs.fstatSync(fd, { bigint: true }).mode);
 		const flags = fdflags & (FdFlags.APPEND | FdFlags.NONBLOCK | FdFlags.DSYNC | FdFlags.SYNC | FdFlags.RSYNC);
 		const entry = filetype === Filetype.DIRECTORY
@@ -131,9 +137,11 @@ export function fileFilestat(entry: Entry): Answer {
 		const fd = entry.fd;
 		return hosted(() => filestat(fileSystem().fstatSync(fd, { bigint: true })));
 	}
-	// A socket or a pipe has no file the host can be asked of: only its kind, and the permissions
-	// the system gives one.
-	return gives([0n, 0n, BigInt(kindOf(entry)), 1n, 0n, 0n, 0n, 0n, entry.kind === "pipe" ? 0o600n : entry.kind === "stdio" ? 0n : 0o777n]);
+	// A socket or a pipe has no file the host can be asked of: its kind and the mode the system
+	// gives one, owned by the process, with Linux's block size.
+	const host = hostProcess();
+	const mode = entry.kind === "pipe" ? 0o010600n : entry.kind === "stdio" ? 0n : 0o140777n;
+	return gives([0n, 0n, BigInt(kindOf(entry)), 1n, 0n, 0n, 0n, 0n, mode, BigInt(host?.getuid?.() ?? 0), BigInt(host?.getgid?.() ?? 0), 0n, 4096n, 0n]);
 }
 
 /** A size or an offset the host takes as a number, which holds every one a file can have. */
@@ -338,9 +346,10 @@ export function pathFilestat(table: Table, at: number, path: Uint8Array, lookup:
 	return onPath(table, at, path, (fs, full) => filestat((lookup & SYMLINK_FOLLOW) !== 0 ? fs.statSync(full, { bigint: true }) : fs.lstatSync(full, { bigint: true })));
 }
 
-export function makeDirectory(table: Table, at: number, path: Uint8Array): Answer {
+/** `path_create_directory`, with `mode` under the host's umask. */
+export function makeDirectory(table: Table, at: number, path: Uint8Array, mode: number): Answer {
 	return onPath(table, at, path, (fs, full) => {
-		fs.mkdirSync(full, { mode: 0o777 });
+		fs.mkdirSync(full, { mode });
 		return SUCCESS;
 	});
 }
@@ -404,6 +413,28 @@ export function readlink(table: Table, at: number, path: Uint8Array, capacity: n
 export function changeMode(entry: FileEntry | DirectoryEntry, mode: number): Answer {
 	return hosted(() => {
 		fileSystem().fchmodSync(entry.fd, mode);
+		return SUCCESS;
+	});
+}
+
+/** An id of the C library's, where `-1`, all bits set, leaves the owner or group as it is. */
+function idOf(id: number): number {
+	return id === 0xffffffff ? -1 : id;
+}
+
+/** `fchown`: the owner and group of the file `entry` holds. */
+export function changeOwner(entry: FileEntry | DirectoryEntry, owner: number, group: number): Answer {
+	return hosted(() => {
+		fileSystem().fchownSync(entry.fd, idOf(owner), idOf(group));
+		return SUCCESS;
+	});
+}
+
+/** `fchownat`: the owner and group of the file at `path`, or of a link there where `follow` is false. */
+export function changePathOwner(table: Table, at: number, path: Uint8Array, owner: number, group: number, follow: boolean): Answer {
+	return onPath(table, at, path, (fs, full) => {
+		if (follow) fs.chownSync(full, idOf(owner), idOf(group));
+		else fs.lchownSync(full, idOf(owner), idOf(group));
 		return SUCCESS;
 	});
 }

@@ -273,9 +273,10 @@ const ERROR_MODULE: &str = "rydshift";
 /// through the first six, asks whether the program holds a payload of a type of its crate as its
 /// value through the seventh, its standard library numbers, kinds and words an error of the
 /// operating system as the host does through the next three (`host-errors.ts`), and its C
-/// library reads and changes the process's working directory, changes a file's mode, finds the
-/// account's home directory, duplicates a descriptor and moves the calling thread's scheduling
-/// priority through the last six.
+/// library and standard library read and change the process's working directory, change a file's
+/// mode and owner, give the mode a file is created with, read the rest of a file's status, find
+/// the account's home directory and the program's file, duplicate a descriptor and move the
+/// calling thread's scheduling priority through the last ten.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ErrorFunction {
     ErrorFormat,
@@ -291,13 +292,17 @@ pub enum ErrorFunction {
     CurrentDirectory,
     ChangeDirectory,
     ChangeMode,
+    ChangeOwner,
+    CreationMode,
+    StatRest,
     HomeDirectory,
+    CurrentProgram,
     Duplicate,
     Nice,
 }
 
 impl ErrorFunction {
-    pub const ALL: [Self; 16] = [
+    pub const ALL: [Self; 20] = [
         Self::ErrorFormat,
         Self::ErrorText,
         Self::ErrorSource,
@@ -311,7 +316,11 @@ impl ErrorFunction {
         Self::CurrentDirectory,
         Self::ChangeDirectory,
         Self::ChangeMode,
+        Self::ChangeOwner,
+        Self::CreationMode,
+        Self::StatRest,
         Self::HomeDirectory,
+        Self::CurrentProgram,
         Self::Duplicate,
         Self::Nice,
     ];
@@ -331,7 +340,11 @@ impl ErrorFunction {
             Self::CurrentDirectory => "current_directory",
             Self::ChangeDirectory => "change_directory",
             Self::ChangeMode => "change_mode",
+            Self::ChangeOwner => "change_owner",
+            Self::CreationMode => "creation_mode",
+            Self::StatRest => "stat_rest",
             Self::HomeDirectory => "home_directory",
+            Self::CurrentProgram => "current_program",
             Self::Duplicate => "duplicate",
             Self::Nice => "nice",
         }
