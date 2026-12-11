@@ -9,7 +9,7 @@ use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::runtime::owning::owning_of;
 use crate::runtime::thrown::panics;
-use crate::swift::{Expression as SwiftExpression, Statement};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
 
 impl<'ir> Lowering<'ir, '_> {
@@ -48,7 +48,41 @@ impl<'ir> Lowering<'ir, '_> {
         ) {
             return Some(crate::runtime::owning::owning_of_pointer(value));
         }
-        Some(owning_of(value))
+        self.owning_of_value(value, ty, span)
+    }
+
+    /// `function`, a function value of `ty` that owns nothing, as the `Owning` of it. One that
+    /// takes a tuple is called by a closure written where it is handed: Swift's compiler crashes
+    /// writing the thunk that hands a function value that takes one a pack's elements.
+    fn owning_of_value(
+        &mut self,
+        function: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let Some((params, output)) = self.module.called_signature(ty) else {
+            return Some(owning_of(function));
+        };
+        let mut taken = Vec::new();
+        for param in &params {
+            taken.push((self.fresh("argument"), self.ty(param, span)?));
+        }
+        if !taken
+            .iter()
+            .any(|(_, param)| matches!(param, SwiftType::Tuple(parts) if !parts.is_empty()))
+        {
+            return Some(owning_of(function));
+        }
+        let handed = taken
+            .iter()
+            .map(|(name, _)| SwiftExpression::Name(name.clone()))
+            .collect();
+        Some(owning_of(SwiftExpression::Closure {
+            params: taken,
+            throws: Some(panics()),
+            output: self.ty(&output, span)?,
+            body: vec![Statement::Return(Some(function.call(handed).tried()))],
+        }))
     }
 
     /// `value`, a shared borrow of `held`, which is the value it borrows, as the `Owning` a borrow
@@ -110,7 +144,7 @@ impl<'ir> Lowering<'ir, '_> {
             self.spill(place, out)
         };
         if !self.module.is_owning(held) {
-            return Some(owning_of(target));
+            return self.owning_of_value(target, held, span);
         }
         let mut taken = Vec::new();
         for param in &params {

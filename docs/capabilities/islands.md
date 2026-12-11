@@ -11,13 +11,13 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_built` | held | held | not held | not held |
 | `fixtures_islands::island_bytes` | held | held | not held | not held |
 | `fixtures_islands::island_capacities` | held | held | not held | not held |
-| `fixtures_islands::island_closures` | held | not held | not held | not held |
+| `fixtures_islands::island_closures` | held | held | not held | not held |
 | `fixtures_islands::island_dependency` | held | held | not held | not held |
 | `fixtures_islands::island_dependency_handles` | held | held | not held | not held |
 | `fixtures_islands::island_destructors` | held | held | not held | not held |
 | `fixtures_islands::island_editions` | held | held | not held | not held |
 | `fixtures_islands::island_enums` | held | held | not held | not held |
-| `fixtures_islands::island_environment` | held | not held | not held | not held |
+| `fixtures_islands::island_environment` | held | held | not held | not held |
 | `fixtures_islands::island_errors` | held | held | not held | not held |
 | `fixtures_islands::island_failures` | held | held | not held | not held |
 | `fixtures_islands::island_files` | held | held | not held | not held |
@@ -48,7 +48,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_random` | held | held | not held | not held |
 | `fixtures_islands::island_rows` | held | held | not held | not held |
 | `fixtures_islands::island_scalars` | held | held | not held | not held |
-| `fixtures_islands::island_sealed_records` | held | not held | not held | not held |
+| `fixtures_islands::island_sealed_records` | held | held | not held | not held |
 | `fixtures_islands::island_shared` | held | held | not held | not held |
 | `fixtures_islands::island_slices` | held | held | not held | not held |
 | `fixtures_islands::island_sockets` | held | held | not held | not held |
@@ -59,7 +59,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_tokio` | held | held | not held | not held |
 | `fixtures_islands::island_tuples_arrays` | held | held | not held | not held |
 | `fixtures_islands::island_unsized_handles` | held | held | not held | not held |
-| `fixtures_islands::island_value_callables` | held | not held | not held | not held |
+| `fixtures_islands::island_value_callables` | held | held | not held | not held |
 | `fixtures_islands::island_value_generics` | held | held | not held | not held |
 | `fixtures_islands::island_wide_integers` | held | held | not held | not held |
 | `fixtures_islands::island_writers` | held | held | not held | not held |
@@ -70,10 +70,10 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::bin::tickets` | held | held | not held | not held |
 | `testground_islands::crossed_borrowing_records` | held | held | not held | not held |
 | `testground_islands::crossed_built` | held | held | not held | not held |
-| `testground_islands::crossed_closures` | held | not held | not held | not held |
+| `testground_islands::crossed_closures` | held | held | not held | not held |
 | `testground_islands::crossed_destructors` | held | held | not held | not held |
 | `testground_islands::crossed_editions` | held | held | not held | not held |
-| `testground_islands::crossed_environment` | held | not held | not held | not held |
+| `testground_islands::crossed_environment` | held | held | not held | not held |
 | `testground_islands::crossed_errors` | held | held | not held | not held |
 | `testground_islands::crossed_failures` | held | held | not held | not held |
 | `testground_islands::crossed_generics` | held | held | not held | not held |
@@ -86,7 +86,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::crossed_random` | held | held | not held | not held |
 | `testground_islands::crossed_rows` | held | held | not held | not held |
 | `testground_islands::crossed_scalars` | held | held | not held | not held |
-| `testground_islands::crossed_sealed` | held | not held | not held | not held |
+| `testground_islands::crossed_sealed` | held | held | not held | not held |
 | `testground_islands::crossed_sequences` | held | held | not held | not held |
 | `testground_islands::crossed_shapes` | held | held | not held | not held |
 | `testground_islands::crossed_shared` | held | held | not held | not held |
@@ -94,7 +94,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::crossed_threads` | held | held | not held | not held |
 | `testground_islands::crossed_tokio` | held | held | not held | not held |
 | `testground_islands::crossed_types` | held | held | not held | not held |
-| `testground_islands::crossed_value_callables` | held | not held | not held | not held |
+| `testground_islands::crossed_value_callables` | held | held | not held | not held |
 | `testground_islands::crossed_value_generics` | held | held | not held | not held |
 | `testground_islands::crossed_writers` | held | held | not held | not held |
 | `testground_islands::decisions` | held | held | not held | not held |

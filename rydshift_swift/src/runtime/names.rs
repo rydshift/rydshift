@@ -343,6 +343,7 @@ impl Runtime {
             Runtime::ErasedForms => "ErasedForms",
             Runtime::FormedItemsView => "FormedItemsView",
             Runtime::RecastGlue => "RecastGlue",
+            Runtime::RecastIntoIteratorItems => "RecastIntoIteratorItems",
             Runtime::Panic => "Panic",
             Runtime::Panics => "Panics",
             Runtime::ParseBoolError => "ParseBoolError",

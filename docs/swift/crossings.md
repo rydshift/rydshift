@@ -259,6 +259,12 @@ bound by two of them asks that they agree. An associated type of such a bound th
 `<C::Span<V> as Described>::Part`, is `Any` too, and its glue and witnesses are read through the
 enum the body's proof of the bound gives (`Body::erased`, `witnesses/associated/projections.rs`).
 
+Where `Extend`, `FromIterator`, `Sum` or `Product` names its item by a type parameter the code's
+bounds pin to the item of what it is handed, as `FromA: Extend<A>` handed an iterable of `u8` in an
+`unzip` whose `Self: Iterator<Item = (A, B)>` gives `(u8, u8)`, the iterable's witness is handed
+with its items read as the parameter (`RecastIntoIteratorItems`, `witnesses/calls/iterated.rs`):
+Swift's generics cannot state that a parameter is one type.
+
 An impl's member that meets a requirement reads such a value back as the impl's type, inside an
 option, an array, a tuple, a vector, a deque, a box, a result or a `&mut` too, and a place the
 requirement takes `inout` as a variable of the impl's type written back however the call ends

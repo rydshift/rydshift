@@ -16,6 +16,7 @@ use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 
+mod iterated;
 mod methods;
 
 use crate::types::changed_in_place;
@@ -232,7 +233,7 @@ impl<'ir> Lowering<'ir, '_> {
             };
             values.push(value);
             values.push(SwiftExpression::Metatype(
-                self.module.witness_type(taken, span)?,
+                self.module.iterated_witness(proof, taken, span)?,
             ));
         }
         // `hash_one` is handed the witness of the `Hash` of what it hashes.

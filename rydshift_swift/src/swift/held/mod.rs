@@ -7,13 +7,16 @@
 //!
 //! A closure held in a constant may escape, so one that names a parameter that may not, a
 //! nonescaping function, an `inout` or `self`, is left where it is. So is one that takes a tuple,
-//! or gives a function that does, whose constant the compiler crashes on as it writes the thunk
-//! to a pack's elements, and one whose parameter says where it runs (`Expression::Contextual`).
+//! or a type its function's `where` clause makes one, or gives a function that does, whose
+//! constant the compiler crashes on as it writes the thunk to a pack's elements, and one whose parameter says where it runs (`Expression::Contextual`).
 
 use std::collections::BTreeSet;
 
 use super::bodies::rewrite_bodies;
 use super::{Declaration, Expression, File, Param, Statement, Type};
+use tuples::{takes_tuple, tupled};
+
+mod tuples;
 
 /// `file` with each closure that throws, assigned to a place, and each handed straight to a
 /// call, held in a constant first.
@@ -31,12 +34,16 @@ fn declaration_held(declaration: &mut Declaration) {
         | Declaration::Override(function)
         | Declaration::Private(function) => {
             if let Some(body) = function.body.take() {
-                function.body = Some(held(body, &pinned(&function.params)));
+                let scope = Scope {
+                    pinned: pinned(&function.params),
+                    tupled: tupled(&function.requirements),
+                };
+                function.body = Some(held(body, &scope));
             }
         }
         Declaration::Initializer { params, body }
         | Declaration::OverridingInitializer { params, body } => {
-            *body = held(std::mem::take(body), &pinned(params));
+            *body = held(std::mem::take(body), &Scope::of(pinned(params)));
         }
         Declaration::MainActor(inner) => declaration_held(inner),
         Declaration::Namespace { members, .. }
@@ -54,19 +61,36 @@ fn declaration_held(declaration: &mut Declaration) {
             }
         }
         Declaration::Computed { get, set, .. } => {
-            *get = held(std::mem::take(get), &BTreeSet::new());
+            *get = held(std::mem::take(get), &Scope::default());
             if let Some(set) = set {
-                *set = held(std::mem::take(set), &BTreeSet::new());
+                *set = held(std::mem::take(set), &Scope::default());
             }
         }
         Declaration::StaticComputed { get, .. } => {
-            *get = held(std::mem::take(get), &BTreeSet::new());
+            *get = held(std::mem::take(get), &Scope::default());
         }
-        Declaration::Deinit(body) => *body = held(std::mem::take(body), &BTreeSet::new()),
+        Declaration::Deinit(body) => *body = held(std::mem::take(body), &Scope::default()),
         Declaration::Stored { .. }
         | Declaration::Static { .. }
         | Declaration::AssociatedType { .. }
         | Declaration::TypeAlias { .. } => {}
+    }
+}
+
+/// What a closure of a function's body is held by: the names it may not capture if it escapes,
+/// and the types its `where` clause makes tuples, which a closure that takes one is left by.
+#[derive(Clone, Default)]
+struct Scope {
+    pinned: BTreeSet<String>,
+    tupled: Vec<Type>,
+}
+
+impl Scope {
+    fn of(pinned: BTreeSet<String>) -> Self {
+        Self {
+            pinned,
+            tupled: Vec::new(),
+        }
     }
 }
 
@@ -82,29 +106,25 @@ fn pinned(params: &[Param]) -> BTreeSet<String> {
         .collect()
 }
 
-fn held(mut body: Vec<Statement>, pinned: &BTreeSet<String>) -> Vec<Statement> {
+fn held(mut body: Vec<Statement>, scope: &Scope) -> Vec<Statement> {
     // A local function's parameters are pinned in what it holds as its own are.
-    let mut pinned = pinned.clone();
+    let mut scope = scope.clone();
     for statement in &body {
         if let Statement::Local(function) = statement {
-            pinned.extend(self::pinned(&function.params));
+            scope.pinned.extend(pinned(&function.params));
         }
     }
-    rewrite_bodies(&mut body, &mut |inner| held(inner, &pinned));
+    rewrite_bodies(&mut body, &mut |inner| held(inner, &scope));
     let mut count = 0_usize;
-    held_in(body, &mut count, &pinned)
+    held_in(body, &mut count, &scope)
 }
 
 /// `statements`, and those of each block of them, each assignment of a closure that throws split
 /// into the constant that holds it and the assignment of that constant.
-fn held_in(
-    statements: Vec<Statement>,
-    count: &mut usize,
-    pinned: &BTreeSet<String>,
-) -> Vec<Statement> {
+fn held_in(statements: Vec<Statement>, count: &mut usize, scope: &Scope) -> Vec<Statement> {
     let mut rewritten = Vec::with_capacity(statements.len());
     for statement in statements {
-        let mut statement = called_closures_held(statement, &mut rewritten, count, pinned);
+        let mut statement = called_closures_held(statement, &mut rewritten, count, scope);
         statement = match statement {
             Statement::Assign {
                 target,
@@ -132,32 +152,32 @@ fn held_in(
             Statement::If {
                 then, otherwise, ..
             } => {
-                *then = held_in(std::mem::take(then), count, pinned);
+                *then = held_in(std::mem::take(then), count, scope);
                 if let Some(otherwise) = otherwise {
-                    *otherwise = held_in(std::mem::take(otherwise), count, pinned);
+                    *otherwise = held_in(std::mem::take(otherwise), count, scope);
                 }
             }
             Statement::Switch { cases, default, .. } => {
                 for (_, case) in cases.iter_mut() {
-                    *case = held_in(std::mem::take(case), count, pinned);
+                    *case = held_in(std::mem::take(case), count, scope);
                 }
-                *default = held_in(std::mem::take(default), count, pinned);
+                *default = held_in(std::mem::take(default), count, scope);
             }
             Statement::IfAvailable {
                 then, otherwise, ..
             } => {
-                *then = held_in(std::mem::take(then), count, pinned);
-                *otherwise = held_in(std::mem::take(otherwise), count, pinned);
+                *then = held_in(std::mem::take(then), count, scope);
+                *otherwise = held_in(std::mem::take(otherwise), count, scope);
             }
             Statement::ForIn { body, .. }
             | Statement::WhileLet { body, .. }
             | Statement::IfCase { then: body, .. }
             | Statement::Loop { body, .. }
-            | Statement::Defer(body) => *body = held_in(std::mem::take(body), count, pinned),
+            | Statement::Defer(body) => *body = held_in(std::mem::take(body), count, scope),
             Statement::Do { body, catch, .. } => {
-                *body = held_in(std::mem::take(body), count, pinned);
+                *body = held_in(std::mem::take(body), count, scope);
                 if let Some(catch) = catch {
-                    catch.body = held_in(std::mem::take(&mut catch.body), count, pinned);
+                    catch.body = held_in(std::mem::take(&mut catch.body), count, scope);
                 }
             }
             Statement::Let { .. }
@@ -183,7 +203,7 @@ fn called_closures_held(
     mut statement: Statement,
     rewritten: &mut Vec<Statement>,
     count: &mut usize,
-    pinned: &BTreeSet<String>,
+    scope: &Scope,
 ) -> Statement {
     match &mut statement {
         Statement::Let {
@@ -201,10 +221,10 @@ fn called_closures_held(
         | Statement::Switch { value, .. }
         | Statement::ForIn {
             sequence: value, ..
-        } => called_in(value, rewritten, count, pinned),
+        } => called_in(value, rewritten, count, scope),
         Statement::Assign { target, value } => {
-            called_in(target, rewritten, count, pinned);
-            called_in(value, rewritten, count, pinned);
+            called_in(target, rewritten, count, scope);
+            called_in(value, rewritten, count, scope);
         }
         Statement::Let { value: None, .. }
         | Statement::Var { value: None, .. }
@@ -227,13 +247,13 @@ fn called_in(
     expression: &mut Expression,
     rewritten: &mut Vec<Statement>,
     count: &mut usize,
-    pinned: &BTreeSet<String>,
+    scope: &Scope,
 ) {
     match expression {
         // A closure's body is code of its own, which `held` rewrites.
         Expression::Closure { .. } | Expression::Asynchronous { .. } => {}
         Expression::Call { callee, arguments } => {
-            called_in(callee, rewritten, count, pinned);
+            called_in(callee, rewritten, count, scope);
             for argument in arguments {
                 // Each is held at its own type: a function named as a value keeps it, and Swift
                 // infers a constant of a closure written without one nonescaping where it is only
@@ -249,8 +269,8 @@ fn called_in(
                         || params
                             .iter()
                             .any(|(_, param_ty)| type_has_typed_throws(param_ty)))
-                    && !names_any(&argument.value, pinned)
-                    && !takes_tuple(params, output)
+                    && !names_any(&argument.value, &scope.pinned)
+                    && !takes_tuple(params, output, &scope.tupled)
                 {
                     Some(Type::Function {
                         params: params.iter().map(|(_, ty)| ty.clone()).collect(),
@@ -273,14 +293,14 @@ fn called_in(
                         value: Some(closure),
                     });
                 } else {
-                    called_in(&mut argument.value, rewritten, count, pinned);
+                    called_in(&mut argument.value, rewritten, count, scope);
                 }
             }
         }
         Expression::Indexed { base, arguments } => {
-            called_in(base, rewritten, count, pinned);
+            called_in(base, rewritten, count, scope);
             for argument in arguments {
-                called_in(&mut argument.value, rewritten, count, pinned);
+                called_in(&mut argument.value, rewritten, count, scope);
             }
         }
         Expression::Try { value: base, .. }
@@ -292,18 +312,18 @@ fn called_in(
         | Expression::Contextual(base)
         | Expression::Cast { value: base, .. }
         | Expression::FunctionValue { value: base, .. }
-        | Expression::Prefix { operand: base, .. } => called_in(base, rewritten, count, pinned),
+        | Expression::Prefix { operand: base, .. } => called_in(base, rewritten, count, scope),
         Expression::Binary { lhs, rhs, .. }
         | Expression::Subscript {
             base: lhs,
             index: rhs,
         } => {
-            called_in(lhs, rewritten, count, pinned);
-            called_in(rhs, rewritten, count, pinned);
+            called_in(lhs, rewritten, count, scope);
+            called_in(rhs, rewritten, count, scope);
         }
         Expression::Tuple(parts) | Expression::Array(parts) => {
             for part in parts {
-                called_in(part, rewritten, count, pinned);
+                called_in(part, rewritten, count, scope);
             }
         }
         Expression::Name(_)
@@ -397,13 +417,6 @@ fn statement_names_any(statement: &Statement, pinned: &BTreeSet<String>) -> bool
         Statement::Local(function) => function.body.as_deref().is_some_and(block),
         Statement::Break(_) | Statement::Continue(_) | Statement::Suspend { .. } => false,
     }
-}
-
-/// Whether a closure of `params` giving `output` takes a tuple, or gives a function that does.
-fn takes_tuple(params: &[(String, Type)], output: &Type) -> bool {
-    params.iter().any(|(_, ty)| matches!(ty, Type::Tuple(_)))
-        || matches!(output, Type::Function { params, .. }
-            if params.iter().any(|param| matches!(param, Type::Tuple(_))))
 }
 
 /// Whether `ty` mentions a typed-throwing function type anywhere inside it.
