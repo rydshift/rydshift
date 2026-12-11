@@ -447,7 +447,11 @@ rustls-native-certs reads where openssl-probe finds them on Linux. A dependency 
 unix alone is given WASI too where the island needs it: rustls-platform-verifier's and
 rustls-native-certs's are, by copies of the two packages under the island's target directory with
 their manifests replaced (`island/copies.rs`), which cargo takes in place of crates.io's and
-resolves into a lockfile of the island's own, leaving the package's untouched. wasmtime has no layer of its own for WASI and asks its embedder for one, which
+resolves into a lockfile of the island's own, leaving the package's untouched. surrealdb's packages
+take the wasm family for the browser: on it a process has no id, events run one after another,
+DNS is not asked and there are no cloud buckets, GraphQL or remote engines. Their copies read every
+`target_family = "wasm"` of their sources and manifests as the wasm family other than WASI, and
+surrealdb's build script likewise, so the island compiles their native code, as the program has it. wasmtime has no layer of its own for WASI and asks its embedder for one, which
 the island writes into it (`island/wasmtime_platform.rs.txt`): its thread-local slots are the
 standard library's, and its virtual memory, which its pooling allocator, shared memories and stacks
 of stack switching need, is the allocator's, zeroed and never protected. It keeps the defaults it
