@@ -24,10 +24,11 @@ const EVENT_TYPE = 10;
 const EVENT_BYTES_AT = 16;
 const EVENT_FLAGS = 24;
 const SIZE_BYTES = 8;
-const LAST_STREAM = 2;
 
-/** What a thread's host gives `poll_oneoff`: the clocks it reads, and its way of sleeping. */
+/** What a thread's host gives `poll_oneoff`: the clocks it reads, its way of sleeping, and which
+ * descriptors are the standard streams it holds. */
 export interface Clocks {
+	isStream(fd: number): boolean;
 	/** What the clock `clock` reads, in nanoseconds, or nothing for one the host has not. */
 	now(clock: number): bigint | undefined;
 	/** Sleeps `nanoseconds`; false where the thread may not wait. */
@@ -68,7 +69,7 @@ export function pollOneoff(reach: Reach, clocks: Clocks, subscriptionsAt: bigint
 			} else if (tag === FD_READ || tag === FD_WRITE) {
 				const fd = memoryView.getUint32(at + FD, true);
 				// A standard stream is the program's, which always takes a read or a write.
-				if (fd <= LAST_STREAM) answered.push({ index, error: Errno.SUCCESS, bytes: 0n, flags: 0 });
+				if (clocks.isStream(fd)) answered.push({ index, error: Errno.SUCCESS, bytes: 0n, flags: 0 });
 				else descriptors.push({ index, fd, write: tag === FD_WRITE });
 			} else {
 				answered.push({ index, error: Errno.INVAL, bytes: 0n, flags: 0 });

@@ -314,6 +314,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 			poll_oneoff(subscriptionsAt: bigint, eventsAt: bigint, countGiven: bigint, eventCountAt: bigint): number {
 				return pollOneoff(reach, {
 					now,
+					isStream,
 					sleep: (nanoseconds) => {
 						if (!canBlock()) {
 							refuseToWait(host);

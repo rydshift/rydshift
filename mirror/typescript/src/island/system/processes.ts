@@ -216,6 +216,14 @@ function given(table: Table, slot: number, fd: number): Given {
 	}
 }
 
+/** The island's own standard stream `slot`, which the child inherits: the program's, or what the
+ * island put in its place once it closed it. */
+function inheritedStream(table: Table, slot: number): Given {
+	if (!table.released.has(slot)) return { stdio: "inherit" };
+	// Node hands a child no closed stream.
+	return table.get(slot) === undefined ? { errno: Errno.NOTSUP } : given(table, slot, slot);
+}
+
 /** A piped stream of a child, which Node makes for each stream it is told to pipe. */
 function streamOf<Stream>(stream: Stream | null): Stream {
 	if (stream === null) throw new Error("Node made no pipe of a child's stream it was told to pipe");
@@ -241,7 +249,7 @@ export async function spawn(table: Table, request: Uint8Array, streams: readonly
 	const pumps: ((child: NodeChild) => undefined)[] = [];
 	for (let slot = 0; slot < 3; slot += 1) {
 		const inherited = streams[slot * 2] === 0;
-		const stream: Given = inherited ? { stdio: "inherit" } : given(table, slot, streams[slot * 2 + 1] ?? -1);
+		const stream: Given = inherited ? inheritedStream(table, slot) : given(table, slot, streams[slot * 2 + 1] ?? -1);
 		if ("errno" in stream) return refused(stream.errno);
 		stdio.push(stream.stdio);
 		if (stream.pump !== undefined) pumps.push(stream.pump);
