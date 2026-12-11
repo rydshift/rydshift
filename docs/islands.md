@@ -413,7 +413,8 @@ addresses only. Its C library, a fork of wasi-libc (`toolchain/wasi-libc.patch`)
 version's calls and gives the second's socket interface and constants, made over the host's
 module `rydshift_sockets` (`toolchain/sockets.c`); the working directory is the process's, which
 `getcwd` and `chdir` ask the host for, every path is under the root, a file's permissions are
-read and set as the host's are, `F_DUPFD` and `dup` ask the host for a duplicate, and `nice`
+read and set as the host's are, `F_DUPFD` and `dup` ask the host for a duplicate (it declares no `dup2` or `dup3`: the standard
+streams are the program's own, which an island cannot put another descriptor in place of), and `nice`
 moves the calling thread's priority as the host's system does. Its standard
 library compiles unix's process code and `std::os::unix::process`, whose children the host starts,
 waits on and signals through the module `rydshift_process` (`toolchain/process.rs`), with pipes
