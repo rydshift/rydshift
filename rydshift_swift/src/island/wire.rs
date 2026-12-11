@@ -191,7 +191,11 @@ impl SwiftCodegen<'_> {
                 for part in arguments.iter().take(held) {
                     parts.push(self.island_codec(part, span)?);
                 }
-                parts.push(Expression::Metatype(self.key_witness(Witnessed::Ord, key, span)?));
+                parts.push(Expression::Metatype(self.key_witness(
+                    Witnessed::Ord,
+                    key,
+                    span,
+                )?));
                 Some(codecs(codec).call(parts))
             }
             // A hashed collection of the default hasher is built again from its entries in the
@@ -214,10 +218,16 @@ impl SwiftCodegen<'_> {
                 for value in values {
                     parts.push(self.island_codec(value, span)?);
                 }
-                parts.push(Expression::Metatype(self.key_witness(Witnessed::Hash, key, span)?));
-                parts.push(Expression::Metatype(
-                    self.key_witness(Witnessed::PartialEq, key, span)?,
-                ));
+                parts.push(Expression::Metatype(self.key_witness(
+                    Witnessed::Hash,
+                    key,
+                    span,
+                )?));
+                parts.push(Expression::Metatype(self.key_witness(
+                    Witnessed::PartialEq,
+                    key,
+                    span,
+                )?));
                 parts.push(self.table_group());
                 Some(codecs(codec).call(parts))
             }
