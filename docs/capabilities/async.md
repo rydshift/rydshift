@@ -16,5 +16,5 @@ Async functions and blocks, futures, wakers and pinning. What each status means 
 | `fixtures::unpin_projected_fields` | held | held | not held | not held |
 | `fixtures::waker_debug` | held | held | not held | not held |
 | `testground::futures` | held | held | not held | not held |
-| `testground::opaque_future_parameters` | held | not held | not held | not held |
+| `testground::opaque_future_parameters` | held | held | not held | not held |
 | `testground::pinned_projections` | held | held | not held | not held |

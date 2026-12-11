@@ -17,7 +17,7 @@ The standard library's iterators and adapters, the program's own, and what each 
 | `fixtures::from_iterator_kinds` | held | held | not held | not held |
 | `fixtures::from_owned_witnesses` | held | held | not held | not held |
 | `fixtures::fused_iterator_bound` | held | held | not held | not held |
-| `fixtures::fused_iterator_impl_bound` | held | not held | not held | not held |
+| `fixtures::fused_iterator_impl_bound` | held | held | not held | not held |
 | `fixtures::into_iter_refs` | held | held | not held | not held |
 | `fixtures::into_iterator_kinds` | held | held | not held | not held |
 | `fixtures::into_iterator_values` | held | held | not held | not held |

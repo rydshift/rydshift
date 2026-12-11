@@ -37,7 +37,7 @@ Vectors, slices, arrays, maps, sets, heaps, lists and ranges, and how each grows
 | `fixtures::slice_partition_point` | held | held | not held | not held |
 | `fixtures::slice_pattern_test` | held | held | not held | not held |
 | `fixtures::slice_ranges` | held | held | not held | not held |
-| `fixtures::slice_shapes` | held | not held | not held | not held |
+| `fixtures::slice_shapes` | held | held | not held | not held |
 | `fixtures::sort_order` | held | held | not held | not held |
 | `fixtures::splice_drain` | held | held | not held | not held |
 | `fixtures::to_owned_associated_bound` | held | held | not held | not held |
@@ -58,7 +58,7 @@ Vectors, slices, arrays, maps, sets, heaps, lists and ranges, and how each grows
 | `testground::ranged_loops` | held | held | not held | not held |
 | `testground::ranges` | held | held | not held | not held |
 | `testground::reservations` | held | held | not held | not held |
-| `testground::sliced_shapes` | held | not held | not held | not held |
+| `testground::sliced_shapes` | held | held | not held | not held |
 | `testground::slices` | held | held | not held | not held |
 | `testground::sorting` | held | held | not held | not held |
 | `testground::table_growth` | held | held | not held | not held |

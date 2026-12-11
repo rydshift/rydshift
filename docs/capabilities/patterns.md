@@ -10,7 +10,7 @@ Patterns in `match`, `let` and parameters, and what they bind. What each status 
 | `fixtures::match_expressions` | held | held | not held | not held |
 | `fixtures::mutable_bindings` | held | held | not held | not held |
 | `fixtures::mutable_option_patterns` | held | held | not held | not held |
-| `fixtures::narrowed_payloads` | held | not held | not held | not held |
+| `fixtures::narrowed_payloads` | held | held | not held | not held |
 | `fixtures::never_patterns` | held | held | not held | not held |
 | `fixtures::option_reference_patterns` | held | held | not held | not held |
 | `fixtures::parameter_destructuring` | held | held | not held | not held |
@@ -21,4 +21,4 @@ Patterns in `match`, `let` and parameters, and what they bind. What each status 
 | `testground::irrefutable_patterns` | held | held | not held | not held |
 | `testground::matching` | held | held | not held | not held |
 | `testground::pattern_places` | held | held | not held | not held |
-| `testground::payload_narrowing` | held | not held | not held | not held |
+| `testground::payload_narrowing` | held | held | not held | not held |

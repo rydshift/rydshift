@@ -14,7 +14,7 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `fixtures::associated_default_bounds` | held | held | not held | not held |
 | `fixtures::associated_default_records` | held | held | not held | not held |
 | `fixtures::associated_defaulted_methods` | held | held | not held | not held |
-| `fixtures::associated_families` | held | not held | not held | not held |
+| `fixtures::associated_families` | held | held | not held | not held |
 | `fixtures::associated_generic_defaults` | held | held | not held | not held |
 | `fixtures::associated_glued_objects` | held | held | not held | not held |
 | `fixtures::associated_held_projections` | held | held | not held | not held |
@@ -36,7 +36,7 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `fixtures::associated_walked_bounds` | held | held | not held | not held |
 | `fixtures::binder_bounds` | held | held | not held | not held |
 | `fixtures::bound_conversions` | held | held | not held | not held |
-| `fixtures::bound_records` | held | not held | not held | not held |
+| `fixtures::bound_records` | held | held | not held | not held |
 | `fixtures::bound_std_impls` | held | held | not held | not held |
 | `fixtures::bound_std_values` | held | held | not held | not held |
 | `fixtures::bound_views` | held | held | not held | not held |
@@ -75,7 +75,7 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `fixtures::projection_no_type` | held | held | not held | not held |
 | `fixtures::renamed_opaque_parameters` | held | held | not held | not held |
 | `fixtures::self_bound_records` | held | held | not held | not held |
-| `fixtures::self_boxed_objects` | held | not held | not held | not held |
+| `fixtures::self_boxed_objects` | held | held | not held | not held |
 | `fixtures::specialized_inherent` | held | held | not held | not held |
 | `fixtures::standard_supertraits` | held | held | not held | not held |
 | `fixtures::std_borrowed_witnesses` | held | held | not held | not held |
@@ -91,7 +91,7 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `fixtures::std_sources` | held | held | not held | not held |
 | `fixtures::std_supertrait_objects` | held | held | not held | not held |
 | `fixtures::supertrait_arguments` | held | held | not held | not held |
-| `fixtures::supertrait_names` | held | not held | not held | not held |
+| `fixtures::supertrait_names` | held | held | not held | not held |
 | `fixtures::supertrait_paths` | held | held | not held | not held |
 | `fixtures::trait_bounds` | held | held | not held | not held |
 | `fixtures::trait_concrete_bounds` | held | held | not held | not held |
@@ -105,31 +105,31 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `fixtures::trait_self_bounds` | held | held | not held | not held |
 | `fixtures::traits_generics` | held | held | not held | not held |
 | `fixtures::try_operator` | held | held | not held | not held |
-| `fixtures::where_clause_inference` | held | not held | not held | not held |
+| `fixtures::where_clause_inference` | held | held | not held | not held |
 | `testground::any_objects` | held | held | not held | not held |
 | `testground::associated_records` | held | held | not held | not held |
 | `testground::bound_impls` | held | held | not held | not held |
 | `testground::bound_overrides` | held | held | not held | not held |
 | `testground::bound_witnesses` | held | held | not held | not held |
-| `testground::bounded_records` | held | not held | not held | not held |
+| `testground::bounded_records` | held | held | not held | not held |
 | `testground::bounded_std_impls` | held | held | not held | not held |
 | `testground::bounded_std_values` | held | held | not held | not held |
 | `testground::const_projections` | held | held | not held | not held |
-| `testground::family_projections` | held | not held | not held | not held |
+| `testground::family_projections` | held | held | not held | not held |
 | `testground::generic_ops` | held | held | not held | not held |
 | `testground::generic_values` | held | held | not held | not held |
 | `testground::held_objects` | held | held | not held | not held |
 | `testground::held_standards` | held | held | not held | not held |
 | `testground::holding_objects` | held | held | not held | not held |
 | `testground::impl_choice` | held | held | not held | not held |
-| `testground::inferred_arguments` | held | not held | not held | not held |
+| `testground::inferred_arguments` | held | held | not held | not held |
 | `testground::interlinked_records` | held | held | not held | not held |
 | `testground::objects` | held | held | not held | not held |
 | `testground::opaque_returns` | held | held | not held | not held |
 | `testground::operator_objects` | held | held | not held | not held |
 | `testground::reached_objects` | held | held | not held | not held |
 | `testground::rebased_requirements` | held | held | not held | not held |
-| `testground::self_boxed` | held | not held | not held | not held |
+| `testground::self_boxed` | held | held | not held | not held |
 | `testground::standard_object_reaches` | held | held | not held | not held |
 | `testground::std_bounds_extra` | held | held | not held | not held |
 | `testground::std_bounds_tour` | held | held | not held | not held |
@@ -138,8 +138,8 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `testground::std_reach` | held | held | not held | not held |
 | `testground::std_sequences` | held | held | not held | not held |
 | `testground::std_witnesses` | held | held | not held | not held |
-| `testground::supertrait_objects` | held | not held | not held | not held |
-| `testground::supertrait_records` | held | not held | not held | not held |
+| `testground::supertrait_objects` | held | held | not held | not held |
+| `testground::supertrait_records` | held | held | not held | not held |
 | `testground::supertrait_views` | held | held | not held | not held |
 | `testground::trait_corners` | held | held | not held | not held |
 | `testground::trait_methods` | held | held | not held | not held |
