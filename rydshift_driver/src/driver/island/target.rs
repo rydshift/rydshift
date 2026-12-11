@@ -5,6 +5,8 @@
 //! implements behind a lock. An atomic is no less atomic for a lock, so the program's `AtomicU128`
 //! and `AtomicI128` behave as Rust says.
 
+use std::ffi::OsString;
+
 use rydshift_ir::TableGroup;
 use rydshift_ir::backend::IslandTarget;
 use rydshift_ir::translation::Panics;
@@ -16,6 +18,8 @@ use super::toolchain::{IslandToolchain, island_toolchain};
 /// builds into.
 pub(super) struct CompiledTarget {
     pub directory: String,
+    /// The target as the back end names it, which clang knows it by.
+    triple: String,
     island: IslandToolchain,
 }
 
@@ -40,6 +44,12 @@ impl CompiledTarget {
             .collect()
     }
 
+    /// What a build script that compiles C for the island is told, with threads where `threads`
+    /// says.
+    pub fn c_environment(&self, threads: bool) -> Vec<(String, OsString)> {
+        self.island.c_environment(&self.triple, threads)
+    }
+
     /// The flags every crate of the island is compiled with besides: the sysroot whose standard
     /// library panics as `panics` says.
     pub fn rust_flags(&self, panics: Panics) -> Vec<String> {
@@ -62,6 +72,7 @@ pub(super) fn compiled_target(
     let island = island_toolchain(toolchain, target, (atomic_width, table_group))?;
     Ok(CompiledTarget {
         directory: island.name().to_owned(),
+        triple: target.triple.clone(),
         island,
     })
 }

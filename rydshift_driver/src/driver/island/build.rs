@@ -121,7 +121,9 @@ fn build_island(
             build.env_remove(BINARY_ENV);
         }
     }
-    build.args(compiled.arguments());
+    build
+        .args(compiled.arguments())
+        .envs(compiled.c_environment(held.iter().any(|manifest| manifest.threads)));
     build.args([
         // The island is compiled by LLVM whatever the profile's code generator is, carries no
         // debug information, and is optimized: what runs in it is code no back end could

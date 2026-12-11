@@ -17,6 +17,7 @@ mod unix_shared;
 
 pub(in crate::driver::island) use tables::TABLES;
 
+use std::ffi::OsString;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::{Path, PathBuf};
 use std::process::Command as Process;
@@ -43,6 +44,8 @@ pub(super) struct IslandToolchain {
     /// Where the C library, its start files and the unwinder are where rustc lacks the target;
     /// one rustc has links the machine's own.
     native: Option<PathBuf>,
+    /// Where the C library is installed, headers and all, where rustc lacks the target.
+    c_library: Option<PathBuf>,
 }
 
 impl IslandToolchain {
@@ -64,6 +67,18 @@ impl IslandToolchain {
     /// The sysroot whose standard library panics as `panics` says.
     pub fn sysroot(&self, panics: Panics) -> PathBuf {
         self.root.join("sysroots").join(panics.as_text())
+    }
+
+    /// What a build script that compiles C for the island is told, which clang knows as
+    /// `triple`, with threads where `threads` says. A target rustc has is the machine under
+    /// another name, whose own compiler and libraries a build script finds as for the machine.
+    pub fn c_environment(&self, triple: &str, threads: bool) -> Vec<(String, OsString)> {
+        match &self.c_library {
+            Some(prefix) => {
+                NativeTools::from_environment().for_target(&self.name, triple, prefix, threads)
+            }
+            None => vec![("PKG_CONFIG_ALLOW_CROSS".to_owned(), OsString::from("1"))],
+        }
     }
 }
 
@@ -324,6 +339,7 @@ fn widened_toolchain(
     let native = |root: &Path| root.join("libc").join("lib").join(&target.triple);
     let island = IslandToolchain {
         native: Some(native(&root)),
+        c_library: Some(root.join("libc")),
         root,
         name: target.triple.clone(),
     };
@@ -341,6 +357,7 @@ fn widened_toolchain(
             root: partial.to_path_buf(),
             name: target.triple.clone(),
             native: Some(native(partial)),
+            c_library: Some(partial.join("libc")),
         };
         let specification = spec::widened(target, base, atomic_width)?;
         let file = made.specification();
@@ -387,6 +404,7 @@ fn native_toolchain(
         root: kept.join(format!("{name}-{group}")),
         name: name.clone(),
         native: None,
+        c_library: None,
     };
     if island.root.is_dir() {
         return Ok(island);
@@ -401,6 +419,7 @@ fn native_toolchain(
             root: partial.to_path_buf(),
             name: name.clone(),
             native: None,
+            c_library: None,
         };
         let mut specification = spec::known(&target.triple)?.to_json();
         let Some(fields) = specification.as_object_mut() else {

@@ -50,6 +50,33 @@ impl NativeTools {
     }
 }
 
+impl NativeTools {
+    /// What a build script that compiles C for the target `name`, which clang knows as `triple`,
+    /// is told: these tools, against the C library installed in `prefix`, with threads where
+    /// `threads` says. cc reads a variable named for the target before the machine's own, so a
+    /// build script compiling for the machine keeps the machine's compiler and flags.
+    pub fn for_target(
+        &self,
+        name: &str,
+        triple: &str,
+        prefix: &Path,
+        threads: bool,
+    ) -> Vec<(String, OsString)> {
+        let named = |variable: &str| format!("{variable}_{}", name.replace('-', "_"));
+        let mut flags = OsString::from(format!("--target={triple} --sysroot="));
+        flags.push(prefix);
+        if threads {
+            flags.push(" -pthread");
+        }
+        vec![
+            (named("CC"), self.clang.clone()),
+            (named("AR"), self.archiver.clone()),
+            (named("RANLIB"), self.indexer.clone()),
+            (named("CFLAGS"), flags),
+        ]
+    }
+}
+
 /// What an environment says of the machine's own programs, the flags a C compiler takes and where
 /// its headers and libraries are, which a build for an island's target takes none of.
 const OF_THE_MACHINE: &[&str] = &[
