@@ -403,8 +403,8 @@ standard library is compiled to call (`--cfg rydshift_tables`). Every edit keeps
 so no panic of the library moves from where Rust reports it. What these change is hashed into where
 the island toolchain is kept, so a change to them builds the toolchain again.
 
-A WebAssembly island reaches the program's file system, sockets and processes' working directory
-as a program compiled for a Unix does. Its target is WASI's first version, whose calls carry every
+A WebAssembly island reaches the program's file system, sockets, working directory and child
+processes as a program compiled for a Unix does. Its target is WASI's first version, whose calls carry every
 descriptor, with the environment `p2`, so the standard library, its C library and crates such as
 mio, socket2 and tokio take the paths of a system with sockets. The standard library is patched to
 keep the first version's calls for its arguments, its randomness and its descriptors
@@ -412,8 +412,14 @@ keep the first version's calls for its arguments, its randomness and its descrip
 addresses only. Its C library, a fork of wasi-libc (`toolchain/wasi-libc.patch`), keeps the first
 version's calls and gives the second's socket interface and constants, made over the host's
 module `rydshift_sockets` (`toolchain/sockets.c`); the working directory is the process's, which
-`getcwd` and `chdir` ask the host for, every path is under the root, and a file's permissions are
-read and set as the host's are. `home_dir` takes `HOME`,
+`getcwd` and `chdir` ask the host for, every path is under the root, a file's permissions are
+read and set as the host's are, and `F_DUPFD` and `dup` ask the host for a duplicate. Its standard
+library compiles unix's process code and `std::os::unix::process`, whose children the host starts,
+waits on and signals through the module `rydshift_process` (`toolchain/process.rs`), with pipes
+made through `pipe2`; a wait status is read as the host's system lays one out. What a child is
+made with in a process of its own before its program runs, supplementary groups, a process group,
+another root or code of `pre_exec`, no host gives, and `exec`, which would replace the island's
+process, no host does: each fails as unsupported. `home_dir` takes `HOME`,
 then the account's home as the host finds it. mio, tokio and dirs-sys assume less of a WASI system
 than the island's host gives, so the island compiles their WASI code as Unix's
 (`island/patched.rs`): mio and tokio wake a thread waiting in `poll` through a pipe, tokio's

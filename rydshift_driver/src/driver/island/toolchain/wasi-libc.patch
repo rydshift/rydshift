@@ -27,6 +27,48 @@ index 4a00cda..1ead3ba 100644
    )
  else()
    list(APPEND bottom_half_sources
+diff --git a/libc-bottom-half/cloudlibc/src/libc/fcntl/fcntl.c b/libc-bottom-half/cloudlibc/src/libc/fcntl/fcntl.c
+index da9051a..b28ff65 100644
+--- a/libc-bottom-half/cloudlibc/src/libc/fcntl/fcntl.c
++++ b/libc-bottom-half/cloudlibc/src/libc/fcntl/fcntl.c
+@@ -6,6 +6,12 @@
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <stdarg.h>
++#include <stdint.h>
++
++// The host duplicates `fd` at the lowest free descriptor from `lowest`, and gives it.
++int32_t __rydshift_duplicate(int32_t fd, int32_t lowest, int32_t *duplicate)
++    __attribute__((__import_module__("rydshift"),
++                   __import_name__("duplicate")));
+ 
+ #ifndef __wasip1__
+ #include <wasi/file_utils.h>
+@@ -20,6 +26,24 @@ int fcntl(int fildes, int cmd, ...) {
+ #endif
+ 
+   switch (cmd) {
++    case F_DUPFD:
++    case F_DUPFD_CLOEXEC: {
++      va_list ap;
++      va_start(ap, cmd);
++      int lowest = va_arg(ap, int);
++      va_end(ap);
++      if (lowest < 0) {
++        errno = EINVAL;
++        return -1;
++      }
++      int32_t duplicate;
++      int32_t error = __rydshift_duplicate(fildes, lowest, &duplicate);
++      if (error != 0) {
++        errno = error;
++        return -1;
++      }
++      return duplicate;
++    }
+     case F_GETFD:
+       // Act as if the close-on-exec flag is always set.
+       return FD_CLOEXEC;
 diff --git a/libc-bottom-half/cloudlibc/src/libc/sys/stat/stat_impl.h b/libc-bottom-half/cloudlibc/src/libc/sys/stat/stat_impl.h
 index c55075f..67323a5 100644
 --- a/libc-bottom-half/cloudlibc/src/libc/sys/stat/stat_impl.h
@@ -52,6 +94,25 @@ index c55075f..67323a5 100644
  }
  #elif defined(__wasip2__) || defined(__wasip3__)
  #ifdef __wasip3__
+diff --git a/libc-bottom-half/headers/public/__header_fcntl.h b/libc-bottom-half/headers/public/__header_fcntl.h
+index dd52f34..e152e93 100644
+--- a/libc-bottom-half/headers/public/__header_fcntl.h
++++ b/libc-bottom-half/headers/public/__header_fcntl.h
+@@ -43,11 +43,14 @@
+ #define POSIX_FADV_DONTNEED 4
+ #define POSIX_FADV_NOREUSE 5
+ 
++#define F_DUPFD (0)
+ #define F_GETFD (1)
+ #define F_SETFD (2)
+ #define F_GETFL (3)
+ #define F_SETFL (4)
+ 
++#define F_DUPFD_CLOEXEC (1030)
++
+ #define FD_CLOEXEC (1)
+ 
+ #define AT_EACCESS (0x0)
 diff --git a/libc-bottom-half/headers/public/__header_sys_socket.h b/libc-bottom-half/headers/public/__header_sys_socket.h
 index a7ee66e..a522440 100644
 --- a/libc-bottom-half/headers/public/__header_sys_socket.h
@@ -303,7 +364,7 @@ index 8b0b0b7..048b0be 100644
    return buf;
  }
 diff --git a/libc-bottom-half/sources/posix.c b/libc-bottom-half/sources/posix.c
-index 47761d7..58d94e5 100644
+index 47761d7..de92c32 100644
 --- a/libc-bottom-half/sources/posix.c
 +++ b/libc-bottom-half/sources/posix.c
 @@ -4,7 +4,9 @@
@@ -316,7 +377,7 @@ index 47761d7..58d94e5 100644
  #include <sys/stat.h>
  #include <sys/statvfs.h>
  #include <unistd.h>
-@@ -303,36 +305,44 @@ int rename(const char *old, const char *new) {
+@@ -303,36 +305,46 @@ int rename(const char *old, const char *new) {
    return -1;
  }
  
@@ -353,6 +414,8 @@ index 47761d7..58d94e5 100644
 -  // implementation will build unmodified.
 -  errno = ENOSYS;
 -  return -1;
++int dup(int fd) { return fcntl(fd, F_DUPFD, 0); }
++
 +int chmod(const char *path, mode_t mode) {
 +  return fchmodat(AT_FDCWD, path, mode, 0);
  }
@@ -463,6 +526,20 @@ index cf26baa..5cd1961 100644
  
  #ifdef __wasilibc_unmodified_upstream /* WASI has no sockatmark */
  int sockatmark (int);
+diff --git a/libc-top-half/musl/include/unistd.h b/libc-top-half/musl/include/unistd.h
+index c3158e6..3051f54 100644
+--- a/libc-top-half/musl/include/unistd.h
++++ b/libc-top-half/musl/include/unistd.h
+@@ -51,8 +51,8 @@ int pipe2(int [2], int);
+ #endif
+ int close(int);
+ int posix_close(int, int);
+-#ifdef __wasilibc_unmodified_upstream /* WASI has no dup */
+ int dup(int);
++#ifdef __wasilibc_unmodified_upstream /* WASI has no dup2 */
+ int dup2(int, int);
+ int dup3(int, int, int);
+ #endif
 diff --git a/libc-top-half/musl/src/thread/wasi-threads/wasi_thread_start64.s b/libc-top-half/musl/src/thread/wasi-threads/wasi_thread_start64.s
 new file mode 100644
 index 0000000..abe4012

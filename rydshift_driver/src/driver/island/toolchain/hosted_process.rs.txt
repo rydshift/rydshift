@@ -1,0 +1,422 @@
+//! The processes of an island, which its host starts, waits on and signals as the program's own,
+//! through the module `rydshift_process`. A child's standard streams are the island's descriptors,
+//! and its status is a wait status, read as the system the host runs on reads one.
+
+use libc::c_int;
+
+use super::common::{ChildStdio, Command, Stdio};
+use crate::io::{self, ErrorKind};
+use crate::num::NonZero;
+use crate::process::StdioPipes;
+use crate::{fmt, str};
+
+#[link(wasm_import_module = "rydshift_process")]
+unsafe extern "C" {
+    /// Starts the child `request` describes, each standard stream inherited or the island's
+    /// descriptor `streams` names, and gives its id.
+    #[link_name = "spawn"]
+    fn host_spawn(request: *const u8, length: usize, streams: *const i32, id: *mut u32) -> i32;
+    /// The wait status of the child `id`, waiting for it where `block` is not 0; -1 where it
+    /// runs on.
+    #[link_name = "wait"]
+    fn host_wait(id: u32, block: i32, status: *mut i32) -> i32;
+    /// Sends `signal` to the child `id`, or to its process group where `group` is not 0.
+    #[link_name = "signal"]
+    fn host_signal(id: u32, signal: i32, group: i32) -> i32;
+    #[link_name = "process_id"]
+    fn host_process_id() -> u32;
+    #[link_name = "parent_id"]
+    fn host_parent_id() -> u32;
+    /// 1 where the host's system lays out a wait status as Apple's do, 0 where it does as Linux.
+    #[link_name = "wait_layout"]
+    fn host_wait_layout() -> u32;
+    /// The name of the host's signal `signal`, as much of it as `capacity` holds, and its length;
+    /// 0 for one Rust names none of.
+    #[link_name = "signal_name"]
+    fn host_signal_name(signal: i32, into: *mut u8, capacity: usize) -> usize;
+}
+
+/// `SIGKILL`, which every system the host runs on numbers 9.
+const SIGKILL: i32 = 9;
+
+/// The `io::Error` of WASI's error `errno`, which the host gave.
+fn failure(errno: i32) -> io::Error {
+    io::Error::from_raw_os_error(crate::sys::io::host_code(errno))
+}
+
+fn checked(errno: i32) -> io::Result<()> {
+    if errno == 0 { Ok(()) } else { Err(failure(errno)) }
+}
+
+/// What the host is asked to start, as it reads it: numbers little-endian, text after its length.
+struct Request(Vec<u8>);
+
+impl Request {
+    fn number(&mut self, number: u32) {
+        self.0.extend_from_slice(&number.to_le_bytes());
+    }
+
+    /// `text`, which the host hands a child only where it is UTF-8.
+    fn text(&mut self, text: &[u8]) -> io::Result<()> {
+        if str::from_utf8(text).is_err() {
+            return Err(io::const_error!(
+                ErrorKind::InvalidInput,
+                "the host hands a child process only text that is UTF-8",
+            ));
+        }
+        self.count(text.len())?;
+        self.0.extend_from_slice(text);
+        Ok(())
+    }
+
+    /// `count`, of bytes or of texts, which the host reads as 32 bits.
+    fn count(&mut self, count: usize) -> io::Result<()> {
+        let Ok(count) = u32::try_from(count) else {
+            return Err(io::const_error!(ErrorKind::InvalidInput, "argument list too long"));
+        };
+        self.number(count);
+        Ok(())
+    }
+}
+
+/// Flags of a request: what it holds beside its program, arguments and environment.
+const SAW_PATH: u32 = 1;
+const HAS_CWD: u32 = 2;
+const HAS_UID: u32 = 4;
+const HAS_GID: u32 = 8;
+const SETSID: u32 = 16;
+const HAS_OWN_PATH: u32 = 32;
+
+/// How a child's standard stream is given to the host: inherited, or one of the island's
+/// descriptors, which the host hands the child as the island's own.
+fn stream(stdio: &ChildStdio) -> [i32; 2] {
+    match stdio.fd() {
+        None => [0, -1],
+        Some(fd) => [1, fd],
+    }
+}
+
+impl Command {
+    pub fn spawn(
+        &mut self,
+        default: Stdio,
+        needs_stdin: bool,
+    ) -> io::Result<(Process, StdioPipes)> {
+        let environment = self.capture_env();
+        if self.saw_nul() {
+            return Err(io::const_error!(ErrorKind::InvalidInput, "nul byte found in provided data"));
+        }
+        // What a child is made with in a process of its own before it runs, which no host starts.
+        if self.get_groups().is_some() {
+            return Err(io::const_error!(
+                ErrorKind::Unsupported,
+                "the host starts no child with supplementary groups of its own",
+            ));
+        }
+        if self.get_pgroup().is_some() {
+            return Err(io::const_error!(
+                ErrorKind::Unsupported,
+                "the host starts no child in a process group named for it",
+            ));
+        }
+        if self.get_chroot().is_some() {
+            return Err(io::const_error!(
+                ErrorKind::Unsupported,
+                "the host starts no child under another root",
+            ));
+        }
+        if !self.get_closures().is_empty() {
+            return Err(io::const_error!(
+                ErrorKind::Unsupported,
+                "the host runs no code in a child before its program",
+            ));
+        }
+        let (ours, theirs) = self.setup_io(default, needs_stdin)?;
+        let mut flags = 0;
+        if self.env_saw_path() {
+            flags |= SAW_PATH;
+        }
+        if self.get_cwd().is_some() {
+            flags |= HAS_CWD;
+        }
+        if self.get_uid().is_some() {
+            flags |= HAS_UID;
+        }
+        if self.get_gid().is_some() {
+            flags |= HAS_GID;
+        }
+        if self.get_setsid() {
+            flags |= SETSID;
+        }
+        // `posix_spawnp` searches the parent's own `PATH` where the command leaves it as it is.
+        let own_path = crate::env::var_os("PATH");
+        if own_path.is_some() {
+            flags |= HAS_OWN_PATH;
+        }
+        let mut request = Request(Vec::new());
+        request.number(flags);
+        request.number(self.get_uid().unwrap_or(0));
+        request.number(self.get_gid().unwrap_or(0));
+        request.text(self.get_program_cstr().to_bytes())?;
+        let argv = self.get_argv();
+        request.count(argv.iter().len())?;
+        for argument in argv.iter() {
+            request.text(argument.to_bytes())?;
+        }
+        if let Some(cwd) = self.get_cwd() {
+            request.text(cwd.to_bytes())?;
+        }
+        if let Some(path) = &own_path {
+            request.text(path.as_bytes())?;
+        }
+        // The environment as `execve` is handed it, each pair `name=value`: the command's where it
+        // changes it, in the order of its names, and the island's own in its order otherwise.
+        match &environment {
+            Some(pairs) => {
+                request.count(pairs.iter().len())?;
+                for pair in pairs.iter() {
+                    request.text(pair.to_bytes())?;
+                }
+            }
+            None => {
+                let pairs: Vec<Vec<u8>> = crate::env::vars_os()
+                    .map(|(key, value)| {
+                        let mut pair = key.into_encoded_bytes();
+                        pair.push(b'=');
+                        pair.extend_from_slice(value.as_encoded_bytes());
+                        pair
+                    })
+                    .collect();
+                request.count(pairs.len())?;
+                for pair in &pairs {
+                    request.text(pair)?;
+                }
+            }
+        }
+        let [stdin, stdout, stderr] =
+            [stream(&theirs.stdin), stream(&theirs.stdout), stream(&theirs.stderr)];
+        let streams = [stdin[0], stdin[1], stdout[0], stdout[1], stderr[0], stderr[1]];
+        let mut id = 0u32;
+        checked(unsafe { host_spawn(request.0.as_ptr(), request.0.len(), streams.as_ptr(), &mut id) })?;
+        // The child holds what it was handed now, so the island's copies close, as a parent's do.
+        drop(theirs);
+        Ok((Process { id, status: None }, ours))
+    }
+
+    /// `exec`, which would replace the island's process with the child: no host replaces the
+    /// process it runs.
+    pub fn exec(&mut self, _default: Stdio) -> io::Error {
+        if self.saw_nul() {
+            return io::const_error!(ErrorKind::InvalidInput, "nul byte found in provided data");
+        }
+        io::const_error!(ErrorKind::Unsupported, "the host replaces no process with another")
+    }
+}
+
+pub fn getpid() -> u32 {
+    unsafe { host_process_id() }
+}
+
+pub fn getppid() -> u32 {
+    unsafe { host_parent_id() }
+}
+
+/// A child the host started, by its id, and its status once it was waited on.
+pub struct Process {
+    id: u32,
+    status: Option<ExitStatus>,
+}
+
+impl Process {
+    pub fn id(&self) -> u32 {
+        self.id
+    }
+
+    pub fn kill(&self) -> io::Result<()> {
+        self.send_signal(SIGKILL)
+    }
+
+    pub(crate) fn send_signal(&self, signal: i32) -> io::Result<()> {
+        // A child waited on is gone, and its id may be another's.
+        if self.status.is_some() {
+            return Ok(());
+        }
+        checked(unsafe { host_signal(self.id, signal, 0) })
+    }
+
+    pub(crate) fn send_process_group_signal(&self, signal: i32) -> io::Result<()> {
+        if self.status.is_some() {
+            return Ok(());
+        }
+        checked(unsafe { host_signal(self.id, signal, 1) })
+    }
+
+    pub(crate) fn kill_process_group(&self) -> io::Result<()> {
+        self.send_process_group_signal(SIGKILL)
+    }
+
+    pub fn wait(&mut self) -> io::Result<ExitStatus> {
+        if let Some(status) = self.status {
+            return Ok(status);
+        }
+        let mut status = -1;
+        checked(unsafe { host_wait(self.id, 1, &mut status) })?;
+        self.status = Some(ExitStatus(status));
+        Ok(ExitStatus(status))
+    }
+
+    pub fn try_wait(&mut self) -> io::Result<Option<ExitStatus>> {
+        if let Some(status) = self.status {
+            return Ok(Some(status));
+        }
+        let mut status = -1;
+        checked(unsafe { host_wait(self.id, 0, &mut status) })?;
+        if status == -1 {
+            return Ok(None);
+        }
+        self.status = Some(ExitStatus(status));
+        Ok(Some(ExitStatus(status)))
+    }
+}
+
+/// The wait status of a child, as the host's system gives it.
+#[derive(PartialEq, Eq, Clone, Copy, Default)]
+pub struct ExitStatus(c_int);
+
+impl fmt::Debug for ExitStatus {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_tuple("unix_wait_status").field(&self.0).finish()
+    }
+}
+
+/// Whether the host's system lays out a wait status as Apple's systems do.
+fn apple() -> bool {
+    unsafe { host_wait_layout() == 1 }
+}
+
+/// The low seven bits of a stopped child's status, which Apple's systems also give a continued
+/// one, whose stop signal is then 0x13.
+const STOPPED: c_int = 0x7f;
+const APPLE_CONTINUED: c_int = 0x13;
+
+impl ExitStatus {
+    fn low(&self) -> c_int {
+        self.0 & 0x7f
+    }
+
+    /// `WSTOPSIG`, which Apple's systems do not mask.
+    fn stop_signal(&self) -> c_int {
+        if apple() { self.0 >> 8 } else { (self.0 >> 8) & 0xff }
+    }
+
+    fn exited(&self) -> bool {
+        self.low() == 0
+    }
+
+    fn signaled(&self) -> bool {
+        self.low() != 0 && self.low() != STOPPED
+    }
+
+    fn stopped(&self) -> bool {
+        if apple() {
+            self.low() == STOPPED && self.stop_signal() != APPLE_CONTINUED
+        } else {
+            self.0 & 0xff == STOPPED
+        }
+    }
+
+    pub fn exit_ok(&self) -> Result<(), ExitStatusError> {
+        match NonZero::try_from(self.0) {
+            Ok(failure) => Err(ExitStatusError(failure)),
+            Err(_) => Ok(()),
+        }
+    }
+
+    pub fn code(&self) -> Option<i32> {
+        self.exited().then(|| (self.0 >> 8) & 0xff)
+    }
+
+    pub fn signal(&self) -> Option<i32> {
+        self.signaled().then(|| self.low())
+    }
+
+    pub fn core_dumped(&self) -> bool {
+        self.signaled() && self.0 & 0x80 != 0
+    }
+
+    pub fn stopped_signal(&self) -> Option<i32> {
+        self.stopped().then(|| self.stop_signal())
+    }
+
+    pub fn continued(&self) -> bool {
+        if apple() {
+            self.low() == STOPPED && self.stop_signal() == APPLE_CONTINUED
+        } else {
+            self.0 == 0xffff
+        }
+    }
+
+    pub fn into_raw(&self) -> c_int {
+        self.0
+    }
+}
+
+impl From<c_int> for ExitStatus {
+    fn from(raw: c_int) -> ExitStatus {
+        ExitStatus(raw)
+    }
+}
+
+/// `signal_string`: the name after a signal's number, as the host's system names it, or nothing
+/// for one Rust names none of.
+fn signal_string(signal: i32) -> String {
+    let mut name = [0u8; 16];
+    let length = unsafe { host_signal_name(signal, name.as_mut_ptr(), name.len()) };
+    match name.get(..length).map(str::from_utf8) {
+        Some(Ok(name)) if !name.is_empty() => format!(" ({name})"),
+        _ => String::new(),
+    }
+}
+
+impl fmt::Display for ExitStatus {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if let Some(code) = self.code() {
+            write!(f, "exit status: {code}")
+        } else if let Some(signal) = self.signal() {
+            let signal_string = signal_string(signal);
+            if self.core_dumped() {
+                write!(f, "signal: {signal}{signal_string} (core dumped)")
+            } else {
+                write!(f, "signal: {signal}{signal_string}")
+            }
+        } else if let Some(signal) = self.stopped_signal() {
+            let signal_string = signal_string(signal);
+            write!(f, "stopped (not terminated) by signal: {signal}{signal_string}")
+        } else if self.continued() {
+            write!(f, "continued (WIFCONTINUED)")
+        } else {
+            write!(f, "unrecognised wait status: {} {:#x}", self.0, self.0)
+        }
+    }
+}
+
+#[derive(PartialEq, Eq, Clone, Copy)]
+pub struct ExitStatusError(NonZero<c_int>);
+
+impl Into<ExitStatus> for ExitStatusError {
+    fn into(self) -> ExitStatus {
+        ExitStatus(self.0.into())
+    }
+}
+
+impl fmt::Debug for ExitStatusError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_tuple("unix_wait_status").field(&self.0).finish()
+    }
+}
+
+impl ExitStatusError {
+    pub fn code(self) -> Option<NonZero<i32>> {
+        ExitStatus(self.0.into()).code().map(|status| status.try_into().unwrap())
+    }
+}

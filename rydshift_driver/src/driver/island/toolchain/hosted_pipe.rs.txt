@@ -1,0 +1,20 @@
+//! The pipes of an island, which its host keeps, made through its C library's `pipe2`.
+
+use crate::io;
+use crate::os::fd::FromRawFd;
+use crate::sys::cvt;
+use crate::sys::fd::FileDesc;
+
+pub type Pipe = FileDesc;
+
+unsafe extern "C" {
+    fn pipe2(ends: *mut libc::c_int, flags: libc::c_int) -> libc::c_int;
+}
+
+pub fn pipe() -> io::Result<(Pipe, Pipe)> {
+    let mut ends = [0; 2];
+    unsafe {
+        cvt(pipe2(ends.as_mut_ptr(), 0))?;
+        Ok((Pipe::from_raw_fd(ends[0]), Pipe::from_raw_fd(ends[1])))
+    }
+}

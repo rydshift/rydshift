@@ -9,6 +9,7 @@ mod bindings;
 mod fetch;
 mod host_errors;
 mod libc;
+mod process;
 mod second;
 pub(in crate::driver) mod provided;
 pub(in crate::driver) mod spec;
@@ -128,6 +129,7 @@ fn kept() -> Result<PathBuf, String> {
     tables::patched(&mut sources);
     unix_shared::SHARED.hash(&mut sources);
     (second::EDITS, second::HOME).hash(&mut sources);
+    (process::EDITS, process::PROCESS_SOURCE, process::PIPE_SOURCE).hash(&mut sources);
     Ok(root.join(format!("{version}-{:016x}", sources.finish())))
 }
 
@@ -214,6 +216,7 @@ fn sources(toolchain: &Toolchain, kept: &Path) -> Result<PathBuf, String> {
         tables::tabled(&library)?;
         host_errors::hosted(&library)?;
         second::second(&library)?;
+        process::hosted(&library)?;
         unix_shared::shared(&library)
     })?;
     Ok(sources)
