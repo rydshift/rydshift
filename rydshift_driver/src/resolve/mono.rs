@@ -90,21 +90,55 @@ impl<'tcx> Resolver<'tcx> {
     }
 
     /// Whether `implementation` is a trait impl only the island runs: it has methods, and every
-    /// one of them is set aside without being an island function, which translated code calls.
+    /// one of them is set aside without being an island function, which translated code calls;
+    /// or the impl of a supertrait for its type is one, whose record its own holds. Whatever
+    /// reaches the impl through its trait reaches the supertrait's methods too.
     pub(in crate::resolve) fn only_the_island_runs(&self, implementation: DefId) -> bool {
-        if self.set_aside.is_empty() {
-            return false;
-        }
+        !self.set_aside.is_empty() && self.island_runs(implementation, ISLAND_BOUND_DEPTH)
+    }
+
+    fn island_runs(&self, implementation: DefId, depth: u8) -> bool {
         let tcx = self.tcx;
-        if tcx.impl_opt_trait_ref(implementation).is_none() {
+        let Some(implemented) = tcx.impl_opt_trait_ref(implementation) else {
             return false;
-        }
+        };
         let mut methods = tcx
             .associated_item_def_ids(implementation)
             .iter()
             .filter(|associated| tcx.def_kind(**associated) == DefKind::AssocFn)
             .peekable();
-        methods.peek().is_some()
+        if methods.peek().is_some()
             && methods.all(|method| self.is_set_aside(*method) && self.island(*method).is_none())
+        {
+            return true;
+        }
+        let Some(depth) = depth.checked_sub(1) else {
+            return false;
+        };
+        let implemented = implemented.instantiate_identity().skip_normalization();
+        let env = TypingEnv::non_body_analysis(tcx, implementation);
+        self.clauses(implemented.def_id, implemented.args)
+            .into_iter()
+            .filter_map(|clause| clause.as_trait_clause())
+            .map(|bound| tcx.instantiate_bound_regions_with_erased(bound).trait_ref)
+            .filter(|supertrait| {
+                supertrait.def_id != implemented.def_id
+                    && supertrait.self_ty() == implemented.self_ty()
+            })
+            .any(|supertrait| {
+                // A supertrait of an impl rustc accepted normalizes; one that did not keeps it.
+                let Ok(supertrait) =
+                    tcx.try_normalize_erasing_regions(env, Unnormalized::new_wip(supertrait))
+                else {
+                    return false;
+                };
+                // A supertrait no impl of the program's answers holds nothing of the island's.
+                let Ok(ImplSource::UserDefined(selected)) =
+                    tcx.codegen_select_candidate(env.as_query_input(supertrait))
+                else {
+                    return false;
+                };
+                self.island_runs(selected.impl_def_id, depth)
+            })
     }
 }

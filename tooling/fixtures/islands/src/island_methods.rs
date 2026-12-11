@@ -1,5 +1,7 @@
 //! Methods as island functions: of a type's own impl and of a trait's, with a receiver and
-//! without one. The export of each is written into the module of its impl.
+//! without one. The export of each is written into the module of its impl. An impl that writes
+//! no method, of a trait whose supertrait's impl for the type only the island runs, runs only
+//! there too: its record holds the supertrait's, as a derive's impl of its trait does.
 
 /// Reads through a raw pointer, which sets the function around it aside.
 macro_rules! set_aside {
@@ -157,7 +159,36 @@ fn measured<Measured: Shape>(shape: &Measured) -> String {
     format!("{} with {} sides", shape.described(), Measured::sides())
 }
 
+/// A trait whose impl for `Options` only the island runs.
+trait Described {
+    fn describe() -> String;
+}
+
+/// A trait whose impl for `Options` writes no method of its own.
+trait Usage: Described {
+    fn usage() -> String {
+        format!("usage: {}", Self::describe())
+    }
+}
+
+struct Options;
+
+impl Described for Options {
+    fn describe() -> String {
+        set_aside!();
+        "options".to_string()
+    }
+}
+
+impl Usage for Options {}
+
+fn island_usage() -> String {
+    set_aside!();
+    Options::usage()
+}
+
 pub fn main() {
+    println!("{}", island_usage());
     let counter = Counter::new(3);
     println!("new: {:?} peek {}", counter, counter.peek());
     let later = counter.clone().advanced(4);
