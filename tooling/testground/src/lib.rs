@@ -246,6 +246,7 @@ pub mod trait_values;
 pub mod trees;
 pub mod tries;
 pub mod unselected_requirements;
+pub mod unsized_parts;
 pub mod vector_capacities;
 pub mod vectored;
 pub mod wide_sizes;

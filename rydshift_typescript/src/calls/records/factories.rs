@@ -97,7 +97,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .type_arguments
                     .iter()
                     .chain(&projected)
-                    .map(|ty| self.compile_type(ty))
+                    .map(|ty| self.generic_argument_type(ty))
                     .chain(nested)
                     .collect(),
                 arguments,
@@ -139,7 +139,7 @@ impl<'a> TsCodegen<'_, 'a> {
             bound
                 .type_arguments
                 .iter()
-                .map(|ty| self.compile_type(ty))
+                .map(|ty| self.generic_argument_type(ty))
                 .chain(associated?)
                 .chain(nested)
                 .collect(),

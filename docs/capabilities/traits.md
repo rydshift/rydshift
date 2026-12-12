@@ -105,6 +105,7 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `fixtures::trait_self_bounds` | held | held | not held | not held |
 | `fixtures::traits_generics` | held | held | not held | not held |
 | `fixtures::try_operator` | held | held | not held | not held |
+| `fixtures::unsized_arguments` | held | held | not held | not held |
 | `fixtures::where_clause_inference` | held | held | not held | not held |
 | `testground::any_objects` | held | held | not held | not held |
 | `testground::associated_records` | held | held | not held | not held |
@@ -144,3 +145,4 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `testground::trait_corners` | held | held | not held | not held |
 | `testground::trait_methods` | held | held | not held | not held |
 | `testground::trait_values` | held | held | not held | not held |
+| `testground::unsized_parts` | held | held | not held | not held |

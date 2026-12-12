@@ -631,6 +631,7 @@ pub mod type_names;
 pub mod unpin_projected_fields;
 pub mod unread_requirements;
 pub mod unsafe_cells;
+pub mod unsized_arguments;
 pub mod usize_limits;
 pub mod where_clause_inference;
 pub mod wrapping_saturating;

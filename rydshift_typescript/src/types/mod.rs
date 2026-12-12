@@ -422,7 +422,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     &self.type_name(*symbol, span),
                     arguments
                         .iter()
-                        .map(|argument| self.compile_type(argument))
+                        .map(|argument| self.generic_argument_type(argument))
                         .collect(),
                 )
             }
