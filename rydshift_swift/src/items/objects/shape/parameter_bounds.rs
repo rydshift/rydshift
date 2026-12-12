@@ -4,17 +4,21 @@
 //! names a witness gives from the proofs the vtable proof carries of them
 //! (`ProofSource::Vtable::reached`).
 
-use rydshift_ir::call::{Proof, ProofSource};
-use rydshift_ir::generics::TraitRef;
-use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::TraitObject;
+use std::cell::Cell;
 
-use super::bounds::fixed_trait_ref;
+use rydshift_ir::call::{Proof, ProofSource};
+use rydshift_ir::generics::{ProjectionEquality, TraitRef};
+use rydshift_ir::symbol::{SpanId, SymbolId};
+use rydshift_ir::types::{TraitObject, Type};
+
+use super::bounds::{fixed_at_object, fixed_equality, fixed_trait_ref};
 use super::inherited_object;
-use super::{Inherited, ObjectShape, is_self};
+use super::{Inherited, ObjectMember, ObjectShape, is_self};
 use crate::SwiftCodegen;
+use crate::generics::callables::{Erased, ErasedOf, erased};
 use crate::items::objects::supertrait_witness_name;
 use crate::items::objects::viewed::viewed_requirement;
+use crate::swift::Type as SwiftType;
 
 /// A bound of other than `Self` a trait object's witnesses are generic at the impl of.
 pub(crate) struct ParameterBound {
@@ -26,6 +30,25 @@ pub(crate) struct ParameterBound {
     pub(crate) object: TraitObject,
     /// It at the types of that object.
     pub(crate) bound: TraitRef,
+    /// What that trait fixes the associated types of it to, at the same types.
+    pub(crate) projections: Vec<ProjectionEquality>,
+    /// Those that name a parameter the trait takes as a function, as the trait declares them: the
+    /// protocol holds that parameter otherwise than the object does.
+    pub(crate) erased: Vec<ProjectionEquality>,
+}
+
+/// Whether `ty` names one of `params`.
+fn names_any(ty: &Type, params: &[Erased]) -> bool {
+    let named = Cell::new(false);
+    ty.replaced(&|part| {
+        if let Type::Parameter(param) = part
+            && params.iter().any(|known| known.param == *param)
+        {
+            named.set(true);
+        }
+        None
+    });
+    named.get()
 }
 
 /// A supertrait of the crate's a trait object's namespace declares a witness of: its object at
@@ -97,7 +120,7 @@ impl<'ir> SwiftCodegen<'ir> {
         place: SpanId,
     ) -> Option<()> {
         let trait_item = self.context.index.trait_item(shape.symbol)?;
-        let trait_name = self.symbol_name(shape.symbol)?;
+        let trait_name = self.object_trait_name(shape.symbol)?;
         for supertrait in &shape.supertraits {
             let (symbol, viewed) = match supertrait.inherited {
                 Inherited::User(symbol) => (symbol, None),
@@ -153,17 +176,61 @@ impl<'ir> SwiftCodegen<'ir> {
         bounds: &mut Vec<ParameterBound>,
     ) -> Option<()> {
         let trait_item = self.context.index.trait_item(shape.symbol)?;
+        let functions = erased(&trait_item.generics, ErasedOf::Parent);
         for (position, bound) in trait_item.generics.bounds.iter().enumerate() {
             if !is_self(&bound.self_ty) && self.witnessed(bound) {
+                let (erased, fixed): (Vec<_>, Vec<_>) = trait_item
+                    .generics
+                    .projections
+                    .iter()
+                    .filter(|equality| {
+                        matches!(
+                            &equality.projection,
+                            Type::Projection { trait_ref, .. } if **trait_ref == *bound
+                        )
+                    })
+                    .partition(|equality| names_any(&equality.value, &functions));
                 bounds.push(ParameterBound {
                     symbol: shape.symbol,
                     object: object.clone(),
                     position,
                     bound: fixed_trait_ref(shape, object, bound),
+                    projections: fixed
+                        .into_iter()
+                        .map(|equality| fixed_equality(shape, object, equality))
+                        .collect(),
+                    erased: erased.into_iter().cloned().collect(),
                 });
             }
         }
         Some(())
+    }
+
+    /// What the protocol of the trait that declares `reached` writes `ty`, one of that trait's
+    /// types, as, each parameter it does not erase at the types of the object.
+    pub(crate) fn written_by_protocol(
+        &self,
+        reached: &ParameterBound,
+        ty: &Type,
+        place: SpanId,
+    ) -> Option<SwiftType> {
+        let shape = self.object_shape_at(reached.symbol, Some(place))?;
+        let functions = self.erased_trait_parameters(&shape);
+        let mut members = Vec::new();
+        for associated in &shape.associated {
+            if let ObjectMember::Parameter(_, parameter) = &associated.id
+                && !functions.contains(parameter)
+            {
+                let fixed =
+                    fixed_at_object(&shape, &reached.object, &Type::Parameter(parameter.clone()));
+                members.push((
+                    associated.name.clone(),
+                    self.swift_type(&fixed, Some(place))?,
+                ));
+            }
+        }
+        let written = self.in_trait_scope(&shape, || self.swift_type(ty, Some(place)))?;
+        Some(written.substituted(&members))
     }
 
     /// The proof `proof`, the vtable proof of an impl for a trait object, carries of `bound`, a

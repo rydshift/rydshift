@@ -38,6 +38,9 @@ struct Printer {
 /// What a declaration of the main actor's is marked with.
 const MAIN_ACTOR: &str = "@MainActor ";
 
+/// What a function Swift prefers any other of its name to is marked with.
+const DISFAVORED: &str = "@_disfavoredOverload ";
+
 impl Printer {
     pub(super) fn indent(&mut self) {
         for _ in 0..self.depth {
@@ -89,6 +92,9 @@ impl Printer {
                 self.main_actor = outer;
             }
             Declaration::Function(function) => self.function(function, isolated),
+            Declaration::Disfavored(function) => {
+                self.function(function, &format!("{DISFAVORED}{isolated}"));
+            }
             // Swift runs the entry on the main actor.
             Declaration::Entry(main) => {
                 self.line("@main");

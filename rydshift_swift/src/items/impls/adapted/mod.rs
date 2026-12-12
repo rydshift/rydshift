@@ -15,6 +15,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use super::super::shims::requirement_shim;
 use crate::SwiftCodegen;
 use crate::generics::{drop_glue_value_name, own_bound};
+use crate::items::Member;
 use crate::runtime::{Runtime, Tries};
 use crate::swift::apart::apart_from;
 use crate::swift::{Declaration, Generic, Type as SwiftType};
@@ -22,7 +23,11 @@ use crate::types::parameter;
 use crate::types::substituted::substituted_arguments;
 use rydshift_ir::symbol::SpanId;
 
+mod alike;
+mod forms;
 mod forwarding;
+
+use forms::Forms;
 
 /// What a method of an impl meets: the requirement, its entry for a trait object where it has
 /// one, the bounds whose witnesses it takes as they are at the impl, and the position the first
@@ -41,6 +46,9 @@ pub(super) struct Met {
     /// The glue each type parameter of the method's own takes, beside the requirement's of the
     /// parameter in its place, which Swift may name otherwise.
     pub(super) glues: Vec<(String, String)>,
+    /// How the requirement holds what the method takes and gives, of the impl's types: none where
+    /// it is written of those already.
+    pub(super) forms: Option<Forms>,
 }
 
 /// Where a trait's own generic parameters are at an impl: its `Self` the impl's type, each of
@@ -172,7 +180,9 @@ impl<'ir> SwiftCodegen<'ir> {
         else {
             return Some(Vec::new());
         };
-        let Some(trait_ref) = &implementation.trait_ref else {
+        let (Some(trait_ref), Code::Body { params: taken, .. }) =
+            (&implementation.trait_ref, &function.code)
+        else {
             return Some(Vec::new());
         };
         let Some(own) = own_bound(trait_item) else {
@@ -193,9 +203,18 @@ impl<'ir> SwiftCodegen<'ir> {
             own_params: own_params(&function.generics.params),
             iterator_item: None,
         };
+        let member = Member::TraitImpl {
+            implementation: implementation.symbol,
+            parent: &implementation.generics,
+            trait_id: trait_ref.trait_id,
+        };
+        let forms = self.member_scoped(function, member, || {
+            self.required_forms(&at_impl, (trait_item, method), (function, taken))
+        })?;
         let met = Met {
             requirement,
             shim,
+            forms: Some(forms),
             bounds: method
                 .generics
                 .bounds
@@ -373,6 +392,7 @@ impl<'ir> SwiftCodegen<'ir> {
             located: false,
             bridged,
             glues: Vec::new(),
+            forms: None,
         };
         self.met_members(implementation, function, declared, met)
     }

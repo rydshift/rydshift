@@ -42,21 +42,23 @@ impl SwiftCodegen<'_> {
             // it, and the caller holds it with them only where it tracks its caller.
             Type::Parameter(_) if instantiation.asserted_callable(declared).is_some() => true,
             // A function pointer is held beside its address, which the callee's function is not.
-            Type::Parameter(param) => {
-                instantiation
-                    .erased
-                    .iter()
-                    .any(|erased| erased.param == *param)
-                    && (matches!(
-                        instantiated(declared),
-                        Type::Function {
-                            captures: Captures::Pointer,
-                            ..
-                        }
-                    ) || !(instantiation.owning.contains(param)
-                        == self.is_owning(&instantiated(declared))
-                        && tracks(&instantiated(declared))))
-            }
+            Type::Parameter(param) => instantiation
+                .erased
+                .iter()
+                .find(|erased| erased.param == *param)
+                .is_some_and(|erased| {
+                    self.calls_lent_place(erased, instantiation)
+                        || matches!(
+                            instantiated(declared),
+                            Type::Function {
+                                captures: Captures::Pointer,
+                                ..
+                            }
+                        )
+                        || !(instantiation.owning.contains(param)
+                            == self.is_owning(&instantiated(declared))
+                            && tracks(&instantiated(declared)))
+                }),
             // A box of a function is its `Owning` on both sides, which crosses only where the
             // callee calls it with the locations a call hands and the caller's takes none, or where
             // it is a box of a value of the program's, which the callee holds as its function.
@@ -87,9 +89,10 @@ impl SwiftCodegen<'_> {
                 };
                 changed || params.iter().any(otherwise) || otherwise(output)
             }
-            Type::Reference { pointee, .. }
-            | Type::RawPointer { pointee, .. }
-            | Type::Slice(pointee) => otherwise(pointee),
+            Type::Reference { pointee, .. } => {
+                self.generic_place(declared, instantiation).is_some() || otherwise(pointee)
+            }
+            Type::RawPointer { pointee, .. } | Type::Slice(pointee) => otherwise(pointee),
             Type::Array { element, .. } => otherwise(element),
             // A parameter a struct's own declaration takes as a function it holds in that form on
             // both sides, as it was built.
@@ -101,8 +104,14 @@ impl SwiftCodegen<'_> {
                     .map(|(_, part)| part);
                 held.chain(parts.iter().skip(type_count)).any(otherwise)
             }
-            Type::Tuple(parts) | Type::Adt(_, parts, _) | Type::Std(_, parts) => {
+            Type::Tuple(parts) | Type::Adt(_, parts, _) => parts.iter().any(otherwise),
+            // An iterator's class is generic at what it yields, a `&mut` of its type's argument
+            // for one that lends.
+            Type::Std(_, parts) => {
                 parts.iter().any(otherwise)
+                    || self
+                        .iterator_class(declared)
+                        .is_some_and(|class| class.parts.iter().any(otherwise))
             }
             // An object is written of its trait's arguments and the types it binds, as an
             // iterator's of what it yields.
@@ -116,8 +125,14 @@ impl SwiftCodegen<'_> {
                 trait_ref,
                 associated,
             } => {
-                self.erased_projection(trait_ref, associated).is_some()
-                    && !self.holds_erased(&instantiated(declared))
+                let held = instantiated(declared);
+                if self.erased_projection(trait_ref, associated).is_some() {
+                    !self.holds_erased(&held)
+                } else {
+                    // What such a type's bound gives is known once it is a type of the caller's.
+                    self.held_as_any(trait_ref, associated)
+                        && !matches!(held, Type::Projection { .. })
+                }
             }
             Type::Unit
             | Type::Never

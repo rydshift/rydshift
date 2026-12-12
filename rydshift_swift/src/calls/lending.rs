@@ -2,19 +2,22 @@
 //! of a type parameter.
 
 use rydshift_ir::expression::Expression;
+use rydshift_ir::generics::{Generics, TraitRef};
 use rydshift_ir::item::{Code, Function};
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::generics::callables::{ErasedOf, erased};
+use crate::generics::crossed::lent_places::lent_pointee;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
+use crate::witnesses::associated::lends;
 
 impl<'ir> Lowering<'ir, '_> {
-    /// `values`, the arguments of a call of `function`, each a `MutRef` where the parameter is a
+    /// `values`, the arguments of a call of `function`, whose impl or trait is generic at `parent`,
+    /// each a `MutRef` where the parameter is a
     /// `&mut` of a type parameter and the argument one of an object of the runtime's, which is the
     /// object: generic code writes through the reference, and the object takes what it writes in
     /// place, as an assignment through a `&mut` of it does.
@@ -22,10 +25,15 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         values: &mut [SwiftExpression],
         arguments: &'ir [Expression],
-        function: &'ir Function,
+        (parent, function): (Option<&Generics>, &'ir Function),
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
+        let bounds: Vec<&TraitRef> = parent
+            .into_iter()
+            .chain([&function.generics])
+            .flat_map(|generics| &generics.bounds)
+            .collect();
         let (Code::Body { params, .. } | Code::Declared { params, .. }) = &function.code else {
             return Some(());
         };
@@ -40,36 +48,71 @@ impl<'ir> Lowering<'ir, '_> {
             // the object itself.
             let borrowed = match &argument.ty {
                 Type::TraitObject(_) => Some(&argument.ty),
-                other => lent(other),
+                other => lent_pointee(other),
             };
-            let (Some(generic), Some(pointee)) = (lent(&param.ty), borrowed) else {
+            let (Some(generic), Some(pointee)) = (lent_pointee(&param.ty), borrowed) else {
                 continue;
             };
-            let Type::Parameter(lent_param) = generic else {
+            if !matches!(generic, Type::Parameter(_) | Type::Projection { .. }) {
                 continue;
-            };
+            }
             // One the callee takes as a function crosses as its `Owning` (`handed_callables`).
-            if functions.iter().any(|erased| erased.param == *lent_param) {
-                continue;
-            }
-            // A mutable slice is lent to generic code as the place of its elements.
-            if matches!(pointee, Type::Slice(_)) {
-                *value = value.clone().member("genericPlace");
-                continue;
-            }
-            // An object the resolver hands as itself is lent as the place of it too.
-            if !mutable_reference_is_object(pointee) && !matches!(argument.ty, Type::TraitObject(_))
+            if let Type::Parameter(lent_param) = generic
+                && functions.iter().any(|erased| erased.param == *lent_param)
             {
                 continue;
             }
-            let object = if self.settled(value) {
-                value.clone()
+            // An object the resolver hands as itself is lent as the place of it too.
+            if matches!(argument.ty, Type::TraitObject(_)) {
+                *value = self.spilled_object_place(value.clone(), pointee, span, out)?;
             } else {
-                self.spill(value.clone(), out)
-            };
-            *value = self.lent_object_reference(object, pointee, span)?;
+                self.lend_generic_place(value, (&argument.ty, &param.ty), &bounds, span, out)?;
+            }
         }
         Some(())
+    }
+
+    /// `value`, of `argument`, made the `MutRef` generic code takes it as where `declared` is a
+    /// `&mut` of a type parameter or a projection and `argument` one of an object of the
+    /// runtime's or of a slice, which is the object or a `MutSlice`; left as it is otherwise, and
+    /// where the witness of one of `bounds`, the callee's, lends the slice as a `MutSlice`.
+    pub(crate) fn lend_generic_place(
+        &mut self,
+        value: &mut SwiftExpression,
+        (argument, declared): (&Type, &Type),
+        bounds: &[&TraitRef],
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        if let Some(generic @ (Type::Parameter(_) | Type::Projection { .. })) =
+            lent_pointee(declared)
+            && let Some(pointee) = lent_pointee(argument)
+        {
+            if matches!(pointee, Type::Slice(_)) {
+                if !bounds.iter().any(|bound| lends(bound, generic)) {
+                    *value = value.clone().member("genericPlace");
+                }
+            } else if mutable_reference_is_object(pointee) {
+                *value = self.spilled_object_place(value.clone(), pointee, span, out)?;
+            }
+        }
+        Some(())
+    }
+
+    /// `value`, an object of the runtime's of `pointee`, made once, as the `MutRef` of it.
+    fn spilled_object_place(
+        &mut self,
+        value: SwiftExpression,
+        pointee: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let object = if self.settled(&value) {
+            value
+        } else {
+            self.spill(value, out)
+        };
+        self.lent_object_reference(object, pointee, span)
     }
 
     /// A directly represented runtime `object` as the `MutRef` generic code uses for `&mut T`.
@@ -135,48 +178,5 @@ impl<'ir> Lowering<'ir, '_> {
         ];
         arguments.extend(exchanged);
         Some(Runtime::MutRef.value().call_with(arguments))
-    }
-
-    /// A directly represented runtime `object` handed to a generic Swift `inout`. The temporary
-    /// receives a replacement, then transfers its complete state back to the object Rust lent.
-    pub(crate) fn lent_object_inout(
-        &mut self,
-        object: SwiftExpression,
-        out: &mut Vec<Statement>,
-    ) -> SwiftExpression {
-        let temporary = self.fresh("lent");
-        out.push(Statement::Var {
-            name: temporary.clone(),
-            ty: None,
-            value: Some(object.clone()),
-        });
-        out.push(Statement::Defer(vec![Statement::Let {
-            name: "_".to_owned(),
-            ty: None,
-            value: Some(
-                object
-                    .member("replace")
-                    .call_labelled("with", SwiftExpression::Name(temporary.clone())),
-            ),
-        }]));
-        SwiftExpression::InOut(Box::new(SwiftExpression::Name(temporary)))
-    }
-}
-
-/// What `ty` lends mutably: what a `&mut`, or a pin of one, refers to.
-fn lent(ty: &Type) -> Option<&Type> {
-    let reference = if let Type::Std(StdType::Pin, pinned) = ty {
-        pinned.first()?
-    } else {
-        ty
-    };
-    if let Type::Reference {
-        mutable: true,
-        pointee,
-    } = reference
-    {
-        Some(pointee)
-    } else {
-        None
     }
 }

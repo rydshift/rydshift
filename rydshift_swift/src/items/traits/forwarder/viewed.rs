@@ -342,6 +342,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     }
                 }
                 Declaration::MainActor(_)
+                | Declaration::Disfavored(_)
                 | Declaration::Entry(_)
                 | Declaration::Namespace { .. }
                 | Declaration::Extension { .. }

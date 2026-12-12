@@ -81,13 +81,7 @@ impl<'ir> Lowering<'ir, '_> {
                 match self.referred(&target.ty, span)? {
                     // Each place is handed to the runtime's swap `inout`.
                     Referred::Place(_) => {
-                        let passed = self.passed_arguments(
-                            &[true, true],
-                            &[false, false],
-                            arguments,
-                            span,
-                            out,
-                        )?;
+                        let passed = self.passed_arguments(&[true, true], arguments, span, out)?;
                         let called = Runtime::Memory
                             .value()
                             .member("swap")
@@ -198,8 +192,7 @@ impl<'ir> Lowering<'ir, '_> {
             // The place is handed to the runtime `inout`, and what replaces it after: given, or
             // made by the witness of `Default`, which may panic.
             Referred::Place(pointee) => {
-                let passed =
-                    self.passed_arguments(&[true, false], &[false, false], arguments, span, out)?;
+                let passed = self.passed_arguments(&[true, false], arguments, span, out)?;
                 let mut values = passed.values.clone();
                 let called = match replacement {
                     Replacement::Given => Runtime::Memory.value().member("replace").call(values),
@@ -264,9 +257,9 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        // What a type parameter's value is, generic code does not know: its `MutRef`, which a
-        // `&mut` of one always is, replaces it as the place it reaches does.
-        if matches!(&**pointee, Type::Parameter(_)) {
+        // What a type parameter's or a projection's value is, generic code does not know: its
+        // `MutRef`, which a `&mut` of one always is, replaces it as the place it reaches does.
+        if matches!(&**pointee, Type::Parameter(_) | Type::Projection { .. }) {
             return Some(Referred::Object);
         }
         if !mutable_reference_is_object(pointee) {

@@ -394,14 +394,35 @@ impl SwiftCodegen<'_> {
         parameters: &[GenericParamId],
         span: SpanId,
     ) -> Option<Declaration> {
+        // The enum is generic at each parameter, whatever the code that names it takes it as.
+        let outer_dropping = self.dropping.replace(
+            parameters
+                .iter()
+                .map(|param| (param.clone(), parameter(param)))
+                .collect(),
+        );
+        let outer_erased = self.erased.take();
+        let outer_renamed = self.renamed.take();
+        let declared = self.shaped_glue_declaration(ty, parameters, span);
+        self.dropping.replace(outer_dropping);
+        self.erased.replace(outer_erased);
+        self.renamed.replace(outer_renamed);
+        declared
+    }
+
+    fn shaped_glue_declaration(
+        &self,
+        ty: &Type,
+        parameters: &[GenericParamId],
+        span: SpanId,
+    ) -> Option<Declaration> {
         let index = self.drop_glues.borrow().len().saturating_sub(1);
         let value = self.swift_type(ty, Some(span))?;
-        let outer = self.held_glues.borrow().clone();
-        let mut held = outer.clone();
-        for param in parameters {
-            held.push((param.clone(), HeldGlue::Kind(drop_glue_parameter(param))));
-        }
-        self.held_glues.replace(held);
+        let held = parameters
+            .iter()
+            .map(|param| (param.clone(), HeldGlue::Kind(drop_glue_parameter(param))))
+            .collect();
+        let outer = self.held_glues.replace(held);
         let body = self.drop_value(ty, Expression::name("value"), span);
         self.held_glues.replace(outer);
         let body = body?;

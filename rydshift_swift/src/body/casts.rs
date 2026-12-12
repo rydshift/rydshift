@@ -7,12 +7,11 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
 use super::Lowering;
+use super::scope::CodeScope;
 use crate::SwiftCodegen;
 use crate::items::adts::DISCRIMINANT;
 use crate::runtime::Runtime;
-use crate::swift::{
-    Expression as SwiftExpression, Generic, Requirement, Statement, Type as SwiftType,
-};
+use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::{float, integer};
 
 impl<'ir> Lowering<'ir, '_> {
@@ -26,19 +25,18 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         let value = self.value(operand, out)?;
         self.module
-            .cast_value(value, &operand.ty, target, self.cast_scope(), span)
+            .cast_value(value, &operand.ty, target, self.code_scope(), span)
     }
 }
 
 impl SwiftCodegen<'_> {
-    /// `value`, of `from`, cast `as target`, where `scope`'s generics and requirements are those
-    /// of the function the cast is in.
+    /// `value`, of `from`, cast `as target`, in code generic at `scope`.
     pub(crate) fn cast_value(
         &self,
         value: SwiftExpression,
         from: &Type,
         target: &Type,
-        scope: (&[Generic], &[Requirement]),
+        scope: CodeScope<'_>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         if from == target {
@@ -69,8 +67,7 @@ impl SwiftCodegen<'_> {
         Some(match from {
             Type::Int(_) => truncated(*to, value),
             Type::Function { .. } => {
-                let (generics, requirements) = scope;
-                let address = self.function_address(value, from, generics, requirements, span)?;
+                let address = self.function_address(value, from, scope, span)?;
                 truncated(*to, address)
             }
             Type::Float(from) => {

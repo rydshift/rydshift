@@ -60,6 +60,7 @@ fn method(member: &mut Declaration) -> Option<&mut Function> {
         Declaration::Private(function) | Declaration::Override(function) => Some(function),
         Declaration::MainActor(inner) => method(inner),
         Declaration::Function(_)
+        | Declaration::Disfavored(_)
         | Declaration::Entry(_)
         | Declaration::Namespace { .. }
         | Declaration::Extension { .. }

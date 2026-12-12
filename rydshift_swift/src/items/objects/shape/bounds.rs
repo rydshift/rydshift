@@ -69,12 +69,21 @@ impl<'ir> SwiftCodegen<'ir> {
         let projections = bound
             .projections
             .iter()
-            .map(|equality| ProjectionEquality {
-                projection: fixed_at_object(shape, object, &equality.projection),
-                value: fixed_at_object(shape, object, &equality.value),
-            })
+            .map(|equality| fixed_equality(shape, object, equality))
             .collect();
         (fixed_trait_ref(shape, object, bound.bound), projections)
+    }
+}
+
+/// `equality`, which `shape`'s trait declares, at the types `object` fixes.
+pub(super) fn fixed_equality(
+    shape: &ObjectShape<'_>,
+    object: &TraitObject,
+    equality: &ProjectionEquality,
+) -> ProjectionEquality {
+    ProjectionEquality {
+        projection: fixed_at_object(shape, object, &equality.projection),
+        value: fixed_at_object(shape, object, &equality.value),
     }
 }
 
@@ -98,7 +107,7 @@ pub(crate) fn fixed_trait_ref(
 
 /// `ty`, which `shape`'s trait names, at the types `object` fixes, the trait object itself where
 /// it names `Self`.
-fn fixed_at_object(shape: &ObjectShape<'_>, object: &TraitObject, ty: &Type) -> Type {
+pub(super) fn fixed_at_object(shape: &ObjectShape<'_>, object: &TraitObject, ty: &Type) -> Type {
     fixing(ty, shape.symbol, &shape.associated, object).replaced(&|part| match part {
         Type::Parameter(parameter) if parameter.is_self => {
             Some(Type::TraitObject(Box::new(object.clone())))

@@ -240,11 +240,12 @@ impl<'ir> SwiftCodegen<'ir> {
                 && std_trait != StdTrait::Drop
                 && let Some(adapter) = self.standard_inout_adapter(function, &declared)
             {
-                if self
-                    .context
-                    .index
-                    .item_name(self.context.krate, function.symbol)
-                    .is_some_and(|name| tracked_requirement(trait_id, &name))
+                if !function.caller.tracks()
+                    && self
+                        .context
+                        .index
+                        .item_name(self.context.krate, function.symbol)
+                        .is_some_and(|name| tracked_requirement(trait_id, &name))
                 {
                     members.extend(located_overload(&adapter));
                 }
@@ -280,13 +281,11 @@ impl<'ir> SwiftCodegen<'ir> {
             members.push(owns(&owned));
         }
         // Each default handed constants or layouts the impl takes is reached through a member that
-        // hands it those the impl gives its trait and its record holds, and each method that takes
-        // an object where its requirement takes a `MutRef` through one that hands it the object.
+        // hands it those the impl gives its trait and its record holds.
         if let Some(trait_item) = declared {
             members.extend(self.impl_scoped(implementation, || {
                 self.laid_defaults(implementation, trait_item, place)
             })?);
-            members.extend(self.lent_members(implementation, trait_item, place)?);
         }
         // An impl of a trait that stands for a protocol of Swift's has its adapter, or makes its
         // type conform.

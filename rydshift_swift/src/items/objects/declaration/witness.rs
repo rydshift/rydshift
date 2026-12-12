@@ -81,7 +81,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let opened = owner_opened(owner);
         let object = self.object_type_of(&opened, span)?;
         let dynamic = Type::TraitObject(Box::new(opened.clone()));
-        let trait_name = self.symbol_name(shape.symbol)?;
+        let trait_name = self.object_trait_name(shape.symbol)?;
         let own = shape.symbol == owner.symbol;
         let owner_erased = self.owner_erased_members(owner, span)?;
         let mut members = vec![Declaration::TypeAlias {

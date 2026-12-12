@@ -13,10 +13,11 @@ use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl<'ir> Lowering<'ir, '_> {
-    /// The function `call` names as a value: a function of the crate's that is not generic.
+    /// The function of the crate's `call` names as a value of `ty`.
     pub(crate) fn function_value(
         &mut self,
         call: &'ir Call,
+        ty: &Type,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let CallItem::Function(symbol) = call.item else {
@@ -26,7 +27,7 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        self.function_of(symbol, Some(call), span)
+        self.function_of(symbol, Some((call, ty)), span)
     }
 
     /// The function of the crate's `symbol` as a value, where it is not generic.
@@ -39,11 +40,11 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The function of the crate's `symbol` as a value: its path, or, where it or its impl is
-    /// generic, a closure that hands it what `call` chooses.
+    /// generic, a closure of a type that hands it what a call chooses, the two beside each other.
     pub(super) fn function_of(
         &mut self,
         symbol: SymbolId,
-        call: Option<&'ir Call>,
+        call: Option<(&'ir Call, &Type)>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let context = self.module.context;
@@ -66,8 +67,8 @@ impl<'ir> Lowering<'ir, '_> {
             Owner::Inherent(implementation)
                 if self.module.specializes(implementation) && generic =>
             {
-                if let Some(call) = call {
-                    self.generic_function_value(symbol, call, span)
+                if let Some((call, ty)) = call {
+                    self.generic_function_value(symbol, call, ty, span)
                 } else {
                     self.module.error(
                         span,
@@ -81,7 +82,7 @@ impl<'ir> Lowering<'ir, '_> {
                 let name = self.symbol_name(symbol, span)?;
                 let callee = SwiftExpression::TypeName(self.ty(&implementation.self_ty, span)?)
                     .member(&name);
-                self.plain_function_value(function, callee, call, span)
+                self.plain_function_value(function, callee, call.map(|(call, _)| call), span)
             }
             Owner::Module | Owner::Inherent(_) if !generic => {
                 let Some(path) = context.index.path(context.krate, symbol) else {
@@ -89,10 +90,11 @@ impl<'ir> Lowering<'ir, '_> {
                         .error(span, "rydshift: a function with no path to it");
                     return None;
                 };
-                self.plain_function_value(function, SwiftExpression::qualified(&path)?, call, span)
+                let path = SwiftExpression::qualified(&path)?;
+                self.plain_function_value(function, path, call.map(|(call, _)| call), span)
             }
-            Owner::Module | Owner::Inherent(_) if let Some(call) = call => {
-                self.generic_function_value(symbol, call, span)
+            Owner::Module | Owner::Inherent(_) if let Some((call, ty)) = call => {
+                self.generic_function_value(symbol, call, ty, span)
             }
             Owner::Module | Owner::Inherent(_) | Owner::TraitImpl(_) | Owner::Trait(_) => {
                 self.module.error(

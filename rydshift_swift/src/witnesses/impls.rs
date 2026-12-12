@@ -3,7 +3,8 @@
 use super::Instantiated;
 use crate::SwiftCodegen;
 use crate::generics::callables::{ErasedAs, ErasedOf, erased};
-use crate::generics::handed::iterated::{Iterated, iterated_param};
+use crate::generics::crossed::Instantiation;
+use crate::generics::handed::iterated::Iterated;
 use crate::generics::proofs::Taken;
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::Proof;
@@ -73,12 +74,21 @@ impl SwiftCodegen<'_> {
             return None;
         };
         // A parameter bound as an iterator of what the impl takes as a function, at an iterator of
-        // the standard library's, is the crossed iterator a call of its methods hands.
-        let iterated = self.impl_iterated(implementation, types, span)?;
+        // the standard library's, is the crossed iterator a call of its methods hands, and one
+        // whose own impl holds it otherwise than the caller what that impl holds.
+        let (within, iterated) = self
+            .impl_instantiation(implementation, (types, witnesses), span)?
+            .unzip();
+        let iterated = iterated.unwrap_or_default();
+        let stand_in = |param: &GenericParamId| {
+            within
+                .as_ref()
+                .and_then(|within: &Instantiation| within.stand_in(&Type::Parameter(param.clone())))
+        };
         let mut glues = self.handed_glues(implementation, types, span)?;
         for (glue, param) in glues.iter_mut().zip(self.witness_dropped(implementation)) {
-            if let Some(crossed) = iterated_param(&iterated, &param.id) {
-                *glue = crossed.glue().clone();
+            if let Some(held) = stand_in(&param.id) {
+                *glue = held.glue.clone();
             }
         }
         let erased = erased(&implementation.generics, ErasedOf::Parent);
@@ -87,9 +97,11 @@ impl SwiftCodegen<'_> {
             if erased.iter().any(|known| known.param == param.id) {
                 continue;
             }
-            arguments.push(match iterated_param(&iterated, &param.id) {
-                Some(crossed) => crossed.held().clone(),
-                None => self.swift_type(ty, Some(span))?,
+            arguments.push(match (&within, stand_in(&param.id)) {
+                (Some(within), Some(_)) => {
+                    self.callee_type(&Type::Parameter(param.id.clone()), within, span)?
+                }
+                (_, _) => self.swift_type(ty, Some(span))?,
             });
         }
         let bound_witnesses =
@@ -100,10 +112,10 @@ impl SwiftCodegen<'_> {
         arguments.extend(glues);
         arguments.extend(self.witness_glue_types(implementation, witnesses, span)?);
         let mut projected = self.witness_projection_arguments(implementation, self_type, span)?;
-        // A witness instantiated at a crossed iterator is of the value as the impl holds its
+        // A witness instantiated at what another impl holds otherwise is of the value as the impl holds its
         // `Self`, which holds a value of an associated type generic over parameters of its own as
         // `Any`, dropped by the glue the impl's witness of its bound gives.
-        if !iterated.is_empty() {
+        if within.is_some_and(|within| !within.stand_ins.is_empty()) {
             let projections = self.witness_projections(implementation);
             let count = projections.len();
             for (position, projection) in projections.iter().enumerate() {

@@ -63,8 +63,12 @@ impl SwiftCodegen<'_> {
                     self.error(span, "rydshift: a trait impl the crate does not have");
                     return None;
                 };
-                self.impl_instantiation(implementation, &proof.type_arguments, span)?
-                    .map(|(proving, _)| (implementation, proving))
+                self.impl_instantiation(
+                    implementation,
+                    (&proof.type_arguments, &proof.nested),
+                    span,
+                )?
+                .map(|(proving, _)| (implementation, proving))
             }
             ProofSource::Standard
             | ProofSource::Builtin

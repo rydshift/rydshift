@@ -6,15 +6,15 @@ use rydshift_ir::item::{CallerKind, Code, Function, Impl};
 use rydshift_ir::types::tried::standard_projections;
 
 use super::Met;
+use super::alike::renamed_alike;
+use super::forms::{requirement_renamed, types_renamed};
 use crate::SwiftCodegen;
 use crate::body::locations::{CALLER, location_literal};
 use crate::drops::projected::names::projected_drop_parameter;
 use crate::generics::witness_parameter;
 use crate::items::recast::{erased_form, erased_leaf, recast};
-use crate::swift::{
-    Argument, Declaration, Expression, Function as SwiftFunction, Param, Statement,
-    Type as SwiftType,
-};
+use crate::runtime::Runtime;
+use crate::swift::{Argument, Declaration, Expression, Param, Statement, Type as SwiftType};
 
 impl SwiftCodegen<'_> {
     /// The members that meet `met` for `function` of `implementation`, declared as `declared`:
@@ -29,6 +29,7 @@ impl SwiftCodegen<'_> {
         let Some((implemented, isolated)) = callee(declared) else {
             return Some(Vec::new());
         };
+        let mut implemented = std::borrow::Cow::Borrowed(implemented);
         let Code::Body { params, .. } = &function.code else {
             return Some(Vec::new());
         };
@@ -40,6 +41,8 @@ impl SwiftCodegen<'_> {
         let mut handed = Vec::new();
         let mut glues = Vec::new();
         let mut bridges = Vec::new();
+        // Each witness of the method's own bounds, beside the requirement's.
+        let mut witnesses = Vec::new();
         for (position, bound) in function.generics.bounds.iter().enumerate() {
             let own_name = witness_parameter(offset.saturating_add(position)).to_lowercase();
             if !implemented
@@ -100,6 +103,10 @@ impl SwiftCodegen<'_> {
             {
                 bridges.push((own_name.clone(), bridge?));
             }
+            witnesses.push((
+                witness_parameter(offset.saturating_add(position)),
+                required.clone(),
+            ));
             handed.push((own_name, required.to_lowercase()));
         }
         glues.extend(
@@ -123,13 +130,30 @@ impl SwiftCodegen<'_> {
                 .all(|((_, required_name), name)| required_name == name)
             && (met.located || caller_label(&required.params) == caller_label(&implemented.params));
         // A value of an associated type generic over parameters of its own is `Any` where the
-        // requirement takes or gives it, and of the impl's type where the method does.
-        let erasing = erased_form(&required.output, &implemented.output)
-            || required
-                .params
+        // requirement takes or gives it, and of the impl's type where the method does; and a
+        // `&mut` of a type the impl makes an object or a slice the requirement's `MutRef`.
+        let written = || {
+            (
+                required
+                    .params
+                    .iter()
+                    .map(|param| param.ty.clone())
+                    .collect(),
+                required.output.clone(),
+            )
+        };
+        let (mut wanted, mut wanted_output): (Vec<SwiftType>, SwiftType) = met
+            .forms
+            .as_ref()
+            .map_or_else(written, |forms| forms.renamed(&[]));
+        let erasing = erased_form(&wanted_output, &implemented.output)
+            || wanted
                 .iter()
                 .zip(&implemented.params)
-                .any(|(required, own)| erased_form(&required.ty, &own.ty));
+                .zip(&required.params)
+                .any(|((form, own), given)| {
+                    !lent_to_place(given, own) && erased_form(form, &own.ty)
+                });
         // The method meets the requirement itself where it takes the same witnesses and glue in
         // the same places, whatever it names them.
         let placed_alike = |own: &str, wanted: &str| {
@@ -147,7 +171,7 @@ impl SwiftCodegen<'_> {
             && (same && glues.iter().all(|(own, wanted)| placed_alike(own, wanted))
                 || renamed_alike(
                     required,
-                    implemented,
+                    &implemented,
                     &self.swift_type(&implementation.self_ty, None)?,
                 ))
         {
@@ -156,23 +180,55 @@ impl SwiftCodegen<'_> {
         handed.extend(glues);
         // The requirement's member takes the method's name, and the shim's keeps its own.
         let mut requirement = met.requirement;
+        let mut shim = met.shim;
+        // A member that names the types it converts names its own generics apart from the
+        // witness's, which they would shadow, and each of the method's as the one in its place.
+        if erasing
+            && let Some(forms) = &met.forms
+            && let Declaration::Function(required) = &requirement
+        {
+            let names: Vec<(String, String)> = required
+                .generics
+                .iter()
+                .map(|generic| (generic.name.clone(), format!("Lent{}", generic.name)))
+                .collect();
+            let own: Vec<(String, String)> = forms
+                .generics
+                .iter()
+                .chain(&witnesses)
+                .map(|(own, required)| (own.clone(), format!("Lent{required}")))
+                .collect();
+            requirement = requirement_renamed(requirement, &names);
+            shim = shim.map(|shim| requirement_renamed(shim, &names));
+            for (_, bridge) in &mut bridges {
+                *bridge = bridge.renamed(&names);
+            }
+            (wanted, wanted_output) = forms.renamed(&own);
+            implemented = std::borrow::Cow::Owned(types_renamed(implemented.into_owned(), &own));
+        }
         if let Declaration::Function(adapter) = &mut requirement {
             adapter.name.clone_from(&implemented.name);
         }
         std::iter::once(requirement)
-            .chain(met.shim)
+            .chain(shim)
             .map(|adapter| {
                 let adapter = self.forwarding_adapter(
                     adapter,
-                    implemented,
+                    &implemented,
                     Forwarded {
                         values: params.len(),
+                        wanted: (&wanted, &wanted_output),
                         handed: &handed,
                         bridges: &bridges,
                         bitcast: met.bridged,
                     },
                     function.caller,
                 )?;
+                // A call that names the impl's witness means the method itself.
+                let adapter = match adapter {
+                    Declaration::Function(adapter) if erasing => Declaration::Disfavored(adapter),
+                    adapter => adapter,
+                };
                 Some(if isolated {
                     Declaration::MainActor(Box::new(adapter))
                 } else {
@@ -215,6 +271,7 @@ impl SwiftCodegen<'_> {
     ) -> Option<Declaration> {
         let Forwarded {
             values,
+            wanted: (wanted, wanted_output),
             handed,
             bridges,
             bitcast,
@@ -239,15 +296,24 @@ impl SwiftCodegen<'_> {
             } else {
                 adapter.params.iter().find(|given| given.name == param.name)
             };
+            // The form the requirement holds the value in.
+            let form = given.map(|given| {
+                wanted
+                    .get(position)
+                    .filter(|_| position < values)
+                    .unwrap_or(&given.ty)
+                    .clone()
+            });
             let bridge = bridges.iter().find(|(own_name, _)| *own_name == param.name);
-            let value = match (given, caller) {
+            let value = match (given.zip(form), caller) {
                 (Some(_), _) if let Some((_, bridge)) = bridge => {
                     Expression::Metatype(bridge.clone())
                 }
-                (Some(given), _) if erased_form(&given.ty, &param.ty) => {
+                (Some((given, form)), _)
+                    if !lent_to_place(given, param) && erased_form(&form, &param.ty) =>
+                {
                     let given_value = Expression::name(&given.name);
-                    let Some(read) =
-                        recast(given_value.clone(), &given.ty, &param.ty, &erased_leaf)
+                    let Some(read) = recast(given_value.clone(), &form, &param.ty, &erased_leaf)
                     else {
                         self.error_unplaced(
                             "rydshift: a value an impl's method takes of another form than its requirement's",
@@ -257,7 +323,7 @@ impl SwiftCodegen<'_> {
                     if given.inout {
                         let held = format!("held{position}");
                         let Some(written) =
-                            recast(Expression::name(&held), &param.ty, &given.ty, &erased_leaf)
+                            recast(Expression::name(&held), &param.ty, &form, &erased_leaf)
                         else {
                             self.error_unplaced(
                                 "rydshift: a value an impl's method takes of another form than its requirement's",
@@ -278,7 +344,7 @@ impl SwiftCodegen<'_> {
                         read
                     }
                 }
-                (Some(given), _) => passed(given),
+                (Some((given, _)), _) => passed(given),
                 (None, CallerKind::Tracked { definition }) if param.name == CALLER => {
                     let literal = location_literal(&self.context.krate.source_files, definition);
                     if literal.is_none() {
@@ -317,11 +383,11 @@ impl SwiftCodegen<'_> {
         // What the method gives at the impl's type is held as that first, so the call is the
         // method's and not the member's own, which gives it as `Any`, and then made the
         // requirement's.
-        if erased_form(&adapter.output, &implemented.output) {
+        if erased_form(wanted_output, &implemented.output) {
             let Some(given) = recast(
                 Expression::name("given"),
                 &implemented.output,
-                &adapter.output,
+                wanted_output,
                 &erased_leaf,
             ) else {
                 self.error_unplaced(
@@ -345,11 +411,12 @@ impl SwiftCodegen<'_> {
 }
 
 /// How a member calls the method it meets a requirement through: its first `values` parameters
-/// the requirement's, each witness of `handed` the requirement's it names, those of `bridges` the
+/// the requirement's, which holds them and what it gives as `wanted` says, each witness of `handed` the requirement's it names, those of `bridges` the
 /// bridges that read the requirement's at the impl's types, and what it gives cast to the
 /// requirement's where `bitcast` says.
 struct Forwarded<'a> {
     values: usize,
+    wanted: (&'a [SwiftType], &'a SwiftType),
     handed: &'a [(String, String)],
     bridges: &'a [(String, SwiftType)],
     bitcast: bool,
@@ -397,6 +464,12 @@ fn caller_label(params: &[Param]) -> Option<Option<&str>> {
         .map(|param| param.label.as_deref())
 }
 
+/// Whether the requirement takes as `given` the runtime's reference to what the method takes the
+/// place of as `own`: the impl's member that takes the reference is called with it as it is.
+fn lent_to_place(given: &Param, own: &Param) -> bool {
+    own.inout && !given.inout && given.ty == Runtime::MutRef.ty(vec![own.ty.clone()])
+}
+
 /// What a call hands for `param`: the parameter itself, or its place where it is `inout`.
 fn passed(param: &Param) -> Expression {
     let value = Expression::name(&param.name);
@@ -405,62 +478,4 @@ fn passed(param: &Param) -> Expression {
     } else {
         value
     }
-}
-
-/// Whether `own` declares what `required` does with its generic parameters named each as the
-/// requirement's in the same place, and the witness's `Value` the impl's type `value`: Swift
-/// meets a requirement whatever its parameters are named.
-fn renamed_alike(required: &SwiftFunction, own: &SwiftFunction, value: &SwiftType) -> bool {
-    if required.is_static != own.is_static
-        || required.generics.len() != own.generics.len()
-        || required.params.len() != own.params.len()
-        || required.requirements.len() != own.requirements.len()
-    {
-        return false;
-    }
-    let names: Vec<(String, String)> = own
-        .generics
-        .iter()
-        .zip(&required.generics)
-        .map(|(own, required)| (own.name.clone(), required.name.clone()))
-        .collect();
-    let values = [("Value".to_owned(), value.clone())];
-    let alike = |own: &SwiftType, required: &SwiftType| {
-        own.renamed(&names).substituted(&values) == required.substituted(&values)
-    };
-    own.generics
-        .iter()
-        .zip(&required.generics)
-        .all(
-            |(own, required)| match (&own.conforms, &required.conforms) {
-                (Some(own), Some(required)) => alike(own, required),
-                (None, None) => true,
-                (Some(_), None) | (None, Some(_)) => false,
-            },
-        )
-        && own
-            .params
-            .iter()
-            .zip(&required.params)
-            .all(|(own, required)| {
-                own.label == required.label
-                    && own.inout == required.inout
-                    && own.escaping == required.escaping
-                    && alike(&own.ty, &required.ty)
-            })
-        && match (&own.throws, &required.throws) {
-            (Some(own), Some(required)) => alike(&own.ty, &required.ty),
-            (None, None) => true,
-            (Some(_), None) | (None, Some(_)) => false,
-        }
-        && alike(&own.output, &required.output)
-        && own
-            .requirements
-            .iter()
-            .zip(&required.requirements)
-            .all(|(own, required)| {
-                own.relation == required.relation
-                    && alike(&own.left, &required.left)
-                    && alike(&own.right, &required.right)
-            })
 }

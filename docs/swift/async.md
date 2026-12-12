@@ -22,6 +22,13 @@ unwraps, or a `Place` where a closure names it, so both reach one place (`resume
 every read is renamed to the field, which is exact only where one binding has that name, so a saved
 name bound twice is an internal error.
 
+An async block reaches no variable of the function it is written in, as its methods are its class's.
+It is made with each local it borrows: a constant as its value, and a variable as a `MutRef` of it,
+through which the block reads and writes the function's own (`body/suspend/borrowed.rs`). Nor is the
+class in the extension of the protocol a trait's default is in: it is generic at the witness the
+default runs in, `SelfWitness`, which names there what `Self` and the protocol's own names do in the
+extension (`body/scope.rs`). The holder a function's address is read from is generic the same way.
+
 ## Futures
 
 A future of the crate's is polled in place through its `FutureWitness` (`calls/futures.rs`); the

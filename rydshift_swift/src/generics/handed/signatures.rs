@@ -39,6 +39,23 @@ impl SwiftCodegen<'_> {
         }
     }
 
+    /// The runtime's `Owning` of a function value of `ty`, which takes the locations a call
+    /// reports where `ty` does.
+    pub(in crate::generics) fn owned_type(&self, ty: &Type, span: SpanId) -> Option<SwiftType> {
+        let Some((params, output)) = self.called_signature(ty) else {
+            self.error(
+                span,
+                "rydshift: an erased callable argument reached Swift lowering without a callable signature",
+            );
+            return None;
+        };
+        if self.takes_locations(ty) {
+            self.located_owning_type(&params, &output, span)
+        } else {
+            self.owning_type(&params, &output, span)
+        }
+    }
+
     /// The runtime's `Owning` of a function that takes `params` and gives `output`.
     pub(super) fn owning_type(
         &self,

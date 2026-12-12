@@ -196,9 +196,11 @@ impl Lowering<'_, '_> {
                 .error(span, "rydshift: a trait impl the crate does not have");
             return None;
         };
-        let Some((within, _)) =
-            self.module
-                .impl_instantiation(implementation, &proof.type_arguments, span)?
+        let Some((within, _)) = self.module.impl_instantiation(
+            implementation,
+            (&proof.type_arguments, &proof.nested),
+            span,
+        )?
         else {
             return Some(());
         };

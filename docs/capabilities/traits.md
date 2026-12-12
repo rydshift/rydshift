@@ -59,6 +59,11 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `fixtures::inout_objects` | held | held | not held | not held |
 | `fixtures::issue_cross_module_impl` | held | held | not held | not held |
 | `fixtures::issue_generics` | held | held | not held | not held |
+| `fixtures::made_reference_bounds` | held | held | not held | not held |
+| `fixtures::made_reference_containers` | held | held | not held | not held |
+| `fixtures::made_reference_objects` | held | held | not held | not held |
+| `fixtures::made_reference_traits` | held | held | not held | not held |
+| `fixtures::made_references` | held | held | not held | not held |
 | `fixtures::mutable_reference_records` | held | held | not held | not held |
 | `fixtures::mutable_reference_views` | held | held | not held | not held |
 | `fixtures::mutable_views` | held | held | not held | not held |
@@ -73,6 +78,7 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `fixtures::parse_generic` | held | held | not held | not held |
 | `fixtures::projected_fields` | held | held | not held | not held |
 | `fixtures::projection_no_type` | held | held | not held | not held |
+| `fixtures::reference_slots` | held | held | not held | not held |
 | `fixtures::renamed_opaque_parameters` | held | held | not held | not held |
 | `fixtures::self_bound_records` | held | held | not held | not held |
 | `fixtures::self_boxed_objects` | held | held | not held | not held |
@@ -117,6 +123,7 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `testground::bounded_std_values` | held | held | not held | not held |
 | `testground::const_projections` | held | held | not held | not held |
 | `testground::family_projections` | held | held | not held | not held |
+| `testground::generic_borrows` | held | held | not held | not held |
 | `testground::generic_ops` | held | held | not held | not held |
 | `testground::generic_values` | held | held | not held | not held |
 | `testground::held_objects` | held | held | not held | not held |
@@ -125,6 +132,7 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `testground::impl_choice` | held | held | not held | not held |
 | `testground::inferred_arguments` | held | held | not held | not held |
 | `testground::interlinked_records` | held | held | not held | not held |
+| `testground::lent_objects` | held | held | not held | not held |
 | `testground::objects` | held | held | not held | not held |
 | `testground::opaque_returns` | held | held | not held | not held |
 | `testground::operator_objects` | held | held | not held | not held |

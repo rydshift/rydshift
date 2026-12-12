@@ -32,7 +32,7 @@ impl<'ir> SwiftCodegen<'ir> {
             place,
             ..
         } = *conformer;
-        let trait_name = self.symbol_name(shape.symbol)?;
+        let trait_name = self.object_trait_name(shape.symbol)?;
         for method in &shape.methods {
             let name = object_method_name(&trait_name, &method.name);
             if !seen.insert(name) {
@@ -130,7 +130,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 // held supertrait has nothing the conformer gives (`holding.rs`).
                 Inherited::Iterator | Inherited::Held => {}
                 Inherited::Viewed(symbol) => {
-                    let trait_name = self.symbol_name(shape.symbol)?;
+                    let trait_name = self.object_trait_name(shape.symbol)?;
                     if seen.insert(viewed_requirement(&trait_name, &supertrait.witness)) {
                         members.push(Declaration::Function(self.viewed_user_implementation(
                             shape,
@@ -159,7 +159,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     }
                 }
                 Inherited::Standard(standard) => {
-                    let trait_name = self.symbol_name(shape.symbol)?;
+                    let trait_name = self.object_trait_name(shape.symbol)?;
                     if !seen.insert(viewed_requirement(&trait_name, &supertrait.witness)) {
                         continue;
                     }

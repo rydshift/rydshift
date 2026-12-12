@@ -1,8 +1,11 @@
 //! A method called through a trait object, reached through the supertraits it holds.
 
+use std::borrow::Cow;
+
 use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
@@ -15,6 +18,7 @@ use super::shape::{Formatted, Inherited, Receiver};
 use super::standard_kinds::Standard;
 use super::viewed::viewed_requirement;
 use crate::body::Lowering;
+use crate::generics::handed::Callee;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
@@ -80,7 +84,6 @@ impl<'ir> Lowering<'ir, '_> {
                     && crate::items::inout::requirement_place(held.method, position).is_some()
             })
             .collect();
-        let generic_slices = vec![false; passed.len()];
         // A `&mut` borrow of an object, which the resolver gives the object's own type, is
         // called through the place it borrows, which the method changes: the `MutRef` of it.
         let lent_place = match arguments.first() {
@@ -112,14 +115,13 @@ impl<'ir> Lowering<'ir, '_> {
             };
             let rest = self.passed_arguments(
                 passed.get(1..).unwrap_or_default(),
-                generic_slices.get(1..).unwrap_or_default(),
                 arguments.get(1..).unwrap_or_default(),
                 span,
                 out,
             )?;
             (Some(&lent_type), lent, rest)
         } else {
-            let mut all = self.passed_arguments(&passed, &generic_slices, arguments, span, out)?;
+            let mut all = self.passed_arguments(&passed, arguments, span, out)?;
             let mut values = std::mem::take(&mut all.values).into_iter();
             let Some(reference) = values.next() else {
                 self.module.error(
@@ -132,6 +134,17 @@ impl<'ir> Lowering<'ir, '_> {
             (arguments.first().map(|first| &first.ty), reference, all)
         };
         // The rest of the arguments, after the receiver, as the protocol's requirement takes them.
+        let Some(trait_item) = self.module.context.index.trait_item(called) else {
+            self.module.error(
+                span,
+                "rydshift: a call through a vtable of a trait the crate does not declare",
+            );
+            return None;
+        };
+        let bounds: Vec<&TraitRef> = [&trait_item.generics, &held.method.generics]
+            .into_iter()
+            .flat_map(|generics| &generics.bounds)
+            .collect();
         self.lent_generic_places(
             &mut passed_arguments.values,
             (
@@ -139,9 +152,50 @@ impl<'ir> Lowering<'ir, '_> {
                 held.method.params.get(1..).unwrap_or_default(),
                 passed.get(1..).unwrap_or_default(),
             ),
+            &bounds,
             span,
             out,
         )?;
+        let trait_arguments = std::iter::once(&proof.trait_ref.self_ty)
+            .chain(proof.trait_ref.types())
+            .cloned()
+            .collect();
+        let argument_types: Vec<&Type> = arguments
+            .iter()
+            .skip(1)
+            .map(|argument| &argument.ty)
+            .collect();
+        let handed = self.object_handed(
+            &mut passed_arguments.values,
+            &argument_types,
+            &Callee {
+                parent: Some(&trait_item.generics),
+                own: &held.method.generics,
+                params: held
+                    .method
+                    .params
+                    .iter()
+                    .skip(1)
+                    .map(Cow::Borrowed)
+                    .collect(),
+                lending: held.method.lending.get(1..).unwrap_or_default(),
+                output: &held.method.output,
+                folds: None,
+                proofs: &[],
+                named_at: None,
+                selected: None,
+                self_ty: None,
+                given: Some(output),
+            },
+            (
+                &trait_item.generics.params,
+                trait_arguments,
+                &object.associated,
+            ),
+            span,
+            out,
+        )?;
+        passed_arguments.deferred.extend(handed.deferred);
         let values = std::mem::take(&mut passed_arguments.values).into_iter();
         // The `Rc` a method taking it is handed is the one the object is reached through, made
         // once.
@@ -178,15 +232,12 @@ impl<'ir> Lowering<'ir, '_> {
                 self.caller_consumed |= caller.is_some();
             }
         }
-        let Some(trait_name) = self.module.symbol_name(called) else {
-            self.module
-                .error(span, "rydshift: a trait the symbol table does not name");
-            return None;
-        };
+        let trait_name = self.object_trait_name(called, span)?;
         let called = reached
             .member(&object_method_name(&trait_name, &held.name))
             .call(values)
             .tried();
+        let called = self.given_back(called, handed.given, span, out)?;
         self.finish_passed(passed_arguments.deferred, called, output, span, out)
     }
 
@@ -248,6 +299,16 @@ impl<'ir> Lowering<'ir, '_> {
                 None
             }
         }
+    }
+
+    /// What the requirements of the object protocol of `declaring`'s are named for.
+    fn object_trait_name(&self, declaring: SymbolId, span: SpanId) -> Option<String> {
+        let name = self.module.object_trait_name(declaring);
+        if name.is_none() {
+            self.module
+                .error(span, "rydshift: a trait the symbol table does not name");
+        }
+        name
     }
 
     /// The object of the supertrait `steps` reach from `object`'s trait, of `base`, a trait
@@ -371,16 +432,10 @@ impl<'ir> Lowering<'ir, '_> {
                 // The object of a supertrait whose protocol the object's does not refine is its
                 // view of the value, which drops it as the object does where it owns it.
                 Inherited::Viewed(_) => {
-                    let Some(trait_name) =
-                        current.and_then(|symbol| self.module.symbol_name(symbol))
-                    else {
-                        self.module
-                            .error(span, "rydshift: a trait the symbol table does not name");
-                        return None;
-                    };
                     glue = None;
+                    let declaring = self.object_trait_name(current?, span)?;
                     reached
-                        .member(&viewed_requirement(&trait_name, &supertrait.witness))
+                        .member(&viewed_requirement(&declaring, &supertrait.witness))
                         .call(Vec::new())
                 }
                 Inherited::Any => reached.member("dynAny").call(Vec::new()),
@@ -411,16 +466,10 @@ impl<'ir> Lowering<'ir, '_> {
                 // The runtime's object of the supertrait, which drops the value as the object
                 // does where it is upcast from an owning one.
                 Inherited::Standard(_) => {
-                    let Some(trait_name) =
-                        current.and_then(|symbol| self.module.symbol_name(symbol))
-                    else {
-                        self.module
-                            .error(span, "rydshift: a trait the symbol table does not name");
-                        return None;
-                    };
                     glue = None;
+                    let declaring = self.object_trait_name(current?, span)?;
                     reached
-                        .member(&viewed_requirement(&trait_name, &supertrait.witness))
+                        .member(&viewed_requirement(&declaring, &supertrait.witness))
                         .call(Vec::new())
                 }
             };

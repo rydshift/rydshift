@@ -36,12 +36,13 @@ reference layer is already erased in the expression type, hands the class refere
 `mem::swap`, `replace` and `take` hand such value places to the runtime as Swift `inout`. A slice
 hands its mutable view `inout`; a runtime object hands its class reference `inout`, so mutation
 still reaches the same object, and a body that names such a parameter through a reference names the
-object or the window itself, which is what a `&mut` of one is written as; and a type parameter,
-projection, function value or existential hands its Swift value `inout`. An `inout` function value
-is nonescaping, as Swift requires; an ordinary function parameter remains escaping because Rust may
-retain it. A user-trait impl takes the requirement's place type when both the requirement and
-implementation pass that parameter in place, so associated-type specialization cannot change the
-protocol signature.
+object or the window itself, which is what a `&mut` of one is written as; and a function value or an
+existential hands its Swift value `inout`. A `&mut` of a type parameter or a projection is a
+`MutRef` whether the call keeps it or not, as what it stands for may be an object. An `inout`
+function value is nonescaping, as Swift requires; an ordinary function parameter remains escaping
+because Rust may retain it. A user-trait impl takes the requirement's place type when both the
+requirement and implementation pass that parameter in place, so associated-type specialization
+cannot change the protocol signature.
 
 A caller hands an object or a view from a fresh variable, which nothing rebinds, and an impl of a
 trait of the standard library's takes one as it is, as the runtime's protocol does. A trait object's

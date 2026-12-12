@@ -188,7 +188,6 @@ impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn passed_arguments(
         &mut self,
         passed: &[bool],
-        generic_slices: &[bool],
         arguments: &'ir [Expression],
         span: SpanId,
         out: &mut Vec<Statement>,
@@ -232,20 +231,6 @@ impl<'ir> Lowering<'ir, '_> {
             };
             if *passed {
                 if handed_directly(argument) {
-                    if generic_slices.get(position) == Some(&true)
-                        && matches!(&argument.ty, Type::Reference { pointee, .. } if matches!(&**pointee, Type::Slice(_)))
-                    {
-                        let place = self.fresh("inout_slice");
-                        out.push(Statement::Let {
-                            name: place.clone(),
-                            ty: None,
-                            value: Some(value.member("genericPlace")),
-                        });
-                        values.push(SwiftExpression::InOut(Box::new(
-                            SwiftExpression::Name(place).member("value"),
-                        )));
-                        continue;
-                    }
                     // The object or view is the value handed, from a variable `inout` takes: the
                     // function changes it in place and never rebinds it.
                     let held = self.fresh("inout");

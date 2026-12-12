@@ -63,4 +63,4 @@ that takes a runtime object where its trait takes a `&mut` of a type parameter m
 with an overload that reads the `MutRef`; where that method also returns the mutable object, the
 overload returns a `MutRef` that reads it and transfers a replacement into it. A slice mismatch is
 adapted between that generic `MutRef<ArraySlice>` and the runtime's mutable window, in both
-directions (`items/lent.rs`, `slice/MutSlice.swift`).
+directions (`impls/adapted/`, `recast/lent.rs`, `slice/MutSlice.swift`).

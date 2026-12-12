@@ -117,6 +117,17 @@ fn supertrait_witness_name(path: &[String]) -> String {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
+    /// What the requirements of the object protocol of the trait `symbol` are named for: the
+    /// trait's path from the Swift module of the crate that declares it, which no other supertrait
+    /// of an object's shares.
+    fn object_trait_name(&self, symbol: SymbolId) -> Option<String> {
+        let path = self
+            .context
+            .index
+            .declared_path(self.context.krate, symbol)?;
+        Some(path.join("_"))
+    }
+
     /// The namespace of the conformers of a trait object of `symbol`, and its name.
     fn object_name(&self, symbol: SymbolId, span: Option<SpanId>) -> Option<(Vec<String>, String)> {
         let path = self.context.index.path(self.context.krate, symbol);

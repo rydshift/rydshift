@@ -75,9 +75,20 @@ impl SwiftCodegen<'_> {
             requirements.extend(self.bound_requirements(
                 &SwiftType::named(&name, &[]),
                 &reached.bound,
-                &[],
+                &reached.projections,
                 place,
             )?);
+            for equality in &reached.erased {
+                let Type::Projection { associated, .. } = &equality.projection else {
+                    continue;
+                };
+                requirements.push(Requirement {
+                    left: SwiftType::named(&name, &[])
+                        .member(&self.associated_name(associated)?, Vec::new()),
+                    relation: Relation::Same,
+                    right: self.written_by_protocol(&reached, &equality.value, place)?,
+                });
+            }
         }
         // The impl of `Iterator` of what each held `IntoIterator` supertrait makes.
         for iterable in self.reached_iterables(shape, &opened, place)? {

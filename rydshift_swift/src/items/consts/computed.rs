@@ -16,6 +16,7 @@ use rydshift_ir::ComputedConst;
 use super::{HeldConst, const_kind_name, scalar_literal};
 use crate::SwiftCodegen;
 use crate::body::operators::infix;
+use crate::body::scope::CodeScope;
 use crate::body::{Dest, Lowering};
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panic_type;
@@ -172,7 +173,13 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         if let ExpressionKind::Cast(operand) = &expression.kind {
             let value = self.computed_value(operand, span)?;
-            return self.cast_value(value, &operand.ty, &expression.ty, (&[], &[]), span);
+            return self.cast_value(
+                value,
+                &operand.ty,
+                &expression.ty,
+                CodeScope::default(),
+                span,
+            );
         }
         if let ExpressionKind::Scope { value, .. } = &expression.kind {
             return self.computed_value(value, span);

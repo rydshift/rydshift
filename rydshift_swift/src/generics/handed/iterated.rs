@@ -14,6 +14,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::callables::{ErasedAs, ErasedOf, erased};
+use super::super::crossed::lent_places::names_generic_place;
 use super::super::crossed::views::Remade;
 use super::super::crossed::{Held, Instantiation, StandIn};
 use super::selves::held_glues;
@@ -98,14 +99,6 @@ impl Iterated {
             },
             glue: self.glue.clone(),
         }
-    }
-
-    pub(crate) fn held(&self) -> &SwiftType {
-        &self.view.held
-    }
-
-    pub(crate) fn glue(&self) -> &SwiftType {
-        &self.glue
     }
 }
 
@@ -237,34 +230,18 @@ impl SwiftCodegen<'_> {
         Some(iterated)
     }
 
-    /// Each type parameter of `implementation` its witness, at `types`, is instantiated at a
-    /// crossed iterator for, as a call of the impl's methods hands one.
-    pub(crate) fn impl_iterated(
-        &self,
-        implementation: &Impl,
-        types: &[Type],
-        span: SpanId,
-    ) -> Option<Vec<Iterated>> {
-        Some(
-            self.impl_instantiation(implementation, types, span)?
-                .map(|(_, iterated)| iterated)
-                .unwrap_or_default(),
-        )
-    }
-
-    /// What `implementation`, at `types`, is instantiated at where it takes a parameter as a
-    /// function, each parameter its witness is instantiated at a crossed iterator for held as
-    /// that iterator, and those parameters: none where it takes none as a function.
+    /// What `implementation`, at `types`, whose bounds `proofs` prove, is instantiated at where it
+    /// holds its `Self` otherwise than the caller may: each parameter its witness is instantiated
+    /// at a crossed iterator for held as that iterator, each that another impl of `proofs` holds
+    /// otherwise as that impl does, and the parameters handed an iterator. None where it holds
+    /// each as the caller does.
     pub(crate) fn impl_instantiation(
         &self,
         implementation: &Impl,
-        types: &[Type],
+        (types, proofs): (&[Type], &[Proof]),
         span: SpanId,
     ) -> Option<Option<(Instantiation, Vec<Iterated>)>> {
         let functions = erased(&implementation.generics, ErasedOf::Parent);
-        if functions.is_empty() {
-            return Some(None);
-        }
         let mut instantiation = Instantiation {
             owning: functions
                 .iter()
@@ -279,9 +256,27 @@ impl SwiftCodegen<'_> {
             stand_ins: Vec::new(),
             normalized: Vec::new(),
             declared: Vec::new(),
+            bounds: implementation.generics.bounds.clone(),
         };
+        instantiation.stand_ins = self.parameter_selves(
+            &implementation.generics.bounds,
+            proofs.iter(),
+            &instantiation,
+            span,
+        )?;
+        if instantiation.erased.is_empty()
+            && instantiation.stand_ins.is_empty()
+            && !names_generic_place(&implementation.self_ty)
+        {
+            return Some(None);
+        }
+        instantiation.normalized =
+            self.impl_normalized(implementation, proofs, &instantiation, span)?;
+        self.know_called(&mut instantiation);
         let iterated = self.iterated_params(&[&implementation.generics], &instantiation, span)?;
-        instantiation.stand_ins = iterated.iter().map(Iterated::stand_in).collect();
+        instantiation
+            .stand_ins
+            .extend(iterated.iter().map(Iterated::stand_in));
         Some(Some((instantiation, iterated)))
     }
 
@@ -425,6 +420,24 @@ impl SwiftCodegen<'_> {
     }
 }
 
+impl SwiftCodegen<'_> {
+    /// The type a call names `callee` at, as `instantiation` holds it, where it holds a parameter
+    /// of it as another type.
+    pub(super) fn named_held(
+        &self,
+        callee: &Callee<'_>,
+        instantiation: &Instantiation,
+        span: SpanId,
+    ) -> Option<Option<SwiftType>> {
+        match callee.named_at {
+            Some(named_at) if !instantiation.stand_ins.is_empty() => {
+                self.callee_type(named_at, instantiation, span).map(Some)
+            }
+            Some(_) | None => Some(None),
+        }
+    }
+}
+
 impl Lowering<'_, '_> {
     /// `values`, of `argument_types`, crossed to `callee` as `instantiation` makes them, where
     /// it hands the runtime's view of an iterator for each parameter of `iterated`.
@@ -441,10 +454,7 @@ impl Lowering<'_, '_> {
         instantiation
             .stand_ins
             .extend(iterated.iter().map(Iterated::stand_in));
-        let named_at = match callee.named_at.filter(|_| !iterated.is_empty()) {
-            Some(named_at) => Some(self.module.callee_type(named_at, &instantiation, span)?),
-            None => None,
-        };
+        let named_at = self.module.named_held(callee, &instantiation, span)?;
         let generics: Vec<&Generics> = callee.parent.into_iter().chain([callee.own]).collect();
         let saved = self.module.recording_crossings();
         let registered =

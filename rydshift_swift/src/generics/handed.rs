@@ -9,15 +9,15 @@
 
 use std::borrow::Cow;
 
-use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::generics::{GenericParam, GenericParamId, Generics};
+use rydshift_ir::call::Proof;
+use rydshift_ir::generics::{GenericParam, GenericParamId, Generics, TraitRef};
 use rydshift_ir::item::Lending;
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{Ty, Type};
 
 pub(crate) mod iterated;
 mod located;
+mod objects;
 mod otherwise;
 mod owning;
 mod positions;
@@ -26,6 +26,7 @@ mod signatures;
 
 use super::callables::{ErasedAs, ErasedOf, erased};
 use super::crossed::adapters::stepped_range;
+use super::crossed::lent_places::lent_pointee;
 use super::crossed::{GivenBack, Instantiation, Toward};
 use super::program_witnesses::makers::names_parameters;
 use super::programs::ProgramCallable;
@@ -35,7 +36,7 @@ use crate::calls::passed::Deferred;
 use crate::items::folds::{Fold, fit_folders};
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use iterated::Iterated;
-use positions::{function_position, generic_position};
+use positions::{asserted_params, function_position, generic_position, handed_function};
 use selves::held_glues;
 
 /// What crossing a call's arguments leaves the call: how what it gives back crosses to the caller,
@@ -50,8 +51,8 @@ pub(crate) struct Handed {
     /// The parameters the call hands a crossed iterator for, whose witnesses and glues the call
     /// hands of it (`iterated.rs`).
     pub(crate) iterated: Vec<Iterated>,
-    /// The type the call names the function at, as the callee holds it, where it hands a crossed
-    /// iterator for a parameter that type names.
+    /// The type the call names the function at, as the callee holds it, where the callee holds a
+    /// parameter that type names as another type.
     pub(crate) named_at: Option<SwiftType>,
     /// Each type parameter the callee holds as another type, with the glue the call hands of it.
     pub(crate) held: Vec<(GenericParamId, SwiftType)>,
@@ -84,6 +85,8 @@ pub(crate) struct Callee<'callee> {
     pub(crate) selected: Option<&'callee Proof>,
     /// The type a method of a trait is called on, which its signature names as `Self`.
     pub(crate) self_ty: Option<&'callee Type>,
+    /// What the call gives, as its caller knows it.
+    pub(crate) given: Option<&'callee Type>,
 }
 
 /// The types `callee` declares its parameters and what it gives as.
@@ -93,6 +96,15 @@ fn declared<'callee>(callee: &'callee Callee<'_>) -> impl Iterator<Item = &'call
         .iter()
         .map(|declared| &**declared)
         .chain(std::iter::once(callee.output))
+}
+
+/// The bounds `callee`'s generics are held to, its impl's or its trait's first.
+fn callee_bounds<'callee>(callee: &Callee<'callee>) -> impl Iterator<Item = &'callee TraitRef> {
+    callee
+        .parent
+        .into_iter()
+        .chain([callee.own])
+        .flat_map(|generics| &generics.bounds)
 }
 
 /// The proofs of `callee`'s call that select impls: those of its bounds, and the proof of the
@@ -184,7 +196,11 @@ impl<'ir> Lowering<'ir, '_> {
                 taken
                     .get(position)
                     .filter(|param| functions.iter().any(|function| function.param == param.id))
-                    .and_then(|_| self.module.function_behind_object(argument, span))
+                    .and_then(|param| {
+                        self.module
+                            .function_behind_object(argument, span)
+                            .or_else(|| handed_function(callee, argument_types, &param.id))
+                    })
                     .unwrap_or_else(|| argument.clone())
             })
             .collect();
@@ -208,19 +224,12 @@ impl<'ir> Lowering<'ir, '_> {
             .chain(&callee.own.params)
             .cloned()
             .collect();
-        // A callee that takes no function crosses only the ranges of what the runtime steps.
+        let bounds: Vec<TraitRef> = callee_bounds(callee).cloned().collect();
+        // A callee that takes no function crosses only the ranges of what the runtime steps, and
+        // what an impl that takes one holds it in.
         if functions.is_empty() {
-            let mut ranges = Instantiation {
-                owning: Vec::new(),
-                erased: Vec::new(),
-                asserted: Vec::new(),
-                params,
-                arguments: type_arguments.to_vec(),
-                programs: Vec::new(),
-                stand_ins: Vec::new(),
-                normalized: Vec::new(),
-                declared: Vec::new(),
-            };
+            let mut ranges =
+                Instantiation::plain(params, type_arguments.to_vec(), Vec::new(), bounds);
             ranges.stand_ins = self.module.impl_selves(callee, &ranges, span)?;
             let erased =
                 self.module
@@ -234,6 +243,7 @@ impl<'ir> Lowering<'ir, '_> {
             )?;
             ranges.normalized.extend(selected);
             ranges.declared.extend(held);
+            ranges.know_types(callee, argument_types);
             let crosses = callee
                 .params
                 .iter()
@@ -244,44 +254,14 @@ impl<'ir> Lowering<'ir, '_> {
                 return Some(Handed::default());
             }
             let held = held_glues(&ranges);
+            let named_at = self.module.named_held(callee, &ranges, span)?;
             let mut handed =
                 self.crossed_arguments(values, argument_types, callee, ranges, span, out)?;
             handed.held = held;
+            handed.named_at = named_at;
             return Some(handed);
         }
-        let asserted = callee
-            .parent
-            .into_iter()
-            .chain(std::iter::once(callee.own))
-            .flat_map(|generics| &generics.bounds)
-            .filter(|bound| {
-                matches!(
-                    bound.trait_id,
-                    TraitId::Std(StdTrait::Deref | StdTrait::DerefMut)
-                )
-            })
-            .filter_map(|bound| match &bound.self_ty {
-                Type::Parameter(param) => Some(param.clone()),
-                Type::Unit
-                | Type::Never
-                | Type::Bool
-                | Type::Char
-                | Type::Str
-                | Type::Int(_)
-                | Type::Float(_)
-                | Type::Reference { .. }
-                | Type::RawPointer { .. }
-                | Type::Tuple(_)
-                | Type::Array { .. }
-                | Type::Slice(_)
-                | Type::Function { .. }
-                | Type::TraitObject(_)
-                | Type::Host(_)
-                | Type::Adt(..)
-                | Type::Std(..)
-                | Type::Projection { .. } => None,
-            })
-            .collect();
+        let asserted = asserted_params(callee);
         let programs = self.module.program_callables(
             callee.parent,
             callee.own,
@@ -306,6 +286,7 @@ impl<'ir> Lowering<'ir, '_> {
             stand_ins: Vec::new(),
             normalized: Vec::new(),
             declared: Vec::new(),
+            bounds,
         };
         instantiation.stand_ins = self.module.impl_selves(callee, &instantiation, span)?;
         let erased =
@@ -320,6 +301,8 @@ impl<'ir> Lowering<'ir, '_> {
         )?;
         instantiation.normalized.extend(selected);
         instantiation.declared.extend(held);
+        instantiation.know_types(callee, argument_types);
+        self.module.know_called(&mut instantiation);
         let generics: Vec<&Generics> = callee.parent.into_iter().chain([callee.own]).collect();
         let iterated = self
             .module
@@ -391,7 +374,26 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 }
                 if !*mutable {
-                    *value = self.owning_viewed(value.clone(), held, span, out)?;
+                    let taken = (param, &instantiation);
+                    *value = self.owning_viewed(value.clone(), held, taken, span, out)?;
+                    continue;
+                }
+            }
+            // A `&mut` the callee holds as a place is lent as one before the call's values are
+            // crossed (`lent_objects`, `lent_generic_places`).
+            if let Some(pointee) = lent_pointee(declared) {
+                let borrow = Type::Reference {
+                    mutable: true,
+                    pointee: Ty::new(pointee.clone()),
+                };
+                if self.module.generic_place(&borrow, &instantiation).is_some() {
+                    *value = self.crossed_generic_place(
+                        value.clone(),
+                        &borrow,
+                        (&instantiation, Toward::Callee),
+                        span,
+                        out,
+                    )?;
                     continue;
                 }
             }

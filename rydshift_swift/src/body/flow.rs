@@ -248,21 +248,11 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<()> {
         // A variable read only to be discarded is read all the same, which Swift otherwise warns
         // was never used: what an `.await` is ready with, which a statement discards.
-        let effectful = matches!(
-            value,
-            SwiftExpression::Try { .. } | SwiftExpression::Call { .. } | SwiftExpression::Name(_)
-        );
+        let effectful = matches!(value, SwiftExpression::Name(_)) || value.calls();
         match dest {
             Dest::Discard => {
                 if effectful {
-                    out.push(if holds_value(ty) {
-                        Statement::Assign {
-                            target: SwiftExpression::name("_"),
-                            value,
-                        }
-                    } else {
-                        Statement::Expression(value)
-                    });
+                    out.push(discarded(value, ty));
                 }
             }
             Dest::Return => {
@@ -270,7 +260,7 @@ impl<'ir> Lowering<'ir, '_> {
                     self.returning(Some((value, ty)), out)?;
                 } else {
                     if effectful {
-                        out.push(Statement::Expression(value));
+                        out.push(discarded(value, ty));
                     }
                     self.returning(None, out)?;
                 }
@@ -283,7 +273,7 @@ impl<'ir> Lowering<'ir, '_> {
                         value,
                     });
                 } else if effectful {
-                    out.push(Statement::Expression(value));
+                    out.push(discarded(value, ty));
                 }
             }
         }
@@ -464,5 +454,22 @@ impl<'ir> Lowering<'ir, '_> {
             value: combined,
         });
         Some(())
+    }
+}
+
+/// The statement that computes `value`, of `ty`, for its effects: a call of what holds no value as
+/// itself, and anything else given to `_`, which Swift warns of where it is unused.
+fn discarded(value: SwiftExpression, ty: &Type) -> Statement {
+    let itself = matches!(
+        value,
+        SwiftExpression::Try { .. } | SwiftExpression::Call { .. } | SwiftExpression::Name(_)
+    );
+    if itself && !holds_value(ty) {
+        Statement::Expression(value)
+    } else {
+        Statement::Assign {
+            target: SwiftExpression::name("_"),
+            value,
+        }
     }
 }

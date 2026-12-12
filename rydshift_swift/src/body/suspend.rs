@@ -2,6 +2,7 @@
 //! selects the private method split at each suspension; and `yield`, which gives the context the
 //! poll after it hands the body.
 
+mod borrowed;
 mod step;
 
 use rydshift_ir::expression::{ClosureKind, Expression, ExpressionKind};
@@ -15,11 +16,13 @@ use super::closures::Holder;
 use super::locations::CALLER;
 use super::resume::lifted::Unsaved;
 use super::resume::{Machine, lifted, suspends_in};
+use super::scope::MachineScope;
 use super::{Dest, Lowering};
 use crate::drops::drop_each;
 use crate::paths;
 use crate::runtime::Runtime;
 use crate::runtime::cancellation::cancels;
+use crate::swift::retyped::retype_declaration;
 use crate::swift::{
     Declaration, Expression as SwiftExpression, Function, Literal, Param, Statement, Thrown,
     Type as SwiftType,
@@ -73,6 +76,7 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let mut taken = self.take(captures, Holder::Machine, span, out)?;
         self.lend(lent, span, out, &mut taken)?;
+        self.borrow_locals(body, span, out, &mut taken)?;
         // The flags of what the body owns are the machine's, which it is made with.
         let flags = std::mem::take(&mut taken.flags);
         let ended = Runtime::StepEnd.ty(vec![self.ty(output, span)?]);
@@ -98,18 +102,28 @@ impl<'ir> Lowering<'ir, '_> {
             self.caller = outer;
         }
         let started = started?;
-        let scope = self
-            .machine_scope
-            .clone()
-            .unwrap_or_else(|| super::MachineScope {
-                generics: Vec::new(),
-                requirements: Vec::new(),
-                inputs: Vec::new(),
-            });
-        let mut inputs: Vec<Param> = scope
-            .inputs
-            .into_iter()
-            .filter(|param| !param.inout)
+        let mut scope = self.machine_scope.clone().unwrap_or_else(|| MachineScope {
+            generics: Vec::new(),
+            requirements: Vec::new(),
+            inputs: Vec::new(),
+            conforming: None,
+        });
+        // The witness a trait's default runs in is handed as its type, which Swift infers the
+        // machine's from.
+        let witness = scope
+            .conforming
+            .is_some()
+            .then(|| self.fresh("selfWitness"));
+        let mut inputs: Vec<Param> = witness
+            .iter()
+            .map(|name| Param {
+                escaping: true,
+                label: None,
+                name: name.clone(),
+                ty: SwiftType::Metatype(Box::new(SwiftType::Conforming)),
+                inout: false,
+            })
+            .chain(scope.inputs.into_iter().filter(|param| !param.inout))
             .collect();
         inputs.extend(
             taken
@@ -288,13 +302,20 @@ impl<'ir> Lowering<'ir, '_> {
             });
         }
         members.push(Declaration::Override(step));
-        let declaration = Declaration::FinalClass {
+        let outer = scope.generics.clone();
+        if let Some(conforming) = &scope.conforming {
+            scope.generics.insert(0, conforming.generic());
+        }
+        let mut declaration = Declaration::FinalClass {
             name: machine_name.clone(),
             generics: scope.generics,
             superclass: Runtime::Future.ty(vec![output_type]),
             requirements: scope.requirements,
             members,
         };
+        if let Some(conforming) = &scope.conforming {
+            retype_declaration(&mut declaration, &|ty| conforming.outside(ty, &outer));
+        }
         self.module.machines.borrow_mut().push(declaration);
         let mut path = paths::namespace(self.module.module);
         path.push(machine_name);
@@ -303,7 +324,13 @@ impl<'ir> Lowering<'ir, '_> {
             constructor.call(
                 inputs
                     .into_iter()
-                    .map(|param| SwiftExpression::name(&param.name))
+                    .map(|param| {
+                        if witness.as_ref() == Some(&param.name) {
+                            SwiftExpression::Metatype(SwiftType::Conforming)
+                        } else {
+                            SwiftExpression::name(&param.name)
+                        }
+                    })
                     .collect(),
             ),
         )

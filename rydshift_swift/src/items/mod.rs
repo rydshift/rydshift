@@ -9,7 +9,6 @@ mod impls;
 mod inherent;
 pub(crate) mod inout;
 mod isolated;
-mod lent;
 pub(crate) mod names;
 pub(crate) mod objects;
 pub(crate) mod projected;
@@ -31,9 +30,10 @@ use rydshift_ir::types::Type;
 use self::inout::{member_place, passed_directly};
 use self::signature::Signature;
 use crate::SwiftCodegen;
+use crate::body::Dest;
 use crate::body::owned::Layer;
 use crate::body::references::mut_ref;
-use crate::body::{Dest, MachineScope};
+use crate::body::scope::MachineScope;
 use crate::generics::callables::{ErasedOf, erased};
 use crate::runtime::thrown::panics;
 use crate::swift::{
@@ -365,6 +365,13 @@ impl<'ir> SwiftCodegen<'ir> {
             generics: witnesses.generics.clone(),
             requirements: witnesses.requirements.clone(),
             inputs: swift_params.clone(),
+            conforming: match member {
+                Member::TraitDefault(trait_item) => Some(self.default_scope(trait_item)?),
+                Member::Module
+                | Member::Inherent(_)
+                | Member::Platform(_)
+                | Member::TraitImpl { .. } => None,
+            },
         });
         // What follows the body's value never runs: it returns, or never ends.
         let _ = lowering.owning_layers(layers, place, &mut statements, |lowering, inner| {

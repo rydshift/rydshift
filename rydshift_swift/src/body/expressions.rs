@@ -159,7 +159,7 @@ impl<'ir> Lowering<'ir, '_> {
                 place,
             } => self.mutable_borrow(place, span, out),
             ExpressionKind::Deref(inner) => self.dereference(inner, span, out),
-            ExpressionKind::Function(call) => self.function_value(call, span),
+            ExpressionKind::Function(call) => self.function_value(call, &expression.ty, span),
             ExpressionKind::Item(symbol) => self.named_function(*symbol, span),
             ExpressionKind::TraitFunction {
                 method,

@@ -225,6 +225,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     Err(what) => return self.unsupported(Some(place), what),
                 },
                 Declaration::MainActor(_)
+                | Declaration::Disfavored(_)
                 | Declaration::Entry(_)
                 | Declaration::Namespace { .. }
                 | Declaration::Extension { .. }

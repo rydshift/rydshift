@@ -100,6 +100,8 @@ internal: rydshift: a `Zip` iterator's `Debug` without both item types
 internal: rydshift: a bound of an associated type a trait object does not name
 internal: rydshift: a call into `proc_macro` lost the operand no value of exists
 internal: rydshift: a call that gathers or extends without the location it hands
+internal: rydshift: a call through a vtable of a trait the crate does not declare
+internal: rydshift: a field read as a place by code that makes values first
 internal: rydshift: a float's `to_int_unchecked` without the float
 internal: rydshift: a chunk of a slice without the slice
 internal: rydshift: a clone of an iterator of the environment, which has none
@@ -108,7 +110,9 @@ internal: rydshift: a crossing of a value a cell's view reads that calls what it
 internal: rydshift: a crossing of a value a place's view holds that calls what it crosses
 internal: rydshift: a function of a linked crate declared without its body; this is a bug in rydshift
 internal: rydshift: a function pointer written as other than the runtime's `FnPointer`
+internal: rydshift: a generic function as a value of no function's type
 internal: rydshift: a method of `Cow` called on no `Cow`
+internal: rydshift: a method of an impl with no place in the source
 internal: rydshift: a provided method reached where the standard library calls it nowhere
 internal: rydshift: a slice's `SliceIndex` of no element
 internal: rydshift: a supertrait of a trait object its namespace declares no witness of

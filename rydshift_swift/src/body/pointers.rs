@@ -13,11 +13,10 @@ use rydshift_ir::types::{IntType, Ty, Type};
 use super::Lowering;
 use super::operators::infix;
 use super::references::without_copy;
+use super::scope::CodeScope;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
-use crate::swift::{
-    Argument, Expression as SwiftExpression, Generic, Literal, Requirement, Statement,
-};
+use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 use crate::types::{Addressing, mutable_reference_is_object};
 
 pub(crate) const VALUE_ADDRESS: &str = "rydshift: this reads the address a raw pointer holds, and what it points at is a value Swift holds by value, which has no address";
@@ -92,7 +91,7 @@ impl SwiftCodegen<'_> {
         &self,
         value: SwiftExpression,
         (from, to): (&Type, &Type),
-        scope: (&[Generic], &[Requirement]),
+        scope: CodeScope<'_>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let Some(source) = pointee_of(Some(from)) else {
@@ -344,7 +343,7 @@ impl<'ir> Lowering<'ir, '_> {
                 let pointer = next("a pointer cast")?;
                 let from = arguments.first().map(|argument| &argument.ty)?;
                 self.module
-                    .pointer_cast(pointer, (from, ty), self.cast_scope(), span)
+                    .pointer_cast(pointer, (from, ty), self.code_scope(), span)
             }
             MemFunction::PointerAddress => {
                 let pointer = next("`addr`")?;
@@ -353,7 +352,7 @@ impl<'ir> Lowering<'ir, '_> {
                     address,
                     &Type::Int(IntType::Usize),
                     ty,
-                    self.cast_scope(),
+                    self.code_scope(),
                     span,
                 )
             }
@@ -462,14 +461,6 @@ impl<'ir> Lowering<'ir, '_> {
             }
         };
         Some(infix(operator, left, right))
-    }
-
-    /// The generics and requirements of the function a cast is in.
-    pub(crate) fn cast_scope(&self) -> (&[Generic], &[Requirement]) {
-        match &self.machine_scope {
-            Some(scope) => (scope.generics.as_slice(), scope.requirements.as_slice()),
-            None => (&[][..], &[][..]),
-        }
     }
 }
 

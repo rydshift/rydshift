@@ -7,6 +7,8 @@
 mod erased;
 mod projections;
 
+pub(crate) use projections::lends;
+
 use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;

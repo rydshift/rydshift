@@ -301,6 +301,18 @@ impl<I: Iterator<Item = F>, F: Fn() -> i32> Steps<I, F> for Tally {
     }
 }
 
+fn through<I: Iterator<Item = F>, F: Fn() -> i32, S: Steps<I, F> + ?Sized>(
+    steps: &S,
+    items: I,
+) -> i32 {
+    steps.stepped(items) * 2
+}
+
+fn lent_steps<I: Iterator<Item = F>, F: Fn() -> i32>(tally: &Tally, items: I) -> i32 {
+    let object: &dyn Steps<I, F> = tally;
+    through(object, items)
+}
+
 trait Advance {
     fn advance(&mut self) -> Option<i32>;
     fn remaining(&self) -> usize;
@@ -344,6 +356,14 @@ fn iterated_impls() {
     println!(
         "{}",
         Tally(9).stepped(vec![offset(base, 10), offset(base, 11)].into_iter())
+    );
+    println!(
+        "{} {}",
+        lent_steps(
+            &Tally(5),
+            vec![offset(base, 20), offset(base, 21)].into_iter()
+        ),
+        through(&Tally(6), vec![offset(base, 22)].into_iter())
     );
     println!(
         "{}",

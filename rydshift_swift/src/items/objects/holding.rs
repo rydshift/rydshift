@@ -141,7 +141,7 @@ impl SwiftCodegen<'_> {
                 {
                     reached.push(ReachedIterable {
                         generic: held_iterator_generic(
-                            &self.symbol_name(shape.symbol)?,
+                            &self.object_trait_name(shape.symbol)?,
                             &supertrait.witness,
                         ),
                         types: self.held_types(shape, supertrait, object)?,

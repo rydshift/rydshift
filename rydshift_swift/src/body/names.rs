@@ -14,6 +14,8 @@ pub(crate) struct Names {
 impl Names {
     /// A name for `wanted` that nothing in the function declares yet.
     pub(crate) fn fresh(&mut self, wanted: &str) -> String {
+        // Swift reserves `self`, which a method's receiver is named in Rust.
+        let wanted = if wanted == "self" { "this" } else { wanted };
         if self.taken.insert(wanted.to_owned()) {
             return wanted.to_owned();
         }
@@ -46,6 +48,13 @@ mod tests {
         assert_eq!(names.fresh("value"), "value_1");
         assert_eq!(names.fresh("value"), "value_2");
         assert_eq!(names.fresh("other"), "other");
+    }
+
+    #[test]
+    fn a_receiver_takes_no_name_swift_reserves() {
+        let mut names = Names::default();
+        assert_eq!(names.fresh("self"), "this");
+        assert_eq!(names.fresh("self"), "this_1");
     }
 
     #[test]

@@ -7,6 +7,7 @@ mod build;
 mod held;
 pub mod names;
 mod print;
+pub(crate) mod retyped;
 pub mod throws;
 
 pub use abort::{aborting, removing_unread};
@@ -21,6 +22,9 @@ pub struct File {
 
 pub enum Declaration {
     Function(Function),
+    /// A function Swift picks for a call only where no other of its name fits: a member beside one
+    /// that differs from it in no more than how it holds what it takes and gives.
+    Disfavored(Function),
     /// A declaration of the main actor's: what it declares runs there, a local function in it
     /// too, and a witness's conformances are isolated to it.
     MainActor(Box<Declaration>),

@@ -17,9 +17,7 @@ use crate::generics::handed::Callee;
 use crate::generics::type_params;
 use crate::items::inout::declared_place;
 use crate::items::objects::calls::ObjectCallSite;
-use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::types::mutable_reference_is_object;
 
 /// A call of a requirement on the witness of the impl a proof selects.
 pub(crate) struct WitnessCall<'a> {
@@ -163,11 +161,7 @@ impl<'ir> Lowering<'ir, '_> {
         self.witness_method_call(&site, arguments, output, span, out)
     }
 
-    /// A call of the requirement `site` names on its witness: its arguments as the requirement
-    /// takes them, then the witnesses of the method's own bounds, the layouts and the values of
-    /// the const parameters it is handed, the drops of its own type parameters and the caller's
-    /// location.
-    /// Each of `values`, of `arguments` to a method declared to take `params`, that is a `&mut`
+    /// Each of `values`, of `arguments` to a method held to `bounds` and declared to take `params`, that is a `&mut`
     /// the method holds as one of a type parameter or a projection, as generic code takes it: a
     /// mutable slice the place of its elements, and an object of the runtime's that changes in
     /// place its `MutRef`. An argument `passed` is handed as a place already.
@@ -175,6 +169,7 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         values: &mut [SwiftExpression],
         (arguments, params, passed): (&[Expression], &[Type], &[bool]),
+        bounds: &[&TraitRef],
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
@@ -184,42 +179,15 @@ impl<'ir> Lowering<'ir, '_> {
             if passed.get(position) == Some(&true) {
                 continue;
             }
-            let (
-                Type::Reference {
-                    mutable: true,
-                    pointee: declared_pointee,
-                },
-                Type::Reference {
-                    mutable: true,
-                    pointee: argument_pointee,
-                },
-            ) = (param, &argument.ty)
-            else {
-                continue;
-            };
-            if !matches!(
-                &**declared_pointee,
-                Type::Parameter(_) | Type::Projection { .. }
-            ) {
-                continue;
-            }
-            if matches!(&**argument_pointee, Type::Slice(_)) {
-                *value = value.clone().member("genericPlace");
-                continue;
-            }
-            if !mutable_reference_is_object(argument_pointee) {
-                continue;
-            }
-            let object = if self.settled(value) {
-                value.clone()
-            } else {
-                self.spill(value.clone(), out)
-            };
-            *value = self.lent_object_reference(object, argument_pointee, span)?;
+            self.lend_generic_place(value, (&argument.ty, param), bounds, span, out)?;
         }
         Some(())
     }
 
+    /// A call of the requirement `site` names on its witness: its arguments as the requirement
+    /// takes them, then the witnesses of the method's own bounds, the layouts and the values of
+    /// the const parameters it is handed, the drops of its own type parameters and the caller's
+    /// location.
     pub(crate) fn witness_method_call(
         &mut self,
         site: &WitnessCall<'_>,
@@ -228,21 +196,21 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let places: Vec<Option<&Type>> = (0..arguments.len())
-            .map(|position| declared_place(site.params, site.lending, position))
+        let passed: Vec<bool> = (0..arguments.len())
+            .map(|position| declared_place(site.params, site.lending, position).is_some())
             .collect();
-        let passed: Vec<bool> = places.iter().map(Option::is_some).collect();
-        let generic_slices: Vec<bool> = places
-            .iter()
-            .map(|place| {
-                place.is_some_and(|ty| matches!(ty, Type::Parameter(_) | Type::Projection { .. }))
-            })
+        let mut passed_arguments = self.passed_arguments(&passed, arguments, span, out)?;
+        let bounds: Vec<&TraitRef> = site
+            .trait_item
+            .map(|trait_item| &trait_item.generics)
+            .into_iter()
+            .chain([site.generics])
+            .flat_map(|generics| &generics.bounds)
             .collect();
-        let mut passed_arguments =
-            self.passed_arguments(&passed, &generic_slices, arguments, span, out)?;
         self.lent_generic_places(
             &mut passed_arguments.values,
             (arguments, site.params, &passed),
+            &bounds,
             span,
             out,
         )?;
@@ -273,6 +241,7 @@ impl<'ir> Lowering<'ir, '_> {
             named_at: None,
             selected: site.receiver,
             self_ty: site.called_on,
+            given: Some(output),
         };
         let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
         let handed = self.handed_callables(
@@ -366,25 +335,6 @@ impl<'ir> Lowering<'ir, '_> {
                 self.boxed_selves(called, site.output, self_ty, BoxedToward::Body, span)?
             }
             None => called,
-        };
-        let projected_slice = matches!(
-            (site.output, output),
-            (
-                Type::Reference {
-                    mutable: true,
-                    pointee: declared,
-                },
-                Type::Reference {
-                    mutable: true,
-                    pointee: returned,
-                },
-            ) if matches!(declared.as_ref(), Type::Projection { .. })
-                && matches!(returned.as_ref(), Type::Slice(_))
-        );
-        let called = if projected_slice {
-            Runtime::MutSlice.value().call_labelled("slice", called)
-        } else {
-            called
         };
         self.finish_passed(passed_arguments.deferred, called, output, span, out)
     }

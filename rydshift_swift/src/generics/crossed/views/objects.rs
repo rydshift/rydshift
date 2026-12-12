@@ -123,9 +123,11 @@ impl Lowering<'_, '_> {
                 .error(span, "rydshift: a trait impl the crate does not have");
             return None;
         };
-        let Some((inherited_within, _)) =
-            self.module
-                .impl_instantiation(inherited_impl, &inherited.type_arguments, span)?
+        let Some((inherited_within, _)) = self.module.impl_instantiation(
+            inherited_impl,
+            (&inherited.type_arguments, &inherited.nested),
+            span,
+        )?
         else {
             return Some(());
         };

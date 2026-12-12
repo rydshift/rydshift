@@ -30,6 +30,7 @@ pub fn holding_closures(mut file: File) -> File {
 fn declaration_held(declaration: &mut Declaration) {
     match declaration {
         Declaration::Function(function)
+        | Declaration::Disfavored(function)
         | Declaration::Entry(function)
         | Declaration::Override(function)
         | Declaration::Private(function) => {

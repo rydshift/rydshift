@@ -256,7 +256,7 @@ impl SwiftCodegen<'_> {
         reached: &mut Vec<ReachedStandard>,
     ) -> Option<()> {
         let trait_item = self.context.index.trait_item(shape.symbol)?;
-        let trait_name = self.symbol_name(shape.symbol)?;
+        let trait_name = self.object_trait_name(shape.symbol)?;
         for supertrait in &shape.supertraits {
             match supertrait.inherited {
                 Inherited::Standard(standard) => {

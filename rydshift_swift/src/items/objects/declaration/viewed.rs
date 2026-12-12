@@ -37,7 +37,7 @@ impl SwiftCodegen<'_> {
         form: ViewForm,
         place: SpanId,
     ) -> Option<Option<SwiftFunction>> {
-        let trait_name = self.symbol_name(shape.symbol)?;
+        let trait_name = self.object_trait_name(shape.symbol)?;
         let (witness, output) = match form {
             ViewForm::Fixed => {
                 let object = self.standard_supertrait_object(shape, supertrait, opened);

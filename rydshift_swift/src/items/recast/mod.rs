@@ -8,6 +8,7 @@
 //! (`Crossing::Placed`, the runtime's `Placing.swift`).
 
 mod keyed;
+mod lent;
 
 use std::cell::Cell;
 
@@ -17,6 +18,7 @@ use crate::items::traits::erased_associated::erased_value;
 use crate::runtime::{MODULE, Runtime};
 use crate::swift::{Argument, Expression, Statement, Thrown, Throws, Type as SwiftType};
 use keyed::recast_keyed;
+use lent::recast_lent;
 
 /// The runtime's types that hold values of their one argument, each made again of them crossed:
 /// a vector, a deque and a box, by `crossed`, and in a place by `placed`.
@@ -126,6 +128,14 @@ pub(crate) fn swift_arguments<'ty>(ty: &'ty SwiftType, name: &str) -> Option<&'t
         | SwiftType::Existential(_)
         | SwiftType::Opaque(_)
         | SwiftType::Member { .. } => None,
+    }
+}
+
+/// Swift's slice of an array of `element`.
+fn swift_slice(element: &SwiftType) -> SwiftType {
+    SwiftType::Named {
+        path: vec!["Swift".to_owned(), "ArraySlice".to_owned()],
+        arguments: vec![element.clone()],
     }
 }
 
@@ -379,6 +389,9 @@ pub(crate) fn recast_crossing(
                 },
             },
         ]));
+    }
+    if let Some(lent) = recast_lent(value.clone(), (from, to)) {
+        return Some(lent);
     }
     remade.remade(value, (from, to), leaf, crossing)
 }

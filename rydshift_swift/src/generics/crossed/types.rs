@@ -19,7 +19,7 @@ use crate::types::{mutable_reference_is_object, runtime_future_output};
 
 impl SwiftCodegen<'_> {
     /// The Swift type the callee holds a value of `declared`, a type of its own, as.
-    pub(in crate::generics) fn callee_type(
+    pub(crate) fn callee_type(
         &self,
         declared: &Type,
         instantiation: &Instantiation,
@@ -33,13 +33,13 @@ impl SwiftCodegen<'_> {
                 Held::Impl { declared, within } => self.callee_type(declared, within, span),
             };
         }
-        // The callee holds a value of an associated type generic over parameters of its own as
-        // `Any`.
+        // The callee holds a value of an associated type generic over parameters of its own, or of
+        // what such a type's bound gives, as `Any`.
         if let Type::Projection {
             trait_ref,
             associated,
         } = declared
-            && self.erased_projection(trait_ref, associated).is_some()
+            && self.held_as_any(trait_ref, associated)
         {
             return Some(erased_value());
         }
@@ -52,6 +52,15 @@ impl SwiftCodegen<'_> {
                 .map(|part| self.callee_type(part, instantiation, span))
                 .collect()
         };
+        if self.generic_place(declared, instantiation).is_some()
+            && let Type::Reference { pointee, .. } = declared
+        {
+            return Some(Runtime::MutRef.ty(vec![self.callee_type(
+                pointee,
+                instantiation,
+                span,
+            )?]));
+        }
         match declared {
             // An `AssertUnwindSafe` of a callable, as the callee calls it.
             Type::Parameter(_)
@@ -272,6 +281,13 @@ impl SwiftCodegen<'_> {
                     arguments.push(self.callee_type(part, instantiation, span)?);
                 }
                 Some(SwiftType::Named { path, arguments })
+            }
+            // A future of the runtime's of what the two sides hold otherwise.
+            Type::Std(StdType::Future, parts)
+                if let Some(output) = parts.first()
+                    && self.held_otherwise(output, instantiation) =>
+            {
+                Some(Runtime::Future.ty(vec![self.callee_type(output, instantiation, span)?]))
             }
             // What Swift writes alike on both sides is the caller's.
             Type::Std(..) | Type::Projection { .. } | Type::TraitObject(_)

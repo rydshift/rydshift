@@ -6,7 +6,7 @@
 use std::borrow::Cow;
 
 use rydshift_ir::call::{Call, MethodArguments, Proof, ProofSource, TraitId};
-use rydshift_ir::generics::{GenericParam, GenericParamId};
+use rydshift_ir::generics::{GenericParam, GenericParamId, TraitRef};
 use rydshift_ir::item::{CallerKind, RequirementCaller};
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -20,7 +20,6 @@ use crate::items::inout::handed;
 use crate::items::names::shim_name;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
-use crate::types::mutable_reference_is_object;
 use crate::types::substituted::substituted;
 
 /// A method of a trait as a value, and where it reports a panic where it tracks its caller.
@@ -32,12 +31,13 @@ pub(crate) struct TraitFunctionValue<'ir> {
 }
 
 impl<'ir> Lowering<'ir, '_> {
-    /// The generic function `symbol`, of a module or of a type's own impl, as a value at what
-    /// `call` names it at.
+    /// The generic function `symbol`, of a module or of a type's own impl, as a value of `ty` at
+    /// what `call` names it at.
     pub(crate) fn generic_function_value(
         &mut self,
         symbol: SymbolId,
         call: &'ir Call,
+        ty: &Type,
         span: SpanId,
     ) -> Option<SwiftExpression> {
         let context = self.module.context;
@@ -91,38 +91,44 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a function with no path to it");
             return None;
         };
+        let Type::Function {
+            params: instantiated,
+            output,
+            ..
+        } = ty
+        else {
+            self.module.error(
+                span,
+                "rydshift: a generic function as a value of no function's type",
+            );
+            return None;
+        };
         let mut taken = Vec::new();
-        let mut instantiated = Vec::new();
-        let declared_params = function.parameter_types();
-        for declared in &declared_params {
-            let ty = substituted(declared, &params, &call.type_arguments);
-            taken.push((self.fresh("argument"), self.ty(&ty, span)?));
-            instantiated.push(ty);
+        for param in instantiated {
+            taken.push((self.fresh("argument"), self.ty(param, span)?));
         }
+        let declared_params = function.parameter_types();
+        let lending: Vec<&TraitRef> = bounds().collect();
         let mut body = Vec::new();
         let mut values = Vec::new();
         for (position, ((name, _), (declared, instantiated))) in taken
             .iter()
-            .zip(declared_params.iter().zip(&instantiated))
+            .zip(declared_params.iter().zip(instantiated))
             .enumerate()
         {
             let value = SwiftExpression::Name(name.clone());
-            if let Type::Reference {
-                mutable: true,
-                pointee: generic,
-            } = declared.as_ref()
-                && matches!(generic.as_ref(), Type::Parameter(_))
-                && let Type::Reference { pointee, .. } = instantiated
-                && mutable_reference_is_object(pointee)
-            {
-                if crate::items::inout::passed_place(function, position).is_some() {
-                    values.push(self.lent_object_inout(value, &mut body));
-                } else {
-                    values.push(self.lent_object_reference(value, pointee, span)?);
-                }
-            } else {
-                values.push(handed(function, position, value));
+            let passed = crate::items::inout::passed_place(function, position).is_some();
+            let mut value = handed(function, position, value);
+            if !passed {
+                self.lend_generic_place(
+                    &mut value,
+                    (instantiated, declared),
+                    &lending,
+                    span,
+                    &mut body,
+                )?;
             }
+            values.push(value);
         }
         // A closure is handed as a call hands its argument of the same type.
         let signature = Callee {
@@ -136,6 +142,7 @@ impl<'ir> Lowering<'ir, '_> {
             named_at: None,
             selected: None,
             self_ty: None,
+            given: Some(output),
         };
         let argument_types: Vec<&Type> = instantiated.iter().collect();
         let handed = self.handed_callables(
@@ -203,14 +210,13 @@ impl<'ir> Lowering<'ir, '_> {
                 values.push(self.caller_location(caller, span)?);
             }
         }
-        let output = substituted(&function.output, &params, &call.type_arguments);
         let called = self.given_back(callee.call(values).tried(), handed.given, span, &mut body)?;
-        let called = self.finish_passed(handed.deferred, called, &output, span, &mut body)?;
+        let called = self.finish_passed(handed.deferred, called, output, span, &mut body)?;
         body.push(Statement::Return(Some(called)));
         Some(SwiftExpression::Closure {
             params: taken,
             throws: Some(panics()),
-            output: self.ty(&output, span)?,
+            output: self.ty(output, span)?,
             body,
         })
     }
@@ -328,6 +334,10 @@ impl<'ir> Lowering<'ir, '_> {
         for param in params {
             taken.push((self.fresh("argument"), self.ty(param, span)?));
         }
+        let lending: Vec<&TraitRef> = [&trait_item.generics, &declared.generics]
+            .into_iter()
+            .flat_map(|generics| &generics.bounds)
+            .collect();
         let mut body = Vec::new();
         let mut arguments = Vec::new();
         for (position, ((name, _), (declared_param, instantiated))) in taken
@@ -336,25 +346,20 @@ impl<'ir> Lowering<'ir, '_> {
             .enumerate()
         {
             let value = SwiftExpression::Name(name.clone());
-            if let Type::Reference {
-                mutable: true,
-                pointee: generic,
-            } = declared_param
-                && let Type::Parameter(param) = generic.as_ref()
-                && !param.is_self
-                && let Type::Reference { pointee, .. } = instantiated
-                && mutable_reference_is_object(pointee)
-            {
-                if crate::items::inout::requirement_place(declared, position).is_some() {
-                    arguments.push(self.lent_object_inout(value, &mut body));
-                } else {
-                    arguments.push(self.lent_object_reference(value, pointee, span)?);
-                }
-            } else if crate::items::inout::requirement_place(declared, position).is_some() {
-                arguments.push(SwiftExpression::InOut(Box::new(value.member("value"))));
+            let passed = crate::items::inout::requirement_place(declared, position).is_some();
+            arguments.push(if passed {
+                SwiftExpression::InOut(Box::new(value.member("value")))
             } else {
-                arguments.push(value);
-            }
+                let mut value = value;
+                self.lend_generic_place(
+                    &mut value,
+                    (instantiated, declared_param),
+                    &lending,
+                    span,
+                    &mut body,
+                )?;
+                value
+            });
         }
         // A closure is handed as a call hands its argument of the same type.
         let signature = Callee {
@@ -368,6 +373,7 @@ impl<'ir> Lowering<'ir, '_> {
             named_at: None,
             selected: None,
             self_ty: None,
+            given: Some(output),
         };
         let argument_types: Vec<&Type> = params.iter().collect();
         let handed = self.handed_callables(

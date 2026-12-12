@@ -5,7 +5,8 @@
 //! struct `adts.rs`, a type of the standard library's `standard.rs`, an iterator `iterators.rs`, a
 //! range, an io adapter or a guard `adapters.rs`, an object of a trait of the crate's
 //! `objects.rs`, a pointer, cell or lock `shared.rs`, a place handed `inout` `inout.rs`, what
-//! Swift writes alike on both sides `alike.rs`, and what views a new iterator `views.rs`.
+//! Swift writes alike on both sides `alike.rs`, what views a new iterator `views.rs`, and a `&mut`
+//! of a type parameter's place `lent_places.rs`.
 
 pub(super) mod adapters;
 pub(crate) mod adts;
@@ -13,9 +14,10 @@ mod alike;
 mod erased;
 mod functions;
 mod inout;
-mod instantiation;
+pub(crate) mod instantiation;
 mod iterators;
 mod lent;
+pub(crate) mod lent_places;
 pub(crate) mod made;
 mod objects;
 mod placed;
@@ -30,7 +32,7 @@ mod types;
 pub(crate) mod views;
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamId};
+use rydshift_ir::generics::{GenericParam, GenericParamId, TraitRef};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
@@ -68,6 +70,8 @@ pub(crate) struct Instantiation {
     /// Each projection of `normalized` as the callee writes it, with the type the selected impl
     /// gives at the callee's types: what the callee holds a value of it as.
     pub(crate) declared: Vec<(Type, Type)>,
+    /// The callee's bounds, whose witnesses lend what some of them reach in a form of their own.
+    pub(super) bounds: Vec<TraitRef>,
 }
 
 /// A type parameter whose values the callee holds as another type of its own, and the glue that
@@ -201,6 +205,10 @@ impl<'ir> Lowering<'ir, '_> {
         if !self.module.held_otherwise(declared, instantiation) {
             return Some(value);
         }
+        if let Some(lent) = self.module.generic_place(declared, instantiation) {
+            let place = (declared, &lent);
+            return self.crossed_lent_place(value, place, (instantiation, toward), span, out);
+        }
         if let Some(crossed) = self.crossed_erased(&value, declared, instantiation, toward, span) {
             return crossed;
         }
@@ -235,23 +243,13 @@ impl<'ir> Lowering<'ir, '_> {
                     && instantiation.owning.contains(param)
                     && !self.module.is_owning(&instantiated) =>
             {
-                let owned = self.owning_moved_in(value, &instantiated, span, out)?;
-                // A fold's folder is called with no locations, as the runtime calls it.
-                let located = instantiation
-                    .erased
-                    .iter()
-                    .find(|erased| erased.param == *param)
-                    .is_none_or(|erased| erased.located);
-                if !located || self.module.takes_locations(&instantiated) {
-                    Some(owned)
-                } else {
-                    self.located_callable(owned, &instantiated, span, out)
-                }
+                self.crossed_to_owning(value, declared, param, instantiation, span, out)
             }
             Type::Parameter(param)
                 if toward == Toward::Caller
                     && instantiation.owning.contains(param)
                     && !self.module.is_owning(&instantiated)
+                    && !self.module.lends_place_to(param, instantiation)
                     && tracks(&instantiated) =>
             {
                 Some(value.member("function"))

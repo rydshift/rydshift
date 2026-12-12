@@ -54,7 +54,7 @@ impl SwiftCodegen<'_> {
         opened: &TraitObject,
         place: SpanId,
     ) -> Option<SwiftFunction> {
-        let trait_name = self.symbol_name(shape.symbol)?;
+        let trait_name = self.object_trait_name(shape.symbol)?;
         let object = self.viewed_object(shape, supertrait, symbol, opened, place)?;
         Some(SwiftFunction {
             name: viewed_requirement(&trait_name, &supertrait.witness),

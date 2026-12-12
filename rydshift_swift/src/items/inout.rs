@@ -90,9 +90,9 @@ fn passed_type<'ty>(ty: &'ty Type, lending: Option<&Lending>) -> Option<&'ty Typ
     else {
         return None;
     };
-    // A parameter can be replaced by a reference-semantic runtime object. Its requirement must
+    // A parameter or a projection can be a reference-semantic runtime object. Its requirement must
     // take `MutRef`; an impl for an object meets it through the lent-member adapter.
-    if matches!(**pointee, Type::Parameter(_)) {
+    if matches!(**pointee, Type::Parameter(_) | Type::Projection { .. }) {
         return None;
     }
     // A `&mut` that is the runtime's object is the object, whose contents change in place.

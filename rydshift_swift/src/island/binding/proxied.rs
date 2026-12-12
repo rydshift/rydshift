@@ -13,7 +13,8 @@ use rydshift_ir::types::Type;
 
 use super::{island_member, param_name};
 use crate::SwiftCodegen;
-use crate::body::{Lowering, MachineScope};
+use crate::body::Lowering;
+use crate::body::scope::MachineScope;
 use crate::items::Member;
 use crate::items::inout::member_place;
 use crate::runtime::island::IslandMember;
@@ -180,6 +181,13 @@ impl<'ir> SwiftCodegen<'ir> {
             generics: signature.witnesses.generics.clone(),
             requirements: signature.witnesses.requirements.clone(),
             inputs: params.clone(),
+            conforming: match member {
+                Member::TraitDefault(trait_item) => Some(self.default_scope(trait_item)?),
+                Member::Module
+                | Member::Inherent(_)
+                | Member::Platform(_)
+                | Member::TraitImpl { .. } => None,
+            },
         });
         let proxies = CallProxies {
             proxied,

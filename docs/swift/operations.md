@@ -37,7 +37,9 @@ Operands evaluated before one that leaves early are held in optionals. A jump or
 operands before the scoped temporaries made while evaluating the later operand. Their storage is
 declared before lowering the later operand, so cleanup generated inside a nested expression reaches
 it. An operand live across a suspension is lifted in that holder, whose active unwind handler drops
-it when the future is cancelled (`body/operands.rs`).
+it when the future is cancelled (`body/operands.rs`). An operand that nests many expressions one in
+another is held in a constant of its own first, as Swift's parser takes source nested no more than
+256 deep.
 
 ## Ranges
 

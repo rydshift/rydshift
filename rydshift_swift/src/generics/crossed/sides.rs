@@ -77,6 +77,24 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
+    /// `target`, a place of what `given` says, as the place of the same value as its caller holds
+    /// it: what is written to it is crossed back.
+    pub(crate) fn given_place(
+        &mut self,
+        target: SwiftExpression,
+        given: &GivenBack,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        let place = self.crossed_target(
+            target,
+            &given.declared,
+            &given.instantiation,
+            Toward::Caller,
+            span,
+        )?;
+        Some(place.member("value"))
+    }
+
     /// What a call of a function the crate gives back, as its caller holds it.
     pub(crate) fn given_back(
         &mut self,

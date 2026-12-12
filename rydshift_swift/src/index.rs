@@ -36,7 +36,7 @@ pub(crate) enum Owner<'ir> {
 pub(crate) struct CrateIndex<'ir> {
     own: CrateKey,
     modules: FxHashMap<ModuleId, &'ir Module>,
-    /// The Swift module of each crate the crate links, by its key.
+    /// The Swift module of the crate and of each it links, by its key.
     crates: FxHashMap<CrateKey, String>,
     /// The Swift modules of other crates a path has named since the module being generated began,
     /// which its file imports.
@@ -260,15 +260,14 @@ impl<'ir> CrateIndex<'ir> {
         Ok(CrateIndex {
             own: krate.key,
             modules,
-            crates: krate
-                .linked
-                .iter()
-                .map(|linked| {
-                    Ok((
-                        linked.key,
-                        paths::swift_module(&linked.name, &linked.origin)?,
-                    ))
-                })
+            crates: std::iter::once((krate.key, &krate.name, &krate.origin))
+                .chain(
+                    krate
+                        .linked
+                        .iter()
+                        .map(|linked| (linked.key, &linked.name, &linked.origin)),
+                )
+                .map(|(key, name, origin)| Ok((key, paths::swift_module(name, origin)?)))
                 .collect::<Result<_, String>>()?,
             named: RefCell::new(BTreeSet::new()),
             reexports: reexport_names(krate, |symbol| match renamed.get(&symbol) {
@@ -360,6 +359,17 @@ impl<'ir> CrateIndex<'ir> {
             Some(renamed) => Some(renamed.clone()),
             None => Some(krate.symbols.get(symbol)?.name.clone()),
         }
+    }
+
+    /// The path of an item of a module from the Swift module of the crate that declares it, the
+    /// same in every crate that names it.
+    pub(crate) fn declared_path(&self, krate: &Crate, symbol: SymbolId) -> Option<Vec<String>> {
+        let declared = krate.symbols.get(symbol)?;
+        let module = self.modules.get(&declared.module)?;
+        let mut path = vec![self.crates.get(&symbol.krate)?.clone()];
+        path.extend(paths::namespace(module).into_iter().skip(1));
+        path.push(self.item_name(krate, symbol)?);
+        Some(path)
     }
 
     pub(crate) fn path(&self, krate: &Crate, symbol: SymbolId) -> Option<Vec<String>> {

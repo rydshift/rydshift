@@ -4,6 +4,7 @@ Async functions and blocks, futures, wakers and pinning. What each status means 
 
 | Fixture | TypeScript | Swift | Kotlin | C# |
 | --- | --- | --- | --- | --- |
+| `fixtures::async_borrowed_locals` | held | held | not held | not held |
 | `fixtures::async_borrows` | held | held | not held | not held |
 | `fixtures::async_captures` | held | held | not held | not held |
 | `fixtures::async_parameter_drops` | held | held | not held | not held |

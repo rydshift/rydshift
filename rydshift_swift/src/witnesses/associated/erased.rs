@@ -120,6 +120,17 @@ impl SwiftCodegen<'_> {
                 })
     }
 
+    /// Whether generic code that proves `trait_ref` holds a value of its `associated` as `Any`: of
+    /// an associated type generic over parameters of its own, or of one of such a type's bounds.
+    pub(crate) fn held_as_any(&self, trait_ref: &TraitRef, associated: &AssociatedTypeId) -> bool {
+        self.erased_projection(trait_ref, associated).is_some()
+            || matches!(
+                &trait_ref.self_ty,
+                Type::Projection { trait_ref, associated }
+                    if self.held_as_any(trait_ref, associated)
+            )
+    }
+
     /// Whether `trait_ref` is a bound of a value generic code holds as `Any` of an associated
     /// type generic over parameters of its own, whose own associated types it holds as `Any` too.
     pub(crate) fn erased_member(&self, trait_ref: &TraitRef) -> bool {

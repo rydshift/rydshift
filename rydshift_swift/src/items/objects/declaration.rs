@@ -144,7 +144,7 @@ impl<'ir> SwiftCodegen<'ir> {
         };
         let (_, namespace_name) = self.object_name(shape.symbol, span)?;
         let (_, protocol_name) = self.object_protocol_name(shape.symbol, span)?;
-        let trait_name = self.symbol_name(shape.symbol)?;
+        let trait_name = self.object_trait_name(shape.symbol)?;
         let opened = associated_parameters(shape);
         let object = self.object_type_of(&opened, span)?;
         // The protocol and its conformers name the witness of a bound of an associated type as an

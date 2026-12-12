@@ -105,7 +105,9 @@ impl Lowering<'_, '_> {
         else {
             return None;
         };
-        self.module.erased_projection(trait_ref, associated)?;
+        if !self.module.held_as_any(trait_ref, associated) {
+            return None;
+        }
         Some(match toward {
             Toward::Callee => Some(value.clone()),
             Toward::Caller => self

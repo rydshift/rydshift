@@ -17,6 +17,10 @@ use crate::swift::throws::{
 };
 use crate::swift::{Catch, Expression as SwiftExpression, Statement, Type as SwiftType};
 
+/// How many expressions an operand nests one in another before it is held in a constant of its
+/// own: Swift's parser takes no source nested more than 256 deep.
+const NESTED: usize = 48;
+
 /// Where an operand that owns a value is: the name of the optional it would be held in, until a
 /// later operand may leave early, and that optional from then on.
 enum Holding {
@@ -84,7 +88,12 @@ impl<'ir> Lowering<'ir, '_> {
                 );
             }
             let mut needed = Vec::new();
-            let mut value = self.value(operand, &mut needed);
+            let mut value = match self.value(operand, &mut needed) {
+                Some(nested) if nested.nests_past(NESTED) => {
+                    Some(self.spill_typed(nested, &operand.ty, operand.span, &mut needed)?)
+                }
+                value => value,
+            };
             let exit = if waiting && self.close_operands(operand.span)? {
                 Exit::Leaves
             } else {

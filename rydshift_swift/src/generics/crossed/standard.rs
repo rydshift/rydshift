@@ -275,6 +275,14 @@ impl Lowering<'_, '_> {
                 let there = self.placed_crossing(held, instantiation, toward, span)?;
                 Some(value.member("crossed").call(vec![there]))
             }
+            // A future crosses as a view that polls it, where what it gives is held otherwise.
+            Type::Std(StdType::Future, parts)
+                if let Some(output) = parts.first()
+                    && self.module.held_otherwise(output, instantiation) =>
+            {
+                let there = self.placed_crossing(output, instantiation, toward, span)?;
+                Some(value.member("crossed").call(vec![there]))
+            }
             // What Swift writes alike on both sides crosses as itself.
             Type::Std(..) if self.module.written_alike(declared, instantiation, span) => {
                 Some(value)

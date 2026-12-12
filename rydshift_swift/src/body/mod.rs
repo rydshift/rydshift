@@ -32,6 +32,7 @@ mod reassigned;
 pub(crate) mod references;
 mod resume;
 mod returns;
+pub(crate) mod scope;
 mod suspend;
 mod temporaries;
 
@@ -47,16 +48,8 @@ use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
-use crate::swift::{Generic, Param, Requirement};
-
-/// The generic and value context a generated async machine receives from its maker.
-#[derive(Clone)]
-pub(crate) struct MachineScope {
-    pub(crate) generics: Vec<Generic>,
-    pub(crate) requirements: Vec<Requirement>,
-    pub(crate) inputs: Vec<Param>,
-}
 use crate::types::mutable_reference_is_object;
+use scope::MachineScope;
 
 /// Where a lowered expression's value goes.
 #[derive(Clone)]
@@ -142,6 +135,9 @@ pub(crate) struct Lowering<'ir, 'module> {
     /// The Swift names of the locals with glue declared without their value: optionals until
     /// they are given one, each read unwrapped.
     unset: BTreeSet<String>,
+    /// The Swift names an async block reads variables of the code around it by, each the `MutRef`
+    /// of one.
+    lent_locals: BTreeSet<String>,
     /// Whether each alternative of each or-pattern matched holds, in order: the first that holds
     /// is the one that matched, which says what moved out through it.
     alternatives: BTreeMap<AlternativesId, Vec<SwiftExpression>>,
@@ -188,6 +184,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
             temporaries: Vec::new(),
             letting: Vec::new(),
             unset: BTreeSet::new(),
+            lent_locals: BTreeSet::new(),
             alternatives: BTreeMap::new(),
             caller_consumed: false,
             caller: locations::CALLER.to_owned(),
@@ -257,8 +254,6 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
     /// Declares the Swift name of `local`, bound at `span`.
     pub(crate) fn declare(&mut self, local: LocalId, span: SpanId) -> String {
         let wanted = match self.body.local(local) {
-            // Swift reserves `self`, which a method's receiver is named in Rust.
-            Some(declared) if declared.name == "self" => "this".to_owned(),
             // A parameter a wildcard takes is still owned, and dropped, by its name.
             Some(declared) if declared.name == "_" => "ignored".to_owned(),
             Some(declared) => declared.name.clone(),
@@ -353,10 +348,13 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
     }
 
     /// How the local the Swift name `name` holds is read: unwrapped, where it was declared
-    /// without its value.
+    /// without its value, and through its place, where an async block was made with that.
     pub(crate) fn local_read(&self, name: String) -> SwiftExpression {
         if self.unset.contains(&name) {
             return SwiftExpression::Forced(Box::new(SwiftExpression::Name(name)));
+        }
+        if self.lent_locals.contains(&name) {
+            return SwiftExpression::Name(name).member("value");
         }
         SwiftExpression::Name(name)
     }

@@ -52,12 +52,12 @@ impl Lowering<'_, '_> {
         let Some((adt, shape)) = shape else {
             return self.module.unsupported(Some(span), CROSSING);
         };
+        let (from, to) = self.sides(declared, instantiation, toward, span)?;
         // A struct met again inside itself, as a chain holds the rest of the chain, crosses
-        // through the local function its outer crossing declares.
+        // through the local function its outer crossing declares; one of other types, as a
+        // `Mapped` of a `Mapped` is, crosses on its own.
         if let Some(recurring) = self.struct_crossings.iter_mut().find(|recurring| {
-            recurring.declared == *declared
-                && recurring.toward == toward
-                && recurring.crossing == crossing
+            recurring.from == from && recurring.to == to && recurring.crossing == crossing
         }) {
             recurring.recurs = true;
             let called = SwiftExpression::name(&recurring.function).call(vec![value]);
@@ -66,12 +66,11 @@ impl Lowering<'_, '_> {
                 Crossing::Placed => called,
             });
         }
-        let (from, to) = self.sides(declared, instantiation, toward, span)?;
         let parameter = self.fresh("crossing");
         let function = self.fresh("crossed");
         self.struct_crossings.push(StructCrossing {
-            declared: declared.clone(),
-            toward,
+            from: from.clone(),
+            to: to.clone(),
             crossing,
             function: function.clone(),
             recurs: false,
@@ -390,8 +389,8 @@ fn kept_argument(destructor: SwiftExpression) -> Argument {
 /// A struct being crossed to a side of a generic call, and the local function that crosses it
 /// where it is met again inside itself.
 pub(crate) struct StructCrossing {
-    declared: Type,
-    toward: Toward,
+    from: SwiftType,
+    to: SwiftType,
     crossing: Crossing,
     function: String,
     recurs: bool,

@@ -2,9 +2,11 @@
 //! glue moved in as itself, and a function, a closure that owns nothing or a borrow of one made
 //! an `Owning` with nothing to drop.
 
+use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
 
+use super::super::crossed::{Instantiation, Toward};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::runtime::owning::owning_of;
@@ -92,6 +94,7 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         value: SwiftExpression,
         held: &Type,
+        (param, instantiation): (&GenericParamId, &Instantiation),
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -100,6 +103,16 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             self.owning_moved_in(value, held, span, out)?
         };
+        if self.module.lends_place_to(param, instantiation) {
+            return self.crossed_callable(
+                owned,
+                &Type::Parameter(param.clone()),
+                (instantiation, Toward::Callee),
+                true,
+                span,
+                out,
+            );
+        }
         if self.module.takes_locations(held) {
             return Some(owned);
         }

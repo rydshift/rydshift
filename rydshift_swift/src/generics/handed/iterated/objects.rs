@@ -287,8 +287,9 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let types = proof.map_or(&[][..], |proof| proof.type_arguments.as_slice());
+        let proofs = proof.map_or(&[][..], |proof| &*proof.nested);
         Some(
-            match self.impl_instantiation(implementation, types, span)? {
+            match self.impl_instantiation(implementation, (types, proofs), span)? {
                 Some((within, _)) => SlotSide {
                     object: object_at(object, &|ty| at_impl(ty, trait_item, implementation)),
                     held: Held::Impl(Box::new(ImplHeld {

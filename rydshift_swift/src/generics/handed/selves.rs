@@ -1,7 +1,9 @@
 //! A type parameter of generic code a call instantiates at a type whose impl of one of the
-//! parameter's bounds has a witness instantiated at a crossed iterator (`iterated.rs`): the
-//! callee holds a value of it as that impl holds its `Self`, each of the impl's parameters handed
-//! a crossed iterator as that iterator, and the call hands the glue of what the callee holds.
+//! parameter's bounds holds its `Self` otherwise than the caller: one that holds a callable the
+//! impl takes as a function, or an iterator whose witness is a crossed one's (`iterated.rs`). The
+//! callee holds a value of it as that impl does, and the call hands the glue of what it holds.
+
+use std::cell::Cell;
 
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::generics::{GenericArgument, GenericParamId, TraitRef};
@@ -10,8 +12,8 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::super::crossed::{Held, Instantiation, StandIn};
-use super::Callee;
 use super::iterated::Iterated;
+use super::{Callee, callee_bounds, selecting};
 use crate::SwiftCodegen;
 use crate::drops::glues::{glue_shape, projected_parameter};
 use crate::items::traits::erased_associated::erased_value;
@@ -19,6 +21,22 @@ use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
 use crate::types::parameter;
 use crate::types::substituted::substituted;
+
+/// Whether an impl may hold a value of `ty` otherwise than its caller: one that holds a callable,
+/// a `&mut` or what a trait's impl gives.
+fn may_differ(ty: &Type) -> bool {
+    let differs = Cell::new(false);
+    ty.replaced(&|part| {
+        if matches!(
+            part,
+            Type::Function { .. } | Type::Reference { mutable: true, .. } | Type::Projection { .. }
+        ) {
+            differs.set(true);
+        }
+        None
+    });
+    differs.get()
+}
 
 /// The proof of `target` among `proof` and the proofs of its supertraits, as an impl proves a
 /// trait a bound of it reaches.
@@ -58,36 +76,47 @@ pub(super) fn held_glues(instantiation: &Instantiation) -> Vec<(GenericParamId, 
 type Normalized = Vec<(Type, Type)>;
 
 impl SwiftCodegen<'_> {
-    /// Each type parameter of `callee` that `instantiation` instantiates at a type whose impl
-    /// of one of the parameter's bounds, by the call's proofs, has a witness instantiated at a
-    /// crossed iterator: held as that impl holds its `Self`.
+    /// Each type parameter of `callee` that the impl of one of its bounds, by the call's proofs,
+    /// holds its `Self` as another type for (`parameter_selves`).
     pub(super) fn impl_selves(
         &self,
         callee: &Callee<'_>,
         instantiation: &Instantiation,
         span: SpanId,
     ) -> Option<Vec<StandIn>> {
+        let bounds: Vec<TraitRef> = callee_bounds(callee).cloned().collect();
+        self.parameter_selves(&bounds, selecting(callee), instantiation, span)
+    }
+
+    /// Each type parameter `bounds` hold that `instantiation` instantiates at a type whose impl of
+    /// one of them, among `proofs`, holds its `Self` otherwise than the caller holds that type: a
+    /// callable in it as a function, an iterator as the runtime's view of one, and what another
+    /// impl of its own bounds holds otherwise as that impl does.
+    pub(super) fn parameter_selves<'proof>(
+        &self,
+        bounds: &[TraitRef],
+        proofs: impl Iterator<Item = &'proof Proof> + Clone,
+        instantiation: &Instantiation,
+        span: SpanId,
+    ) -> Option<Vec<StandIn>> {
         let mut selves: Vec<StandIn> = Vec::new();
-        let bounds = callee
-            .parent
-            .into_iter()
-            .chain([callee.own])
-            .flat_map(|generics| &generics.bounds);
         for bound in bounds {
             let Type::Parameter(param) = &bound.self_ty else {
                 continue;
             };
-            if param.is_self
-                || instantiation
-                    .erased
-                    .iter()
-                    .any(|erased| erased.param == *param)
+            if instantiation
+                .erased
+                .iter()
+                .any(|erased| erased.param == *param)
                 || selves.iter().any(|known| known.param == *param)
             {
                 continue;
             }
             let handed = instantiation.instantiated(&bound.self_ty);
-            let Some(proof) = callee.proofs.iter().find(|proof| {
+            if !may_differ(&handed) {
+                continue;
+            }
+            let Some(proof) = proofs.clone().find(|proof| {
                 proof.trait_ref.trait_id == bound.trait_id && proof.trait_ref.self_ty == handed
             }) else {
                 continue;
@@ -98,15 +127,17 @@ impl SwiftCodegen<'_> {
             let Some(implementation) = self.context.index.implementation(symbol) else {
                 continue;
             };
-            let Some((mut within, iterated)) =
-                self.impl_instantiation(implementation, &proof.type_arguments, span)?
+            let Some((within, iterated)) = self.impl_instantiation(
+                implementation,
+                (&proof.type_arguments, &proof.nested),
+                span,
+            )?
             else {
                 continue;
             };
-            if iterated.is_empty() {
+            if iterated.is_empty() && !self.held_otherwise(&implementation.self_ty, &within) {
                 continue;
             }
-            within.normalized = self.impl_normalized(implementation, proof, &within, span)?;
             let glue = self.held_glue(implementation, (&proof.nested, &iterated), &within, span)?;
             selves.push(StandIn {
                 param: param.clone(),
@@ -384,12 +415,13 @@ impl SwiftCodegen<'_> {
     }
 
     /// Each projection `implementation`'s `Self` names, as `within` instantiates it, with the
-    /// type the impl that proves it gives, where the call, by `proof`, selects that impl: a
+    /// type the impl that proves it gives, where the call, by `proofs`, those of the impl's
+    /// bounds, selects that impl: a
     /// projection the caller's own bound proves stays the caller's projection.
     pub(crate) fn impl_normalized(
         &self,
         implementation: &Impl,
-        proof: &Proof,
+        proofs: &[Proof],
         within: &Instantiation,
         span: SpanId,
     ) -> Option<Vec<(Type, Type)>> {
@@ -409,14 +441,11 @@ impl SwiftCodegen<'_> {
             else {
                 continue;
             };
-            let found = witnessed
-                .iter()
-                .zip(&proof.nested)
-                .find_map(|(bound, nested)| {
-                    (bound.self_ty == trait_ref.self_ty)
-                        .then(|| proved(nested, trait_ref))
-                        .flatten()
-                });
+            let found = witnessed.iter().zip(proofs).find_map(|(bound, nested)| {
+                (bound.self_ty == trait_ref.self_ty)
+                    .then(|| proved(nested, trait_ref))
+                    .flatten()
+            });
             let Some(selected) = found else {
                 continue;
             };

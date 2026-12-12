@@ -38,27 +38,27 @@ Each cell is how many of the fixtures the back end builds it is held to.
 <!-- capabilities: held -->
 | Area | TypeScript | Swift | Kotlin | C# |
 | --- | --- | --- | --- | --- |
-| [Async](async.md) | 14 of 14 | 14 of 14 | 0 of 14 | 0 of 14 |
+| [Async](async.md) | 15 of 15 | 15 of 15 | 0 of 15 | 0 of 15 |
 | [Boxes, cells and copy-on-write](cells.md) | 9 of 9 | 9 of 9 | 0 of 9 | 0 of 9 |
 | [Closures and function values](closures.md) | 36 of 36 | 36 of 36 | 0 of 36 | 0 of 36 |
 | [Collections and slices](collections.md) | 62 of 62 | 62 of 62 | 0 of 62 | 0 of 62 |
-| [Crates, dependencies and layouts](crates.md) | 29 of 29 | 29 of 29 | 0 of 29 | 0 of 29 |
+| [Crates, dependencies and layouts](crates.md) | 31 of 31 | 31 of 31 | 0 of 31 | 0 of 31 |
 | [Drops and ownership](drops.md) | 62 of 62 | 62 of 62 | 0 of 62 | 0 of 62 |
 | [Expressions, items and values](language.md) | 76 of 76 | 76 of 76 | 0 of 76 | 0 of 76 |
 | [Files, processes, I/O and the environment](system.md) | 27 of 27 | 27 of 27 | 0 of 27 | 0 of 27 |
 | [Formatting](formatting.md) | 21 of 21 | 21 of 21 | 0 of 21 | 0 of 21 |
 | [Integers and floats](numbers.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
-| [Islands](islands.md) | 110 of 110 | 110 of 110 | 0 of 110 | 0 of 110 |
+| [Islands](islands.md) | 112 of 112 | 112 of 112 | 0 of 112 | 0 of 112 |
 | [Iterators](iterators.md) | 63 of 63 | 63 of 63 | 0 of 63 | 0 of 63 |
 | [Memory, layouts and pointers](memory.md) | 37 of 37 | 37 of 37 | 0 of 37 | 0 of 37 |
-| [Panics, binaries and exit status](panics.md) | 68 of 68 | 68 of 68 | 0 of 68 | 0 of 68 |
+| [Panics, binaries and exit status](panics.md) | 72 of 72 | 72 of 72 | 0 of 72 | 0 of 72 |
 | [Patterns](patterns.md) | 18 of 18 | 18 of 18 | 0 of 18 | 0 of 18 |
 | [Platforms and projects](platforms.md) | 18 of 18 | 39 of 39 | n/a | n/a |
-| [Rejections](rejections.md) | 52 of 52 | 44 of 44 | 0 of 27 | 0 of 27 |
+| [Rejections](rejections.md) | 54 of 54 | 46 of 46 | 0 of 29 | 0 of 29 |
 | [Text](text.md) | 17 of 17 | 17 of 17 | 0 of 17 | 0 of 17 |
 | [Threads and atomics](threads.md) | 20 of 20 | 20 of 20 | 0 of 20 | 0 of 20 |
-| [Traits, generics and trait objects](traits.md) | 142 of 142 | 142 of 142 | 0 of 142 | 0 of 142 |
+| [Traits, generics and trait objects](traits.md) | 150 of 150 | 150 of 150 | 0 of 150 | 0 of 150 |
 | [Translation settings and decisions](settings.md) | 36 of 36 | 21 of 21 | 0 of 20 | 0 of 20 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
-| Total | 978 of 978 | 976 of 976 | 0 of 919 | 0 of 919 |
+| Total | 997 of 997 | 995 of 995 | 0 of 938 | 0 of 938 |
 <!-- capabilities: end -->

@@ -1,6 +1,7 @@
 //! Values of structs and enums, of the crate's and of the standard library's (`standard.rs`):
 //! building them, reading their fields, and the patterns that take them apart.
 
+mod fields;
 mod path_patterns;
 pub(super) mod process_output;
 pub(super) mod standard;
@@ -17,7 +18,7 @@ use rydshift_ir::types::Type;
 
 use super::Lowering;
 use super::patterns::Matched;
-use crate::generics::handed::Callee;
+use crate::generics::crossed::lent_places::names_generic_place;
 use crate::items::{VARIANT, accessor, field_name};
 use crate::runtime::thrown::panics;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
@@ -135,22 +136,10 @@ impl<'ir> Lowering<'ir, '_> {
                 })
                 .collect::<Option<Vec<_>>>()?;
             let argument_types: Vec<&Type> = fields.iter().map(|(_, value)| &value.ty).collect();
-            let callee = Callee {
-                parent: None,
-                own: &adt.generics,
-                params: declared_fields,
-                lending: &[],
-                output: &made.ty,
-                folds: None,
-                proofs,
-                named_at: None,
-                selected: None,
-                self_ty: None,
-            };
-            self.handed_callables(
+            self.fields_handed(
                 &mut values,
                 &argument_types,
-                &callee,
+                (declared_fields, &adt.generics, proofs),
                 type_arguments,
                 span,
                 out,
@@ -214,68 +203,46 @@ impl<'ir> Lowering<'ir, '_> {
         for (index, param) in params.iter().enumerate() {
             let name = self.fresh(&format!("field{index}"));
             taken.push((name.clone(), self.ty(param, span)?));
-            fields.push((index, SwiftExpression::Name(name)));
+            fields.push(SwiftExpression::Name(name));
+        }
+        let mut body = Vec::new();
+        let declared_fields = declared.fields.iter().map(|field| &field.ty);
+        if let (Some(adt), Type::Adt(_, type_arguments, _)) =
+            (self.module.context.index.adt(variant.symbol), &**output)
+            && declared_fields.clone().any(names_generic_place)
+        {
+            self.fields_handed(
+                &mut fields,
+                &params.iter().collect::<Vec<_>>(),
+                (
+                    declared_fields.map(Cow::Borrowed).collect(),
+                    &adt.generics,
+                    &[],
+                ),
+                type_arguments,
+                span,
+                &mut body,
+            )?;
         }
         let kept = self.module.kept_destructor(output, destructor, span)?;
         let output = self.ty(output, span)?;
+        body.push(Statement::Return(Some(built(
+            kind,
+            declared,
+            output.clone(),
+            fields.into_iter().enumerate().collect(),
+            kept,
+        ))));
         Some(SwiftExpression::Closure {
             params: taken,
             throws: Some(panics()),
-            body: vec![Statement::Return(Some(built(
-                kind,
-                declared,
-                output.clone(),
-                fields,
-                kept,
-            )))],
+            body,
             output,
         })
     }
 
     /// The kind of the type `symbol` and its variant `variant`, as the crate declares them.
-    /// `read`, the field `field` of the variant `variant` of a value of `base`, a type generic
-    /// over a callable, as the code that reads it holds what it is: a field of one is held in the
-    /// form the type's declaration erases it to, given back as a call gives back what it gives.
-    pub(crate) fn field_given_back(
-        &mut self,
-        read: SwiftExpression,
-        variant: VariantOf,
-        field: usize,
-        base: &Type,
-        span: SpanId,
-        out: &mut Vec<Statement>,
-    ) -> Option<SwiftExpression> {
-        let (Some(adt), Type::Adt(_, type_arguments, _)) = (
-            self.module.context.index.adt(variant.symbol),
-            base.peel_references(),
-        ) else {
-            return Some(read);
-        };
-        let (_, declared) = self.declared_variant(variant, span)?;
-        let Some(declared_field) = declared.fields.get(field) else {
-            self.module.error(
-                span,
-                "rydshift: a read of a field its variant does not declare",
-            );
-            return None;
-        };
-        let callee = Callee {
-            parent: None,
-            own: &adt.generics,
-            params: Vec::new(),
-            lending: &[],
-            output: &declared_field.ty,
-            folds: None,
-            proofs: &[],
-            named_at: None,
-            selected: None,
-            self_ty: None,
-        };
-        let handed = self.handed_callables(&mut [], &[], &callee, type_arguments, span, out)?;
-        self.given_back(read, handed.given, span, out)
-    }
-
-    fn declared_variant(
+    pub(super) fn declared_variant(
         &self,
         VariantOf { symbol, variant }: VariantOf,
         span: SpanId,
@@ -294,48 +261,6 @@ impl<'ir> Lowering<'ir, '_> {
             );
         }
         declared
-    }
-
-    /// `place`, the field `field` of the variant `variant` of a value of `base`, as the place of
-    /// what it holds: where the type declares the field as a parameter it takes as a function and
-    /// `base` instantiates at a type of the program's, the place the `Owning` it holds holds that
-    /// value in.
-    pub(crate) fn field_place(
-        &self,
-        place: SwiftExpression,
-        variant: VariantOf,
-        field: usize,
-        base: &Type,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let (Some(adt), Type::Adt(_, type_arguments, _)) = (
-            self.module.context.index.adt(variant.symbol),
-            base.peel_references(),
-        ) else {
-            return Some(place);
-        };
-        let (_, declared) = self.declared_variant(variant, span)?;
-        let Some(Type::Parameter(param)) = declared.fields.get(field).map(|declared| &declared.ty)
-        else {
-            return Some(place);
-        };
-        let programs = self.module.program_callables(
-            None,
-            &adt.generics,
-            (type_arguments, None),
-            &[],
-            span,
-        )?;
-        let Some(program) = programs.iter().find(|program| program.param == *param) else {
-            return Some(place);
-        };
-        let ty = self.ty(&program.program, span)?;
-        Some(
-            place
-                .member("programPlace")
-                .call(vec![SwiftExpression::Metatype(ty)])
-                .member("value"),
-        )
     }
 
     /// What a pattern of a struct or an enum of the crate's asks of `place`, a value of `ty`.
@@ -396,10 +321,10 @@ impl<'ir> Lowering<'ir, '_> {
                 AdtKind::Enum => accessor(declared, *index),
             };
             let field_type = adt.field_type(&field.ty, arguments, constants);
-            let held = self.field_place(
+            let held = self.matched_field(
                 place.clone().member(&member),
                 VariantOf { symbol, variant },
-                *index,
+                (*index, &field.ty, pattern),
                 ty,
                 span,
             )?;

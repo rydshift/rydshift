@@ -13,6 +13,11 @@ supertrait's protocol with the object as its `Value`, and calls the supertrait's
 object as the object protocol inherits them. Generic code bound by a supertrait is handed that
 witness (`items/objects/declaration/supertraits.rs`).
 
+Each requirement of an object protocol is named for its trait's path from the Swift module of the
+crate that declares it (`made_shapes_Conv_shared`), so an object whose trait has two supertraits of
+one name has the methods of both (`object_trait_name`). `<Trait>` below is that path where it
+begins a requirement.
+
 Swift refines a protocol once, so a supertrait whose protocol, or one it refines, the object's
 protocol already refines at other arguments (`Conv<String>` beside `Conv<u8>`, through `Right`
 beside `Left`) is viewed instead (`Inherited::Viewed`): the object protocol requires

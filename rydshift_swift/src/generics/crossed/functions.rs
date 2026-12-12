@@ -1,5 +1,6 @@
 //! A function value crossing a call, and a `&mut` of a place that holds one.
 
+use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
@@ -23,6 +24,60 @@ impl Lowering<'_, '_> {
         declared: &Type,
         instantiation: &Instantiation,
         toward: Toward,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let owning = match toward {
+            Toward::Callee => self.module.is_owning(&instantiation.instantiated(declared)),
+            Toward::Caller => self.module.callee_owning(declared, instantiation),
+        };
+        self.crossed_callable(value, declared, (instantiation, toward), owning, span, out)
+    }
+
+    /// `value`, a function value the caller holds as a Swift function, as the `Owning` the callee
+    /// takes `param`, which `declared` is, as.
+    pub(super) fn crossed_to_owning(
+        &mut self,
+        value: SwiftExpression,
+        declared: &Type,
+        param: &GenericParamId,
+        instantiation: &Instantiation,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        let instantiated = instantiation.instantiated(declared);
+        let owned = self.owning_moved_in(value, &instantiated, span, out)?;
+        if self.module.lends_place_to(param, instantiation) {
+            return self.crossed_callable(
+                owned,
+                declared,
+                (instantiation, Toward::Callee),
+                true,
+                span,
+                out,
+            );
+        }
+        // A fold's folder is called with no locations, as the runtime calls it.
+        let located = instantiation
+            .erased
+            .iter()
+            .find(|erased| erased.param == *param)
+            .is_none_or(|erased| erased.located);
+        if !located || self.module.takes_locations(&instantiated) {
+            Some(owned)
+        } else {
+            self.located_callable(owned, &instantiated, span, out)
+        }
+    }
+
+    /// `value`, of `declared`, a function value or a parameter the callee takes as one, crossed
+    /// toward a side: the runtime's `Owning` of the function where `source_owning`.
+    pub(in crate::generics) fn crossed_callable(
+        &mut self,
+        value: SwiftExpression,
+        declared: &Type,
+        (instantiation, toward): (&Instantiation, Toward),
+        source_owning: bool,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -81,10 +136,6 @@ impl Lowering<'_, '_> {
         };
         let instantiated = &instantiation.instantiated(declared);
         let target = self.settle(value, out);
-        let source_owning = match toward {
-            Toward::Callee => self.module.is_owning(instantiated),
-            Toward::Caller => self.module.callee_owning(declared, instantiation),
-        };
         let target_owning = match toward {
             Toward::Callee => self.module.callee_owning(declared, instantiation),
             Toward::Caller => self.module.is_owning(instantiated),
@@ -169,7 +220,11 @@ impl Lowering<'_, '_> {
         let Some(adapted) = adapted else {
             return Some(owning_of(function));
         };
-        let (from, _) = self.sides(declared, instantiation, toward, span)?;
+        let from = if toward == Toward::Callee && !self.module.is_owning(instantiated) {
+            self.module.owned_type(instantiated, span)?
+        } else {
+            self.sides(declared, instantiation, toward, span)?.0
+        };
         Some(
             target
                 .member("adapted")
@@ -194,11 +249,23 @@ impl Lowering<'_, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let place = self.settle(value, out);
+        let place = self.settle(value, out).member("value");
+        self.crossed_target(place, declared, instantiation, toward, span)
+    }
+
+    /// The `MutRef` of `target`, a place of `declared`, as the side `toward` holds it.
+    pub(super) fn crossed_target(
+        &mut self,
+        target: SwiftExpression,
+        declared: &Type,
+        instantiation: &Instantiation,
+        toward: Toward,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
         let (_, to) = self.sides(declared, instantiation, toward, span)?;
         let mut read = Vec::new();
         let crossed = self.placed_value(
-            place.clone().member("value"),
+            target.clone(),
             declared,
             instantiation,
             toward,
@@ -217,7 +284,7 @@ impl Lowering<'_, '_> {
             &mut write,
         )?;
         write.push(Statement::Assign {
-            target: place.member("value"),
+            target,
             value: back,
         });
         Some(Runtime::MutRef.value().call_with(vec![

@@ -152,6 +152,7 @@ pub(super) fn rewrite_declaration_bodies(
 ) {
     match declaration {
         Declaration::Function(function)
+        | Declaration::Disfavored(function)
         | Declaration::Entry(function)
         | Declaration::Override(function)
         | Declaration::Private(function) => {

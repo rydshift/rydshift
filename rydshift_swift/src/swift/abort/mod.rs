@@ -59,6 +59,7 @@ fn declarations(declarations: Vec<Declaration>) -> Vec<Declaration> {
 fn declaration(declaration: Declaration) -> Declaration {
     match declaration {
         Declaration::Function(declared) => Declaration::Function(function(declared)),
+        Declaration::Disfavored(declared) => Declaration::Disfavored(function(declared)),
         Declaration::MainActor(inner) => {
             Declaration::MainActor(Box::new(self::declaration(*inner)))
         }

@@ -26,7 +26,6 @@ use crate::items::folds;
 use crate::items::inout::member_place;
 use crate::items::names::method_name;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
-use crate::types::mutable_reference_is_object;
 use crate::types::substituted::substituted;
 use crate::witnesses::Instantiated;
 
@@ -203,20 +202,12 @@ impl<'ir> Lowering<'ir, '_> {
             }
         };
         // Each place the function takes `inout` is handed as the place.
-        let places: Vec<Option<&Type>> = (0..arguments.len())
-            .map(|position| member_place(self.module.context, function, position))
+        let passed: Vec<bool> = (0..arguments.len())
+            .map(|position| member_place(self.module.context, function, position).is_some())
             .collect();
-        let passed: Vec<bool> = places.iter().map(Option::is_some).collect();
-        let generic_slices: Vec<bool> = places
-            .iter()
-            .map(|place| {
-                place.is_some_and(|ty| matches!(ty, Type::Parameter(_) | Type::Projection { .. }))
-            })
-            .collect();
-        let mut passed_arguments =
-            self.passed_arguments(&passed, &generic_slices, arguments, span, out)?;
+        let mut passed_arguments = self.passed_arguments(&passed, arguments, span, out)?;
         let values = &mut passed_arguments.values;
-        self.lent_objects(values, arguments, function, span, out)?;
+        self.lent_objects(values, arguments, (parent, function), span, out)?;
         let signature = Callee {
             parent,
             own: &function.generics,
@@ -241,6 +232,7 @@ impl<'ir> Lowering<'ir, '_> {
             },
             selected: None,
             self_ty: None,
+            given: Some(output),
         };
         let argument_types: Vec<&Type> = arguments.iter().map(|argument| &argument.ty).collect();
         let handed = self.handed_callables(
@@ -349,7 +341,6 @@ impl<'ir> Lowering<'ir, '_> {
             called.tried()
         };
         let called = self.given_back(called, given, span, out)?;
-        let called = lent_object_given(called, &function.output, output);
         self.finish_passed(passed_arguments.deferred, called, output, span, out)
     }
 
@@ -397,29 +388,6 @@ impl<'ir> Lowering<'ir, '_> {
             );
         }
         name
-    }
-}
-
-/// `called`, a call whose function gives a value of `declared`, as the caller holds what it gives,
-/// of `output`: a `&mut` of a type parameter generic code gives as a `MutRef` is the object of the
-/// runtime's that the call instantiates it at, which is its own `&mut`.
-fn lent_object_given(called: SwiftExpression, declared: &Type, output: &Type) -> SwiftExpression {
-    if let (
-        Type::Reference {
-            mutable: true,
-            pointee: generic,
-        },
-        Type::Reference {
-            mutable: true,
-            pointee,
-        },
-    ) = (declared, output)
-        && matches!(**generic, Type::Parameter(_))
-        && mutable_reference_is_object(pointee)
-    {
-        called.member("value")
-    } else {
-        called
     }
 }
 

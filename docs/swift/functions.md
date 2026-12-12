@@ -20,9 +20,8 @@ lowering needs; meeting one as an unannotated item is an internal diagnostic. A 
 function value is likewise a resolver-made closure around its ordinary call, so meeting its call
 record directly is internal. Every user function value is accepted only after its crate's definition
 is linked into the resolver index, so meeting one without that definition in Swift is internal. A
-generic function value instantiated with a directly represented runtime object adapts its `&mut T`
-parameter to either the callee's Swift `inout` or its `MutRef`; the `inout` form transfers a
-replacement back into the lent object when the call ends.
+generic function value instantiated with a directly represented runtime object lends it to the
+callee's `&mut T` parameter as its `MutRef`.
 
 A closure handed by shared or mutable reference to a function's callable type parameter is first
 represented with its borrowed ownership, then wrapped to accept the caller locations generic calls

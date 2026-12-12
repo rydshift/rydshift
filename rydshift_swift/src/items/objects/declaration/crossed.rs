@@ -304,7 +304,7 @@ impl<'ir> SwiftCodegen<'ir> {
         declared: &mut Declared,
     ) -> Option<()> {
         let span = declared.span;
-        let trait_name = self.symbol_name(shape.symbol)?;
+        let trait_name = self.object_trait_name(shape.symbol)?;
         for method in &shape.methods {
             let requirement = object_method_name(&trait_name, &method.name);
             if !declared.seen.insert(requirement.clone()) {

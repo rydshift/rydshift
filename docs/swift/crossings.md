@@ -249,6 +249,17 @@ Rust's `&mut` is one place. A `&mut` of a vector, a deque, a box or a slice that
 as what it gives back holds it, crosses the same way, a view of the place rather than a copy taken
 back as the call ends (`generics/handed.rs`, `crossed/placed.rs`).
 
+Generic code holds a `&mut` of a type parameter or a projection as a `MutRef` whatever it stands for,
+and code that names the type holds one of a runtime object as the object, and one of a slice as a
+`MutSlice` (`crossed/lent_places.rs`). Wherever such a borrow passes between them it is made the
+other's: an argument becomes a `MutRef` of the object, and a result reads the object out of it, inside
+an option, a tuple, a collection, an iterator's item, a future or a function's signature too. A field
+declared as one is converted as it is read, matched or built, and a write to the field goes through a
+place that converts what is written (`body/adts/fields.rs`). A call through a trait object converts
+by the object's type arguments and the associated types it binds (`handed/objects.rs`). A projection
+only the caller knows, by an equality of its own bounds, is the type its call names there
+(`Instantiation::know_types`).
+
 A bound by an iterator trait, `Extend`, `FromIterator`, `Sum` or `Product` is the runtime's erased
 witness, which forwards to the impl's where the bound fixes the items, as the impl's are then the
 same type, and, where it leaves them open, to the impl's read at the `Any` that holds them

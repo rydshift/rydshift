@@ -4,8 +4,11 @@ use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
 
+use super::super::handed::Callee;
 use super::super::programs::ProgramCallable;
 use super::{Instantiation, StandIn, tracks};
+use crate::SwiftCodegen;
+use crate::items::projected::matched;
 use crate::types::substituted::substituted;
 
 impl Instantiation {
@@ -34,7 +37,7 @@ impl Instantiation {
         self.programs.iter().find(|program| program.param == *param)
     }
 
-    pub(in crate::generics) fn instantiated(&self, declared: &Type) -> Type {
+    pub(crate) fn instantiated(&self, declared: &Type) -> Type {
         let instantiated = substituted(declared, &self.params, &self.arguments);
         if self.normalized.is_empty() {
             return instantiated;
@@ -45,6 +48,43 @@ impl Instantiation {
                 .find(|(projection, _)| projection == part)
                 .map(|(_, known)| known.clone())
         })
+    }
+
+    /// Adds to what is known each projection the types of a call of `callee` name that the caller
+    /// knows the type of: what it hands, of `argument_types`, and what it is given are written
+    /// with the type in the projection's place.
+    pub(in crate::generics) fn know_types(
+        &mut self,
+        callee: &Callee<'_>,
+        argument_types: &[&Type],
+    ) {
+        let handed = callee
+            .params
+            .iter()
+            .map(|declared| &**declared)
+            .zip(argument_types.iter().copied());
+        for (declared, known) in handed.chain(callee.given.map(|given| (callee.output, given))) {
+            self.know(declared, known);
+        }
+    }
+
+    /// Adds to what is known each projection `declared`, a type of the callee's, names, where
+    /// `known` is the type it is at this call.
+    fn know(&mut self, declared: &Type, known: &Type) {
+        let instantiated = self.instantiated(declared);
+        let projections = projections(&instantiated);
+        if projections.is_empty() {
+            return;
+        }
+        let mut found = vec![None; projections.len()];
+        matched(&instantiated, known, &projections, &mut found);
+        for (projection, known) in projections.into_iter().zip(found) {
+            if let Some(known) = known
+                && known != projection
+            {
+                self.normalized.push((projection, known));
+            }
+        }
     }
 
     /// The callable an `AssertUnwindSafe` holds, where `declared` is a parameter of `asserted`
@@ -62,4 +102,37 @@ impl Instantiation {
         let function = held.into_iter().next()?;
         (matches!(function, Type::Function { .. }) && !tracks(&function)).then_some(function)
     }
+}
+
+impl SwiftCodegen<'_> {
+    /// Adds to what `instantiation` knows each projection the signature a callee calls one of its
+    /// parameters by names, which the signature of the function the call hands says.
+    pub(in crate::generics) fn know_called(&self, instantiation: &mut Instantiation) {
+        for erased in instantiation.erased.clone() {
+            let handed = instantiation.instantiated(&Type::Parameter(erased.param));
+            let Some((params, output)) = self.called_signature(&handed) else {
+                continue;
+            };
+            for (declared, known) in erased.params.iter().zip(&params) {
+                instantiation.know(declared, known);
+            }
+            instantiation.know(&erased.output, &output);
+        }
+    }
+}
+
+/// Each projection `ty` names, outermost first.
+pub(crate) fn projections(ty: &Type) -> Vec<Type> {
+    let found = std::cell::RefCell::new(Vec::new());
+    ty.replaced(&|part| {
+        if matches!(part, Type::Projection { .. }) {
+            let mut found = found.borrow_mut();
+            if !found.contains(part) {
+                found.push(part.clone());
+            }
+            return Some(part.clone());
+        }
+        None
+    });
+    found.into_inner()
 }

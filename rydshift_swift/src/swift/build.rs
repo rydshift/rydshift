@@ -147,6 +147,43 @@ impl Type {
         }
     }
 
+    /// This type with each `Self` in it `witness`.
+    pub fn conforming_as(&self, witness: &Type) -> Type {
+        let each = |parts: &[Type]| parts.iter().map(|ty| ty.conforming_as(witness)).collect();
+        match self {
+            Type::Conforming => witness.clone(),
+            Type::Named { path, arguments } => Type::Named {
+                path: path.clone(),
+                arguments: each(arguments),
+            },
+            Type::Tuple(parts) => Type::Tuple(each(parts)),
+            Type::Metatype(base) => Type::Metatype(Box::new(base.conforming_as(witness))),
+            Type::Existential(base) => Type::Existential(Box::new(base.conforming_as(witness))),
+            Type::Opaque(protocols) => Type::Opaque(each(protocols)),
+            Type::Function {
+                params,
+                throws,
+                output,
+            } => Type::Function {
+                params: each(params),
+                throws: throws
+                    .as_ref()
+                    .map(|thrown| Box::new(thrown.conforming_as(witness))),
+                output: Box::new(output.conforming_as(witness)),
+            },
+            Type::Member {
+                base,
+                name,
+                arguments,
+            } => Type::Member {
+                base: Box::new(base.conforming_as(witness)),
+                name: name.clone(),
+                arguments: each(arguments),
+            },
+            Type::Any => Type::Any,
+        }
+    }
+
     /// The type `root.members`, which takes no arguments.
     pub fn named(root: &str, members: &[&str]) -> Type {
         Type::Named {
@@ -207,6 +244,90 @@ impl Expression {
                 label: Some(label.to_owned()),
                 value,
             }],
+        }
+    }
+
+    /// Whether computing this calls anything: a closure in it calls what it holds only once it is
+    /// called itself.
+    pub fn calls(&self) -> bool {
+        let any = |parts: &[Expression]| parts.iter().any(Expression::calls);
+        match self {
+            Expression::Call { .. } | Expression::Try { .. } | Expression::Await(_) => true,
+            Expression::Member(base, _)
+            | Expression::Forced(base)
+            | Expression::InOut(base)
+            | Expression::Whole(base)
+            | Expression::Contextual(base)
+            | Expression::Cast { value: base, .. }
+            | Expression::FunctionValue { value: base, .. }
+            | Expression::Prefix { operand: base, .. } => base.calls(),
+            Expression::Binary { lhs, rhs, .. }
+            | Expression::Subscript {
+                base: lhs,
+                index: rhs,
+            } => lhs.calls() || rhs.calls(),
+            Expression::Indexed { base, arguments } => {
+                base.calls() || arguments.iter().any(|argument| argument.value.calls())
+            }
+            Expression::Tuple(parts) | Expression::Array(parts) => any(parts),
+            Expression::Name(_)
+            | Expression::Literal(_)
+            | Expression::TypeName(_)
+            | Expression::Implicit(_)
+            | Expression::SelfValue
+            | Expression::SuperInit
+            | Expression::Metatype(_)
+            | Expression::Typed { .. }
+            | Expression::Closure { .. }
+            | Expression::Asynchronous { .. } => false,
+        }
+    }
+
+    /// Whether this nests more than `limit` expressions one in another: a closure in it is code
+    /// of its own.
+    pub fn nests_past(&self, limit: usize) -> bool {
+        let Some(limit) = limit.checked_sub(1) else {
+            return true;
+        };
+        match self {
+            Expression::Try { value: base, .. }
+            | Expression::Member(base, _)
+            | Expression::Await(base)
+            | Expression::Forced(base)
+            | Expression::InOut(base)
+            | Expression::Whole(base)
+            | Expression::Contextual(base)
+            | Expression::Cast { value: base, .. }
+            | Expression::FunctionValue { value: base, .. }
+            | Expression::Prefix { operand: base, .. } => base.nests_past(limit),
+            Expression::Binary { lhs, rhs, .. }
+            | Expression::Subscript {
+                base: lhs,
+                index: rhs,
+            } => lhs.nests_past(limit) || rhs.nests_past(limit),
+            Expression::Call {
+                callee: base,
+                arguments,
+            }
+            | Expression::Indexed { base, arguments } => {
+                base.nests_past(limit)
+                    || arguments
+                        .iter()
+                        .any(|argument| argument.value.nests_past(limit))
+            }
+            Expression::Tuple(parts) | Expression::Array(parts) => {
+                parts.iter().any(|part| part.nests_past(limit))
+            }
+            Expression::Name(_)
+            | Expression::Literal(_)
+            | Expression::TypeName(_)
+            | Expression::Implicit(_)
+            | Expression::SelfValue
+            | Expression::SuperInit
+            | Expression::Metatype(_)
+            | Expression::Typed { .. }
+            | Expression::Closure { .. }
+            | Expression::Asynchronous { .. } => false,
         }
     }
 
