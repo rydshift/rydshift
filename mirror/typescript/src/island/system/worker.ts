@@ -10,6 +10,7 @@ import {
 	allocate, changeMode, changeOwner, changePathMode, changePathOwner, closeFile, fdstat, fileFilestat, link, makeDirectory, open, pathFilestat, pathSetTimes, prestat, readdir, readFile, readlink,
 	readUnseekable, removeDirectory, rename, rootDirectory, seek, setSize, setTimes, symlink, sync, unlink, writeFile, writeUnseekable,
 } from "./files.ts";
+import { lockEntry } from "./locks.ts";
 import { workerThreads } from "./node.ts";
 import { getOption, setOption } from "./options.ts";
 import { closePair, makePair, pairAddress, receivePair, sendPair, shutdownPair } from "./pairs.ts";
@@ -204,6 +205,8 @@ async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path
 			return entry.kind === "file" || entry.kind === "directory" ? changeMode(entry, call.mode) : refused(Errno.INVAL);
 		case "fchown":
 			return entry.kind === "file" || entry.kind === "directory" ? changeOwner(entry, call.owner, call.group) : refused(Errno.INVAL);
+		case "lock":
+			return lockEntry(entry, call.operation);
 		case "set_times":
 			return entry.kind === "file" || entry.kind === "directory" ? setTimes(entry, call.access, call.modify, call.flags) : refused(Errno.INVAL);
 		case "allocate":

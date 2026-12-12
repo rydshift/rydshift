@@ -429,7 +429,11 @@ code of `pre_exec`, no host gives, and `exec`, which would replace the island's 
 does: each fails as unsupported. It compiles `std::os::unix::fs` too, with the status of a file
 read from the C library's (`toolchain/unix_fs.rs`), so a copy keeps its source's permissions and
 `chown`, `fchown` and `lchown` set the host's owners; no host makes a FIFO or changes its root, and
-`mkfifo` and `chroot` fail as unsupported. It compiles `std::os::unix::net` too
+`mkfifo` and `chroot` fail as unsupported. A file's five locks are `flock`'s, which the C library
+asks the host for (`toolchain/files.c`): the host takes each on the open file through a handle the
+descriptor's entry keeps until the open file is closed, and a lock that waits does so off the
+worker, as Deno's `lock` waits on its own threads (`island/system/locks.ts`). Node takes none,
+and each fails there as unsupported, as Rust's library does on a system without `flock`. It compiles `std::os::unix::net` too
 (`toolchain/unix_net.rs`), with the `libc` crate it is compiled with given the Unix family's
 address and `socketpair`, and an address's storage as large as the C library's: a stream socket at
 a path or an abstract name, which its listener leaves the file of as Linux does, and connected

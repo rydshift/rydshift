@@ -2,6 +2,7 @@
 // by the host's descriptor of each, sockets by the host's objects, and pipes by what they hold.
 // Each is watched: what changes whether it can be read or written wakes whoever waits on it.
 
+import type { LockHandle } from "../../fs/locks.ts";
 import type { UnixName } from "./addresses.ts";
 import type { NodeServer, NodeSocket, NodeUdpSocket } from "./node.ts";
 
@@ -40,6 +41,8 @@ export function until(watched: readonly Watched[], ready: () => boolean, millise
 export class FileEntry extends Watched {
 	readonly kind = "file";
 	offset = 0n;
+	/** The handle the open file is locked through, once it is. */
+	lock: LockHandle | undefined = undefined;
 
 	constructor(
 		readonly fd: number,
@@ -55,6 +58,8 @@ export class FileEntry extends Watched {
 /** A directory the host opened, by its path, which what is opened in it is found under. */
 export class DirectoryEntry extends Watched {
 	readonly kind = "directory";
+	/** The handle the open directory is locked through, once it is. */
+	lock: LockHandle | undefined = undefined;
 
 	constructor(
 		readonly fd: number,

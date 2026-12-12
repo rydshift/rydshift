@@ -35,7 +35,7 @@ use rydshift_ir::translation::{Panics, Strategy};
 use super::super::toolchain::Toolchain;
 use fetch::{Pinned, fetch};
 use libc::{
-    FORCED, LIBUNWIND, NativeTools, PATCH, SOCKETS, WASI_LIBC, build_libc, build_libunwind, patch,
+    FILES, FORCED, LIBUNWIND, NativeTools, PATCH, SOCKETS, WASI_LIBC, build_libc, build_libunwind, patch,
 };
 use standard::{CompiledFor, SYSROOT_ROOT, build_sysroot};
 
@@ -128,12 +128,19 @@ fn kept() -> Result<PathBuf, String> {
     }
     PATCH.hash(&mut sources);
     SOCKETS.hash(&mut sources);
+    FILES.hash(&mut sources);
     FORCED.hash(&mut sources);
     SYSROOT_ROOT.hash(&mut sources);
     host_errors::PATCHED.hash(&mut sources);
     tables::patched(&mut sources);
     unix_shared::SHARED.hash(&mut sources);
-    (unix_fs::EDITS, unix_fs::OWNERS, unix_fs::PLATFORM_SOURCE).hash(&mut sources);
+    (
+        unix_fs::EDITS,
+        unix_fs::OWNERS,
+        unix_fs::LOCKS,
+        unix_fs::PLATFORM_SOURCE,
+    )
+        .hash(&mut sources);
     (unix_net::EDITS, unix_net::LIBC).hash(&mut sources);
     (second::EDITS, second::PATHS).hash(&mut sources);
     (

@@ -1,8 +1,8 @@
 //! Unix's extensions of files in an island's standard library, as a program analysed for a unix
 //! host has them: modes a file and a directory are created with, the whole status of a file
 //! (`unix_platform_fs.rs.txt`), permissions a copy keeps, and owners set through the island's C
-//! library, which its host sets. No host of an island makes a FIFO or changes its root: `mkfifo`
-//! and `chroot` fail as unsupported.
+//! library, which its host sets, and a file's locks, which its host takes. No host of an island
+//! makes a FIFO or changes its root: `mkfifo` and `chroot` fail as unsupported.
 
 use std::path::Path;
 
@@ -16,7 +16,7 @@ const FS: [&str; 5] = ["std", "src", "sys", "fs", "mod.rs"];
 const UNIX: [&str; 5] = ["std", "src", "sys", "fs", "unix.rs"];
 
 /// What changes where, under the standard library's source.
-pub(super) const EDITS: [Edit; 9] = [
+pub(super) const EDITS: [Edit; 14] = [
     (
         &FS,
         "        #[cfg(not(any(target_os = \"fuchsia\", target_os = \"wasi\")))]\n        pub use unix::chroot;",
@@ -61,6 +61,36 @@ pub(super) const EDITS: [Edit; 9] = [
         &UNIX,
         "#[cfg(not(any(target_os = \"espidf\", target_os = \"wasi\")))]\nfn open_to_and_set_permissions(",
         "#[cfg(not(target_os = \"espidf\"))]\nfn open_to_and_set_permissions(",
+    ),
+    // `File::lock`.
+    (
+        &UNIX,
+        "                target_vendor = \"apple\",\n            ) => {\n                cvt(unsafe { libc::flock(self.as_raw_fd(), libc::LOCK_EX) })?;",
+        "                target_vendor = \"apple\",\n                target_os = \"wasi\",\n            ) => {\n                cvt(unsafe { flock(self.as_raw_fd(), LOCK_EX) })?;",
+    ),
+    // `File::lock_shared`.
+    (
+        &UNIX,
+        "                target_vendor = \"apple\",\n            ) => {\n                cvt(unsafe { libc::flock(self.as_raw_fd(), libc::LOCK_SH) })?;",
+        "                target_vendor = \"apple\",\n                target_os = \"wasi\",\n            ) => {\n                cvt(unsafe { flock(self.as_raw_fd(), LOCK_SH) })?;",
+    ),
+    // `File::try_lock`.
+    (
+        &UNIX,
+        "                target_vendor = \"apple\",\n            ) => {\n                let result =\n                    cvt(unsafe { libc::flock(self.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) });",
+        "                target_vendor = \"apple\",\n                target_os = \"wasi\",\n            ) => {\n                let result =\n                    cvt(unsafe { flock(self.as_raw_fd(), LOCK_EX | LOCK_NB) });",
+    ),
+    // `File::try_lock_shared`.
+    (
+        &UNIX,
+        "                target_vendor = \"apple\",\n            ) => {\n                let result =\n                    cvt(unsafe { libc::flock(self.as_raw_fd(), libc::LOCK_SH | libc::LOCK_NB) });",
+        "                target_vendor = \"apple\",\n                target_os = \"wasi\",\n            ) => {\n                let result =\n                    cvt(unsafe { flock(self.as_raw_fd(), LOCK_SH | LOCK_NB) });",
+    ),
+    // `File::unlock`.
+    (
+        &UNIX,
+        "                target_vendor = \"apple\",\n            ) => {\n                cvt(unsafe { libc::flock(self.as_raw_fd(), libc::LOCK_UN) })?;",
+        "                target_vendor = \"apple\",\n                target_os = \"wasi\",\n            ) => {\n                cvt(unsafe { flock(self.as_raw_fd(), LOCK_UN) })?;",
     ),
 ];
 
@@ -113,6 +143,27 @@ mod hosted_owners {
 }
 "#;
 
+/// `flock`, which the island's C library asks its host for, and its operations as Linux numbers
+/// them, which the five locks of a file take where unix's do.
+pub(super) const LOCKS: &str = r#"
+#[cfg(target_os = "wasi")]
+use hosted_locks::{LOCK_EX, LOCK_NB, LOCK_SH, LOCK_UN, flock};
+
+#[cfg(target_os = "wasi")]
+mod hosted_locks {
+    use libc::c_int;
+
+    pub const LOCK_SH: c_int = 1;
+    pub const LOCK_EX: c_int = 2;
+    pub const LOCK_NB: c_int = 4;
+    pub const LOCK_UN: c_int = 8;
+
+    unsafe extern "C" {
+        pub fn flock(fd: c_int, operation: c_int) -> c_int;
+    }
+}
+"#;
+
 /// The status of a file unix's extensions read, beside unix's own module of them.
 pub(super) const PLATFORM_SOURCE: &str = include_str!("unix_platform_fs.rs.txt");
 
@@ -125,6 +176,7 @@ pub(super) fn unix_files(library: &Path) -> Result<(), String> {
     let file = under(library, &UNIX);
     let mut source = read(&file)?;
     source.push_str(OWNERS);
+    source.push_str(LOCKS);
     write(&file, &source)?;
     let platform = under(library, &["std", "src", "os", "unix", "platform"]);
     std::fs::create_dir_all(&platform)

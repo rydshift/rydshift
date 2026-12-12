@@ -28,6 +28,9 @@ pub(super) const PATCH: &str = include_str!("wasi-libc.patch");
 /// The sockets of an island, which its host makes, written into the fork where the patch lists it.
 pub(super) const SOCKETS: &str = include_str!("sockets.c");
 
+/// The locks of an island's files, which its host takes, written in beside `SOCKETS`.
+pub(super) const FILES: &str = include_str!("files.c");
+
 /// The header included before each C file a build script compiles for an island, which keeps what
 /// libraries that assume less of WASI would leave out.
 pub(super) const FORCED: &str = include_str!("forced.h");
@@ -142,7 +145,13 @@ pub(super) fn patch(source: &Path, work: &Path) -> Result<(), String> {
         .join("sources")
         .join("rydshift_sockets.c");
     std::fs::write(&sockets, SOCKETS)
-        .map_err(|error| format!("cannot write {}: {error}", sockets.display()))
+        .map_err(|error| format!("cannot write {}: {error}", sockets.display()))?;
+    let files = source
+        .join("libc-bottom-half")
+        .join("sources")
+        .join("rydshift_files.c");
+    std::fs::write(&files, FILES)
+        .map_err(|error| format!("cannot write {}: {error}", files.display()))
 }
 
 /// Builds wasi-libc of `source` for `triple` in `build`, and installs it in `prefix`, whose

@@ -144,6 +144,7 @@ export type Call =
 	| { op: "fchmod"; fd: number; mode: number }
 	| { op: "chmod"; at: number; path: Uint8Array; mode: number; follow: boolean }
 	| { op: "fchown"; fd: number; owner: number; group: number }
+	| { op: "lock"; fd: number; operation: number }
 	| { op: "chown"; at: number; path: Uint8Array; owner: number; group: number; follow: boolean }
 	| { op: "set_times"; fd: number; access: bigint; modify: bigint; flags: number }
 	| { op: "allocate"; fd: number; offset: bigint; length: bigint }
@@ -211,7 +212,7 @@ function callOf(call: unknown): Call {
 }
 
 const OPS = new Set([
-	"close", "renumber", "fdstat", "set_flags", "filestat", "set_size", "fchmod", "chmod", "fchown", "chown", "set_times", "allocate", "sync", "read",
+	"close", "renumber", "fdstat", "set_flags", "filestat", "set_size", "fchmod", "chmod", "fchown", "chown", "lock", "set_times", "allocate", "sync", "read",
 	"write", "seek", "tell", "readdir", "prestat", "open", "path_filestat", "path_set_times", "mkdir", "rmdir",
 	"unlink", "rename", "link", "symlink", "readlink", "poll", "socket", "connect", "bind", "listen", "accept",
 	"local_address", "peer_address", "send", "receive", "shutdown", "get_option", "set_option", "resolve", "pipe", "pair",

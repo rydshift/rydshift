@@ -21,8 +21,8 @@ fn shown<T: std::fmt::Debug>(result: io::Result<T>) -> String {
     }
 }
 
-/// A file written, overwritten in place, given a mode, listed, read back and removed with its
-/// directory, under a directory of this run's own.
+/// A file written, overwritten in place, given a mode, listed, read back, locked through one open
+/// against another and removed with its directory, under a directory of this run's own.
 fn files() -> String {
     set_aside!();
     let directory = std::env::temp_dir().join(format!("rydshift-system-{}", std::process::id()));
@@ -40,12 +40,20 @@ fn files() -> String {
             .collect::<io::Result<_>>()?;
         let text = std::fs::read_to_string(&path)?;
         let missing = std::fs::read(directory.join("absent")).map_err(|error| error.kind());
+        let first = std::fs::File::open(&path)?;
+        let second = std::fs::File::open(&path)?;
+        first.lock()?;
+        let excluded = matches!(second.try_lock(), Err(std::fs::TryLockError::WouldBlock));
+        drop(first);
+        let let_go = second.try_lock().is_ok();
+        drop(second);
         std::fs::remove_dir_all(&directory)?;
         Ok((
             format!("{mode:o}"),
             listed,
             text,
             missing,
+            (excluded, let_go),
             Path::new(&directory).exists(),
         ))
     })();

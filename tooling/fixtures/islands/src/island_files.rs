@@ -2,7 +2,8 @@
 //! writes another reads, a file's permissions are set and read as the host's are, files and
 //! directories are created with the modes asked for, a file's whole status and owners are the
 //! host's, the working directory it changes is the process's, and its home, its temporary
-//! directory, its program and its lists of paths are unix's.
+//! directory, its program and its lists of paths are unix's. A file's lock is its open file's,
+//! which another open of the file sees, the program's as well as the island's.
 
 use std::fs;
 use std::io::{self, Read, Seek, SeekFrom, Write};
@@ -118,14 +119,41 @@ pub fn island_status(path: &str) -> String {
     let status = (|| -> io::Result<_> {
         let file = fs::symlink_metadata(path)?;
         let directory = fs::metadata(Path::new(path).parent().unwrap_or(Path::new("/")))?;
-        let modified = file.modified()?.duration_since(std::time::UNIX_EPOCH).map_err(io::Error::other)?;
+        let modified = file
+            .modified()?
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_err(io::Error::other)?;
         Ok((
-            (file.ino() != 0, file.ino() != directory.ino(), file.dev() == directory.dev()),
-            (format!("{:o}", file.mode()), format!("{:o}", directory.mode() & 0o170_000), file.nlink()),
-            (file.uid() == directory.uid(), file.gid() == directory.gid(), file.rdev()),
-            (file.size() == file.len(), file.blksize() > 0, file.blocks() > 0),
-            (i64::try_from(modified.as_secs()).ok() == Some(file.mtime()), i64::from(modified.subsec_nanos()) == file.mtime_nsec()),
-            (file.file_type().is_block_device(), file.file_type().is_char_device(), file.file_type().is_fifo(), file.file_type().is_socket()),
+            (
+                file.ino() != 0,
+                file.ino() != directory.ino(),
+                file.dev() == directory.dev(),
+            ),
+            (
+                format!("{:o}", file.mode()),
+                format!("{:o}", directory.mode() & 0o170_000),
+                file.nlink(),
+            ),
+            (
+                file.uid() == directory.uid(),
+                file.gid() == directory.gid(),
+                file.rdev(),
+            ),
+            (
+                file.size() == file.len(),
+                file.blksize() > 0,
+                file.blocks() > 0,
+            ),
+            (
+                i64::try_from(modified.as_secs()).ok() == Some(file.mtime()),
+                i64::from(modified.subsec_nanos()) == file.mtime_nsec(),
+            ),
+            (
+                file.file_type().is_block_device(),
+                file.file_type().is_char_device(),
+                file.file_type().is_fifo(),
+                file.file_type().is_socket(),
+            ),
         ))
     })();
     shown(status)
@@ -138,13 +166,21 @@ pub fn island_created(directory: &str) -> String {
     let directory = Path::new(directory);
     let created = (|| -> io::Result<_> {
         let private = directory.join("private.txt");
-        fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(&private)?.write_all(b"kept\n")?;
+        fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(0o600)
+            .open(&private)?
+            .write_all(b"kept\n")?;
         let closed = directory.join("closed");
         fs::DirBuilder::new().mode(0o700).create(&closed)?;
         fs::set_permissions(&private, fs::Permissions::from_mode(0o640))?;
         let copy = directory.join("copy.txt");
         fs::copy(&private, &copy)?;
-        let mode = |path: &Path| fs::metadata(path).map(|metadata| format!("{:o}", metadata.permissions().mode() & 0o7777));
+        let mode = |path: &Path| {
+            fs::metadata(path)
+                .map(|metadata| format!("{:o}", metadata.permissions().mode() & 0o7777))
+        };
         let result = (mode(&private)?, mode(&closed)?, mode(&copy)?);
         fs::remove_file(&private)?;
         fs::remove_file(&copy)?;
@@ -164,7 +200,12 @@ pub fn island_owned(path: &str) -> String {
         let by_link = std::os::unix::fs::lchown(path, None, Some(before.gid()));
         let by_handle = std::os::unix::fs::fchown(fs::File::open(path)?, Some(before.uid()), None);
         let after = fs::metadata(path)?;
-        Ok((shown(by_path), shown(by_link), shown(by_handle), after.uid() == before.uid() && after.gid() == before.gid()))
+        Ok((
+            shown(by_path),
+            shown(by_link),
+            shown(by_handle),
+            after.uid() == before.uid() && after.gid() == before.gid(),
+        ))
     })();
     shown(owned)
 }
@@ -174,7 +215,8 @@ pub fn island_owned(path: &str) -> String {
 pub fn island_paths(paths: &str) -> String {
     set_aside!();
     let split: Vec<PathBuf> = std::env::split_paths(paths).collect();
-    let joined = std::env::join_paths(["/usr/bin", "/opt/tools"]).map(|joined| joined.to_string_lossy().into_owned());
+    let joined = std::env::join_paths(["/usr/bin", "/opt/tools"])
+        .map(|joined| joined.to_string_lossy().into_owned());
     let refused = std::env::join_paths(["/usr/bin", "/a:b"]).map_err(|error| error.to_string());
     let program = std::env::current_exe().map(|program| program.to_string_lossy().into_owned());
     format!("{split:?} {joined:?} {refused:?}|{}", shown(program))
@@ -225,6 +267,45 @@ pub fn island_temporary() -> String {
     std::env::temp_dir().to_string_lossy().into_owned()
 }
 
+/// What a try of a lock gave.
+fn tried(result: Result<(), fs::TryLockError>) -> &'static str {
+    match result {
+        Ok(()) => "taken",
+        Err(fs::TryLockError::WouldBlock) => "would block",
+        Err(fs::TryLockError::Error(_)) => "error",
+    }
+}
+
+/// Locks the file at `path` through one open of it and tries the locks through another: an
+/// exclusive lock excludes both kinds, a shared one only the exclusive, and a lock is held until
+/// the last handle of its open file, a clone among them, is dropped.
+pub fn island_locks(path: &str) -> String {
+    set_aside!();
+    let locks = (|| -> io::Result<_> {
+        let first = fs::File::open(path)?;
+        let second = fs::File::open(path)?;
+        first.lock()?;
+        let excluded = (tried(second.try_lock()), tried(second.try_lock_shared()));
+        first.lock_shared()?;
+        let shared = (tried(second.try_lock_shared()), tried(second.try_lock()));
+        second.unlock()?;
+        let cloned = first.try_clone()?;
+        drop(first);
+        let held_by_clone = tried(second.try_lock());
+        drop(cloned);
+        let let_go = tried(second.try_lock());
+        second.unlock()?;
+        Ok((excluded, shared, held_by_clone, let_go))
+    })();
+    shown(locks)
+}
+
+/// Tries to lock the file at `path` through an open of the island's own.
+pub fn island_try_lock(path: &str) -> String {
+    set_aside!();
+    shown(fs::File::open(path).map(|file| tried(file.try_lock())))
+}
+
 /// Removes `directory` and all it holds, and says whether it is still there.
 pub fn island_removed(directory: &str) -> String {
     set_aside!();
@@ -242,6 +323,12 @@ pub fn main() {
     println!("status: {}", island_status(&note));
     println!("created: {}", island_created(&directory));
     println!("owned: {}", island_owned(&note));
+    println!("locks: {}", island_locks(&note));
+    let held = fs::File::open(&note).unwrap();
+    held.lock().unwrap();
+    println!("held by the program: {}", island_try_lock(&note));
+    held.unlock().unwrap();
+    println!("let go by the program: {}", island_try_lock(&note));
     let paths = island_paths("/usr/local/bin::/bin:");
     let (lists, program) = paths.split_once('|').unwrap_or((&paths, ""));
     println!("paths: {lists}");

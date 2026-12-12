@@ -455,6 +455,8 @@ export function changePathMode(table: Table, at: number, path: Uint8Array, mode:
 /** Closes the host's descriptor of a file or a directory. */
 export function closeFile(entry: FileEntry | DirectoryEntry): Answer {
 	return hosted(() => {
+		// Its lock is the open file's, which ends with it.
+		entry.lock?.close();
 		fileSystem().closeSync(entry.fd);
 		return SUCCESS;
 	});

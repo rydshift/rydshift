@@ -296,6 +296,7 @@ pub enum ErrorFunction {
     ChangeDirectory,
     ChangeMode,
     ChangeOwner,
+    Lock,
     CreationMode,
     StatRest,
     HomeDirectory,
@@ -305,7 +306,7 @@ pub enum ErrorFunction {
 }
 
 impl ErrorFunction {
-    pub const ALL: [Self; 20] = [
+    pub const ALL: [Self; 21] = [
         Self::ErrorFormat,
         Self::ErrorText,
         Self::ErrorSource,
@@ -320,6 +321,7 @@ impl ErrorFunction {
         Self::ChangeDirectory,
         Self::ChangeMode,
         Self::ChangeOwner,
+        Self::Lock,
         Self::CreationMode,
         Self::StatRest,
         Self::HomeDirectory,
@@ -344,6 +346,7 @@ impl ErrorFunction {
             Self::ChangeDirectory => "change_directory",
             Self::ChangeMode => "change_mode",
             Self::ChangeOwner => "change_owner",
+            Self::Lock => "lock",
             Self::CreationMode => "creation_mode",
             Self::StatRest => "stat_rest",
             Self::HomeDirectory => "home_directory",

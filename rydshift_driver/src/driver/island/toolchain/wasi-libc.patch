@@ -14,7 +14,7 @@ diff --git a/libc-bottom-half/CMakeLists.txt b/libc-bottom-half/CMakeLists.txt
 index 4a00cda..1ead3ba 100644
 --- a/libc-bottom-half/CMakeLists.txt
 +++ b/libc-bottom-half/CMakeLists.txt
-@@ -136,11 +136,7 @@ set(bottom_half_sources
+@@ -136,11 +136,8 @@ set(bottom_half_sources
  
  if (WASI STREQUAL "p1")
    list(APPEND bottom_half_sources
@@ -24,6 +24,7 @@ index 4a00cda..1ead3ba 100644
 -    cloudlibc/src/libc/sys/socket/shutdown.c
 -    sources/accept-wasip1.c
 +    sources/rydshift_sockets.c
++    sources/rydshift_files.c
    )
  else()
    list(APPEND bottom_half_sources

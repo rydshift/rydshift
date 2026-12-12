@@ -175,6 +175,8 @@ export function directoryImports(reach: Reach, files: ThreadFiles) {
 			guarded(reach, () => ask(reach, path === 0n
 				? { op: "fchown", fd, owner: owner >>> 0, group: group >>> 0 }
 				: { op: "chown", at: fd, path: pathAt(memory(), path, length), owner: owner >>> 0, group: group >>> 0, follow: follow !== 0 }).errno),
+		/** `flock` of `fd`: Linux's operation `operation`, which the host's lock takes. */
+		lock: (fd: number, operation: number) => guarded(reach, () => ask(reach, { op: "lock", fd, operation }).errno),
 		/** The mode the thread's next `path_open` or `path_create_directory` creates with. */
 		creation_mode: (mode: number): undefined => files.creating(mode >>> 0),
 		/** Writes the owner, group, device, block size and blocks of the last file the thread read the status of. */
