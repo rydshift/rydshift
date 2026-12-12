@@ -30,7 +30,7 @@ mod sequences;
 mod state_debug;
 mod wrappers;
 
-use self::sequences::{cow_text_equality, sequence_witness};
+use self::sequences::{cow_text_equality, sequence_witness, str_string_equality};
 
 impl SwiftCodegen<'_> {
     /// The witness of the impl of `witnessed` the standard library has for `ty`, whose nested
@@ -76,6 +76,9 @@ impl SwiftCodegen<'_> {
             && let Some(compared) = cow_text_equality(proof)
         {
             return Some(runtime_type(Runtime::CowText, Vec::new()).member(compared, Vec::new()));
+        }
+        if witnessed == Witnessed::PartialEq && str_string_equality(proof) {
+            return Some(runtime_type(Runtime::RustString, Vec::new()).member("StrEq", Vec::new()));
         }
         if let Some(mixed) = net_comparison(witnessed, proof) {
             return Some(mixed);

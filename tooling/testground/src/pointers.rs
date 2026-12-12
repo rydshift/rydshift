@@ -416,6 +416,8 @@ fn cow_text() {
         text.clone() == named,
         named == text
     );
+    let lent: &str = "abcdef";
+    println!("{} {} {}", lent == named, *lent == named, named == lent);
     println!(
         "{} {}",
         room(Cow::Owned(String::with_capacity(10))),

@@ -1,4 +1,4 @@
-//! The runtime witnesses a text `Cow`'s equality and a sequence's traits are named by.
+//! The runtime witnesses a text `Cow`'s and `str`'s equality and a sequence's traits are named by.
 
 use super::super::Witnessed;
 use rydshift_ir::call::Proof;
@@ -23,6 +23,17 @@ pub(super) fn cow_text_equality(proof: &Proof) -> Option<&'static str> {
     } else {
         None
     }
+}
+
+/// Whether `proof` is `PartialEq<String>` of `str` or of a reference to it, an impl of its own
+/// rather than the one of references, which the runtime's `RustString.StrEq` witnesses.
+pub(super) fn str_string_equality(proof: &Proof) -> bool {
+    proof.trait_ref.self_ty.peel_references() == &Type::Str
+        && proof
+            .trait_ref
+            .types()
+            .next()
+            .is_some_and(|other| matches!(other, Type::Std(StdType::String, _)))
 }
 
 /// The name of the witness of `witnessed` of a sequence: one of `PartialEq` by the shape of what

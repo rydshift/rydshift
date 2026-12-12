@@ -125,3 +125,9 @@ typealias IntsOwned = OwnedSlice<Int32, Integer<Int32>.Clone, TableItems.Missing
     #expect(try CowText.StrEq.eq(Str("lent"), .Borrowed(Str("lent")), at: testPanicLocation))
     #expect(try !CowText.StringEq.eq(RustString(Str("one")), owned, at: testPanicLocation))
 }
+
+@Test(.stdLocations) func textComparesWithAStringEitherSideFirst() throws {
+    #expect(try RustString.StrEq.eq(Str("same"), RustString(Str("same")), at: testPanicLocation))
+    #expect(try !RustString.StrEq.eq(Str("one"), RustString(Str("two")), at: testPanicLocation))
+    #expect(try RustString.PartialEqStr.eq(RustString(Str("same")), Str("same"), at: testPanicLocation))
+}

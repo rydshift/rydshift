@@ -219,6 +219,16 @@ public final class RustString {
             value.str == other
         }
     }
+
+    /// `PartialEq<String> for str` and `for &str`: text compared with a string.
+    public enum StrEq: PartialEqWitness {
+        public typealias Value = Str
+        public typealias Other = RustString
+
+        public static func eq(_ value: Str, _ other: RustString, at location: Location) throws(Panic) -> Swift.Bool {
+            value == other.str
+        }
+    }
 }
 
 /// A `String` orders as the text it holds.

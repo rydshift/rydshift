@@ -1,6 +1,7 @@
 //! `Cow` of `str`: borrowed or owned, which a match and `from_utf8_lossy` tell apart; `to_mut`
 //! owns a copy of what it borrows once, `into_owned` gives what it owns with its room and copies
 //! what it borrows, and it compares with text of another type and dereferences in an option.
+//! Text compares with a `String` by the impls of its own, a reference to it as well.
 
 use std::borrow::Cow;
 
@@ -53,6 +54,8 @@ pub fn main() {
         copied == named,
         named == copied
     );
+    let lent: &str = "abcdef";
+    println!("{} {} {}", lent == named, *lent == named, named == lent);
     let owned: Cow<'_, str> = Cow::Owned(String::with_capacity(10));
     println!("{} {}", room(owned), room(Cow::Borrowed("xyz")));
     let maybe: Option<Cow<'_, str>> = Some(Cow::Borrowed("maybe"));
