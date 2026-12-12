@@ -11,6 +11,7 @@ mod island;
 mod jobs;
 mod kept;
 mod link;
+mod metadata;
 mod packaging;
 mod registry;
 mod tool;

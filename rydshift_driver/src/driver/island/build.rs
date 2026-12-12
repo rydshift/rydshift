@@ -1,6 +1,7 @@
 //! The cargo run that compiles a crate's island, and what is checked of the result before it
 //! is put beside the generated code.
 
+use std::num::NonZeroUsize;
 use std::path::Path;
 use std::process::Command as Process;
 
@@ -36,6 +37,9 @@ pub(in crate::driver) struct Cargo<'build> {
     pub target_dir: &'build Path,
     /// The package's binary targets, by the names cargo knows them by.
     pub binaries: &'build [String],
+    /// How many crates the island's cargo compiles at once, where `[island]` says; cargo's own
+    /// count otherwise.
+    pub jobs: Option<NonZeroUsize>,
 }
 
 fn run(mut cargo: Process, what: &str) -> Result<(), String> {
@@ -81,6 +85,9 @@ fn build_island(
     let kept = cargo.target_dir.join(&compiled.directory);
     let mut build = cargo.toolchain.cargo();
     build.arg("rustc").args(cargo.common).args(cargo.features);
+    if let Some(jobs) = cargo.jobs {
+        build.args(["--jobs", &jobs.to_string()]);
+    }
     let (artifact, file) = match built {
         Built::Library => {
             build.arg("--lib");
@@ -229,4 +236,3 @@ pub(super) fn build_or_leave_out(
         }
     })
 }
-

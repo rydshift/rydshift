@@ -159,6 +159,7 @@ impl FileCrate {
             manifest_path: Some(&cargo_toml),
             target_dir: &target_dir,
             binaries: &binaries,
+            jobs: None,
         };
         // A single file has no dependencies.
         build_islands(&cargo, &manifests, out, &DependencyIslands::default())

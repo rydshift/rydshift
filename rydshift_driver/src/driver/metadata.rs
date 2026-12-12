@@ -1,0 +1,127 @@
+//! What the build reads of `cargo metadata`: the workspace, its packages and their targets.
+
+use std::path::{Path, PathBuf};
+
+use serde::Deserialize;
+
+use super::toolchain::Toolchain;
+
+/// The parts of `cargo metadata` the build reads. Cargo adds fields over time, so unknown ones
+/// are ignored on purpose.
+#[derive(Deserialize)]
+pub(super) struct Metadata {
+    pub target_directory: PathBuf,
+    pub workspace_root: PathBuf,
+    packages: Vec<Package>,
+}
+
+#[derive(Deserialize)]
+pub(super) struct Package {
+    pub name: String,
+    pub version: String,
+    pub license: Option<String>,
+    pub manifest_path: PathBuf,
+    targets: Vec<Target>,
+}
+
+impl Package {
+    /// Its library's crate name, where it has one.
+    pub(super) fn library(&self) -> Option<String> {
+        self.targets
+            .iter()
+            .find(|target| target.is_library())
+            .map(Target::crate_name)
+    }
+
+    /// The crate names of its library and binaries.
+    pub(super) fn crates(&self) -> Vec<String> {
+        self.targets
+            .iter()
+            .filter(|target| target.is_library() || target.is_binary())
+            .map(Target::crate_name)
+            .collect()
+    }
+
+    /// Its binary targets, by the names cargo knows them by.
+    pub(super) fn binaries(&self) -> Vec<String> {
+        self.targets
+            .iter()
+            .filter(|target| target.is_binary())
+            .map(|target| target.name.clone())
+            .collect()
+    }
+}
+
+/// A target of a package, as `cargo metadata` describes it.
+#[derive(Deserialize)]
+struct Target {
+    name: String,
+    /// What it is built as: `lib`, `bin`, and others.
+    kind: Vec<String>,
+}
+
+impl Target {
+    fn is_library(&self) -> bool {
+        self.kind.iter().any(|kind| kind == "lib" || kind == "rlib")
+    }
+
+    fn is_binary(&self) -> bool {
+        self.kind.iter().any(|kind| kind == "bin")
+    }
+
+    /// The name rustc knows it by, which has no hyphen.
+    fn crate_name(&self) -> String {
+        self.name.replace('-', "_")
+    }
+}
+
+pub(super) fn metadata(
+    toolchain: &Toolchain,
+    manifest_path: Option<&Path>,
+) -> Result<Metadata, String> {
+    let mut cargo = toolchain.cargo();
+    cargo.args(["metadata", "--no-deps", "--format-version", "1"]);
+    if let Some(manifest_path) = manifest_path {
+        cargo.arg("--manifest-path").arg(manifest_path);
+    }
+    let output = cargo
+        .output()
+        .map_err(|error| format!("cannot run cargo metadata: {error}"))?;
+    if !output.status.success() {
+        return Err(format!(
+            "cargo metadata failed: {}",
+            String::from_utf8_lossy(&output.stderr)
+        ));
+    }
+    serde_json::from_slice(&output.stdout)
+        .map_err(|error| format!("cannot read cargo metadata: {error}"))
+}
+
+/// The package to translate: the one named, or the one the manifest belongs to.
+pub(super) fn select_package<'metadata>(
+    metadata: &'metadata Metadata,
+    manifest_path: Option<&Path>,
+    package: Option<&str>,
+) -> Result<&'metadata Package, String> {
+    if let Some(package) = package {
+        return metadata
+            .packages
+            .iter()
+            .find(|candidate| candidate.name == package)
+            .ok_or_else(|| format!("no package `{package}` in the workspace"));
+    }
+    let manifest = manifest_path.map_or_else(|| PathBuf::from("Cargo.toml"), Path::to_path_buf);
+    let manifest = std::fs::canonicalize(&manifest)
+        .map_err(|error| format!("cannot resolve {}: {error}", manifest.display()))?;
+    let own = metadata.packages.iter().find(|candidate| {
+        std::fs::canonicalize(&candidate.manifest_path).is_ok_and(|path| path == manifest)
+    });
+    match (own, metadata.packages.as_slice()) {
+        (Some(package), _) => Ok(package),
+        (None, [only]) => Ok(only),
+        (None, _) => Err(format!(
+            "{} is a workspace manifest; pass -p <package>",
+            manifest.display()
+        )),
+    }
+}

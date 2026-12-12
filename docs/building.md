@@ -18,7 +18,10 @@ read once into its crate and names (`island/path.rs`), handed to the wrapper as
 a path that names nothing, several items, or an item that cannot be an island by name (a
 constant, a static, a generic function, one written in a function, a method its trait
 provides) is an error, and so is a crate the package does not have, or `[island]` without
-the opt-in. Unknown keys are errors.
+the opt-in. `jobs` is how many crates the island's build compiles at once, its cargo's
+`--jobs`, which is cargo's own count when it is absent: an optimized compilation of a large crate
+takes several times the memory its analysis does, so a machine that analyses two crates at once
+may compile only one. It changes nothing the analysis keeps. Unknown keys are errors.
 
 `[translation]` sets the translation decisions of the whitepaper's §4 for every crate of the
 build, `[translation.modules."crate::path"]` for a module and the modules in it, and

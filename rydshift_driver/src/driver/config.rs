@@ -1,6 +1,7 @@
 //! `rydshift.toml`, the settings of a build: beside the package manifest, at the workspace
 //! root, or where `RYDSHIFT_CONFIG` says.
 
+use std::num::NonZeroUsize;
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::island::path::{Forced, ItemPath};
@@ -77,7 +78,8 @@ fn translation(table: &toml::Table, declared: Vec<Declared>) -> Result<Translati
     })
 }
 
-/// `[island]`: items set aside for the island by path, whatever they need.
+/// `[island]`: items set aside for the island by path, whatever they need, and how many crates
+/// its build compiles at once.
 #[derive(Deserialize, Default)]
 #[serde(deny_unknown_fields)]
 struct IslandTable {
@@ -85,6 +87,7 @@ struct IslandTable {
     functions: Vec<String>,
     #[serde(default)]
     modules: Vec<String>,
+    jobs: Option<NonZeroUsize>,
 }
 
 /// The paths in `written`, each read into its parts.
@@ -105,6 +108,9 @@ pub(super) struct Config {
     pub islands: bool,
     pub features: Vec<String>,
     pub forced: Forced,
+    /// How many crates the island's build compiles at once, which an optimized compilation of a
+    /// large crate may need fewer of than the analysis.
+    pub island_jobs: Option<NonZeroUsize>,
     translation: toml::Table,
     /// The file the settings were read from, for a message.
     from: Option<PathBuf>,
@@ -121,6 +127,7 @@ impl Config {
                 functions: paths(&written.island.functions)?,
                 modules: paths(&written.island.modules)?,
             },
+            island_jobs: written.island.jobs,
             translation: written.translation,
             from: None,
         })
@@ -168,6 +175,8 @@ mod tests {
     use rydshift_ir::decisions::Chosen;
     use rydshift_ir::island::path::{Forced, ItemPath};
     use rydshift_ir::translation::{Declared, INTEGERS, Integers, Scope};
+
+    use std::num::NonZeroUsize;
 
     use super::Config;
 
@@ -234,6 +243,17 @@ mod tests {
                 modules: vec![path(&["simd"])],
             })
         );
+    }
+
+    #[test]
+    fn config_reads_the_island_builds_jobs_and_refuses_none() {
+        assert_eq!(
+            Config::parse("[island]\njobs = 1\n").map(|config| config.island_jobs),
+            Ok(NonZeroUsize::new(1))
+        );
+        assert_eq!(Config::parse("").map(|config| config.island_jobs), Ok(None));
+        assert!(Config::parse("[island]\njobs = 0\n").is_err());
+        assert!(Config::parse("[island]\njobs = \"one\"\n").is_err());
     }
 
     #[test]

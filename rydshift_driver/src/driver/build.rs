@@ -4,11 +4,11 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use rydshift_ir::plugin::{Islands, Options};
-use serde::Deserialize;
 
 use super::back_end::{CAPABILITIES_ENV, PLUGIN_ENV, Plugin};
 use super::config::Config;
 use super::link::{Reach, read_reach};
+use super::metadata::{metadata, select_package};
 use super::registry::Generator;
 use super::tool::platforms_written;
 use super::toolchain::Toolchain;
@@ -18,80 +18,6 @@ use super::{
     freshness, island, packaging, registry,
 };
 use rydshift_ir::capacity::StringCapacity;
-
-/// The parts of `cargo metadata` the build reads. Cargo adds fields over time, so unknown ones
-/// are ignored on purpose.
-#[derive(Deserialize)]
-struct Metadata {
-    target_directory: PathBuf,
-    workspace_root: PathBuf,
-    packages: Vec<Package>,
-}
-
-#[derive(Deserialize)]
-struct Package {
-    name: String,
-    version: String,
-    license: Option<String>,
-    manifest_path: PathBuf,
-    targets: Vec<Target>,
-}
-
-/// A target of a package, as `cargo metadata` describes it.
-#[derive(Deserialize)]
-struct Target {
-    name: String,
-    /// What it is built as: `lib`, `bin`, and others.
-    kind: Vec<String>,
-}
-
-fn metadata(toolchain: &Toolchain, manifest_path: Option<&Path>) -> Result<Metadata, String> {
-    let mut cargo = toolchain.cargo();
-    cargo.args(["metadata", "--no-deps", "--format-version", "1"]);
-    if let Some(manifest_path) = manifest_path {
-        cargo.arg("--manifest-path").arg(manifest_path);
-    }
-    let output = cargo
-        .output()
-        .map_err(|error| format!("cannot run cargo metadata: {error}"))?;
-    if !output.status.success() {
-        return Err(format!(
-            "cargo metadata failed: {}",
-            String::from_utf8_lossy(&output.stderr)
-        ));
-    }
-    serde_json::from_slice(&output.stdout)
-        .map_err(|error| format!("cannot read cargo metadata: {error}"))
-}
-
-/// The package to translate: the one named, or the one the manifest belongs to.
-fn select_package<'metadata>(
-    metadata: &'metadata Metadata,
-    manifest_path: Option<&Path>,
-    package: Option<&str>,
-) -> Result<&'metadata Package, String> {
-    if let Some(package) = package {
-        return metadata
-            .packages
-            .iter()
-            .find(|candidate| candidate.name == package)
-            .ok_or_else(|| format!("no package `{package}` in the workspace"));
-    }
-    let manifest = manifest_path.map_or_else(|| PathBuf::from("Cargo.toml"), Path::to_path_buf);
-    let manifest = std::fs::canonicalize(&manifest)
-        .map_err(|error| format!("cannot resolve {}: {error}", manifest.display()))?;
-    let own = metadata.packages.iter().find(|candidate| {
-        std::fs::canonicalize(&candidate.manifest_path).is_ok_and(|path| path == manifest)
-    });
-    match (own, metadata.packages.as_slice()) {
-        (Some(package), _) => Ok(package),
-        (None, [only]) => Ok(only),
-        (None, _) => Err(format!(
-            "{} is a workspace manifest; pass -p <package>",
-            manifest.display()
-        )),
-    }
-}
 
 /// What a build is for.
 pub(super) enum Purpose {
@@ -171,28 +97,9 @@ pub(super) fn build(
     let capabilities = back_end::named_capabilities(&plugin, name)?;
     let translation = config.translation(capabilities.decisions.clone())?;
     let package = selected.name.clone();
-    let library = selected
-        .targets
-        .iter()
-        .find(|target| {
-            target
-                .kind
-                .iter()
-                .any(|kind| kind == "lib" || kind == "rlib")
-        })
-        .map(|target| target.name.replace('-', "_"));
+    let library = selected.library();
     // A path names a crate of the package: its library or one of its binaries.
-    let crates: Vec<String> = selected
-        .targets
-        .iter()
-        .filter(|target| {
-            target
-                .kind
-                .iter()
-                .any(|kind| kind == "bin" || kind == "lib" || kind == "rlib")
-        })
-        .map(|target| target.name.replace('-', "_"))
-        .collect();
+    let crates = selected.crates();
     if let Some(path) = config
         .forced
         .paths()
@@ -415,12 +322,7 @@ pub(super) fn build(
             })?;
         }
     }
-    let binaries: Vec<String> = selected
-        .targets
-        .iter()
-        .filter(|target| target.kind.iter().any(|kind| kind == "bin"))
-        .map(|target| target.name.clone())
-        .collect();
+    let binaries = selected.binaries();
     let cargo = island::build::Cargo {
         toolchain: &toolchain,
         back_end: &plugin,
@@ -432,6 +334,7 @@ pub(super) fn build(
         manifest_path,
         target_dir: &analysis_dir,
         binaries: &binaries,
+        jobs: config.island_jobs,
     };
     island::program::build_islands(&cargo, &manifests, &out, &dependency_islands)?;
     eprintln!("note: wrote {}", out.display());
