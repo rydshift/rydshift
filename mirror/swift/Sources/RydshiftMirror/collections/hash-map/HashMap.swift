@@ -1,5 +1,6 @@
 /// `HashMap<K, V, S>`: its entries in hashbrown's table, so a map iterates in the order its
-/// hashes give and grows when Rust's does. Each operation hashes the key it is given once, with
+/// hashes give, or in the order they were inserted where `S` is `RandomState`, whose hashes no
+/// program sees, and grows when Rust's does. Each operation hashes the key it is given once, with
 /// a hasher the state makes, and compares it with stored keys in the order Rust's does. The map
 /// is made with how its keys hash and compare, as only some of Rust's methods are handed them.
 public final class HashMap<MapKey, Payload, Hasher> {
@@ -41,7 +42,8 @@ public final class HashMap<MapKey, Payload, Hasher> {
             { (key: MapKey, other: MapKey, location: Location) throws(Panic) -> Swift.Bool in
                 try Comparing.eq(key, other, at: location)
             },
-            try RawTable.withCapacity(try counted(capacity), group, size))
+            try RawTable.withCapacity(
+                try counted(capacity), group, size, inInsertionOrder: Hasher.self == RandomState.self))
     }
     /// `HashMap::with_hasher`.
     public static func withHasher<Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness>(
@@ -446,7 +448,7 @@ public final class HashMap<MapKey, Payload, Hasher> {
         let taken = entries.map(item)
         table.clearNoDrop()
         return TableDrain(taken) { () in
-            self.table.adopt(RawTable.empty(self.table.group, self.table.itemSize))
+            self.table.forsake()
             self.wrote()
         }
     }

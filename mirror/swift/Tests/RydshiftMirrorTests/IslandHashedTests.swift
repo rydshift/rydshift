@@ -45,8 +45,9 @@ private func maps() -> IslandCodec<Bytes> {
 }
 
 @Test func aHashMapIsItsKeysItsRoomThenItsEntriesInTheOrderTheyCame() throws {
+    // A wide group's smallest table of entries of two bytes has room for seven.
     let map = try mapOf(3, [(5, 50), (1, 10), (3, 30)])
-    #expect(try written(maps(), map) == stateBytes + word(3) + length(3) + [5, 50, 1, 10, 3, 30])
+    #expect(try written(maps(), map) == stateBytes + word(7) + length(3) + [5, 50, 1, 10, 3, 30])
 }
 
 @Test func aHashMapIsReadBackInOrderWithItsRoomAndKeys() throws {
@@ -72,14 +73,14 @@ private func maps() -> IslandCodec<Bytes> {
 @Test func aHashSetIsTheMapOfItsElements() throws {
     let sets = IslandCodecs.hashSet(IslandCodecs.u8, Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self, .wide)
     let map = try HashMap<UInt8, (), RandomState>.with(
-        state: keyed(), capacity: 7, Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self,
+        state: keyed(), capacity: 14, Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self,
         RandomState.BuildHasher.self, 1, .wide)
     _ = try map.insert(4, ())
     _ = try map.insert(2, ())
-    #expect(try written(sets, HashSet(map)) == stateBytes + word(7) + length(2) + [4, 2])
-    let set = try read(sets, stateBytes + word(7) + word(1) + length(2) + [4, 2])
+    #expect(try written(sets, HashSet(map)) == stateBytes + word(14) + length(2) + [4, 2])
+    let set = try read(sets, stateBytes + word(14) + word(1) + length(2) + [4, 2])
     #expect(set.map.entries.map { (entry: (key: UInt8, value: ())) in entry.key } == [4, 2])
-    #expect(set.map.capacity == 7)
+    #expect(set.map.capacity == 14)
 }
 
 @Test func aRandomStateIsItsKeys() throws {

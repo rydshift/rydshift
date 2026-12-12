@@ -177,7 +177,9 @@ including Rust's nested private-state `Debug`,
 (`hash/`); a `HashMap` is hashbrown's table, ported byte for byte (`collections/hash-map/`),
 made with closures of how its keys hash and compare, since only its construction is handed
 their impls, so a map whose hasher a program sees iterates and grows as Rust's, and one of
-`RandomState` hashes with SipHash-1-3 keyed as Rust's is; its `Default`, a witness and so a
+`RandomState` hashes with SipHash-1-3 keyed as Rust's is, grows as Rust's, and keeps its entries in
+the order they were inserted (`hash-map/InsertedTable.swift`), as an island's and a TypeScript
+program's do, so a map that crosses an island is walked in one order on both sides; its `Default`, a witness and so a
 type, is told the table's group and its entries' size as types (`hash-map/TableShape.swift`);
 map and set lookups through `Borrow<Q>` are handed the borrow witness and `Q`'s hash, equality
 or order witness, so all four keyed collections search with the query type as Rust does;
