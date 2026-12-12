@@ -1,10 +1,16 @@
 //! Covers: fixtures_islands::island_reexports.
 //! What a module re-exports of crates with island functions: one by name, which is called through
-//! the island at this path as at its own, with the type it takes, and each crate whole, a generic
-//! function an export of the island cannot be among what it holds.
+//! the island at this path as at its own, with the type it takes, and each crate whole, whose
+//! generic functions are among what it holds: one run at a type whose sampler is translated, and
+//! at one whose sampler only the island runs.
 
 mod declared {
     use super::{Parcel, checksum, kept, update};
+
+    /// Through the sampler of `u64`, which only the island runs.
+    fn sampled_aside(source: &mut kept::Counting) -> u64 {
+        kept::sampled(source)
+    }
 
     pub fn main() {
         println!("{}", checksum(b"carried"));
@@ -16,6 +22,9 @@ mod declared {
         println!("{}", kept::summed(&[1_u8, 2, 3]));
         println!("{}", kept::tally(5));
         println!("{}", kept::tally(6));
+        let mut source = kept::Counting(9);
+        let direct: u32 = kept::sampled(&mut source);
+        println!("{direct} {} {}", sampled_aside(&mut source), source.0);
     }
 }
 

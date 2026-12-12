@@ -1,5 +1,6 @@
 //! Generic declarations from rustc metadata.
 
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{
     self, EarlyBinder, GenericArgsRef, GenericParamDefKind, TraitRef as RustTraitRef,
@@ -426,6 +427,32 @@ impl<'tcx> Resolver<'tcx> {
             })
             .collect()
     }
+}
+
+/// What the trait of `implemented` requires of each of its associated types, where it is
+/// implemented: a record of the trait holds those of each.
+pub(super) fn associated_bounds<'tcx>(
+    tcx: ty::TyCtxt<'tcx>,
+    implemented: RustTraitRef<'tcx>,
+) -> Vec<RustTraitRef<'tcx>> {
+    tcx.associated_items(implemented.def_id)
+        .in_definition_order()
+        .filter(|item| tcx.def_kind(item.def_id) == DefKind::AssocTy)
+        .flat_map(|item| {
+            // The type's own parameters stand for themselves.
+            let args = implemented
+                .args
+                .extend_to(tcx, item.def_id, |param, _| match param.kind {
+                    GenericParamDefKind::Lifetime => tcx.lifetimes.re_erased.into(),
+                    GenericParamDefKind::Type { .. } | GenericParamDefKind::Const { .. } => {
+                        tcx.mk_param_from_def(param)
+                    }
+                });
+            tcx.explicit_item_bounds(item.def_id)
+                .iter_instantiated_copied(tcx, args)
+                .filter_map(|bound| trait_ref_of(tcx, bound.skip_normalization().0))
+        })
+        .collect()
 }
 
 fn trait_ref_of<'tcx>(

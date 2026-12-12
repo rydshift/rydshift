@@ -1,5 +1,5 @@
 //! What a bound requires in turn: its supertraits, and what the impl rustc selects for it asks
-//! of the types it is selected for. A body reaches an impl of the crate's through another crate's
+//! of the types it is selected for, and its trait of the associated types the impl gives. A body reaches an impl of the crate's through another crate's
 //! impl this way, as `io::Error::new`'s `Into<Box<dyn Error>>` reaches the payload's `Error`, and
 //! the `Debug` and `Display` that `Error` requires, through the standard library's `From`.
 
@@ -8,6 +8,7 @@ use rustc_middle::ty::{Clause, TraitRef, TypingEnv, Unnormalized, Upcast};
 use rustc_type_ir::elaborate::elaborate;
 
 use crate::resolve::Resolver;
+use crate::resolve::generics::associated_bounds;
 use crate::resolve::selection::SelectedImpl;
 
 /// Each bound `root` requires, `root` first, through every impl selected for each, as deep as
@@ -43,14 +44,17 @@ pub(super) fn implied<'tcx>(
             .map(|clause| tcx.instantiate_bound_regions_with_erased(clause).trait_ref)
             .collect();
         match resolver.select_impl(typing_env, trait_ref) {
-            Some(SelectedImpl::Impl { impl_id, arguments }) => required.extend(
-                tcx.clauses_of(impl_id)
-                    .instantiate(tcx, arguments)
-                    .clauses
-                    .into_iter()
-                    .filter_map(|clause| clause.skip_normalization().as_trait_clause())
-                    .map(|clause| tcx.instantiate_bound_regions_with_erased(clause).trait_ref),
-            ),
+            Some(SelectedImpl::Impl { impl_id, arguments }) => {
+                required.extend(
+                    tcx.clauses_of(impl_id)
+                        .instantiate(tcx, arguments)
+                        .clauses
+                        .into_iter()
+                        .filter_map(|clause| clause.skip_normalization().as_trait_clause())
+                        .map(|clause| tcx.instantiate_bound_regions_with_erased(clause).trait_ref),
+                );
+                required.extend(associated_bounds(tcx, trait_ref));
+            }
             Some(SelectedImpl::Builtin { nested }) => required.extend(nested),
             // A bound the body's own parameters prove, or a trait object's, is met by what the
             // caller passes, which records its own.

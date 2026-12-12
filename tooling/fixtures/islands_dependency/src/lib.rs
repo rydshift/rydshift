@@ -109,3 +109,64 @@ impl Parcel {
 pub fn label(value: u32) -> String {
     format!("total {value}")
 }
+
+/// What a sampler draws from.
+pub trait Source {
+    fn draw(&mut self) -> u32;
+}
+
+/// Draws each number after the last.
+pub struct Counting(pub u32);
+
+impl Source for Counting {
+    fn draw(&mut self) -> u32 {
+        self.0 += 1;
+        self.0
+    }
+}
+
+pub trait Sampler {
+    type Made;
+
+    fn sample<From: Source>(&self, source: &mut From) -> Self::Made;
+}
+
+/// A type that names its sampler: what runs that only in the island runs this there too.
+pub trait Sampled: Sized {
+    type Sampler: Sampler<Made = Self> + Default;
+}
+
+#[derive(Default)]
+pub struct Direct;
+
+impl Sampler for Direct {
+    type Made = u32;
+
+    fn sample<From: Source>(&self, source: &mut From) -> u32 {
+        source.draw()
+    }
+}
+
+impl Sampled for u32 {
+    type Sampler = Direct;
+}
+
+#[derive(Default)]
+pub struct Aside;
+
+impl Sampler for Aside {
+    type Made = u64;
+
+    fn sample<From: Source>(&self, source: &mut From) -> u64 {
+        set_aside!();
+        u64::from(source.draw()) << 32
+    }
+}
+
+impl Sampled for u64 {
+    type Sampler = Aside;
+}
+
+pub fn sampled<Made: Sampled, From: Source>(source: &mut From) -> Made {
+    Made::Sampler::default().sample(source)
+}

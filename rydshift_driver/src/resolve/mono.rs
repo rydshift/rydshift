@@ -8,6 +8,8 @@ use rustc_middle::traits::ImplSource;
 use rustc_middle::ty::{EarlyBinder, GenericArgsRef, TypingEnv, Unnormalized};
 
 use super::Resolver;
+use super::generics::associated_bounds;
+use super::selection::SelectedImpl;
 
 impl<'tcx> Resolver<'tcx> {
     /// The arguments of each instance rustc makes of `root`, an item a body is checked in,
@@ -91,8 +93,9 @@ impl<'tcx> Resolver<'tcx> {
 
     /// Whether `implementation` is a trait impl only the island runs: it has methods, and every
     /// one of them is set aside without being an island function, which translated code calls;
-    /// or the impl of a supertrait for its type is one, whose record its own holds. Whatever
-    /// reaches the impl through its trait reaches the supertrait's methods too.
+    /// or the impl of a supertrait for its type is one, or of a bound of an associated type for
+    /// what it gives, whose record its own holds. Whatever reaches the impl through its trait
+    /// reaches those methods too (`classify::implied`).
     pub(in crate::resolve) fn only_the_island_runs(&self, implementation: DefId) -> bool {
         if self.set_aside.is_empty() {
             return false;
@@ -136,20 +139,24 @@ impl<'tcx> Resolver<'tcx> {
                 supertrait.def_id != implemented.def_id
                     && supertrait.self_ty() == implemented.self_ty()
             })
-            .any(|supertrait| {
-                // A supertrait of an impl rustc accepted normalizes; one that did not keeps it.
-                let Ok(supertrait) =
-                    tcx.try_normalize_erasing_regions(env, Unnormalized::new_wip(supertrait))
+            .chain(associated_bounds(tcx, implemented))
+            .any(|bound| {
+                // A bound of an impl rustc accepted normalizes; one that did not keeps it.
+                let Ok(bound) =
+                    tcx.try_normalize_erasing_regions(env, Unnormalized::new_wip(bound))
                 else {
                     return false;
                 };
-                // A supertrait no impl of the program's answers holds nothing of the island's.
-                let Ok(ImplSource::UserDefined(selected)) =
-                    tcx.codegen_select_candidate(env.as_query_input(supertrait))
-                else {
-                    return false;
-                };
-                self.island_runs(selected.impl_def_id, depth)
+                // A bound no impl of the program's answers holds nothing of the island's.
+                match self.select_impl(env, bound) {
+                    Some(SelectedImpl::Impl { impl_id, .. }) => self.island_runs(impl_id, depth),
+                    Some(
+                        SelectedImpl::Builtin { .. }
+                        | SelectedImpl::Enclosing
+                        | SelectedImpl::Vtable,
+                    )
+                    | None => false,
+                }
             })
     }
 }
