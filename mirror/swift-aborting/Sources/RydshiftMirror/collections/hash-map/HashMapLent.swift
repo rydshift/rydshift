@@ -14,12 +14,7 @@ extension RawTable {
 
     /// Takes the items of `lent`, a copy of it, each made by `back`, and the layout they are in.
     func takeBack<Lent>(_ lent: RawTable<Lent>, _ back: (Lent) -> Element) {
-        let taken = lent.mapped(back)
-        bucketMask = taken.bucketMask
-        ctrl = taken.ctrl
-        slots = taken.slots
-        items = taken.items
-        growthLeft = taken.growthLeft
+        adopt(lent.mapped(back))
     }
 }
 

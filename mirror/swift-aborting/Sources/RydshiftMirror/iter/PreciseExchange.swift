@@ -45,6 +45,7 @@ extension MapIter {
         Swift.swap(&mapper, &other.mapper)
         Swift.swap(&trackedMapper, &other.trackedMapper)
         Swift.swap(&remaking, &other.remaking)
+        Swift.swap(&located, &other.located)
     }
 }
 

@@ -44,6 +44,9 @@ public struct IteratorsLocations: Sendable {
     public let peekableClone: Location
     public let mapClone: Location
     public let mapClosureCall: Location
+    public let mapFoldClosureCall: Location
+    public let mapTryFoldClosureCall: Location
+    public let mapItemClosureCall: Location
     public let collectFromIter: Location
     public let sumSum: Location
     public let productProduct: Location
@@ -510,6 +513,9 @@ public struct IteratorsLocations: Sendable {
         peekableClone: Location,
         mapClone: Location,
         mapClosureCall: Location,
+        mapFoldClosureCall: Location,
+        mapTryFoldClosureCall: Location,
+        mapItemClosureCall: Location,
         collectFromIter: Location,
         sumSum: Location,
         productProduct: Location,
@@ -975,6 +981,9 @@ public struct IteratorsLocations: Sendable {
         self.peekableClone = peekableClone
         self.mapClone = mapClone
         self.mapClosureCall = mapClosureCall
+        self.mapFoldClosureCall = mapFoldClosureCall
+        self.mapTryFoldClosureCall = mapTryFoldClosureCall
+        self.mapItemClosureCall = mapItemClosureCall
         self.collectFromIter = collectFromIter
         self.sumSum = sumSum
         self.productProduct = productProduct

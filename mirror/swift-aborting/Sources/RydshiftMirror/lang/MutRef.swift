@@ -63,6 +63,9 @@ public struct MutRef<Element> {
 
     /// `mem::swap` of two referred-to places.
     @inlinable public func swap(with other: MutRef<Element>) {
+        // An object takes the other place's value before that place, which holds no object of its
+        // own, is written: written first, the place would hold the object itself.
+        if exchange == nil, other.exchange != nil { return other.swap(with: self) }
         let given = other.value
         let previous = replace(with: given)
         // An object that exchanges its contents with the one it takes gives that one back,

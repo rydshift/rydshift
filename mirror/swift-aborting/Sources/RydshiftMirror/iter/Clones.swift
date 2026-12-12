@@ -285,6 +285,11 @@ extension MapIter {
                     MapIter(source, remaking.cloned()).dropsAs(value)
                 }
             }
+            if let located = value.located {
+                return source.whileHeld { () in
+                    MapIter(source, located: located.cloned()).dropsAs(value)
+                }
+            }
             if let trackedMapper = value.trackedMapper {
                 return MapIter(source, tracked: trackedMapper).dropsAs(value)
             }
