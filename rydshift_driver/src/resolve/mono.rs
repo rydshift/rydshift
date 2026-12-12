@@ -8,7 +8,7 @@ use rustc_middle::traits::ImplSource;
 use rustc_middle::ty::{EarlyBinder, GenericArgsRef, TypingEnv, Unnormalized};
 
 use super::Resolver;
-use super::generics::associated_bounds;
+use super::associated_bounds::Bounded;
 use super::selection::SelectedImpl;
 
 impl<'tcx> Resolver<'tcx> {
@@ -44,9 +44,6 @@ impl<'tcx> Resolver<'tcx> {
     }
 }
 
-/// How many impls deep a bound of an instance is followed to an impl only the island runs.
-const ISLAND_BOUND_DEPTH: u8 = 32;
-
 impl<'tcx> Resolver<'tcx> {
     /// Whether only island code makes the instance of `item` at `arguments`: a bound of it is
     /// answered by an impl only the island runs, which translated code making the instance
@@ -56,39 +53,52 @@ impl<'tcx> Resolver<'tcx> {
         item: DefId,
         arguments: GenericArgsRef<'tcx>,
     ) -> bool {
-        self.island_bound(item, arguments, ISLAND_BOUND_DEPTH)
+        let mut seen: FxHashSet<(DefId, GenericArgsRef<'tcx>)> = FxHashSet::default();
+        let mut pending = vec![(item, arguments)];
+        while let Some((item, arguments)) = pending.pop() {
+            if !seen.insert((item, arguments)) {
+                continue;
+            }
+            for (implementation, arguments) in self.answering_impls(item, arguments) {
+                if self.only_the_island_runs(implementation) {
+                    return true;
+                }
+                pending.push((implementation, arguments));
+            }
+        }
+        false
     }
 
-    fn island_bound(&self, item: DefId, arguments: GenericArgsRef<'tcx>, depth: u8) -> bool {
+    /// The impls of the program's that answer the bounds of `item` at `arguments`, of an instance
+    /// rustc made.
+    fn answering_impls(
+        &self,
+        item: DefId,
+        arguments: GenericArgsRef<'tcx>,
+    ) -> Vec<(DefId, GenericArgsRef<'tcx>)> {
         let tcx = self.tcx;
-        let Some(depth) = depth.checked_sub(1) else {
-            return false;
-        };
         let env = TypingEnv::fully_monomorphized();
-        tcx.param_env(item).caller_bounds().any(|clause| {
-            let Some(bound) = EarlyBinder::bind(tcx, clause)
-                .instantiate(tcx, arguments)
-                .skip_normalization()
-                .as_trait_clause()
-            else {
-                return false;
-            };
-            let trait_ref = tcx.instantiate_bound_regions_with_erased(bound).trait_ref;
-            // A bound of an instance rustc made normalizes; one that did not would keep it.
-            let Ok(trait_ref) =
-                tcx.try_normalize_erasing_regions(env, Unnormalized::new_wip(trait_ref))
-            else {
-                return false;
-            };
-            // A bound no impl of the program's answers runs nothing of the island's.
-            let Ok(ImplSource::UserDefined(selected)) =
-                tcx.codegen_select_candidate(env.as_query_input(trait_ref))
-            else {
-                return false;
-            };
-            self.only_the_island_runs(selected.impl_def_id)
-                || self.island_bound(selected.impl_def_id, selected.args, depth)
-        })
+        tcx.param_env(item)
+            .caller_bounds()
+            .filter_map(|clause| {
+                let bound = EarlyBinder::bind(tcx, clause)
+                    .instantiate(tcx, arguments)
+                    .skip_normalization()
+                    .as_trait_clause()?;
+                let trait_ref = tcx.instantiate_bound_regions_with_erased(bound).trait_ref;
+                // A bound of an instance rustc made normalizes; one that did not would keep it.
+                let trait_ref = tcx
+                    .try_normalize_erasing_regions(env, Unnormalized::new_wip(trait_ref))
+                    .ok()?;
+                // A bound no impl of the program's answers runs nothing of the island's.
+                match tcx.codegen_select_candidate(env.as_query_input(trait_ref)) {
+                    Ok(ImplSource::UserDefined(selected)) => {
+                        Some((selected.impl_def_id, selected.args))
+                    }
+                    Ok(ImplSource::Param(_) | ImplSource::Builtin(..)) | Err(_) => None,
+                }
+            })
+            .collect()
     }
 
     /// Whether `implementation` is a trait impl only the island runs: it has methods, and every
@@ -103,31 +113,61 @@ impl<'tcx> Resolver<'tcx> {
         if let Some(known) = self.caches.island_only_impls.borrow().get(&implementation) {
             return *known;
         }
-        let runs = self.island_runs(implementation, ISLAND_BOUND_DEPTH);
+        let mut seen: FxHashSet<DefId> = FxHashSet::default();
+        let mut pending = vec![implementation];
+        while let Some(reached) = pending.pop() {
+            if !seen.insert(reached) {
+                continue;
+            }
+            let known = self
+                .caches
+                .island_only_impls
+                .borrow()
+                .get(&reached)
+                .copied();
+            match known {
+                Some(false) => continue,
+                Some(true) => {}
+                None if self.island_runs_methods(reached) => {}
+                None => {
+                    pending.extend(self.held_impls(reached));
+                    continue;
+                }
+            }
+            self.caches
+                .island_only_impls
+                .borrow_mut()
+                .insert(implementation, true);
+            return true;
+        }
+        // None of what it reaches is one either.
         self.caches
             .island_only_impls
             .borrow_mut()
-            .insert(implementation, runs);
-        runs
+            .extend(seen.into_iter().map(|reached| (reached, false)));
+        false
     }
 
-    fn island_runs(&self, implementation: DefId, depth: u8) -> bool {
+    /// Whether `implementation` is of a trait and has methods, every one of them set aside and no
+    /// island function.
+    fn island_runs_methods(&self, implementation: DefId) -> bool {
         let tcx = self.tcx;
-        let Some(implemented) = tcx.impl_opt_trait_ref(implementation) else {
-            return false;
-        };
         let mut methods = tcx
             .associated_item_def_ids(implementation)
             .iter()
             .filter(|associated| tcx.def_kind(**associated) == DefKind::AssocFn)
             .peekable();
-        if methods.peek().is_some()
+        tcx.impl_opt_trait_ref(implementation).is_some()
+            && methods.peek().is_some()
             && methods.all(|method| self.is_set_aside(*method) && self.island(*method).is_none())
-        {
-            return true;
-        }
-        let Some(depth) = depth.checked_sub(1) else {
-            return false;
+    }
+
+    /// The impls whose records the record of `implementation`, of a trait, holds: of its
+    /// supertraits for its type, and of the bounds of its associated types for what it gives.
+    fn held_impls(&self, implementation: DefId) -> Vec<DefId> {
+        let tcx = self.tcx;
+        let Some(implemented) = tcx.impl_opt_trait_ref(implementation) else {
+            return Vec::new();
         };
         let implemented = implemented.instantiate_identity().skip_normalization();
         let env = TypingEnv::non_body_analysis(tcx, implementation);
@@ -139,24 +179,24 @@ impl<'tcx> Resolver<'tcx> {
                 supertrait.def_id != implemented.def_id
                     && supertrait.self_ty() == implemented.self_ty()
             })
-            .chain(associated_bounds(tcx, implemented))
-            .any(|bound| {
+            .map(|bound| Bounded { bound, env })
+            .chain(self.associated_bounds(Bounded {
+                bound: implemented,
+                env,
+            }))
+            .filter_map(|Bounded { bound, env }| {
                 // A bound of an impl rustc accepted normalizes; one that did not keeps it.
-                let Ok(bound) =
-                    tcx.try_normalize_erasing_regions(env, Unnormalized::new_wip(bound))
-                else {
-                    return false;
-                };
+                let bound = tcx
+                    .try_normalize_erasing_regions(env, Unnormalized::new_wip(bound))
+                    .ok()?;
                 // A bound no impl of the program's answers holds nothing of the island's.
-                match self.select_impl(env, bound) {
-                    Some(SelectedImpl::Impl { impl_id, .. }) => self.island_runs(impl_id, depth),
-                    Some(
-                        SelectedImpl::Builtin { .. }
-                        | SelectedImpl::Enclosing
-                        | SelectedImpl::Vtable,
-                    )
-                    | None => false,
+                match self.select_impl(env, bound)? {
+                    SelectedImpl::Impl { impl_id, .. } => Some(impl_id),
+                    SelectedImpl::Builtin { .. }
+                    | SelectedImpl::Enclosing
+                    | SelectedImpl::Vtable => None,
                 }
             })
+            .collect()
     }
 }

@@ -1,6 +1,7 @@
 //! The resolve stage: rustc's analysis of a crate becomes the Rydshift IR. This is the only
 //! code that reads rustc; everything it learns that a back end needs goes into the IR.
 
+mod associated_bounds;
 mod body;
 mod caches;
 mod calls;
