@@ -17,16 +17,21 @@ import {
 	dynAddrEq,
 	dynAddress,
 	dynData,
+	counted,
 	dynEq,
+	dynFromRaw,
 	dynIntoRaw,
 	eq,
+	fixed,
+	fromRaw,
 	intoRaw,
+	placed,
 	referenced,
 	ThinHash,
 	ThinOrd,
 	ThinPointer,
 } from "../src/ptr/ptr.ts";
-import { newRc } from "../src/rc/rc.ts";
+import { clone, newRc, strongCountRc } from "../src/rc/rc.ts";
 import { Handle, WideHandle } from "../src/island/handle.ts";
 import { written } from "./island-probe.ts";
 
@@ -141,6 +146,25 @@ describe("raw pointers", () => {
 		const raw = dynIntoRaw({ data: newRc(point), vtable });
 		expect(raw.data).toBe(point);
 		expect(raw.vtable).toBe(vtable);
+	});
+
+	it("takes back the reference a pointer was given of, its count as it was", () => {
+		const shared = newRc({ x: 3 });
+		const back = fromRaw(intoRaw(clone(shared)));
+		expect(back.allocation).toBe(shared.allocation);
+		expect(strongCountRc(shared)).toBe(2);
+		const number = newRc(7);
+		const place = counted(number);
+		expect(fromRaw(placed(fixed(number.value), place)).allocation).toBe(number.allocation);
+		const vtable = {};
+		const object = dynFromRaw(dynIntoRaw({ data: shared, vtable }));
+		expect(object.data.allocation).toBe(shared.allocation);
+		expect(object.vtable).toBe(vtable);
+	});
+
+	it("refuses to take back a pointer no reference was given for", () => {
+		expect(() => fromRaw({ x: 3 })).toThrow("`from_raw` of a pointer `into_raw` gave none of");
+		expect(() => fromRaw(null)).toThrow("`from_raw` of a null pointer");
 	});
 
 	it("reads through a pointer that is not null", () => {

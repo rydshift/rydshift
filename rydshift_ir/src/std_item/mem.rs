@@ -40,6 +40,8 @@ pub enum MemFunction {
     /// `Arc::into_raw` and `Rc::into_raw`: a pointer at the value, whose count is never
     /// decremented.
     CounterIntoRaw,
+    /// `Arc::from_raw` and `Rc::from_raw`: the reference `into_raw` gave a pointer for.
+    CounterFromRaw,
 }
 
 impl MemFunction {
@@ -69,6 +71,9 @@ impl MemFunction {
             | "core::ptr::mut_ptr::expose_provenance" => Self::PointerAddress,
             "alloc::rcs::arc::Arc::into_raw" | "alloc::rcs::rc::Rc::into_raw" => {
                 Self::CounterIntoRaw
+            }
+            "alloc::rcs::arc::Arc::from_raw" | "alloc::rcs::rc::Rc::from_raw" => {
+                Self::CounterFromRaw
             }
             "core::mem::manually_drop::ManuallyDrop::new"
             | "core::mem::manually_drop::ManuallyDrop::into_inner" => Self::ManuallyDrop,

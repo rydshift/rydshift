@@ -99,7 +99,9 @@ impl SwiftCodegen<'_> {
             Some(Addressing::Valued) => {
                 kinds.member("Valued", vec![self.swift_type(pointee, span)?])
             }
-            Some(Addressing::Dynamic) => kinds.member("Dynamic", vec![target()?]),
+            Some(Addressing::Dynamic) => {
+                kinds.member("Dynamic", vec![self.swift_type(pointee, span)?])
+            }
             None => kinds.member("Unaddressed", vec![target()?]),
         })
     }

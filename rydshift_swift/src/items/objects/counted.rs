@@ -8,6 +8,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{TraitObject, Type};
 
+use super::declaration::placed::PLACE_ADDRESS;
 use super::made::{Made, ObjectImpl, Pointer, unpinned};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
@@ -128,12 +129,27 @@ impl Lowering<'_, '_> {
         owned: Option<&Type>,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        let (concrete, object) = match counted {
-            Counted::Value { concrete, object }
-            | Counted::Cell {
+        // The place of an `Rc`'s value says where it lies; a cell's says nothing.
+        let (concrete, object, lies) = match counted {
+            Counted::Value { concrete, object } => (*concrete, *object, true),
+            Counted::Cell {
                 concrete, object, ..
-            } => (*concrete, *object),
+            } => (*concrete, *object, false),
         };
+        let making = self.object_making(implementation, (concrete, object), owned, lies, span)?;
+        self.counted_view(source, counted, making, span)
+    }
+
+    /// The closure that makes the trait object `object` of the place of a value of `concrete`, of
+    /// type `owned` where the object drops it, whose place says where it lies where it `lies`.
+    pub(super) fn object_making(
+        &mut self,
+        implementation: ObjectImpl<'_>,
+        (concrete, object): (&Type, &TraitObject),
+        owned: Option<&Type>,
+        lies: bool,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
         let place = self.fresh("place");
         let read = SwiftExpression::Name(place.clone()).member("value");
         let held = if mutable_reference_is_object(concrete) {
@@ -150,7 +166,7 @@ impl Lowering<'_, '_> {
             held,
             layout: implementation.layout,
             glue,
-            address: None,
+            address: lies.then(|| SwiftExpression::Name(place.clone()).member(PLACE_ADDRESS)),
         };
         let made_object = self.made_object(
             implementation.principal,
@@ -161,13 +177,12 @@ impl Lowering<'_, '_> {
             &mut body,
         )?;
         body.push(Statement::Return(Some(made_object)));
-        let making = SwiftExpression::Closure {
+        Some(SwiftExpression::Closure {
             params: vec![(place, Runtime::MutRef.ty(vec![self.ty(concrete, span)?]))],
             throws: None,
             output: self.module.trait_object_type(object, Some(span))?,
             body,
-        };
-        self.counted_view(source, counted, making, span)
+        })
     }
 
     /// The view of `source` that `counted` says, of the trait object `making` makes of the place

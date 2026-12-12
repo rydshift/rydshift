@@ -84,7 +84,8 @@ pub enum CoercionKind {
         proof: Box<Proof>,
         /// The concrete value's layout, carried by the trait object for dynamic layout queries.
         layout: LayoutSite,
-        /// The concrete type, when the trait object owns its value and so drops it.
+        /// The concrete type, where the trait object owns its value and so drops it, or an `Rc`
+        /// made of the pointer it is behind does.
         owned: Option<Type>,
         /// What a worker's message keeps to copy the object, where it may be sent to another
         /// thread and every part of its value crosses.

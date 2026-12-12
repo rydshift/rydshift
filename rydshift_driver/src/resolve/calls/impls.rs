@@ -313,7 +313,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | MemFunction::PointerAsRef
                 | MemFunction::PointerCast
                 | MemFunction::PointerAddress
-                | MemFunction::CounterIntoRaw,
+                | MemFunction::CounterIntoRaw
+                | MemFunction::CounterFromRaw,
             ) => Vec::new(),
             StdItem::Range(
                 RangeFunction::Inclusive

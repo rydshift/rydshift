@@ -65,6 +65,12 @@ public enum RawPointers {
         (pointer as? any DynamicLayout)?.placeAddress
     }
 
+    /// Where the value of the trait object `pointer` points at lies, as the object says or else
+    /// as the pointer was made.
+    @inlinable public static func placeAddress<Object>(dynamic pointer: MutRef<Object>) -> PlaceAddress? {
+        placeAddress(ofObject: pointer.value) ?? pointer.placeAddress
+    }
+
     /// What stands for the vtable of the trait object `object`.
     @inlinable public static func vtable(ofObject object: Any) -> Swift.UInt {
         (object as? any DynamicLayout)?.rustVtable ?? 0

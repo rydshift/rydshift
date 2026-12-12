@@ -81,13 +81,13 @@ private struct OtherLent: DynamicLayout {
 @Test(.stdLocations) func aTraitObjectPointerHasTheAddressOfItsValueAndComparesByItsVtable() throws {
     typealias Dynamic = RawPointers.Dynamic<any DynamicLayout>
     let storage = RawPointers.storage(8)
-    let object: (any DynamicLayout)? = Lent(placeAddress: storage)
-    let other: (any DynamicLayout)? = OtherLent(placeAddress: storage)
+    let object: MutRef<any DynamicLayout>? = RawPointers.fixed(Lent(placeAddress: storage))
+    let other: MutRef<any DynamicLayout>? = RawPointers.fixed(OtherLent(placeAddress: storage))
     #expect(Dynamic.address(object) == storage.address)
     #expect(Dynamic.address(other) == storage.address)
     #expect(Dynamic.extent(object) != Dynamic.extent(other))
     #expect(!(try RawPointers.Thin<Dynamic>.eq(object, other, at: here)))
-    #expect(try RawPointers.Thin<Dynamic>.eq(object, Lent(placeAddress: storage), at: here))
+    #expect(try RawPointers.Thin<Dynamic>.eq(object, RawPointers.fixed(Lent(placeAddress: storage)), at: here))
     #expect(RawPointers.Erased.address(Dynamic.erased(object)) == storage.address)
 }
 

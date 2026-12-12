@@ -185,6 +185,14 @@ impl<'a> TsCodegen<'_, 'a> {
                         {
                             "dynIntoRaw"
                         }
+                        Type::RawPointer { pointee, .. }
+                            if matches!(
+                                pointee.as_ref(),
+                                Type::Parameter(_) | Type::Projection { .. }
+                            ) =>
+                        {
+                            "intoRawGeneric"
+                        }
                         _ => "intoRaw",
                     };
                     // A value held by value an `Rc` holds no write reaches, which Rust forbids, and
@@ -217,6 +225,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                 }
                 None => self.rejected(span, "rydshift: `into_raw` without its pointer"),
+            },
+            MemFunction::CounterFromRaw => match values.next() {
+                Some(pointer) => {
+                    let from = match first {
+                        Some(Type::RawPointer { pointee, .. })
+                            if matches!(pointee.as_ref(), Type::TraitObject(_)) =>
+                        {
+                            "dynFromRaw"
+                        }
+                        _ => "fromRaw",
+                    };
+                    js.call(self.runtime_member(RuntimeValue::Ptr, from), [pointer])
+                }
+                None => self.rejected(span, "rydshift: `from_raw` without its pointer"),
             },
             MemFunction::PointerAsRef => match (values.next(), output) {
                 (Some(pointer), Type::Std(StdType::Option, held)) if held.len() == 1 => {

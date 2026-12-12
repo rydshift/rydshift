@@ -11,7 +11,7 @@ import { deref, isRef, PlacedRef, type Ref, ref } from "../lang/ref.ts";
 import type { Clone, Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
-import type { Rc } from "../rc/rc.ts";
+import { type Allocation, Rc } from "../rc/rc.ts";
 import type { RustLayout } from "../slice/sort/rust-layout.ts";
 
 /**
@@ -52,6 +52,8 @@ export function storage(size: bigint): PlaceAddress {
 }
 
 /** Where the part `offset` bytes into the place at `place` lies. */
+export function at(place: PlaceAddress, offset: bigint): PlaceAddress;
+export function at(place: PlaceAddress | undefined, offset: bigint): PlaceAddress | undefined;
 export function at(place: PlaceAddress | undefined, offset: bigint): PlaceAddress | undefined {
 	return place === undefined ? undefined : new PlaceAddress(place.storage, place.offset + offset);
 }
@@ -82,9 +84,32 @@ export function dynPlaced<D extends Dyn<unknown>>(object: D, place: PlaceAddress
 	return object;
 }
 
-/** Where the value of a counted pointer lies: in its allocation. */
-export function counted(shared: object): PlaceAddress {
-	return new PlaceAddress(shared, 0n);
+/** The allocation each value `into_raw` gave a pointer to lies in, by what the pointer keeps. */
+const given = new WeakMap<object, Allocation<unknown>>();
+
+/** Whether a pointer to `value` is that object, rather than the place a value lies at. */
+function isObject(value: unknown): value is object {
+	return (typeof value === "object" && value !== null) || typeof value === "function";
+}
+
+/** Where the value of a counted pointer lies: in its allocation, which its clones share. */
+export function counted(shared: Rc<unknown>): PlaceAddress {
+	given.set(shared.allocation, shared.allocation);
+	return new PlaceAddress(shared.allocation, 0n);
+}
+
+/** Whether `allocation` is the one that holds `value`. */
+function holds<T>(allocation: Allocation<unknown>, value: T): allocation is Allocation<T> {
+	return Object.is(allocation.value, value);
+}
+
+/** The allocation `value`, which a pointer that keeps `kept` points at, was given of. */
+function allocationOf<T>(kept: unknown, value: T): Allocation<T> {
+	const allocation = isObject(kept) ? given.get(kept) : undefined;
+	if (allocation === undefined || !holds(allocation, value)) {
+		throw new Error("rydshift: `from_raw` of a pointer `into_raw` gave none of");
+	}
+	return allocation;
 }
 
 /** The same address in programs configured to represent pointer-sized integers as numbers. */
@@ -136,12 +161,35 @@ export function asRefDeref<T>(target: T | Ref<T> | null): Option<T> {
 
 /** `Rc::into_raw` and `Arc::into_raw`: a pointer to the value, whose count is left as it is. */
 export function intoRaw<T>(shared: Rc<T>): T {
-	return shared.value;
+	const value = shared.value;
+	if (isObject(value)) given.set(value, shared.allocation);
+	return value;
+}
+
+/** `into_raw` of generic code's `Rc`, whose value may be held by value, in its allocation. */
+export function intoRawGeneric<T>(shared: Rc<T>): T | Ref<T> {
+	return placedGeneric(intoRaw(shared), counted(shared));
 }
 
 /** `into_raw` of an `Rc` of a trait object, which is that object with the `Rc` as its data. */
 export function dynIntoRaw<Vtable>(shared: Dyn<Vtable, Rc<unknown>>): Dyn<Vtable> {
-	return { data: shared.data.value, layout: shared.layout, vtable: shared.vtable };
+	const data = intoRaw(shared.data);
+	const pointer: Dyn<Vtable> = { data, layout: shared.layout, vtable: shared.vtable };
+	return isObject(data) ? pointer : dynPlaced(pointer, counted(shared.data));
+}
+
+/** `Rc::from_raw` and `Arc::from_raw`: the reference `into_raw` gave `pointer` for. */
+export function fromRaw<T>(pointer: T | Ref<T> | null): Rc<T> {
+	if (pointer === null) throw new Error("rydshift: `from_raw` of a null pointer");
+	const kept = pointer instanceof PlacedRef ? pointer.place.storage : pointer;
+	return new Rc(allocationOf(kept, deref(pointer)));
+}
+
+/** `from_raw` of a pointer to a trait object. */
+export function dynFromRaw<Vtable>(pointer: Dyn<Vtable> | null): Dyn<Vtable, Rc<unknown>> {
+	if (pointer === null) throw new Error("rydshift: `from_raw` of a null pointer");
+	const data = new Rc(allocationOf(pointer.place?.storage ?? pointer.data, pointer.data));
+	return { data, layout: pointer.layout, vtable: pointer.vtable };
 }
 
 /** `&*pointer`, which Rust's checks of undefined behavior refuse null, at `location`. */

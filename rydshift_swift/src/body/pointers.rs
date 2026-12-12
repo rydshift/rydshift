@@ -374,27 +374,26 @@ impl<'ir> Lowering<'ir, '_> {
             MemFunction::CounterIntoRaw => {
                 let counter = next("`into_raw`")?;
                 let pointee = pointee_of(Some(ty))?;
-                if mutable_reference_is_object(pointee) {
-                    return Some(counter.member("value"));
-                }
-                // The value an `Rc` holds is shared, which no write reaches, and lies in the
-                // counter's allocation.
-                let held = self.fresh("counter");
-                out.push(Statement::Let {
-                    name: held.clone(),
-                    ty: None,
-                    value: Some(counter),
-                });
-                let lying = Runtime::PlaceAddress
-                    .value()
-                    .call(vec![SwiftExpression::name(&held)]);
-                Some(raw("fixed").call_with(vec![
-                    Argument::unlabelled(SwiftExpression::name(&held).member("value")),
-                    Argument {
-                        label: Some("at".to_owned()),
-                        value: lying,
-                    },
-                ]))
+                let into = match pointee {
+                    Type::Slice(_) => "intoRawSlice",
+                    _ if mutable_reference_is_object(pointee) => "intoRawObject",
+                    _ => "intoRaw",
+                };
+                Some(counter.member(into).call(Vec::new()))
+            }
+            MemFunction::CounterFromRaw => {
+                let pointer = next("`from_raw`")?;
+                let from = match first? {
+                    Type::Slice(_) => "fromRawSlice",
+                    pointee if mutable_reference_is_object(pointee) => "fromRawObject",
+                    _ => "fromRaw",
+                };
+                let counter = self.ty(ty, span)?;
+                Some(
+                    SwiftExpression::TypeName(counter)
+                        .member(from)
+                        .call(vec![pointer]),
+                )
             }
             MemFunction::Swap
             | MemFunction::Replace

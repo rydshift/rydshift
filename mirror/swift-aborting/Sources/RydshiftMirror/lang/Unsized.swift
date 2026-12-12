@@ -45,6 +45,7 @@ extension Weak {
     public func unsized<Object>(_ making: (MutRef<Element>) -> Object) -> Weak<Object> {
         guard let allocation else { return Weak<Object>() }
         let place = MutRef(get: { allocation.value }, set: { element in allocation.value = element })
+            .placed(at: PlaceAddress(allocation.counts))
         return Weak<Object>(allocation: RcAllocation(making(place), counts: allocation.counts))
     }
 }

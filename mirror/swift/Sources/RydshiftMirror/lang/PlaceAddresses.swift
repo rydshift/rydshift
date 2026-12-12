@@ -53,32 +53,33 @@ extension RawPointers {
         }
     }
 
-    /// Pointers to a trait object of the crate's, each the object, which keeps where the value
-    /// it was made of lies, and its vtable, which Rust compares a wide pointer by after that.
+    /// Pointers to a trait object of the crate's, each the `MutRef` of the object, which keeps
+    /// where the value it was made of lies, and its vtable, which Rust compares a wide pointer by
+    /// after that.
     public enum Dynamic<Object>: AddressedPointer {
-        public typealias Pointer = Object
+        public typealias Pointer = MutRef<Object>
 
-        public static func address(_ pointer: Object?) -> Swift.UInt {
+        public static func address(_ pointer: MutRef<Object>?) -> Swift.UInt {
             guard let pointer else { return 0 }
-            guard let placed = placeAddress(ofObject: pointer) else { unaddressed() }
+            guard let placed = placeAddress(dynamic: pointer) else { unaddressed() }
             return placed.address
         }
 
-        public static func extent(_ pointer: Object?) -> Swift.UInt? {
+        public static func extent(_ pointer: MutRef<Object>?) -> Swift.UInt? {
             guard let pointer else { return 0 }
-            return (pointer as? any DynamicLayout)?.rustVtable ?? 0
+            return vtable(ofObject: pointer.value)
         }
 
         /// The pointer erased to `*const ()`, which keeps its address beside it.
-        public static func erased(_ pointer: Object?) -> AnyObject? {
+        public static func erased(_ pointer: MutRef<Object>?) -> AnyObject? {
             guard let pointer else { return nil }
             return Placement(pointer, address: address(pointer))
         }
 
         /// A pointer erased to `*const ()` cast back, the one it was made of.
-        public static func unerased(_ pointer: AnyObject?) -> Object? {
+        public static func unerased(_ pointer: AnyObject?) -> MutRef<Object>? {
             guard let pointer else { return nil }
-            guard let placement = pointer as? Placement, let object = placement.pointer as? Object
+            guard let placement = pointer as? Placement, let object = placement.pointer as? MutRef<Object>
             else { mismatched() }
             return object
         }

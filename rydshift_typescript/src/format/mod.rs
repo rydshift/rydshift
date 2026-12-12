@@ -393,7 +393,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | MemFunction::PointerAsRef
                 | MemFunction::PointerCast
                 | MemFunction::PointerAddress
-                | MemFunction::CounterIntoRaw),
+                | MemFunction::CounterIntoRaw
+                | MemFunction::CounterFromRaw),
             ) => self.pointer_call(function, arguments, output, span, values),
             StdItem::Mem(function) => {
                 self.memory_call(function, impls, layouts, arguments, span, values)

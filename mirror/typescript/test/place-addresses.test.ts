@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Dyn } from "../src/lang/dyn.ts";
 import { viewed } from "../src/lang/dyn-places.ts";
 import { ref } from "../src/lang/ref.ts";
+import { clone, newRc } from "../src/rc/rc.ts";
 import {
 	address,
 	at,
@@ -64,7 +65,9 @@ describe("place addresses", () => {
 	});
 
 	it("puts the value of a counted pointer in its allocation", () => {
-		const shared = { value: 1 };
-		expect(address(placed(fixed(1), counted(shared)))).toBe(address(shared));
+		const shared = newRc(1);
+		const given = address(placed(fixed(1), counted(shared)));
+		expect(given).toBe(address(shared.allocation));
+		expect(given).toBe(address(placed(fixed(1), counted(clone(shared)))));
 	});
 });

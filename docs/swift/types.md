@@ -79,7 +79,9 @@ lies (`PlaceAddress`): each variable of a body a pointer or a trait object is ma
 storage of its size, which the body begins with (`RawPointers.storage`), and the place lies in it at
 the offset rustc lays it out at, which the driver gives (`PlaceWithin`); one read through a pointer
 lies where that pointer's does, one a reference local of the body refers to where the place it was
-made of does, and the value of an `Rc` in the counter (`body/place_addresses.rs`). A trait object of
+made of does, and the value of an `Rc` in its allocation (`body/place_addresses.rs`). A pointer
+`into_raw` gives so keeps the counts `from_raw` makes the `Rc` of again, and those of one that is an
+object of the runtime's are kept in a table by that object (`rc/RcPointers.swift`). A trait object of
 the crate's keeps where its value lies the same way (`placed(at:)` of its conformer), and its vtable,
 the impl's witness. A pointer made of a place Swift cannot name, as one a function is handed, is
 refused where it is made when the crate reads the address of a pointer to what it points at

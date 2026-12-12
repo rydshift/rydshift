@@ -82,6 +82,7 @@ public final class Rc<Subject> {
     var place: MutRef<Subject> {
         let allocation = self.allocation
         return MutRef(get: { allocation.value }, set: { element in allocation.value = element })
+            .placed(at: lying)
     }
 
     /// `Rc::get_mut`: the value, where this is its one reference.

@@ -43,7 +43,19 @@ pub fn place_root(place: &Expression) -> Option<(PlaceRoot<'_>, bool)> {
                 place = uncopied(base);
             }
             ExpressionKind::Local(local) => return Some((PlaceRoot::Variable(*local), part)),
-            ExpressionKind::Deref(inner) => return Some((PlaceRoot::Referred(inner), part)),
+            // What a borrow of a whole variable refers to, as `&*&variable`, is the variable.
+            ExpressionKind::Deref(inner) => {
+                let ExpressionKind::Borrow {
+                    place: borrowed, ..
+                } = &uncopied(inner).kind
+                else {
+                    return Some((PlaceRoot::Referred(inner), part));
+                };
+                return match place_root(borrowed)? {
+                    (root, false) => Some((root, part)),
+                    (_, true) => None,
+                };
+            }
             _ => return None,
         }
     }

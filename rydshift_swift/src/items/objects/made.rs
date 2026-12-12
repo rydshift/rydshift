@@ -11,6 +11,7 @@ use rydshift_ir::types::Type;
 
 use super::counted::{counted_of, undropped};
 use super::object_behind;
+use super::pointed::raw_object;
 use super::shape::Formatted;
 use super::standard::Principal;
 use crate::SwiftCodegen;
@@ -194,6 +195,15 @@ impl<'ir> Lowering<'ir, '_> {
                 layout,
             };
             return self.counted_object(implementation, source, &counted, owned, span);
+        }
+        if let Some(pointed) = raw_object(&operand.ty, ty) {
+            let pointer = self.value(operand, out)?;
+            let implementation = ObjectImpl {
+                principal,
+                proof,
+                layout,
+            };
+            return self.pointed_object(implementation, pointer, pointed, owned, span);
         }
         let Some((pointer, concrete)) = pointer_of(&operand.ty, ty) else {
             let implementation = ObjectImpl {

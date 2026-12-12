@@ -45,8 +45,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
-    /// The type that is unsized, the trait object it becomes, and whether the pointer that is
-    /// coerced owns it. The two types name the same pointers and wrappers down to that point.
+    /// The type that is unsized, the trait object it becomes, and whether the object is one that
+    /// drops it: the pointer that is coerced owns it, or an `Rc` that does can be made of the
+    /// pointer, as of a `Weak` and of what `into_raw` gave. The two types name the same pointers and wrappers down to that point.
     fn unsized_pair(
         &self,
         source: Ty<'tcx>,
@@ -99,10 +100,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             )
                         ) =>
                 {
-                    // A `Weak` and a borrow of a cell own nothing.
+                    // A borrow of a cell owns nothing.
                     let borrows = matches!(
                         StdType::parse(&std_path(tcx, target_adt.did())),
-                        Some(StdType::Weak | StdType::Ref | StdType::RefMut)
+                        Some(StdType::Ref | StdType::RefMut)
                     );
                     owning.get_or_insert(!borrows);
                     let (Some(inner_source), Some(inner_target)) =
@@ -112,9 +113,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     };
                     (source, target) = (inner_source, inner_target);
                 }
-                // A raw pointer borrows, as a reference does.
                 (TyKind::RawPtr(inner_source, _), TyKind::RawPtr(inner_target, _)) => {
-                    owning.get_or_insert(false);
+                    owning.get_or_insert(true);
                     (source, target) = (*inner_source, *inner_target);
                 }
                 // Any other struct whose last field is unsized, the crate's or the standard

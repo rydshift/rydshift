@@ -63,7 +63,8 @@ extension RawPointers {
         public typealias Value = Object
 
         public static func fmt(_ value: Object, _ formatter: Formatter) -> FmtResult {
-            formatter.pointer(Dynamic<Object>.address(value))
+            guard let placed = placeAddress(ofObject: value) else { unaddressed() }
+            return formatter.pointer(placed.address)
         }
     }
 

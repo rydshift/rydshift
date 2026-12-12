@@ -117,6 +117,10 @@ reference is an array-or-slice view instead of a reference to an owned array.
 
 ## Raw pointers
 
+`Rc::into_raw` and `Arc::into_raw` leave the count as it is, and the runtime keeps which allocation
+the pointer was given of, by what the pointer keeps: the object, or the allocation its place lies in.
+`from_raw` makes the reference again from that, and the reference drops as any other does.
+
 A raw pointer of either mutability is what a `&mut` of what it points at is, or `null`: for a
 value TypeScript holds by value, the `Ref<T>` of its place, and for an object, the object.
 `&raw` and the coercion of a reference become a `ReferencePointer` coercion of the borrow, which

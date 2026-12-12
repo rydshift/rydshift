@@ -1,10 +1,13 @@
 //! Raw pointers at whole values: made of references and null, compared by address, erased to
 //! `*const ()`, read and written through, written by `{:p}` and `Debug` where null, hashed and
-//! ordered, held by an `AtomicPtr`, given by `Arc::into_raw`, made thin from a pointer to a
-//! trait object, and made of the place of a value, which reads what is written there later.
+//! ordered, held by an `AtomicPtr`, given by `Arc::into_raw` and taken back by `from_raw`, made
+//! thin from a pointer to a trait object, and made of the place of a value, which reads what is
+//! written there later.
 
+use std::cell::RefCell;
 use std::collections::HashSet;
 use std::ptr;
+use std::rc::{Rc, Weak};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicPtr, Ordering};
 
@@ -164,6 +167,86 @@ fn shared() {
     println!("arc {}", unsafe { (*raw).area() });
 }
 
+struct Told(&'static str);
+
+impl Shape for Told {
+    fn area(&self) -> i32 {
+        i32::try_from(self.0.len()).unwrap_or(i32::MAX)
+    }
+}
+
+impl Drop for Told {
+    fn drop(&mut self) {
+        println!("drop {}", self.0);
+    }
+}
+
+fn counted() {
+    let first = Rc::new(Told("first"));
+    let raw = Rc::into_raw(Rc::clone(&first));
+    println!("given {}", Rc::strong_count(&first));
+    // SAFETY: `raw` was given by `into_raw`, and is taken back once.
+    let back = unsafe { Rc::from_raw(raw) };
+    println!("taken {} {}", Rc::ptr_eq(&first, &back), back.0);
+    drop(first);
+    println!("left {}", Rc::strong_count(&back));
+    drop(back);
+    let shape: Rc<dyn Shape> = Rc::new(Told("shape"));
+    let again = Rc::clone(&shape);
+    let raw = Rc::into_raw(shape);
+    // SAFETY: `raw` was given by `into_raw`, and is taken back once.
+    let shape = unsafe { Rc::from_raw(raw) };
+    println!("object {} {}", shape.area(), Rc::strong_count(&again));
+    drop(again);
+    drop(shape);
+    let number = Arc::new(6_u16);
+    let raw = Arc::into_raw(Arc::clone(&number));
+    // SAFETY: `raw` was given by `into_raw`, and is taken back once.
+    let number_back = unsafe { Arc::from_raw(raw) };
+    println!(
+        "number {number_back} {}",
+        Arc::ptr_eq(&number, &number_back)
+    );
+}
+
+fn reshaped() {
+    let shape = Rc::new(Told("reshaped"));
+    let thin = Rc::into_raw(Rc::clone(&shape));
+    let raw: *const dyn Shape = thin;
+    // SAFETY: `raw` was given by `into_raw`, and is taken back once.
+    let object: Rc<dyn Shape> = unsafe { Rc::from_raw(raw) };
+    println!("reshaped {} {}", object.area(), Rc::strong_count(&shape));
+    drop(shape);
+    drop(object);
+    let told = Rc::new(Told("upgraded"));
+    let downgraded = Rc::downgrade(&told);
+    let weak: Weak<dyn Shape> = downgraded;
+    let upgraded = weak.upgrade();
+    drop(told);
+    println!("upgraded {:?}", upgraded.map(|shape| shape.area()));
+    let numbers: Rc<[i32]> = Rc::from(vec![1, 2, 3]);
+    let raw = Rc::into_raw(Rc::clone(&numbers));
+    // SAFETY: `raw` was given by `into_raw`, and is taken back once.
+    let numbers_back = unsafe { Rc::from_raw(raw) };
+    println!("slice {numbers_back:?} {}", Rc::strong_count(&numbers));
+    let text: Rc<str> = Rc::from("told");
+    let raw = Rc::into_raw(Rc::clone(&text));
+    // SAFETY: `raw` was given by `into_raw`, and is taken back once.
+    let text_back = unsafe { Rc::from_raw(raw) };
+    println!("text {text_back} {}", Rc::strong_count(&text));
+    let cell = Rc::new(RefCell::new(4));
+    let raw = Rc::into_raw(Rc::clone(&cell));
+    // SAFETY: `raw` was given by `into_raw`, and is taken back once.
+    let cell_back = unsafe { Rc::from_raw(raw) };
+    *cell_back.borrow_mut() += 1;
+    println!("cell {} {}", cell.borrow(), Rc::ptr_eq(&cell, &cell_back));
+    let called: Rc<dyn Fn(i32) -> i32> = Rc::new(|given| given * 2);
+    let raw = Rc::into_raw(Rc::clone(&called));
+    // SAFETY: `raw` was given by `into_raw`, and is taken back once.
+    let called_back = unsafe { Rc::from_raw(raw) };
+    println!("called {} {}", called_back(21), Rc::strong_count(&called));
+}
+
 pub fn main() {
     compared();
     nulls();
@@ -171,4 +254,6 @@ pub fn main() {
     places();
     objects();
     shared();
+    counted();
+    reshaped();
 }
