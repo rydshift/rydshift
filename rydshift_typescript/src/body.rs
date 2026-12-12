@@ -196,6 +196,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.push(self.js.ret(None)),
             },
             ExpressionKind::Literal(_)
+            | ExpressionKind::Computed { .. }
             | ExpressionKind::Local(_)
             | ExpressionKind::Item(_)
             | ExpressionKind::Static(_)
@@ -426,6 +427,7 @@ pub(crate) fn diverges(expression: &Expression) -> bool {
         ExpressionKind::Scope { value, .. } => diverges(value),
         ExpressionKind::Coerce { operand, .. } => diverges(operand),
         ExpressionKind::Literal(..)
+        | ExpressionKind::Computed { .. }
         | ExpressionKind::Local(..)
         | ExpressionKind::Item(..)
         | ExpressionKind::Static(..)

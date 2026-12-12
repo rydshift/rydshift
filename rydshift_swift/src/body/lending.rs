@@ -238,6 +238,7 @@ fn copied_local(expression: &Expression) -> Option<LocalId> {
             copied_local(operand)
         }
         ExpressionKind::Literal(_)
+        | ExpressionKind::Computed { .. }
         | ExpressionKind::Item(_)
         | ExpressionKind::Static(_)
         | ExpressionKind::StaticMut(_)

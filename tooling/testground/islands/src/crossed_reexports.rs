@@ -12,6 +12,11 @@ mod declared {
         kept::sampled(source)
     }
 
+    /// Through the turns of `Biased`, which only the island takes.
+    fn turns_aside() -> Vec<(u32, u8)> {
+        kept::turns::<kept::Biased>(7)
+    }
+
     pub fn main() {
         println!("{}", checksum(b"carried"));
         let parcel = update(Parcel {
@@ -25,6 +30,9 @@ mod declared {
         let mut source = kept::Counting(9);
         let direct: u32 = kept::sampled(&mut source);
         println!("{direct} {} {}", sampled_aside(&mut source), source.0);
+        println!("{:?}", kept::turns::<kept::Fair>(5));
+        println!("{:?}", turns_aside());
+        println!("{:?} {:?}", kept::around::<u16>(), kept::around::<i32>());
     }
 }
 

@@ -1,0 +1,132 @@
+//! Constants generic code computes of its const parameters and types, under
+//! `generic_const_exprs`: each a body of its own, which the items that name it read at the
+//! arguments they give the item it is written in.
+
+use rustc_hir::def::DefKind;
+use rustc_hir::def_id::DefId;
+use rustc_middle::thir::Thir;
+use rustc_middle::ty::{self, TyKind};
+use rustc_span::Span;
+use rydshift_ir::expression::{Expression, ExpressionKind, GivenConstant};
+use rydshift_ir::generics::GenericArgument;
+use rydshift_ir::types::Type;
+
+use crate::resolve::Resolver;
+use crate::resolve::body::BodyResolver;
+
+/// Whether what `thir` computes reads the type parameter at `index`.
+fn reads_type(thir: &Thir<'_>, index: u32) -> bool {
+    thir.exprs.iter().any(|expression| {
+        expression.ty.walk().any(|part| {
+            part.as_type()
+                .is_some_and(|ty| matches!(ty.kind(), TyKind::Param(param) if param.index == index))
+        })
+    })
+}
+
+/// What tells `constant`, resolved as `expression`, apart from every other.
+pub(in crate::resolve) fn const_key(constant: ty::Const<'_>, expression: &Expression) -> String {
+    if let ExpressionKind::Computed { key, .. } = &expression.kind {
+        return key.clone();
+    }
+    constant.to_string()
+}
+
+impl<'tcx> Resolver<'tcx> {
+    /// The constant computed in the body `def_id` at `arguments`. It is told apart by the body's
+    /// path and those arguments: rustc writes such a constant as its source, which another item
+    /// may repeat.
+    pub(super) fn computed_constant(
+        &self,
+        def_id: DefId,
+        arguments: ty::GenericArgsRef<'tcx>,
+        span: Span,
+    ) -> Option<Expression> {
+        let local = def_id.as_local()?;
+        let (thir, root) = self.tcx.thir_body(local).ok()?;
+        let thir = thir.borrow();
+        // The constant is computed in the function it is written in, which is handed what it
+        // reads of layouts and bounds: it has no generics of its own. One a type names is
+        // its own body. rustc checks an anonymous constant apart, as a body of its own, so
+        // the function is the item it is nested in, through any closure or constant.
+        let mut enclosing = self.tcx.typeck_root_def_id(def_id);
+        while matches!(self.tcx.def_kind(enclosing), DefKind::AnonConst) {
+            enclosing = self.tcx.typeck_root_def_id(self.tcx.parent(enclosing));
+        }
+        let item = if self.tcx.def_kind(enclosing).is_fn_like() {
+            enclosing
+        } else {
+            def_id
+        };
+        // What the naming code gives is of its own generics, and what it is given for of the
+        // item's, so each is resolved in its own.
+        let given: Vec<Option<GenericArgument>> = arguments
+            .iter()
+            .map(|argument| {
+                self.generic_arguments(std::iter::once(argument), span)
+                    .pop()
+            })
+            .collect();
+        let key = format!(
+            "{}{} at {given:?}",
+            self.tcx.crate_name(def_id.krate),
+            self.tcx.def_path(def_id).to_string_no_crate_verbose(),
+        );
+        let _owner = self.enter(item);
+        let generics = self.tcx.generics_of(def_id);
+        let mut constants = Vec::new();
+        for (index, argument) in (0_u32..).zip(given) {
+            let Some(argument) = argument else {
+                continue;
+            };
+            let param = generics.param_at(usize::try_from(index).ok()?, self.tcx);
+            let id = self.param_id(index, param.name, span)?;
+            match argument {
+                GenericArgument::Const(argument) => constants.push(GivenConstant {
+                    param: id,
+                    ty: self.resolve_type(
+                        self.tcx
+                            .type_of(param.def_id)
+                            .instantiate_identity()
+                            .skip_normalization(),
+                        span,
+                    ),
+                    argument,
+                }),
+                GenericArgument::Type(ty) => {
+                    if ty != Type::Parameter(id) && reads_type(&thir, index) {
+                        self.error(
+                            span,
+                            "rydshift: a constant computed of a type parameter, named at another type than its own item's",
+                        );
+                        return None;
+                    }
+                }
+            }
+        }
+        let mut body = BodyResolver::new(self, &thir, item);
+        let value = body.expr(root);
+        let ty = value.ty.clone();
+        let span = value.span;
+        let known = self
+            .computed
+            .borrow()
+            .iter()
+            .any(|computed| computed.key == key);
+        if !known {
+            // One a type names is of the item it is written in, as it is no item itself.
+            let symbol = std::iter::successors(Some(item), |within| self.tcx.opt_parent(*within))
+                .find_map(|within| self.symbol_of(within))?;
+            self.computed.borrow_mut().push(rydshift_ir::ComputedConst {
+                key: key.clone(),
+                item: symbol,
+                body: body.finish(&[], value),
+            });
+        }
+        Some(Expression {
+            kind: ExpressionKind::Computed { key, constants },
+            ty,
+            span,
+        })
+    }
+}

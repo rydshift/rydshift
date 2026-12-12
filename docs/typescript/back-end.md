@@ -59,8 +59,9 @@ it (`expressions/calls/type_arguments.rs`); a call that cannot show one leaves t
 inference. An impl's record resolves what the impls of its trait's bounds fix their associated types
 at from their proofs, and the standard records of `Deref`, `Index` and `BuildHasherDefault` carry
 the glue of the associated type they fix. A record's member of a bound of an associated type generic
-over parameters of its own, that declares bounds of them, is a function of their records, which a
-use hands from its proof (`calls/records/own.rs`). Slice joining and concatenation similarly
+over parameters of its own, that declares bounds of them or takes constants, is a function of those
+constants and of their records, which a use hands from its proof (`calls/records/own.rs`); so is its
+member of the type's glue. Slice joining and concatenation similarly
 dispatch generic parts through their selected `Borrow<str>` or `Borrow<[T]>` record before calling
 the text or vector runtime operation. `AsRef<[T]>` of a vector's `IntoIter` and `Drain` and of a
 slice's `Iter` and `IterMut`, each an `ArrayIter`, is the elements it has left (`iter/viewed.ts`).
@@ -100,8 +101,11 @@ standard copy, clone and formatting records; a waker its clone, which shares its
 
 Generated drop glue for an ADT reads stored generic layouts and bound records through distinct
 symbols. It takes const arguments as values alongside the value being dropped and hands them to the
-`Drop` impl before bound records and type-parameter glue, so two instantiations such as `Buffer<3>`
-and `Buffer<64>` run their destructor with distinct constants.
+`Drop` impl, in the order the impl lists them, before bound records and type-parameter glue, so
+`Buffer<3>` and `Buffer<64>` share a glue function and run their destructor with distinct constants.
+A constant a value inside the type is at of the code that drops it, as the `N` of
+`Option<Buffer<N>>`, is one more parameter of the glue, which is written beside the items
+(`drops/glue/constants.rs`).
 
 `Pin<Box<T>>` is held as the boxed value. Its mutable projection is emitted as a reference with a
 getter and setter for a value-like pointee, so assigning through `Pin::as_mut` writes the original

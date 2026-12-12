@@ -6,7 +6,7 @@
 use std::cell::Cell;
 
 use rydshift_ir::call::{Proof, ProofSource};
-use rydshift_ir::generics::{GenericArgument, GenericParamId, TraitRef};
+use rydshift_ir::generics::{GenericArgument, GenericParamId, GenericParamKind, TraitRef};
 use rydshift_ir::item::Impl;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, Type};
@@ -138,7 +138,7 @@ impl SwiftCodegen<'_> {
             if iterated.is_empty() && !self.held_otherwise(&implementation.self_ty, &within) {
                 continue;
             }
-            let glue = self.held_glue(implementation, (&proof.nested, &iterated), &within, span)?;
+            let glue = self.held_glue(implementation, (proof, &iterated), &within, span)?;
             selves.push(StandIn {
                 param: param.clone(),
                 held: Held::Impl {
@@ -153,18 +153,33 @@ impl SwiftCodegen<'_> {
 
     /// The glue of a value of `implementation`'s `Self`, of `within`'s terms, as the callee
     /// holds it: the module's enum of it, generic at each parameter and projection it names, at
-    /// what the callee holds each as and its glue. A projection is the associated type of the
+    /// what the callee holds each as and its glue, and at each constant of the impl's. A projection is the associated type of the
     /// witness the impl's witness is instantiated at for its bound, by `proofs`, which a
     /// parameter among `iterated` is a view's.
     fn held_glue(
         &self,
         implementation: &Impl,
-        (proofs, iterated): (&[Proof], &[Iterated]),
+        (proof, iterated): (&Proof, &[Iterated]),
         within: &Instantiation,
         span: SpanId,
     ) -> Option<SwiftType> {
+        let proofs = &proof.nested;
         let declared = &implementation.self_ty;
         let (shape, projections, params) = glue_shape(declared);
+        // The impl's constants are the caller's, as the proof gives them.
+        let shape = shape.with_arguments(&|parameter| {
+            implementation
+                .generics
+                .params
+                .iter()
+                .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
+                .position(|param| param.id == *parameter)
+                .and_then(|position| proof.const_arguments.get(position))
+                .cloned()
+                .map(GenericArgument::Const)
+        });
+        let mut constants = Vec::new();
+        let shape = shape.with_constants_handed(&mut constants);
         let witnesses = self.impl_bound_witnesses(implementation, proofs, iterated, span)?;
         let mut arguments = Vec::new();
         for param in &params {
@@ -181,6 +196,7 @@ impl SwiftCodegen<'_> {
             arguments.push(held);
             arguments.push(glue);
         }
+        arguments.extend(self.glue_constant_kinds(&constants, span)?);
         // The module's enum, reached where each parameter is one the code drops by a glue of its
         // own, so the enum is generic at each.
         let outer_dropping = self.dropping.replace(
@@ -194,7 +210,8 @@ impl SwiftCodegen<'_> {
         let outer_held = self.held_glues.take();
         let path = self.has_glue(&shape, span).and_then(|runs| {
             if runs {
-                self.glue_enum(&shape, &params, span).map(Some)
+                self.glue_enum(&shape, (&params, &constants), span)
+                    .map(Some)
             } else {
                 Some(None)
             }

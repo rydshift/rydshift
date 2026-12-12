@@ -8,6 +8,7 @@ use rydshift_ir::generics::{GenericParam, GenericParamId};
 use rydshift_ir::item::{Function, Impl};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::constants::HandedConstant;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::Glue;
@@ -24,6 +25,7 @@ use crate::swift::{
 use crate::types::parameter;
 
 mod associated;
+mod constants;
 pub(crate) mod defaults;
 mod shape;
 
@@ -285,6 +287,8 @@ impl SwiftCodegen<'_> {
             return self.witness_glue_type(trait_ref, *associated, span);
         }
         let (shape, projections, parameters) = glue_shape(ty);
+        let mut constants = Vec::new();
+        let shape = shape.with_constants_handed(&mut constants);
         let mut arguments = Vec::new();
         for param in &parameters {
             match projections
@@ -303,18 +307,19 @@ impl SwiftCodegen<'_> {
                 }
             }
         }
+        arguments.extend(self.glue_constant_kinds(&constants, span)?);
         Some(SwiftType::Named {
-            path: self.glue_enum(&shape, &parameters, span)?,
+            path: self.glue_enum(&shape, (&parameters, &constants), span)?,
             arguments,
         })
     }
 
     /// The path of the module's enum that drops a value of `shape`, generic at each of
-    /// `parameters`, declared the first time.
+    /// `parameters` and at the kind of each of `constants`, declared the first time.
     pub(crate) fn glue_enum(
         &self,
         shape: &Type,
-        parameters: &[GenericParamId],
+        (parameters, constants): (&[GenericParamId], &[HandedConstant]),
         span: SpanId,
     ) -> Option<Vec<String>> {
         let index = {
@@ -330,7 +335,8 @@ impl SwiftCodegen<'_> {
                     // recursively declare glue for a field, which must receive the next name.
                     let index = self.drop_glues.borrow().len();
                     self.drop_glues.borrow_mut().push((shape.clone(), None));
-                    let declaration = self.drop_glue_declaration(shape, parameters, span)?;
+                    let declaration =
+                        self.drop_glue_declaration(shape, (parameters, constants), span)?;
                     let mut glues = self.drop_glues.borrow_mut();
                     let Some((_, reserved)) = glues.get_mut(index) else {
                         self.error(span, "rydshift: reserved drop glue has no declaration slot");
@@ -391,9 +397,10 @@ impl SwiftCodegen<'_> {
     fn drop_glue_declaration(
         &self,
         ty: &Type,
-        parameters: &[GenericParamId],
+        (parameters, constants): (&[GenericParamId], &[HandedConstant]),
         span: SpanId,
     ) -> Option<Declaration> {
+        let constants = self.glue_constant_params(constants, span)?;
         // The enum is generic at each parameter, whatever the code that names it takes it as.
         let outer_dropping = self.dropping.replace(
             parameters
@@ -403,7 +410,9 @@ impl SwiftCodegen<'_> {
         );
         let outer_erased = self.erased.take();
         let outer_renamed = self.renamed.take();
-        let declared = self.shaped_glue_declaration(ty, parameters, span);
+        let outer_consts = self.consts.replace(Self::held_consts(constants.iter()));
+        let declared = self.shaped_glue_declaration(ty, (parameters, &constants), span);
+        self.consts.replace(outer_consts);
         self.dropping.replace(outer_dropping);
         self.erased.replace(outer_erased);
         self.renamed.replace(outer_renamed);
@@ -413,7 +422,7 @@ impl SwiftCodegen<'_> {
     fn shaped_glue_declaration(
         &self,
         ty: &Type,
-        parameters: &[GenericParamId],
+        (parameters, constants): (&[GenericParamId], &[GenericParam]),
         span: SpanId,
     ) -> Option<Declaration> {
         let index = self.drop_glues.borrow().len().saturating_sub(1);
@@ -437,6 +446,9 @@ impl SwiftCodegen<'_> {
             generics.push(glue);
             requirements.push(requirement);
         }
+        let (kinds, values) = self.const_generics(constants.iter(), span)?;
+        generics.extend(kinds);
+        requirements.extend(values);
         Some(Declaration::Witness {
             name: drop_glue_enum(index),
             generics,

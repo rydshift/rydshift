@@ -235,6 +235,23 @@ impl Crate {
         Ok(linked.into_iter().flatten().chain(&self.modules))
     }
 
+    /// The computed constant with this key: the crate's own, or one of a crate it links, which is
+    /// read only where the crate has none.
+    pub fn computed_constant(&self, key: &str) -> Result<Option<&ComputedConst>, String> {
+        let own = self
+            .modules
+            .iter()
+            .flat_map(|module| &module.computed)
+            .find(|computed| computed.key == key);
+        if own.is_some() {
+            return Ok(own);
+        }
+        Ok(self
+            .all_modules()?
+            .flat_map(|module| &module.computed)
+            .find(|computed| computed.key == key))
+    }
+
     /// The crate `key` links, when it is not the crate itself.
     pub fn linked_crate(&self, key: CrateKey) -> Option<&Linked> {
         self.linked.iter().find(|linked| linked.key == key)
@@ -385,7 +402,7 @@ pub struct Module {
 /// rustc keeps of it, resolved in the item it is written in.
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct ComputedConst {
-    /// rustc's spelling of it, which the const argument that names it holds.
+    /// Its path and the arguments its item is at, which the expression that names it holds.
     pub key: String,
     /// The item it is written in, whose generics and translation it is computed with.
     pub item: symbol::SymbolId,

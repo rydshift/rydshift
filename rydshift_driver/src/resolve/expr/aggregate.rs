@@ -18,6 +18,7 @@ use super::super::body::BodyResolver;
 use super::super::calls::unmade::unreached;
 use super::super::constructors::Constructed;
 use super::super::paths::{is_transparent_wrapper, std_path};
+use super::super::types::computed::const_key;
 use super::helpers::{UpdateBase, adt_base};
 use super::std_aggregate::Ordered;
 
@@ -185,8 +186,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                                 .const_expression(*count, span)
                                 .map(|expression| {
                                     ArrayLength::Computed(ComputedLength {
+                                        key: const_key(*count, &expression),
                                         expression: Box::new(expression),
-                                        key: count.to_string(),
                                     })
                                 })
                         }),

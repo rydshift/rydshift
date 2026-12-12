@@ -153,6 +153,7 @@ fn projected_root(place: &Expression) -> Option<LocalId> {
         | ExpressionKind::Yield(_)
         | ExpressionKind::Try { .. }
         | ExpressionKind::Scope { .. }
+        | ExpressionKind::Computed { .. }
         | ExpressionKind::Temporary { .. }
         | ExpressionKind::If { .. }
         | ExpressionKind::Match { .. }

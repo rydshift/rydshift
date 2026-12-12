@@ -98,6 +98,31 @@ impl Store for Words {
     }
 }
 
+/// A type that writes the constant it is at, and says it as it drops.
+struct Numbered<const N: usize>(u32);
+
+impl<const N: usize> Debug for Numbered<N> {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(formatter, "{} of {N}", self.0)
+    }
+}
+
+impl<const N: usize> Drop for Numbered<N> {
+    fn drop(&mut self) {
+        println!("dropped {} of {N}", self.0);
+    }
+}
+
+struct Numbers(u32);
+
+impl Store for Numbers {
+    type Buffer<const N: usize> = Numbered<N>;
+
+    fn buffer<const N: usize>(&self) -> Numbered<N> {
+        Numbered(self.0)
+    }
+}
+
 fn buffers<S: Store>(store: &S) -> String {
     let short = store.buffer::<2>();
     let long = store.buffer::<3>();
@@ -120,6 +145,11 @@ pub fn main() {
         round_trip::<2, Byte>(&Byte(1))
     );
     println!("{} {}", buffers(&Bytes(250)), buffers(&Words(9)));
+    println!(
+        "{} {}",
+        buffers(&Numbers(6)),
+        buffer_at::<5, _>(&Numbers(8))
+    );
     println!(
         "{} {}",
         buffer_at::<1, Bytes>(&Bytes(3)),

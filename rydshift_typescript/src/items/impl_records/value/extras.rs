@@ -96,6 +96,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             // are handed past the impl's, to each member of a bound of the type.
             let first = implementation.generics.bounds.len();
             let own = self.associated_own_parameters(trait_ref, associated, first, span)?;
+            let constants = || self.own_constant_parameters(&associated.own_params);
             // So are the layouts and codecs the impl's proofs of its bounds need of them, which
             // each use of a bound hands (`Layouts::requirements`, `Layouts::codecs`).
             let written = |ty: &Type| self.associated_value_type(trait_ref, associated, ty);
@@ -146,6 +147,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 if matches!(proof.source, ProofSource::Local(symbol) if symbol == implementation.symbol)
                     && own_arguments(implementation, proof)
                     && own.is_empty()
+                    && constants().is_empty()
                 {
                     getters.push((
                         self.associated_bound_member_name(&associated.id, bound_index)?,
@@ -203,11 +205,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                         spread(record)?
                     };
                 }
-                let mut params: Vec<_> = self
-                    .associated_own_parameters(trait_ref, associated, first, span)?
-                    .into_iter()
-                    .map(|(_, parameter)| parameter)
-                    .collect();
+                let mut params = constants();
+                params.extend(
+                    self.associated_own_parameters(trait_ref, associated, first, span)?
+                        .into_iter()
+                        .map(|(_, parameter)| parameter),
+                );
                 // Generic over the type's own parameters, which its records are of.
                 let mut own_type_params = Vec::new();
                 if let Some(declared) = declaration {

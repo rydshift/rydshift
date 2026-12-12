@@ -170,3 +170,101 @@ impl Sampled for u64 {
 pub fn sampled<Made: Sampled, From: Source>(source: &mut From) -> Made {
     Made::Sampler::default().sample(source)
 }
+
+/// What takes turns, of a kind that is generic at how many there are and what each gives.
+pub trait Turning<Held> {
+    fn turn(&mut self, held: Held) -> (u32, Held);
+}
+
+/// An order that names what takes its turns.
+pub trait Order {
+    type Turns<const COUNT: u32, Held: Copy + Default>: Turning<Held> + Default;
+}
+
+/// Counts to `COUNT` and starts again.
+#[derive(Default)]
+pub struct Rotating<const COUNT: u32, Held> {
+    next: u32,
+    last: Held,
+}
+
+impl<const COUNT: u32, Held: Copy + Default> Turning<Held> for Rotating<COUNT, Held> {
+    fn turn(&mut self, held: Held) -> (u32, Held) {
+        let turn = self.next;
+        self.next = (turn + 1) % COUNT;
+        (turn, std::mem::replace(&mut self.last, held))
+    }
+}
+
+pub struct Fair;
+
+impl Order for Fair {
+    type Turns<const COUNT: u32, Held: Copy + Default> = Rotating<COUNT, Held>;
+}
+
+#[derive(Default)]
+pub struct First;
+
+impl<Held> Turning<Held> for First {
+    fn turn(&mut self, held: Held) -> (u32, Held) {
+        set_aside!();
+        (0, held)
+    }
+}
+
+pub struct Biased;
+
+impl Order for Biased {
+    type Turns<const COUNT: u32, Held: Copy + Default> = First;
+}
+
+/// The turns four calls of three take.
+pub fn turns<Kind: Order>(held: u8) -> Vec<(u32, u8)> {
+    let mut turning = Kind::Turns::<3, u8>::default();
+    (0..4).map(|added| turning.turn(held + added)).collect()
+}
+
+/// A width that names others, each of which names it in turn.
+pub trait Width {
+    type Half: Width;
+    type Double: Width;
+    type Signed: Width;
+    type Unsigned: Width;
+
+    fn bits() -> u32;
+}
+
+macro_rules! widths {
+    ($($width:ty: $half:ty, $double:ty, $signed:ty, $unsigned:ty;)*) => {
+        $(
+            impl Width for $width {
+                type Half = $half;
+                type Double = $double;
+                type Signed = $signed;
+                type Unsigned = $unsigned;
+
+                fn bits() -> u32 {
+                    <$width>::BITS
+                }
+            }
+        )*
+    };
+}
+
+widths! {
+    u8: u8, u16, i8, u8;
+    i8: i8, i16, i8, u8;
+    u16: u8, u32, i16, u16;
+    i16: i8, i32, i16, u16;
+    u32: u16, u32, i32, u32;
+    i32: i16, i32, i32, u32;
+}
+
+/// The width of `Of`, half it and double it.
+pub fn around<Of: Width>() -> [u32; 3] {
+    [
+        Of::bits(),
+        <Of::Signed as Width>::Half::bits(),
+        <Of::Unsigned as Width>::Double::bits(),
+    ]
+}

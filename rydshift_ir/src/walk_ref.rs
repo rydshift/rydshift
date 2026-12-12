@@ -166,6 +166,16 @@ fn visit_expression_impl(
         | ExpressionKind::Constructor { .. }
         | ExpressionKind::Constant { .. }
         | ExpressionKind::Continue { .. } => {}
+        ExpressionKind::Computed { constants, .. } => {
+            for given in constants {
+                if let ConstArgument::Built {
+                    expression: built, ..
+                } = &given.argument
+                {
+                    visit_expression_impl(built, descend_closures, visit);
+                }
+            }
+        }
         ExpressionKind::Unary { operand, .. }
         | ExpressionKind::Cast(operand)
         | ExpressionKind::Deref(operand)

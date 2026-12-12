@@ -24,6 +24,7 @@ impl Proof {
                 bound_index,
                 supertraits,
                 own,
+                constants,
                 layouts,
             } => ProofSource::AssociatedTypeBound {
                 source: Box::new(source.mapped(replace, done)),
@@ -34,6 +35,7 @@ impl Proof {
                     .iter()
                     .map(|proof| proof.as_ref().map(|proof| proof.mapped(replace, done)))
                     .collect(),
+                constants: constants.clone(),
                 layouts: *layouts,
             },
             other @ (ProofSource::Local(_)

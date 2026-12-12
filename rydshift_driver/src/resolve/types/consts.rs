@@ -1,6 +1,5 @@
 //! Const generic arguments.
 
-use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{self, Ty, TyKind};
 use rustc_span::Span;
@@ -10,9 +9,9 @@ use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::generics::GenericArgument;
 
 use crate::resolve::Resolver;
-use crate::resolve::body::BodyResolver;
 use crate::resolve::expr::helpers::binary_op;
 use crate::resolve::literals::scalar_literal;
+use crate::resolve::types::computed::const_key;
 
 impl<'tcx> Resolver<'tcx> {
     /// The const arguments `def_id` declares itself, of `arguments`: what a method called
@@ -78,8 +77,8 @@ impl<'tcx> Resolver<'tcx> {
                         ..
                     } => ConstArgument::Value { value, ty },
                     built => ConstArgument::Built {
+                        key: const_key(constant, &built),
                         expression: Box::new(built),
-                        key: constant.to_string(),
                     },
                 })
                 .or_else(|| {
@@ -104,39 +103,7 @@ impl<'tcx> Resolver<'tcx> {
             let ty::AliasConstKind::Anon { def_id } = alias.kind else {
                 return None;
             };
-            let local = def_id.as_local()?;
-            let (thir, root) = self.tcx.thir_body(local).ok()?;
-            let thir = thir.borrow();
-            // The constant is computed in the function it is written in, which is handed what it
-            // reads of layouts and bounds: it has no generics of its own. One a type names is
-            // its own body. rustc checks an anonymous constant apart, as a body of its own, so
-            // the function is the item it is nested in, through any closure or constant.
-            let mut enclosing = self.tcx.typeck_root_def_id(def_id);
-            while matches!(self.tcx.def_kind(enclosing), DefKind::AnonConst) {
-                enclosing = self.tcx.typeck_root_def_id(self.tcx.parent(enclosing));
-            }
-            let item = if self.tcx.def_kind(enclosing).is_fn_like() {
-                enclosing
-            } else {
-                def_id
-            };
-            let _owner = self.enter(item);
-            let mut body = BodyResolver::new(self, &thir, item);
-            let value = body.expr(root);
-            let key = constant.to_string();
-            let known = self
-                .computed
-                .borrow()
-                .iter()
-                .any(|computed| computed.key == key);
-            if !known && let Some(symbol) = self.symbol_of(item) {
-                self.computed.borrow_mut().push(rydshift_ir::ComputedConst {
-                    key,
-                    item: symbol,
-                    body: body.finish(&[], value.clone()),
-                });
-            }
-            return Some(value);
+            return self.computed_constant(def_id, alias.args, span);
         }
         let ty::ConstKind::Expr(expression) = constant.kind() else {
             return match constant.kind() {

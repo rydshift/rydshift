@@ -46,7 +46,11 @@ impl SwiftCodegen<'_> {
 
     /// The `ConstValue` kind that gives `argument`: the caller's own, a scalar's, one built of
     /// parts, or one computed of the const parameters in scope.
-    fn const_argument_kind(&self, argument: &ConstArgument, span: SpanId) -> Option<SwiftType> {
+    pub(crate) fn const_argument_kind(
+        &self,
+        argument: &ConstArgument,
+        span: SpanId,
+    ) -> Option<SwiftType> {
         match argument {
             ConstArgument::Parameter(id) => {
                 let held = self

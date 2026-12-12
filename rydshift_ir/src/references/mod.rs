@@ -198,6 +198,8 @@ fn block_symbols(block: &Block, symbols: &mut dyn References) {
 pub fn expression_symbols(expression: &Expression, symbols: &mut dyn References) {
     type_symbols(&expression.ty, symbols);
     match &expression.kind {
+        // Its body is the code of the item it is written in.
+        ExpressionKind::Computed { .. } => {}
         ExpressionKind::Literal(_) | ExpressionKind::Local(_) => {}
         ExpressionKind::TraitFunction {
             method, proof, own, ..

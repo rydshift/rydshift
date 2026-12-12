@@ -32,6 +32,8 @@ pub enum ParamOwner {
 pub enum Placeholder {
     /// A projection a type holds, which the type's drop glue is written generic at.
     GlueProjection,
+    /// A constant a type holds that reads a const parameter, which the type's drop glue is handed.
+    GlueConstant,
     /// An associated type a trait object leaves open, which code written for any object of the
     /// trait is generic at.
     ObjectMember,

@@ -225,6 +225,9 @@ pub enum ProofSource {
         /// none for a marker: what the record's member of a type generic over parameters of its
         /// own is handed.
         own: Vec<Option<Proof>>,
+        /// What the projection gives each constant of the type's own, in order, which the record's
+        /// member is handed first.
+        constants: Vec<ConstArgument>,
         /// What the use hands the record's member of a type generic over parameters of its own
         /// of the layouts and the codecs the impl's proofs of the type's bounds need of them, the
         /// type's requirements (`Layouts::requirements`, `Layouts::codecs`).

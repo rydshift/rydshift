@@ -21,7 +21,6 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         symbol: SymbolId,
         (arguments, constants): (&[Type], &[ConstArgument]),
-        const_arguments: &[String],
         value: &str,
     ) -> Vec<Statement<'a>> {
         let Some(adt) = self.index.adt(symbol) else {
@@ -81,9 +80,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 None => self.js.ident(value),
             }];
             values.extend(
-                const_arguments
+                self.destructor_constants(destructor, constants)
                     .iter()
-                    .map(|argument| self.js.ident(argument)),
+                    .map(|constant| self.const_argument(constant, span)),
             );
             values.extend(self.destructor_arguments(adt, destructor, arguments, &holder));
             let call = self.js.call(self.symbol(destructor, span), values);
@@ -248,6 +247,34 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         handed.extend(self.destructor_glue(destructor, arguments));
         handed
+    }
+
+    /// The constants a destructor is handed for the const parameters of its impl, which may list
+    /// them in another order than the type does.
+    fn destructor_constants(
+        &self,
+        destructor: SymbolId,
+        constants: &[ConstArgument],
+    ) -> Vec<ConstArgument> {
+        let Some(implementation) = self.index.implementation_of(destructor) else {
+            return Vec::new();
+        };
+        let Type::Adt(_, _, declared) = &implementation.self_ty else {
+            return Vec::new();
+        };
+        implementation
+            .generics
+            .params
+            .iter()
+            .filter(|param| matches!(param.kind, GenericParamKind::Const(_)))
+            .filter_map(|param| {
+                declared
+                    .iter()
+                    .position(|constant| *constant == ConstArgument::Parameter(param.id.clone()))
+                    .and_then(|position| constants.get(position))
+                    .cloned()
+            })
+            .collect()
     }
 
     /// What a destructor is handed for the type parameters of its impl: the glue of the

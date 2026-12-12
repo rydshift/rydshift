@@ -14,6 +14,7 @@ use rydshift_ir::symbol::{ModuleId, SymbolId};
 use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, CrateKind, Module};
 
+mod constants;
 pub(crate) mod records;
 
 use super::TsCodegen;
@@ -88,19 +89,6 @@ pub(super) fn generic_parameter(id: &GenericParamId, module: Option<&NameScope>)
     } else {
         Positional::Parameter.name(id.index)
     }
-}
-
-/// A const parameter is a value the function is handed under the name Rust gives it, with
-/// underscores after it while the module binds that name for something else.
-pub(super) fn const_parameter(id: &GenericParamId, module: Option<&NameScope>) -> String {
-    let mut name = id.name.clone();
-    while is_reserved(&name)
-        || is_positional(&name)
-        || module.is_some_and(|scope| scope.contains(&name))
-    {
-        name.push('_');
-    }
-    name
 }
 
 /// The member of a trait's record that holds the drop glue of the associated type `name`.
@@ -489,10 +477,5 @@ impl TsCodegen<'_, '_> {
             return name.clone();
         }
         generic_parameter(id, self.naming.scopes.get(&self.module.id).map(Rc::as_ref))
-    }
-
-    /// The name of the const parameter `id` in the module being written.
-    pub(crate) fn const_parameter(&self, id: &GenericParamId) -> String {
-        const_parameter(id, self.naming.scopes.get(&self.module.id).map(Rc::as_ref))
     }
 }

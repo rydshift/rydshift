@@ -96,7 +96,8 @@ crate's, as what that type's bound fixes it to. A witness holds that glue for it
 on `Self` give through an enum beside its protocol that calls the witness's
 `_dropBound<index><Name>` (`drops/projected/defaults.rs`). A type's glue as a type is
 `drop_glue_type` (`drops/glues.rs`): a type parameter's, the runtime's `NoGlue`, or a glue enum of
-the module.
+the module, generic at each type parameter and projection its value names and at the kind of each
+constant a value in it is at of the code that names the enum (`drops/glues/constants.rs`).
 
 A `&mut` of an object of the runtime's that is stored remains a `MutRef` whose writes the object
 takes in place (`replace(with:)`, `swap(with:)`: a collection, a string, a box, an `Rc`, a cell and

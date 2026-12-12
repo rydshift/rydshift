@@ -132,15 +132,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         );
         let glue = self.drop_function(&associated.ty);
         *self.parameter_glue.borrow_mut() = before;
-        let params = own
-            .iter()
-            .zip(names)
-            .map(|(param, name)| JsParam {
-                name,
-                ty: Some(self.value_glue_type(&Type::Parameter(param.id.clone()))),
-                optional: true,
-            })
-            .collect();
+        let mut params = self.own_constant_parameters(&associated.own_params);
+        params.extend(own.iter().zip(names).map(|(param, name)| JsParam {
+            name,
+            ty: Some(self.value_glue_type(&Type::Parameter(param.id.clone()))),
+            optional: true,
+        }));
         let type_params: Vec<String> = own
             .iter()
             .map(|param| self.generic_parameter(&param.id))

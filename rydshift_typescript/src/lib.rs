@@ -256,6 +256,9 @@ pub struct TsCodegen<'ir, 'a> {
     names: RefCell<NameScope>,
     /// The name each local of the function being generated is emitted under.
     locals: RefCell<HashMap<LocalId, String>>,
+    /// In a constant computed at other arguments than its item's own parameters, the name of what
+    /// each is given (`expressions/computed.rs`).
+    given_constants: RefCell<HashMap<GenericParamId, String>>,
     /// The arguments of each `format_args!` a template is made of, by the local they are bound to.
     template_arguments: RefCell<HashMap<LocalId, Vec<Expression>>>,
     /// Live flags for locals whose value may have moved or not yet been assigned.
@@ -430,6 +433,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                     .unwrap_or_default(),
             ),
             locals: RefCell::default(),
+            given_constants: RefCell::default(),
             template_arguments: RefCell::default(),
             drop_flags: RefCell::default(),
             part_flags: RefCell::default(),

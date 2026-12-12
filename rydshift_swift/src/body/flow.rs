@@ -191,6 +191,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Some(())
             }
             ExpressionKind::Literal(_)
+            | ExpressionKind::Computed { .. }
             | ExpressionKind::Local(_)
             | ExpressionKind::Item(_)
             | ExpressionKind::Static(_)

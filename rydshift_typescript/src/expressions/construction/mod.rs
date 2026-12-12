@@ -362,6 +362,7 @@ pub(super) fn mutable_slice_source(expression: &Expression) -> bool {
         | ExpressionKind::Closure { .. }
         | ExpressionKind::Yield(_)
         | ExpressionKind::Scope { .. }
+        | ExpressionKind::Computed { .. }
         | ExpressionKind::Temporary { .. }
         | ExpressionKind::Try { .. }
         | ExpressionKind::If { .. }

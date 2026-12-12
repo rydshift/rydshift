@@ -135,10 +135,12 @@ pub enum Positional {
     Parameter,
     /// A module's codec of a struct or an enum that crosses to its island.
     IslandCodec,
+    /// A constant a type's drop glue is handed, by its position among them.
+    Constant,
 }
 
 impl Positional {
-    const ALL: [Self; 16] = [
+    const ALL: [Self; 17] = [
         Self::Dictionary,
         Self::Supertrait,
         Self::Argument,
@@ -155,6 +157,7 @@ impl Positional {
         Self::Nested,
         Self::Parameter,
         Self::IslandCodec,
+        Self::Constant,
     ];
 
     const fn prefix(self) -> &'static str {
@@ -175,6 +178,7 @@ impl Positional {
             Self::Nested => "Nested",
             Self::Parameter => "Parameter",
             Self::IslandCodec => "islandCodec",
+            Self::Constant => "const",
         }
     }
 
@@ -193,6 +197,16 @@ pub fn is_positional(name: &str) -> bool {
             !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit())
         })
     })
+}
+
+/// The names the functions the compiler writes of a value give the value and each element of it.
+pub const VALUE: &str = "value";
+pub const ELEMENT: &str = "element";
+
+/// Whether `name` is one a const parameter is not handed under: reserved, positional, or what a
+/// function the compiler writes names the value beside it.
+pub fn is_constant_taken(name: &str) -> bool {
+    is_reserved(name) || is_positional(name) || name == VALUE || name == ELEMENT
 }
 
 /// Whether appending digits to `base` would produce a positional name (zero-allocation equivalent

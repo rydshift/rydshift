@@ -202,6 +202,7 @@ pub(super) fn without_copy(expression: &Expression) -> &Expression {
         | ExpressionKind::Closure { .. }
         | ExpressionKind::Yield(_)
         | ExpressionKind::Scope { .. }
+        | ExpressionKind::Computed { .. }
         | ExpressionKind::Temporary { .. }
         | ExpressionKind::Try { .. }
         | ExpressionKind::If { .. }

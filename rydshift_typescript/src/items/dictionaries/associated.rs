@@ -40,6 +40,21 @@ impl<'a> TsCodegen<'_, 'a> {
         ))
     }
 
+    /// The parameters that take what a use of an associated type gives each constant of `own`, its
+    /// own parameters.
+    pub(crate) fn own_constant_parameters(&self, own: &[GenericParam]) -> Vec<JsParam<'a>> {
+        own.iter()
+            .filter_map(|param| match &param.kind {
+                GenericParamKind::Const(ty) => Some(JsParam {
+                    name: self.const_parameter(&param.id),
+                    ty: Some(self.compile_type(ty)),
+                    optional: false,
+                }),
+                GenericParamKind::Type => None,
+            })
+            .collect()
+    }
+
     /// `Name_drop?: <U>(drop0?: (value: U) => void) => ((value: T<U>) => void) | undefined`: the
     /// member of a record of `bound` that makes the drop glue of `declaration`, an associated
     /// type generic over parameters of its own, of the glue of each type it is given.
@@ -71,15 +86,12 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .filter(|param| matches!(param.kind, GenericParamKind::Type))
             .collect();
-        let params = own
-            .iter()
-            .enumerate()
-            .map(|(index, param)| JsParam {
-                name: Positional::Drop.name(index),
-                ty: Some(self.value_glue_type(&Type::Parameter(param.id.clone()))),
-                optional: true,
-            })
-            .collect();
+        let mut params = self.own_constant_parameters(&declaration.own_params);
+        params.extend(own.iter().enumerate().map(|(index, param)| JsParam {
+            name: Positional::Drop.name(index),
+            ty: Some(self.value_glue_type(&Type::Parameter(param.id.clone()))),
+            optional: true,
+        }));
         let made = self.js.ty_union(vec![
             self.value_glue_type(&projection),
             self.js.ty_undefined(),
@@ -164,12 +176,16 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// Whether a record's member of a bound of `declaration` is a function of what a use of the
-    /// bound hands: the records of the bounds it declares of its own parameters, and the layouts
+    /// bound hands: its own constants, the records of the bounds it declares of its own parameters, and the layouts
     /// and codecs the impl's proofs need of them.
     pub(crate) fn associated_member_handed(&self, declaration: &AssociatedTypeDeclaration) -> bool {
-        !self
-            .associated_own_dictionaries(declaration, 0, &Clone::clone, &Clone::clone)
-            .is_empty()
+        declaration
+            .own_params
+            .iter()
+            .any(|param| matches!(param.kind, GenericParamKind::Const(_)))
+            || !self
+                .associated_own_dictionaries(declaration, 0, &Clone::clone, &Clone::clone)
+                .is_empty()
             || !self
                 .associated_required_parameters(declaration, &Clone::clone)
                 .is_empty()

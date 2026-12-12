@@ -154,6 +154,9 @@ impl<'ir> Lowering<'ir, '_> {
             | ExpressionKind::Match { .. }
             | ExpressionKind::Assign { .. }
             | ExpressionKind::AssignOp { .. } => self.held(expression, out),
+            ExpressionKind::Computed { key, .. } => {
+                self.module.computed_read(expression, key, span)
+            }
             ExpressionKind::Borrow {
                 mutable: true,
                 place,

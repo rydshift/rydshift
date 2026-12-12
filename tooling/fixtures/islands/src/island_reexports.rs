@@ -1,7 +1,8 @@
 //! What a module re-exports of crates with island functions: one by name, which is called through
 //! the island at this path as at its own, with the type it takes, and each crate whole, whose
 //! generic functions are among what it holds: one run at a type whose sampler is translated, and
-//! at one whose sampler only the island runs.
+//! at one whose sampler only the island runs; one through an associated type generic over a
+//! constant of its own; and one through associated types that bound each other in a cycle.
 
 mod declared {
     use super::{Parcel, checksum, kept, update};
@@ -9,6 +10,11 @@ mod declared {
     /// Through the sampler of `u64`, which only the island runs.
     fn sampled_aside(source: &mut kept::Counting) -> u64 {
         kept::sampled(source)
+    }
+
+    /// Through the turns of `Biased`, which only the island takes.
+    fn turns_aside() -> Vec<(u32, u8)> {
+        kept::turns::<kept::Biased>(7)
     }
 
     pub fn main() {
@@ -24,6 +30,9 @@ mod declared {
         let mut source = kept::Counting(6);
         let direct: u32 = kept::sampled(&mut source);
         println!("{direct} {} {}", sampled_aside(&mut source), source.0);
+        println!("{:?}", kept::turns::<kept::Fair>(5));
+        println!("{:?}", turns_aside());
+        println!("{:?} {:?}", kept::around::<u16>(), kept::around::<i32>());
     }
 }
 

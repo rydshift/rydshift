@@ -342,7 +342,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     let ty = self.record_type(&selected);
                     // A type generic over parameters of its own is a record of their records,
                     // and of the layouts and codecs its impl's proofs need of them.
-                    let mut params: Vec<_> = self
+                    let mut params = self.own_constant_parameters(&associated.own_params);
+                    let dictionaries = self
                         .associated_own_dictionaries(
                             associated,
                             0,
@@ -350,8 +351,8 @@ impl<'a> TsCodegen<'_, 'a> {
                             &|written| substitute_trait_type(written, trait_item, bound),
                         )
                         .into_iter()
-                        .map(|(_, parameter)| parameter)
-                        .collect();
+                        .map(|(_, parameter)| parameter);
+                    params.extend(dictionaries);
                     params.extend(self.associated_required_parameters(associated, &|written| {
                         substitute_trait_type(written, trait_item, bound)
                     }));

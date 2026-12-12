@@ -125,6 +125,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 bound_index,
                 ref supertraits,
                 ref own,
+                ref constants,
                 layouts,
             } => {
                 let declared = match source.trait_ref.trait_id {
@@ -172,8 +173,12 @@ impl<'a> TsCodegen<'_, 'a> {
                     return None;
                 };
                 let record = self.js.member(self.trait_record(source, span)?, &member);
-                let record =
-                    self.own_records_handed(source, (associated, own, layouts), record, span)?;
+                let record = self.own_records_handed(
+                    source,
+                    (associated, own, constants, layouts),
+                    record,
+                    span,
+                )?;
                 if supertraits.is_empty() {
                     return Some(record);
                 }

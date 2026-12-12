@@ -6,7 +6,7 @@
 //! instance the program has, so no value the enum gives panics.
 
 use rydshift_ir::body::Block;
-use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
+use rydshift_ir::expression::{Expression, ExpressionKind, GivenConstant, Literal};
 use rydshift_ir::operator::{BinaryOp, UnaryOp};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -71,23 +71,21 @@ impl<'ir> SwiftCodegen<'ir> {
         key: &str,
         span: SpanId,
     ) -> Option<SwiftType> {
-        let kept = self
-            .module
-            .computed
-            .iter()
-            .find(|computed| computed.key == key);
         let mut scope = Scoped::default();
-        let body = match kept {
-            Some(computed) => {
-                for (generic, kind) in self.handed_layout_generics() {
-                    scope.generics.push(generic);
-                    scope.arguments.push(kind);
-                }
-                self.computed_body(computed)?
+        let body = if let ExpressionKind::Computed {
+            key: computed,
+            constants,
+        } = &expression.kind
+        {
+            for (generic, kind) in self.handed_layout_generics() {
+                scope.generics.push(generic);
+                scope.arguments.push(kind);
             }
-            None => vec![Statement::Return(Some(
+            self.computed_body(computed, constants, span)?
+        } else {
+            vec![Statement::Return(Some(
                 self.computed_value(expression, span)?,
-            ))],
+            ))]
         };
         let held: Vec<_> = self.consts.borrow().clone();
         for (param, HeldConst::Kind { kind, ty }) in held {
@@ -105,9 +103,64 @@ impl<'ir> SwiftCodegen<'ir> {
         self.const_expression_type(key, scope, body, &expression.ty, span)
     }
 
-    /// What gives the value of `computed`: its body, lowered as the item it is written
-    /// in lowers it, which panics nowhere rustc evaluated it.
-    fn computed_body(&self, computed: &'ir ComputedConst) -> Option<Vec<Statement>> {
+    /// The value of `expression`, a constant whose body is kept apart, where code reads it.
+    pub(crate) fn computed_read(
+        &self,
+        expression: &Expression,
+        key: &str,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
+        Some(
+            SwiftExpression::TypeName(self.computed_const_type(expression, key, span)?)
+                .member("value")
+                .call(Vec::new()),
+        )
+    }
+
+    /// What gives the value of the constant `key`: its body, lowered as the item it is written
+    /// in lowers it, each const parameter of that item what `constants` gives it.
+    fn computed_body(
+        &self,
+        key: &str,
+        constants: &[GivenConstant],
+        span: SpanId,
+    ) -> Option<Vec<Statement>> {
+        let computed = match self.context.krate.computed_constant(key) {
+            Ok(Some(computed)) => computed,
+            Ok(None) => {
+                self.error(
+                    span,
+                    "rydshift: a computed constant of which no module keeps the body",
+                );
+                return None;
+            }
+            Err(message) => {
+                self.error(span, message);
+                return None;
+            }
+        };
+        let mut held = constants
+            .iter()
+            .map(|given| {
+                Some((
+                    given.param.clone(),
+                    HeldConst::Kind {
+                        kind: self.const_argument_kind(&given.argument, span)?,
+                        ty: given.ty.clone(),
+                    },
+                ))
+            })
+            .collect::<Option<Vec<_>>>()?;
+        let outer = self.consts.borrow().clone();
+        held.extend(outer.iter().cloned());
+        self.consts.replace(held);
+        let body = self.lowered_constant(computed);
+        self.consts.replace(outer);
+        body
+    }
+
+    /// The body of `computed`, which panics nowhere rustc evaluated it.
+    fn lowered_constant(&self, computed: &'ir ComputedConst) -> Option<Vec<Statement>> {
         let mut lowering = Lowering::new(self, &computed.body, computed.item);
         let mut body = Vec::new();
         // What follows a returned value never runs, which lowering says by giving nothing, as a
@@ -152,6 +205,9 @@ impl<'ir> SwiftCodegen<'ir> {
                 );
             }
             return value;
+        }
+        if let ExpressionKind::Computed { key, .. } = &expression.kind {
+            return self.computed_read(expression, key, span);
         }
         if let ExpressionKind::Binary { op, lhs, rhs, .. } = &expression.kind {
             return Some(infix(

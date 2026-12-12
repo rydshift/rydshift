@@ -1,6 +1,7 @@
 //! Type drop glue.
 
 mod adts;
+mod constants;
 mod constraints;
 mod mentions;
 mod standard;
@@ -8,18 +9,16 @@ mod standard;
 use rustc_hash::FxHashSet;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
-use rydshift_ir::call::ConstArgument;
 use rydshift_ir::expression::StdField;
-use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
+use rydshift_ir::types::constants::HandedConstant;
 
 use super::shapes::{StdDrop, std_drop};
 use super::{DropSupport, TsCodegen};
 use crate::index_number;
 use crate::js::{Function as JsFunction, Param as JsParam, Visibility};
-use crate::names::Positional;
+use crate::names::{ELEMENT, Positional, VALUE};
 use crate::runtime::RuntimeValue;
 use crate::runtime::cells::GuardMember;
 use crate::runtime::dynamic::{ClosureMethod, DynDrop, DynField};
@@ -137,16 +136,10 @@ impl<'a> TsCodegen<'_, 'a> {
             let run = self.runtime_member(RuntimeValue::Closure, ClosureMethod::Drop.as_str());
             return Some(self.js.expr_stmt(self.js.call(run, [value])));
         }
-        let glue = self.drop_glue(ty)?;
+        let (shape, constants) = self.glue_shape(ty);
+        let glue = self.drop_glue(&shape, &constants)?;
         let mut arguments = vec![value];
-        if let Type::Adt(symbol, _, const_arguments) = ty {
-            let span = self.symbol_span(*symbol)?;
-            arguments.extend(
-                const_arguments
-                    .iter()
-                    .map(|argument| self.const_argument(argument, span)),
-            );
-        }
+        arguments.extend(self.glue_constants(&constants));
         arguments.extend(self.mentioned_glue(ty));
         Some(
             self.js
@@ -191,7 +184,9 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         if glue_function_drops(ty)
             && self.mentioned_glue(ty).is_empty()
-            && let Some(glue) = self.drop_glue(ty)
+            && let (shape, constants) = self.glue_shape(ty)
+            && constants.is_empty()
+            && let Some(glue) = self.drop_glue(&shape, &constants)
         {
             return Some(self.js.ident(&glue));
         }
@@ -208,7 +203,9 @@ impl<'a> TsCodegen<'_, 'a> {
         ))
     }
 
-    fn drop_glue(&self, ty: &Type) -> Option<String> {
+    /// The name of the glue function of `ty`, the shape of a type (`glue_shape`), which is handed
+    /// `constants`.
+    fn drop_glue(&self, ty: &Type, constants: &[HandedConstant]) -> Option<String> {
         if let Some(name) = self.drop_glue_names.borrow().get(ty) {
             return Some(name.clone());
         }
@@ -221,7 +218,6 @@ impl<'a> TsCodegen<'_, 'a> {
         self.drop_glue_names
             .borrow_mut()
             .insert(ty.clone(), name.clone());
-        let value = "value";
         // Glue is declared beside the items, where no type parameter is in scope and no bound
         // has a record: it takes the parameters its type mentions as its own, stands each
         // associated type for one more, and takes the glue of each of them.
@@ -260,23 +256,20 @@ impl<'a> TsCodegen<'_, 'a> {
         );
         let outer_known = self.projections.take();
         let erased = self.erase_dyn.replace(false);
-        let body = self.drop_glue_body(ty, value);
+        // The constants it computes are computed in it.
+        for constant in constants {
+            let name = self.const_parameter(&constant.param);
+            self.names.borrow_mut().reserve(&name);
+        }
+        let mut dropped = Vec::new();
+        let mut body = self.collect(|| dropped = self.drop_glue_body(ty, VALUE));
+        body.append(&mut dropped);
         let mut params = vec![JsParam {
-            name: value.to_string(),
+            name: VALUE.to_string(),
             ty: Some(self.generic_argument_type(ty)),
             optional: false,
         }];
-        if let Type::Adt(symbol, _, const_arguments) = ty {
-            params.extend(const_arguments.iter().enumerate().map(|(index, argument)| {
-                JsParam {
-                    name: self.drop_const_name(argument, index),
-                    ty: self
-                        .drop_const_type(*symbol, index)
-                        .map(|ty| self.compile_type(ty)),
-                    optional: false,
-                }
-            }));
-        }
+        params.extend(self.glue_constant_parameters(constants));
         params.extend(
             handed
                 .into_iter()
@@ -310,16 +303,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         let read = || js.ident(value);
         match ty {
-            Type::Adt(symbol, arguments, const_arguments) => self.adt_drops(
-                *symbol,
-                (arguments, const_arguments),
-                &const_arguments
-                    .iter()
-                    .enumerate()
-                    .map(|(index, argument)| self.drop_const_name(argument, index))
-                    .collect::<Vec<_>>(),
-                value,
-            ),
+            Type::Adt(symbol, arguments, const_arguments) => {
+                self.adt_drops(*symbol, (arguments, const_arguments), value)
+            }
             Type::Tuple(fields) => self.continuing(
                 fields
                     .iter()
@@ -350,35 +336,10 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// The parameter of generated drop glue that carries one const argument.
-    fn drop_const_name(&self, argument: &ConstArgument, index: usize) -> String {
-        match argument {
-            ConstArgument::Parameter(parameter) => self.const_parameter(parameter),
-            ConstArgument::Value { .. } | ConstArgument::Built { .. } => {
-                format!("const{index}")
-            }
-        }
-    }
-
-    /// The declared type of the const argument at `index` on `symbol`.
-    fn drop_const_type(&self, symbol: SymbolId, index: usize) -> Option<&Type> {
-        self.index
-            .adt(symbol)?
-            .generics
-            .params
-            .iter()
-            .filter_map(|parameter| match &parameter.kind {
-                GenericParamKind::Const(ty) => Some(ty),
-                GenericParamKind::Type => None,
-            })
-            .nth(index)
-    }
-
     /// `for (const element of value) drop(element)`, or nothing when an element has no glue.
     fn element_drops(&self, element_ty: &Type, value: JsExpression<'a>) -> Vec<Statement<'a>> {
-        let element = "element";
-        match self.drop_call(element_ty, self.js.ident(element)) {
-            Some(inner) => vec![self.each_dropped(value, element, vec![inner])],
+        match self.drop_call(element_ty, self.js.ident(ELEMENT)) {
+            Some(inner) => vec![self.each_dropped(value, ELEMENT, vec![inner])],
             None => Vec::new(),
         }
     }

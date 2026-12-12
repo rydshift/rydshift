@@ -162,6 +162,16 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
         | ExpressionKind::Constructor { .. }
         | ExpressionKind::Constant { .. }
         | ExpressionKind::Continue { .. } => {}
+        ExpressionKind::Computed { constants, .. } => {
+            for given in constants {
+                if let ConstArgument::Built {
+                    expression: built, ..
+                } = &mut given.argument
+                {
+                    expression(built, visit);
+                }
+            }
+        }
         ExpressionKind::Unary { operand, .. }
         | ExpressionKind::Cast(operand)
         | ExpressionKind::Deref(operand)

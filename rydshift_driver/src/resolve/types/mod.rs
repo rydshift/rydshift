@@ -16,8 +16,10 @@ use rydshift_ir::types::{
 
 use super::Resolver;
 use super::items::associated_type_id;
+use computed::const_key;
 
 mod closure;
+pub(in crate::resolve) mod computed;
 mod consts;
 pub(super) mod coroutine;
 mod iterator_items;
@@ -141,16 +143,21 @@ impl<'tcx> Resolver<'tcx> {
                         length: ArrayLength::Constant(length),
                     },
                     // A length generic code computes, under `generic_const_exprs`.
-                    None => match self.const_expression(*length, span) {
-                        Some(expression) => Type::Array {
-                            element: IrTy::new(self.resolve_type(*element, span)),
-                            length: ArrayLength::Computed(ComputedLength {
-                                expression: Box::new(expression),
-                                key: length.to_string(),
-                            }),
-                        },
-                        None => self.unresolved_type(ty, span),
-                    },
+                    None => {
+                        let reported = self.reported.get();
+                        match self.const_expression(*length, span) {
+                            Some(expression) => Type::Array {
+                                element: IrTy::new(self.resolve_type(*element, span)),
+                                length: ArrayLength::Computed(ComputedLength {
+                                    key: const_key(*length, &expression),
+                                    expression: Box::new(expression),
+                                }),
+                            },
+                            // What it is computed of was reported where it is read.
+                            None if self.reported.get() != reported => Type::Never,
+                            None => self.unresolved_type(ty, span),
+                        }
+                    }
                 },
             },
             TyKind::Slice(element) => Type::Slice(IrTy::new(self.resolve_type(*element, span))),

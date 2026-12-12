@@ -1,6 +1,6 @@
 //! Constants generic code computes of its const parameters and its types: a `const fn` of the
 //! crate's, one that branches, binds and matches, an integer's methods, a type's size, arithmetic
-//! over them, and one handed on to generic code of its own.
+//! over them, one handed on to generic code of its own, and one a destructor reads.
 
 const fn dbl(value: usize) -> usize {
     value * 2
@@ -93,6 +93,66 @@ where
     doubled::<M>() + Counted::<{ M + 1 }>.count()
 }
 
+struct Dropped<const N: usize>;
+
+impl<const N: usize> Drop for Dropped<N> {
+    fn drop(&mut self) {
+        println!("dropped at {N}");
+    }
+}
+
+struct Holding<const M: usize>
+where
+    [(); M + 1]:,
+{
+    _held: Dropped<{ M + 1 }>,
+}
+
+fn dropping<const K: usize>()
+where
+    [(); dbl(K)]:,
+    [(); K + 1]:,
+{
+    drop((Dropped::<{ dbl(K) }>, 1));
+    drop(Holding::<K> { _held: Dropped });
+}
+
+/// The same source as `repeated_again`'s constant, of a parameter of its own.
+fn repeated<const N: usize>() -> usize
+where
+    [(); N + 3]:,
+{
+    Counted::<{ N + 3 }>.count()
+}
+
+fn repeated_again<const M: u8, const N: usize>() -> usize
+where
+    [(); N + 3]:,
+{
+    Counted::<{ N + 3 }>.count() + usize::from(M)
+}
+
+/// A length another function computes, at this one's constant and at one it computes.
+fn lengths<const K: usize>() -> usize
+where
+    [(); dbl(K)]:,
+    [(); dbl(K + 1)]:,
+{
+    buffer::<K>().len() + buffer::<{ K + 1 }>().len()
+}
+
+/// Values of one type at two constants, each of whose fields computes one of them.
+fn both<const K: usize, const L: usize>()
+where
+    [(); K + 1]:,
+    [(); L + 1]:,
+{
+    drop((
+        Holding::<K> { _held: Dropped },
+        Holding::<L> { _held: Dropped },
+    ));
+}
+
 pub fn main() {
     println!("{}", doubled::<3>());
     println!("{} {}", chosen::<1>(), chosen::<5>());
@@ -103,4 +163,8 @@ pub fn main() {
     println!("{:?}", buffer::<2>());
     println!("{}", nested::<4>());
     println!("{}", outer::<5>());
+    dropping::<6>();
+    println!("{} {}", repeated::<1>(), repeated_again::<2, 5>());
+    println!("{}", lengths::<3>());
+    both::<10, 20>();
 }

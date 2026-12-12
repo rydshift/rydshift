@@ -35,6 +35,7 @@ impl SwiftCodegen<'_> {
             supertraits,
             own,
             layouts,
+            ..
         } = &proof.source
         else {
             self.error(

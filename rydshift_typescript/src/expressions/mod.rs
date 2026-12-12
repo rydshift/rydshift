@@ -10,6 +10,7 @@ mod casts;
 pub(crate) mod closures;
 pub(crate) mod coercions;
 pub(crate) mod comparisons;
+mod computed;
 pub(crate) mod construction;
 mod conversions;
 mod crossings;
@@ -75,6 +76,9 @@ impl<'a> TsCodegen<'_, 'a> {
         match &expression.kind {
             ExpressionKind::Literal(literal) => {
                 self.literal(literal, &expression.ty, expression.span)
+            }
+            ExpressionKind::Computed { key, constants } => {
+                self.computed_constant(key, constants, expression.span)
             }
             ExpressionKind::Local(local) => match self.local_name(*local) {
                 Some(name) => {

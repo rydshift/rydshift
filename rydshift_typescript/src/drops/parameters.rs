@@ -3,7 +3,9 @@
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParamId, GenericParamKind, Generics, TraitRef};
+use rydshift_ir::generics::{
+    GenericArgument, GenericParamId, GenericParamKind, Generics, TraitRef,
+};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
@@ -171,7 +173,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let member = self.associated_drop_member_name(associated)?;
         let glue = self.js.member(record, &member);
         // The record makes the glue of a type generic over parameters of its own of the glue
-        // of the types the projection gives them.
+        // of the types the projection gives them, and of its constants.
         let family = self
             .index
             .user_trait(trait_ref.trait_id)
@@ -181,16 +183,26 @@ impl<'a> TsCodegen<'_, 'a> {
                     .iter()
                     .find(|declared| declared.id == *associated)
             })
-            .is_some_and(|declared| declared.has_own_generics);
-        if family {
-            let arguments: Vec<_> = self
-                .own_arguments(ty)
+            .filter(|declared| declared.has_own_generics);
+        if let Some(family) = family {
+            let span = self.symbol_span(self.item.get()?)?;
+            let own = trait_ref
+                .arguments
+                .len()
+                .saturating_sub(family.own_params.len());
+            let mut arguments: Vec<_> = trait_ref
+                .arguments
                 .iter()
-                .map(|argument| {
-                    self.drop_function(argument)
-                        .unwrap_or_else(|| self.js.undefined())
+                .skip(own)
+                .filter_map(|argument| match argument {
+                    GenericArgument::Const(constant) => Some(self.const_argument(constant, span)),
+                    GenericArgument::Type(_) => None,
                 })
                 .collect();
+            arguments.extend(self.own_arguments(ty).iter().map(|argument| {
+                self.drop_function(argument)
+                    .unwrap_or_else(|| self.js.undefined())
+            }));
             return Some(self.js.optional_call(glue, arguments));
         }
         Some(glue)

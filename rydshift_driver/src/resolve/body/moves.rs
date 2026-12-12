@@ -351,6 +351,7 @@ fn visit_value(expression: &Expression, locals: &mut [Local], moves: &mut Moves)
         | ExpressionKind::Field { .. }
         | ExpressionKind::StdField { .. }
         | ExpressionKind::Copy { .. } => visit_move(expression, locals, moves),
+        ExpressionKind::Computed { .. } => {}
         ExpressionKind::Unary { operand, .. }
         | ExpressionKind::Cast(operand)
         | ExpressionKind::Yield(operand)

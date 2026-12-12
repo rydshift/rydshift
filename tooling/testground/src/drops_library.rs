@@ -22,6 +22,66 @@ fn buffer<const N: usize>(label: &'static str) -> Buffer<N> {
     Buffer(label)
 }
 
+/// A destructor whose impl lists its constants in another order than the type does.
+struct Span<const FROM: u8, const TO: i32>;
+
+impl<const END: i32, const START: u8> Drop for Span<START, END> {
+    fn drop(&mut self) {
+        println!("drop {START} to {END}");
+    }
+}
+
+/// A value of a constant inside a type generic over that constant and over what else it holds.
+struct Cased<const N: usize, Held> {
+    _buffer: Buffer<N>,
+    _held: Held,
+}
+
+fn nested<const N: usize, const M: usize>() {
+    let pair = (buffer::<N>("first of two"), buffer::<M>("second of two"));
+    drop(Some(pair));
+    drop(vec![
+        [buffer::<M>("in an array")],
+        [buffer::<M>("beside it")],
+    ]);
+    drop(Cased::<N, _> {
+        _buffer: buffer("own"),
+        _held: (buffer::<M>("held"), buffer::<7>("fixed")),
+    });
+    drop(Span::<1, -2>);
+    drop(Box::new((Span::<3, 4>, N)));
+}
+
+/// A trait an impl of which names a constant inside its `Self`, called through a bound.
+trait Kept {
+    fn kept(self) -> &'static str;
+}
+
+impl<const N: usize> Kept for (Buffer<N>, u8) {
+    fn kept(self) -> &'static str {
+        self.0.0
+    }
+}
+
+impl<const N: usize, Held: FnOnce()> Kept for (Buffer<N>, Held) {
+    fn kept(self) -> &'static str {
+        (self.1)();
+        self.0.0
+    }
+}
+
+fn keep<Value: Kept>(value: Value, unused: Value) {
+    let kept = value.kept();
+    println!("kept {kept}");
+    drop(unused);
+}
+
+fn kept_at<const N: usize>() {
+    keep((buffer::<N>("kept"), 1), (buffer("unused"), 2));
+    let said = || println!("said");
+    keep((buffer::<N>("called"), said), (buffer("uncalled"), said));
+}
+
 /// An iterator that says when it is dropped, made by a type's own `IntoIterator`.
 pub struct Countdown(pub u8);
 
@@ -323,6 +383,8 @@ fn keyed() {
 }
 
 pub fn main() {
+    nested::<5, 6>();
+    kept_at::<8>();
     owned_closures();
     sequences();
     keyed();

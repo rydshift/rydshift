@@ -137,6 +137,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | ExpressionKind::Closure { .. }
             | ExpressionKind::Yield(_)
             | ExpressionKind::Scope { .. }
+            | ExpressionKind::Computed { .. }
             | ExpressionKind::Temporary { .. }
             | ExpressionKind::Try { .. }
             | ExpressionKind::If { .. }
@@ -300,6 +301,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | ExpressionKind::Closure { .. }
             | ExpressionKind::Yield(_)
             | ExpressionKind::Scope { .. }
+            | ExpressionKind::Computed { .. }
             | ExpressionKind::Temporary { .. }
             | ExpressionKind::Try { .. }
             | ExpressionKind::If { .. }

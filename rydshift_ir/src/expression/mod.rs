@@ -1,10 +1,11 @@
 //! Expressions.
 
 use super::body::Block;
-use super::call::{Call, Proof};
+use super::call::{Call, ConstArgument, Proof};
 use super::coercion::CoercionKind;
 use super::constructor::StdConstructor;
 use super::format::Piece;
+use super::generics::GenericParamId;
 use super::item::{ConstantRead, Param};
 use super::layout::LayoutSite;
 use super::operator::{BinaryOp, LogicalOp, UnaryOp};
@@ -128,9 +129,23 @@ pub enum TryType {
     Flow,
 }
 
+/// What code that names a constant computed in another item gives a const parameter of that item.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct GivenConstant {
+    pub param: GenericParamId,
+    pub ty: Type,
+    pub argument: ConstArgument,
+}
+
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum ExpressionKind {
     Literal(Literal),
+    /// The constant of this `key` (`Crate::computed_constant`), where each const parameter of the item
+    /// it is written in is what `constants` gives it.
+    Computed {
+        key: String,
+        constants: Vec<GivenConstant>,
+    },
     Local(LocalId),
     Item(SymbolId),
     /// The place a static is.

@@ -73,6 +73,9 @@ impl<'tcx> ProofCx<'_, 'tcx> {
             bound_index,
             supertraits,
             own: self.associated_own_proofs(associated_def, alias.args, span),
+            constants: self
+                .resolver
+                .own_const_arguments(associated_def, alias.args, span),
             layouts,
         })
     }
