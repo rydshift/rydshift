@@ -7,10 +7,9 @@ use crate::__rydshift_extern_std::ffi::{OsStr, OsString};
 use crate::__rydshift_extern_std::path::{Path, PathBuf};
 use crate::__rydshift_extern_std::{convert::TryFrom, vec::Vec};
 
-#[cfg(unix)]
+// An island of WASI's target has unix's extensions too, and a crate in it may be told it is unix.
+#[cfg(any(unix, target_os = "wasi"))]
 use crate::__rydshift_extern_std::os::unix::ffi::OsStringExt;
-#[cfg(target_os = "wasi")]
-use crate::__rydshift_extern_std::os::wasi::ffi::OsStringExt;
 
 use super::lend::Lent;
 use super::{Decode, Encode, Input, Malformed, TooLong, encode_length};

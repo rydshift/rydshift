@@ -96,6 +96,24 @@ const COPIED: [Copied; 13] = [
     surrealdb("surrealdb-types"),
 ];
 
+/// The directory under the island's target directory the copies are in.
+const COPIES: &str = "copies";
+
+/// Whether the package in `directory` is one of the copies, each in a directory named for it and
+/// its version.
+pub(super) fn is_copy(directory: &Path) -> bool {
+    directory.parent().and_then(Path::file_name) == Some(COPIES.as_ref())
+        && directory
+            .file_name()
+            .and_then(|name| name.to_str())
+            .is_some_and(|name| {
+                COPIED.iter().any(|copied| {
+                    name.strip_prefix(copied.name)
+                        .is_some_and(|rest| rest.starts_with('-'))
+                })
+            })
+}
+
 /// The sources cargo names crates.io by, which a copy is put in place of.
 const CRATES_IO: [&str; 2] = [
     "registry+https://github.com/rust-lang/crates.io-index",
@@ -178,7 +196,9 @@ fn copied_file(
     made: &mut usize,
 ) -> Result<Vec<u8>, String> {
     let rewritten = matches!(copied.family, Family::WithoutWasi)
-        && (relative.extension().is_some_and(|extension| extension == "rs")
+        && (relative
+            .extension()
+            .is_some_and(|extension| extension == "rs")
             || relative == Path::new("Cargo.toml"));
     let replacements: Vec<&Replacement> = copied
         .replacements
@@ -266,7 +286,7 @@ pub(super) fn copies(
     kept: &Path,
 ) -> Result<Vec<String>, String> {
     let metadata = metadata(toolchain, manifest_path)?;
-    let directory = kept.join("copies");
+    let directory = kept.join(COPIES);
     let mut arguments = Vec::new();
     for package in &metadata.packages {
         let from_crates_io = package
@@ -381,7 +401,9 @@ mod tests {
             .find(|copied| copied.name == "surrealdb")
             .expect("surrealdb is copied");
         let mut made = 0;
-        let source = b"let wasm = family.contains(\"wasm\"));\nif cfg!(target_family = \"wasm\") {}".to_vec();
+        let source =
+            b"let wasm = family.contains(\"wasm\"));\nif cfg!(target_family = \"wasm\") {}"
+                .to_vec();
         let copy = copied_file(
             "surrealdb 4.0.1",
             copied,

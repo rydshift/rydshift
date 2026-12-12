@@ -1,8 +1,9 @@
-//! Covers: fixtures_islands::island_files, fixtures_islands::island_multicast, fixtures_islands::island_processes, fixtures_islands::island_sockets.
+//! Covers: fixtures_islands::island_files, fixtures_islands::island_multicast, fixtures_islands::island_processes, fixtures_islands::island_sockets, fixtures_islands::island_system.
 //! An island's files, children and sockets are the host's: what it writes is there to read, a
 //! child it starts reads what it pipes and ends as the host's do, and a connection it makes over
 //! loopback or a Unix socket's path, or between a pair, carries bytes both ways. A datagram sent to
-//! a group reaches who joined it, and the processors are the host's.
+//! a group reaches who joined it, and the processors are the host's. A function behind a cfg of the
+//! system is the one the program has.
 
 use std::io::{self, Read, Seek, SeekFrom, Write};
 use std::net::{Ipv4Addr, Shutdown, TcpListener, TcpStream, UdpSocket};
@@ -193,10 +194,35 @@ fn groups() -> String {
     shown(done)
 }
 
+#[cfg(unix)]
+fn changed(metadata: &std::fs::Metadata) -> Option<bool> {
+    use std::os::unix::fs::MetadataExt;
+    Some(metadata.ctime() > 0)
+}
+
+#[cfg(not(unix))]
+fn changed(_metadata: &std::fs::Metadata) -> Option<bool> {
+    None
+}
+
+/// What the crate is compiled for, and what a function behind it reads of the root directory.
+fn system() -> String {
+    set_aside!();
+    let read = std::fs::metadata("/").map(|root| changed(&root));
+    format!(
+        "{} {} {} {}",
+        cfg!(unix),
+        cfg!(any(target_os = "linux", target_os = "macos")),
+        cfg!(any(target_os = "wasi", target_family = "wasm")),
+        shown(read)
+    )
+}
+
 pub fn main() {
     println!("files: {}", files());
     println!("children: {}", children());
     println!("sockets: {}", sockets());
     println!("unix sockets: {}", unix_sockets());
     println!("groups: {}", groups());
+    println!("system: {}", system());
 }

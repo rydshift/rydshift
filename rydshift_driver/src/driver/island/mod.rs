@@ -2,15 +2,16 @@
 //! written in, and the cargo run around it.
 
 mod binary;
+pub(in crate::driver) mod build;
 mod cache;
 mod copies;
-pub(in crate::driver) mod build;
 pub(in crate::driver) mod file;
 mod panics;
 mod patched;
 pub(in crate::driver) mod program;
 mod random;
 pub(super) mod session;
+mod system;
 mod target;
 pub(in crate::driver) mod toolchain;
 

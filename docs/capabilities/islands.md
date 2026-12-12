@@ -53,6 +53,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_shared` | held | held | not held | not held |
 | `fixtures_islands::island_slices` | held | held | not held | not held |
 | `fixtures_islands::island_sockets` | held | held | not held | not held |
+| `fixtures_islands::island_system` | held | held | not held | not held |
 | `fixtures_islands::island_statics` | held | held | not held | not held |
 | `fixtures_islands::island_structs` | held | held | not held | not held |
 | `fixtures_islands::island_text` | held | held | not held | not held |

@@ -27,6 +27,7 @@ use super::super::wrapper::compiled_unchanged;
 use super::binary::BinaryArtifact;
 use super::patched::{self, Patched};
 use super::random;
+use super::system::AnalysedSystem;
 use super::toolchain::TABLES;
 use super::{DEPENDENCIES, HOSTED, read_json};
 use crate::resolve::classify::layout::layout_facts;
@@ -40,6 +41,8 @@ struct Loader {
     files: BTreeMap<PathBuf, String>,
     /// What is replaced in each file of a crate whose WASI code the island patches.
     replaced: BTreeMap<PathBuf, Vec<(&'static str, &'static str, usize)>>,
+    /// The system a crate of the program's own was analysed for, which its source reads.
+    system: Option<AnalysedSystem>,
 }
 
 impl Loader {
@@ -81,6 +84,7 @@ impl Loader {
             injections,
             files,
             replaced: BTreeMap::new(),
+            system: None,
         }
     }
 
@@ -120,6 +124,10 @@ impl FileLoader for Loader {
         }
         let text = RealFileLoader.read_file(path)?;
         let file = std::fs::canonicalize(path)?;
+        let text = match &self.system {
+            Some(system) => system.reading(text),
+            None => text,
+        };
         let text = match self.injections.get(&file) {
             Some(injections) => inject(text, injections)
                 .map_err(|misplaced| io::Error::other(format!("rydshift: {misplaced}")))?,
@@ -256,11 +264,22 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
             return ExitCode::FAILURE;
         }
     };
+    let system = match AnalysedSystem::of(&args) {
+        Ok(system) => system,
+        Err(message) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+    };
     // A crate of the package's manifest, or else a dependency's, or else one that has only
-    // codecs written into it, or only a backend, or only patches.
+    // codecs written into it, or only a backend, or only patches, or only its own system.
     let (manifest, root, mut injections, files) =
         match (find_written(manifests, &name, &args), &backend, &patched) {
             (Ok(Some(found)), _, _) => found,
+            (Ok(None), None, None) if system.is_some() => {
+                let root = source_files(&args).next().map(PathBuf::from);
+                (None, root.unwrap_or_default(), Vec::new(), Vec::new())
+            }
             (Ok(None), Some(backend), _) => {
                 (None, backend.injection.file.clone(), Vec::new(), Vec::new())
             }
@@ -288,6 +307,9 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         }
         None => Vec::new(),
     };
+    if let Some(system) = &system {
+        args.extend(system.arguments());
+    }
     // The crate's lints ran when it was analysed, and what is written into it is not the
     // crate's to answer for.
     if !args.iter().any(|argument| argument == "--cap-lints") {
@@ -333,6 +355,7 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     declare_tool(&mut args, &platforms);
     let mut loader = Loader::new(&root, injections, &files, given_root(&args, &root));
     loader.replaced.extend(replaced);
+    loader.system = system;
     let mut callbacks = Callbacks {
         loader: Some(loader),
         manifest,
@@ -403,11 +426,16 @@ fn rooted_names(injections: &mut Vec<Injection>, root: &Path) {
     });
 }
 
-/// The crate's root as rustc is given it among `args`: the file that resolves to `root`.
-fn given_root<'args>(args: &'args [String], root: &Path) -> Option<&'args Path> {
+/// The files of Rust source among `args`.
+fn source_files(args: &[String]) -> impl Iterator<Item = &Path> {
     args.iter()
         .map(Path::new)
         .filter(|path| path.extension().is_some_and(|extension| extension == "rs"))
+}
+
+/// The crate's root as rustc is given it among `args`: the file that resolves to `root`.
+fn given_root<'args>(args: &'args [String], root: &Path) -> Option<&'args Path> {
+    source_files(args)
         .find(|path| std::fs::canonicalize(path).is_ok_and(|resolved| resolved == root))
 }
 

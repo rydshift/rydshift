@@ -406,7 +406,14 @@ the island toolchain is kept, so a change to them builds the toolchain again.
 A WebAssembly island reaches the program's file system, sockets, working directory and child
 processes as a program compiled for a Unix does. Its target is WASI's first version, whose calls
 carry every descriptor, with the environment `p2`, so the standard library, its C library and
-crates such as mio, socket2 and tokio take the paths of a system with sockets. The standard library
+crates such as mio, socket2 and tokio take the paths of a system with sockets. The program's own
+crates, those of its workspace and of paths beside it, are compiled for the system they were
+analysed for, so a function behind `cfg(unix)` is the one the analysis read (`island/system.rs`):
+rustc is given that system's cfgs, and each predicate of their source that names one of WASI's
+alone reads as false. What their dependencies' macros write asks of both systems, and so does what
+Cargo gives a system alone: a dependency under `[target.'cfg(unix)'.dependencies]` is not there,
+which the island's build says. The processor is the island's, so a function behind a `target_arch`
+the island lacks has no export, which is refused. The standard library
 is patched to keep the first version's calls for its arguments, its randomness and its descriptors
 (`toolchain/second.rs`): the bindings of the second version's interfaces compile for 32-bit
 addresses only. Its C library, a fork of wasi-libc (`toolchain/wasi-libc.patch`), keeps the first
