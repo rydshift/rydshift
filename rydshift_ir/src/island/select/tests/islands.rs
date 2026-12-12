@@ -113,8 +113,10 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
         files,
         [
             "mod.rs",
+            "addresses.rs",
             "boxed.rs",
             "composed.rs",
+            "duration.rs",
             "elements.rs",
             "error.rs",
             "exit_code.rs",

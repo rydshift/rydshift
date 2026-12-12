@@ -243,6 +243,18 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     try crosses("greater", "ordering", IslandCodecs.ordering, .Greater) { (read: Ordering) in read == .Greater }
     try crosses("status", "exit_code", IslandCodecs.exitCode, ExitCode.from(42)) { (read: ExitCode) in read == ExitCode.from(42) }
     try crosses("failure", "exit_code", IslandCodecs.exitCode, .FAILURE) { (read: ExitCode) in read == .FAILURE }
+    let short = Ipv4Addr.new(10, 0, 0, 1)
+    let long = Ipv6Addr.new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 1)
+    let pause = RustDuration(secs: 3, nanos: 250_000_000)
+    try crosses("pause", "duration", IslandCodecs.duration, pause) { (read: RustDuration) in read == pause }
+    try crosses("address", "ip_addr", IslandCodecs.ipAddr, .v4(short)) { (read: IpAddr) in read == .v4(short) }
+    try crosses("long_address", "ip_addr", IslandCodecs.ipAddr, .v6(long)) { (read: IpAddr) in read == .v6(long) }
+    let socket = SocketAddr.v4(.new(short, 8080))
+    try crosses("socket", "socket_addr", IslandCodecs.socketAddr, socket) { (read: SocketAddr) in read == socket }
+    let longSocket = SocketAddr.v6(.new(long, 443, 7, 2))
+    try crosses("long_socket", "socket_addr", IslandCodecs.socketAddr, longSocket) { (read: SocketAddr) in
+        read == longSocket
+    }
     #expect(checked == corpus.map { (line: IslandCorpusLine) in line.name }, "a line of the corpus is checked by no half")
 }
 

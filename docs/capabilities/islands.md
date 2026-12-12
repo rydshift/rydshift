@@ -7,6 +7,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::bin::island_binary` | held | held | not held | not held |
 | `fixtures_islands::bin::island_binary_exit` | held | held | not held | not held |
 | `fixtures_islands::bin::island_binary_panic` | held | held | not held | not held |
+| `fixtures_islands::island_addresses` | held | held | not held | not held |
 | `fixtures_islands::island_borrowing_records` | held | held | not held | not held |
 | `fixtures_islands::island_built` | held | held | not held | not held |
 | `fixtures_islands::island_bytes` | held | held | not held | not held |
@@ -71,6 +72,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::bin::island_exit` | held | held | not held | not held |
 | `testground_islands::bin::island_panic` | held | held | not held | not held |
 | `testground_islands::bin::tickets` | held | held | not held | not held |
+| `testground_islands::crossed_addresses` | held | held | not held | not held |
 | `testground_islands::crossed_borrowing_records` | held | held | not held | not held |
 | `testground_islands::crossed_built` | held | held | not held | not held |
 | `testground_islands::crossed_closures` | held | held | not held | not held |

@@ -234,6 +234,13 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::RandomState, _) => Some(codecs(Codec::RandomState)),
             Type::Std(StdType::Ordering, _) => Some(codecs(Codec::Ordering)),
             Type::Std(StdType::ExitCode, _) => Some(codecs(Codec::ExitCode)),
+            Type::Std(StdType::Duration, _) => Some(codecs(Codec::Duration)),
+            Type::Std(StdType::IpAddr, _) => Some(codecs(Codec::IpAddr)),
+            Type::Std(StdType::Ipv4Addr, _) => Some(codecs(Codec::Ipv4Addr)),
+            Type::Std(StdType::Ipv6Addr, _) => Some(codecs(Codec::Ipv6Addr)),
+            Type::Std(StdType::SocketAddr, _) => Some(codecs(Codec::SocketAddr)),
+            Type::Std(StdType::SocketAddrV4, _) => Some(codecs(Codec::SocketAddrV4)),
+            Type::Std(StdType::SocketAddrV6, _) => Some(codecs(Codec::SocketAddrV6)),
             // A range is its ends, as the runtime holds it: stepped or as a value.
             Type::Std(StdType::Range, arguments) => match arguments.as_slice() {
                 [bound] if stepped(bound) => applied(Codec::Range, arguments),

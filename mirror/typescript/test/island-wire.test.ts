@@ -9,12 +9,14 @@ import { RustString } from "../src/string/rust-string.ts";
 import { bufferOf, capacity, made } from "../src/vec/capacity.ts";
 import { built } from "../src/collections/btree-map/building.ts";
 import { BTreeSet } from "../src/collections/btree-set/btree-set.ts";
-import { btreeMap, btreeSet, cow, range } from "../src/island/messages.ts";
+import { btreeMap, btreeSet, cow, duration, range } from "../src/island/messages.ts";
 import { numericRange } from "../src/ops/range.ts";
 import { lazy } from "../src/island/makers.ts";
+import { ipAddr, socketAddr } from "../src/island/net-messages.ts";
 import { osBuffer } from "../src/island/paths.ts";
 import type { Ord } from "../src/lang/traits.ts";
 import type { Ordering } from "../src/cmp/cmp.ts";
+import { Duration } from "../src/time/duration.ts";
 
 /** How integers compare, which an ordered collection of them is built with. */
 const NumberOrd: Ord<number> = {
@@ -132,6 +134,13 @@ describe("the program's half of the byte codec", () => {
 		crosses("greater", "ordering", names<Ordering>(["Less", "Equal", "Greater"]), "Greater");
 		crosses("status", "exit_code", i32, 42);
 		crosses("failure", "exit_code", i32, 1);
+		const short = 0x0a000001;
+		const long = 0x20010db8_00000000_00000000_00000001n;
+		crosses("pause", "duration", duration, new Duration(3n, 250_000_000));
+		crosses("address", "ip_addr", ipAddr, { tag: "V4", 0: short });
+		crosses("long_address", "ip_addr", ipAddr, { tag: "V6", 0: long });
+		crosses("socket", "socket_addr", socketAddr, { tag: "V4", 0: { ip: short, port: 8080 } });
+		crosses("long_socket", "socket_addr", socketAddr, { tag: "V6", 0: { ip: long, port: 443, flowinfo: 7, scopeId: 2 } });
 		expect(checked).toStrictEqual(CORPUS.map((line) => line.name));
 	});
 

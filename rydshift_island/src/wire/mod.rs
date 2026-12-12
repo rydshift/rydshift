@@ -21,8 +21,10 @@
 //! The directory is injected as the module tree it is, so each child names its parent as
 //! `super` and nothing else.
 
+pub mod addresses;
 pub mod boxed;
 pub mod composed;
+pub mod duration;
 pub mod elements;
 pub mod error;
 pub mod exit_code;
@@ -103,6 +105,8 @@ pub enum Malformed {
     Status(i32),
     /// A hash map's key or a set's element is there more than once.
     Repeated,
+    /// A duration's nanoseconds beyond its seconds are a second or more.
+    Nanoseconds(u32),
 }
 
 impl Malformed {
@@ -131,6 +135,7 @@ impl Malformed {
             Malformed::Shared => (17, 0),
             Malformed::Status(status) => (18, u64::from(status.cast_unsigned())),
             Malformed::Repeated => (19, 0),
+            Malformed::Nanoseconds(count) => (20, u64::from(*count)),
         }
     }
 
@@ -160,6 +165,7 @@ impl Malformed {
                 .map(u32::cast_signed)
                 .map_or(unknown, Malformed::Status),
             19 => Malformed::Repeated,
+            20 => u32::try_from(detail).map_or(unknown, Malformed::Nanoseconds),
             _ => unknown,
         }
     }
@@ -209,6 +215,10 @@ impl fmt::Display for Malformed {
             Malformed::Repeated => {
                 formatter.write_str("a hash map's key or a set's element is there more than once")
             }
+            Malformed::Nanoseconds(count) => write!(
+                formatter,
+                "{count} nanoseconds are a second or more, beyond a duration's seconds"
+            ),
         }
     }
 }

@@ -50,7 +50,14 @@ given_as_encoded!(
     std::io::ErrorKind,
     std::fmt::Error,
     std::cmp::Ordering,
-    std::process::ExitCode
+    std::process::ExitCode,
+    std::time::Duration,
+    std::net::IpAddr,
+    std::net::Ipv4Addr,
+    std::net::Ipv6Addr,
+    std::net::SocketAddr,
+    std::net::SocketAddrV4,
+    std::net::SocketAddrV6
 );
 
 #[cfg(any(unix, target_os = "wasi"))]

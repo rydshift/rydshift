@@ -25,12 +25,23 @@ pub(super) fn owned_in<'tcx>(
         TyKind::Adt(_, arguments) if std_type_of(tcx, ty) == Some(StdType::Option) => arguments
             .types()
             .find_map(|argument| owned_in(tcx, argument, seen)),
-        // An ordering or an exit code is lent as itself, as a number is, and a marker holds
+        // What owns nothing beyond itself is lent as itself, as a number is, and a marker holds
         // nothing.
         TyKind::Adt(..)
             if matches!(
                 std_type_of(tcx, ty),
-                Some(StdType::Ordering | StdType::ExitCode | StdType::PhantomData)
+                Some(
+                    StdType::Ordering
+                        | StdType::ExitCode
+                        | StdType::PhantomData
+                        | StdType::Duration
+                        | StdType::IpAddr
+                        | StdType::Ipv4Addr
+                        | StdType::Ipv6Addr
+                        | StdType::SocketAddr
+                        | StdType::SocketAddrV4
+                        | StdType::SocketAddrV6
+                )
             ) =>
         {
             None

@@ -294,6 +294,7 @@ fn a_fault_crosses_from_another_crates_codec_as_its_parts() {
         Malformed::Shared,
         Malformed::Status(-1),
         Malformed::Status(256),
+        Malformed::Nanoseconds(1_000_000_000),
         Malformed::Repeated,
     ];
     for fault in faults {
@@ -301,7 +302,7 @@ fn a_fault_crosses_from_another_crates_codec_as_its_parts() {
         assert_eq!(Malformed::from_parts(kind, detail), fault);
     }
     // A kind this codec has no case for, or a number its case cannot hold, is kept as unknown.
-    assert_eq!(Malformed::from_parts(20, 0), Malformed::Unknown(20));
+    assert_eq!(Malformed::from_parts(21, 0), Malformed::Unknown(21));
     assert_eq!(Malformed::from_parts(2, 256), Malformed::Unknown(2));
     assert_eq!(Malformed::from_parts(6, u64::MAX), Malformed::Unknown(6));
 }
@@ -375,6 +376,20 @@ fn a_number_that_is_never_zero_is_its_integer_and_reads_no_zero() {
     assert_eq!(
         decoded::<std::num::NonZero<u64>>(&0_u64.to_le_bytes()),
         Err(Malformed::Zero)
+    );
+}
+
+#[test]
+fn a_duration_reads_only_nanoseconds_of_less_than_a_second() {
+    let read = |seconds: u64, beyond: u32| {
+        let mut bytes = seconds.to_le_bytes().to_vec();
+        bytes.extend(beyond.to_le_bytes());
+        decoded::<std::time::Duration>(&bytes)
+    };
+    assert_eq!(read(u64::MAX, 999_999_999), Ok(std::time::Duration::MAX));
+    assert_eq!(
+        read(u64::MAX, 1_000_000_000),
+        Err(Malformed::Nanoseconds(1_000_000_000))
     );
 }
 

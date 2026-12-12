@@ -49,6 +49,16 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::String, _) => {
                 runtime_type(Runtime::RustString, Vec::new()).member(name, Vec::new())
             }
+            Type::Std(
+                StdType::Duration
+                | StdType::IpAddr
+                | StdType::Ipv4Addr
+                | StdType::Ipv6Addr
+                | StdType::SocketAddr
+                | StdType::SocketAddrV4
+                | StdType::SocketAddrV6,
+                _,
+            ) => self.swift_type(key, Some(span))?.member(name, Vec::new()),
             Type::Std(StdType::Vec | StdType::Box, arguments) => {
                 let Some(held) = arguments.first() else {
                     return self.uncompared(span);

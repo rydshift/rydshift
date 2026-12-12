@@ -141,6 +141,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 vec![part(0), self.key_order(arguments, crossing, span)],
             ),
             Shared::RandomState => self.island_member(IslandMember::RandomState),
+            Shared::Duration => self.island_member(IslandMember::Duration),
+            Shared::IpAddr => self.island_member(IslandMember::IpAddr),
+            Shared::Ipv4Addr => self.island_member(IslandMember::Ipv4Addr),
+            Shared::Ipv6Addr => self.island_member(IslandMember::Ipv6Addr),
+            Shared::SocketAddr => self.island_member(IslandMember::SocketAddr),
+            Shared::SocketAddrV4 => self.island_member(IslandMember::SocketAddrV4),
+            Shared::SocketAddrV6 => self.island_member(IslandMember::SocketAddrV6),
             Shared::HashSet => match crossing {
                 Crossing::Island => self.island_hashed(IslandMember::HashSet, arguments, 1, span),
                 Crossing::Message(proofs) => {
@@ -442,7 +449,6 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             Message::Reverse => member(IslandMember::Reverse, vec![part(0)]),
             Message::Bound => member(IslandMember::Bound, vec![part(0)]),
-            Message::Duration => self.island_member(IslandMember::Duration),
             Message::BuildHasherDefault => self.island_member(IslandMember::BuildHasherDefault),
             Message::RangeFull => self.island_member(IslandMember::RangeFull),
             Message::RangeTo => member(IslandMember::RangeTo, vec![part(0)]),

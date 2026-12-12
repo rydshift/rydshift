@@ -180,8 +180,6 @@ fn halves(value: usize) -> Vec<usize> {
     vec![value / 2, value - value / 2]
 }
 
-/// A number that is never zero, halved in the island and given back where the half is not
-/// zero: it crosses as its integer both ways, and as one in an option.
 /// An exit code the island makes of a status, crossed back as the status it holds.
 fn exit_of(status: u8) -> std::process::ExitCode {
     std::process::ExitCode::from(through_memory!(status))
@@ -191,6 +189,8 @@ fn same_exit(code: std::process::ExitCode) -> std::process::ExitCode {
     through_memory!(code)
 }
 
+/// A number that is never zero, halved in the island and given back where the half is not
+/// zero: it crosses as its integer both ways, and as one in an option.
 fn halved(value: std::num::NonZero<i32>) -> Option<std::num::NonZero<i32>> {
     std::num::NonZero::new(through_memory!(value).get() / 2)
 }

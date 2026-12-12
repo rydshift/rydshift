@@ -11,6 +11,7 @@ extern crate self as testground_islands;
 
 mod aside;
 
+pub mod crossed_addresses;
 pub mod crossed_borrowing_records;
 pub mod crossed_built;
 pub mod crossed_closures;

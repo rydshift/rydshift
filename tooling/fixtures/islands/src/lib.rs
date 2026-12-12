@@ -7,6 +7,7 @@
 // what is written into the island.
 extern crate self as fixtures_islands;
 
+pub mod island_addresses;
 pub mod island_borrowing_records;
 pub mod island_built;
 pub mod island_bytes;

@@ -42,6 +42,14 @@ pub(super) enum Shared {
     Range,
     /// An `Ordering`: the number of its variant.
     Ordering,
+    /// A `Duration`: its seconds and its nanoseconds.
+    Duration,
+    IpAddr,
+    Ipv4Addr,
+    Ipv6Addr,
+    SocketAddr,
+    SocketAddrV4,
+    SocketAddrV6,
 }
 
 /// A standard type only a worker's message carries.
@@ -64,7 +72,6 @@ pub(super) enum Message {
     IoChain,
     Reverse,
     Bound,
-    Duration,
     BuildHasherDefault,
     RangeFull,
     RangeInclusive,
@@ -173,12 +180,6 @@ pub(super) enum Value {
     NormalizeError,
     Utf8Error,
     FromUtf8Error,
-    IpAddr,
-    Ipv4Addr,
-    Ipv6Addr,
-    SocketAddr,
-    SocketAddrV4,
-    SocketAddrV6,
     AddrParseError,
     TryReserveError,
     Poll,

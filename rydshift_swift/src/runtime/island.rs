@@ -201,6 +201,15 @@ pub(crate) enum Codec {
     Ordering,
     /// `process::ExitCode`, as its status.
     ExitCode,
+    /// `time::Duration`, as its seconds and its nanoseconds.
+    Duration,
+    /// `net`'s addresses, each as the integers it is made of.
+    IpAddr,
+    Ipv4Addr,
+    Ipv6Addr,
+    SocketAddr,
+    SocketAddrV4,
+    SocketAddrV6,
 }
 
 impl Codec {
@@ -240,6 +249,13 @@ impl Codec {
             Codec::ValueRange => "valueRange",
             Codec::Ordering => "ordering",
             Codec::ExitCode => "exitCode",
+            Codec::Duration => "duration",
+            Codec::IpAddr => "ipAddr",
+            Codec::Ipv4Addr => "ipv4Addr",
+            Codec::Ipv6Addr => "ipv6Addr",
+            Codec::SocketAddr => "socketAddr",
+            Codec::SocketAddrV4 => "socketAddrV4",
+            Codec::SocketAddrV6 => "socketAddrV6",
         }
     }
 }

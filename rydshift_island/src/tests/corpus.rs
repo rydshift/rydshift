@@ -3,9 +3,11 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::OsString;
 use std::fmt::Debug;
+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, SocketAddrV4, SocketAddrV6};
 use std::os::unix::ffi::OsStringExt;
 use std::path::PathBuf;
 use std::process::ExitCode;
+use std::time::Duration;
 use std::{borrow::Cow, borrow::ToOwned};
 use std::{boxed::Box, string::String, vec, vec::Vec};
 
@@ -179,6 +181,23 @@ fn every_line_of_the_corpus_is_the_value_it_is_here() {
     crosses(seen, "greater", "ordering", std::cmp::Ordering::Greater);
     crosses(seen, "status", "exit_code", ExitCode::from(42));
     crosses(seen, "failure", "exit_code", ExitCode::FAILURE);
+    crosses(seen, "pause", "duration", Duration::from_millis(3250));
+    let short = Ipv4Addr::new(10, 0, 0, 1);
+    let long = Ipv6Addr::new(0x2001, 0xdb8, 0, 0, 0, 0, 0, 1);
+    crosses(seen, "address", "ip_addr", IpAddr::V4(short));
+    crosses(seen, "long_address", "ip_addr", IpAddr::V6(long));
+    crosses(
+        seen,
+        "socket",
+        "socket_addr",
+        SocketAddr::V4(SocketAddrV4::new(short, 8080)),
+    );
+    crosses(
+        seen,
+        "long_socket",
+        "socket_addr",
+        SocketAddr::V6(SocketAddrV6::new(long, 443, 7, 2)),
+    );
     let named: Vec<&str> = lines().map(|(name, _, _, _)| name).collect();
     assert_eq!(checked, named, "a line of the corpus is checked by no half");
 }

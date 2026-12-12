@@ -145,7 +145,16 @@ fn compared_plainly<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
         TyKind::Array(element, _) => compared_plainly(tcx, *element),
         TyKind::Adt(adt, arguments) if !adt.did().is_local() => {
             match StdType::parse(&std_path(tcx, adt.did())) {
-                Some(StdType::String) => true,
+                Some(
+                    StdType::String
+                    | StdType::Duration
+                    | StdType::IpAddr
+                    | StdType::Ipv4Addr
+                    | StdType::Ipv6Addr
+                    | StdType::SocketAddr
+                    | StdType::SocketAddrV4
+                    | StdType::SocketAddrV6,
+                ) => true,
                 Some(StdType::Option | StdType::Box | StdType::Vec) => {
                     arguments.types().all(|argument| {
                         is_global_allocator(tcx, argument) || compared_plainly(tcx, argument)
@@ -377,9 +386,18 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                         self.payloads_crossing(walked);
                         (0, false)
                     }
-                    Some(StdType::FromUtf8Error | StdType::Ordering | StdType::ExitCode) => {
-                        (0, false)
-                    }
+                    Some(
+                        StdType::FromUtf8Error
+                        | StdType::Ordering
+                        | StdType::ExitCode
+                        | StdType::Duration
+                        | StdType::IpAddr
+                        | StdType::Ipv4Addr
+                        | StdType::Ipv6Addr
+                        | StdType::SocketAddr
+                        | StdType::SocketAddrV4
+                        | StdType::SocketAddrV6,
+                    ) => (0, false),
                     // A marker holds no value of the type it names, so it crosses as nothing.
                     Some(StdType::PhantomData) => return Ok(()),
                     // A number that is never zero crosses as its integer, read back as one.
