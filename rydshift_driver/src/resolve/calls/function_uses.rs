@@ -10,13 +10,16 @@ use rustc_middle::ty::{AdtDef, GenericArgs, TraitRef as RustTraitRef, Ty, TyKind
 use rustc_span::Span;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::host::web::workers::WorkerEntry;
+use rydshift_ir::symbol::CallerLocation;
+use rydshift_ir::types::{CallerTracking, Type};
 
+use super::super::Resolver;
 use super::super::body::{BodyResolver, FnTrait};
 
-impl<'tcx> BodyResolver<'_, 'tcx> {
-    /// The trait of the `Fn` family `trait_id` is, where it is one.
+impl Resolver<'_> {
+    /// Which of the three function traits `trait_id` is, where it is one.
     pub(in crate::resolve) fn fn_trait(&self, trait_id: DefId) -> Option<FnTrait> {
-        let lang = self.resolver.tcx.lang_items();
+        let lang = self.tcx.lang_items();
         if lang.fn_trait() == Some(trait_id) {
             Some(FnTrait::Fn)
         } else if lang.fn_mut_trait() == Some(trait_id) {
@@ -26,6 +29,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         } else {
             None
         }
+    }
+}
+
+impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// The trait of the `Fn` family `trait_id` is, where it is one.
+    pub(in crate::resolve) fn fn_trait(&self, trait_id: DefId) -> Option<FnTrait> {
+        self.resolver.fn_trait(trait_id)
     }
 
     /// Whether `ty` is a function that takes its caller's location, as a value of which a use
@@ -110,11 +120,25 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         id: ExprId,
         ty: Ty<'tcx>,
         span: Span,
-    ) -> ExpressionKind {
+    ) -> Expression {
         if let TyKind::FnDef(..) = ty.kind() {
             self.resolver.record_function_value(self.owner, ty, span);
         }
-        self.function_named(id, ty, span)
+        let kind = self.function_named(id, ty, span);
+        let mut written = self.ty(ty, span);
+        // One made where its context fixes what it reports is handed no location.
+        if let TyKind::FnDef(def_id, arguments) = ty.kind()
+            && let Type::Function { caller, .. } = &mut written
+            && self.value_caller(id, *def_id, arguments.skip_binder())
+                != Some(CallerLocation::Handed)
+        {
+            *caller = CallerTracking::Own;
+        }
+        Expression {
+            kind,
+            ty: written,
+            span: self.resolver.span(span),
+        }
     }
 
     /// The function `ty` names, as `function_item` makes it a value.

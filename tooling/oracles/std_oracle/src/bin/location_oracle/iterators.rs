@@ -38,7 +38,8 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "exactSizeIteratorLen", "exactSizeAdvanceBackBy", "zipNextBackMismatch", "durationSum",
         "stepForward", "stepByZero", "rangeCountOverflow", "zipClone",
         "takeClone", "skipClone", "enumerateClone", "revClone", "stepByClone", "peekableClone",
-        "mapClone", "mapClosureCall", "filterClone", "filterMapClone", "mapWhileClone", "inspectClone",
+        "mapClone", "mapClosureCall", "mapFoldClosureCall", "mapTryFoldClosureCall",
+        "mapItemClosureCall", "filterClone", "filterMapClone", "mapWhileClone", "inspectClone",
         "takeWhileClone", "skipWhileClone", "repeatClone", "repeatNInnerCloneElement",
         "successorsClone", "fromFnClone", "repeatWithClone", "chunkByClone", "sliceSplitClone", "sliceSplitInclusiveClone", "scanClone", "cycleClone", "cycleNewClone",
         "cycleNextClone", "cycleTryFoldClone",
@@ -162,6 +163,23 @@ fn record_clone_sites() -> io::Result<()> {
         let mapped = #[track_caller]
         |()| assert!(black_box(false), "location oracle probe");
         let _item = std::iter::once(()).map(mapped).next();
+    })?;
+    record_caught("mapFoldClosureCall", || {
+        let mapped = #[track_caller]
+        |()| assert!(black_box(false), "location oracle probe");
+        std::iter::once(()).map(mapped).fold((), |(), ()| ());
+    })?;
+    record_caught("mapTryFoldClosureCall", || {
+        let mapped = #[track_caller]
+        |()| assert!(black_box(false), "location oracle probe");
+        let _result: Option<()> = std::iter::once(())
+            .map(mapped)
+            .try_fold((), |(), ()| Some(()));
+    })?;
+    record_caught("mapItemClosureCall", || {
+        let mapped = #[track_caller]
+        |_: &()| assert!(black_box(false), "location oracle probe");
+        let _item = [()].iter().map(mapped).zip([()].iter()).next();
     })?;
     record_clone("zipClone", |cell| {
         tracked_iterator(cell).zip(std::iter::empty::<()>())

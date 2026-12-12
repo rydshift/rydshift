@@ -64,6 +64,8 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::swiftui_requirements` | n/a | held | n/a | n/a |
 | `fail::threads` | held | n/a | n/a | n/a |
 | `fail::track_caller_closure_function_pointer` | held | held | not held | not held |
+| `fail::tracked_library_calls` | held | held | not held | not held |
+| `fail::relayed_elsewhere` | held | held | not held | not held |
 | `fail::trait_object_limits` | held | held | not held | not held |
 | `fail::translate_attributes` | held | n/a | n/a | n/a |
 | `fail::translation_config_crate` | held | held | not held | not held |

@@ -136,6 +136,18 @@ extension MapIter {
                 { (value: OtherSource) throws(Panic) -> Other in toward(try owning.call(sourceReturning(value))) }
             }
         }
+        if let tracked = trackedMapper {
+            made.trackedMapper = { (value: OtherSource, location: Location) throws(Panic) -> Other in
+                toward(try tracked(sourceReturning(value), location))
+            }
+        }
+        made.located = located.map { (held: Owning<Source, Location, Location, Item>) in
+            held.adapted { (owning: Owning<Source, Location, Location, Item>) in
+                { (value: OtherSource, caller: Location, traitCaller: Location) throws(Panic) -> Other in
+                    toward(try owning.call(sourceReturning(value), caller, traitCaller))
+                }
+            }
+        }
         crossedDrops(made, returning)
         return made
     }

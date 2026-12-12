@@ -9,6 +9,8 @@ public final class MapIter<Source, Item>: Iter<Item> {
     var mapper: (Source) throws(Panic) -> Item
     var trackedMapper: ((Source, Location) throws(Panic) -> Item)?
     var remaking: Owning<Source, Item>?
+    /// A function it calls that takes where it is called and the line of the `Fn` trait's method.
+    var located: Owning<Source, Location, Location, Item>?
     /// Whether it is the map a `Cloned` steps by, which calls the source at `Cloned`'s sites.
     let cloning: Swift.Bool
 
@@ -17,6 +19,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
         self.mapper = mapper
         trackedMapper = nil
         remaking = nil
+        located = nil
         cloning = false
     }
 
@@ -31,7 +34,23 @@ public final class MapIter<Source, Item>: Iter<Item> {
         }
         trackedMapper = mapper
         remaking = nil
+        located = nil
         cloning = true
+    }
+
+    /// The map by a function that takes where it is called.
+    init(_ source: Iter<Source>, located: Owning<Source, Location, Location, Item>) {
+        self.source = source
+        mapper = { (value: Source) throws(Panic) in
+            try located.call(
+                value, StdLocations.current.iterators.mapClosureCall, StdLocations.current.library.fnMutCallMut)
+        }
+        trackedMapper = { (value: Source, location: Location) throws(Panic) in
+            try located.call(value, location, StdLocations.current.library.fnMutCallMut)
+        }
+        remaking = nil
+        self.located = located
+        cloning = false
     }
 
     init(_ source: Iter<Source>, _ remaking: Owning<Source, Item>) {
@@ -39,6 +58,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
         mapper = { (value: Source) throws(Panic) in try remaking.call(value) }
         trackedMapper = nil
         self.remaking = remaking
+        located = nil
         cloning = false
     }
 
@@ -52,6 +72,13 @@ public final class MapIter<Source, Item>: Iter<Item> {
     var tryFoldSite: Location { cloning ? StdLocations.current.iterators.clonedTryFoldTryFold : StdLocations.current.iterators.mapTryFoldTryFold }
     var tryRfoldSite: Location { cloning ? StdLocations.current.iterators.clonedTryRfoldTryRfold : StdLocations.current.iterators.mapTryRfoldTryRfold }
 
+    /// Where it calls its function on an item: as `Map` calls it, or as `Cloned` calls `clone`.
+    var optionSite: Location { cloning ? StdLocations.current.iterators.clonedOptionClone : StdLocations.current.iterators.mapClosureCall }
+    var itemSite: Location { cloning ? StdLocations.current.iterators.clonedItemClone : StdLocations.current.iterators.mapItemClosureCall }
+    var foldCallSite: Location { cloning ? StdLocations.current.iterators.clonedFoldClone : StdLocations.current.iterators.mapFoldClosureCall }
+    var rfoldCallSite: Location { cloning ? StdLocations.current.iterators.clonedRfoldClone : StdLocations.current.iterators.mapFoldClosureCall }
+    var tryFoldCallSite: Location { cloning ? StdLocations.current.iterators.clonedTryFoldClone : StdLocations.current.iterators.mapTryFoldClosureCall }
+
     func mapped(_ value: Source, at location: Location) throws(Panic) -> Item {
         if let trackedMapper { return try trackedMapper(value, location) }
         return try mapper(value)
@@ -60,18 +87,19 @@ public final class MapIter<Source, Item>: Iter<Item> {
     /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
     override func dropImpl() throws(Panic) {
         try Panics.withCleanup({ () throws(Panic) in try source.drop() }) { () throws(Panic) in
-            if let remaking { try remaking.drop() } else { try dropClosure() }
+            if let remaking { try remaking.drop() } else if let located { try located.drop() }
+            try dropClosure()
         }
     }
 
     override func nextImpl() throws(Panic) -> Item? {
         guard let value = try source.next(at: nextSite) else { return nil }
-        return try mapped(value, at: StdLocations.current.iterators.clonedOptionClone)
+        return try mapped(value, at: optionSite)
     }
 
     override func nextBackImpl() throws(Panic) -> Item? {
         guard let value = try source.nextBack(at: nextBackSite) else { return nil }
-        return try mapped(value, at: StdLocations.current.iterators.clonedOptionClone)
+        return try mapped(value, at: optionSite)
     }
 
     override func sizeHintImpl() throws(Panic) -> SizeHint { try source.sizeHint(at: sizeHintSite) }
@@ -81,7 +109,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
     override var accessImpl: Access { source.access }
     override func itemImpl(at index: Swift.UInt) throws(Panic) -> Item {
         try mapped(
-            try source.item(at: index), at: StdLocations.current.iterators.clonedItemClone)
+            try source.item(at: index), at: itemSite)
     }
 
     override func foldImpl<Accumulated>(
@@ -89,7 +117,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
     ) throws(Panic) -> Accumulated {
         try source.fold(initial, at: StdLocations.current.iterators.mapFoldFold) { (accumulated: Accumulated, value: Source) throws(Panic) in
             try folder(accumulated, try mapped(
-                value, at: StdLocations.current.iterators.clonedFoldClone))
+                value, at: foldCallSite))
         }
     }
 
@@ -98,7 +126,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
     ) throws(Panic) -> Accumulated {
         try source.rfold(initial, at: StdLocations.current.iterators.mapRfoldRfold) { (accumulated: Accumulated, value: Source) throws(Panic) in
             try folder(accumulated, try mapped(
-                value, at: StdLocations.current.iterators.clonedRfoldClone))
+                value, at: rfoldCallSite))
         }
     }
 
@@ -107,7 +135,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try source.tryFold(initial, at: tryFoldSite) { (accumulated: Accumulated, value: Source) throws(Panic) in
             try folder(accumulated, try mapped(
-                value, at: StdLocations.current.iterators.clonedTryFoldClone))
+                value, at: tryFoldCallSite))
         }
     }
 
@@ -116,7 +144,7 @@ public final class MapIter<Source, Item>: Iter<Item> {
     ) throws(Panic) -> Flow<Accumulated, Stop> {
         try source.tryRfold(initial, at: tryRfoldSite) { (accumulated: Accumulated, value: Source) throws(Panic) in
             try folder(accumulated, try mapped(
-                value, at: StdLocations.current.iterators.clonedTryFoldClone))
+                value, at: tryFoldCallSite))
         }
     }
 }

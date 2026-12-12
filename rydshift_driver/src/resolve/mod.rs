@@ -38,7 +38,7 @@ mod tracking;
 mod translation;
 mod types;
 
-use std::cell::{Cell, Ref, RefCell};
+use std::cell::{Cell, OnceCell, Ref, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 
@@ -113,6 +113,8 @@ pub struct Resolver<'tcx> {
     absent: BTreeSet<ItemPath>,
     /// What each site of the crate demands the layouts of (`layouts/`).
     layout_demands: RefCell<LayoutDemands<'tcx>>,
+    /// Where the standard library calls the tracked closures generic code hands it.
+    relayed: OnceCell<calls::relayed::Relayed>,
     /// The proofs made so far in the crate, each by what it is made of: a bound proved at many
     /// places is one proof, which the IR holds and writes once (`body/proofs/store.rs`).
     proved: RefCell<body::proofs::store::Proved<'tcx>>,

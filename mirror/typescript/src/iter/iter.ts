@@ -105,6 +105,7 @@ import {
 	FILTER_COUNT_SIZE_HINT,
 	FILTER_FOLD_FOLD,
 	FILTER_MAP_FOLD_FOLD,
+	FN_MUT_CALL_MUT,
 	FILTER_MAP_NEXT_BACK_TRY_RFOLD,
 	FILTER_MAP_NEXT_FIND_MAP,
 	FILTER_MAP_RFOLD_RFOLD,
@@ -184,7 +185,10 @@ import {
 	ITERATOR_TRY_REDUCE_TRY_FOLD,
 	ITERATOR_TRY_RFOLD_NEXT_BACK,
 	MAP_CLOSURE_CALL,
+	MAP_FOLD_CLOSURE_CALL,
 	MAP_FOLD_FOLD,
+	MAP_ITEM_CLOSURE_CALL,
+	MAP_TRY_FOLD_CLOSURE_CALL,
 	MAP_IS_EMPTY_IS_EMPTY,
 	MAP_LEN_LEN,
 	MAP_NEXT_BACK_NEXT_BACK,
@@ -431,7 +435,7 @@ export interface IteratorRecord<I, T, P extends number | bigint = number> {
 /** The codecs a call of `fold` or `try_fold` hands an impl's own, in the order it needs them. */
 export type FoldCodecs = readonly unknown[];
 
-/** An iterator record called across an erased trait-object boundary. */
+/** A function whose parameters are checked both ways, as one called across a trait object's erased boundary is. */
 type ErasedCall<Args extends unknown[], Output> = {
   call(...args: Args): Output;
 }["call"];
@@ -954,7 +958,8 @@ export class ArrayIter<T> extends Iter<T> implements DoubleEndedIter<T> {
   readonly values: readonly { readonly value: T }[];
   constructor(
     values: readonly T[],
-    readonly dropValue?: (value: T) => void,
+    /** Checked both ways, so an iterator is one of any type its items are of too. */
+    readonly dropValue?: ErasedCall<[T], void>,
     readonly reading: Access = "sequential",
   ) {
     super();
@@ -1641,7 +1646,36 @@ const MAP_CALLS: Readonly<Record<MapCall, StdSite>> = {
  */
 type Mapping<Args extends unknown[], U> = { call(...args: Args): U }["call"];
 
+/** The methods of a map that call its function, each of which Rust's calls at a site of its own. */
+type ItemCall = "next" | "itemAt" | "fold" | "rfold" | "tryFold";
+
+const MAP_ITEM_CALLS: Readonly<Record<ItemCall, StdSite>> = {
+  next: MAP_CLOSURE_CALL,
+  itemAt: MAP_ITEM_CLOSURE_CALL,
+  fold: MAP_FOLD_CLOSURE_CALL,
+  rfold: MAP_FOLD_CLOSURE_CALL,
+  tryFold: MAP_TRY_FOLD_CLOSURE_CALL,
+};
+
+/** A function a map calls that takes where it is called, and the line of the `Fn` trait's method. */
+type Tracked<T, U> = Mapping<[value: T, caller: Location, traitCaller: Location], U>;
+
+/** Where a map's function made of one that tracks its caller keeps that one. */
+const TRACKED: unique symbol = Symbol("rydshift.map.tracked");
+
+/** A map's function made of `called`, which tracks its caller. */
+export function tracking<T, U>(called: Tracked<T, U>): Mapping<[value: T], U> {
+  return Object.assign((value: T): U => called(value, stdAt(MAP_CLOSURE_CALL), stdAt(FN_MUT_CALL_MUT)), { [TRACKED]: called });
+}
+
+/** Whether `mapper` was made of a function that tracks its caller. */
+function tracks<T, U>(mapper: Mapping<[value: T], U>): mapper is Mapping<[value: T], U> & { readonly [TRACKED]: Tracked<T, U> } {
+  return TRACKED in mapper;
+}
+
 export class MapIter<T, U> extends Iter<U> {
+  /** The program's function a map calls that tracks its caller, which a worker's message crosses as itself. */
+  readonly called: Tracked<T, U> | undefined;
   /** `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts. */
   override get inPlace(): Buffer | undefined {
     return this.source.inPlace;
@@ -1649,18 +1683,17 @@ export class MapIter<T, U> extends Iter<U> {
   constructor(
     readonly source: Iter<T>,
     readonly mapper: Mapping<[value: T], U>,
-    readonly trackedMapper?: Mapping<[value: T, at: Location], U>,
-    /** The program's function a tracked map calls, which a worker's message crosses as itself. */
-    readonly called?: Mapping<[value: T, caller: Location, traitCaller: Location], U>,
   ) {
     super();
+    this.called = tracks<T, U>(mapper) ? mapper[TRACKED] : undefined;
   }
-  private mapped(value: T, at: () => Location): U {
-    return this.trackedMapper === undefined ? this.mapper(value) : this.trackedMapper(value, at());
+  /** What `map` makes of `value`, an item `call` reads. */
+  protected mapped(value: T, call: ItemCall): U {
+    return this.called === undefined ? this.mapper(value) : this.called(value, stdAt(MAP_ITEM_CALLS[call]), stdAt(FN_MUT_CALL_MUT));
   }
   /** A map of `source` by `mapper`, made as this one is: a clone keeps what its kind does. */
   remapped(source: Iter<T>, mapper: (value: T) => U): MapIter<T, U> {
-    return new MapIter(source, mapper, this.trackedMapper, this.called);
+    return new MapIter(source, mapper);
   }
   /** Where it calls the source's `call`, which it was called for at `_given`: Rust's `Map`'s site. */
   protected siteOf(call: MapCall, _given: StdSite | Location | undefined): StdSite | Location | undefined {
@@ -1668,11 +1701,11 @@ export class MapIter<T, U> extends Iter<U> {
   }
   next(site?: StdSite | Location): Option<U> {
     const value = this.source.next(this.siteOf("next", site));
-    return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdAt(MAP_CLOSURE_CALL))) : null;
+    return isPresent(value) ? some(this.mapped(unwrapSome(value), "next")) : null;
   }
   override nextBack(site?: StdSite | Location): Option<U> {
     const value = pullBack(this.source, this.siteOf("nextBack", site));
-    return isPresent(value) ? some(this.mapped(unwrapSome(value), () => stdAt(MAP_CLOSURE_CALL))) : null;
+    return isPresent(value) ? some(this.mapped(unwrapSome(value), "next")) : null;
   }
   override sizeHint(at?: Location): [number, Option<number>] {
     return this.source.sizeHint(placed(this.siteOf("sizeHint", at)));
@@ -1690,13 +1723,13 @@ export class MapIter<T, U> extends Iter<U> {
     return this.source.access;
   }
   override itemAt(index: number): U {
-    return this.mapped(this.source.itemAt(index), () => stdAt(CLONED_ITEM_CLONE));
+    return this.mapped(this.source.itemAt(index), "itemAt");
   }
   override fold<A>(initial: A, folder: (accumulated: A, value: U) => A, _codecs?: FoldCodecs, at?: Location): A {
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
-        this.source.fold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_FOLD_CLONE))), undefined, placed(this.siteOf("fold", at))),
+        this.source.fold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, "fold")), undefined, placed(this.siteOf("fold", at))),
       () => dropClosure(this.mapper),
     );
   }
@@ -1704,15 +1737,15 @@ export class MapIter<T, U> extends Iter<U> {
     // Rust moves the closure into the fold, which drops it once the fold returns.
     return withCleanup(
       () =>
-        this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_RFOLD_CLONE))), placed(this.siteOf("rfold", at))),
+        this.source.rfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, "rfold")), placed(this.siteOf("rfold", at))),
       () => dropClosure(this.mapper),
     );
   }
   override tryFold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>, _codecs?: FoldCodecs, at?: Location): ControlFlow<B, A> {
-    return this.source.tryFold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_TRY_FOLD_CLONE))), undefined, placed(this.siteOf("tryFold", at)));
+    return this.source.tryFold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, "tryFold")), undefined, placed(this.siteOf("tryFold", at)));
   }
   override tryRfold<A, B>(initial: A, folder: (accumulated: A, value: U) => ControlFlow<B, A>, at?: Location): ControlFlow<B, A> {
-    return this.source.tryRfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, () => stdAt(CLONED_TRY_FOLD_CLONE))), placed(this.siteOf("tryRfold", at)));
+    return this.source.tryRfold(initial, (accumulated, value) => folder(accumulated, this.mapped(value, "tryFold")), placed(this.siteOf("tryRfold", at)));
   }
   override drop(): undefined {
     return droppedWith(this.source, this.mapper);
@@ -1770,6 +1803,14 @@ const COPIED_CALLS: Readonly<Record<MapCall, StdSite>> = {
 };
 
 /** Rust's `Cloned` folds through a `map` of what it clones, whose sites its folds are. */
+const CLONED_ITEM_CALLS: Readonly<Record<ItemCall, StdSite>> = {
+  next: CLONED_OPTION_CLONE,
+  itemAt: CLONED_ITEM_CLONE,
+  fold: CLONED_FOLD_CLONE,
+  rfold: CLONED_RFOLD_CLONE,
+  tryFold: CLONED_TRY_FOLD_CLONE,
+};
+
 const CLONED_CALLS: Readonly<Record<MapCall, StdSite>> = {
   next: CLONED_NEXT_NEXT,
   nextBack: CLONED_NEXT_BACK_NEXT_BACK,
@@ -1819,11 +1860,10 @@ export class ClonedIter<T> extends MapIter<T, T> {
     source: Iter<T>,
     readonly cloneRecord: Clone<T>,
   ) {
-    super(
-      source,
-      (value) => cloneRecord.clone(value, stdAt(CLONED_OPTION_CLONE)),
-      (value, at) => cloneRecord.clone(value, at),
-    );
+    super(source, (value) => cloneRecord.clone(value, stdAt(CLONED_OPTION_CLONE)));
+  }
+  protected override mapped(value: T, call: ItemCall): T {
+    return this.cloneRecord.clone(value, stdAt(CLONED_ITEM_CALLS[call]));
   }
   override remapped(source: Iter<T>): MapIter<T, T> {
     return new ClonedIter(source, this.cloneRecord);

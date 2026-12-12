@@ -19,6 +19,7 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `fixtures_dependent::portable_layouts` | held | held | not held | not held |
 | `fixtures_dependent::private_glue` | held | held | not held | not held |
 | `fixtures_dependent::projected_across` | held | held | not held | not held |
+| `fixtures_dependent::relayed_across` | held | held | not held | not held |
 | `fixtures_dependent::published` | held | held | not held | not held |
 | `fixtures_dependent::published_forms` | held | held | not held | not held |
 | `fixtures_dependent::reexported_paths` | held | held | not held | not held |
@@ -33,3 +34,4 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `testground_dependent::published` | held | held | not held | not held |
 | `testground_dependent::reached` | held | held | not held | not held |
 | `testground_dependent::reexports_beside` | held | held | not held | not held |
+| `testground_dependent::relays_beside` | held | held | not held | not held |

@@ -9,6 +9,17 @@ extension Iter {
         MapIter(self, mapper)
     }
 
+    /// `map` by a function that takes where it is called, and the line of the `Fn` trait's method.
+    public func map<Mapped>(
+        located mapper: @escaping (Item, Location, Location) throws(Panic) -> Mapped
+    ) -> MapIter<Item, Mapped> {
+        MapIter(self, located: Owning(mapper, drop: nil))
+    }
+
+    public func map<Mapped>(located mapper: Owning<Item, Location, Location, Mapped>) -> MapIter<Item, Mapped> {
+        MapIter(self, located: mapper)
+    }
+
     public func filter(_ predicate: @escaping (Item) throws(Panic) -> Swift.Bool) -> FilterIter<Item> {
         FilterIter(self, predicate)
     }

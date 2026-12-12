@@ -6,6 +6,9 @@
 
 use fixtures_dependency_base::{Describe, GREETING, Loud};
 
+pub mod planned;
+pub mod relays;
+
 pub use fixtures_dependency_base::Counter as BaseCounter;
 pub use fixtures_dependency_base::shapes;
 

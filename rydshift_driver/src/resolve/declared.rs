@@ -1,7 +1,7 @@
 //! The crate rustc has analysed, declared: its modules in the order they are resolved in, and
 //! the items of the crates it links, named before anything is resolved.
 
-use std::cell::{Cell, RefCell};
+use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
 
 use rustc_data_structures::fx::FxHashMap;
@@ -143,6 +143,7 @@ pub fn declare_crate(
         linked_threads,
         absent,
         layout_demands: RefCell::default(),
+        relayed: OnceCell::new(),
         proved: RefCell::default(),
         settling: Cell::new(None),
         reported: Cell::new(0),

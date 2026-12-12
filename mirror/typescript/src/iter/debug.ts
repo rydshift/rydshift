@@ -91,8 +91,8 @@ function adapter<S, A extends { readonly source: S }>(name: string, field: strin
 export const sliceIter = <T>(item: Debug<T>): Debug<ArrayIter<T>> => tupleOfRemaining("Iter", item);
 
 /** A slice's `IterMut`, whose items are the elements it lends. */
-export function sliceIterMut<T>(item: Debug<T>): Debug<ArrayIter<Ref<T>>> {
-	const lent: Debug<Ref<T>> = { fmt: (value, formatter) => item.fmt(deref(value), formatter) };
+export function sliceIterMut<T>(item: Debug<T>): Debug<ArrayIter<T | Ref<T>>> {
+	const lent: Debug<T | Ref<T>> = { fmt: (value, formatter) => item.fmt(deref(value), formatter) };
 	return tupleOfRemaining("IterMut", lent);
 }
 

@@ -79,7 +79,21 @@ impl<'ir> Lowering<'ir, '_> {
             )
         };
         Some(match function {
-            IterFunction::Map => call_method("map", rest, Panics::Never),
+            IterFunction::Map => {
+                // One that takes where it is called is handed where each of the map's methods does.
+                let label = others
+                    .first()
+                    .is_some_and(|mapper| self.module.takes_locations(&mapper.ty))
+                    .then(|| "located".to_owned());
+                iterator.member("map").call_with(
+                    rest.into_iter()
+                        .map(|value| Argument {
+                            label: label.clone(),
+                            value,
+                        })
+                        .collect(),
+                )
+            }
             IterFunction::Filter => call_method("filter", rest, Panics::Never),
             IterFunction::FilterMap => call_method("filterMap", rest, Panics::Never),
             IterFunction::MapWhile => call_method("mapWhile", rest, Panics::Never),

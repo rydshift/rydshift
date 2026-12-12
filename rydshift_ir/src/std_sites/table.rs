@@ -2479,6 +2479,21 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             310,
             21,
         ),
+        StdPanicSite::Iterators(IteratorsSite::MapFoldClosureCall) => (
+            SiteFile::Library("library/core/src/iter/adapters/map.rs"),
+            88,
+            28,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::MapTryFoldClosureCall) => (
+            SiteFile::Library("library/core/src/iter/adapters/map.rs"),
+            95,
+            28,
+        ),
+        StdPanicSite::Iterators(IteratorsSite::MapItemClosureCall) => (
+            SiteFile::Library("library/core/src/iter/adapters/map.rs"),
+            138,
+            18,
+        ),
         StdPanicSite::Iterators(IteratorsSite::ZipClone) => (
             SiteFile::Library("library/core/src/iter/adapters/zip.rs"),
             10,

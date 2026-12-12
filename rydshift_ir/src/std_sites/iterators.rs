@@ -43,6 +43,12 @@ sites! {
         MapClone,
         /// `Map::next`'s call of its mapping closure.
         MapClosureCall,
+        /// The call of it by what `Map::fold` and `Map::rfold` fold with.
+        MapFoldClosureCall,
+        /// The call of it by what `Map::try_fold` and `Map::try_rfold` fold with.
+        MapTryFoldClosureCall,
+        /// `Map`'s call of it on an item read by its position, as a `zip` reads one.
+        MapItemClosureCall,
         /// `Iterator::collect`'s call of `FromIterator::from_iter`, which a `try_process` of an
         /// option or a result makes of the shunt it gathers too.
         CollectFromIter,

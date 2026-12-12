@@ -1,24 +1,29 @@
-//! A value of a struct of the program's that implements a function trait, an island value,
-//! handed to a function of the standard library that takes a closure: the closure that owns the
-//! value and calls the struct's impl, which the library calls and drops as it would the value.
+//! A callable the standard library's functions are not handed as it is: the closure that owns it
+//! and calls it, which the library calls and drops as it would the callable. One is a value of a
+//! struct of the program's that implements a function trait, whose impl the closure calls; the
+//! other a `#[track_caller]` closure, which is handed where the library calls it.
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{self, GenericArgsRef, Ty, TyKind, Unnormalized};
 use rustc_span::Span;
-use rydshift_ir::expression::{Capture, ClosureKind, Expression, ExpressionKind};
+use rydshift_ir::expression::{CallReceiver, Capture, ClosureKind, Expression, ExpressionKind};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Ty as IrTy;
 use rydshift_ir::types::{CallerTracking, Captures, Cloning, Type, Tys};
 
 use super::super::body::{BodyResolver, FnTrait};
 use super::super::selection::select_impl;
+use super::called::trait_site;
+use super::library_sites::{CalledAt, Handing};
 use super::site::{CallOperands, CallSite};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
     /// Each of `arguments`, the operands of `site`, a call of the standard item `def_id` at
     /// `generic_args`, that a function-trait bound of the item takes as a struct of the program's
-    /// that implements it, or a borrow of one, made the closure that owns it and calls its impl.
+    /// that implements it, as a `#[track_caller]` closure, or as a borrow of either, made the
+    /// closure that owns it and calls it.
     pub(super) fn struct_callables(
         &mut self,
         def_id: DefId,
@@ -44,7 +49,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 Some((through, bound.self_ty(), bound.args.type_at(1)))
             })
             .collect();
-        for (operand, argument) in site.operands.iter().zip(arguments.iter_mut()) {
+        let operands = site.operands.iter().zip(arguments.iter_mut());
+        for (position, (operand, argument)) in operands.enumerate() {
             let erased = tcx.erase_and_anonymize_regions(normalized(*operand));
             let Some((through, _, taken)) = bounds.iter().find(|(_, bounded, _)| {
                 tcx.erase_and_anonymize_regions(normalized(*bounded)) == erased
@@ -58,35 +64,120 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             let program = held
                 .ty_adt_def()
                 .is_some_and(|adt| !adt.is_box() && self.resolver.is_user(adt.did()));
-            if !program {
+            // An opaque type is the closure it hides.
+            let revealed = normalized(held);
+            let tracked = matches!(
+                revealed.kind(),
+                TyKind::Closure(definition, _) if self.resolver.tracks(*definition)
+            );
+            // A type parameter may stand for such a closure, by what the crate calls this with.
+            let relayed = match revealed.kind() {
+                TyKind::Param(_) => self.resolver.relayed_place(site.fn_span, position),
+                _ => None,
+            };
+            if !program && !tracked && relayed.is_none() {
                 continue;
             }
-            let placeholder = Expression {
-                kind: ExpressionKind::Tuple(Vec::new()),
-                ty: Type::Unit,
-                span: argument.span,
+            let called_at = if tracked {
+                let from = self.caller(site.fn_span);
+                let revealed_args = tcx
+                    .try_normalize_erasing_regions(typing_env, Unnormalized::new_wip(generic_args))
+                    .unwrap_or(generic_args);
+                let handing = Handing {
+                    function: (def_id, revealed_args),
+                    operand: normalized(*operand),
+                    bound: (*through, *taken),
+                    from,
+                };
+                let Some(called_at) = self.resolver.library_call_of(revealed, handing, typing_env)
+                else {
+                    self.resolver.error(
+                        site.span,
+                        "rydshift: the standard library calls this `#[track_caller]` closure from no one place",
+                    );
+                    continue;
+                };
+                // The closure takes where each call says itself.
+                if called_at == CalledAt::EachCall {
+                    continue;
+                }
+                Some(called_at)
+            } else {
+                relayed
             };
-            let value = std::mem::replace(argument, placeholder);
+            let value = std::mem::replace(argument, unit_at(argument.span));
             *argument = self.struct_closure(
                 value,
                 *operand,
                 held,
                 borrowed,
-                (*through, *taken),
+                (*through, *taken, called_at),
                 site.span,
             );
         }
     }
 
-    /// The closure that owns `value`, of `operand`, a struct `held` or a borrow of it, and calls
-    /// `held`'s impl of the function trait a call by `through` of what `taken` holds reaches.
+    /// Each of `arguments`, the operands of `site`, a call of the program's generic function
+    /// `def_id` at `generic_args`, that is a `#[track_caller]` closure, or a borrow of one, the
+    /// function cannot tell where it is called, made the closure that calls it there, which the
+    /// call is then generic at in `type_arguments`.
+    pub(super) fn lent_closures(
+        &mut self,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        site: &CallSite<'tcx>,
+        (type_arguments, arguments): (&mut [Type], &mut [Expression]),
+    ) {
+        self.resolver.refuse_relayed(site.fn_span, site.span);
+        for (position, argument) in arguments.iter_mut().enumerate() {
+            let Some(called_at) = self.resolver.relayed_place(site.fn_span, position) else {
+                continue;
+            };
+            let Some(operand) = site.operands.get(position).copied() else {
+                continue;
+            };
+            let (held, borrowed) = match operand.kind() {
+                TyKind::Ref(_, held, mutability) => (*held, Some(*mutability)),
+                _ => (operand, None),
+            };
+            let erased = self.resolver.tcx.erase_and_anonymize_regions(operand);
+            let Some((through, taken)) =
+                self.resolver
+                    .callable_bound(def_id, generic_args, erased, self.typing_env)
+            else {
+                continue;
+            };
+            let value = std::mem::replace(argument, unit_at(argument.span));
+            *argument = self.struct_closure(
+                value,
+                operand,
+                held,
+                borrowed,
+                (through, taken, Some(called_at)),
+                site.span,
+            );
+            // A method's own type arguments are the last, whichever of the trait's and the
+            // impl's are before them.
+            let tcx = self.resolver.tcx;
+            let given: Vec<Ty<'tcx>> = generic_args.types().collect();
+            for (given, named) in given.iter().rev().zip(type_arguments.iter_mut().rev()) {
+                if tcx.erase_and_anonymize_regions(*given) == erased {
+                    *named = argument.ty.clone();
+                }
+            }
+        }
+    }
+
+    /// The closure that owns `value`, of `operand`, a callable `held` or a borrow of it, and calls
+    /// it as a call by `through` of what `taken` holds does: a closure handed the location the
+    /// library calls it at, and a struct's impl of the function trait otherwise.
     fn struct_closure(
         &mut self,
         value: Expression,
         operand: Ty<'tcx>,
         held: Ty<'tcx>,
         borrowed: Option<ty::Mutability>,
-        (through, taken): (FnTrait, Ty<'tcx>),
+        (through, taken, called_at): (FnTrait, Ty<'tcx>, Option<CalledAt>),
         span: Span,
     ) -> Expression {
         let tcx = self.resolver.tcx;
@@ -187,25 +278,48 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ),
             (Some(ty::Mutability::Not), _) => local,
         };
-        let tuple = Expression {
-            kind: ExpressionKind::Tuple(handed),
-            ty: self.ty(taken, span),
-            span: at,
+        let place = called_at.map(|called_at| match called_at {
+            CalledAt::Place(place) => place,
+            CalledAt::EachCall => CallerLocation::Inherited,
+        });
+        let body = if let Some(place) = place {
+            Expression {
+                kind: ExpressionKind::CallValue {
+                    callee: Box::new(receiver),
+                    arguments: handed,
+                    receiver: match (borrowed, called) {
+                        (None, FnTrait::FnOnce) => CallReceiver::Consumed,
+                        (Some(_), _) | (None, FnTrait::Fn | FnTrait::FnMut) => {
+                            CallReceiver::Borrowed
+                        }
+                    },
+                    caller: Some(place),
+                    trait_caller: Some(trait_site(called)),
+                },
+                ty: self.ty(output, span),
+                span: at,
+            }
+        } else {
+            let tuple = Expression {
+                kind: ExpressionKind::Tuple(handed),
+                ty: self.ty(taken, span),
+                span: at,
+            };
+            let call_site = CallSite {
+                span,
+                fn_span: tcx.def_span(method),
+                output,
+                operands: inputs.clone(),
+                underlying: inputs,
+                thir: None,
+            };
+            self.call_item(
+                &call_site,
+                method,
+                method_args,
+                CallOperands::Resolved(vec![receiver, tuple]),
+            )
         };
-        let call_site = CallSite {
-            span,
-            fn_span: tcx.def_span(method),
-            output,
-            operands: inputs.clone(),
-            underlying: inputs,
-            thir: None,
-        };
-        let body = self.call_item(
-            &call_site,
-            method,
-            method_args,
-            CallOperands::Resolved(vec![receiver, tuple]),
-        );
         let typing_env = self.typing_env;
         let cloned = borrowed.is_none()
             && lang.clone_trait().is_some_and(|clone| {
@@ -224,7 +338,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             } else {
                 Cloning::Shares
             },
-            caller: CallerTracking::Own,
+            caller: if called_at == Some(CalledAt::EachCall) {
+                CallerTracking::Tracked
+            } else {
+                CallerTracking::Own
+            },
         };
         Expression {
             kind: ExpressionKind::Closure {
@@ -242,5 +360,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ty,
             span: at,
         }
+    }
+}
+
+/// What stands for an operand while it is made another.
+const fn unit_at(span: SpanId) -> Expression {
+    Expression {
+        kind: ExpressionKind::Tuple(Vec::new()),
+        ty: Type::Unit,
+        span,
     }
 }

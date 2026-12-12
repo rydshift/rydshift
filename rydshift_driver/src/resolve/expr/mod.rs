@@ -171,12 +171,12 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     },
                 }
             }
-            ExprKind::ZstLiteral { .. } => self.function_item(id, expr.ty, span),
+            ExprKind::ZstLiteral { .. } => return self.function_item(id, expr.ty, span),
             // A function a local holds is the function again, made for this use.
             ExprKind::VarRef { .. } | ExprKind::UpvarRef { .. }
                 if self.tracked_function(expr.ty) && !self.assigned.contains(&id) =>
             {
-                self.function_item(id, expr.ty, span)
+                return self.function_item(id, expr.ty, span);
             }
             ExprKind::VarRef { id: var } => match self.local(*var) {
                 Some(local) => ExpressionKind::Local(local),

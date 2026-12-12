@@ -13,6 +13,7 @@ mod impls;
 mod iterator;
 mod layouts;
 mod library_impls;
+mod library_sites;
 mod manual_drops;
 mod non_zero;
 mod option_deref;
@@ -21,6 +22,7 @@ mod pointers;
 mod proofs;
 mod provided;
 pub(in crate::resolve) mod proxied;
+pub(in crate::resolve) mod relayed;
 mod resolved;
 mod site;
 mod slices;
@@ -478,6 +480,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             if matches!(call.item, CallItem::Std(_)) {
                 self.struct_callables(def_id, generic_args, site, arguments);
+            } else {
+                let handed = (&mut call.type_arguments[..], &mut arguments[..]);
+                self.lent_closures(def_id, generic_args, site, handed);
             }
         }
         let expression = Expression {

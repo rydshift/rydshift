@@ -14,7 +14,7 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::middle::region;
 use rustc_middle::thir::{BlockId, ExprId, ExprKind, LocalVarId, Pat, PatKind, StmtKind, Thir};
-use rustc_middle::ty::{Ty, TyKind, TypingEnv};
+use rustc_middle::ty::{Ty, TyKind, TypingEnv, Unnormalized};
 use rustc_span::{DesugaringKind, Span};
 use rydshift_ir::body::{
     Block, Body, Local, LocalInitialization, LocalUsage, ObjectProofs, Statement,
@@ -258,8 +258,13 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
         }
         // The standard library's collections and iterators are looped over as they are. Any
         // other iterator, borrowed or boxed, is made by its own `into_iter` and yields through
-        // its own `next`.
-        let iterator_ty = self.thir[iterable.iterator].ty;
+        // its own `next`. An opaque type is the iterator it hides.
+        let written = self.thir[iterable.iterator].ty;
+        let iterator_ty = self
+            .resolver
+            .tcx
+            .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(written))
+            .unwrap_or(written);
         let span = self.thir[iterable.iterator].span;
         let mut stepped = iterator_ty.peel_refs();
         while let Some(held) = stepped.boxed_ty() {

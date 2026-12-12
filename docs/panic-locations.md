@@ -50,8 +50,20 @@ conformance runner holds each panic's header to Rust's.
   value carries that and the line of the `Fn` method as trailing parameters, so a tracked closure
   selects the former and a tracked function item selects the latter. Handed to generic code, Rust hands it the location of
   that code's own call; made a trait object, its shim hands the function trait method's line.
-  Iterator `map` hands the closure the core source line recorded as `mapClosureCall` by the
-  location oracle, matching the call Rust performs inside the adapter. A proxy of an island
+  Handed to a function of the standard library, it is wrapped in a closure that hands it where the
+  library calls it, which the driver reads from the library's MIR as rustc does
+  (`resolve/calls/library_sites.rs`); one the library calls from no one place, as `filter`'s is by
+  each of the iterator's methods, is an error.
+  Generic code does not know that what it is handed tracks its caller, so where the library calls
+  one it hands on is found from each call of the crate's that hands it one
+  (`resolve/calls/relayed/`), and written at that code's own call of the library. A borrow of one
+  always calls it from the borrow's own impl, so it is handed as a closure that says so, as is one
+  handed to another crate's generic code, which is translated on its own; an error where either is
+  called from more than one place, or another crate's code takes it from a field.
+  Each method of an iterator's `map` hands the closure the core source line the location oracle
+  recorded for it (`mapClosureCall`, `mapFoldClosureCall`, `mapTryFoldClosureCall`,
+  `mapItemClosureCall`), matching the call Rust performs inside the adapter; the runtime's map
+  keeps the function that takes it (`MapIter`). A proxy of an island
   function that calls the program's callable makes that call from the island's code, which the
   program does not see, so the program hands it the site of the island function instead of the
   line inside the island Rust would report.

@@ -1,9 +1,10 @@
 //! Covers: fixtures::indexed_track_caller, fixtures::std_forwarded_locations,
-//! fixtures::track_caller_closures, fixtures::track_caller_map, fixtures::track_caller_values.
+//! fixtures::track_caller_closures, fixtures::track_caller_map, fixtures::track_caller_values,
+//! fixtures::tracked_library_calls.
 //! What `Location::caller` reports: through tracked functions and closures held as values,
 //! behind bounds, `dyn` and `impl` of the `Fn` family, function pointers, fields and enums; a
 //! tracked method on an indexed place; and the library location a standard forwarding call hands
-//! a tracked impl, through clones of iterators and their adapters' closures.
+//! a tracked impl or a tracked closure, through clones of iterators and their adapters' closures.
 
 use std::cell::RefCell;
 use std::cmp::Ordering;
@@ -234,9 +235,55 @@ fn forwarded() {
     let _from_fn = std::iter::from_fn(tracking!("from fn", || None::<Tracked>)).clone();
 }
 
+struct Named(u8);
+
+impl From<u8> for Named {
+    #[track_caller]
+    fn from(value: u8) -> Named {
+        println!("from {value} at {}", Location::caller());
+        Named(value)
+    }
+}
+
+fn library_calls() {
+    let closure = #[track_caller]
+    |value: u8| {
+        println!("library {value} at {}", Location::caller());
+        value
+    };
+    println!("{:?} {:?}", Some(1).map(closure), Some(2).map(tracked));
+    let named: Option<Named> = Some(3).map(Into::into);
+    println!("{:?}", named.map(|named| named.0));
+    let sum = [4_u8, 5].into_iter().fold(
+        0,
+        #[track_caller]
+        |sum, value| {
+            println!("fold at {}", Location::caller());
+            sum + value
+        },
+    );
+    let mut kept = vec![6_u8, 7];
+    kept.retain(
+        #[track_caller]
+        |value| {
+            println!("retain at {}", Location::caller());
+            *value > 6
+        },
+    );
+    let other = None.unwrap_or_else(
+        #[track_caller]
+        || {
+            println!("else at {}", Location::caller());
+            8
+        },
+    );
+    println!("{sum} {kept:?} {other}");
+}
+
 pub fn main() {
     values();
     forwarded();
+    library_calls();
 }
 
 pub fn panic_case_indexed_borrow_mut() {

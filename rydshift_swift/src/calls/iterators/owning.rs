@@ -162,7 +162,7 @@ impl<'ir> Lowering<'ir, '_> {
             .map(|(name, _)| SwiftExpression::Name(name.clone()))
             .collect();
         if function.is_some_and(|function| self.module.takes_locations(function)) {
-            handed.extend(library_locations(library_function, called));
+            handed.extend(self.library_locations(library_function, called, &mut taken));
         }
         let output = self.ty(&output, span)?;
         let made = owning.clone().member("call").call(handed).tried();
@@ -209,7 +209,7 @@ impl<'ir> Lowering<'ir, '_> {
             .iter()
             .map(|(name, _)| SwiftExpression::Name(name.clone()))
             .collect();
-        handed.extend(library_locations(library_function, called));
+        handed.extend(self.library_locations(library_function, called, &mut taken));
         // A shared borrow of an `Owning` is the `Owning`, called through its `call`; a `&mut` of
         // a closure is called through already (`called_through`).
         let shared_owning = matches!(ty, Type::Reference { mutable: false, pointee }
@@ -225,6 +225,33 @@ impl<'ir> Lowering<'ir, '_> {
             output: self.ty(&output, span)?,
             body: vec![Statement::Return(Some(function.call(handed).tried()))],
         })
+    }
+
+    /// The locations the library hands a function value that takes them, as Rust's do: where its
+    /// own code calls it, which a `#[track_caller]` closure reads, and the line of the method of
+    /// the function trait it calls it through, which a function reads. The runtime's `map` hands
+    /// them itself, each of its methods its own, so the closure written takes them, as `taken`.
+    fn library_locations(
+        &mut self,
+        function: Option<IterFunction>,
+        called: Called,
+        taken: &mut Vec<(String, SwiftType)>,
+    ) -> [SwiftExpression; 2] {
+        if function == Some(IterFunction::Map) {
+            return ["caller", "trait_caller"].map(|name| {
+                let name = self.fresh(name);
+                taken.push((name.clone(), Runtime::Location.ty(Vec::new())));
+                SwiftExpression::Name(name)
+            });
+        }
+        let site = match called {
+            Called::ByReference => LibrarySite::FnMutCallMut,
+            Called::ByValue => LibrarySite::FnOnceCallOnce,
+        };
+        [
+            Runtime::Location.value().member("libraryCall"),
+            std_location(StdPanicSite::Library(site)),
+        ]
     }
 
     /// `made`, of `output`, then the drop of each of `dropped` once it is made, and as it panics.
@@ -252,24 +279,6 @@ impl<'ir> Lowering<'ir, '_> {
             self.dropping_after_made(made, owned, output, span)
         }
     }
-}
-
-/// The locations the library hands a function value that takes them, as Rust's do: where its own
-/// code calls it, which a `#[track_caller]` closure reads and the runtime does not know, and the
-/// line of the method of the function trait it calls it through, which a function reads.
-fn library_locations(function: Option<IterFunction>, called: Called) -> [SwiftExpression; 2] {
-    let site = match called {
-        Called::ByReference => LibrarySite::FnMutCallMut,
-        Called::ByValue => LibrarySite::FnOnceCallOnce,
-    };
-    let caller = if function == Some(IterFunction::Map) {
-        std_location(StdPanicSite::Iterators(
-            rydshift_ir::std_sites::IteratorsSite::MapClosureCall,
-        ))
-    } else {
-        Runtime::Location.value().member("libraryCall")
-    };
-    [caller, std_location(StdPanicSite::Library(site))]
 }
 
 /// `made`, of `output`, then the drop of each of `dropped`, the runtime's `Owning`s, once it is

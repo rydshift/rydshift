@@ -9,6 +9,7 @@ use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{CallerLocation, StdPanicSite};
+use rydshift_ir::types::Type;
 
 use super::super::body::{BodyResolver, FnTrait};
 use super::super::paths::std_key;
@@ -83,16 +84,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         // `map_unchecked` calls the closure by `FnOnce`: a tracked closure reports the line it is
         // called on in `core::pin`, and a tracked function the line of `call_once`'s shim.
         let shim = trait_site(FnTrait::FnOnce);
+        // A function made where its use says what it reports is handed no location.
+        let made = matches!(mapper_ty.kind(), TyKind::FnDef(..))
+            && !matches!(&mapper.ty, Type::Function { caller, .. } if caller.tracks());
         let caller = match mapper_ty.kind() {
             TyKind::Closure(definition, _) if self.resolver.tracks(*definition) => {
                 Some(CallerLocation::Std(StdPanicSite::Library(line)))
             }
             TyKind::FnDef(definition, arguments)
-                if self.resolver.requires_caller(
-                    *definition,
-                    arguments.skip_binder(),
-                    self.typing_env,
-                ) =>
+                if !made
+                    && self.resolver.requires_caller(
+                        *definition,
+                        arguments.skip_binder(),
+                        self.typing_env,
+                    ) =>
             {
                 Some(shim)
             }
@@ -108,7 +113,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 arguments: vec![reached],
                 receiver: CallReceiver::Consumed,
                 caller,
-                trait_caller: Some(shim),
+                trait_caller: (!made).then_some(shim),
             },
             ty: self.ty(mapped, site.span),
             span,
