@@ -19,11 +19,13 @@ use rydshift_ir::symbol::SymbolId;
 
 use super::super::linked_place::linked_root;
 use super::lived::run_lived;
+use super::normalized::field_type;
 use super::owned::owned_in;
 use super::{Crosser, Refused, Walked, borrows, holds_values, is_marker};
 use named::sealed;
 
 pub(in crate::resolve::classify) mod named;
+mod through;
 
 /// How the codec of a struct or an enum names it from where it is written, what it is generic
 /// over and requires of that, and where it is written.
@@ -31,6 +33,7 @@ pub(super) struct Named {
     pub(super) name: String,
     parameters: Vec<RecordParameter>,
     bounds: Vec<String>,
+    through: Vec<String>,
     pub(super) place: Place,
 }
 
@@ -49,7 +52,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
     ) -> Result<Fields, Refused> {
         let tcx = self.tcx();
         for field in &variant.fields {
-            let field = field.ty(tcx, arguments).skip_normalization();
+            let field = field_type(tcx, field, arguments);
             match ways {
                 Ways::Given => self.encoded(field, walked)?,
                 Ways::Lent | Ways::Both => self.value(field, walked, ways)?,
@@ -109,6 +112,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
             return Err(Refused::of(ty, None));
         };
+        if let Some(crossed) = self.relayed(adt, symbol, |crosser| {
+            crosser.record_fields(ty, adt, arguments, walked, ways)
+        }) {
+            return crossed;
+        }
         let declaring = self.declaring(ty, adt)?;
         let key = RecordKey {
             symbol,
@@ -127,7 +135,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             Some(RecordCrossing::Bytes { ways: known }) => (Some(known), known.and(ways) == known),
             Some(RecordCrossing::Borrowing { .. }) | None => (None, false),
         };
-        if (covered && !instantiated) || self.walked_for(adt.did(), ways) {
+        if (covered && !instantiated) || self.walked_for(&key, ways) {
             return Ok(());
         }
         let ways = known.map_or(ways, |known| known.and(ways));
@@ -143,7 +151,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             }
             (None, Writer::Own | Writer::Linked { .. }) => self.linked_record(ty, adt)?,
         };
-        self.walking.push((adt.did(), ways));
+        self.walking.push((key.clone(), ways));
         self.using.push(BTreeSet::new());
         let shape = if adt.is_enum() {
             adt.variants()
@@ -168,6 +176,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 name: named.name,
                 parameters: named.parameters,
                 bounds: named.bounds,
+                through: named.through,
+                relays: BTreeSet::new(),
                 place: named.place,
                 codec: RecordCodec::Fields {
                     shape: shape?,
@@ -183,6 +193,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
     /// uses: a type generic over types is walked at each instantiation, which reaches the
     /// records of that instantiation's arguments.
     pub(super) fn keep(&mut self, key: RecordKey, mut record: Record) {
+        record.relays = self.relays.get(&key).cloned().unwrap_or_default();
         if let Some(earlier) = self.records.get(&key) {
             record.uses.extend(earlier.uses.iter().cloned());
             // A walk for more ways that began inside this one's ended first: what it found to
@@ -196,14 +207,47 @@ impl<'tcx> Crosser<'_, 'tcx> {
         self.records.insert(key, record);
     }
 
-    /// Whether the fields of `adt` are being walked for `ways` already, which a walk of them
+    /// Whether the fields of `record` are being walked for `ways` already, which a walk of them
     /// for those ways inside that one would repeat without end. A walk for ways that one does
     /// not cover goes on, as a payload an error holds is walked both ways inside a walk that
     /// gives the error back.
-    fn walked_for(&self, adt: DefId, ways: Ways) -> bool {
+    fn walked_for(&self, record: &RecordKey, ways: Ways) -> bool {
         self.walking
             .iter()
-            .any(|(walked, walking)| *walked == adt && walking.and(ways) == *walking)
+            .any(|(walked, walking)| walked == record && walking.and(ways) == *walking)
+    }
+
+    /// What `walk` finds of `adt`, a type of the crate a linked crate's type holds where that
+    /// crate's codec is being walked: it crosses by the crate's own codec, through which that
+    /// crate's is implemented for it here. Nothing where the crate's own codec is being walked.
+    pub(super) fn relayed(
+        &mut self,
+        adt: AdtDef<'tcx>,
+        symbol: SymbolId,
+        walk: impl FnOnce(&mut Self) -> Result<(), Refused>,
+    ) -> Option<Result<(), Refused>> {
+        let Writer::Linked { crate_name, .. } = &self.writer else {
+            return None;
+        };
+        if !adt.did().is_local() {
+            return None;
+        }
+        let host = crate_name.clone();
+        let key = RecordKey {
+            symbol,
+            writer: Writer::Own,
+        };
+        self.relays
+            .entry(key.clone())
+            .or_default()
+            .insert(host.clone());
+        let writer = std::mem::replace(&mut self.writer, Writer::Own);
+        let crossed = walk(self);
+        self.writer = writer;
+        if let Some(record) = self.records.get_mut(&key) {
+            record.relays.insert(host);
+        }
+        Some(crossed)
     }
 
     /// Notes that `key` is a record what is being walked is made of.
@@ -269,13 +313,18 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
             return Err(Refused::of(ty, None));
         };
+        if let Some(crossed) = self.relayed(adt, symbol, |crosser| {
+            crosser.borrowing_record(ty, adt, arguments, walked, way)
+        }) {
+            return crossed;
+        }
         let declaring = self.declaring(ty, adt)?;
         let key = RecordKey {
             symbol,
             writer: self.writer.clone(),
         };
         self.note(&key, walked);
-        if self.walked_for(adt.did(), way) {
+        if self.walked_for(&key, way) {
             return Ok(());
         }
         let known = match self.records.get(&key).map(Record::crossing) {
@@ -303,14 +352,15 @@ impl<'tcx> Crosser<'_, 'tcx> {
             Named {
                 parameters: Vec::new(),
                 bounds: Vec::new(),
+                through: Vec::new(),
                 ..named
             }
         };
-        self.walking.push((adt.did(), way));
+        self.walking.push((key.clone(), way));
         self.using.push(BTreeSet::new());
         let mut crossing_fields = |variant: &VariantDef| -> Result<Fields, Refused> {
             for field in &variant.fields {
-                let field = field.ty(tcx, arguments).skip_normalization();
+                let field = field_type(tcx, field, arguments);
                 match way {
                     // The export holds what it lends for the call alone; a marker holds nothing.
                     Ways::Lent | Ways::Both
@@ -353,6 +403,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 name: named.name,
                 parameters: named.parameters,
                 bounds: named.bounds,
+                through: named.through,
+                relays: BTreeSet::new(),
                 place: named.place,
                 codec: RecordCodec::Fields {
                     shape: shape?,
@@ -422,14 +474,8 @@ fn holds_borrow<'tcx>(
                 return false;
             }
             seen.push(ty);
-            adt.all_fields().any(|field| {
-                holds_borrow(
-                    tcx,
-                    field.ty(tcx, arguments).skip_normalization(),
-                    seen,
-                    kept,
-                )
-            })
+            adt.all_fields()
+                .any(|field| holds_borrow(tcx, field_type(tcx, field, arguments), seen, kept))
         }
         TyKind::Adt(_, arguments) => arguments.iter().any(|argument| match argument.kind() {
             GenericArgKind::Lifetime(_) => true,

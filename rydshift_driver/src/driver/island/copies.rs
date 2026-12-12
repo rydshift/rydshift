@@ -126,6 +126,20 @@ pub(super) fn hash_copies(hasher: &mut impl Hasher) {
     (WASM, WASM_WITHOUT_WASI).hash(hasher);
 }
 
+/// Where a copy has what is at the byte `offset` of a source file that reads `text`, whose
+/// predicates of the wasm family are longer in the copy. No replacement is of a file of Rust
+/// source other than a build script.
+pub(super) fn copied_position(text: &str, offset: u64) -> u64 {
+    let before = usize::try_from(offset)
+        .ok()
+        .and_then(|offset| text.get(..offset))
+        .map_or(0, |before| before.matches(WASM).count());
+    let longer = WASM_WITHOUT_WASI.len().saturating_sub(WASM.len());
+    u64::try_from(before.saturating_mul(longer))
+        .unwrap_or(u64::MAX)
+        .saturating_add(offset)
+}
+
 /// The parts of `cargo metadata` the copies are made from.
 #[derive(Deserialize)]
 struct Metadata {

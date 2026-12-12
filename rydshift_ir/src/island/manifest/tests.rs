@@ -24,6 +24,8 @@ fn note(codec: RecordCodec, uses: usize) -> Record {
         name: "super::Note".to_owned(),
         parameters: Vec::new(),
         bounds: Vec::new(),
+        through: Vec::new(),
+        relays: BTreeSet::new(),
         place: Place {
             file: PathBuf::from("notes.rs"),
             position: Position::End,

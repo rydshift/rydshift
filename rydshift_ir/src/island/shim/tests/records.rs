@@ -98,6 +98,8 @@ fn a_linked_type_has_a_codec_generic_over_it_requiring_what_it_requires() {
             },
         ],
         bounds: vec!["T: core::marker::Copy".to_owned()],
+        through: Vec::new(),
+        relays: BTreeSet::new(),
         place: place(),
         codec: RecordCodec::Fields {
             shape: RecordShape::Struct(Fields::Tuple(1)),
@@ -138,6 +140,8 @@ fn a_parameter_in_an_ordered_key_is_written_where_given_and_compared_where_read(
             },
         ],
         bounds: Vec::new(),
+        through: Vec::new(),
+        relays: BTreeSet::new(),
         place: place(),
         codec: RecordCodec::Fields {
             shape: RecordShape::Struct(Fields::Tuple(1)),
@@ -182,6 +186,8 @@ fn a_parameter_in_a_hashed_key_is_hashed_where_read_and_bounded_once_where_given
             },
         ],
         bounds: Vec::new(),
+        through: Vec::new(),
+        relays: BTreeSet::new(),
         place: place(),
         codec: RecordCodec::Fields {
             shape: RecordShape::Struct(Fields::Tuple(2)),
@@ -393,6 +399,8 @@ fn a_linked_type_only_its_crate_can_build_crosses_through_that_crates_codec() {
         name: "crate::__rydshift_extern_parser::Error".to_owned(),
         parameters: Vec::new(),
         bounds: Vec::new(),
+        through: Vec::new(),
+        relays: BTreeSet::new(),
         place: place(),
         codec: RecordCodec::Bridged {
             host: "parser".to_owned(),
@@ -439,6 +447,8 @@ fn a_value_the_island_keeps_inside_one_lent_is_read_as_a_copy_where_it_is_kept()
         name: "super::Words".to_owned(),
         parameters: Vec::new(),
         bounds: Vec::new(),
+        through: Vec::new(),
+        relays: BTreeSet::new(),
         place: place(),
         codec: RecordCodec::Kept { lifetimes: 1 },
         uses: BTreeSet::new(),
@@ -453,7 +463,8 @@ fn a_value_the_island_keeps_inside_one_lent_is_read_as_a_copy_where_it_is_kept()
 }
 
 #[test]
-fn a_linked_type_only_its_crate_can_build_generic_over_types_requires_that_crates_codec_of_them() {
+fn a_linked_type_only_its_crate_can_build_generic_over_types_requires_that_crates_codec_of_itself()
+{
     let listed = Record {
         name: "crate::__rydshift_extern_syn::punctuated::Punctuated".to_owned(),
         parameters: vec![
@@ -461,16 +472,18 @@ fn a_linked_type_only_its_crate_can_build_generic_over_types_requires_that_crate
                 name: "T".to_owned(),
                 sized: true,
                 keyed: Keyed::default(),
-                read: true,
+                read: false,
             },
             RecordParameter::Type {
                 name: "P".to_owned(),
                 sized: true,
                 keyed: Keyed::default(),
-                read: true,
+                read: false,
             },
         ],
         bounds: Vec::new(),
+        through: vec!["crate::__rydshift_extern_syn::punctuated::Punctuated<T, P>".to_owned()],
+        relays: BTreeSet::new(),
         place: place(),
         codec: RecordCodec::Bridged {
             host: "syn".to_owned(),
@@ -480,17 +493,71 @@ fn a_linked_type_only_its_crate_can_build_generic_over_types_requires_that_crate
     };
     let written = codecs_module(&[&listed]);
     let host = "crate::__rydshift_extern_syn::__rydshift_wire";
-    assert!(
-        written.contains(&format!(
-            "impl<T: {host}::Decode, P: {host}::Decode> crate::__rydshift_wire::Decode for crate::__rydshift_extern_syn::punctuated::Punctuated<T, P> {{"
-        )),
-        "{written}"
-    );
-    assert!(
-        written.contains(&format!(
-            "impl<'held, T: {host}::Decode + {host}::Forget, P: {host}::Decode + {host}::Forget> crate::__rydshift_wire::lend::Lent<'held> for crate::__rydshift_extern_syn::punctuated::Punctuated<T, P> {{"
-        )),
-        "{written}"
-    );
+    let ty = "crate::__rydshift_extern_syn::punctuated::Punctuated<T, P>";
+    for header in [
+        format!("impl<T, P> crate::__rydshift_wire::Decode for {ty} where {ty}: {host}::Decode {{"),
+        format!("impl<T, P> crate::__rydshift_wire::Forget for {ty} where {ty}: {host}::Forget {{"),
+        format!(
+            "impl<'held, T, P> crate::__rydshift_wire::lend::Lent<'held> for {ty} where {ty}: {host}::Decode + {host}::Forget {{"
+        ),
+    ] {
+        assert!(written.contains(&header), "{header}\n{written}");
+    }
     assert!(!written.contains("Encode for"), "{written}");
+}
+
+#[test]
+fn a_type_holding_one_only_its_crate_can_build_requires_the_codec_of_that() {
+    let polygon = "crate::__rydshift_extern_shapes::Polygon<T>";
+    let geometry = Record {
+        name: "crate::__rydshift_extern_shapes::Geometry".to_owned(),
+        parameters: vec![RecordParameter::Type {
+            name: "T".to_owned(),
+            sized: true,
+            keyed: Keyed::default(),
+            read: false,
+        }],
+        bounds: vec!["T: shapes::Number".to_owned()],
+        through: vec![polygon.to_owned()],
+        relays: BTreeSet::new(),
+        place: place(),
+        codec: RecordCodec::Fields {
+            shape: RecordShape::Struct(Fields::Tuple(1)),
+            crossing: RecordCrossing::Bytes { ways: Ways::Both },
+        },
+        uses: BTreeSet::new(),
+    };
+    let written = codecs_module(&[&geometry]);
+    let wire = "crate::__rydshift_wire";
+    let name = "crate::__rydshift_extern_shapes::Geometry<T>";
+    for header in [
+        format!(
+            "impl<T> {wire}::Encode for {name} where T: shapes::Number, {polygon}: {wire}::Encode {{"
+        ),
+        format!(
+            "impl<T> {wire}::Give for {name} where T: shapes::Number, {polygon}: {wire}::Give + {wire}::Encode {{"
+        ),
+        format!(
+            "impl<T> {wire}::Decode for {name} where T: shapes::Number, {polygon}: {wire}::Decode {{"
+        ),
+    ] {
+        assert!(written.contains(&header), "{header}\n{written}");
+    }
+}
+
+#[test]
+fn a_type_another_crates_type_holds_crosses_there_through_its_own_codec() {
+    let mut row = record("Row", RecordShape::Struct(Fields::Tuple(1)));
+    row.relays.insert("maps".to_owned());
+    let written = codecs_module(&[&row]);
+    let host = "crate::__rydshift_extern_maps::__rydshift_wire";
+    for half in [
+        format!("impl {host}::Encode for super::Row {{"),
+        format!("impl {host}::Give for super::Row {{"),
+        format!("impl {host}::Decode for super::Row {{"),
+        format!("impl {host}::Forget for super::Row {{"),
+        "crate::__rydshift_wire::Encode::encode(self, output).map_err(".to_owned(),
+    ] {
+        assert!(written.contains(&half), "{half}\n{written}");
+    }
 }

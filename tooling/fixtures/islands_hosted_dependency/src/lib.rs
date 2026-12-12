@@ -5,7 +5,7 @@
 use std::collections::BTreeMap;
 
 pub mod value {
-    pub use fixtures_islands_hosted_base::{Stamp, Zone};
+    pub use fixtures_islands_hosted_base::{Mark, Stamp, Zone};
 }
 
 /// A map only this crate can build, ordered by its keys.
@@ -40,4 +40,30 @@ pub enum Entry {
     Count(u64),
     Stamp(value::Stamp),
     Nested(Map<String, Entry>),
+}
+
+/// Maps of what it is generic over, or a value of it: every variant can be named by another crate,
+/// and what some of them hold only built by this one, as geo_types' `Geometry` holds a `Polygon`.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Group<Held> {
+    One(Map<u8, Held>),
+    Many(Vec<Map<u8, Held>>),
+    Nested(Box<Group<Held>>),
+    Held(Held),
+}
+
+/// What a measure of a type is counted in.
+pub trait Measured {
+    type Unit;
+}
+
+impl Measured for u16 {
+    type Unit = String;
+}
+
+/// A measure, which holds an associated type of what it is generic over.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Measure<Of: Measured> {
+    pub of: Of,
+    pub unit: Of::Unit,
 }

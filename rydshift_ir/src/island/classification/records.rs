@@ -40,6 +40,14 @@ pub struct Record {
     /// What the linked type's declaration requires of its parameters, each a predicate of a
     /// `where` clause, which its codec's impls require too.
     pub bounds: Vec<String>,
+    /// The types its fields hold, at what the type is generic over, whose codecs' impls require
+    /// more than its parameters' do: one only its own crate can build, written through that
+    /// crate's codec, or an associated type of a parameter. Its own impls require the codec of
+    /// each. One that crosses through its crate's codec requires that of itself there.
+    pub through: Vec<String>,
+    /// The linked crates whose types hold a value of this one, a type of the crate that writes
+    /// it: their codecs' traits are implemented for it too, through its own.
+    pub relays: BTreeSet<String>,
     /// The end of the module the codec is written into.
     pub place: Place,
     pub codec: RecordCodec,
@@ -94,6 +102,7 @@ impl Record {
             }
         }
         self.uses.extend(other.uses.iter().cloned());
+        self.relays.extend(other.relays.iter().cloned());
         Ok(())
     }
 }
@@ -197,7 +206,7 @@ pub struct Keyed {
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 pub enum RecordParameter {
     /// A type, which crosses by the codec's traits where a field holds it other than through a
-    /// marker (`read`); `sized` where the declaration does not relax that, and `keyed` by the
+    /// marker or a type of `Record::through` (`read`); `sized` where the declaration does not relax that, and `keyed` by the
     /// collections whose keys it is in that a field holds, at any depth.
     Type {
         name: String,

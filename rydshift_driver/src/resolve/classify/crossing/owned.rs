@@ -4,6 +4,7 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{Ty, TyCtxt, TyKind};
 use rydshift_ir::std_item::StdType;
 
+use super::normalized::field_type;
 use super::{borrows, std_type_of};
 
 /// The first value in `ty`, lent by value, that is owned beside what it borrows: none behind a
@@ -51,9 +52,8 @@ pub(super) fn owned_in<'tcx>(
                 return None;
             }
             seen.push(adt.did());
-            adt.all_fields().find_map(|field| {
-                owned_in(tcx, field.ty(tcx, arguments).skip_normalization(), seen)
-            })
+            adt.all_fields()
+                .find_map(|field| owned_in(tcx, field_type(tcx, field, arguments), seen))
         }
         _ if borrows(ty) => None,
         _ => Some(ty),

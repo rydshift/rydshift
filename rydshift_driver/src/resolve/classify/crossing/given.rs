@@ -8,6 +8,7 @@ use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::StdAssociatedType;
 
+use super::normalized::field_type;
 use super::{Crosser, LONGEST_TUPLE, Refused, Walked, is_global_allocator, os_text};
 use crate::resolve::paths::std_path;
 use crate::resolve::selection::std_trait_def;
@@ -304,15 +305,9 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 return true;
             }
             match part.kind() {
-                TyKind::Adt(adt, arguments) if self.std_type(part).is_none() => {
-                    adt.all_fields().any(|field| {
-                        self.holds_within(
-                            field.ty(tcx, arguments).skip_normalization(),
-                            seen,
-                            found,
-                        )
-                    })
-                }
+                TyKind::Adt(adt, arguments) if self.std_type(part).is_none() => adt
+                    .all_fields()
+                    .any(|field| self.holds_within(field_type(tcx, field, arguments), seen, found)),
                 _ => false,
             }
         })

@@ -14,6 +14,7 @@ pub(super) mod session;
 mod system;
 mod target;
 pub(in crate::driver) mod toolchain;
+mod written;
 
 use std::path::Path;
 

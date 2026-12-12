@@ -191,6 +191,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
             return Err(Refused::of(ty, None));
         };
+        if let Some(crossed) =
+            self.relayed(adt, symbol, |crosser| crosser.kept_copy(ty, adt, walked))
+        {
+            return crossed;
+        }
         let key = RecordKey {
             symbol,
             writer: self.writer.clone(),
@@ -229,7 +234,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let (parameters, bounds) = if lifetimes == own.len() {
             (Vec::new(), Vec::new())
         } else {
-            generic_parts(tcx, adt.did())
+            generic_parts(tcx, adt.did(), &BTreeSet::new())
         };
         self.keep(
             key,
@@ -237,6 +242,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 name,
                 parameters,
                 bounds,
+                through: Vec::new(),
+                relays: BTreeSet::new(),
                 place,
                 codec: RecordCodec::Kept { lifetimes },
                 uses: BTreeSet::new(),

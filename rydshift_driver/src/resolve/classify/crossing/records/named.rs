@@ -27,6 +27,7 @@ use rydshift_ir::std_item::StdType;
 use super::super::super::home::place;
 use super::super::super::linked_place::linked_place;
 use super::super::{Crosser, Refused, Walked};
+use super::through::Required;
 use super::{Named, STANDARD_CRATES};
 use crate::resolve::paths::std_path;
 
@@ -57,11 +58,17 @@ impl<'tcx> Crosser<'_, 'tcx> {
             .own_params
             .iter()
             .any(|parameter| !matches!(parameter.kind, GenericParamDefKind::Lifetime));
-        let (parameters, bounds) = if generic {
-            generic_parts(tcx, adt.did())
+        let (mut parameters, bounds) = if generic {
+            generic_parts(tcx, adt.did(), &BTreeSet::new())
         } else {
             (Vec::new(), Vec::new())
         };
+        // What its own crate's codec requires is required of the type as a whole.
+        for parameter in &mut parameters {
+            if let RecordParameter::Type { keyed, .. } = parameter {
+                *keyed = Keyed::default();
+            }
+        }
         let host = crate_name.clone();
         let place = self.root_place(ty)?;
         let writer = std::mem::replace(&mut self.writer, declaring);
@@ -71,12 +78,20 @@ impl<'tcx> Crosser<'_, 'tcx> {
         self.writer = writer;
         hosted?;
         let name = self.writer_path(adt.did());
+        let through = if generic {
+            let identity = GenericArgs::identity_for_item(tcx, adt.did());
+            vec![self.writer_type(Ty::new_adt(tcx, adt, identity))]
+        } else {
+            Vec::new()
+        };
         self.keep(
             key,
             Record {
                 name,
                 parameters,
                 bounds,
+                through,
+                relays: BTreeSet::new(),
                 place,
                 codec: RecordCodec::Bridged { host, ways },
                 uses,
@@ -89,23 +104,25 @@ impl<'tcx> Crosser<'_, 'tcx> {
     /// walked names it: as the crate being analysed sees it, a path through the writer itself
     /// starting at `crate` there, and one through the crate being analysed, which another
     /// writer cannot name, as the item's own crate declares it.
-    fn writer_path(&self, did: DefId) -> String {
-        let tcx = self.tcx();
-        let visible = with_no_trimmed_paths!(with_crate_prefix!(tcx.def_path_str(did)));
-        let within = match &self.writer {
-            Writer::Own => visible,
-            Writer::Linked { crate_name, .. } if visible.starts_with("crate::") => from_within(
-                &with_no_visible_paths!(with_no_trimmed_paths!(with_crate_prefix!(
-                    tcx.def_path_str(did)
-                ))),
-                crate_name,
-            ),
-            Writer::Linked { crate_name, .. } => from_within(&visible, crate_name),
-        };
+    pub(super) fn writer_path(&self, did: DefId) -> String {
+        let within = self.writer_text(&|| self.tcx().def_path_str(did));
         if within.starts_with("crate::") {
             within
         } else {
             rooted(&within)
+        }
+    }
+
+    /// What `print` writes, as the crate whose codec writes the values being walked names it.
+    pub(super) fn writer_text(&self, print: &dyn Fn() -> String) -> String {
+        let visible = with_no_trimmed_paths!(with_crate_prefix!(print()));
+        match &self.writer {
+            Writer::Own => visible,
+            Writer::Linked { crate_name, .. } if visible.contains("crate::") => from_within(
+                &with_no_visible_paths!(with_no_trimmed_paths!(with_crate_prefix!(print()))),
+                crate_name,
+            ),
+            Writer::Linked { crate_name, .. } => from_within(&visible, crate_name),
         }
     }
 
@@ -136,7 +153,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let tcx = self.tcx();
         let place = linked_place(tcx, adt.did())
             .map_err(|reason| Refused::of(ty, Some(Why::Unplaced(Box::new(reason)))))?;
-        let (parameters, bounds) = generic_parts(tcx, adt.did());
+        let Required { read, through } = self.required_of(adt);
+        let (parameters, bounds) = generic_parts(tcx, adt.did(), &read);
         let krate = tcx.crate_name(adt.did().krate);
         let bounds = bounds
             .iter()
@@ -146,6 +164,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             name: format!("super::{}", tcx.item_name(adt.did())),
             parameters,
             bounds,
+            through,
             place,
         })
     }
@@ -168,11 +187,13 @@ impl<'tcx> Crosser<'_, 'tcx> {
         }
         let place = place(tcx, module, self.shared)
             .map_err(|reason| refused(Why::Unplaced(Box::new(reason))))?;
-        let (parameters, bounds) = generic_parts(tcx, adt.did());
+        let Required { read, through } = self.required_of(adt);
+        let (parameters, bounds) = generic_parts(tcx, adt.did(), &read);
         Ok(Named {
             name: format!("super::{}", tcx.item_ident(local)),
             parameters,
             bounds,
+            through,
             place,
         })
     }
@@ -194,6 +215,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             name,
             parameters: Vec::new(),
             bounds: Vec::new(),
+            through: Vec::new(),
             place,
         })
     }
@@ -204,7 +226,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
     pub(super) fn linked_record(&self, ty: Ty<'tcx>, adt: AdtDef<'tcx>) -> Result<Named, Refused> {
         let tcx = self.tcx();
         let Named { name, place, .. } = self.linked_named(ty, adt)?;
-        let (parameters, bounds) = generic_parts(tcx, adt.did());
+        let Required { read, through } = self.required_of(adt);
+        let (parameters, bounds) = generic_parts(tcx, adt.did(), &read);
         let bounds = match &self.writer {
             Writer::Own => bounds,
             Writer::Linked { crate_name, .. } => bounds
@@ -216,6 +239,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             name,
             parameters,
             bounds,
+            through,
             place,
         })
     }
@@ -223,10 +247,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
 
 /// What the codec of `did`, a struct or an enum, is generic over, in order, and what its
 /// declaration requires of that, each a predicate of a `where` clause, its lifetimes among what
-/// it is generic over as they are declared.
+/// it is generic over as they are declared. The codec reads a value of those `read` numbers.
 pub(in crate::resolve::classify::crossing) fn generic_parts(
     tcx: TyCtxt<'_>,
     did: DefId,
+    read: &BTreeSet<u32>,
 ) -> (Vec<RecordParameter>, Vec<String>) {
     let bounds = tcx.param_env(did).caller_bounds();
     let sized = tcx.lang_items().sized_trait();
@@ -244,7 +269,6 @@ pub(in crate::resolve::classify::crossing) fn generic_parts(
         })
     };
     let keyed = keyed_parameters(tcx, did);
-    let read = read_parameters(tcx, did);
     let mut parameters = Vec::new();
     for parameter in &tcx.generics_of(did).own_params {
         let name = parameter.name.to_string();
@@ -273,8 +297,7 @@ pub(in crate::resolve::classify::crossing) fn generic_parts(
     (parameters, required)
 }
 
-/// The type parameters of `did`, by their indices, that a field holds other than through a marker,
-/// whose codec reads a value of them.
+/// The type parameters of `did`, by their indices, that a field holds other than through a marker.
 pub(in crate::resolve::classify) fn read_parameters(tcx: TyCtxt<'_>, did: DefId) -> BTreeSet<u32> {
     let identity = GenericArgs::identity_for_item(tcx, did);
     let mut read = BTreeSet::new();

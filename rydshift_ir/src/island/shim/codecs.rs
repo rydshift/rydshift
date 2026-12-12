@@ -6,9 +6,7 @@ use std::collections::BTreeMap;
 use super::super::classification::homes::Place;
 use super::super::classification::records::{Record, RecordCodec, RecordCrossing};
 use super::super::manifest::Injection;
-use super::bridged::{
-    bridged_decoding, bridged_encoding, bridged_forgetting, bridged_giving, host_wire,
-};
+use super::bridged::{bridged_impls, host_wire, relayed_impls};
 use super::lent::{kept_copying, lent_codec};
 use super::records::{
     borrowing_giving, owned_lending, record_decoding, record_encoding, record_forgetting,
@@ -57,22 +55,15 @@ pub fn codecs_module(records: &[&Record]) -> String {
             RecordCodec::Kept { lifetimes } => {
                 source.push_str(&kept_copying(record, *lifetimes));
             }
-            RecordCodec::Bridged { .. } => {
-                if gives {
-                    source.push_str(&bridged_encoding(record));
-                    source.push(' ');
-                    source.push_str(&bridged_giving(record));
-                    source.push(' ');
-                }
+            RecordCodec::Bridged { host, .. } => {
+                let (own, host) = (format!("crate::{WIRE_MODULE}"), host_wire(host));
+                source.push_str(&bridged_impls(record, (&own, &host), gives, lends));
                 if lends {
-                    source.push_str(&bridged_decoding(record));
-                    source.push(' ');
-                    source.push_str(&bridged_forgetting(record));
-                    source.push(' ');
-                    source.push_str(&owned_lending(record, &host_wire(record)));
+                    source.push_str(&owned_lending(record, &host));
                 }
             }
         }
+        source.push_str(&relayed_impls(record));
         source.push(' ');
     }
     source.push('}');

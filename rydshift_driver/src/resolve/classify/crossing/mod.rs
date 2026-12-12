@@ -4,7 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
-use rustc_hir::def_id::{DefId, LocalDefId};
+use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, UintTy};
 use rydshift_ir::backend::{IslandCrossing, IslandMemory};
 use rydshift_ir::call::TypeIdentity;
@@ -257,7 +257,9 @@ pub(super) struct Crosser<'r, 'tcx> {
     pub(super) records: BTreeMap<RecordKey, Record>,
     /// The structs and enums whose fields are being walked, outermost first, each with the ways
     /// it is walked for.
-    walking: Vec<(DefId, Ways)>,
+    walking: Vec<(RecordKey, Ways)>,
+    /// The linked crates whose types hold a value of each of the crate's.
+    relays: BTreeMap<RecordKey, BTreeSet<String>>,
     /// The crate whose codec writes the values being walked.
     writer: Writer,
     /// For each record whose fields are being walked, outermost first, the records its fields
@@ -299,6 +301,7 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             crossing,
             records: BTreeMap::new(),
             walking: Vec::new(),
+            relays: BTreeMap::new(),
             writer: Writer::Own,
             using: Vec::new(),
             payloads: BTreeMap::new(),

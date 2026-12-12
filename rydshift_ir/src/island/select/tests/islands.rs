@@ -300,6 +300,8 @@ fn plain(name: &str, file: &str, uses: &[RecordKey]) -> Record {
         name: name.to_owned(),
         parameters: Vec::new(),
         bounds: Vec::new(),
+        through: Vec::new(),
+        relays: BTreeSet::new(),
         place: place(file, Position::End),
         codec: RecordCodec::Fields {
             shape: RecordShape::Struct(Fields::Tuple(1)),

@@ -51,6 +51,8 @@ fn record(name: &str, shape: RecordShape) -> Record {
         name: format!("super::{name}"),
         parameters: Vec::new(),
         bounds: Vec::new(),
+        through: Vec::new(),
+        relays: BTreeSet::new(),
         place: place(),
         codec: RecordCodec::Fields {
             shape,

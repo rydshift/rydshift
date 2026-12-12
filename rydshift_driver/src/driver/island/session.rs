@@ -13,12 +13,9 @@ use rustc_middle::ty::TyCtxt;
 use rustc_span::source_map::{FileLoader, RealFileLoader};
 use rydshift_ir::host::HostPlatform;
 use rydshift_ir::island::manifest::{
-    Hosted, Injection, Manifest, Position, SourceFile, Unit, inject, manifest_file_name,
+    Injection, Manifest, SourceFile, Unit, inject, manifest_file_name,
 };
-use rydshift_ir::island::shim::rooted::standard_names;
-use rydshift_ir::island::shim::{
-    ISLAND_FEATURES, PROXY_FEATURES, payloads_module, record_injections, wire_files, wire_module,
-};
+use rydshift_ir::island::shim::{ISLAND_FEATURES, PROXY_FEATURES};
 
 use super::super::BINARY_ENV;
 use super::super::callbacks::STABLE_SOLVER;
@@ -29,7 +26,7 @@ use super::patched::{self, Patched};
 use super::random;
 use super::system::AnalysedSystem;
 use super::toolchain::TABLES;
-use super::{DEPENDENCIES, HOSTED, read_json};
+use super::written::{find_written, reached};
 use crate::resolve::classify::layout::layout_facts;
 
 /// Reads source files from disk, writes into the ones the manifest names, and serves the
@@ -344,6 +341,7 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     // What is written into the crate names the standard library, which a crate without it does
     // not declare.
     args.extend(["--extern".to_string(), "std".to_string()]);
+    args.extend(reached(&args, &injections));
     // The island compiles the code the analysis read.
     let platforms = match island_platforms() {
         Ok(platforms) => platforms,
@@ -370,71 +368,15 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     code
 }
 
-/// What is written into the crate whose manifest is kept as `name`, compiled with `args`: its
-/// manifest when it has an island of its own, the source file of its root module, what is
-/// written into its source and the files served beside it. A crate the host compiles, a build
-/// script's or a procedural macro's, has nothing written into it for codecs alone.
-type Written = (Option<Manifest>, PathBuf, Vec<Injection>, Vec<SourceFile>);
-
-fn find_written(manifests: &Path, name: &str, args: &[String]) -> Result<Option<Written>, String> {
-    let own = [
-        manifests.join(name),
-        manifests.join(DEPENDENCIES).join(name),
-    ]
-    .into_iter()
-    .find(|path| path.is_file());
-    if let Some(path) = own {
-        let manifest: Manifest = read_json(&path)?;
-        let mut injections = manifest.injections.clone();
-        injections.extend(record_injections(
-            manifest.records.iter().map(|(_, record)| record),
-        ));
-        rooted_names(&mut injections, &manifest.root);
-        return Ok(Some((
-            Some(manifest.clone()),
-            manifest.root,
-            injections,
-            manifest.files,
-        )));
-    }
-    let hosted = manifests.join(HOSTED).join(name);
-    if !hosted.is_file() || !for_target(args) {
-        return Ok(None);
-    }
-    let written: Hosted = read_json(&hosted)?;
-    let mut injections = record_injections(written.records.iter().map(|(_, record)| record));
-    for source in [wire_module(), payloads_module(&[])] {
-        injections.push(Injection {
-            file: written.root.clone(),
-            position: Position::End,
-            source,
-        });
-    }
-    rooted_names(&mut injections, &written.root);
-    let files = wire_files(&written.root);
-    Ok(Some((None, written.root, injections, files)))
-}
-
-/// Declares at `root` a name for each crate what is written into the crate reaches, once every
-/// injection is known: the island's own, and the codecs other crates write into it.
-fn rooted_names(injections: &mut Vec<Injection>, root: &Path) {
-    let source = standard_names(injections.iter().map(|injection| injection.source.as_str()));
-    injections.push(Injection {
-        file: root.to_path_buf(),
-        position: Position::End,
-        source,
-    });
-}
-
 /// The files of Rust source among `args`.
-fn source_files(args: &[String]) -> impl Iterator<Item = &Path> {
+pub(super) fn source_files(args: &[String]) -> impl Iterator<Item = &Path> {
     args.iter()
         .map(Path::new)
         .filter(|path| path.extension().is_some_and(|extension| extension == "rs"))
 }
 
 /// The crate's root as rustc is given it among `args`: the file that resolves to `root`.
-fn given_root<'args>(args: &'args [String], root: &Path) -> Option<&'args Path> {
+pub(super) fn given_root<'args>(args: &'args [String], root: &Path) -> Option<&'args Path> {
     source_files(args)
         .find(|path| std::fs::canonicalize(path).is_ok_and(|resolved| resolved == root))
 }

@@ -33,9 +33,10 @@ pub fn extern_crate_of(written: &str) -> Option<&str> {
     rest.get(..end).filter(|krate| !krate.is_empty())
 }
 
-/// The names to declare at the root of a crate `written` is written into: one for each crate the
-/// written code reaches, the standard library's always.
-pub fn standard_names<'source>(written: impl IntoIterator<Item = &'source str>) -> String {
+/// The crates the code `written` reaches, the standard library's always.
+pub fn reached_crates<'source>(
+    written: impl IntoIterator<Item = &'source str>,
+) -> BTreeSet<&'source str> {
     let marker = format!("crate::{EXTERN}");
     let mut crates: BTreeSet<&str> = STANDARD.into_iter().collect();
     for source in written {
@@ -47,6 +48,12 @@ pub fn standard_names<'source>(written: impl IntoIterator<Item = &'source str>) 
         }
     }
     crates
+}
+
+/// The names to declare at the root of a crate `written` is written into: one for each crate the
+/// written code reaches.
+pub fn standard_names<'source>(written: impl IntoIterator<Item = &'source str>) -> String {
+    reached_crates(written)
         .into_iter()
         .map(|krate| format!("#[doc(hidden)] extern crate {krate} as {EXTERN}{krate};"))
         .collect::<Vec<_>>()

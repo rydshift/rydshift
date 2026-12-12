@@ -131,8 +131,13 @@ are written with it. What a crate writes into another travels in its manifest (`
 build merges what every crate writes into one into that crate's manifest, or, for a crate with no
 island of its own, into a file of `hosted/` that its session alone reads. One generic over types,
 as syn's `Punctuated` is, has the codec written into its crate generic over them, requiring that
-crate's codec of each, and the crate that hands it over instantiates it through a codec generic the
-same way; a private one, or one that borrows, does not cross (`Why::Sealed`). The codec of a
+crate's codec of each, and the crate that hands it over writes one that requires that codec of the
+type as a whole. A type whose fields hold such a one at what it is generic over, as geo_types'
+`Geometry` holds a `Polygon`, requires the codec of that, as it does of an associated type of a
+parameter a field holds (`Record::through`, `records/through.rs`). A type of the crate that such a
+one holds has that crate's codec implemented for it beside its own, through its own
+(`Record::relays`). A crate reached only through one that re-exports its types is named to the
+island's rustc where its dependencies are searched for (`written.rs`); a private one, or one that borrows, does not cross (`Why::Sealed`). The codec of a
 record generic over lifetimes and types names its lifetimes as it declares them
 (`RecordParameter::Lifetime`), and one that borrows and is generic over types is given back
 (serde_json's `Reference`). What an export holds for a lent one names it at `'static`, which says
@@ -475,7 +480,8 @@ resolves into a lockfile of the island's own, leaving the package's untouched. s
 take the wasm family for the browser: on it a process has no id, events run one after another,
 DNS is not asked and there are no cloud buckets, GraphQL or remote engines. Their copies read every
 `target_family = "wasm"` of their sources and manifests as the wasm family other than WASI, and
-surrealdb's build script likewise, so the island compiles their native code, as the program has it. wasmtime has no layer of its own for WASI and asks its embedder for one, which
+surrealdb's build script likewise, so the island compiles their native code, as the program has it. What is written into a crate is written into its copy, at the places the copy has what the analysis
+read (`island/written.rs`). wasmtime has no layer of its own for WASI and asks its embedder for one, which
 the island writes into it (`island/wasmtime_platform.rs.txt`): its thread-local slots are the
 standard library's, and its virtual memory, which its pooling allocator, shared memories and stacks
 of stack switching need, is the allocator's, zeroed and never protected. It keeps the defaults it

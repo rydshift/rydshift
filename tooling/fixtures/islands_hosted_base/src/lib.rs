@@ -3,4 +3,4 @@
 
 mod stamp;
 
-pub use stamp::{Stamp, Zone};
+pub use stamp::{Mark, Stamp, Zone};
