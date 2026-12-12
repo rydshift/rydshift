@@ -154,7 +154,9 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.collection_method(call, impls, None, arguments, values, span);
         }
         let receiver_ty = arguments.first().map(|receiver| &receiver.ty);
+        // What a box is made of is no receiver: a reference is what the box holds.
         if let (Some(receiver_ty), Some(receiver)) = (receiver_ty, values.first_mut())
+            && function != VecFunction::BoxNew
             && matches!(
                 receiver_ty,
                 Type::Reference { mutable: true, pointee }
@@ -484,9 +486,7 @@ impl<'a> TsCodegen<'_, 'a> {
             handed,
         )
     }
-}
 
-impl<'a> TsCodegen<'_, 'a> {
     /// A call whose effect nothing observes: what it is handed is still evaluated.
     pub(super) fn unobserved(&self, values: Vec<JsExpression<'a>>) -> JsExpression<'a> {
         for value in values {

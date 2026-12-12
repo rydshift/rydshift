@@ -246,11 +246,14 @@ impl<'a> TsCodegen<'_, 'a> {
             &value_case(&symbol.name),
             type_params,
             params,
-            self.compile_type(&substitute_trait_type(
-                &inlined(&renamed(&method.output, &renaming)),
-                trait_item,
-                bound,
-            )),
+            self.method_output(
+                &method.output,
+                &substitute_trait_type(
+                    &inlined(&renamed(&method.output, &renaming)),
+                    trait_item,
+                    bound,
+                ),
+            ),
         );
         self.restore_projections(before);
         Some(signature)

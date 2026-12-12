@@ -48,6 +48,15 @@ export class PlacedRef<T> extends RuntimeRef<T> {
 	set v(value: T) { this.inner.v = value; }
 }
 
+class MappedRef<H, T extends H> extends RuntimeRef<T> {
+	constructor(
+		private readonly inner: Ref<H>,
+		private readonly mapping: (value: H) => T,
+	) { super(); }
+	get v(): T { return this.mapping(this.inner.v); }
+	set v(value: T) { this.inner.v = value; }
+}
+
 class CellRef<T> extends RuntimeRef<T> {
 	constructor(private value: T) { super(); }
 	get v(): T { return this.value; }
@@ -65,6 +74,25 @@ export function isRef<T>(value: T | Ref<T>): value is Ref<T> {
 /** `*r` for `r: &mut T` with a generic `T`: the value behind a `Ref`, or the object itself. */
 export function deref<T>(value: T | Ref<T>): T {
 	return isRef(value) ? value.v : value;
+}
+
+/**
+ * `value`, a `&mut` of an object that generic code may have made, as code that names the object
+ * holds it: what the reference to its place holds, or the object itself. A guard is an object of
+ * its own, whatever it lends.
+ */
+export function derefPlace<T>(value: T | Ref<T>): T {
+	return isPlace(value) ? value.v : value;
+}
+
+/** Whether `value` is the reference object of a place, which a guard is not. */
+function isPlace<T>(value: T | Ref<T>): value is Ref<T> {
+	return value instanceof RuntimeRef;
+}
+
+/** `reference`, read as what `mapping` makes of the value its place holds, and written as it is. */
+export function mappedRef<H, T extends H>(reference: Ref<H>, mapping: (value: H) => T): Ref<T> {
+	return new MappedRef(reference, mapping);
 }
 
 /**

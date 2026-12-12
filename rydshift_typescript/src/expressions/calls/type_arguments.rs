@@ -5,14 +5,38 @@ use std::collections::HashMap;
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::{Call, ConstArgument, Proof, TraitId};
-use rydshift_ir::generics::{GenericParam, GenericParamKind};
+use rydshift_ir::generics::{GenericParam, GenericParamId, GenericParamKind};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::super::TsCodegen;
+use super::super::super::index::FunctionDeclaration;
 use super::super::super::items::projections::collect_projections;
 use super::super::super::runtime::types::RuntimeType;
+
+/// The type parameters of what `callee` is declared in, then its own.
+fn type_parameters<'ir>(
+    callee: &FunctionDeclaration<'ir>,
+) -> impl Iterator<Item = &'ir GenericParam> {
+    callee
+        .parent_generics
+        .into_iter()
+        .flat_map(|generics| &generics.params)
+        .chain(&callee.function.generics.params)
+        .filter(|param| matches!(param.kind, GenericParamKind::Type))
+}
+
+/// What `call` gives `parameter`, a type parameter of `callee` or of what it is declared in.
+fn type_argument<'call>(
+    call: &'call Call,
+    callee: &FunctionDeclaration<'_>,
+    parameter: &GenericParamId,
+) -> Option<&'call Type> {
+    type_parameters(callee)
+        .position(|param| param.id == *parameter)
+        .and_then(|position| call.type_arguments.get(position))
+}
 
 impl<'a> TsCodegen<'_, 'a> {
     /// The type arguments a call writes out, of a callee that takes `given` and gives `output`
@@ -41,20 +65,8 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let function = declaration.function;
         let parent = declaration.parent_generics;
-        let parameters: Vec<&GenericParam> = parent
-            .into_iter()
-            .flat_map(|generics| &generics.params)
-            .chain(&function.generics.params)
-            .filter(|param| matches!(param.kind, GenericParamKind::Type))
-            .collect();
         let instantiated = |ty: &Type| {
-            ty.with_parameters(&|parameter| {
-                parameters
-                    .iter()
-                    .position(|param| param.id == *parameter)
-                    .and_then(|position| call.type_arguments.get(position))
-                    .cloned()
-            })
+            ty.with_parameters(&|parameter| type_argument(call, &declaration, parameter).cloned())
         };
         let declared = function.parameter_types();
         let mut shown = HashMap::new();
@@ -111,8 +123,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // An object with a function supertrait is handed as the function it holds.
         let handed =
             self.callable_object_arguments(&call.type_arguments, parent, &function.generics);
-        parameters
-            .iter()
+        type_parameters(&declaration)
             .zip(handed.iter())
             .map(|(param, argument)| {
                 let parameter = Type::Parameter(param.id.clone());

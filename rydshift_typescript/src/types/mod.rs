@@ -20,7 +20,7 @@ use rydshift_ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, 
 use super::TsCodegen;
 use super::runtime::types::RuntimeType;
 use crate::decisions::IntegerHolding;
-use boxed::boxed_mutable_reference;
+use boxed::{boxed_mutable_reference, written_by_runtime};
 use known::Computed;
 
 /// `(usize, Option<usize>)`, what `Iterator::size_hint` gives.
@@ -136,6 +136,18 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
+    /// Whether `ty` is a mutable reference held as the object it refers to, which generic code,
+    /// not knowing what it borrows, makes a reference object of.
+    pub(crate) fn object_reference(&self, ty: &Type) -> bool {
+        matches!(
+            ty,
+            Type::Reference { mutable: true, pointee }
+                if !self.generic_reference(ty)
+                    && !written_by_runtime(pointee)
+                    && !self.reference_is_boxed(pointee)
+        )
+    }
+
     /// Whether a mutable borrow of `pointee` is a reference object. A callable type parameter
     /// needs one because generic code may replace the function. A type parameter or an associated
     /// type that stands for an iterator is an object, which a borrow reaches directly.
@@ -246,8 +258,43 @@ impl<'a> TsCodegen<'_, 'a> {
         self.erase_dyn.get() || !self.erased_objects.borrow().is_empty()
     }
 
+    /// `ty`, of a parameter any code may hand a mutable reference to an object in, as that
+    /// parameter takes it: each such reference the object or a reference object.
+    pub(crate) fn taken_type(&self, ty: &Type) -> TSType<'a> {
+        self.of_either(|| self.compile_type(ty))
+    }
+
+    /// `ty`, what a trait's method that declares `declared` gives or takes in a record. The impl
+    /// may be generic code, which makes the references it gives.
+    pub(crate) fn method_output(&self, declared: &Type, ty: &Type) -> TSType<'a> {
+        if self.names_generic_reference(declared) {
+            self.taken_type(ty)
+        } else {
+            self.compile_type(ty)
+        }
+    }
+
+    /// What `written` writes, each mutable reference to an object in it the object or a
+    /// reference object, as what a method of a record gives is: its impl may be generic code.
+    pub(crate) fn of_either(&self, written: impl FnOnce() -> TSType<'a>) -> TSType<'a> {
+        let outer = self.either_references.replace(true);
+        let taken = written();
+        self.either_references.set(outer);
+        taken
+    }
+
     pub fn ts_type(&self, ty: &Type) -> TSType<'a> {
         let js = &self.js;
+        if self.either_references.get() && self.object_reference(ty) {
+            self.either_references.set(false);
+            let object = self.compile_type(ty);
+            let placed = self.compile_type(ty);
+            self.either_references.set(true);
+            return js.ty_union(vec![
+                object,
+                self.runtime_type_with_arguments(RuntimeType::Ref, vec![placed]),
+            ]);
+        }
         // A trait object behind a runtime wrapper: the vtable travels with the outermost
         // pointer, beside the wrapper that holds the value.
         if !self.erase_dyn.get()
@@ -378,10 +425,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 captures: _,
             } => {
                 let function = self.call_type(
-                    params
-                        .iter()
-                        .map(|param| self.compile_type(param))
-                        .collect(),
+                    params.iter().map(|param| self.taken_type(param)).collect(),
                     self.compile_type(output),
                 );
                 match cloning {

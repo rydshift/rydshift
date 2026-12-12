@@ -12,6 +12,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::{ReferenceField, std_field_member};
 use super::super::runtime::vec::VecMethod;
 use super::super::{TsCodegen, index_number};
+use super::program_callables::references::FieldPlace;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn compile_place(&self, place: &Expression) -> oxc_ast::ast::Expression<'a> {
@@ -47,7 +48,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 variant,
                 field,
             } => match self.naming.fields.get(&(*symbol, *variant, *field)) {
-                Some(key) => self.struct_field(self.compile_place(base), &base.ty, key, &place.ty),
+                Some(key) => self.field_given(
+                    self.struct_field(self.compile_place(base), &base.ty, key, &place.ty),
+                    FieldPlace {
+                        symbol: *symbol,
+                        variant: *variant,
+                        field: *field,
+                    },
+                    &place.ty,
+                    place.span,
+                ),
                 None => self.rejected(place.span, "rydshift: assignment field has no output name"),
             },
             ExpressionKind::Index {

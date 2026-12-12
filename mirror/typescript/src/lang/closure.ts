@@ -1,5 +1,5 @@
 import type { Clone } from "./traits.ts";
-import { Iter } from "../iter/iter.ts";
+import { ArrayIter, Iter } from "../iter/iter.ts";
 import { map } from "../iter/adapters.ts";
 import type { Rc, Weak } from "../rc/rc.ts";
 import { isRef, ref } from "./ref.ts";
@@ -295,6 +295,33 @@ export function itemsOf<T>(iterator: Iter<T>, mapping: (value: T) => unknown): I
   return map(iterator, mapping);
 }
 
+/**
+ * Turns what `iterator`, a slice's or an option's by mutable reference, has left to give into
+ * what `mapping` makes of it, in place: it stays the iterator it is.
+ */
+export function mapRemaining<T, I extends Iter<T>>(iterator: I & Iter<T>, mapping: (value: T) => unknown): I {
+  if (!(iterator instanceof ArrayIter)) throw new TypeError("a mutable iterator of no kind the runtime makes");
+  for (const entry of iterator.values.slice(iterator.front, iterator.back)) Reflect.set(entry, "value", mapping(entry.value));
+  return iterator;
+}
+
+/** Each function that takes its arguments as any code hands them, by the function it calls. */
+const adapters = new WeakMap<object, object>();
+
+/** What `wrap` makes of `call`, made once, so that one function has one such function. */
+export function adapted<F extends object, G extends object>(call: F, wrap: (call: F) => G): G {
+  const known = adapters.get(call);
+  if (isAdapter<G>(known)) return known;
+  const made = wrap(call);
+  adapters.set(call, made);
+  return made;
+}
+
+/** Whether a function was made of the one it is asked of, which `wrap` makes alike each time. */
+function isAdapter<G extends object>(known: object | undefined): known is G {
+  return known !== undefined;
+}
+
 /** The functions made of a value of the program's whose value a call by `FnOnce` took. */
 const taken = new WeakSet<object>();
 
@@ -315,13 +342,18 @@ export function heldGlue<T>(glue: (value: T) => void): (value: T) => void {
   return (value) => {
     if (typeof value === "function") {
       if (taken.has(value)) return;
-      const drop = drops.get(value);
-      if (drop !== undefined) {
+      const dropHeld = drops.get(value);
+      if (dropHeld !== undefined) {
         drops.delete(value);
-        drop();
+        dropHeld();
         return;
       }
       if (callables.has(value)) return;
+      // One the crate wrote to call a function made of a value drops it through that function.
+      if (owned.has(value)) {
+        drop(value);
+        return;
+      }
     }
     glue(value);
   };

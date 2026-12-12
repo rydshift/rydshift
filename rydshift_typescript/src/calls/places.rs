@@ -121,11 +121,7 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         // A guard holds its value in a field, which a mutable borrow of a value-like type reads
         // through the guard's own reference object.
-        let through_reference = mutable
-            && self.reference_is_boxed(&Type::Reference {
-                mutable: true,
-                pointee: Ty::new(target.clone()),
-            });
+        let through_reference = mutable && self.reference_is_boxed(&target);
         let dereferenced = match held {
             Held::Shared => value,
             Held::Field(_) if through_reference => value,

@@ -227,7 +227,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 mutable: false,
                 pointee: Ty::new(ty.clone()),
             }),
-            Given::Lent(ty) => self.mutable_target(ty),
+            Given::Lent(ty) => self.of_either(|| self.mutable_target(ty)),
             Given::Value(ty) => self.compile_type(&ty),
         };
         // A method, so a record of the concrete type, whose methods take that type, fits it.

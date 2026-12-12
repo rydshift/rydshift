@@ -99,6 +99,10 @@ pub enum ClosureMethod {
     MapIntoInnerWriter,
     HeldRecord,
     ItemsOf,
+    /// Turns what an iterator of a slice has left, in place.
+    MapRemaining,
+    /// The function of a function that takes each argument as any code hands it.
+    Adapted,
     VariantOf,
     MapDeque,
     MapList,
@@ -145,6 +149,8 @@ impl ClosureMethod {
             Self::MapIntoInnerWriter => "mapIntoInnerWriter",
             Self::HeldRecord => "heldRecord",
             Self::ItemsOf => "itemsOf",
+            Self::MapRemaining => "mapRemaining",
+            Self::Adapted => "adapted",
             Self::VariantOf => "variantOf",
             Self::MapDeque => "mapDeque",
             Self::MapList => "mapList",

@@ -4,8 +4,10 @@ use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::pattern::ReferenceMutability;
 use rydshift_ir::std_item::StdType;
+use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+use super::expressions::program_callables::references::FieldPlace;
 use super::js::Param as JsParam;
 use super::runtime::RuntimeValue;
 use super::runtime::dynamic::DynField;
@@ -24,6 +26,16 @@ pub(super) enum PatternPlace {
     SomePayload(Box<PatternPlace>, Payload),
     ObjectDeref(Box<PatternPlace>),
     GenericDeref(Box<PatternPlace>),
+    /// A field its struct declares of a type parameter, which any code may have written, read
+    /// as code that names its type holds it.
+    Given(Box<PatternPlace>, Given),
+}
+
+#[derive(Clone, Debug)]
+pub(super) struct Given {
+    place: FieldPlace,
+    ty: Type,
+    span: SpanId,
 }
 
 #[derive(Clone, Debug)]
@@ -80,7 +92,16 @@ impl PatternPlace {
                 // A struct that holds a trait object is the data of its pair, and the trait
                 // object a pair of its own, which is made, not placed.
                 Some(key) => match codegen.unsized_field(base.ty.peel_references()) {
-                    None => Self::of_expression(codegen, base).field(key),
+                    None => Self::of_expression(codegen, base).field(key).given(
+                        codegen,
+                        FieldPlace {
+                            symbol: *symbol,
+                            variant: *variant,
+                            field: *field,
+                        },
+                        &expression.ty,
+                        expression.span,
+                    ),
                     Some(unsized_field) if unsized_field == expression.ty => {
                         Self::temporary(codegen, expression)
                     }
@@ -184,6 +205,27 @@ impl PatternPlace {
         Self::Field(Box::new(self), key.into())
     }
 
+    /// The field `place` this is, of type `ty` where it is matched, as it is read there.
+    pub(super) fn given(
+        self,
+        codegen: &TsCodegen<'_, '_>,
+        place: FieldPlace,
+        ty: &Type,
+        span: SpanId,
+    ) -> Self {
+        if !codegen.field_is_turned(place, ty) {
+            return self;
+        }
+        Self::Given(
+            Box::new(self),
+            Given {
+                place,
+                ty: ty.clone(),
+                span,
+            },
+        )
+    }
+
     pub(super) fn index(self, index: PatternIndex) -> Self {
         Self::Index(Box::new(self), index)
     }
@@ -235,6 +277,9 @@ impl PatternPlace {
             }
             Self::ObjectDeref(base) => Self::ObjectDeref(Box::new(base.without_narrowing())),
             Self::GenericDeref(base) => Self::GenericDeref(Box::new(base.without_narrowing())),
+            Self::Given(base, given) => {
+                Self::Given(Box::new(base.without_narrowing()), given.clone())
+            }
         }
     }
 
@@ -246,7 +291,7 @@ impl PatternPlace {
                 Holding::Bare => base.narrows(),
                 Holding::Unnarrowed | Holding::Boxed => false,
             },
-            Self::Index(_, _) | Self::GenericDeref(_) => false,
+            Self::Index(_, _) | Self::GenericDeref(_) | Self::Given(_, _) => false,
         }
     }
 
@@ -289,6 +334,9 @@ impl PatternPlace {
             Self::GenericDeref(base) => codegen
                 .js
                 .call(codegen.runtime(RuntimeValue::Deref), [base.read(codegen)]),
+            Self::Given(base, given) => {
+                codegen.field_given(base.read(codegen), given.place, &given.ty, given.span)
+            }
         }
     }
 
@@ -302,9 +350,10 @@ impl PatternPlace {
             Self::RefValue(base) => codegen
                 .js
                 .target_member(base.read(codegen), ReferenceField::Value.as_str()),
-            Self::SomePayload(base, _) | Self::ObjectDeref(base) | Self::GenericDeref(base) => {
-                base.target(codegen)
-            }
+            Self::SomePayload(base, _)
+            | Self::ObjectDeref(base)
+            | Self::GenericDeref(base)
+            | Self::Given(base, _) => base.target(codegen),
         }
     }
 
@@ -327,6 +376,7 @@ impl PatternPlace {
                     .js
                     .call(codegen.runtime(RuntimeValue::Some), [value]),
             ),
+            Self::Given(base, _) => base.assign(codegen, value),
             Self::ObjectDeref(base) => codegen.js.call(
                 codegen.runtime(RuntimeValue::AssignInPlace),
                 [base.read(codegen), value],
@@ -358,7 +408,11 @@ impl PatternPlace {
                     [base.read(codegen), key],
                 )
             }
-            Self::Local(_) | Self::Index(_, _) | Self::SomePayload(_, _) | Self::ObjectDeref(_) => {
+            Self::Local(_)
+            | Self::Index(_, _)
+            | Self::SomePayload(_, _)
+            | Self::ObjectDeref(_)
+            | Self::Given(_, _) => {
                 let replacement = codegen.temp("value");
                 let closure_place = self.without_narrowing();
                 let getter = codegen

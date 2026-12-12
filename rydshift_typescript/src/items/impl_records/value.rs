@@ -6,69 +6,36 @@ use rydshift_ir::call::TraitId;
 
 use rydshift_ir::generics::{GenericParam, GenericParamKind, TraitRef};
 use rydshift_ir::item::{Impl, Trait};
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::hasher::BuildHasherMethod;
-use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 use rydshift_ir::types::tried::standard_projections;
 
 use crate::TsCodegen;
 use crate::calls::records::held::Counting;
-use crate::index::CrateIndex;
 use crate::index_number;
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
 use crate::runtime::RuntimeValue;
 use crate::runtime::island::IslandMember;
 use crate::runtime::types::RuntimeType;
-use crate::types::boxed::boxed_mutable_reference;
 
 use super::member_bounds::std_member_contract;
 use crate::items::substitutions::{
     substitute_self, substitute_standard_trait_ref, substitute_trait_ref, substitute_trait_type,
 };
 
-/// Whether `concrete`, a parameter of an impl's function, is a mutable reference that the impl
-/// keeps as the object itself, where the trait declares `declared`, a mutable reference to a
-/// type parameter.
-pub(super) fn object_reference(declared: &Type, concrete: &Type, index: &CrateIndex<'_>) -> bool {
-    matches!(
-        unpinned(declared),
-        Type::Reference { mutable: true, pointee }
-            if matches!(pointee.as_ref(), Type::Parameter(_) | Type::Projection { .. })
-    ) && held_object(concrete, index)
-}
-
-/// `ty` without the `Pin` around a mutable reference, which is the reference.
-fn unpinned(ty: &Type) -> &Type {
-    if let Type::Std(StdType::Pin, parts) = ty
-        && let [reference @ Type::Reference { mutable: true, .. }] = parts.as_slice()
-    {
-        return reference;
-    }
-    ty
-}
-
-/// Whether `concrete` is a mutable reference to an object, pinned or not, which the reference
-/// is.
-fn held_object(concrete: &Type, index: &CrateIndex<'_>) -> bool {
-    matches!(
-        unpinned(concrete),
-        Type::Reference { mutable: true, pointee }
-            if !matches!(
-                pointee.as_ref(),
-                Type::Parameter(_) | Type::Projection { .. } | Type::Function { .. } | Type::TraitObject(_)
-            ) && !boxed_mutable_reference(pointee, index)
-    )
-}
-
 mod associated;
 mod caller;
 mod copied;
+mod either;
 mod extras;
 mod named;
 
 use caller::member_caller;
+pub(super) use either::object_reference;
+use either::{held_object, unpinned};
 use named::own_named;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -116,6 +83,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                 })
                 .collect();
+            let made_by_generic =
+                self.member_mappings(declared, &parameter_types, &object_behind_generic, span);
             // A method generic of its own binds the associated types its signature mentions,
             // as a function does, while its member is written.
             let own_parameters = function
@@ -197,8 +166,9 @@ impl<'a> TsCodegen<'_, 'a> {
             let mut params: Vec<_> = parameter_types
                 .iter()
                 .zip(&object_behind_generic)
+                .zip(&made_by_generic)
                 .enumerate()
-                .map(|(index, (ty, either))| JsParam {
+                .map(|(index, ((ty, either), made))| JsParam {
                     name: format!("arg{index}"),
                     ty: Some(
                         if self.hasher_parameter(
@@ -215,6 +185,8 @@ impl<'a> TsCodegen<'_, 'a> {
                                     vec![self.compile_type(ty)],
                                 ),
                             ])
+                        } else if made.is_some() {
+                            self.taken_type(ty)
                         } else {
                             self.compile_type(ty)
                         },
@@ -225,12 +197,16 @@ impl<'a> TsCodegen<'_, 'a> {
             let mut arguments: Vec<_> = params
                 .iter()
                 .zip(&object_behind_generic)
-                .map(|(param, either)| {
+                .zip(made_by_generic)
+                .map(|((param, either), made)| {
                     let argument = self.js.ident(&param.name);
                     if *either {
                         self.js.call(self.runtime(RuntimeValue::Deref), [argument])
                     } else {
-                        argument
+                        match made {
+                            Some(mapping) => self.js.call(mapping, [argument]),
+                            None => argument,
+                        }
                     }
                 })
                 .collect();

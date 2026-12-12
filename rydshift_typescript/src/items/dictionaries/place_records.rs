@@ -99,7 +99,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // What an equality binds the projection to decides how it is borrowed.
         let bound = self.fixed_projection(borrowed);
         let output = if mutable || matches!(borrowed, Type::Slice(_)) {
-            self.mutable_target(bound.as_ref().unwrap_or(borrowed))
+            self.of_either(|| self.mutable_target(bound.as_ref().unwrap_or(borrowed)))
         } else {
             self.compile_type(&Type::Reference {
                 mutable,

@@ -123,6 +123,8 @@ runtime_names! {
         FieldRef => "fieldRef",
         RefRecord => "RefRecord",
         Deref => "deref",
+        DerefPlace => "derefPlace",
+        MappedRef => "mappedRef",
         AssignThrough => "assignThrough",
         AssignInPlace => "assignInPlace",
         AsRef => "asRef",

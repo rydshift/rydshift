@@ -4,7 +4,7 @@ use oxc_ast::ast::TSType;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::iterator_type::StdIterator;
 use rydshift_ir::std_item::proc_macro::ProcMacroType;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::{IntType, Ty, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::types::RuntimeType;
@@ -96,9 +96,15 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::MapIntoKeys => part(0),
             // Each item is a slice of the elements.
             StdType::Windows | StdType::Chunks => js.ty_array(part(0)),
-            StdType::SliceIterMut => {
-                self.runtime_type_with_arguments(RuntimeType::Ref, vec![part(0)])
-            }
+            StdType::SliceIterMut => arguments.first().map_or_else(
+                || js.ty_never(),
+                |element| {
+                    self.compile_type(&Type::Reference {
+                        mutable: true,
+                        pointee: Ty::new(element.clone()),
+                    })
+                },
+            ),
             StdType::CharIndices => {
                 let offset = match self.program.integers {
                     IntegerHolding::Exact => js.ty_union(vec![js.ty_number(), js.ty_bigint()]),

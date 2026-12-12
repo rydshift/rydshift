@@ -1,6 +1,8 @@
 //! Closure expressions.
 
+mod called;
 mod crossing;
+mod taken;
 mod trait_functions;
 
 pub(crate) use crossing::{ClosureSupply, Crossing};
@@ -8,10 +10,10 @@ pub(crate) use trait_functions::TraitFunctionValue;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::call::Proof;
-use rydshift_ir::expression::{CallReceiver, Capture, ClosureKind, Expression};
+use rydshift_ir::expression::{Capture, ClosureKind, Expression};
 use rydshift_ir::item::Param;
 use rydshift_ir::std_sites::LibrarySite;
-use rydshift_ir::symbol::{CallerLocation, LocalId, SpanId, StdPanicSite};
+use rydshift_ir::symbol::{LocalId, SpanId, StdPanicSite};
 use rydshift_ir::types::{Ty, Type, Tys};
 
 use super::super::body::Dest;
@@ -19,7 +21,6 @@ use super::super::js::Param as JsParam;
 use super::super::names::value_case;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::ClosureMethod;
-use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::methods::FutureMethod;
 use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::trait_records::TraitRecordMember;
@@ -154,10 +155,11 @@ impl<'a> TsCodegen<'_, 'a> {
         let tracks = matches!(ty, Type::Function { caller, .. } if caller.tracks());
         let function = match kind {
             ClosureKind::Function | ClosureKind::StandardFunction => {
-                self.closure_function(kind, params, body, Vec::new(), tracks)
+                self.closure_function(kind, params, body, Vec::new(), tracks, span)
             }
             ClosureKind::Coroutine { .. } => {
-                let generator = self.closure_function(kind, params, body, owned_drops(), false);
+                let generator =
+                    self.closure_function(kind, params, body, owned_drops(), false, span);
                 let mut arguments = vec![generator];
                 if !owned.is_empty() {
                     arguments.push(js.arrow(Vec::new(), Some(js.ty_void()), owned_drops()));
@@ -309,92 +311,6 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// A call of a callable value. One that consumes a closure which owns captured values
-    /// drops what the closure still holds when the call ends, however it ends.
-    pub(crate) fn call_value(
-        &self,
-        callee: &Expression,
-        arguments: &[Expression],
-        receiver: CallReceiver,
-        callers: (Option<CallerLocation>, Option<CallerLocation>),
-        output: &Type,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let js = &self.js;
-        let called = self.compile_expr(callee);
-        // A mutable reference to a callable type parameter can be either the callable object
-        // itself or a `Ref` when the caller's place must be replaceable, and one to any other
-        // boxed place is its `Ref`. Read through it before invoking it so a preceding
-        // `*function = other` is observed.
-        let called = match &callee.ty {
-            ty if self.generic_reference(ty) => {
-                js.call(self.runtime(RuntimeValue::Deref), [called])
-            }
-            Type::Reference {
-                mutable: true,
-                pointee,
-            } if self.reference_is_boxed(pointee) => {
-                js.member(called, ReferenceField::Value.as_str())
-            }
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Reference { .. }
-            | Type::RawPointer { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Host(_)
-            | Type::Adt(..)
-            | Type::Std(..)
-            | Type::Parameter(_)
-            | Type::Projection { .. } => called,
-        };
-        // An object whose trait has a function supertrait is called as the function it holds,
-        // and dropped, where the call consumes it, as the object.
-        let function = |object: JsExpression<'a>| {
-            if self.callable_object(&callee.ty) {
-                self.object_function(object)
-            } else {
-                object
-            }
-        };
-        let arguments: Vec<&Expression> = arguments.iter().collect();
-        // What may be a `#[track_caller]` closure is handed the locations the driver gives.
-        let located = |mut values: Vec<JsExpression<'a>>| {
-            if callers.0.is_some() {
-                values.extend(self.handed_caller(callers.0, span));
-                values.extend(self.handed_caller(callers.1, span));
-            }
-            values
-        };
-        if receiver == CallReceiver::Borrowed || !self.needs_drop(&callee.ty) {
-            return js.call(function(called), located(self.operands(&arguments)));
-        }
-        let name = self.spill("once", called, &callee.ty);
-        let values = located(self.operands(&arguments));
-        let call = js.call(function(js.ident(&name)), values);
-        let finalizer: Vec<_> = self
-            .drop_call(&callee.ty, js.ident(&name))
-            .into_iter()
-            .collect();
-        if matches!(output, Type::Unit | Type::Never) {
-            self.push(self.cleanup(vec![js.expr_stmt(call)], finalizer));
-            return js.undefined();
-        }
-        let slot = self.temp("v");
-        self.push(js.let_decl(&slot, Some(self.compile_type(output)), None, false));
-        let store = js.expr_stmt(js.assign(js.target_ident(&slot), call));
-        self.push(self.cleanup(vec![store], finalizer));
-        js.ident(&slot)
-    }
-
     /// The function a closure is, or the generator an async block runs as. `finally` is what
     /// the body does last however it ends.
     fn closure_function(
@@ -404,7 +320,12 @@ impl<'a> TsCodegen<'_, 'a> {
         body: &Expression,
         finally: Vec<Statement<'a>>,
         tracks: bool,
+        span: SpanId,
     ) -> JsExpression<'a> {
+        // A callable only the standard library calls is handed references as they are held here.
+        let handed_by_any = matches!(kind, ClosureKind::Function)
+            && !self.standard_callables.borrow().contains(&span);
+        let mut taken = Vec::new();
         let mut emitted: Vec<JsParam<'a>> = params
             .iter()
             .map(|param| {
@@ -413,6 +334,23 @@ impl<'a> TsCodegen<'_, 'a> {
                     .get()
                     .and_then(|body| body.local(param.local))
                     .map_or_else(|| "parameter".to_string(), |local| value_case(&local.name));
+                if handed_by_any && self.may_hold_made_reference(&param.ty) {
+                    let handed = self.temp("handed");
+                    let name = self.bind_local(param.local, &wanted);
+                    let value = self.retyped(self.js.ident(&handed), &param.ty);
+                    let ty = self.taken_type(&param.ty);
+                    let mutable = self
+                        .body
+                        .get()
+                        .and_then(|body| body.local(param.local))
+                        .is_some_and(|local| local.mutable);
+                    taken.push((param, name, mutable, value));
+                    return JsParam {
+                        name: handed,
+                        ty: Some(ty),
+                        optional: false,
+                    };
+                }
                 JsParam {
                     name: self.bind_local(param.local, &wanted),
                     ty: Some(self.compile_type(&param.ty)),
@@ -430,7 +368,19 @@ impl<'a> TsCodegen<'_, 'a> {
         // closure's is its own.
         let resumed = matches!(kind, ClosureKind::Coroutine { caller } if caller.tracks());
         let outer = self.resumed_caller.replace(resumed);
-        let statements = self.bind_parameters(params, || self.expression_into(body, &Dest::Return));
+        let mut statements = self.collect(|| {
+            for (param, name, mutable, value) in taken {
+                let value = self.taken_from_any(value, &param.ty, param.span);
+                self.push(self.js.let_decl(
+                    &name,
+                    Some(self.compile_type(&param.ty)),
+                    Some(value),
+                    !mutable,
+                ));
+            }
+        });
+        statements
+            .extend(self.bind_parameters(params, || self.expression_into(body, &Dest::Return)));
         self.resumed_caller.set(outer);
         let statements = if finally.is_empty() {
             statements

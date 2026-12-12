@@ -13,6 +13,7 @@ use super::super::runtime::javascript::std_field_member;
 use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::vec::VecMethod;
 use super::super::{TsCodegen, index_number};
+use super::program_callables::references::FieldPlace;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn index_read(
@@ -84,7 +85,16 @@ impl<'a> TsCodegen<'_, 'a> {
         let base_ty = &without_copy(base).ty;
         let base = self.compile_expr(without_copy(base));
         match self.naming.fields.get(&(*symbol, *variant, *field)) {
-            Some(key) => self.struct_field(base, base_ty, key, &expression.ty),
+            Some(key) => self.field_given(
+                self.struct_field(base, base_ty, key, &expression.ty),
+                FieldPlace {
+                    symbol: *symbol,
+                    variant: *variant,
+                    field: *field,
+                },
+                &expression.ty,
+                expression.span,
+            ),
             None => self.rejected(expression.span, "rydshift: unresolved field name"),
         }
     }

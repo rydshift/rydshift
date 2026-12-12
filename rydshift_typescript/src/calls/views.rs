@@ -195,11 +195,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ) | StdType::SliceIter
                     | StdType::SliceIterMut
             ) && held.first() == Some(element.as_ref());
-            let boxed_places = places
-                && self.reference_is_boxed(&Type::Reference {
-                    mutable: true,
-                    pointee: element.clone(),
-                });
+            let boxed_places = places && self.reference_is_boxed(element);
             let method = holds_elements.then_some(if boxed_places {
                 IteratorMethod::AsPlacesSlice
             } else {

@@ -35,19 +35,16 @@ mod values;
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::body::MoveSite;
-use rydshift_ir::call::CallItem;
 use rydshift_ir::crossing::{Crossing, CrossingStep, IntegerSite};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::ConstantRead;
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::symbol::CallerLocation;
 use rydshift_ir::types::Type;
 
 use super::TsCodegen;
 use super::body::Dest;
 use super::calls::crossing::Narrowing;
-use super::host::functions::plain_function;
 use super::runtime::RuntimeValue;
 use super::runtime::javascript::{ArrayMember, ReferenceField};
 use super::runtime::trait_records::{TraitMethod, TraitRecordMember};
@@ -93,20 +90,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.static_cell(*symbol, expression.span),
                 ReferenceField::Value.as_str(),
             ),
-            ExpressionKind::Function(call) => {
-                // The function itself is registered by its key; a function that hands it what it
-                // is called at is the same function wherever code of no type parameters makes it.
-                let named = matches!(call.item, CallItem::Function(symbol)
-                    if plain_function(self.index, symbol))
-                    && call.caller != Some(CallerLocation::Handed);
-                if named {
-                    self.function_value(call, &expression.ty, expression.span)
-                } else {
-                    self.hoisted_value(expression.span, &expression.ty, || {
-                        self.function_value(call, &expression.ty, expression.span)
-                    })
-                }
-            }
+            ExpressionKind::Function(call) => self.function_item(call, expression),
             ExpressionKind::Constructor {
                 symbol,
                 variant,
@@ -177,18 +161,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 proof,
                 own,
                 caller,
-            } => self.hoisted_value(expression.span, &expression.ty, || {
-                self.trait_function(
-                    TraitFunctionValue {
-                        method: *method,
-                        proof,
-                        own,
-                        caller: *caller,
-                    },
-                    &expression.ty,
-                    expression.span,
-                )
-            }),
+            } => self.trait_function_item(
+                TraitFunctionValue {
+                    method: *method,
+                    proof,
+                    own,
+                    caller: *caller,
+                },
+                expression,
+            ),
             ExpressionKind::Unary {
                 op,
                 operand,

@@ -1,9 +1,9 @@
 //! The arguments of a call of a function of the crate, as the function takes them.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::Call;
+use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -13,7 +13,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
 use super::construction::mutable_slice_source;
-use super::program_callables::Called;
+use super::program_callables::{Called, Turning};
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `value`, the argument at `index` of a call of `callee`: a hasher of the crate's as the
@@ -40,6 +40,10 @@ impl<'a> TsCodegen<'_, 'a> {
             if self
                 .callable_parameter_type(pointee, callee.parent_generics, &callee.function.generics)
                 .is_some());
+        let turning = Turning::Callables(Called {
+            call,
+            generics: (callee.parent_generics, &callee.function.generics),
+        });
         let value = match &argument.ty {
             ty if callable && self.generic_reference(ty) => {
                 self.js.call(self.runtime(RuntimeValue::Deref), [value])
@@ -58,27 +62,13 @@ impl<'a> TsCodegen<'_, 'a> {
             // A value of a type of the program's that implements a function trait is the
             // function generic code takes, there or inside what holds it.
             ty if callable => self.program_callable(value, ty, call.callable_proofs(), span),
-            ty if self.holds_program_callable(
-                &declared,
-                ty,
-                Called {
-                    call,
-                    generics: (callee.parent_generics, &callee.function.generics),
-                },
-            ) =>
-            {
-                self.program_callables_in(
-                    value,
-                    &declared,
-                    ty,
-                    Called {
-                        call,
-                        generics: (callee.parent_generics, &callee.function.generics),
-                    },
-                    span,
-                )
+            ty if self.holds_turned(&declared, ty, turning) => {
+                self.program_callables_in(value, &declared, ty, turning, span)
             }
-            _ => value,
+            ty if self.stepped_behind_reference(&declared, ty, callee) => {
+                self.js.member(value, ReferenceField::Value.as_str())
+            }
+            ty => self.lent_references(value, Some(&declared), ty, span),
         };
         if !matches!(
             declared.as_ref(),
@@ -100,6 +90,39 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Vec, VecMethod::SliceMut.as_str()),
             [self.js.ident(&name), self.js.number(0.0), length],
         )
+    }
+
+    /// Whether `handed`, a `&mut` of a mutable reference the caller holds as a reference object,
+    /// is of what `callee` declares an iterator, which it steps as the object it is.
+    fn stepped_behind_reference(
+        &self,
+        declared: &Type,
+        handed: &Type,
+        callee: &FunctionDeclaration<'_>,
+    ) -> bool {
+        let (
+            Type::Reference {
+                mutable: true,
+                pointee: stepped,
+            },
+            Type::Reference {
+                mutable: true,
+                pointee: held,
+            },
+        ) = (declared, handed)
+        else {
+            return false;
+        };
+        matches!(held.as_ref(), Type::Reference { mutable: true, .. })
+            && self.reference_is_boxed(held)
+            && callee
+                .parent_generics
+                .into_iter()
+                .chain([&callee.function.generics])
+                .flat_map(|generics| &generics.bounds)
+                .any(|bound| {
+                    bound.trait_id == TraitId::Std(StdTrait::Iterator) && bound.self_ty == **stepped
+                })
     }
 
     /// `value`, the pair of a struct of the crate's that holds a trait object in its last field

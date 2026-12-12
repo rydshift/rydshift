@@ -66,7 +66,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{GenericParamId, TraitRef};
 use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::plugin::Islands;
-use rydshift_ir::symbol::{CrateKey, LocalId, SymbolId, TargetId};
+use rydshift_ir::symbol::{CrateKey, LocalId, SpanId, SymbolId, TargetId};
 use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, Module};
 
@@ -341,6 +341,11 @@ pub struct TsCodegen<'ir, 'a> {
     lent_restores: RefCell<Vec<Statement<'a>>>,
     /// The structs and enums whose fields are being turned for generic code, outermost first.
     converting_adts: RefCell<Vec<expressions::program_callables::fields::Converting>>,
+    /// Whether a type held as another declares it holds a mutable reference generic code makes.
+    reference_holders: RefCell<expressions::program_callables::references::Holders>,
+    /// The callables written as arguments of the standard library's functions, which hand them
+    /// references as the caller holds them.
+    standard_callables: RefCell<HashSet<SpanId>>,
     recursive_types: RefCell<BTreeMap<SymbolId, String>>,
     /// The traits whose objects name their vtable by the trait's alias
     /// (`items/dictionaries/named.rs`).
@@ -365,6 +370,8 @@ pub struct TsCodegen<'ir, 'a> {
     /// Whether types are being written for the inside of a fat pointer, where a trait object
     /// is the concrete value.
     erase_dyn: Cell<bool>,
+    /// Whether types are written of what any code may hand: see `taken_type`.
+    either_references: Cell<bool>,
     /// The trait objects whose vtable's type is being written, which a record in it takes as
     /// whatever value the object was made of.
     erased_objects: RefCell<Vec<Type>>,
@@ -461,6 +468,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             closure_supply: RefCell::default(),
             lent_restores: RefCell::default(),
             converting_adts: RefCell::default(),
+            reference_holders: RefCell::default(),
+            standard_callables: RefCell::default(),
             recursive_types: RefCell::default(),
             named_vtables: std::cell::OnceCell::new(),
             recursive_to_platform: RefCell::default(),
@@ -474,6 +483,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             block_temporaries: RefCell::default(),
             root_temporary_holders: RefCell::default(),
             erase_dyn: Cell::new(false),
+            either_references: Cell::new(false),
             erased_objects: RefCell::default(),
             guarded_bindings: Cell::new(false),
             beside: Cell::new(false),

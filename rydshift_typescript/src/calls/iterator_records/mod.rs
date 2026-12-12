@@ -3,6 +3,7 @@
 mod folds;
 mod forwarded;
 mod hints;
+mod items;
 
 use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
@@ -86,7 +87,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let mut arguments = vec![widen, narrow];
             arguments.extend(self.drop_function(item));
             // Of the object's own type, which the record steps and the code that holds it drops.
-            return Some(self.js.call_typed(
+            let record = self.js.call_typed(
                 self.runtime_member(RuntimeValue::Iter, IteratorMethod::ObjectRecord.as_str()),
                 vec![
                     self.compile_type(bound.trait_ref.self_ty.peel_references()),
@@ -94,7 +95,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.compile_type(&Type::Int(IntType::Usize)),
                 ],
                 arguments,
-            ));
+            );
+            return Some(self.items_as_held(record, None, item, span));
         }
         let Type::Adt(symbol, _, _) = bound.trait_ref.self_ty.peel_references() else {
             let next = self.iterator_member(&bound.trait_ref.self_ty, |iterator| {
@@ -330,7 +332,8 @@ impl<'a> TsCodegen<'_, 'a> {
             &implementation.generics,
             &bound.type_arguments,
         );
-        Some(self.iterator_record_value(next, size_hint, overrides, Some(&item)))
+        let record = self.iterator_record_value(next, size_hint, overrides, Some(&item));
+        Some(self.items_as_held(record, Some(&item_type.ty), &item, span))
     }
 
     /// A member of an `Iterator` record: a function of the iterator.

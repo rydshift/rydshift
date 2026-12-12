@@ -130,7 +130,7 @@ impl<'a> TsCodegen<'_, 'a> {
             if mentions_self(&fixed(ty, Some(&Type::Unit))) {
                 self.js.ty_unknown()
             } else {
-                self.compile_type(&known(ty))
+                self.method_output(ty, &known(ty))
             }
         };
         let methods = trait_item

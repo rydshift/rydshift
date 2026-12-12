@@ -99,7 +99,7 @@ impl<'a> TsCodegen<'_, 'a> {
         own: OwnArguments<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let mut values = self.operands(arguments).into_iter();
+        let mut values = self.method_arguments(method, arguments, span).into_iter();
         let Some(receiver) = values.next() else {
             return self.rejected(span, "rydshift: virtual call without a receiver");
         };

@@ -461,7 +461,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         ty: Some(borrow(self_ty)),
                         optional: false,
                     }],
-                    borrow(bound.types().next().unwrap_or(self_ty)),
+                    self.of_either(|| borrow(bound.types().next().unwrap_or(self_ty))),
                 )])
             }
             // What generic code makes, takes apart and makes again of a `Try` type.

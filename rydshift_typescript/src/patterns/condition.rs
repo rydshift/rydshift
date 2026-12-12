@@ -8,6 +8,7 @@ use rydshift_ir::symbol::{LocalId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
+use super::super::expressions::program_callables::references::FieldPlace;
 use super::super::place::{PatternIndex, PatternPlace};
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::{AdtField, ArrayMember};
@@ -143,8 +144,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 symbol,
                 variant,
                 fields,
-                ..
-            } => self.adt_conditions(*symbol, *variant, fields, place),
+                ty,
+            } => self.adt_conditions(*symbol, *variant, fields, ty, place),
             Pattern::StdAdt {
                 constructor,
                 fields,
@@ -297,6 +298,7 @@ impl<'a> TsCodegen<'_, 'a> {
         symbol: SymbolId,
         variant: usize,
         fields: &[(usize, Pattern)],
+        ty: &Type,
         place: &PatternPlace,
     ) -> JsExpression<'a> {
         let Some(definition) = self
@@ -331,7 +333,17 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         for (field, pattern) in fields {
             if let Some(key) = self.naming.fields.get(&(symbol, variant, *field)) {
-                let field_place = place.clone().field(key);
+                let field_place = FieldPlace {
+                    symbol,
+                    variant,
+                    field: *field,
+                };
+                let held = place.clone().field(key);
+                let declared_at = self.krate.symbols.get(symbol).map(|symbol| symbol.span);
+                let field_place = match (self.matched_field_type(ty, field_place), declared_at) {
+                    (Some(actual), Some(span)) => held.given(self, field_place, &actual, span),
+                    (Some(_) | None, _) => held,
+                };
                 conditions.push(self.pattern_place_condition(pattern, &field_place));
             }
         }

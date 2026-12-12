@@ -17,6 +17,8 @@ pub enum IteratorMethod {
     MutRefRecord,
     /// An iterator record called through a `RefMut` of its iterator.
     BorrowedRecord,
+    /// A record whose items are made what code that names their type holds.
+    TurnedRecord,
     /// A double-ended iterator record called through a `RefMut`.
     BorrowedDoubleEndedRecord,
     /// An exact-size iterator record called through a `RefMut`.
@@ -42,6 +44,7 @@ impl IteratorMethod {
             Self::ObjectRecord => "objectRecord",
             Self::ObjectMembers => "objectMembers",
             Self::MutRefRecord => "mutRefRecord",
+            Self::TurnedRecord => "turnedRecord",
             Self::BorrowedRecord => "borrowedRecord",
             Self::BorrowedDoubleEndedRecord => "borrowedDoubleEndedRecord",
             Self::BorrowedExactSizeRecord => "borrowedExactSizeRecord",

@@ -119,7 +119,7 @@ part of a slice lends is an array whose element reads and writes reach the slice
 slice of such arrays, and writing an array into it writes its elements. `as_flattened_mut` lends the
 arrays' elements through the same view (`vec/array-chunks.ts`). `TryFrom<Rc<[T]>>` of `Rc<[T; N]>`
 hands back the same `Rc`. A `&mut` of a shared reference, of a mutable one to a slice or an array,
-or of a function is a reference object (`boxed_mutable_reference`): writing through it makes the
+of a mutable one to an object, or of a function is a reference object (`boxed_mutable_reference`): writing through it makes the
 reference view another place, and leaves what it viewed as it was. Calling the function reads it
 from that reference. Indices handed to slice, text and collection runtime operations keep the
 program's exact hybrid or bigint `usize`; the operation checks the exact value before converting a

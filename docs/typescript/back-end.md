@@ -115,6 +115,18 @@ operations, including an object such as `PeekMut` that also acts as a reference 
 An associated type fixed to a slice is resolved before that representation choice, so its mutable
 reference is an array-or-slice view instead of a reference to an owned array.
 
+Generic code borrows a place of its type parameter as a `Ref`, where code that names the type holds
+a `&mut` of an object as the object. Neither form can be told from the value's type alone, so a
+value that may hold a reference generic code made is turned where it enters code that names the
+type (`expressions/program_callables/references.rs`): what a generic function, a trait's method, a
+closure or a future gives; a field declared of a type parameter, as it is read or matched; an
+argument of a callable any code may call; what an impl's method takes through its record; and the
+items of an iterator stepped through a record (`Iter.turnedRecord`). `derefPlace` opens the
+`Ref`, and leaves a guard, an object of its own. What holds references is turned in place, and
+what is lent to generic code turned is turned back as the call ends. Whether a type can hold one is
+asked of the type once (`holds.rs`), so a program whose generic code gives no mutable reference
+writes nothing for it.
+
 ## Raw pointers
 
 `Rc::into_raw` and `Arc::into_raw` leave the count as it is, and the runtime keeps which allocation

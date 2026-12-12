@@ -3,7 +3,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -76,7 +76,7 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             // A double-ended or exact-size object's own methods are its principal's record's,
             // beside `Iterator`'s: of each, what the vtable reaches.
-            let principal = if let Type::TraitObject(object) = iterated {
+            let principal = if let Type::TraitObject(object) = &iterated {
                 Some(object.trait_id)
             } else {
                 None
@@ -96,6 +96,10 @@ impl<'a> TsCodegen<'_, 'a> {
             ];
             records.extend(extension.map(|principal| self.js.member(vtable(), principal.as_str())));
             let record = self.object_members(records);
+            let record = match iterated_item(&iterated) {
+                Some(item) => self.items_as_held(record, None, item, span),
+                None => record,
+            };
             // Stepping takes the iterator by `&mut`, and is handed a place of it.
             let data = self.object_place(self.js.ident(&object));
             return self.js.call(
@@ -138,6 +142,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 _ => records.push(self.js.object_of_spreads(extensions)),
             }
             let record = self.object_members(records);
+            let record = match iterated_item(held) {
+                Some(item) => self.items_as_held(record, None, item, span),
+                None => record,
+            };
             // Stepping takes the iterator by `&mut`, and is handed a place of it.
             let data = self.object_place(self.js.ident(&object));
             return self.js.call(
@@ -159,6 +167,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.js.undefined();
             };
             let record = self.object_members(vec![member]);
+            let record = match iterated_item(&bound.trait_ref.self_ty) {
+                Some(item) => self.items_as_held(record, None, item, span),
+                None => record,
+            };
             // Stepping takes the iterator by `&mut`, and is handed a place of it.
             let data = self.object_place(self.js.ident(&object));
             return self.js.call(
@@ -180,7 +192,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     TraitId::Std(StdTrait::DoubleEndedIterator | StdTrait::ExactSizeIterator)
                 ) && proof.trait_ref.self_ty == bound.trait_ref.self_ty
             })
-            .filter_map(|proof| self.trait_record(proof, span))
+            .filter_map(|proof| {
+                let extension = self.trait_record(proof, span)?;
+                Some(self.proved_items(extension, bound, span))
+            })
             .collect();
         let record = if extensions.is_empty() {
             record
@@ -295,4 +310,18 @@ impl TsCodegen<'_, '_> {
         }
         reached
     }
+}
+
+/// What the trait object `ty` yields, where it names what it yields.
+fn iterated_item(ty: &Type) -> Option<&Type> {
+    let Type::TraitObject(object) = ty.peel_references() else {
+        return None;
+    };
+    object.iterator_item().or_else(|| {
+        object
+            .associated
+            .iter()
+            .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Item))
+            .map(|(_, item)| item)
+    })
 }

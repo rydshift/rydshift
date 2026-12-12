@@ -1,6 +1,6 @@
 //! Resolved calls.
 
-mod references;
+mod given;
 mod type_arguments;
 
 use oxc_ast::ast::Expression as JsExpression;
@@ -19,7 +19,7 @@ use super::super::js::Param as JsParam;
 use super::super::names::Positional;
 use super::super::names::value_case;
 use super::super::runtime::trait_records::TraitMethod;
-use super::program_callables::Called;
+use super::program_callables::{Called, Turning};
 use super::trait_calls::OwnArguments;
 use crate::calls::records::members::runtime_dictionary;
 use crate::calls::std_traits::StdTraitCall;
@@ -43,12 +43,17 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         self.caller_consumed.set(false);
-        if let Some(provided) = call.provided.as_deref()
-            && let Some(called) = self.provided_call(provided, call, arguments, output, span)
-        {
-            return called;
-        }
-        self.dispatched_call(call, arguments, output, span)
+        self.hands_standard_callables(call, arguments);
+        // What the arguments lend turned for the call is turned back as it ends.
+        let outer = self.lent_restores.take();
+        let called = call
+            .provided
+            .as_deref()
+            .and_then(|provided| self.provided_call(provided, call, arguments, output, span))
+            .unwrap_or_else(|| self.dispatched_call(call, arguments, output, span));
+        let restores = self.lent_restores.replace(outer);
+        let called = self.restored_after(called, restores, output);
+        self.given_back(called, call, output, span)
     }
 
     pub(super) fn dispatched_call(
@@ -90,11 +95,6 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.js
                         .call_typed(self.symbol(*symbol, span), type_arguments, values)
                 };
-                // Generic code hands back whatever reference it holds, alone or in a tuple.
-                let called = match self.index.function(*symbol) {
-                    Some(callee) => self.adapted_references(called, &callee.function.output, output),
-                    None => called,
-                };
                 // What generic code gives back of a value of the program's it took as a function
                 // is that value again.
                 let called = self.restored_after(called, restores, output);
@@ -103,10 +103,10 @@ impl<'a> TsCodegen<'_, 'a> {
                         called,
                         &callee.function.output,
                         output,
-                        Called {
+                        Turning::Callables(Called {
                             call,
                             generics: (callee.parent_generics, &callee.function.generics),
-                        },
+                        }),
                         span,
                     ),
                     None => called,
@@ -181,7 +181,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(symbol) = self.krate.symbols.get(*method) else {
                     return self.rejected(span, "rydshift: trait method without its name");
                 };
-                let mut values = self.operands(&arguments);
+                let mut values = self.method_arguments(*method, &arguments, span);
                 values.extend(self.method_generic_arguments(
                     *trait_id,
                     *method,
@@ -456,6 +456,11 @@ impl<'a> TsCodegen<'_, 'a> {
             self.explicit_type_arguments(call, *symbol, params, output),
             values,
         );
+        let declared = self
+            .index
+            .function(*symbol)
+            .map(|callee| &callee.function.output);
+        let called = self.given_as_declared(called, declared, output);
         self.js.arrow(
             parameters,
             Some(self.compile_type(output)),

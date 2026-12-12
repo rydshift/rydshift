@@ -11,7 +11,8 @@ use rydshift_ir::types::Type;
 use super::super::super::TsCodegen;
 use super::super::super::js::Param as JsParam;
 use super::super::super::runtime::javascript::AdtField;
-use super::Called;
+use super::Turning;
+use super::holds::declared_field;
 
 /// Which way a conversion goes: into what generic code takes, or back to the program's values.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -30,55 +31,7 @@ pub(crate) struct Converting {
     recurs: bool,
 }
 
-/// rustc's default `recursion_limit`, past which it instantiates no type.
-const RECURSION_LIMIT: usize = 128;
-
 impl<'a> TsCodegen<'_, 'a> {
-    /// Whether the struct or enum `actual`, which the callee declares as `declared`, holds a
-    /// value of the program's that implements a function trait in a field generic code takes as
-    /// a function.
-    pub(super) fn adt_holds_program_callable(
-        &self,
-        declared: &Type,
-        actual: &Type,
-        Called { call, generics }: Called<'_>,
-        within: &mut Vec<Type>,
-    ) -> bool {
-        let (Type::Adt(symbol, held, held_constants), Type::Adt(made_symbol, made, made_constants)) =
-            (declared, actual)
-        else {
-            return false;
-        };
-        // A type that holds itself is met again; one whose arguments grow as it nests holds no
-        // value deeper than rustc instantiates a type.
-        let nested = within
-            .iter()
-            .filter(|outer| matches!(outer, Type::Adt(outer_symbol, ..) if outer_symbol == symbol))
-            .count();
-        if symbol != made_symbol || within.contains(actual) || nested >= RECURSION_LIMIT {
-            return false;
-        }
-        let Some(adt) = self.index.adt(*symbol) else {
-            return false;
-        };
-        let Representation::Fields(fields) = &adt.representation else {
-            return false;
-        };
-        within.push(actual.clone());
-        let holds = fields.variants.iter().any(|variant| {
-            variant.fields.iter().any(|field| {
-                self.holds_program_callable_within(
-                    &adt.field_type(&field.ty, held, held_constants),
-                    &adt.field_type(&field.ty, made, made_constants),
-                    Called { call, generics },
-                    within,
-                )
-            })
-        });
-        let _left = within.pop();
-        holds
-    }
-
     /// Statements that turn each field of `value`, a struct or an enum of type `actual` the callee
     /// declares as `declared`, that holds a value of the program's that implements a function
     /// trait into what generic code takes, or back, in place.
@@ -86,7 +39,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         value: &str,
         (declared, actual): (&Type, &Type),
-        Called { call, generics }: Called<'_>,
+        turning: Turning<'_>,
         direction: Direction,
         span: SpanId,
     ) -> Vec<Statement<'a>> {
@@ -117,13 +70,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 function: function.clone(),
                 recurs: false,
             });
-            let statements = self.adt_fields_turned(
-                value,
-                (declared, actual),
-                Called { call, generics },
-                direction,
-                span,
-            );
+            let statements =
+                self.adt_fields_turned(value, (declared, actual), turning, direction, span);
             let recurs = self
                 .converting_adts
                 .borrow_mut()
@@ -158,7 +106,7 @@ impl<'a> TsCodegen<'_, 'a> {
         &self,
         value: &str,
         (declared, actual): (&Type, &Type),
-        Called { call, generics }: Called<'_>,
+        turning: Turning<'_>,
         direction: Direction,
         span: SpanId,
     ) -> Vec<Statement<'a>> {
@@ -174,17 +122,16 @@ impl<'a> TsCodegen<'_, 'a> {
         let Representation::Fields(fields) = &adt.representation else {
             return Vec::new();
         };
+        let turning = turning.inside();
         let mut statements = Vec::new();
         for (variant_index, variant) in fields.variants.iter().enumerate() {
             let mut converted = Vec::new();
             for (field_index, field) in variant.fields.iter().enumerate() {
-                let field_declared = adt.field_type(&field.ty, held, held_constants);
+                let field_declared = declared_field(adt, field, (held, held_constants), turning);
                 let field_actual = adt.field_type(&field.ty, made, made_constants);
-                if !self.holds_program_callable(
-                    &field_declared,
-                    &field_actual,
-                    Called { call, generics },
-                ) {
+                if !self.holds_turned(&field_declared, &field_actual, turning)
+                    || self.turned_as_read(&field_declared, &field_actual, turning)
+                {
                     continue;
                 }
                 let Some(key) = self
@@ -203,14 +150,14 @@ impl<'a> TsCodegen<'_, 'a> {
                             read,
                             &field_declared,
                             &field_actual,
-                            Called { call, generics },
+                            turning,
                             span,
                         ),
                         Direction::GivenBack => self.program_values_in(
                             read,
                             &field_declared,
                             &field_actual,
-                            Called { call, generics },
+                            turning,
                             span,
                         ),
                     });

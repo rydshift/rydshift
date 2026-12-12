@@ -11,32 +11,45 @@ use super::super::super::TsCodegen;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::dynamic::ClosureMethod;
 use super::super::super::runtime::option_result::OptionResultMethod;
-use super::Called;
 use super::fields::Direction;
-use super::{held_by, shared, transparent};
+use super::{Called, Turning, held_by, shared, transparent};
 use crate::index_number;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `value`, which a call gives back as the callee declares `declared`, of the caller's type
     /// `actual`: each function generic code was handed for a value of the program's that
-    /// implements a function trait, that value again.
+    /// implements a function trait, that value again; or each mutable reference generic code made,
+    /// what code that names its type holds.
     pub(crate) fn program_values_in(
         &self,
         value: JsExpression<'a>,
         declared: &Type,
         actual: &Type,
-        Called { call, generics }: Called<'_>,
+        turning: Turning<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let (parent, own) = generics;
-        if !self.holds_program_callable(declared, actual, Called { call, generics }) {
+        if !self.holds_turned(declared, actual, turning) {
             return value;
         }
-        let direct = self
-            .callable_parameter_type(declared, parent, own)
-            .is_some()
-            || matches!(declared, Type::Reference { pointee, .. }
-                if self.callable_parameter_type(pointee, parent, own).is_some());
+        let (declared, turning) = Self::opened_for(declared, actual, turning);
+        let (direct, value) = match turning {
+            Turning::Callables(Called {
+                generics: (parent, own),
+                ..
+            }) => (
+                self.callable_parameter_type(declared, parent, own)
+                    .is_some()
+                    || matches!(declared, Type::Reference { pointee, .. }
+                        if self.callable_parameter_type(pointee, parent, own).is_some()),
+                value,
+            ),
+            Turning::References(origin) => {
+                match self.turned_reference_holder(value, declared, actual, origin, span) {
+                    Ok(turned) => return turned,
+                    Err(value) => (false, value),
+                }
+            }
+        };
         if direct {
             let held = self.js.call(
                 self.runtime_member(RuntimeValue::Closure, ClosureMethod::HeldBy.as_str()),
@@ -50,16 +63,10 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
         let mapping = |held: &Type, made: &Type| {
-            self.direction_mapping(
-                held,
-                made,
-                Called { call, generics },
-                Direction::GivenBack,
-                span,
-            )
+            self.direction_mapping(held, made, turning, Direction::GivenBack, span)
         };
         if let Some((held, made)) = transparent(declared, actual) {
-            return self.program_values_in(value, held, made, Called { call, generics }, span);
+            return self.program_values_in(value, held, made, turning, span);
         }
         if let Some((held, made)) = held_by(declared, actual, StdType::Option) {
             return self.js.call(
@@ -78,7 +85,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let converted = self.adt_fields_converted(
                 &given,
                 (declared, actual),
-                Called { call, generics },
+                turning,
                 Direction::GivenBack,
                 span,
             );
@@ -119,7 +126,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         self.js.ident(&tuple),
                         self.js.number(index_number(position)),
                     );
-                    self.program_values_in(part, held, made, Called { call, generics }, span)
+                    self.program_values_in(part, held, made, turning, span)
                 })
                 .collect();
             return JsExpression::new_ts_as_expression(
@@ -134,7 +141,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 value,
                 container,
                 actual,
-                Called { call, generics },
+                turning,
                 Direction::GivenBack,
                 span,
             );
@@ -144,26 +151,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 value,
                 items,
                 actual,
-                Called { call, generics },
+                turning,
                 Direction::GivenBack,
                 span,
             );
         }
         if let Some(parts) = shared::result_parts(declared, actual) {
-            return self.result_callables(
-                value,
-                parts,
-                Called { call, generics },
-                Direction::GivenBack,
-                span,
-            );
+            return self.result_callables(value, parts, turning, Direction::GivenBack, span);
         }
         if let Some(parts) = shared::variant_parts(declared, actual) {
             return self.variant_callables(
                 value,
                 parts,
                 actual,
-                Called { call, generics },
+                turning,
                 Direction::GivenBack,
                 span,
             );

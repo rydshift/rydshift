@@ -162,6 +162,7 @@ impl<'a> TsCodegen<'_, 'a> {
         } else {
             js.spread(std::iter::once(iterating).chain(joined))
         };
+        let stepping = self.proved_items(stepping, bound, span);
         Some(
             js.call(
                 self.runtime_member(
