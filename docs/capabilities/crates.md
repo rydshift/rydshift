@@ -20,6 +20,7 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `fixtures_dependent::projected_across` | held | held | not held | not held |
 | `fixtures_dependent::published` | held | held | not held | not held |
 | `fixtures_dependent::published_forms` | held | held | not held | not held |
+| `fixtures_dependent::sealed_across` | held | held | not held | not held |
 | `fixtures_dependent::sorted_callbacks` | held | held | not held | not held |
 | `fixtures_dependent::tracked_impl` | held | held | not held | not held |
 | `fixtures_edition2021::edition_tail_temporaries` | held | held | not held | not held |

@@ -130,10 +130,12 @@ pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
                     proof_symbols(proof, symbols);
                 }
             }
+            // Its record holds those of its trait's bounds, its supertraits' among them.
             for proof in implementation
                 .copy_parts
                 .iter()
                 .chain(&implementation.given)
+                .chain(implementation.trait_bounds.iter().flatten())
             {
                 proof_symbols(proof, symbols);
             }

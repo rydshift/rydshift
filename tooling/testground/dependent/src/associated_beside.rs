@@ -1,12 +1,16 @@
-//! Covers: fixtures_dependent::across_associated, fixtures_dependency_base::held.
+//! Covers: fixtures_dependent::across_associated, fixtures_dependent::sealed_across,
+//! fixtures_dependency_base::held, fixtures_dependency_base::sealed.
 //! An impl of a dependency's trait whose associated type is generic over a parameter of its own,
 //! whose proofs of the type's bounds need the identity of a type built of that parameter, which
 //! the dependency's generic code that uses the bound does not hand: looked up in the program's
-//! table by the identity of the parameter, which every use of the bound hands.
+//! table by the identity of the parameter, which every use of the bound hands. An impl of a trait
+//! whose supertrait the dependency keeps to itself holds the supertrait's record, which nothing
+//! else of the program names.
 
 use std::any::TypeId;
 
 use fixtures_dependency_base::held::{Holder, Measured, measured};
+use fixtures_dependency_base::sealed::{Reach, found, shown};
 
 struct Tagged<V>(V);
 
@@ -38,4 +42,6 @@ impl Holder for Local {
 pub fn main() {
     println!("{}", measured(&Local));
     println!("{}", Local.hold(1_u8).0.1);
+    println!("{}", found("sealed", &Reach { start: 2, end: 5 }));
+    println!("{}", shown(&vec![4_u8, 5]));
 }

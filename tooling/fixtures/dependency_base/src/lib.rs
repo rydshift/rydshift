@@ -5,6 +5,7 @@
 //! `$crate`.
 
 pub mod held;
+pub mod sealed;
 pub mod shapes;
 pub mod values;
 
