@@ -27,6 +27,7 @@ pub mod crossed_linked;
 pub mod crossed_ordered;
 pub mod crossed_paths;
 pub mod crossed_random;
+pub mod crossed_reexports;
 pub mod crossed_rows;
 pub mod crossed_scalars;
 pub mod crossed_sealed;

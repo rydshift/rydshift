@@ -47,6 +47,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_processes` | held | held | not held | not held |
 | `fixtures_islands::island_program` | held | held | not held | not held |
 | `fixtures_islands::island_random` | held | held | not held | not held |
+| `fixtures_islands::island_reexports` | held | held | not held | not held |
 | `fixtures_islands::island_rows` | held | held | not held | not held |
 | `fixtures_islands::island_scalars` | held | held | not held | not held |
 | `fixtures_islands::island_sealed_records` | held | held | not held | not held |
@@ -86,6 +87,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::crossed_ordered` | held | held | not held | not held |
 | `testground_islands::crossed_paths` | held | held | not held | not held |
 | `testground_islands::crossed_random` | held | held | not held | not held |
+| `testground_islands::crossed_reexports` | held | held | not held | not held |
 | `testground_islands::crossed_rows` | held | held | not held | not held |
 | `testground_islands::crossed_scalars` | held | held | not held | not held |
 | `testground_islands::crossed_sealed` | held | held | not held | not held |

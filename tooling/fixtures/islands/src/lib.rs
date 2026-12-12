@@ -47,6 +47,7 @@ pub mod island_pointer_sized;
 pub mod island_processes;
 pub mod island_program;
 pub mod island_random;
+pub mod island_reexports;
 pub mod island_rows;
 pub mod island_scalars;
 pub mod island_sealed_records;

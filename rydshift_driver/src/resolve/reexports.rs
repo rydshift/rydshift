@@ -11,6 +11,7 @@ use rydshift_ir::reexport::{Reexport, Reexports};
 use rydshift_ir::symbol::{ModuleId, SymbolId};
 use rydshift_ir::{Module, Origin};
 
+use super::classify::crossing::proxies::values::is_values_module_of_any;
 use super::declared::module_path;
 use super::{Resolver, local_crate_key};
 
@@ -129,6 +130,8 @@ impl<'tcx> Standing<'_, 'tcx> {
             let span = within.unwrap_or_else(|| self.written(child));
             let name = child.ident.name.to_string();
             match kind {
+                // The island values of a linked crate are the driver's, not what it declares.
+                DefKind::Mod if is_values_module_of_any(self.resolver.tcx, target) => {}
                 DefKind::Mod => {
                     let path: Vec<String> = path.iter().cloned().chain([name]).collect();
                     self.stand_for(target, path, span);

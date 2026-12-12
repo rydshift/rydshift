@@ -8,7 +8,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
-use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LocalDefId};
+use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{
     self, AssocKind, Clause, ClauseKind, IsRigid, PolyTraitRef, Region, Ty, TyCtxt, TypeFoldable,
 };
@@ -186,10 +186,15 @@ pub(super) const VALUE_PREFIX: &str = "__RydshiftIslandValue";
 
 /// Whether `module` is the module of island values the driver writes at the crate's root.
 pub(in crate::resolve) fn is_values_module(tcx: TyCtxt<'_>, module: LocalDefId) -> bool {
+    is_values_module_of_any(tcx, module.to_def_id())
+}
+
+/// Whether `module`, of this crate or of one it links, is its crate's module of island values.
+pub(in crate::resolve) fn is_values_module_of_any(tcx: TyCtxt<'_>, module: DefId) -> bool {
     tcx.def_kind(module) == DefKind::Mod
-        && tcx.opt_local_parent(module) == Some(CRATE_DEF_ID)
+        && tcx.opt_parent(module).is_some_and(DefId::is_crate_root)
         && tcx
-            .opt_item_name(module.to_def_id())
+            .opt_item_name(module)
             .is_some_and(|name| name.as_str() == MODULE)
 }
 
