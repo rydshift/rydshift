@@ -13,6 +13,7 @@ use std::path::Path;
 use std::process::ExitCode;
 
 use rydshift_ir::capacity::StringCapacity;
+use rydshift_ir::facility::Facility;
 use rydshift_ir::plugin::conformance::{
     Arguments, CheckReport, Conformance, Description, EntryNames, Layout, PanicLocations, Strategy,
     StrategyRun, answer,
@@ -70,8 +71,9 @@ fn description() -> Description {
             .collect(),
         reaches: crate::capabilities::hosts(),
         expresses: crate::capabilities::expressed(),
-        // Node's file system, which it reaches, locks no file.
-        facilities: BTreeSet::new(),
+        // Deno, which runs what the runner runs, locks files; Node refuses each lock as a system
+        // without `flock` does.
+        facilities: BTreeSet::from([Facility::FileLocks]),
     }
 }
 

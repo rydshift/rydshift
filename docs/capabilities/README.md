@@ -25,7 +25,7 @@ run them.
 | --- | --- | --- | --- | --- |
 | Platforms | Web | Apple | none | none |
 | Needs expressed | LayoutQuery, RawPointer | LayoutQuery, RawPointer, Threads | none | none |
-| Facilities | none | FileLocks | none | none |
+| Facilities | FileLocks | FileLocks | none | none |
 | Decisions | f32, formatting, holding, imports, runtime, strings | deployment, platform | none | none |
 
 A need a back end does not express is set aside for an island, or rejected where islands are off
@@ -54,11 +54,11 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Panics, binaries and exit status](panics.md) | 68 of 68 | 68 of 68 | 0 of 68 | 0 of 68 |
 | [Patterns](patterns.md) | 18 of 18 | 18 of 18 | 0 of 18 | 0 of 18 |
 | [Platforms and projects](platforms.md) | 18 of 18 | 39 of 39 | n/a | n/a |
-| [Rejections](rejections.md) | 52 of 52 | 43 of 43 | 0 of 26 | 0 of 26 |
+| [Rejections](rejections.md) | 51 of 51 | 43 of 43 | 0 of 26 | 0 of 26 |
 | [Text](text.md) | 17 of 17 | 17 of 17 | 0 of 17 | 0 of 17 |
 | [Threads and atomics](threads.md) | 20 of 20 | 20 of 20 | 0 of 20 | 0 of 20 |
 | [Traits, generics and trait objects](traits.md) | 140 of 140 | 140 of 140 | 0 of 140 | 0 of 140 |
-| [Translation settings and decisions](settings.md) | 35 of 35 | 21 of 21 | 0 of 20 | 0 of 20 |
+| [Translation settings and decisions](settings.md) | 36 of 36 | 21 of 21 | 0 of 20 | 0 of 20 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
 | Total | 967 of 967 | 965 of 965 | 0 of 908 | 0 of 908 |
 <!-- capabilities: end -->

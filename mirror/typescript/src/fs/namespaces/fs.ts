@@ -13,6 +13,7 @@ export {
 	openOptionsAppend, openOptionsCreate, openOptionsCreateNew, openOptionsCustomFlags, openOptionsMode, openOptionsNew,
 	openOptionsOpen, openOptionsRead, openOptionsTruncate, openOptionsWrite,
 } from "../file.ts";
+export { fileLock, fileLockShared, fileTryLock, fileTryLockShared, fileUnlock } from "../file-locks.ts";
 export {
 	fileCreateBuffered, fileOpenBuffered, fileSetModified, fileSetTimes, fileTimesNew, fileTimesSetAccessed,
 	fileTimesSetModified, setTimes, setTimesNofollow,

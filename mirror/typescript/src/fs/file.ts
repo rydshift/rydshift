@@ -1,18 +1,23 @@
 // `fs::File` and `fs::OpenOptions` as Rust's Unix library opens and reads a file. Node's `fs` has
 // no `lseek`, so the offset two handles of one open file share, as a duplicated descriptor shares
-// the kernel's open description, is held here, moved by each read, write and seek. Node has no
-// `flock` either: the TypeScript back end refuses a file's locks.
+// the kernel's open description, is held here, moved by each read, write and seek, and so is the
+// handle its locks are taken through (`file-locks.ts`).
 
 import { IoError, textError } from "../io/error.ts";
 import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import type { OsBytes } from "../path/os-str.ts";
 import { type HostFileSystem, hostPath, withFs, withPath } from "./host.ts";
+import type { LockHandle } from "./locks.ts";
 import { Metadata, type Permissions } from "./metadata.ts";
 
 /** What the handles of one open file share. */
 export class Description {
 	offset = 0n;
+	/** The handle the open file is locked through, once it is, which its last `File` closes. */
+	lock: LockHandle | undefined = undefined;
+	/** How many `File`s hold it open. */
+	holders = 1;
 
 	constructor(readonly append: boolean, readonly seekable: boolean) {}
 }
@@ -154,6 +159,8 @@ export function dropFile(file: File): undefined {
 	file.open = false;
 	// Rust's `OwnedFd` drop ignores what `close` reports, and writes nothing of it.
 	onFile(file, (fs, fd) => fs.closeSync(fd));
+	file.description.holders -= 1;
+	if (file.description.holders === 0) file.description.lock?.close();
 	return undefined;
 }
 
@@ -187,6 +194,7 @@ export function fileMetadata(file: File): Result<Metadata, IoError> {
 export function fileTryClone(file: File): Result<File, IoError> {
 	const opened = onFile(file, (fs, fd) => fs.openSync(hostPath(new TextEncoder().encode(`/dev/fd/${fd}`)), 0, 0));
 	if (!opened.ok) return opened;
+	file.description.holders += 1;
 	return ok(new File(opened.value, file.description, file.path, file.readable, file.writable));
 }
 

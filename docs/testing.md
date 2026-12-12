@@ -259,8 +259,9 @@ only a back end that expresses them can build (`Suite::needs`), and only one tha
 (`Description::expresses`) builds it. A suite names the facilities of the system it calls
 beyond the language (`Suite::facilities`, `rydshift_ir::facility`), and only a back end whose
 output reaches them (`Description::facilities`) builds it: `tooling/testground/file_locks/`
-(`testground_file_locks`) takes a file's locks, which Swift's system has and the file system
-TypeScript reaches, Node's, has none of.
+(`testground_file_locks`) takes a file's locks, which Swift's system has, and Deno, which runs
+TypeScript's output in the runner; Node has none, and refuses each lock as a system without
+`flock` does.
 `edition2021/` (`fixtures_edition2021`) is of edition 2021, whose temporaries outlive
 2024's: a block's tail expression's outlive its locals, an `if let` scrutinee's its `else`.
 `dependent/` (`fixtures_dependent`) reaches into `dependency/` and `dependency_base/`, one of

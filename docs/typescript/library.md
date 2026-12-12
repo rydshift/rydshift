@@ -45,8 +45,10 @@ copies from the descriptor it checked to one it made with the source's permissio
 a system without that call: `rename_noreplace` links then unlinks. `remove_dir_all` walks the tree
 through `/proc/self/fd` on Linux, by descriptor as Rust's `openat` does, and elsewhere checks the
 root as Rust does and hands the tree to the host's recursive removal, which works by descriptor too.
-Node has no `flock`, so a lock another process held would go unseen: the back end refuses `File`'s
-locks where they are called (`untranslated.rs`).
+A `File`'s locks are `flock`'s, which Deno takes on an `FsFile` it opens at `/dev/fd/N`: one per
+open description, kept until its last `File` is dropped, so another open of the file, in this
+process or another, sees them (`fs/locks.ts`, `fs/file-locks.ts`). Node has no `flock`, and there each
+lock fails with the `Unsupported` error Rust's library gives on a system without one.
 
 `std::process` runs a child to its end with `status` and `output` (`process/`). A `Command` holds
 what Rust's Unix `Command` holds: its arguments as C strings, each one holding a NUL replaced by

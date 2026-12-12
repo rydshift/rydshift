@@ -34,7 +34,7 @@ Suites built with a setting of `rydshift.toml`, or with a decision only some bac
 | `testground_computed_consts::computed_constants` | held | held | not held | not held |
 | `testground_decided::decided_formats` | held | n/a | n/a | n/a |
 | `testground_decided::utf16_offsets` | held | n/a | n/a | n/a |
-| `testground_file_locks::file_locks` | n/a | held | n/a | n/a |
+| `testground_file_locks::file_locks` | held | held | n/a | n/a |
 | `testground_numbers::held_checked` | held | n/a | n/a | n/a |
 | `testground_numbers::held_numbers` | held | n/a | n/a | n/a |
 | `testground_wide_atomics::wide_atomic_ops` | held | held | not held | not held |

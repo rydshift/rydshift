@@ -69,7 +69,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::translation_config_paths` | held | n/a | n/a | n/a |
 | `fail::transmute` | held | n/a | n/a | n/a |
 | `fail::type_error` | held | held | not held | not held |
-| `fail::typescript_file_locks` | held | n/a | n/a | n/a |
 | `fail::typescript_threads` | held | n/a | n/a | n/a |
 | `fail::union` | held | n/a | n/a | n/a |
 | `fail::workers` | held | n/a | n/a | n/a |
