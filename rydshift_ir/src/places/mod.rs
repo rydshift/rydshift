@@ -6,7 +6,9 @@
 
 mod roots;
 
-pub use roots::{AddressedPlaces, PlaceRoot, place_root, referring_local, scoped_value};
+pub use roots::{
+    AddressedPlaces, PlaceRoot, place_root, pointer_local, referring_local, scoped_value,
+};
 
 use crate::backend::Diagnostics;
 use crate::symbol::SpanId;
@@ -44,10 +46,119 @@ impl Addresses {
 }
 
 /// Whether a pointer to `made` may be one to `read`: the same type, an object of the same trait,
-/// or either generic.
+/// or types that some arguments of the parameters they mention make the same.
 fn meets(read: &Type, made: &Type) -> bool {
+    let each = |read: &[Type], made: &[Type]| {
+        read.len() == made.len() && read.iter().zip(made).all(|(read, made)| meets(read, made))
+    };
     match (read, made) {
+        (Type::Parameter(_) | Type::Projection { .. }, _)
+        | (_, Type::Parameter(_) | Type::Projection { .. }) => true,
         (Type::TraitObject(read), Type::TraitObject(made)) => read.trait_id == made.trait_id,
-        _ => read == made || read.mentions_parameters() || made.mentions_parameters(),
+        (
+            Type::Reference {
+                mutable: read_mutable,
+                pointee: read,
+            },
+            Type::Reference {
+                mutable: made_mutable,
+                pointee: made,
+            },
+        )
+        | (
+            Type::RawPointer {
+                mutable: read_mutable,
+                pointee: read,
+            },
+            Type::RawPointer {
+                mutable: made_mutable,
+                pointee: made,
+            },
+        ) => read_mutable == made_mutable && meets(read, made),
+        (Type::Slice(read), Type::Slice(made))
+        | (Type::Array { element: read, .. }, Type::Array { element: made, .. }) => {
+            meets(read, made)
+        }
+        (Type::Tuple(read), Type::Tuple(made)) => each(read, made),
+        (Type::Adt(read, read_parts, _), Type::Adt(made, made_parts, _)) => {
+            read == made && each(read_parts, made_parts)
+        }
+        (Type::Std(read, read_parts), Type::Std(made, made_parts)) => {
+            read == made && each(read_parts, made_parts)
+        }
+        (Type::Function { .. }, Type::Function { .. }) | (Type::Host(_), Type::Host(_)) => {
+            read == made || read.mentions_parameters() || made.mentions_parameters()
+        }
+        (
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Str
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::RawPointer { .. }
+            | Type::Tuple(_)
+            | Type::Array { .. }
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::Adt(..)
+            | Type::Std(..)
+            | Type::TraitObject(_)
+            | Type::Host(_),
+            _,
+        ) => read == made,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::meets;
+    use crate::call::TraitId;
+    use crate::generics::{GenericArgument, GenericParamId, ParamOwner, Placeholder};
+    use crate::std_item::{StdTrait, StdType};
+    use crate::types::{TraitObject, Ty, Type};
+
+    fn parameter() -> Type {
+        Type::Parameter(GenericParamId {
+            index: 0,
+            name: "T".to_owned(),
+            is_self: false,
+            owner: ParamOwner::Placeholder(Placeholder::ObjectMember),
+        })
+    }
+
+    fn object(of: StdTrait, argument: Type) -> Type {
+        Type::TraitObject(Box::new(TraitObject {
+            trait_id: TraitId::Std(of),
+            arguments: vec![GenericArgument::Type(argument)],
+            associated: Vec::new(),
+        }))
+    }
+
+    #[test]
+    fn a_parameter_meets_any_type() {
+        assert!(meets(&parameter(), &Type::Bool));
+        assert!(meets(&Type::Bool, &parameter()));
+    }
+
+    #[test]
+    fn a_type_that_mentions_a_parameter_meets_only_its_own_kind() {
+        let generic = object(StdTrait::PartialEq, parameter());
+        assert!(!meets(&Type::Bool, &generic));
+        assert!(!meets(&object(StdTrait::PartialOrd, parameter()), &generic));
+        assert!(meets(&object(StdTrait::PartialEq, Type::Bool), &generic));
+
+        let slice = Type::Slice(Ty::new(parameter()));
+        assert!(!meets(&slice, &Type::Str));
+        assert!(meets(&slice, &Type::Slice(Ty::new(Type::Char))));
+    }
+
+    #[test]
+    fn the_parts_of_a_type_decide_where_it_is_generic() {
+        let held = |part: Type| Type::Std(StdType::Result, vec![part, parameter()].into());
+        assert!(!meets(&held(Type::Bool), &held(Type::Char)));
+        assert!(meets(&held(Type::Bool), &held(Type::Bool)));
     }
 }

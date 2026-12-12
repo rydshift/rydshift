@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use crate::body::{Body, Statement};
+use crate::body::{Block, Body, Statement};
 use crate::coercion::CoercionKind;
 use crate::expression::{Expression, ExpressionKind};
 use crate::pattern::Pattern;
@@ -24,10 +24,14 @@ fn uncopied(expression: &Expression) -> &Expression {
     }
 }
 
-/// The value of `initializer` its scopes wrap, if they do.
+/// The value of `initializer` its scopes wrap, and blocks of nothing else, if they do.
 pub fn scoped_value(initializer: &Expression) -> &Expression {
     match &initializer.kind {
         ExpressionKind::Scope { value, .. } => scoped_value(value),
+        ExpressionKind::Block(Block {
+            statements,
+            tail: Some(tail),
+        }) if statements.is_empty() => scoped_value(tail),
         _ => initializer,
     }
 }
@@ -65,6 +69,19 @@ pub fn place_root(place: &Expression) -> Option<(PlaceRoot<'_>, bool)> {
 pub fn referring_local(inner: &Expression) -> Option<LocalId> {
     match &uncopied(inner).kind {
         ExpressionKind::Local(local) if matches!(inner.ty, Type::Reference { .. }) => Some(*local),
+        _ => None,
+    }
+}
+
+/// The raw pointer local a place is reached through where `inner` is it, or it read as a reference.
+pub fn pointer_local(inner: &Expression) -> Option<LocalId> {
+    let inner = uncopied(inner);
+    match &inner.kind {
+        ExpressionKind::Coerce {
+            kind: CoercionKind::PointerReference { .. },
+            operand,
+        } => pointer_local(operand),
+        ExpressionKind::Local(local) if matches!(inner.ty, Type::RawPointer { .. }) => Some(*local),
         _ => None,
     }
 }

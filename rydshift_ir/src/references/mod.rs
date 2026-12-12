@@ -15,8 +15,9 @@ pub mod calls;
 pub mod coercions;
 pub mod proofs;
 pub mod shapes;
+mod traits;
 
-use self::bounds::{bound_symbols, generics_symbols};
+use self::bounds::generics_symbols;
 use self::calls::{call_item_symbols, call_symbols};
 use self::coercions::coercion_symbols;
 use self::proofs::{proof_symbols, proofs_symbols};
@@ -87,24 +88,7 @@ pub fn item_symbols(item: &Item, symbols: &mut dyn References) {
         Item::Function(function) => {
             function_symbols(function, symbols);
         }
-        Item::Trait(trait_item) => {
-            // A record of the trait holds those of its supertraits and of its associated types'
-            // bounds, whose record types it names.
-            for bound in trait_item.supertraits.iter().chain(
-                trait_item
-                    .associated_types
-                    .iter()
-                    .flat_map(|associated| &associated.bounds),
-            ) {
-                bound_symbols(bound, symbols);
-            }
-            generics_symbols(&trait_item.generics, symbols);
-            for method in &trait_item.methods {
-                if let Some(function) = &method.default {
-                    function_symbols(function, symbols);
-                }
-            }
-        }
+        Item::Trait(trait_item) => traits::trait_symbols(trait_item, symbols),
         Item::Impl(implementation) => {
             type_symbols(&implementation.self_ty, symbols);
             // A witness of an impl conforms to its trait's protocol, which it needs.

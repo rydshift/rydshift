@@ -8,9 +8,11 @@ use std::collections::BTreeMap;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::body::Body;
-use rydshift_ir::coercion::{CoercionKind, PlaceWithin};
+use rydshift_ir::coercion::PlaceWithin;
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::places::{AddressedPlaces, PlaceRoot, place_root, scoped_value};
+use rydshift_ir::places::{
+    AddressedPlaces, PlaceRoot, place_root, pointer_local, referring_local, scoped_value,
+};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -97,15 +99,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let reference = without_copy(reference);
         match &reference.kind {
             ExpressionKind::Borrow { place, .. } => self.place_address(place, None),
-            ExpressionKind::Local(_) => self.root_address(&PlaceRoot::Referred(reference)),
-            ExpressionKind::Coerce {
-                kind: CoercionKind::PointerReference { .. },
-                operand,
-            } => match &without_copy(operand).kind {
-                ExpressionKind::Local(local) => Some(self.pointer_place(*local)?),
-                _ => None,
-            },
-            _ => None,
+            _ => self.root_address(&PlaceRoot::Referred(reference)),
         }
     }
 
@@ -122,12 +116,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let addresses = self.place_addresses.borrow();
         match root {
             PlaceRoot::Variable(local) => Some(self.js.ident(addresses.storage.get(local)?)),
-            PlaceRoot::Referred(inner) => match &without_copy(inner).kind {
-                ExpressionKind::Local(local) if matches!(inner.ty, Type::RawPointer { .. }) => {
-                    self.pointer_place(*local)
-                }
-                ExpressionKind::Local(local) => Some(self.js.ident(addresses.known.get(local)?)),
-                _ => None,
+            PlaceRoot::Referred(inner) => match pointer_local(inner) {
+                Some(local) => self.pointer_place(local),
+                None => Some(
+                    self.js
+                        .ident(addresses.known.get(&referring_local(inner)?)?),
+                ),
             },
         }
     }

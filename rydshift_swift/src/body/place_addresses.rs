@@ -7,9 +7,11 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use rydshift_ir::body::Body;
-use rydshift_ir::coercion::{CoercionKind, PlaceWithin, Replaced};
+use rydshift_ir::coercion::{PlaceWithin, Replaced};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::places::{AddressedPlaces, PlaceRoot, place_root, scoped_value};
+use rydshift_ir::places::{
+    AddressedPlaces, PlaceRoot, place_root, pointer_local, referring_local, scoped_value,
+};
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -108,18 +110,7 @@ impl<'ir> Lowering<'ir, '_> {
         let reference = without_copy(reference);
         match &reference.kind {
             ExpressionKind::Borrow { place, .. } => self.place_address(place, None),
-            ExpressionKind::Local(_) => self.root_address(&PlaceRoot::Referred(reference)),
-            ExpressionKind::Coerce {
-                kind: CoercionKind::PointerReference { .. },
-                operand,
-            } => match &without_copy(operand).kind {
-                ExpressionKind::Local(local) => {
-                    let name = self.locals.get(local)?;
-                    Some(raw("placeAddress").call(vec![SwiftExpression::name(name)]))
-                }
-                _ => None,
-            },
-            _ => None,
+            _ => self.root_address(&PlaceRoot::Referred(reference)),
         }
     }
 
@@ -133,17 +124,14 @@ impl<'ir> Lowering<'ir, '_> {
                 let (name, _) = self.place_addresses.storage.get(local)?;
                 Some(SwiftExpression::name(name))
             }
-            PlaceRoot::Referred(inner) => match &without_copy(inner).kind {
-                ExpressionKind::Local(local) if matches!(inner.ty, Type::RawPointer { .. }) => {
-                    let name = self.locals.get(local)?;
-                    Some(raw("placeAddress").call(vec![SwiftExpression::name(name)]))
+            PlaceRoot::Referred(inner) => {
+                if let Some(local) = pointer_local(inner) {
+                    let name = self.locals.get(&local)?;
+                    return Some(raw("placeAddress").call(vec![SwiftExpression::name(name)]));
                 }
-                ExpressionKind::Local(local) => {
-                    let name = self.place_addresses.known.get(local)?;
-                    Some(SwiftExpression::name(name))
-                }
-                _ => None,
-            },
+                let name = self.place_addresses.known.get(&referring_local(inner)?)?;
+                Some(SwiftExpression::name(name))
+            }
         }
     }
 

@@ -1,7 +1,8 @@
 //! What a module re-exports with `pub use`, which whoever imports its output reaches at the
 //! module's own path: this module's entries are all declared in another, as is every item beside
 //! them, of each kind and of a linked crate too. Modules are re-exported whole, one of the crate's
-//! under another path, one inside itself and one of a linked crate.
+//! under another path, one inside itself and one of a linked crate. A linked crate's trait is
+//! re-exported that nothing else reaches, with the types only its requirements name.
 
 mod declared {
     use std::cell::Cell;
@@ -159,6 +160,7 @@ pub use declared::{
     EMPTY, LIMIT, Level, Named, Pair, SEEN, Same, Spoken, TITLE, Tally, WRITTEN, awaited, located,
     named, replaced, sorted,
 };
+pub use fixtures_dependency::planned::Planned;
 pub use fixtures_dependency_base as base;
 pub use fixtures_dependency_base::values::Countdown as Counting;
 pub use fixtures_dependency_base::{Describe, GREETING, largest, loud, ranked};
