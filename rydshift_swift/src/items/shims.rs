@@ -15,7 +15,7 @@ use crate::swift::{
 };
 
 /// What a requirement of a protocol is called with: each of `params` by its label.
-fn forwarded(params: &[Param]) -> Vec<Argument> {
+pub(crate) fn forwarded(params: &[Param]) -> Vec<Argument> {
     params
         .iter()
         .map(|param| Argument {

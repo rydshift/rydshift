@@ -54,6 +54,7 @@ pub(super) fn opening(
                     .call(vec![Expression::TypeName(beside.ty()).member(FORWARDED)]),
             )),
         ],
+        set: None,
     }
 }
 

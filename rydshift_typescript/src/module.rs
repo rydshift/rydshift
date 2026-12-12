@@ -23,6 +23,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // Imports are known only once the body has named everything it uses.
         let mut statements = self.import_statements();
         statements.extend(prologue);
+        statements.extend(self.reexport_statements());
         statements.append(&mut body);
         Program::new(
             SPAN,

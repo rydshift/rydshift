@@ -7,6 +7,7 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `crates::file_modules` | held | held | not held | not held |
 | `crates::library_and_binary` | held | held | not held | not held |
 | `crates::no_island` | held | held | not held | not held |
+| `crates::reexported_modules` | held | held | not held | not held |
 | `crates::taken_names` | held | held | not held | not held |
 | `fixtures_deferred_supported::process_dependency` | held | held | not held | not held |
 | `fixtures_dependency_same_version::identities` | held | held | not held | not held |
@@ -20,6 +21,7 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `fixtures_dependent::projected_across` | held | held | not held | not held |
 | `fixtures_dependent::published` | held | held | not held | not held |
 | `fixtures_dependent::published_forms` | held | held | not held | not held |
+| `fixtures_dependent::reexported_paths` | held | held | not held | not held |
 | `fixtures_dependent::sealed_across` | held | held | not held | not held |
 | `fixtures_dependent::sorted_callbacks` | held | held | not held | not held |
 | `fixtures_dependent::tracked_impl` | held | held | not held | not held |
@@ -30,3 +32,4 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `testground_dependent::glued_beside` | held | held | not held | not held |
 | `testground_dependent::published` | held | held | not held | not held |
 | `testground_dependent::reached` | held | held | not held | not held |
+| `testground_dependent::reexports_beside` | held | held | not held | not held |

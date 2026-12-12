@@ -49,6 +49,7 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::pointer_value_address` | held | n/a | n/a | n/a |
 | `fail::published_absent` | held | held | not held | not held |
 | `fail::raw_pointer` | held | n/a | n/a | n/a |
+| `fail::reexported_absent` | held | held | not held | not held |
 | `fail::simd_intrinsic` | held | n/a | n/a | n/a |
 | `fail::simd_value` | held | n/a | n/a | n/a |
 | `fail::standard_library_frontier` | held | held | not held | not held |

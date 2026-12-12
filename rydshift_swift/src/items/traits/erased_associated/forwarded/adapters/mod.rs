@@ -174,6 +174,7 @@ fn handed_member(name: &str, protocol: &SwiftType) -> Declaration {
         get: vec![Statement::Return(Some(Expression::Metatype(
             SwiftType::named(HANDED, &[]),
         )))],
+        set: None,
     }
 }
 

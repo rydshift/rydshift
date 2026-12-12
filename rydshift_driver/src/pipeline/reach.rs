@@ -8,7 +8,7 @@ use rydshift_ir::reach::{
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::{Crate, Origin};
 
-/// What the crate's items use of the dependencies it links. An item whose bodies were written out
+/// What the crate's items use of the dependencies it links, and what it re-exports of them. An item whose bodies were written out
 /// uses what its declaration does and what its units do, which are what its bodies did.
 pub(super) fn dependency_roots(krate: &Crate) -> BTreeSet<SymbolId> {
     let units: Vec<ReachUnit> = krate
@@ -24,6 +24,12 @@ pub(super) fn dependency_roots(krate: &Crate) -> BTreeSet<SymbolId> {
         .flat_map(item_uses)
         .chain(units.iter().flat_map(|unit| unit.uses.iter().copied()))
         .chain(registration_uses(krate))
+        .chain(
+            krate
+                .modules
+                .iter()
+                .flat_map(|module| module.reexports.symbols()),
+        )
         .collect();
     // What the crate registers of the instances it makes of its own generic functions.
     for unit in &units {

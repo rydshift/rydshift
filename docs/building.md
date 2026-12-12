@@ -187,6 +187,19 @@ without its trailing underscores, is `index`, `bin` or `deps` takes one more und
 finds a module's file by the layout the back end describes (`rydshift_ir`'s
 `plugin/conformance.rs`), which follows the same rule.
 
+What a library re-exports (`pub use`, `pub extern crate`) is in the output at the path Rust gives
+it, for whoever imports the output; translated code names every item where it is declared
+(`resolve/reexports.rs`, `rydshift_ir`'s `reexport.rs`). A module gives each item it re-exports
+under the name it gives it, and a module it re-exports is a module of its own at its path: another
+path of the crate's module, or each public item of the linked crate's. Re-exporting an item of a
+dependency reaches it, with the public functions and constants of its type's own impls. One that
+cannot be translated is an error where it is re-exported by name, and is left out of a module or a
+glob that holds it. An item of the standard library is the runtime's, and is not re-exported; nor is
+a macro, which is expanded where it is called. A dependency's own re-exports are not written. In
+TypeScript each is an `export … from` the module that declares it; in Swift a type, a trait and a
+module of the crate's is a `typealias`, a function calls the one it stands for, and a constant
+reads it.
+
 An id of the IR names the crate it is of by rustc's `StableCrateId` (`CrateKey`), and an
 index in it. Each crate's session writes its resolved IR under the build's target directory
 (`RYDSHIFT_LINKS`, per crate key: the file a crate that links it reads first, the records of its

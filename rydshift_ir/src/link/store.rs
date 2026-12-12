@@ -11,6 +11,7 @@ use rustc_hash::FxHashMap;
 
 use crate::item::Item;
 use crate::link::{PortableNeed, PortableType};
+use crate::reexport::Reexports;
 use crate::shared::{PoolReader, RecordPlace};
 use crate::symbol::{ModuleId, SymbolId};
 use crate::{ComputedConst, Module};
@@ -23,6 +24,7 @@ pub struct ModuleEntry {
     pub path: Vec<String>,
     pub items: Vec<ItemEntry>,
     pub computed: RecordPlace,
+    pub reexports: Reexports,
 }
 
 /// An item of a library: where its record is, and the symbols it declares, its own and its
@@ -152,6 +154,7 @@ impl LinkedItems {
                 path: entry.path.clone(),
                 items,
                 computed,
+                reexports: entry.reexports.clone(),
             });
         }
         if self.loaded.set(modules).is_err() {

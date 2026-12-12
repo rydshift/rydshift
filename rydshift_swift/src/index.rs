@@ -17,6 +17,7 @@ use rydshift_ir::{Crate, Module};
 
 use crate::items::projected::instantiates;
 use crate::paths;
+use crate::reexports::{declared_names, reexport_names};
 use contents::Contents;
 
 /// What a function is a member of in Swift.
@@ -53,6 +54,10 @@ pub(crate) struct CrateIndex<'ir> {
     /// The name of each item of a module whose name an earlier item of the same module already
     /// has: two declared in the bodies of different functions are one namespace's in Swift.
     renamed: FxHashMap<SymbolId, String>,
+    /// The name each module of the crate gives each item it re-exports, in their order.
+    reexports: FxHashMap<ModuleId, Vec<String>>,
+    /// The names the crate's modules declare, which hide a Swift module of the same name.
+    declared: FxHashSet<String>,
 }
 
 /// The names of the items of `module`, one of its crate's `modules`, that take another than their
@@ -266,6 +271,11 @@ impl<'ir> CrateIndex<'ir> {
                 })
                 .collect::<Result<_, String>>()?,
             named: RefCell::new(BTreeSet::new()),
+            reexports: reexport_names(krate, |symbol| match renamed.get(&symbol) {
+                Some(renamed) => Some(renamed.clone()),
+                None => Some(krate.symbols.get(symbol)?.name.clone()),
+            }),
+            declared: declared_names(krate),
             renamed,
             contents: contents::contents(krate, &traits),
             adts,
@@ -305,7 +315,41 @@ impl<'ir> CrateIndex<'ir> {
             path.push(module.clone());
         }
         path.extend(paths::namespace(module));
+        // What the crate declares under a Swift module's name hides the module but where `::`
+        // says it is one.
+        if symbol.krate != self.own
+            && path
+                .first()
+                .is_some_and(|name| self.declared.contains(name))
+        {
+            let within = path.split_off(1);
+            let qualified = format!("{}::{}", path.concat(), paths::ROOT);
+            return Some(
+                std::iter::once(qualified)
+                    .chain(within.into_iter().skip(1))
+                    .collect(),
+            );
+        }
         Some(path)
+    }
+
+    /// The Swift path of the namespace of `module`, one of the crate's own.
+    pub(crate) fn module_namespace(&self, module: ModuleId) -> Option<Vec<String>> {
+        self.modules
+            .get(&module)
+            .map(|module| paths::namespace(module))
+    }
+
+    /// The name `module` gives each item it re-exports, in their order.
+    pub(crate) fn reexport_names(&self, module: ModuleId) -> &[String] {
+        self.reexports.get(&module).map_or(&[], Vec::as_slice)
+    }
+
+    /// The item of a module that is `symbol`, of any crate.
+    pub(crate) fn item(&self, krate: &Crate, symbol: SymbolId) -> Option<&'ir Item> {
+        let declared = krate.symbols.get(symbol)?;
+        let module = self.modules.get(&declared.module).copied()?;
+        module.items.iter().find(|item| item.symbol() == symbol)
     }
 
     /// The Swift path of the item `symbol` names: a type, a function, or a method of an impl.

@@ -14,6 +14,9 @@ pub mod threads;
 
 use page::Page;
 
+/// Items of a dependency's under this crate's paths, which the page's own script calls there.
+pub use fixtures_dependency_base::{Counter as Tally, GREETING, checked_divide as divided};
+
 /// Wires every control of the page. Without a browser there is no page, and nothing to do.
 pub fn start() {
     let Some(page) = Page::find() else {

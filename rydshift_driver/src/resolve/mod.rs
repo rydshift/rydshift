@@ -26,6 +26,7 @@ mod mono;
 mod owners;
 mod paths;
 mod provided;
+mod reexports;
 mod reporting;
 pub mod resolution;
 mod selection;

@@ -60,6 +60,7 @@ pub mod places;
 pub mod plugin;
 pub mod provided;
 pub mod reach;
+pub mod reexport;
 pub mod references;
 pub mod shared;
 pub mod std_item;
@@ -377,6 +378,7 @@ pub struct Module {
     /// The body of each constant its items' generic code computes, which a const argument names
     /// by its key (`call::ConstArgument::Built`).
     pub computed: Vec<ComputedConst>,
+    pub reexports: reexport::Reexports,
 }
 
 /// A constant generic code computes, as `{ dbl(N) }` is under `generic_const_exprs`: the body

@@ -4,7 +4,7 @@ mod expressions;
 mod statements;
 mod text;
 
-use super::{Declaration, File, Function};
+use super::{Declaration, File, Function, Statement};
 pub use text::type_text;
 use text::{
     case_text, generic_params_text, generics_text, identifier, param_text, requirements_text,
@@ -62,6 +62,18 @@ impl Printer {
     /// What a local function is marked with: where what declares it runs.
     fn isolated(&self) -> &'static str {
         if self.main_actor { MAIN_ACTOR } else { "" }
+    }
+
+    /// What reading a property runs, and what writing it does, each in its own block.
+    fn accessors(&mut self, get: &[Statement], set: Option<&[Statement]>) {
+        self.line("get {");
+        self.block(get);
+        self.line("}");
+        if let Some(set) = set {
+            self.line("set {");
+            self.block(set);
+            self.line("}");
+        }
     }
 
     fn declaration(&mut self, declaration: &Declaration) {
@@ -210,13 +222,16 @@ impl Printer {
                 };
                 self.binding(&keyword, name, Some(ty), Some(value));
             }
-            Declaration::StaticComputed { name, ty, get } => {
+            Declaration::StaticComputed { name, ty, get, set } => {
                 self.line(&format!(
                     "public static var {}: {} {{",
                     identifier(name),
                     type_text(ty)
                 ));
-                self.indented(|printer| printer.block(get));
+                self.indented(|printer| match set {
+                    Some(set) => printer.accessors(get, Some(set)),
+                    None => printer.block(get),
+                });
                 self.line("}");
             }
             Declaration::Computed { name, ty, get, set } => {
@@ -225,16 +240,7 @@ impl Printer {
                     identifier(name),
                     type_text(ty)
                 ));
-                self.indented(|printer| {
-                    printer.line("get {");
-                    printer.block(get);
-                    printer.line("}");
-                    if let Some(set) = set {
-                        printer.line("set {");
-                        printer.block(set);
-                        printer.line("}");
-                    }
-                });
+                self.indented(|printer| printer.accessors(get, set.as_deref()));
                 self.line("}");
             }
             Declaration::Protocol {

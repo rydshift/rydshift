@@ -25,12 +25,45 @@ struct FixtureEntry {
     asynchronous: Asynchrony,
 }
 
+/// The entry a module re-exports by a `pub use` of its own, as `pub use inner::main;`.
+fn reexported_entry(line: &str) -> Option<&str> {
+    let path = line.strip_prefix("pub use ")?.strip_suffix(';')?;
+    let (_, name) = path.rsplit_once("::")?;
+    (name == "main" || name.starts_with("panic_case_")).then_some(name)
+}
+
+/// Whether the function `name` the source declares is an `async fn`.
+fn asynchrony_of(name: &str, source: &str) -> Asynchrony {
+    let declaration = format!("pub async fn {name}(");
+    if source
+        .lines()
+        .any(|line| line.trim_start().starts_with(&declaration))
+    {
+        Asynchrony::Async
+    } else {
+        Asynchrony::Sync
+    }
+}
+
 fn fixture_entries(source: &str, source_path: &Path) -> io::Result<Vec<FixtureEntry>> {
     let mut entries = Vec::new();
     let mut seen = BTreeSet::new();
 
     for (line_number, line) in (1_usize..).zip(source.lines()) {
         let trimmed = line.trim_start();
+        if let Some(name) = reexported_entry(line) {
+            if seen.insert(name.to_owned()) {
+                let asynchronous = asynchrony_of(name, source);
+                entries.push(FixtureEntry {
+                    name: name.to_owned(),
+                    asynchronous,
+                });
+            }
+            continue;
+        }
+        if line.len() != trimmed.len() {
+            continue;
+        }
         let (signature, asynchronous) = match trimmed.strip_prefix("pub async fn ") {
             Some(signature) => (signature, Asynchrony::Async),
             None => match trimmed.strip_prefix("pub fn ") {

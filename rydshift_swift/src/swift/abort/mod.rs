@@ -155,10 +155,12 @@ fn declaration(declaration: Declaration) -> Declaration {
             name,
             ty: computed,
             get,
+            set,
         } => Declaration::StaticComputed {
             name,
             ty: ty(computed),
             get: statements(get, Thrower::Nothing),
+            set: set.map(|set| statements(set, Thrower::Nothing)),
         },
         Declaration::Initializer {
             params: taken,

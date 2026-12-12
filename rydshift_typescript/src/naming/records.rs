@@ -28,12 +28,19 @@ pub(crate) enum RecordForm {
 
 impl RecordNames {
     /// The names of the record types of the trait `name`, taken in `scope`.
-    pub(in crate::naming) fn fresh(scope: &mut NameScope, name: &str) -> Self {
+    pub(crate) fn fresh(scope: &mut NameScope, name: &str) -> Self {
         Self {
             record: scope.fresh(&format!("{name}Record")),
             object: scope.fresh(&format!("{name}ObjectRecord")),
             types: scope.fresh(&format!("{name}Types")),
             nested: scope.fresh(&format!("{name}Nested")),
+        }
+    }
+
+    /// Takes the names in `scope` too.
+    pub(in crate::naming) fn reserve(&self, scope: &mut NameScope) {
+        for name in [&self.record, &self.object, &self.types, &self.nested] {
+            scope.reserve(name);
         }
     }
 

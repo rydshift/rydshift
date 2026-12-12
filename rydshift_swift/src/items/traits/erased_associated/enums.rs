@@ -469,6 +469,7 @@ fn erased_enum(
         name: forwarded.member.to_owned(),
         ty: erased_result(forwarded.witness_protocol),
         get: vec![Statement::Return(Some(given))],
+        set: None,
     });
     Declaration::Witness {
         name: forwarded.name,

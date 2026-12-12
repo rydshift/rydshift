@@ -1,12 +1,19 @@
 // The page is wired by the Rust crate's `start`. What stays here: the self-tests, which call
 // the generated functions from JavaScript, and a handler that shows a panic in the island as text.
-import { Counter, checksum, byteAt, byteCounts, apiMessage, start } from "../generated/lib.js";
+import { Counter, checksum, byteAt, byteCounts, apiMessage, divided, GREETING, start, Tally } from "../generated/lib.js";
 
 start();
 
 const tests = [
 	["checksum('hello') in the island", () => checksum("hello") === 1335831723],
 	["byteAt('abc', 1) in the island", () => byteAt("abc", 1) === 98],
+	["GREETING re-exported of a dependency", () => GREETING === "hello"],
+	["divided(9, 2) re-exported under a name of its own", () => divided(9, 2) === 4],
+	["Tally re-exported with its functions", () => {
+		const tally = Tally.make();
+		Tally.bump(tally);
+		return Tally.bump(tally) === 2;
+	}],
 ];
 
 /** Each test's outcome, and the counts. */

@@ -228,6 +228,7 @@ impl SwiftCodegen<'_> {
                     arguments: vec![Runtime::Layout(LayoutName::RustLayout).ty(Vec::new())],
                 },
                 get: body,
+                set: None,
             }],
         })
     }
@@ -375,6 +376,7 @@ pub(super) fn layout_enum(
                 name: "rust".to_owned(),
                 ty: Runtime::Layout(LayoutName::RustLayout).ty(Vec::new()),
                 get: returning(members.rust),
+                set: None,
             },
             Declaration::StaticComputed {
                 name: "layout".to_owned(),
@@ -384,16 +386,19 @@ pub(super) fn layout_enum(
                     labelled("copy", members.copy),
                     labelled("freeze", members.freeze),
                 ])),
+                set: None,
             },
             Declaration::StaticComputed {
                 name: "dropFree".to_owned(),
                 ty: Type::named("Swift", &["Bool"]),
                 get: returning(members.drop_free),
+                set: None,
             },
             Declaration::StaticComputed {
                 name: "discriminant".to_owned(),
                 ty: Runtime::DiscriminantLayout.ty(Vec::new()),
                 get: returning(members.discriminant),
+                set: None,
             },
             Declaration::Function(Function {
                 name: "name".to_owned(),

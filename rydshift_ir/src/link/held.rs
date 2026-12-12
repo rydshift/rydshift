@@ -146,6 +146,7 @@ fn write_header(path: &Path, library: &LibraryRef<'_>) -> Result<(), String> {
             path: module.path.clone(),
             items,
             computed: written_record(&module.computed)?,
+            reexports: module.reexports.clone(),
         });
     }
     let mut extras: BTreeMap<SymbolId, ExtrasRef<'_>> = BTreeMap::new();

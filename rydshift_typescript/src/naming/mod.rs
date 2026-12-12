@@ -18,6 +18,7 @@ pub(crate) mod records;
 
 use super::TsCodegen;
 use super::names::{NameScope, Positional, is_positional, is_reserved, value_case};
+use super::reexports::{ReexportName, reexported};
 use super::runtime::RuntimeValue;
 use super::runtime::javascript::AdtField;
 use super::runtime::types::RuntimeType;
@@ -156,6 +157,9 @@ pub(super) struct Naming {
     /// The name of the interface of the associated types each trait impl gives, which its module
     /// declares and exports where the trait's records name the associated types of nested ones.
     pub(super) impl_types: HashMap<SymbolId, String>,
+    /// What each module names the items it re-exports, in their order: none where the crates
+    /// hold no such item.
+    pub(super) reexports: HashMap<ModuleId, Vec<Option<ReexportName>>>,
 }
 
 pub(super) struct ItemName {
@@ -176,8 +180,10 @@ impl Naming {
             promised: HashMap::new(),
             records: HashMap::new(),
             impl_types: HashMap::new(),
+            reexports: HashMap::new(),
         };
         let runtime = runtime_names();
+        let reexported = reexported(modules);
         for module in modules.iter().copied() {
             let mut scope = NameScope::default();
             let scope = &mut scope;
@@ -301,6 +307,9 @@ impl Naming {
                     }
                 }
             }
+            // A name another file imports is not a name of this one's code, so what the module
+            // re-exports may have one the runtime has.
+            let mut exported = scope.clone();
             // The runtime's names are taken in every module, so nothing a function binds can
             // hide one. An item that already has one keeps it, and the export is renamed.
             for name in &runtime {
@@ -315,9 +324,9 @@ impl Naming {
                 if let Item::Trait(trait_item) = item
                     && let Some(symbol) = krate.symbols.get(trait_item.symbol)
                 {
-                    naming
-                        .records
-                        .insert(trait_item.symbol, RecordNames::fresh(scope, &symbol.name));
+                    let records = RecordNames::fresh(scope, &symbol.name);
+                    records.reserve(&mut exported);
+                    naming.records.insert(trait_item.symbol, records);
                 }
             }
             for item in &module.items {
@@ -329,8 +338,15 @@ impl Naming {
                         .map(|name| format!("{}Types", name.binding))
                 {
                     let types = scope.fresh(&binding);
+                    exported.reserve(&types);
                     naming.impl_types.insert(implementation.symbol, types);
                 }
+            }
+            if module.id.krate == krate.key && !module.reexports.items().is_empty() {
+                naming.reexports.insert(
+                    module.id,
+                    ReexportName::of_module(&mut exported, module, &reexported),
+                );
             }
             naming
                 .scopes
@@ -462,7 +478,7 @@ impl Naming {
 
 /// Whether a JavaScript caller of `function` gets a promise: it is reachable from outside its
 /// crate and gives a future of the runtime's.
-fn promises(function: &Function) -> bool {
+pub(super) fn promises(function: &Function) -> bool {
     function.reachable && matches!(function.output, Type::Std(StdType::Future, _))
 }
 

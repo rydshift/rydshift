@@ -19,6 +19,7 @@ mod nothrow;
 mod package;
 mod paths;
 mod provided;
+mod reexports;
 mod reporting;
 mod runtime;
 pub(crate) mod swift;
@@ -117,6 +118,7 @@ impl Codegen for Swift {
             .modules
             .iter()
             .filter(|module| declared.contains(module.path.as_slice()))
+            .filter(|module| !reexports::is_within_another_path(&krate, &module.path))
             .filter_map(|module| SwiftCodegen::new(&context, module).generate())
             .collect();
         context
@@ -378,6 +380,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
             }
         }
+        members.extend(self.reexport_declarations());
         // The root's island entries register what the island may give back, whose layouts and
         // witnesses the module declares with the rest of what its code names.
         let island_entries = if self.module.path.is_empty() {
@@ -417,9 +420,12 @@ impl<'ir> SwiftCodegen<'ir> {
             Some((name, parent)) => Declaration::Extension {
                 path: parent.to_vec(),
                 requirements: Vec::new(),
-                members: vec![Declaration::Namespace {
-                    name: name.clone(),
-                    members,
+                members: vec![match self.module.reexports.whole() {
+                    Some(whole) => self.other_path(whole, name.clone())?,
+                    None => Declaration::Namespace {
+                        name: name.clone(),
+                        members,
+                    },
                 }],
             },
             None => {

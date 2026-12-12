@@ -301,6 +301,26 @@ impl Resolver<'_> {
         }
     }
 
+    /// Reports that `target`, which the `pub use` at `span` gives by name, cannot be translated:
+    /// why its crate's translation does not have it, where it says.
+    pub(super) fn reject_reexport(&self, item: SymbolId, target: DefId, span: Span) {
+        let mut diagnostic = self.tcx.dcx().struct_span_err(
+            span,
+            format!(
+                "rydshift: `{}`, which is re-exported here, cannot be translated",
+                self.tcx.def_path_str(target)
+            ),
+        );
+        let causes = self
+            .linked_failure(item)
+            .into_iter()
+            .flat_map(|failure| &failure.diagnostics);
+        for cause in causes {
+            diagnostic.note(format!("{}: {}", cause.location, cause.message));
+        }
+        self.failure.set(Some(diagnostic.emit_err()));
+    }
+
     /// Leaves out every module that names an item of a module left out, until none does: the
     /// build has failed with the cause, and what names a missing item cannot be generated.
     pub(super) fn leave_out_dependents(&self, modules: &[Module], held: &HeldItems) {

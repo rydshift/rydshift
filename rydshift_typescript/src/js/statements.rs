@@ -3,10 +3,10 @@
 use oxc_allocator::{ArenaBox, CloneIn, GetAllocator};
 use oxc_ast::ast::{
     BindingIdentifier, BindingPattern, BlockStatement, CatchClause, CatchParameter, Declaration,
-    Expression, FormalParameter, FormalParameterKind, FormalParameters, FunctionBody, FunctionType,
-    ImportDeclarationSpecifier, ImportOrExportKind, LabelIdentifier, ModuleExportName, Statement,
-    StringLiteral, TSType, TSTypeAnnotation, TSTypeParameter, TSTypeParameterDeclaration,
-    VariableDeclarationKind, VariableDeclarator,
+    ExportSpecifier, Expression, FormalParameter, FormalParameterKind, FormalParameters,
+    FunctionBody, FunctionType, ImportDeclarationSpecifier, ImportOrExportKind, LabelIdentifier,
+    ModuleExportName, Statement, StringLiteral, TSType, TSTypeAnnotation, TSTypeParameter,
+    TSTypeParameterDeclaration, VariableDeclarationKind, VariableDeclarator,
 };
 use oxc_span::SPAN;
 
@@ -381,6 +381,48 @@ impl<'a> Js<'a> {
             None,
             None,
             kind,
+            self,
+        )
+    }
+
+    /// `export { a, b as c } from "source";` (type-only when `type_only`).
+    pub fn export_from(
+        &self,
+        names: &[(String, String)],
+        source: &str,
+        type_only: bool,
+    ) -> Statement<'a> {
+        let specifiers = self.vec(names.iter().map(|(declared, exported)| {
+            ExportSpecifier::new(
+                SPAN,
+                ModuleExportName::new_identifier_name(SPAN, self.ident_str(declared), self),
+                ModuleExportName::new_identifier_name(SPAN, self.ident_str(exported), self),
+                ImportOrExportKind::Value,
+                self,
+            )
+        }));
+        Statement::new_export_from_declaration(
+            SPAN,
+            specifiers,
+            StringLiteral::new(SPAN, self.str(source), None, self),
+            if type_only {
+                ImportOrExportKind::Type
+            } else {
+                ImportOrExportKind::Value
+            },
+            None,
+            self,
+        )
+    }
+
+    /// `export * from "source";`.
+    pub fn export_everything(&self, source: &str) -> Statement<'a> {
+        Statement::new_export_all_declaration(
+            SPAN,
+            None,
+            StringLiteral::new(SPAN, self.str(source), None, self),
+            None,
+            ImportOrExportKind::Value,
             self,
         )
     }

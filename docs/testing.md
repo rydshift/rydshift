@@ -197,7 +197,8 @@ aborts on a panic).
 ## `tooling/fixtures/`
 
 The fixture packages: each behavior on its own, run when named. The parity fixtures crate. Each `pub mod` in `src/lib.rs` is a
-module whose `pub fn main()` and `pub fn panic_case_*()` are test entries. An entry may be
+module whose `pub fn main()` and `pub fn panic_case_*()` are test entries, or whose `pub use`
+gives them from a module inside it, on a line for each. An entry may be
 an `async fn`: the fixture probe polls its future with a waker that does nothing until it is
 ready, and the TypeScript back end's fixture driver (`rydshift_typescript/conformance/driver.ts`)
 does the same through the runtime's `Future.drive`.

@@ -174,13 +174,12 @@ pub(super) fn rewrite_declaration_bodies(
                 rewrite_declaration_bodies(member, rewrite);
             }
         }
-        Declaration::Computed { get, set, .. } => {
+        Declaration::Computed { get, set, .. } | Declaration::StaticComputed { get, set, .. } => {
             *get = rewrite(std::mem::take(get));
             if let Some(set) = set {
                 *set = rewrite(std::mem::take(set));
             }
         }
-        Declaration::StaticComputed { get, .. } => *get = rewrite(std::mem::take(get)),
         Declaration::Initializer { body, .. }
         | Declaration::OverridingInitializer { body, .. }
         | Declaration::Deinit(body) => *body = rewrite(std::mem::take(body)),

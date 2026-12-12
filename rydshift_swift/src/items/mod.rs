@@ -16,7 +16,7 @@ pub(crate) mod projected;
 pub(crate) mod recast;
 pub(crate) mod recasters;
 mod scope;
-mod shims;
+pub(crate) mod shims;
 pub(crate) mod signature;
 mod standard;
 pub(crate) mod traits;
@@ -138,7 +138,7 @@ impl<'ir> SwiftCodegen<'ir> {
 
     /// What `scoped` makes while what `function`, a member of `member`, is declared in is known:
     /// what of its generics is erased, its bounds, and what it is handed and drops.
-    fn member_scoped<Made>(
+    pub(crate) fn member_scoped<Made>(
         &self,
         function: &'ir Function,
         member: Member<'ir>,

@@ -5,6 +5,7 @@ use crate::generics::Generics;
 use crate::item::{CallerKind, Code, Function, FunctionKind, Item};
 use crate::link::{BodyWriter, restore_bodies};
 use crate::reach::reach_units;
+use crate::reexport::Reexports;
 use crate::symbol::{CrateKey, ModuleId, SpanId, SymbolId};
 use crate::types::{Type, Tys};
 
@@ -99,6 +100,7 @@ fn a_held_item_keeps_what_its_body_named_and_gets_its_body_back() -> Result<(), 
         path: Vec::new(),
         items: vec![item],
         computed: Vec::new(),
+        reexports: Reexports::default(),
     }];
     let restored = restore_bodies(&directory, KEY, &mut modules);
     std::fs::remove_dir_all(&directory).map_err(|error| error.to_string())?;

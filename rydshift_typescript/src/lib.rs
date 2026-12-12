@@ -29,7 +29,9 @@ mod paths;
 mod patterns;
 mod place;
 mod prologue;
+mod reexports;
 mod references;
+mod rejections;
 mod runtime;
 mod std_locations;
 mod tabled_layouts;
@@ -50,7 +52,7 @@ use names::NameScope;
 use naming::Naming;
 use naming::records::RecordForm;
 use oxc_allocator::Allocator;
-use oxc_ast::ast::{Expression as JsExpression, Statement};
+use oxc_ast::ast::Statement;
 use paths::module_file;
 use runtime::RuntimeValue;
 use runtime::types::RuntimeType;
@@ -64,7 +66,7 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::{GenericParamId, TraitRef};
 use rydshift_ir::pattern::AlternativesId;
 use rydshift_ir::plugin::Islands;
-use rydshift_ir::symbol::{CrateKey, LocalId, SpanId, SymbolId, TargetId};
+use rydshift_ir::symbol::{CrateKey, LocalId, SymbolId, TargetId};
 use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, Module};
 
@@ -478,30 +480,5 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             dyn_record: RefCell::default(),
             knots: RefCell::default(),
         }
-    }
-
-    fn error(&self, span: SpanId, message: impl Into<String>) {
-        self.failed.set(true);
-        self.diagnostics.error(span, message.into());
-    }
-
-    fn error_unplaced(&self, message: impl Into<String>) {
-        self.failed.set(true);
-        self.diagnostics.error_unplaced(message.into());
-    }
-
-    /// Where the item `symbol` is declared. An id the IR hands on always names an item, so one
-    /// that does not is reported as a defect.
-    fn symbol_span(&self, symbol: SymbolId) -> Option<SpanId> {
-        let span = self.krate.symbols.get(symbol).map(|declared| declared.span);
-        if span.is_none() {
-            self.error_unplaced("rydshift: an item the IR names has no symbol");
-        }
-        span
-    }
-
-    fn rejected(&self, span: SpanId, message: impl Into<String>) -> JsExpression<'a> {
-        self.error(span, message);
-        self.js.undefined()
     }
 }

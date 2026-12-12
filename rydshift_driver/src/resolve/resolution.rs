@@ -12,6 +12,7 @@ use rydshift_ir::host::web::workers::ClosureInstances;
 use rydshift_ir::island::home::IslandHome;
 use rydshift_ir::layout::IdentityEntry;
 use rydshift_ir::link::{Failure, ItemKey, ItemPath, PortableNeed, PortableTemplate, PortableType};
+use rydshift_ir::reexport::Reexports;
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::{Crate, CrateKind, Entry, Module, Origin, TargetFamily};
 
@@ -72,9 +73,11 @@ pub fn resolve_crate<'tcx>(
             path: module_path(tcx, *module),
             items: items::resolve_items(&resolver, *module),
             computed: resolver.computed.take(),
+            reexports: Reexports::default(),
         });
     }
     resolver.current.set(resolver.module_of(root));
+    resolver.resolve_reexports(module_defs, &mut modules, &origin);
     let held = resolver.held.take();
     let bodies = resolver.bodies.take();
     let crate_wide = resolver.crate_decided();
