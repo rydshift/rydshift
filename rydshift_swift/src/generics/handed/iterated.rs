@@ -191,7 +191,7 @@ impl SwiftCodegen<'_> {
             // parameter names it in is held as.
             let glue = Runtime::IteratedGlue.ty(vec![view.witness.clone()]);
             let mut viewing = instantiation.clone();
-            viewing.stand_ins.push(StandIn {
+            viewing.hold(StandIn {
                 param: param.clone(),
                 held: Held::Iterator {
                     item: item.clone(),
@@ -274,9 +274,9 @@ impl SwiftCodegen<'_> {
             self.impl_normalized(implementation, proofs, &instantiation, span)?;
         self.know_called(&mut instantiation);
         let iterated = self.iterated_params(&[&implementation.generics], &instantiation, span)?;
-        instantiation
-            .stand_ins
-            .extend(iterated.iter().map(Iterated::stand_in));
+        for crossed in &iterated {
+            instantiation.hold(crossed.stand_in());
+        }
         Some(Some((instantiation, iterated)))
     }
 
@@ -451,9 +451,9 @@ impl Lowering<'_, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<Handed> {
         let (mut instantiation, iterated) = handed;
-        instantiation
-            .stand_ins
-            .extend(iterated.iter().map(Iterated::stand_in));
+        for crossed in &iterated {
+            instantiation.hold(crossed.stand_in());
+        }
         let named_at = self.module.named_held(callee, &instantiation, span)?;
         let generics: Vec<&Generics> = callee.parent.into_iter().chain([callee.own]).collect();
         let saved = self.module.recording_crossings();

@@ -12,6 +12,13 @@ use crate::items::projected::matched;
 use crate::types::substituted::substituted;
 
 impl Instantiation {
+    /// Holds a parameter as `stand_in` does, in place of what an impl of a bound of it holds its
+    /// `Self` as: an iterator handed as the runtime's view is that view to each impl.
+    pub(in crate::generics) fn hold(&mut self, stand_in: StandIn) {
+        self.stand_ins.retain(|known| known.param != stand_in.param);
+        self.stand_ins.push(stand_in);
+    }
+
     /// How the callee holds a value of `declared`, where it is a parameter it holds as another
     /// type.
     pub(crate) fn stand_in(&self, declared: &Type) -> Option<&StandIn> {
