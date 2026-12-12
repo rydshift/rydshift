@@ -52,11 +52,18 @@ type DirOptions = { encoding: "buffer"; bufferSize: number };
  * default, which Deno asks to be named. */
 export const DIR_OPTIONS: DirOptions = { encoding: "buffer", bufferSize: 32 };
 
+/** An offset as the host reads it: a number where it is exact, as Deno's `node:fs` writes at the
+ * kernel's offset when given a bigint, and the bigint past that. */
+export function hostPosition(at: bigint | null): number | bigint | null {
+	if (at === null) return null;
+	return at <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(at) : at;
+}
+
 export interface HostFileSystem {
 	openSync(path: HostPath, flags: number, mode: number): number;
 	closeSync(fd: number): void;
-	readSync(fd: number, buffer: Uint8Array, offset: number, length: number, position: bigint | null): number;
-	writeSync(fd: number, buffer: Uint8Array, offset: number, length: number, position: bigint | null): number;
+	readSync(fd: number, buffer: Uint8Array, offset: number, length: number, position: number | bigint | null): number;
+	writeSync(fd: number, buffer: Uint8Array, offset: number, length: number, position: number | bigint | null): number;
 	fstatSync(fd: number, options: StatOptions): HostStats;
 	statSync(path: HostPath, options: StatOptions): HostStats;
 	lstatSync(path: HostPath, options: StatOptions): HostStats;

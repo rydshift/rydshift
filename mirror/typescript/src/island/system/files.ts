@@ -2,7 +2,7 @@
 // each path under the directory it is opened in, and each file's offset kept here, since Node
 // reads and writes at an offset it is handed and has no `lseek`.
 
-import { DIR_OPTIONS, entryName, type HostFileSystem, type HostStats, hostFs, hostPath } from "../../fs/host.ts";
+import { DIR_OPTIONS, entryName, type HostFileSystem, type HostStats, hostFs, hostPath, hostPosition } from "../../fs/host.ts";
 import { hostProcess } from "../../env/host.ts";
 import { type Answer, errnoOf, gives, hosted, refused, SUCCESS } from "./answer.ts";
 import { fileCallbacks } from "./node.ts";
@@ -215,7 +215,7 @@ export function pathSetTimes(table: Table, at: number, path: Uint8Array, lookup:
 export function readFile(entry: FileEntry, capacity: number, at: bigint | null): Answer {
 	return hosted(() => {
 		const data = new Uint8Array(capacity);
-		const position = at ?? (entry.seekable ? entry.offset : null);
+		const position = hostPosition(at ?? (entry.seekable ? entry.offset : null));
 		const read = fileSystem().readSync(entry.fd, data, 0, capacity, position);
 		if (at === null && entry.seekable) entry.offset += BigInt(read);
 		return gives([BigInt(read)], data.subarray(0, read));
@@ -255,7 +255,7 @@ export function writeFile(entry: FileEntry, data: Uint8Array, at: bigint | null)
 	return hosted(() => {
 		const fs = fileSystem();
 		const appends = at === null && (entry.flags & FdFlags.APPEND) !== 0;
-		const position = appends ? null : (at ?? (entry.seekable ? entry.offset : null));
+		const position = appends ? null : hostPosition(at ?? (entry.seekable ? entry.offset : null));
 		const written = fs.writeSync(entry.fd, data, 0, data.length, position);
 		if (appends && entry.seekable) entry.offset = fs.fstatSync(entry.fd, { bigint: true }).size;
 		else if (at === null && entry.seekable) entry.offset += BigInt(written);

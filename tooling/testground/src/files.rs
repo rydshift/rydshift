@@ -71,6 +71,16 @@ fn files(base: &Path) {
     println!("{two:?} {:?}", second.stream_position());
     second.seek(SeekFrom::Start(1)).unwrap();
     println!("{:?}", first.stream_position());
+
+    let mut written = File::create(&path).unwrap();
+    written.write_all(b"written whole\n").unwrap();
+    written.seek(SeekFrom::Start(8)).unwrap();
+    written.write_all(b"WHOLE").unwrap();
+    println!(
+        "{:?} {:?}",
+        written.stream_position(),
+        fs::read_to_string(&path).unwrap()
+    );
 }
 
 #[expect(

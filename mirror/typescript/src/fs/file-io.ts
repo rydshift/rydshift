@@ -24,15 +24,15 @@ import { type BufReader, newBufReader } from "../io/buffered/reader.ts";
 import { type BufWriter, newBufWriter } from "../io/buffered/writer.ts";
 import { heldReach } from "../io/read/adapters.ts";
 import type { OsBytes } from "../path/os-str.ts";
-import { bytesOf, hostFs, hostPath, withPath } from "./host.ts";
+import { bytesOf, hostFs, hostPath, hostPosition, withPath } from "./host.ts";
 import { NARROW_MODE } from "./metadata.ts";
 
 const EINVAL = 22;
 const ESPIPE = 29;
 
 /** Where a read or write of `file` happens: its offset, or the kernel's for what cannot seek. */
-function position(file: File): bigint | null {
-	return file.description.seekable ? file.description.offset : null;
+function position(file: File): number | bigint | null {
+	return file.description.seekable ? hostPosition(file.description.offset) : null;
 }
 
 function readInto(file: File, buf: MutSlice<number>): Result<number, IoError> {
