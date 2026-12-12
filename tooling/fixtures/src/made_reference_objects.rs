@@ -256,6 +256,30 @@ fn skipping<Value>(values: &mut Vec<Value>) -> impl Iterator<Item = &mut Value> 
     values.iter_mut().skip(1)
 }
 
+fn counted<Value>(values: &mut Vec<Value>) -> impl Iterator<Item = (usize, &mut Value)> {
+    values.iter_mut().enumerate()
+}
+
+fn paired<'a, Value>(
+    values: &'a mut Vec<Value>,
+    others: &'a mut Vec<Value>,
+) -> impl Iterator<Item = (&'a mut Value, &'a mut Value)> {
+    values.iter_mut().zip(others.iter_mut())
+}
+
+fn chained<'a, Value>(
+    values: &'a mut Vec<Value>,
+    others: &'a mut Vec<Value>,
+) -> impl Iterator<Item = &'a mut Value> {
+    values
+        .iter_mut()
+        .chain(others.iter_mut())
+        .step_by(2)
+        .take(3)
+        .peekable()
+        .fuse()
+}
+
 fn boxed<'a, Value>(values: &'a mut Vec<Value>) -> Box<dyn Iterator<Item = &'a mut Value> + 'a> {
     Box::new(values.iter_mut())
 }
@@ -467,6 +491,18 @@ fn collections() {
     for row in skipping(&mut rows) {
         row.push(30);
     }
+    for (index, row) in counted(&mut rows) {
+        row.push(if index == 1 { 70 } else { 71 });
+    }
+    let mut others = vec![vec![80_u8], vec![81]];
+    for (row, other) in paired(&mut rows, &mut others) {
+        std::mem::swap(row, other);
+        other.push(82);
+    }
+    for row in chained(&mut rows, &mut others) {
+        row.push(90);
+    }
+    println!("{others:?}");
     boxed(&mut rows).take(1).for_each(|row| row.push(40));
     println!("{}", stepped(rows.iter_mut(), |row| row.push(50)));
     println!(
