@@ -49,6 +49,10 @@ export interface NodeUdpSocket {
 	close(): void;
 	setBroadcast(flag: boolean): void;
 	setTTL(ttl: number): number;
+	setMulticastTTL(ttl: number): number;
+	setMulticastLoopback(flag: boolean): boolean;
+	addMembership(group: string, through?: string): void;
+	dropMembership(group: string, through?: string): void;
 	setRecvBufferSize(size: number): void;
 	setSendBufferSize(size: number): void;
 	on(event: "message", listener: (data: Uint8Array, from: { address: string; port: number }) => void): NodeUdpSocket;
@@ -160,8 +164,17 @@ interface Builtins {
 	getBuiltinModule?(name: "node:os"): OsModule;
 }
 
-/** Node's `os`, by what an island asks of it: the calling thread's scheduling priority. */
+/** An address of one of the host's network interfaces, of version six with its scope. */
+export interface NodeInterfaceAddress {
+	readonly address: string;
+	readonly scopeid?: number;
+}
+
+/** Node's `os`, by what an island asks of it: the calling thread's scheduling priority, the system's name and processors, and its network interfaces. */
 export interface OsModule {
+	hostname(): string;
+	availableParallelism(): number;
+	networkInterfaces(): Readonly<Record<string, readonly NodeInterfaceAddress[] | undefined>>;
 	getPriority(pid: number): number;
 	setPriority(pid: number, priority: number): void;
 }

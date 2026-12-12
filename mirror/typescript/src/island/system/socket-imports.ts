@@ -1,8 +1,8 @@
 // The module `rydshift_sockets`, which the island's C library makes its sockets, resolves names
 // and makes pipes through (`sockets.c` of the driver), and the calls of the module `rydshift` that
-// read and change the process's working directory, find the account's home, set a file's mode and
-// owner, and carry what WASI's calls have no room for: the mode a file is created with and the
-// rest of a file's status.
+// read and change the process's working directory, find the account's home, name the system and
+// count its processors, set a file's mode and owner, and carry what WASI's calls have no room
+// for: the mode a file is created with and the rest of a file's status.
 
 import { errnoOf } from "./answer.ts";
 import { hostHome, hostProcess } from "../../env/host.ts";
@@ -11,6 +11,7 @@ import { STORAGE_LENGTH, V6_LENGTH } from "./addresses.ts";
 import type { Answered } from "./client.ts";
 import { EAI_SYSTEM, resolveMessage } from "./eai.ts";
 import { ask, guarded, pathAt, type Reach, writeBytes, writeU64 } from "./imports.ts";
+import { osModule } from "./node.ts";
 import { type Call, Errno } from "./protocol.ts";
 import type { ThreadFiles } from "./thread-files.ts";
 
@@ -138,25 +139,35 @@ export function socketImports(reach: Reach) {
 	};
 }
 
-/** The calls of the module `rydshift` on the process's working directory and its program, a file's mode and owner, and the account's home. */
+/** The processors the program may run on at once, as the host counts them; one where it does not. */
+function processors(): number {
+	const counted = osModule()?.availableParallelism() ?? (typeof navigator === "undefined" ? undefined : navigator.hardwareConcurrency);
+	return counted ?? 1;
+}
+
+/** The calls of the module `rydshift` on the process's working directory and its program, the system, a file's mode and owner, and the account's home. */
 export function directoryImports(reach: Reach, files: ThreadFiles) {
 	const memory = (): WebAssembly.Memory => reach.memory();
-	return {
-		/** Writes as much of the working directory as `capacity` holds, and its whole length. */
-		current_directory: (at: bigint, capacity: bigint, lengthAt: bigint) => guarded(reach, () => {
-			const host = hostProcess();
-			if (host === undefined) return Errno.NOTSUP;
-			let text: string;
+	/** Writes as much of the text `read` gives as `capacity` holds, and its whole length: unsupported where it gives none. */
+	const gives = (read: () => string | undefined) => (at: bigint, capacity: bigint, lengthAt: bigint) =>
+		guarded(reach, () => {
+			let text: string | undefined;
 			try {
-				text = host.cwd();
+				text = read();
 			} catch (error) {
 				return errnoOf(error);
 			}
+			if (text === undefined) return Errno.NOTSUP;
 			const bytes = encoder.encode(text);
 			writeBytes(memory(), at, bytes.subarray(0, place(capacity)));
 			writeU64(memory(), lengthAt, BigInt(bytes.length));
 			return Errno.SUCCESS;
-		}),
+		});
+	return {
+		current_directory: gives(() => hostProcess()?.cwd()),
+		/** The name of the system the program runs on. */
+		host_name: gives(() => osModule()?.hostname()),
+		processors,
 		change_directory: (at: bigint, length: bigint) => guarded(reach, () => {
 			const host = hostProcess();
 			if (host === undefined) return Errno.NOTSUP;
@@ -186,22 +197,11 @@ export function directoryImports(reach: Reach, files: ThreadFiles) {
 			files.rest.forEach((value, index) => view.setBigUint64(where + index * 8, BigInt.asUintN(64, value), true));
 			return undefined;
 		},
-		/** Writes as much of the program's own file, its links followed, as `capacity` holds, and its whole length. */
-		current_program: (at: bigint, capacity: bigint, lengthAt: bigint) => guarded(reach, () => {
+		/** The program's own file, its links followed. */
+		current_program: gives(() => {
 			const host = hostProcess();
 			const program = host?.argv[1];
-			const fs = host?.getBuiltinModule?.("node:fs");
-			if (program === undefined || fs === undefined) return Errno.NOTSUP;
-			let text: string;
-			try {
-				text = fs.realpathSync(program);
-			} catch (error) {
-				return errnoOf(error);
-			}
-			const bytes = encoder.encode(text);
-			writeBytes(memory(), at, bytes.subarray(0, place(capacity)));
-			writeU64(memory(), lengthAt, BigInt(bytes.length));
-			return Errno.SUCCESS;
+			return program === undefined ? undefined : host?.getBuiltinModule?.("node:fs").realpathSync(program);
 		}),
 		/** The account's home, as much of it as `capacity` holds, and its length; -1 where it has none. */
 		home_directory: (at: bigint, capacity: bigint): bigint => {

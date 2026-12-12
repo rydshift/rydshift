@@ -2,8 +2,9 @@
 // bound to any address as it first sends or connects, as the system binds one, and what arrives
 // is held until the island receives it.
 
-import { type Answer, errnoOf, gives, refused, SUCCESS } from "./answer.ts";
+import { type Answer, errnoOf, gives, hosted, refused, SUCCESS } from "./answer.ts";
 import { AF_INET6, addressBytes, anyHost, type Endpoint, unspecified } from "./addresses.ts";
+import { joinKept } from "./multicast.ts";
 import { dgramModule } from "./node.ts";
 import { applyDatagramOptions, reusesAddress, timeout, v6Only } from "./options.ts";
 import { Errno } from "./protocol.ts";
@@ -49,8 +50,10 @@ export async function bindDatagram(entry: DatagramEntry, endpoint: Endpoint): Pr
 		entry.error = errnoOf(error);
 		entry.changed();
 	});
-	applyDatagramOptions(entry);
-	return SUCCESS;
+	return hosted(() => {
+		applyDatagramOptions(entry);
+		return joinKept(entry);
+	});
 }
 
 /** Binds `entry` to any address of its family where the island did not, as the system does. */

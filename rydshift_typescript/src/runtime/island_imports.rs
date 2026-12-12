@@ -301,12 +301,14 @@ pub enum ErrorFunction {
     StatRest,
     HomeDirectory,
     CurrentProgram,
+    HostName,
+    Processors,
     Duplicate,
     Nice,
 }
 
 impl ErrorFunction {
-    pub const ALL: [Self; 21] = [
+    pub const ALL: [Self; 23] = [
         Self::ErrorFormat,
         Self::ErrorText,
         Self::ErrorSource,
@@ -326,6 +328,8 @@ impl ErrorFunction {
         Self::StatRest,
         Self::HomeDirectory,
         Self::CurrentProgram,
+        Self::HostName,
+        Self::Processors,
         Self::Duplicate,
         Self::Nice,
     ];
@@ -351,6 +355,8 @@ impl ErrorFunction {
             Self::StatRest => "stat_rest",
             Self::HomeDirectory => "home_directory",
             Self::CurrentProgram => "current_program",
+            Self::HostName => "host_name",
+            Self::Processors => "processors",
             Self::Duplicate => "duplicate",
             Self::Nice => "nice",
         }

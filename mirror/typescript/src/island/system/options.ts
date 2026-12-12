@@ -2,9 +2,10 @@
 // applied to Node's socket where Node has a call for it, at once or once the socket exists. A
 // socket of the Unix family has the socket's own level alone, as on Linux.
 
-import { type Answer, gives, refused, SUCCESS } from "./answer.ts";
+import { type Answer, gives, hosted, refused, SUCCESS } from "./answer.ts";
 import { AF_INET6, AF_UNIX } from "./addresses.ts";
 import { HOST_OS } from "../../fs/host.ts";
+import { join, leave } from "./multicast.ts";
 import { Errno } from "./protocol.ts";
 import type { DatagramEntry, PairEnd, StreamEntry } from "./table.ts";
 
@@ -36,7 +37,13 @@ const TCP_KEEPCNT = 6;
 const IP_TTL = 2;
 const IP_MULTICAST_TTL = 33;
 const IP_MULTICAST_LOOP = 34;
+const IP_ADD_MEMBERSHIP = 35;
+const IP_DROP_MEMBERSHIP = 36;
 const IPV6_UNICAST_HOPS = 16;
+const IPV6_MULTICAST_HOPS = 18;
+const IPV6_MULTICAST_LOOP = 19;
+const IPV6_ADD_MEMBERSHIP = 20;
+const IPV6_DROP_MEMBERSHIP = 21;
 const IPV6_V6ONLY = 26;
 
 const SOCK_DGRAM = 5;
@@ -96,11 +103,22 @@ const SIZES = new Map<string, number>([
 	[keyOf(IPPROTO_IP, IP_MULTICAST_TTL), INT_BYTES],
 	[keyOf(IPPROTO_IP, IP_MULTICAST_LOOP), INT_BYTES],
 	[keyOf(IPPROTO_IPV6, IPV6_UNICAST_HOPS), INT_BYTES],
+	[keyOf(IPPROTO_IPV6, IPV6_MULTICAST_HOPS), INT_BYTES],
+	[keyOf(IPPROTO_IPV6, IPV6_MULTICAST_LOOP), INT_BYTES],
 	[keyOf(IPPROTO_IPV6, IPV6_V6ONLY), INT_BYTES],
 ]);
 
 /** The options only the socket itself says, which none sets. */
 const READ_ONLY = new Set([keyOf(SOL_SOCKET, SO_TYPE), keyOf(SOL_SOCKET, SO_ERROR), keyOf(SOL_SOCKET, SO_ACCEPTCONN), keyOf(SOL_SOCKET, SO_PROTOCOL), keyOf(SOL_SOCKET, SO_DOMAIN)]);
+
+/** The fewest hops each limit allows, whose most is 255. */
+const FEWEST_HOPS = new Map([
+	[keyOf(IPPROTO_IP, IP_TTL), 1],
+	[keyOf(IPPROTO_IP, IP_MULTICAST_TTL), 0],
+	[keyOf(IPPROTO_IPV6, IPV6_UNICAST_HOPS), 0],
+	[keyOf(IPPROTO_IPV6, IPV6_MULTICAST_HOPS), 0],
+]);
+const MOST_HOPS = 255;
 
 function int(value: number): Uint8Array {
 	const bytes = new Uint8Array(INT_BYTES);
@@ -130,8 +148,9 @@ function initial(socket: Socket, key: string): Uint8Array {
 		case keyOf(IPPROTO_IPV6, IPV6_UNICAST_HOPS):
 			return int(64);
 		case keyOf(IPPROTO_IP, IP_MULTICAST_TTL):
-			return int(1);
 		case keyOf(IPPROTO_IP, IP_MULTICAST_LOOP):
+		case keyOf(IPPROTO_IPV6, IPV6_MULTICAST_HOPS):
+		case keyOf(IPPROTO_IPV6, IPV6_MULTICAST_LOOP):
 			return int(1);
 		case keyOf(SOL_SOCKET, SO_SNDBUF):
 			return int(stream && !unix ? 16_384 : 212_992);
@@ -150,7 +169,7 @@ function initial(socket: Socket, key: string): Uint8Array {
 
 /** `getsockopt`: the value set, or the system's own, as many bytes as `capacity` holds. */
 export function getOption(socket: Socket, level: number, name: number, capacity: number): Answer {
-	if (!hasLevel(socket, level)) return refused(Errno.NOTSUP);
+	if (!hasLevel(socket, level) || (level === IPPROTO_IPV6 && socket.family !== AF_INET6)) return refused(Errno.NOTSUP);
 	const key = keyOf(level, name);
 	if (!SIZES.has(key)) return refused(Errno.NOPROTOOPT);
 	let value: Uint8Array;
@@ -170,20 +189,63 @@ function buffered(value: Uint8Array): Uint8Array {
 	return HOST_OS === "linux" && size !== undefined ? int(size * 2) : value;
 }
 
+/** What `value` sets the option `key` of `socket` to, as Linux keeps it, or the error it refuses it with. */
+function keptValue(socket: Socket, key: string, value: Uint8Array): Uint8Array | number {
+	const given = intOf(value) ?? 0;
+	const fewest = FEWEST_HOPS.get(key);
+	if (fewest !== undefined) {
+		if (streams(socket) && key === keyOf(IPPROTO_IP, IP_MULTICAST_TTL)) return Errno.INVAL;
+		if (streams(socket) && key === keyOf(IPPROTO_IPV6, IPV6_MULTICAST_HOPS)) return Errno.NOPROTOOPT;
+		if (given === -1) return initial(socket, key);
+		return given < fewest || given > MOST_HOPS ? Errno.INVAL : value;
+	}
+	switch (key) {
+		case keyOf(SOL_SOCKET, SO_SNDBUF):
+		case keyOf(SOL_SOCKET, SO_RCVBUF):
+			return buffered(value);
+		case keyOf(IPPROTO_IP, IP_MULTICAST_LOOP):
+			return int(given === 0 ? 0 : 1);
+		case keyOf(IPPROTO_IPV6, IPV6_MULTICAST_LOOP):
+			return given === 0 || given === 1 ? value : Errno.INVAL;
+		default:
+			return value;
+	}
+}
+
+/** The option `key` as a group joined or left, or none where it is another. */
+function grouped(socket: Socket, key: string, value: Uint8Array): Answer | undefined {
+	const v4 = key === keyOf(IPPROTO_IP, IP_ADD_MEMBERSHIP) || key === keyOf(IPPROTO_IP, IP_DROP_MEMBERSHIP);
+	const v6 = key === keyOf(IPPROTO_IPV6, IPV6_ADD_MEMBERSHIP) || key === keyOf(IPPROTO_IPV6, IPV6_DROP_MEMBERSHIP);
+	if (!v4 && !v6) return undefined;
+	if (socket.kind !== "datagram") return refused(Errno.PROTO);
+	const joins = key === keyOf(IPPROTO_IP, IP_ADD_MEMBERSHIP) || key === keyOf(IPPROTO_IPV6, IPV6_ADD_MEMBERSHIP);
+	return (joins ? join : leave)(socket, v4 ? 4 : 6, value);
+}
+
 /** `setsockopt`: kept, and applied to Node's socket where it exists and Node has a call for it. */
 export function setOption(socket: Socket, level: number, name: number, value: Uint8Array): Answer {
 	if (!hasLevel(socket, level)) return refused(Errno.NOTSUP);
+	if (level === IPPROTO_IPV6 && socket.family !== AF_INET6) return refused(Errno.NOPROTOOPT);
 	const key = keyOf(level, name);
+	const membership = grouped(socket, key, value);
+	if (membership !== undefined) return membership;
 	const size = SIZES.get(key);
 	if (size === undefined) return refused(Errno.NOPROTOOPT);
 	if (READ_ONLY.has(key)) return refused(Errno.NOPROTOOPT);
 	if (value.length < size) return refused(Errno.INVAL);
-	if (key === keyOf(IPPROTO_IPV6, IPV6_V6ONLY) && socket.family !== AF_INET6) return refused(Errno.NOPROTOOPT);
-	const kept = key === keyOf(SOL_SOCKET, SO_SNDBUF) || key === keyOf(SOL_SOCKET, SO_RCVBUF) ? buffered(value) : Uint8Array.from(value.subarray(0, size));
+	const kept = keptValue(socket, key, Uint8Array.from(value.subarray(0, size)));
+	if (typeof kept === "number") return refused(kept);
+	const before = socket.options.get(key);
 	socket.options.set(key, kept);
-	if (socket.kind === "stream") applyStreamOptions(socket);
-	else if (socket.kind === "datagram") applyDatagramOptions(socket);
-	return SUCCESS;
+	const applied = hosted(() => {
+		if (socket.kind === "stream") applyStreamOptions(socket);
+		else if (socket.kind === "datagram") applyDatagramOptions(socket);
+		return SUCCESS;
+	});
+	if (applied.errno === Errno.SUCCESS) return applied;
+	if (before === undefined) socket.options.delete(key);
+	else socket.options.set(key, before);
+	return applied;
 }
 
 /** Whether the option `key` is set and not zero. */
@@ -207,8 +269,14 @@ export function applyDatagramOptions(entry: DatagramEntry): undefined {
 	const socket = entry.socket;
 	if (socket === undefined) return undefined;
 	socket.setBroadcast(enabled(entry, keyOf(SOL_SOCKET, SO_BROADCAST)));
-	const ttl = intOf(entry.options.get(keyOf(IPPROTO_IP, IP_TTL)) ?? entry.options.get(keyOf(IPPROTO_IPV6, IPV6_UNICAST_HOPS)));
+	// Node sets the limits of the socket's own version alone.
+	const v6 = entry.family === AF_INET6;
+	const ttl = intOf(entry.options.get(v6 ? keyOf(IPPROTO_IPV6, IPV6_UNICAST_HOPS) : keyOf(IPPROTO_IP, IP_TTL)));
 	if (ttl !== undefined) socket.setTTL(ttl);
+	const multicastTtl = intOf(entry.options.get(v6 ? keyOf(IPPROTO_IPV6, IPV6_MULTICAST_HOPS) : keyOf(IPPROTO_IP, IP_MULTICAST_TTL)));
+	if (multicastTtl !== undefined) socket.setMulticastTTL(multicastTtl);
+	const loops = intOf(entry.options.get(v6 ? keyOf(IPPROTO_IPV6, IPV6_MULTICAST_LOOP) : keyOf(IPPROTO_IP, IP_MULTICAST_LOOP)));
+	if (loops !== undefined) socket.setMulticastLoopback(loops !== 0);
 	const receive = intOf(entry.options.get(keyOf(SOL_SOCKET, SO_RCVBUF)));
 	if (receive !== undefined) socket.setRecvBufferSize(receive);
 	const send = intOf(entry.options.get(keyOf(SOL_SOCKET, SO_SNDBUF)));

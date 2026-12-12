@@ -11,10 +11,10 @@ index b0378ae..cfc26c9 100644
    message(FATAL_ERROR "Unknown WASI target triple: ${TARGET_TRIPLE}")
  endif()
 diff --git a/libc-bottom-half/CMakeLists.txt b/libc-bottom-half/CMakeLists.txt
-index 4a00cda..1ead3ba 100644
+index 4a00cda..a1c1853 100644
 --- a/libc-bottom-half/CMakeLists.txt
 +++ b/libc-bottom-half/CMakeLists.txt
-@@ -136,11 +136,8 @@ set(bottom_half_sources
+@@ -136,11 +136,9 @@ set(bottom_half_sources
  
  if (WASI STREQUAL "p1")
    list(APPEND bottom_half_sources
@@ -25,6 +25,7 @@ index 4a00cda..1ead3ba 100644
 -    sources/accept-wasip1.c
 +    sources/rydshift_sockets.c
 +    sources/rydshift_files.c
++    sources/rydshift_system.c
    )
  else()
    list(APPEND bottom_half_sources
@@ -667,7 +668,7 @@ index 47761d7..ab238a5 100644
  
  int statvfs(const char *__restrict path, struct statvfs *__restrict buf) {
 diff --git a/libc-top-half/CMakeLists.txt b/libc-top-half/CMakeLists.txt
-index 716a6ff..8b78e40 100644
+index 716a6ff..71ab1ab 100644
 --- a/libc-top-half/CMakeLists.txt
 +++ b/libc-top-half/CMakeLists.txt
 @@ -155,13 +155,6 @@ list(REMOVE_ITEM globbed_headers
@@ -684,7 +685,15 @@ index 716a6ff..8b78e40 100644
  foreach(header ${globbed_headers})
    if(${header} MATCHES "^musl/include/")
      string(REPLACE "musl/include/" "" dst ${header})
-@@ -446,7 +439,7 @@ if (THREADS)
+@@ -300,7 +293,6 @@ set(top_half_sources
+   musl/src/time/timegm.c
+   musl/src/time/timespec_get.c
+   musl/src/time/wcsftime.c
+-  musl/src/unistd/gethostname.c
+   musl/src/unistd/posix_close.c
+   sources/arc4random.c
+ )
+@@ -446,7 +438,7 @@ if (THREADS)
      musl/src/thread/wasi-threads/sem_timedwait.c
      musl/src/thread/wasi-threads/sem_trywait.c
      musl/src/thread/wasi-threads/sem_wait.c
@@ -780,6 +789,31 @@ index c3158e6..b43a255 100644
  void sync(void);
  pid_t setpgrp(void);
  #endif
+diff --git a/libc-top-half/musl/src/conf/sysconf.c b/libc-top-half/musl/src/conf/sysconf.c
+index a935853..1221113 100644
+--- a/libc-top-half/musl/src/conf/sysconf.c
++++ b/libc-top-half/musl/src/conf/sysconf.c
+@@ -8,6 +8,10 @@
+ #include <signal.h>
+ #endif
+ #include <sys/sysinfo.h>
++
++int __rydshift_processors(void)
++    __attribute__((__import_module__("rydshift"), __import_name__("processors")));
++
+ #ifdef __wasilibc_unmodified_upstream
+ #include <sys/auxv.h>
+ #include "syscall.h"
+@@ -265,8 +269,7 @@ long sysconf(int name)
+ 			for (; set[i]; set[i]&=set[i]-1, cnt++);
+ 		return cnt;
+ #else
+-		// WASI has no way to query the processor count
+-		return 1;
++		return __rydshift_processors();
+ #endif
+ #ifdef __wasilibc_unmodified_upstream // WASI has no sysinfo
+ 	case JT_PHYS_PAGES & 255:
 diff --git a/libc-top-half/musl/src/thread/wasi-threads/wasi_thread_start64.s b/libc-top-half/musl/src/thread/wasi-threads/wasi_thread_start64.s
 new file mode 100644
 index 0000000..abe4012

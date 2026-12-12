@@ -439,7 +439,11 @@ address and `socketpair`, and an address's storage as large as the C library's: 
 a path or an abstract name, which its listener leaves the file of as Linux does, and connected
 pairs of streams and of datagrams. No host binds a Unix datagram socket to a name, so making one
 other than a pair's fails as unsupported, and a stream socket bound to a name of its own connects
-to none. `home_dir` takes `HOME`, then the account's home as the
+to none. A datagram socket joins and leaves groups of both versions, and takes the limits and the
+loop of their datagrams, with the system's error for what it refuses, which the host works out
+where Deno gives every failure as `EINVAL` (`island/system/multicast.ts`); Deno takes no multicast
+limit of 0, which fails there. `hostname` and `available_parallelism` are the host's
+(`toolchain/system.c`). `home_dir` takes `HOME`, then the account's home as the
 host finds it, `current_exe` is the program's file, and `split_paths` and `join_paths` work at
 unix's `:`. mio, tokio, dirs-sys, rustix and ring assume less of a WASI system than the island's host
 gives, so the island compiles their WASI code as Unix's (`island/patched.rs`): mio and tokio wake a

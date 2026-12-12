@@ -1,10 +1,11 @@
-//! Covers: fixtures_islands::island_files, fixtures_islands::island_processes, fixtures_islands::island_sockets.
+//! Covers: fixtures_islands::island_files, fixtures_islands::island_multicast, fixtures_islands::island_processes, fixtures_islands::island_sockets.
 //! An island's files, children and sockets are the host's: what it writes is there to read, a
 //! child it starts reads what it pipes and ends as the host's do, and a connection it makes over
-//! loopback or a Unix socket's path, or between a pair, carries bytes both ways.
+//! loopback or a Unix socket's path, or between a pair, carries bytes both ways. A datagram sent to
+//! a group reaches who joined it, and the processors are the host's.
 
 use std::io::{self, Read, Seek, SeekFrom, Write};
-use std::net::{Shutdown, TcpListener, TcpStream, UdpSocket};
+use std::net::{Ipv4Addr, Shutdown, TcpListener, TcpStream, UdpSocket};
 use std::os::unix::fs::PermissionsExt;
 use std::os::unix::net::{UnixDatagram, UnixListener, UnixStream};
 use std::os::unix::process::ExitStatusExt;
@@ -166,9 +167,36 @@ fn unix_sockets() -> String {
     shown(done)
 }
 
+/// A datagram sent to a group over loopback, a group joined twice and one never joined, and how
+/// many threads the system runs at once.
+fn groups() -> String {
+    set_aside!();
+    let done = (|| -> io::Result<_> {
+        let group = Ipv4Addr::new(239, 77, 13, 9);
+        let receiver = UdpSocket::bind("0.0.0.0:0")?;
+        receiver.set_read_timeout(Some(std::time::Duration::from_secs(5)))?;
+        receiver.join_multicast_v4(&group, &Ipv4Addr::LOCALHOST)?;
+        let again = receiver.join_multicast_v4(&group, &Ipv4Addr::LOCALHOST);
+        let sender = UdpSocket::bind("127.0.0.1:0")?;
+        sender.send_to(b"to the group", (group, receiver.local_addr()?.port()))?;
+        let mut buffer = [0_u8; 32];
+        let (read, _) = receiver.recv_from(&mut buffer)?;
+        receiver.leave_multicast_v4(&group, &Ipv4Addr::LOCALHOST)?;
+        let left = receiver.leave_multicast_v4(&group, &Ipv4Addr::LOCALHOST);
+        Ok((
+            String::from_utf8_lossy(buffer.get(..read).unwrap_or_default()).into_owned(),
+            again.map_err(|error| error.kind()),
+            left.map_err(|error| error.kind()),
+            std::thread::available_parallelism()?,
+        ))
+    })();
+    shown(done)
+}
+
 pub fn main() {
     println!("files: {}", files());
     println!("children: {}", children());
     println!("sockets: {}", sockets());
     println!("unix sockets: {}", unix_sockets());
+    println!("groups: {}", groups());
 }

@@ -48,7 +48,7 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Files, processes, I/O and the environment](system.md) | 27 of 27 | 27 of 27 | 0 of 27 | 0 of 27 |
 | [Formatting](formatting.md) | 21 of 21 | 21 of 21 | 0 of 21 | 0 of 21 |
 | [Integers and floats](numbers.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
-| [Islands](islands.md) | 106 of 106 | 106 of 106 | 0 of 106 | 0 of 106 |
+| [Islands](islands.md) | 107 of 107 | 107 of 107 | 0 of 107 | 0 of 107 |
 | [Iterators](iterators.md) | 63 of 63 | 63 of 63 | 0 of 63 | 0 of 63 |
 | [Memory, layouts and pointers](memory.md) | 37 of 37 | 37 of 37 | 0 of 37 | 0 of 37 |
 | [Panics, binaries and exit status](panics.md) | 68 of 68 | 68 of 68 | 0 of 68 | 0 of 68 |
@@ -60,5 +60,5 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Traits, generics and trait objects](traits.md) | 140 of 140 | 140 of 140 | 0 of 140 | 0 of 140 |
 | [Translation settings and decisions](settings.md) | 36 of 36 | 21 of 21 | 0 of 20 | 0 of 20 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
-| Total | 967 of 967 | 965 of 965 | 0 of 908 | 0 of 908 |
+| Total | 968 of 968 | 966 of 966 | 0 of 909 | 0 of 909 |
 <!-- capabilities: end -->

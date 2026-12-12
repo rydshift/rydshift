@@ -48,7 +48,9 @@ root as Rust does and hands the tree to the host's recursive removal, which work
 A `File`'s locks are `flock`'s, which Deno takes on an `FsFile` it opens at `/dev/fd/N`: one per
 open description, kept until its last `File` is dropped, so another open of the file, in this
 process or another, sees them (`fs/locks.ts`, `fs/file-locks.ts`). Node has no `flock`, and there each
-lock fails with the `Unsupported` error Rust's library gives on a system without one.
+lock fails with the `Unsupported` error Rust's library gives on a system without one. A file's times
+are as fine as the host gives them: nanoseconds in Node, and in Deno milliseconds, a change time
+whole seconds. `SystemTime::now` is the host's clock, which is whole milliseconds.
 
 `std::process` runs a child to its end with `status` and `output` (`process/`). A `Command` holds
 what Rust's Unix `Command` holds: its arguments as C strings, each one holding a NUL replaced by

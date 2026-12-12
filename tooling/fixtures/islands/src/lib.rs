@@ -1,6 +1,8 @@
 //! Parity fixtures for islands: functions TypeScript cannot express, compiled to WebAssembly
 //! and called from the generated code. Each `pub mod` is a fixture module, as in `fixtures`.
 
+#![feature(gethostname, ipv6_hop_limit)]
+
 // The crate names itself as its dependents do, as `syn` does, which leaves `crate` the root in
 // what is written into the island.
 extern crate self as fixtures_islands;
@@ -32,6 +34,7 @@ pub mod island_layouts;
 pub mod island_linked_records;
 pub mod island_methods;
 pub mod island_modules;
+pub mod island_multicast;
 pub mod island_mutable_borrows;
 pub mod island_no_std;
 pub mod island_options;

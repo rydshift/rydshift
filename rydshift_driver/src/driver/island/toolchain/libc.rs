@@ -22,7 +22,8 @@ pub(super) const WASI_LIBC: Pinned = Pinned {
 /// `SOCKETS` implements over the first's, and Linux's sizes of a Unix socket's address and of the
 /// storage that holds any address; and for files, as Linux has them, the working directory, the
 /// mode a file and a directory are created with, a file's whole status, and its mode and owner
-/// set, each of which the host is asked for through the module `rydshift`.
+/// set; and for the system, its processors: each of which the host is asked for through the module
+/// `rydshift`.
 pub(super) const PATCH: &str = include_str!("wasi-libc.patch");
 
 /// The sockets of an island, which its host makes, written into the fork where the patch lists it.
@@ -30,6 +31,9 @@ pub(super) const SOCKETS: &str = include_str!("sockets.c");
 
 /// The locks of an island's files, which its host takes, written in beside `SOCKETS`.
 pub(super) const FILES: &str = include_str!("files.c");
+
+/// The name of an island's host, written in beside `SOCKETS`.
+pub(super) const SYSTEM: &str = include_str!("system.c");
 
 /// The header included before each C file a build script compiles for an island, which keeps what
 /// libraries that assume less of WASI would leave out.
@@ -140,18 +144,16 @@ pub(super) fn patch(source: &Path, work: &Path) -> Result<(), String> {
         apply,
         "`git apply` of what wasi-libc lacks for 64-bit threads and sockets",
     )?;
-    let sockets = source
-        .join("libc-bottom-half")
-        .join("sources")
-        .join("rydshift_sockets.c");
-    std::fs::write(&sockets, SOCKETS)
-        .map_err(|error| format!("cannot write {}: {error}", sockets.display()))?;
-    let files = source
-        .join("libc-bottom-half")
-        .join("sources")
-        .join("rydshift_files.c");
-    std::fs::write(&files, FILES)
-        .map_err(|error| format!("cannot write {}: {error}", files.display()))
+    for (name, text) in [
+        ("rydshift_sockets.c", SOCKETS),
+        ("rydshift_files.c", FILES),
+        ("rydshift_system.c", SYSTEM),
+    ] {
+        let file = source.join("libc-bottom-half").join("sources").join(name);
+        std::fs::write(&file, text)
+            .map_err(|error| format!("cannot write {}: {error}", file.display()))?;
+    }
+    Ok(())
 }
 
 /// Builds wasi-libc of `source` for `triple` in `build`, and installs it in `prefix`, whose

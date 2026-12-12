@@ -4,6 +4,7 @@
 
 import type { LockHandle } from "../../fs/locks.ts";
 import type { UnixName } from "./addresses.ts";
+import type { Membership } from "./multicast.ts";
 import type { NodeServer, NodeSocket, NodeUdpSocket } from "./node.ts";
 
 /** What can be waited on: whatever changes it runs each watcher. */
@@ -115,6 +116,8 @@ export class DatagramEntry extends Watched {
 	/** The peer of a connected socket, which every datagram goes to and comes from. */
 	peer: { host: string; port: number } | undefined = undefined;
 	readonly received: { data: Uint8Array; host: string; port: number }[] = [];
+	/** The groups joined before the socket was bound, which it joins as it is. */
+	readonly memberships: Membership[] = [];
 	error = 0;
 	readonly options: Options = new Map();
 
