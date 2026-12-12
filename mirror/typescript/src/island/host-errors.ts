@@ -124,6 +124,11 @@ export function errorImports(
 			if (code === undefined) throw new Error(`the island failed with WASI's error ${wasi}, which ${osPlatform()} has no number for`);
 			return code;
 		}),
+		/** WASI's number of the host's error `code`, or 0 where WASI has none. */
+		os_errno: (code: number): number => computing(0, () => {
+			for (const [wasi, hosts] of Object.entries(WASI_ERRNOS[osPlatform()] ?? {})) if (hosts === code) return Number(wasi);
+			return 0;
+		}),
 		/** Where `ErrorKind` declares the kind of the host's error `code`. */
 		os_kind: (code: number): number => computing(discriminant("Uncategorized"), () => discriminant(osError(code)[0])),
 		/**

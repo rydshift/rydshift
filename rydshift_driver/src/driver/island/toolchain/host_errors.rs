@@ -12,6 +12,18 @@ const KINDS: [&str; 4] = ["core", "src", "io", "error.rs"];
 /// functions are added to.
 const ERRORS: [&str; 6] = ["std", "src", "sys", "io", "error", "unix.rs"];
 
+/// Where a socket and the kinds of socket made of one are.
+const SOCKET: [&str; 7] = [
+    "std",
+    "src",
+    "sys",
+    "net",
+    "connection",
+    "socket",
+    "unix.rs",
+];
+const SOCKETS: [&str; 7] = ["std", "src", "sys", "net", "connection", "socket", "mod.rs"];
+
 /// A text of a file under the standard library's source, which the file holds once, and what it
 /// becomes.
 type Replacement = (&'static str, &'static str);
@@ -21,9 +33,9 @@ type Replacement = (&'static str, &'static str);
 type Edit = (&'static [&'static str], &'static str, &'static str);
 
 /// What changes where, under the standard library's source. A WASI number becomes the host's
-/// where it enters an error, and what compares an error's number with one of WASI's names
-/// compares it with the host's number of that name.
-const EDITS: [Edit; 9] = [
+/// where it enters an error, and what compares an error's number with one of WASI's names, or makes
+/// an error of one, takes the host's number of that name.
+const EDITS: [Edit; 15] = [
     (
         &ERRORS,
         "#[cfg(target_os = \"wasi\")]\npub fn errno() -> i32 {\n    unsafe { libc_errno as i32 }\n}",
@@ -68,6 +80,36 @@ const EDITS: [Edit; 9] = [
         &["std", "src", "sys", "fs", "unix.rs"],
         "matches!(err.raw_os_error(), Some(libc::ENOENT))",
         "err.raw_os_error() == Some(crate::sys::io::host_code(libc::ENOENT))",
+    ),
+    (
+        &["std", "src", "sys", "fs", "unix.rs"],
+        "== -1 && errno() == libc::EBADF",
+        "== -1 && errno() == crate::sys::io::host_code(libc::EBADF)",
+    ),
+    (
+        &SOCKET,
+        "libc::EINTR => continue,\n                    libc::EISCONN => return Ok(()),",
+        "code if code == crate::sys::io::host_code(libc::EINTR) => continue,\n                    code if code == crate::sys::io::host_code(libc::EISCONN) => return Ok(()),",
+    ),
+    (
+        &SOCKET,
+        "e.raw_os_error() == Some(libc::EINPROGRESS)",
+        "e.raw_os_error() == Some(crate::sys::io::host_code(libc::EINPROGRESS))",
+    ),
+    (
+        &SOCKET,
+        "Ok(Some(io::Error::from_raw_os_error(raw as i32)))",
+        "Ok(Some(io::Error::from_raw_os_error(crate::sys::io::host_code(raw))))",
+    ),
+    (
+        &SOCKETS,
+        "from_raw_os_error(c::EMSGSIZE));\n        }\n        let (dst, dstlen)",
+        "from_raw_os_error(crate::sys::io::host_code(c::EMSGSIZE)));\n        }\n        let (dst, dstlen)",
+    ),
+    (
+        &SOCKETS,
+        "from_raw_os_error(c::EMSGSIZE));\n        }\n        let ret",
+        "from_raw_os_error(crate::sys::io::host_code(c::EMSGSIZE)));\n        }\n        let ret",
     ),
 ];
 
@@ -132,7 +174,7 @@ mod rydshift_host {
 "#;
 
 /// Everything this changes, which the toolchain is kept by.
-pub(super) const PATCHED: ([Edit; 9], [Replacement; 3], &str) =
+pub(super) const PATCHED: ([Edit; 15], [Replacement; 3], &str) =
     (EDITS, [NOT_A_DIRECTORY, DECODE, FORMAT], HOST);
 
 pub(super) fn read(path: &Path) -> Result<String, String> {

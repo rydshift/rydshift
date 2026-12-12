@@ -95,7 +95,8 @@ does every value of a function that has any other. Otherwise everything crosses 
 those, 128-bit integers, a `NonZero` as its integer (which the island reads back refusing zero,
 `Malformed::Zero`), an `ExitCode` as its status (the byte it was made of, which the island finds by
 equality, as the standard library reads it only with an internal feature, and reads back refusing
-a status no byte makes, `Malformed::Status`), `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`,
+a status no byte makes, `Malformed::Status`), a `Duration` as its seconds and nanoseconds, an IP or
+socket address as the integers it is made of, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`,
 `ControlFlow`, `Box`, a `Box` of text or of a slice, `Range`, `BTreeMap` and `BTreeSet`, `HashMap`,
 `HashSet` and `RandomState` (below), `OsString` and `PathBuf`,
 `io::Error` and `FromUtf8Error` (below), and a struct or an enum of the crate made of the same,
@@ -383,10 +384,15 @@ spawned has no program to reach, so it aborts where it reaches an error of the p
 A native island's errors of the operating system are its host's already. A WebAssembly island's
 standard library is compiled with what makes them its host's (`toolchain/host_errors.rs`): where
 WASI's number of a failed call enters an error it becomes the host's (`errno`, `err2io`, a thread's
-start and join), what compares an error's number with one of WASI's names compares it with the
-host's number of that name, and an error's kind and text are what the host gives (`os_code`,
+start and join, a socket's `take_error`), what compares an error's number with one of WASI's names
+compares it with the host's number of that name, and an error's kind and text are what the host gives (`os_code`,
 `os_kind`, `os_text`). So an island reads `from_raw_os_error` and `raw_os_error` as the program
-does, and an error's number crosses as it is.
+does, and an error's number crosses as it is. The constants of the `libc` crate and C's `errno` are
+WASI's, as a constant cannot be read from the host: mio, tokio and socket2 compare an error's number
+with the host's number of such a constant, and errno and rustix convert theirs where one becomes
+an `io::Error` or is read from one (`island/patched/`, by `os_code` and `os_errno`). Code that
+compares `raw_os_error` with a constant of `libc` itself compares two numberings; `kind` compares
+them all.
 
 Its hash tables are the program's (`toolchain/tables/`). hashbrown reads control bytes in the group
 of the target the crate was analysed for, which `--cfg rydshift_table_group` names to the standard
@@ -400,8 +406,11 @@ shrinks and makes room as the TypeScript runtime's `InsertedStore` does, hashing
 any moves, and `RandomState` hands over its keys and is made from them (`rydshift_keys`,
 `rydshift_from_keys`, unstable under `rydshift_tables`), which only an island built on this
 standard library is compiled to call (`--cfg rydshift_tables`). Every edit keeps the lines it is on,
-so no panic of the library moves from where Rust reports it. What these change is hashed into where
-the island toolchain is kept, so a change to them builds the toolchain again.
+so no panic of the library moves from where Rust reports it. The library's files are named as rustc's
+build names them, and its sysroot links to the toolchain's `rust-src` (`toolchain/placed.rs`), so a
+panic inside it is at the path Rust gives. What these change is hashed into where the island
+toolchain is kept, with where the toolchain's source is, so a change to them builds the toolchain
+again.
 
 A WebAssembly island reaches the program's file system, sockets, working directory and child
 processes as a program compiled for a Unix does. Its target is WASI's first version, whose calls
@@ -453,7 +462,7 @@ limit of 0, which fails there. `hostname` and `available_parallelism` are the ho
 (`toolchain/system.c`). `home_dir` takes `HOME`, then the account's home as the
 host finds it, `current_exe` is the program's file, and `split_paths` and `join_paths` work at
 unix's `:`. mio, tokio, dirs-sys, rustix and ring assume less of a WASI system than the island's host
-gives, so the island compiles their WASI code as Unix's (`island/patched.rs`): mio and tokio wake a
+gives, so the island compiles their WASI code as Unix's (`island/patched/`): mio and tokio wake a
 thread waiting in `poll` through a pipe, tokio's runtime of many threads is not refused and its TCP
 stream has the descriptor `socket2` reads its options through, dirs-sys reads the account's
 directories, rustix has `nice`, ring reads its randomness through getrandom, as it does on WASI

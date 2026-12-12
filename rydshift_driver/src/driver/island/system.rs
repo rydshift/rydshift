@@ -6,7 +6,7 @@
 //!
 //! rustc takes cfgs besides a target's and takes none of a target's away, so what the analysed
 //! system lacks of WASI's is renamed where the crate's source asks for it. The dependencies are
-//! WASI's, patched where that falls short (`patched.rs`, `copies.rs`).
+//! WASI's, patched where that falls short (`patched/`, `copies.rs`).
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};

@@ -75,7 +75,8 @@ object whose layout names it, and reads one, by that codec (`registered.ts`, `pa
 `errorCopy`). A message copies such an object as any, where one can. A thread the island spawned has no program to reach, so one that reaches
 an error of the program's aborts. The island's standard library numbers an error of the operating system as the host does:
 `os_code` gives the host's number of WASI's, by the platform's table (`wasi-errnos.ts`, written by
-`pixi run generate:wasi-errnos` from the `libc` crate the toolchain vendors), and `os_kind` and
+`pixi run generate:wasi-errnos` from the `libc` crate the toolchain vendors), `os_errno` WASI's of
+the host's, and `os_kind` and
 `os_text` give the host's kind and text of one, by the table of `io/os-errors.ts`, as the program's
 own do (`docs/islands.md`). `proc_exit` is the one that cannot return, so
 `std::process::exit` inside an island is exact where there is a process to end and not in a browser,

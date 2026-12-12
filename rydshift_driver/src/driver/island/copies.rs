@@ -6,7 +6,7 @@
 //! native code. Each copy is made under the island's target directory, a file written only where
 //! it differs so cargo keeps what it compiled, and cargo takes it in place of the registry's,
 //! resolving into a lockfile of the island's own so the package's stays as it is. Their sources
-//! are patched as any crate's (`patched.rs`).
+//! are patched as any crate's (`patched/`).
 
 use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};

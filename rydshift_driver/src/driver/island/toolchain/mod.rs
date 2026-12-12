@@ -9,6 +9,7 @@ mod bindings;
 mod fetch;
 mod host_errors;
 mod libc;
+mod placed;
 mod process;
 pub(in crate::driver) mod provided;
 mod second;
@@ -106,12 +107,13 @@ fn ran(mut command: Process, what: &str) -> Result<(), String> {
 }
 
 /// Where the island toolchains of the rustc the driver is built against are kept.
-fn kept() -> Result<PathBuf, String> {
+fn kept(toolchain: &Toolchain) -> Result<PathBuf, String> {
     let root = match std::env::var_os(TOOLCHAIN_ENV) {
         Some(root) => PathBuf::from(root),
         None => home()?.join("islands"),
     };
-    // What is kept is the rustc's, by its version and commit, and of the sources it is made of.
+    // What is kept is the rustc's, by its version and commit, and of the sources it is made of,
+    // and names its panics from where the toolchain's source is.
     let version: String = rustc_interface::util::rustc_version_str()
         .unwrap_or("unversioned")
         .chars()
@@ -124,6 +126,7 @@ fn kept() -> Result<PathBuf, String> {
         })
         .collect();
     let mut sources = DefaultHasher::new();
+    (toolchain.library(), placed::flags(Path::new(""))).hash(&mut sources);
     for pinned in [&WASI_LIBC, &LIBUNWIND] {
         (pinned.repository, pinned.commit, pinned.paths).hash(&mut sources);
     }
@@ -363,7 +366,7 @@ fn widened_toolchain(
     base: &str,
     (atomic_width, table_group): (u64, TableGroup),
 ) -> Result<IslandToolchain, String> {
-    let kept = kept()?;
+    let kept = kept(toolchain)?;
     let group = tables::group_cfg(table_group);
     let root = kept.join(format!("{}-atomics-{atomic_width}-{group}", target.triple));
     let native = |root: &Path| root.join("libc").join("lib").join(&target.triple);
@@ -433,7 +436,7 @@ fn native_toolchain(
     target: &IslandTarget,
     (atomic_width, table_group): (u64, TableGroup),
 ) -> Result<IslandToolchain, String> {
-    let kept = kept()?;
+    let kept = kept(toolchain)?;
     let group = tables::group_cfg(table_group);
     let name = format!("{}-atomics-{atomic_width}", target.triple);
     let island = IslandToolchain {

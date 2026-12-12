@@ -1,33 +1,16 @@
-//! Crates whose WASI code assumes less of the system than an island's host gives, compiled for a
-//! widened WASI target as they are for unix: mio wakes a thread waiting on its poll through a
-//! pipe, as unix's `poll(2)` selector does, and tokio's I/O driver is woken through it; tokio's
-//! networking, files and threads are those of the second version of WASI, whose sockets the island
-//! has, and its TCP stream has a descriptor; dirs-sys finds the home directory and the user's
-//! directories as on unix; wasmtime is given the platform it asks an embedder for; rustix has
-//! `nice`; ring reads its randomness through getrandom; and rustls-platform-verifier trusts the
-//! system's certificates, which rustls-native-certs reads where openssl-probe finds them on Linux
-//! (their manifests are `copies.rs`'s). Each text replaced is held to be in its file as often as it
-//! says, so a version written otherwise is refused rather than compiled as it is.
-
-use std::hash::{Hash, Hasher};
-use std::path::{Path, PathBuf};
-
-use rydshift_ir::island::manifest::{Injection, Position};
-
-use super::random::{crate_root, widened_wasi};
-use super::session::value_of;
+//! What each crate an island patches has replaced, as the crates are published.
 
 /// A text of a file under a crate's root directory, how often the file holds it, and what it
 /// becomes.
 #[derive(Hash)]
-pub(super) struct Replacement {
+pub(in crate::driver::island) struct Replacement {
     pub file: &'static [&'static str],
     pub from: &'static str,
     pub to: &'static str,
     pub times: usize,
 }
 
-pub(super) const fn once(
+pub(in crate::driver::island) const fn once(
     file: &'static [&'static str],
     from: &'static str,
     to: &'static str,
@@ -40,8 +23,64 @@ pub(super) const fn once(
     }
 }
 
-/// Mio's waker, which another thread wakes a poll through, and the pipe it is made of.
-const MIO: [Replacement; 10] = [
+/// An expression for the host's number of the WASI error number `$code`, as an `io::Error` holds
+/// it; and one for WASI's number of the host's error `$code`, 0 where WASI has none.
+macro_rules! host_code {
+    ($code:literal) => {
+        concat!(
+            "{ #[link(wasm_import_module = \"rydshift\")] unsafe extern \"C\" { #[link_name = \"os_code\"] fn host_code(wasi: i32) -> i32; } unsafe { host_code(",
+            $code,
+            ") } }"
+        )
+    };
+}
+macro_rules! wasi_code {
+    ($code:literal) => {
+        concat!(
+            "{ #[link(wasm_import_module = \"rydshift\")] unsafe extern \"C\" { #[link_name = \"os_errno\"] fn wasi_code(host: i32) -> i32; } unsafe { wasi_code(",
+            $code,
+            ") } }"
+        )
+    };
+}
+
+/// The comparison of an error's number with that of a connection still being made, which the host
+/// numbers, and what it becomes.
+const IN_PROGRESS: (&str, &str) = (
+    "raw_os_error() == Some(libc::EINPROGRESS)",
+    concat!(
+        "raw_os_error() == Some(",
+        host_code!("libc::EINPROGRESS"),
+        ")"
+    ),
+);
+const NOT_IN_PROGRESS: (&str, &str) = (
+    "raw_os_error() != Some(libc::EINPROGRESS)",
+    concat!(
+        "raw_os_error() != Some(",
+        host_code!("libc::EINPROGRESS"),
+        ")"
+    ),
+);
+
+/// Mio's waker, which another thread wakes a poll through, and the pipe it is made of; and the
+/// errors it compares with the host's.
+pub(super) const MIO: [Replacement; 13] = [
+    once(
+        &["sys", "unix", "tcp.rs"],
+        NOT_IN_PROGRESS.0,
+        NOT_IN_PROGRESS.1,
+    ),
+    once(
+        &["sys", "unix", "uds", "stream.rs"],
+        IN_PROGRESS.0,
+        IN_PROGRESS.1,
+    ),
+    once(
+        &["sys", "unix", "selector", "poll.rs"],
+        "raw_os_error() == Some(libc::EAGAIN)",
+        concat!("raw_os_error() == Some(", host_code!("libc::EAGAIN"), ")"),
+    ),
     once(
         &["lib.rs"],
         "#[cfg(not(any(target_os = \"horizon\", target_os = \"wasi\")))]\nmod waker;",
@@ -97,8 +136,18 @@ const MIO: [Replacement; 10] = [
 
 /// Tokio's features of WebAssembly that WASI's second version has, its I/O driver's waker, what it
 /// leaves out on WASI alone, and the descriptor of a TCP stream, which `socket2` reads the
-/// options of what it keeps in.
-const TOKIO: [Replacement; 7] = [
+/// options of what it keeps in; and the errors it compares with the host's.
+pub(super) const TOKIO: [Replacement; 9] = [
+    once(
+        &["net", "tcp", "socket.rs"],
+        NOT_IN_PROGRESS.0,
+        NOT_IN_PROGRESS.1,
+    ),
+    once(
+        &["net", "unix", "socket.rs"],
+        NOT_IN_PROGRESS.0,
+        NOT_IN_PROGRESS.1,
+    ),
     once(
         &["lib.rs"],
         "    not(tokio_unstable),\n    target_family = \"wasm\",\n    not(target_os = \"emscripten\"),\n",
@@ -136,9 +185,26 @@ const TOKIO: [Replacement; 7] = [
     ),
 ];
 
+/// The error socket2 compares with the host's, and the one it makes of a socket's.
+pub(super) const SOCKET2: [Replacement; 2] = [
+    once(&["socket.rs"], IN_PROGRESS.0, IN_PROGRESS.1),
+    once(
+        &["socket.rs"],
+        "io::Error::from_raw_os_error(errno)",
+        concat!("io::Error::from_raw_os_error(", host_code!("errno"), ")"),
+    ),
+];
+
+/// The `io::Error` made of a number of errno's.
+pub(super) const ERRNO: [Replacement; 1] = [once(
+    &["lib.rs"],
+    "io::Error::from_raw_os_error(errno.0)",
+    concat!("io::Error::from_raw_os_error(", host_code!("errno.0"), ")"),
+)];
+
 /// dirs-sys's home directory, which is the standard library's, and the user's directories, read
 /// as unix reads them.
-const DIRS_SYS: [Replacement; 4] = [
+pub(super) const DIRS_SYS: [Replacement; 4] = [
     once(
         &["lib.rs"],
         "#[cfg(all(unix, not(target_os = \"redox\")))]\npub use self::target_unix_not_redox::home_dir;",
@@ -164,7 +230,7 @@ const DIRS_SYS: [Replacement; 4] = [
 /// Wasmtime's defaults for a platform without virtual memory, which an island keeps where it is
 /// given the layer of its own wasmtime needs for its features that map memory: no reservation, and
 /// so the allocator's memory for each instance's.
-const WASMTIME: [Replacement; 1] = [once(
+pub(super) const WASMTIME: [Replacement; 1] = [once(
     &["config.rs"],
     "            if !cfg!(has_virtual_memory) {\n                tunables.memory_reservation = 0;",
     "            if !cfg!(has_virtual_memory) || cfg!(target_os = \"wasi\") {\n                tunables.memory_reservation = 0;",
@@ -173,11 +239,30 @@ const WASMTIME: [Replacement; 1] = [once(
 /// Wasmtime's platform, which it asks its embedder for on a system it has no layer of its own for,
 /// written at the end of its root; and the virtual memory that platform gives, which its pooling
 /// allocator, its shared memories and its stacks of stack switching map their memory with.
-const WASMTIME_PLATFORM: &str = include_str!("wasmtime_platform.rs.txt");
-const WASMTIME_FLAGS: [&str; 2] = ["--cfg", "has_virtual_memory"];
+pub(super) const WASMTIME_PLATFORM: &str = include_str!("../wasmtime_platform.rs.txt");
+pub(super) const WASMTIME_FLAGS: [&str; 2] = ["--cfg", "has_virtual_memory"];
 
-/// rustix's `nice`, which the island's C library has and WASI's has not.
-const RUSTIX: [Replacement; 3] = [
+/// rustix's `nice`, which the island's C library has and WASI's has not, and its `Errno` made an
+/// `io::Error` and read from one.
+pub(super) const RUSTIX: [Replacement; 5] = [
+    once(
+        &["io", "errno.rs"],
+        "Self::from_raw_os_error(err.raw_os_error() as _)",
+        concat!(
+            "Self::from_raw_os_error(",
+            host_code!("err.raw_os_error()"),
+            ")"
+        ),
+    ),
+    once(
+        &["backend", "libc", "io", "errno.rs"],
+        ".and_then(|raw| if raw != 0 { Some(Self(raw)) } else { None })",
+        concat!(
+            ".map(|raw| ",
+            wasi_code!("raw"),
+            ").and_then(|raw| if raw != 0 { Some(Self(raw)) } else { None })"
+        ),
+    ),
     once(
         &["process", "mod.rs"],
         "#[cfg(not(any(target_os = \"fuchsia\", target_os = \"vita\", target_os = \"wasi\")))]\n// WASI doesn't have [gs]etpriority.\nmod priority;",
@@ -197,14 +282,14 @@ const RUSTIX: [Replacement; 3] = [
 
 /// ring's system source of randomness, which it reads through getrandom on WASI for 32-bit memory
 /// alone, and the island's getrandom serves for 64-bit memory too.
-const RING: [Replacement; 1] = [once(
+pub(super) const RING: [Replacement; 1] = [once(
     &["rand.rs"],
     "    all(\n        target_arch = \"wasm32\",\n        any(\n            target_os = \"wasi\",",
     "    target_os = \"wasi\",\n    all(\n        target_arch = \"wasm32\",\n        any(\n            target_os = \"wasi\",",
 )];
 
 /// rustls-platform-verifier's verifier of unix, which trusts the system's certificates.
-const VERIFIER: [Replacement; 2] = [
+pub(super) const VERIFIER: [Replacement; 2] = [
     Replacement {
         file: &["verification", "mod.rs"],
         from: "    any(unix, target_arch = \"wasm32\"),\n",
@@ -220,7 +305,7 @@ const VERIFIER: [Replacement; 2] = [
 
 /// rustls-native-certs's certificates of unix, and the files it has read, known by their device
 /// and inode.
-const NATIVE_CERTS: [Replacement; 4] = [
+pub(super) const NATIVE_CERTS: [Replacement; 4] = [
     once(
         &["lib.rs"],
         "#[cfg(all(unix, not(target_os = \"macos\")))]\nmod unix;\n#[cfg(all(unix, not(target_os = \"macos\")))]\nuse unix as platform;",
@@ -244,7 +329,7 @@ const NATIVE_CERTS: [Replacement; 4] = [
 ];
 
 /// openssl-probe's directories and files of certificates, Linux's.
-const OPENSSL_PROBE: [Replacement; 3] = [
+pub(super) const OPENSSL_PROBE: [Replacement; 3] = [
     once(
         &["lib.rs"],
         "#[cfg(target_os = \"linux\")]\nconst CERTIFICATE_DIRS",
@@ -264,9 +349,11 @@ const OPENSSL_PROBE: [Replacement; 3] = [
 ];
 
 /// Each crate an island patches, as cargo names it, with its replacements.
-const PATCHES: [(&str, &[Replacement]); 9] = [
+pub(super) const PATCHES: [(&str, &[Replacement]); 11] = [
     ("mio", &MIO),
     ("tokio", &TOKIO),
+    ("socket2", &SOCKET2),
+    ("errno", &ERRNO),
     ("dirs_sys", &DIRS_SYS),
     ("wasmtime", &WASMTIME),
     ("rustix", &RUSTIX),
@@ -275,131 +362,3 @@ const PATCHES: [(&str, &[Replacement]); 9] = [
     ("rustls_native_certs", &NATIVE_CERTS),
     ("openssl_probe", &OPENSSL_PROBE),
 ];
-
-/// The replacements of the crate cargo names `name`, which an island compiles for a widened WASI
-/// target.
-fn replacements(name: &str) -> &'static [Replacement] {
-    PATCHES
-        .iter()
-        .find(|(patched, _)| *patched == name)
-        .map_or(&[], |(_, replacements)| replacements)
-}
-
-/// Hashes every patch, so an island compiled with others is compiled again: cargo sees no file
-/// or flag of a crate change when its patch does.
-pub(super) fn hash_patches(hasher: &mut impl Hasher) {
-    PATCHES.hash(hasher);
-    (WASMTIME_PLATFORM, WASMTIME_FLAGS).hash(hasher);
-}
-
-/// What a crate is compiled with in place of its files: each file's replacements, the flags it is
-/// compiled with and what is written at the end of its root.
-pub(super) struct Patched {
-    pub root: PathBuf,
-    pub files: Vec<(PathBuf, Vec<(&'static str, &'static str, usize)>)>,
-    pub flags: Vec<String>,
-    pub injections: Vec<Injection>,
-}
-
-/// The patches of the crate these rustc arguments compile, where they compile it for a widened
-/// WASI target; nothing for any other crate or target.
-pub(super) fn patched(args: &[String]) -> Result<Option<Patched>, String> {
-    let name = value_of(args, "--crate-name").unwrap_or_default();
-    let replacements = replacements(name);
-    if replacements.is_empty() || !widened_wasi(args)? {
-        return Ok(None);
-    }
-    let root = crate_root(args, name)?;
-    let directory = root.parent().unwrap_or(Path::new("."));
-    let mut files: Vec<(PathBuf, Vec<(&'static str, &'static str, usize)>)> = Vec::new();
-    for replacement in replacements {
-        let file = replacement
-            .file
-            .iter()
-            .fold(directory.to_path_buf(), |path, part| path.join(part));
-        let edit = (replacement.from, replacement.to, replacement.times);
-        match files.iter_mut().find(|(path, _)| *path == file) {
-            Some((_, edits)) => edits.push(edit),
-            None => files.push((file, vec![edit])),
-        }
-    }
-    let (flags, injections) = if name == "wasmtime" {
-        let injection = Injection {
-            file: root.clone(),
-            position: Position::End,
-            source: WASMTIME_PLATFORM.to_owned(),
-        };
-        (WASMTIME_FLAGS.map(str::to_owned).to_vec(), vec![injection])
-    } else {
-        (Vec::new(), Vec::new())
-    };
-    Ok(Some(Patched {
-        root,
-        files,
-        flags,
-        injections,
-    }))
-}
-
-/// `text`, the file `file` of the package `package`, by its name and version, with `edits` made
-/// in it: each text replaced is in it as often as the edit says.
-pub(super) fn replaced(
-    mut text: String,
-    package: &str,
-    file: &Path,
-    edits: &[(&'static str, &'static str, usize)],
-) -> Result<String, String> {
-    for (from, to, times) in edits {
-        let found = text.matches(from).count();
-        if found != *times {
-            return Err(format!(
-                "rydshift: {package}'s {} holds {found} of a text the island replaces, not {times}: the island knows another version of the crate",
-                file.display()
-            ));
-        }
-        text = text.replace(from, to);
-    }
-    Ok(text)
-}
-
-#[cfg(test)]
-mod tests {
-    use std::path::Path;
-
-    use super::{
-        DIRS_SYS, MIO, NATIVE_CERTS, OPENSSL_PROBE, RING, RUSTIX, TOKIO, VERIFIER, WASMTIME,
-        replaced, replacements,
-    };
-
-    #[test]
-    fn each_patched_crate_names_its_replacements() {
-        assert_eq!(replacements("mio").len(), MIO.len());
-        assert_eq!(replacements("tokio").len(), TOKIO.len());
-        assert_eq!(replacements("dirs_sys").len(), DIRS_SYS.len());
-        assert_eq!(replacements("wasmtime").len(), WASMTIME.len());
-        assert_eq!(replacements("rustix").len(), RUSTIX.len());
-        assert_eq!(replacements("ring").len(), RING.len());
-        assert_eq!(
-            replacements("rustls_platform_verifier").len(),
-            VERIFIER.len()
-        );
-        assert_eq!(
-            replacements("rustls_native_certs").len(),
-            NATIVE_CERTS.len()
-        );
-        assert_eq!(replacements("openssl_probe").len(), OPENSSL_PROBE.len());
-        assert!(replacements("serde").is_empty());
-    }
-
-    #[test]
-    fn a_text_is_replaced_as_often_as_the_edit_says() {
-        let file = Path::new("lib.rs");
-        assert_eq!(
-            replaced("a b a".to_owned(), "mio 1.0.0", file, &[("a", "c", 2)]),
-            Ok("c b c".to_owned())
-        );
-        let refused = replaced("a b a".to_owned(), "mio 1.0.0", file, &[("a", "c", 1)]);
-        assert!(refused.is_err_and(|error| error.contains("mio 1.0.0's lib.rs holds 2 of a text")));
-        assert!(replaced("a b".to_owned(), "mio 1.0.0", file, &[("d", "c", 1)]).is_err());
-    }
-}

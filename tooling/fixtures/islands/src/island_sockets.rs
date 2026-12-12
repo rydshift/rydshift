@@ -82,6 +82,24 @@ pub fn island_refused() -> String {
     shown(refused)
 }
 
+/// A connection given a time to be made in: to a port that is listened on, after which the socket
+/// has no error, and to one that no longer is.
+pub fn island_timed_connection() -> String {
+    set_aside!();
+    let connected = (|| -> io::Result<_> {
+        let listener = TcpListener::bind("127.0.0.1:0")?;
+        let address = listener.local_addr()?;
+        let client = TcpStream::connect_timeout(&address, Duration::from_secs(10))?;
+        let error = client.take_error()?.map(|error| error.kind());
+        drop(listener);
+        let refused = TcpStream::connect_timeout(&address, Duration::from_secs(10))
+            .map(|_| ())
+            .map_err(|error| (error.kind(), error.to_string()));
+        Ok((error, refused))
+    })();
+    shown(connected)
+}
+
 /// A datagram between two sockets on loopback.
 pub fn island_udp() -> String {
     set_aside!();
@@ -237,6 +255,7 @@ pub fn main() {
     println!("tcp: {}", island_tcp());
     println!("timeout: {}", island_timeout());
     println!("refused: {}", island_refused());
+    println!("timed connection: {}", island_timed_connection());
     println!("udp: {}", island_udp());
     println!("resolved: {}", island_resolve());
     println!("unix stream: {}", island_unix_stream());

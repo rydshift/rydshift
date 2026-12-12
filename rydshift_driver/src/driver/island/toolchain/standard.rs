@@ -9,6 +9,7 @@ use serde::Deserialize;
 
 use super::super::super::toolchain::Toolchain;
 use super::super::panics::flags;
+use super::placed;
 use super::tables::GROUP_CFG;
 
 /// The crate the sysroot is compiled for: `proc_macro`, which stands on `std`, so the sysroot
@@ -54,6 +55,7 @@ pub(super) fn build_sysroot(
     ];
     rust_flags.extend(native.map(|native| format!("-Lnative={}", native.display())));
     rust_flags.extend(flags(panics).iter().map(|flag| (*flag).to_owned()));
+    rust_flags.extend(placed::flags(library));
     let mut cargo = toolchain.cargo();
     // The library's own configuration replaces crates.io with its vendored crates, and cargo
     // reads it from where it runs. A target without dynamic linking has no `dylib`, so the root
@@ -124,5 +126,5 @@ pub(super) fn build_sysroot(
             }
         }
     }
-    Ok(())
+    placed::link_source(toolchain, sysroot)
 }

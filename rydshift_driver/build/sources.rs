@@ -6,13 +6,14 @@ use std::path::{Path, PathBuf};
 
 /// The files of the island's build, under the driver's `src/`, which no analysis runs: a change
 /// to one leaves what was analysed as it is.
-pub const ISLAND_STAGE: [&str; 11] = [
+pub const ISLAND_STAGE: [&str; 12] = [
     "driver/island/binary.rs",
     "driver/island/build.rs",
     "driver/island/cache.rs",
     "driver/island/copies.rs",
     "driver/island/panics.rs",
-    "driver/island/patched.rs",
+    "driver/island/patched/mod.rs",
+    "driver/island/patched/crates.rs",
     "driver/island/program.rs",
     "driver/island/random.rs",
     "driver/island/session.rs",

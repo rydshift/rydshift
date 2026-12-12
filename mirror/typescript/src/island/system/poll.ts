@@ -34,8 +34,9 @@ function event(table: Table, subscription: Readiness): Event | undefined {
 		case "stdio":
 			return { index, errno: Errno.SUCCESS, flags: 0, bytes: 0n };
 		case "stream":
-			if (write) return streamWritable(entry) ? { index, errno: Errno.SUCCESS, flags: 0, bytes: 0n } : undefined;
-			return streamReadable(entry) ? { index, errno: Errno.SUCCESS, flags: entry.ended ? HANGUP : 0, bytes: BigInt(entry.receivedBytes) } : undefined;
+			// A socket that failed, as a connection that was refused, hung up as Linux has it.
+			if (write) return streamWritable(entry) ? { index, errno: Errno.SUCCESS, flags: entry.error !== 0 ? HANGUP : 0, bytes: 0n } : undefined;
+			return streamReadable(entry) ? { index, errno: Errno.SUCCESS, flags: entry.ended || entry.error !== 0 ? HANGUP : 0, bytes: BigInt(entry.receivedBytes) } : undefined;
 		case "datagram":
 			if (write) return { index, errno: Errno.SUCCESS, flags: 0, bytes: 0n };
 			return datagramReadable(entry) ? { index, errno: Errno.SUCCESS, flags: 0, bytes: BigInt(entry.received[0]?.data.length ?? 0) } : undefined;
