@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { argsOs, environmentPairs } from "../src/env/env.ts";
 import { wideSharedMemory } from "../src/island/memory.ts";
+import { control, streamsOf } from "../src/island/threads.ts";
 import { type Host, wasiHost } from "../src/island/wasi.ts";
 import { decoded } from "./island-probe.ts";
 
@@ -23,7 +24,7 @@ function hosted(): { host: Host; memory: WebAssembly.Memory } {
 /** The host of a thread an island spawned, over the memory its threads share. */
 function spawnedThread(): { host: Host; memory: WebAssembly.Memory } {
 	const memory = wideSharedMemory(1, 1);
-	return { host: wasiHost(() => memory, { memory, spawn: () => 1, spawned: true }), memory };
+	return { host: wasiHost(() => memory, { memory, spawn: () => 1, spawned: true, streams: streamsOf(control()) }), memory };
 }
 
 /** Lays out a subscription of `poll_oneoff` at `at`: to a clock, or to a stream. */
@@ -129,13 +130,15 @@ describe("what an island is given in place of an operating system", () => {
 		expect(target.host.failure).toBeUndefined();
 	});
 
-	it("has no descriptor but the standard ones, and none of them to write to but two", () => {
+	it("has no descriptor but the standard ones and a root nothing reaches, and none of them to write to but two", () => {
 		const target = hosted();
 		streams();
 		expect(write(target, 0, [bytes("to stdin")])[0]).toBe(BAD_DESCRIPTOR);
-		expect(write(target, 3, [bytes("to nothing")])[0]).toBe(BAD_DESCRIPTOR);
-		expect(imported(target.host, "fd_prestat_get")(3, 0n)).toBe(BAD_DESCRIPTOR);
-		expect(imported(target.host, "fd_prestat_dir_name")(3, 0n, 0n)).toBe(BAD_DESCRIPTOR);
+		expect(write(target, 3, [bytes("to the root")])[0]).toBe(NOT_SUPPORTED);
+		expect(write(target, 4, [bytes("to nothing")])[0]).toBe(BAD_DESCRIPTOR);
+		expect(imported(target.host, "fd_prestat_get")(3, 0n)).toBe(SUCCESS);
+		expect(imported(target.host, "fd_prestat_get")(4, 0n)).toBe(BAD_DESCRIPTOR);
+		expect(imported(target.host, "fd_prestat_dir_name")(4, 0n, 0n)).toBe(BAD_DESCRIPTOR);
 	});
 
 	it("closes a descriptor once, and nothing is written to it after", () => {
@@ -250,7 +253,7 @@ describe("what an island is given in place of an operating system", () => {
 		expect(events(view, 512, 1)).toStrictEqual([[0x1234n, SUCCESS, 0]]);
 	});
 
-	it("answers at once a clock already past, and a stream it cannot wait on", () => {
+	it("answers at once a clock already past, and a standard stream, which is always ready", () => {
 		const target = hosted();
 		const view = new DataView(target.memory.buffer);
 		subscribe(view, 256, 1n, { clock: 1, timeout: 0n, absolute: true });
@@ -260,7 +263,7 @@ describe("what an island is given in place of an operating system", () => {
 		subscribe(view, 304, 3n, { clock: 1, timeout: 10_000_000_000n, absolute: false });
 		subscribe(view, 352, 4n, { clock: 9, timeout: 0n, absolute: false });
 		expect(imported(target.host, "poll_oneoff")(256n, 512n, 3n, 640n)).toBe(SUCCESS);
-		expect(events(view, 512, Number(view.getBigUint64(640, true)))).toStrictEqual([[2n, NOT_SUPPORTED, 1], [4n, INVALID, 0]]);
+		expect(events(view, 512, Number(view.getBigUint64(640, true)))).toStrictEqual([[2n, SUCCESS, 1], [4n, INVALID, 0]]);
 		expect(imported(target.host, "poll_oneoff")(256n, 512n, 0n, 640n)).toBe(INVALID);
 	});
 
