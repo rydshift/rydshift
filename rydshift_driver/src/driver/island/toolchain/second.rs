@@ -1,8 +1,9 @@
 //! What an island's standard library takes of WASI's second version: its sockets, which are its C
 //! library's, as a program analysed for a unix host has them. Everything else it reaches through
 //! the first version's calls, which its host answers, since the second version's bindings are of
-//! 32-bit memory alone. Its paths are unix's: its home directory is the program's, `HOME` or else
-//! the account's, its own file the program's, and a list of paths is split and joined at `:`.
+//! 32-bit memory alone. Its paths are unix's: its temporary directory is `TMPDIR` or else `/tmp`, its
+//! home directory the program's, `HOME` or else the account's, its own file the program's, and a
+//! list of paths is split and joined at `:`.
 
 use std::path::Path;
 
@@ -13,7 +14,7 @@ use super::host_errors::{read, replaced, under, write};
 type Edit = (&'static [&'static str], &'static str, &'static str);
 
 /// What changes where, under the standard library's source.
-pub(super) const EDITS: [Edit; 12] = [
+pub(super) const EDITS: [Edit; 13] = [
     (
         &["std", "Cargo.toml"],
         "[target.'cfg(all(target_os = \"wasi\", target_env = \"p1\"))'.dependencies]\nwasip1 = {",
@@ -75,12 +76,22 @@ pub(super) const EDITS: [Edit; 12] = [
         "        mod wasi;\n        #[expect(dead_code)]\n        mod unsupported;\n        mod imp {\n            pub use super::unsupported::{\n                JoinPathsError, SplitPaths, SplitPathsRef, current_exe, home_dir, join_paths,\n                split_paths, split_paths_ref,\n            };\n            pub use super::wasi::{chdir, getcwd, temp_dir};\n        }",
         "        mod wasi;\n        mod imp {\n            pub use super::wasi::{\n                JoinPathsError, SplitPaths, SplitPathsRef, chdir, current_exe, getcwd, home_dir,\n                join_paths, split_paths, split_paths_ref, temp_dir,\n            };\n        }",
     ),
+    (
+        &["std", "src", "sys", "paths", "wasi.rs"],
+        "pub fn temp_dir() -> PathBuf {\n    panic!(\"not supported by WASI yet\")\n}\n",
+        "",
+    ),
 ];
 
-/// The paths of an island as unix's standard library has them: its home directory, `HOME` where
-/// it is set and not empty and otherwise the account's, which the host looks up; the program's own
-/// file, which the host gives; and lists of paths split and joined at unix's separator.
+/// The paths of an island as unix's standard library has them: its temporary directory, `TMPDIR`
+/// where it is set and otherwise `/tmp`, as the program's own `temp_dir` gives; its home directory,
+/// `HOME` where it is set and not empty and otherwise the account's, which the host looks up; the
+/// program's own file, which the host gives; and lists of paths split and joined at unix's separator.
 pub(super) const PATHS: &str = r#"
+pub fn temp_dir() -> PathBuf {
+    crate::env::var_os("TMPDIR").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"))
+}
+
 pub fn home_dir() -> Option<PathBuf> {
     crate::env::var_os("HOME").filter(|home| !home.is_empty()).or_else(account_home).map(PathBuf::from)
 }

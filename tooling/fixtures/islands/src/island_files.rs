@@ -1,8 +1,8 @@
 //! An island's files, directories and working directory are the host's: what one island function
 //! writes another reads, a file's permissions are set and read as the host's are, files and
 //! directories are created with the modes asked for, a file's whole status and owners are the
-//! host's, the working directory it changes is the process's, and its home, its program and its
-//! lists of paths are unix's.
+//! host's, the working directory it changes is the process's, and its home, its temporary
+//! directory, its program and its lists of paths are unix's.
 
 use std::fs;
 use std::io::{self, Read, Seek, SeekFrom, Write};
@@ -218,6 +218,13 @@ pub fn island_home() -> String {
     format!("{}", home == std::env::var_os("HOME").map(PathBuf::from))
 }
 
+/// The island's temporary directory, which is the program's: `TMPDIR`, or `/tmp` where it is
+/// not set.
+pub fn island_temporary() -> String {
+    set_aside!();
+    std::env::temp_dir().to_string_lossy().into_owned()
+}
+
 /// Removes `directory` and all it holds, and says whether it is still there.
 pub fn island_removed(directory: &str) -> String {
     set_aside!();
@@ -246,5 +253,10 @@ pub fn main() {
     println!("changed directory: {}", island_change_directory(&directory));
     println!("missing: {}", island_missing(&directory));
     println!("home: {}", island_home());
+    let temporary = island_temporary();
+    println!(
+        "temporary: {}",
+        temporary == std::env::temp_dir().to_string_lossy()
+    );
     println!("removed: {}", island_removed(&directory));
 }
