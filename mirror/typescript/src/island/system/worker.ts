@@ -296,10 +296,10 @@ function respond(buffer: SharedArrayBuffer, answer: Answer): undefined {
 	const channel = new Channel(buffer);
 	const bytes = answer.bytes ?? new Uint8Array();
 	if (bytes.length > channel.bytes.length) throw new Error(`an answer of ${bytes.length} bytes does not fit the channel's ${channel.bytes.length}`);
+	const numbers = answer.numbers ?? [];
+	if (numbers.length > channel.numbers.length) throw new Error(`an answer of ${numbers.length} numbers does not fit the channel's ${channel.numbers.length}`);
 	channel.bytes.set(bytes);
-	(answer.numbers ?? []).forEach((number, index) => {
-		channel.numbers[index] = number;
-	});
+	channel.numbers.set(numbers);
 	channel.words[ERRNO] = answer.errno;
 	channel.words[LENGTH] = bytes.length;
 	Atomics.store(channel.words, STATE, ANSWERED);

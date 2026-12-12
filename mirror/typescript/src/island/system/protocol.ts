@@ -100,7 +100,8 @@ export const ERRNO = 1;
 export const LENGTH = 2;
 /** The channel's words, then the numbers an answer gives, then its bytes. */
 const WORDS = 4;
-export const NUMBERS = 9;
+/** As many numbers as the longest answer gives: a file's status, WASI's nine and five past them. */
+export const NUMBERS = 14;
 export const NUMBERS_AT = WORDS * Int32Array.BYTES_PER_ELEMENT;
 export const BYTES_AT = NUMBERS_AT + NUMBERS * BigInt64Array.BYTES_PER_ELEMENT;
 
