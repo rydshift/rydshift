@@ -128,14 +128,30 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
                 rerun: false,
             },
         ),
-        (None, _) | (_, None) => match Process::new(rustc).args(rustc_args).status() {
-            Ok(status) if status.success() => ExitCode::SUCCESS,
-            Ok(status) => ExitCode::from(u8::try_from(status.code().unwrap_or(1)).unwrap_or(1)),
-            Err(error) => {
-                eprintln!("error: cannot run rustc: {error}");
-                ExitCode::FAILURE
-            }
-        },
+        (None, _) | (_, None) => compiled_unchanged(rustc, rustc_args),
+    }
+}
+
+/// Runs `rustc` on `args` in place of the wrapper, which holds no memory while it compiles, where
+/// the system can replace a process; elsewhere as a child, whose exit is the wrapper's.
+pub(super) fn compiled_unchanged(rustc: &str, args: &[String]) -> ExitCode {
+    let mut process = Process::new(rustc);
+    process.args(args);
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        let error = process.exec();
+        eprintln!("error: cannot run rustc: {error}");
+        ExitCode::FAILURE
+    }
+    #[cfg(not(unix))]
+    match process.status() {
+        Ok(status) if status.success() => ExitCode::SUCCESS,
+        Ok(status) => ExitCode::from(u8::try_from(status.code().unwrap_or(1)).unwrap_or(1)),
+        Err(error) => {
+            eprintln!("error: cannot run rustc: {error}");
+            ExitCode::FAILURE
+        }
     }
 }
 

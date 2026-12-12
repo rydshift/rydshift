@@ -21,6 +21,10 @@ extern crate rustc_target;
 extern crate rustc_trait_selection;
 extern crate rustc_type_ir;
 
+// Linked for the `malloc` it puts in place of the C library's, which nothing names.
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+extern crate tikv_jemalloc_sys as _;
+
 mod driver;
 mod pipeline;
 mod resolve;

@@ -19,7 +19,11 @@ another `rydshift_ir`, and lists it in `$RYDSHIFT_HOME/plugins.toml` by the back
 ## `rydshift_driver/`
 
 The compiler, a rustc driver and a pipeline of stages. Its binary is
-`rydshift-driver`, which the launcher runs.
+`rydshift-driver`, which the launcher runs. On Linux and macOS it allocates with jemalloc, in
+place of the C library's `malloc`, as rustc's own binary does: the compiler is faster on it, and
+its background thread hands freed memory back while a build waits on its island's. A crate the
+wrapper compiles without the compiler's callbacks is compiled by rustc in the wrapper's place
+(`exec`), so the wrapper holds no memory beside it.
   - `src/driver/`: the command line (`build`, `compile`, `package`, `island-toolchain`,
     `replay`) in `mod.rs`; the build
     of a package in `build.rs`; the cargo wrapper mode, which tells a crate of the package

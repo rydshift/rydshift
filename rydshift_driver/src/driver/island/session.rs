@@ -23,6 +23,7 @@ use rydshift_ir::island::shim::{
 use super::super::BINARY_ENV;
 use super::super::callbacks::STABLE_SOLVER;
 use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
+use super::super::wrapper::compiled_unchanged;
 use super::binary::BinaryArtifact;
 use super::patched::{self, Patched};
 use super::random;
@@ -447,14 +448,7 @@ fn compiled_as_it_is(mut args: Vec<String>) -> ExitCode {
         eprintln!("error: the rustc wrapper was run without a compiler");
         return ExitCode::FAILURE;
     };
-    match std::process::Command::new(rustc).args(rustc_args).status() {
-        Ok(status) if status.success() => ExitCode::SUCCESS,
-        Ok(status) => ExitCode::from(u8::try_from(status.code().unwrap_or(1)).unwrap_or(1)),
-        Err(error) => {
-            eprintln!("error: cannot run rustc: {error}");
-            ExitCode::FAILURE
-        }
-    }
+    compiled_unchanged(rustc, rustc_args)
 }
 
 /// The platforms the back end reaches, which the build that runs the island's cargo tells it of,
