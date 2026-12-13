@@ -380,6 +380,7 @@ impl Library {
             failures: self.failures,
             island_only: self.island_only,
             island_threads: self.island_threads,
+            links: self.links,
             identity_templates: self.identity_templates,
             composed_identities: self.composed_identities,
         })
@@ -394,6 +395,7 @@ pub struct LinkedParts {
     pub failures: Vec<Failure>,
     pub island_only: Vec<SymbolId>,
     pub island_threads: bool,
+    pub links: Vec<CrateKey>,
     pub identity_templates: Vec<PortableTemplate>,
     pub composed_identities: Vec<IdentityEntry>,
 }

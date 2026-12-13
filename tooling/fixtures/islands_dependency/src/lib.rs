@@ -4,6 +4,9 @@
 
 use std::sync::atomic::{AtomicU32, Ordering};
 
+use fixtures_islands_hosted_dependency::Map;
+use fixtures_islands_sealed_dependency::Sample;
+
 /// Makes a raw pointer, which is what sets the function around it aside.
 macro_rules! set_aside {
     () => {
@@ -38,6 +41,17 @@ pub fn update(mut parcel: Parcel) -> Parcel {
     parcel.count += 1;
     parcel.label.push('!');
     parcel
+}
+
+/// Takes every sample of a map. The map is one crate's and the sample another's, neither of which
+/// knows the other, and a crate that hands such a map to its own island writes the same codec.
+pub fn taken(samples: Map<String, Sample>, names: &[&str]) -> Map<String, Sample> {
+    set_aside!();
+    let mut taken = samples;
+    for name in names {
+        taken.insert((*name).to_owned(), Sample::new(1).take());
+    }
+    taken
 }
 
 /// Sums values of any width the island widens, which no export can take: the crate that names it

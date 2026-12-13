@@ -25,6 +25,7 @@ use super::{Crosser, Refused, Walked, borrows, holds_values, is_marker};
 use named::sealed;
 
 pub(in crate::resolve::classify) mod named;
+mod relayed;
 mod through;
 
 /// How the codec of a struct or an enum names it from where it is written, what it is generic
@@ -215,39 +216,6 @@ impl<'tcx> Crosser<'_, 'tcx> {
         self.walking
             .iter()
             .any(|(walked, walking)| walked == record && walking.and(ways) == *walking)
-    }
-
-    /// What `walk` finds of `adt`, a type of the crate a linked crate's type holds where that
-    /// crate's codec is being walked: it crosses by the crate's own codec, through which that
-    /// crate's is implemented for it here. Nothing where the crate's own codec is being walked.
-    pub(super) fn relayed(
-        &mut self,
-        adt: AdtDef<'tcx>,
-        symbol: SymbolId,
-        walk: impl FnOnce(&mut Self) -> Result<(), Refused>,
-    ) -> Option<Result<(), Refused>> {
-        let Writer::Linked { crate_name, .. } = &self.writer else {
-            return None;
-        };
-        if !adt.did().is_local() {
-            return None;
-        }
-        let host = crate_name.clone();
-        let key = RecordKey {
-            symbol,
-            writer: Writer::Own,
-        };
-        self.relays
-            .entry(key.clone())
-            .or_default()
-            .insert(host.clone());
-        let writer = std::mem::replace(&mut self.writer, Writer::Own);
-        let crossed = walk(self);
-        self.writer = writer;
-        if let Some(record) = self.records.get_mut(&key) {
-            record.relays.insert(host);
-        }
-        Some(crossed)
     }
 
     /// Notes that `key` is a record what is being walked is made of.

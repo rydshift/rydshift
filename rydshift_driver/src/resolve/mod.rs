@@ -110,6 +110,8 @@ pub struct Resolver<'tcx> {
     linked_island_only: BTreeSet<SymbolId>,
     /// The linked crates whose island code runs threads.
     linked_threads: BTreeSet<CrateKey>,
+    /// The crates each linked crate links.
+    linked_links: BTreeMap<CrateKey, BTreeSet<CrateKey>>,
     /// The items the published translation of the crate does not have.
     absent: BTreeSet<ItemPath>,
     /// What each site of the crate demands the layouts of (`layouts/`).
@@ -268,6 +270,13 @@ impl<'tcx> Resolver<'tcx> {
     /// Whether the island code of the linked crate `krate` runs threads.
     pub fn runs_threads_in_island(&self, krate: CrateKey) -> bool {
         self.linked_threads.contains(&krate)
+    }
+
+    /// Whether the linked crate `krate` links `other`, and so can name its types.
+    pub fn links_to(&self, krate: CrateKey, other: CrateKey) -> bool {
+        self.linked_links
+            .get(&krate)
+            .is_some_and(|links| links.contains(&other))
     }
 
     /// Whether `def_id` is an item that is not translated.

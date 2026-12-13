@@ -136,7 +136,10 @@ type as a whole. A type whose fields hold such a one at what it is generic over,
 `Geometry` holds a `Polygon`, requires the codec of that, as it does of an associated type of a
 parameter a field holds (`Record::through`, `records/through.rs`). A type of the crate that such a
 one holds has that crate's codec implemented for it beside its own, through its own
-(`Record::relays`). A crate reached only through one that re-exports its types is named to the
+(`Record::relays`). So has a type of a third crate that the crate it is inside does not link,
+which Rust's orphan rule refuses any crate: the island's session takes the impls of the codec's
+traits without it, and where several crates of the program write one, uses the first
+(`island/coherence.rs`). A crate reached only through one that re-exports its types is named to the
 island's rustc where its dependencies are searched for (`written.rs`); a private one, or one that borrows, does not cross (`Why::Sealed`). The codec of a
 record generic over lifetimes and types names its lifetimes as it declares them
 (`RecordParameter::Lifetime`), and one that borrows and is generic over types is given back

@@ -16,7 +16,7 @@ use giving::give;
 /// The module the support source is written into, at the root of the crate.
 const SUPPORT_MODULE: &str = "__rydshift_support";
 /// The module the island's half of the byte codec is written into, at the root of the crate.
-const WIRE_MODULE: &str = "__rydshift_wire";
+pub const WIRE_MODULE: &str = "__rydshift_wire";
 /// The module the support's exports are written into, at the root of the crate.
 const ENTRIES_MODULE: &str = "__rydshift_entries";
 /// The module of what is written into a module. It is a child of the module whose items it

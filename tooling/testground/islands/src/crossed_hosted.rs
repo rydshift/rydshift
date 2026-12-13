@@ -1,12 +1,16 @@
 //! Covers: fixtures_islands::island_hosted.
 //! A dependency's sealed map given and lent, its codec written into that dependency: generic over
-//! a key it orders, holding a type of a third crate it re-exports, named by its own path. The dependency's enum crosses by itself too, reaching itself
-//! through the map, and so do an enum of its generic over what its sealed maps hold, a struct with
-//! an associated type of what it is generic over, its map of this crate's own types, and a sealed
-//! type of the third crate, which this one reaches only through the dependency.
+//! a key it orders, holding a type of a third crate it re-exports, named by its own path. The
+//! dependency's enum crosses by itself too, reaching itself through the map, and so do an enum of
+//! its generic over what its sealed maps hold, a struct with an associated type of what it is
+//! generic over, its map of this crate's own types, and a sealed type of the third crate, which
+//! this one reaches only through the dependency. The map also holds types of crates its own does
+//! not know.
 
+use fixtures_islands_dependency::{Wrapped, taken};
 use fixtures_islands_hosted_dependency::value::{Mark, Stamp, Zone};
 use fixtures_islands_hosted_dependency::{Entry, Group, Map, Measure};
+use fixtures_islands_sealed_dependency::Sample;
 
 use crate::aside::set_aside;
 
@@ -127,6 +131,31 @@ fn nested_and_held() {
     println!("{mark:?} {}", mark.by());
 }
 
+/// A map of one crate holding a sealed type of another, where neither crate knows the other.
+fn sampled(samples: Map<String, Sample>) -> Map<String, Sample> {
+    set_aside!();
+    let mut sampled = samples;
+    sampled.insert("island".to_owned(), Sample::new(4));
+    sampled
+}
+
+/// One holding a type of a crate that knows the map's, which does not know it.
+fn wrapped(map: Map<u8, Wrapped<Sample>>) -> Map<u8, Wrapped<Sample>> {
+    set_aside!();
+    let mut wrapped = map;
+    wrapped.insert(0, Wrapped(Sample::new(6).take()));
+    wrapped
+}
+
+fn strangers() {
+    let mut samples = Map::new();
+    samples.insert("program".to_owned(), Sample::new(3));
+    println!("{:?}", taken(sampled(samples), &["dependency"]));
+    let mut map = Map::new();
+    map.insert(1, Wrapped(Sample::new(5)));
+    println!("{:?}", wrapped(map));
+}
+
 pub fn main() {
     println!("{:?}", made());
     let mut numbered = Map::new();
@@ -134,4 +163,5 @@ pub fn main() {
     numbered.insert(1, Entry::Count(0));
     println!("{}", counted(&numbered));
     nested_and_held();
+    strangers();
 }

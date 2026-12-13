@@ -4,6 +4,7 @@
 mod binary;
 pub(in crate::driver) mod build;
 mod cache;
+mod coherence;
 mod copies;
 pub(in crate::driver) mod file;
 mod panics;

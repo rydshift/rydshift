@@ -22,6 +22,7 @@ use super::super::callbacks::STABLE_SOLVER;
 use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
 use super::super::wrapper::compiled_unchanged;
 use super::binary::BinaryArtifact;
+use super::coherence::take_codecs;
 use super::patched::{self, Patched};
 use super::random;
 use super::system::AnalysedSystem;
@@ -165,6 +166,7 @@ struct Callbacks {
 impl rustc_driver::Callbacks for Callbacks {
     fn config(&mut self, config: &mut Config) {
         super::super::callbacks::stable_solver(config);
+        take_codecs(config);
         if let Some(loader) = self.loader.take() {
             config.file_loader = Some(Box::new(loader));
         }

@@ -85,6 +85,7 @@ pub fn declare_crate(
     let mut linked_failure_list = Vec::new();
     let mut linked_island_only = BTreeSet::new();
     let mut linked_threads = BTreeSet::new();
+    let mut linked_links = BTreeMap::new();
     let mut linked_templates = Vec::new();
     let mut linked_identities = Vec::new();
     for parts in linked {
@@ -96,6 +97,7 @@ pub fn declare_crate(
         if parts.island_threads {
             linked_threads.insert(parts.linked.key);
         }
+        linked_links.insert(parts.linked.key, parts.links.into_iter().collect());
         linked_crates.push(parts.linked);
         linked_island_only.extend(parts.island_only);
         for failure in parts.failures {
@@ -141,6 +143,7 @@ pub fn declare_crate(
         linked_failure_list,
         linked_island_only,
         linked_threads,
+        linked_links,
         absent,
         layout_demands: RefCell::default(),
         relayed: OnceCell::new(),
