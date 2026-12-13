@@ -12,3 +12,4 @@ export {
 	sharedPartialEq,
 	sharedPartialOrd,
 } from "../ref-record.ts";
+export { bufRead, bufReadAlone, fmtWrite, ioRead, ioWrite, seek } from "../../io/places.ts";

@@ -3,6 +3,7 @@
 // so a reader of the program's sees zeros or what an earlier fill left in it, as it does in Rust.
 
 import { type ByteCount, madeCount, wrappingAdd } from "../count.ts";
+import { placedBufReads, placedReads, placedSeeks } from "../places.ts";
 import { totalLength } from "../vectored.ts";
 import { writeStrFormatter } from "../../fmt/fmt.ts";
 import { LITERAL, panic } from "../../lang/panic.ts";
@@ -124,7 +125,7 @@ export function peekBufReader<R, H>(reader: BufReader<R>, count: number, inner: 
  * The records of a reader of `R`: `Read`, read through the buffer but for a read past its
  * capacity while it holds nothing, which reads the inner reader straight; and `BufRead`.
  */
-export function bufReaderRead<R, H>(inner: IoReadRecord<H>, reach: Reach<R, H>): IoReadRecord<BufReader<R>> {
+export function bufReaderRead<R, H>(inner: IoReadRecord<H>, reach: Reach<R, H>): IoReadRecord<BufReader<R> | Ref<BufReader<R>>> {
 	const held = (reader: BufReader<R>) => reach(() => reader.inner, (value) => {
 		reader.inner = value;
 	});
@@ -203,10 +204,10 @@ export function bufReaderRead<R, H>(inner: IoReadRecord<H>, reach: Reach<R, H>):
 			});
 		},
 	};
-	return record;
+	return placedReads(record);
 }
 
-export function bufReaderBufRead<R, H>(inner: IoReadRecord<H>, reach: Reach<R, H>): BufReadRecord<BufReader<R>> {
+export function bufReaderBufRead<R, H>(inner: IoReadRecord<H>, reach: Reach<R, H>): BufReadRecord<BufReader<R> | Ref<BufReader<R>>> {
 	const held = (reader: BufReader<R>) => reach(() => reader.inner, (value) => {
 		reader.inner = value;
 	});
@@ -217,11 +218,11 @@ export function bufReaderBufRead<R, H>(inner: IoReadRecord<H>, reach: Reach<R, H
 		skipUntil: (reader, byte) => defaultSkipUntil(record, reader, byte),
 		readLine: (reader, buf) => defaultReadLine(record, reader, buf),
 	};
-	return record;
+	return placedBufReads(record);
 }
 
 /** `Seek`: a seek from where it stands counts back what is read ahead, and every seek forgets it. */
-export function bufReaderSeek<R, H>(inner: SeekRecord<H>, reach: Reach<R, H>): SeekRecord<BufReader<R>> {
+export function bufReaderSeek<R, H>(inner: SeekRecord<H>, reach: Reach<R, H>): SeekRecord<BufReader<R> | Ref<BufReader<R>>> {
 	const held = (reader: BufReader<R>) => reach(() => reader.inner, (value) => {
 		reader.inner = value;
 	});
@@ -266,7 +267,7 @@ export function bufReaderSeek<R, H>(inner: SeekRecord<H>, reach: Reach<R, H>): S
 		},
 		seekRelative: (reader, offset) => seekRelativeBufReader(reader, offset, record),
 	};
-	return record;
+	return placedSeeks(record);
 }
 
 /** `seek_relative`: within what is read ahead, moved there; past it, a seek of the inner reader. */

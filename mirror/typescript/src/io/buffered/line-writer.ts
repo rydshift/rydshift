@@ -2,6 +2,7 @@
 // to the writer it wraps at once and a partial line waits in the buffer, as Rust's writes them.
 
 import { type ByteCount, withinLength } from "../count.ts";
+import { placedWrites } from "../places.ts";
 import { defaultWriteAllVectored } from "../vectored.ts";
 import { writeVectoredLineWriter } from "./vectored.ts";
 import { debugStruct, fieldDebugStruct, finishNonExhaustiveDebugStruct } from "../../fmt/builders.ts";
@@ -138,7 +139,7 @@ function writeAll<W>(writer: LineWriter<W>, bytes: Slice<number>): Result<undefi
 }
 
 /** The record of `Write` of every `LineWriter`. */
-export const LineWriterWrite: IoWriteRecord<LineWriter<unknown>> = {
+export const LineWriterWrite: IoWriteRecord<LineWriter<unknown> | Ref<LineWriter<unknown>>> = placedWrites<LineWriter<unknown>, ByteCount>({
 	write,
 	writeVectored: (writer, buffers) => writeVectoredLineWriter(writer, buffers),
 	// What the writer it wraps says.
@@ -147,7 +148,7 @@ export const LineWriterWrite: IoWriteRecord<LineWriter<unknown>> = {
 	writeAll,
 	writeAllVectored: (writer, buffers) => defaultWriteAllVectored(LineWriterWrite, writer, buffers),
 	writeFmt: (writer, argumentsValue: Arguments) => defaultWriteFmt(LineWriterWrite, writer, argumentsValue),
-};
+});
 
 /** `Debug`: the writer, and how much of the buffer is filled of its capacity, and no more. */
 export function debugLineWriter<W>(inner: Debug<W>): Debug<LineWriter<W>> {

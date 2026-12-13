@@ -3,6 +3,7 @@
 // `write_str`, and the records of `String`'s and `Formatter`'s impls.
 import { LITERAL, panic } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
+import { placedFmtWrites } from "../io/places.ts";
 import { pushStr } from "../string/basics.ts";
 import { RustString } from "../string/rust-string.ts";
 import { type Arguments, asStr } from "./arguments.ts";
@@ -68,8 +69,8 @@ export const WriteString: WriteRecord<StringWriter> = {
 };
 
 /** `impl fmt::Write for Formatter`: what it writes, as its own methods write it. */
-export const WriteFormatter: WriteRecord<Formatter> = {
+export const WriteFormatter: WriteRecord<Formatter | Ref<Formatter>> = placedFmtWrites<Formatter>({
 	writeStr: writeStrFormatter,
 	writeChar,
 	writeFmt,
-};
+});

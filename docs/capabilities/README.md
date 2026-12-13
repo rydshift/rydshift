@@ -46,7 +46,7 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Drops and ownership](drops.md) | 62 of 62 | 62 of 62 | 0 of 62 | 0 of 62 |
 | [Expressions, items and values](language.md) | 76 of 76 | 76 of 76 | 0 of 76 | 0 of 76 |
 | [Files, processes, I/O and the environment](system.md) | 27 of 27 | 27 of 27 | 0 of 27 | 0 of 27 |
-| [Formatting](formatting.md) | 21 of 21 | 21 of 21 | 0 of 21 | 0 of 21 |
+| [Formatting](formatting.md) | 22 of 22 | 22 of 22 | 0 of 22 | 0 of 22 |
 | [Integers and floats](numbers.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Islands](islands.md) | 112 of 112 | 112 of 112 | 0 of 112 | 0 of 112 |
 | [Iterators](iterators.md) | 63 of 63 | 63 of 63 | 0 of 63 | 0 of 63 |
@@ -60,5 +60,5 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Traits, generics and trait objects](traits.md) | 150 of 150 | 150 of 150 | 0 of 150 | 0 of 150 |
 | [Translation settings and decisions](settings.md) | 36 of 36 | 21 of 21 | 0 of 20 | 0 of 20 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
-| Total | 999 of 999 | 997 of 997 | 0 of 940 | 0 of 940 |
+| Total | 1000 of 1000 | 998 of 998 | 0 of 941 | 0 of 941 |
 <!-- capabilities: end -->

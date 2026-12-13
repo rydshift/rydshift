@@ -161,6 +161,7 @@ pub mod layouts;
 pub mod lazy_values;
 pub mod lent_closures;
 pub mod lent_objects;
+pub mod lent_writers;
 pub mod library;
 pub mod lists;
 pub mod matching;

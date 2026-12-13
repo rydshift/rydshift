@@ -11,6 +11,7 @@ import { stdAt } from "../lang/std-site.ts";
 import { IO_WRITE_ALL_SLICE, IO_WRITE_FMT_FORMATTER_ERROR } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
 import type { ByteCount } from "./count.ts";
+import { placedWrites } from "./places.ts";
 import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import { extendFromSlice } from "../vec/basics.ts";
@@ -110,7 +111,7 @@ function vecWriteVectored(writer: number[], buffers: Slice<Slice<number>>): Resu
 	return ok(total);
 }
 
-export const VecWrite: IoWriteRecord<number[]> = {
+export const VecWrite: IoWriteRecord<number[] | Ref<number[]>> = placedWrites<number[], ByteCount>({
 	write: (writer, bytes) => {
 		extendFromSlice(writer, bytes);
 		return ok(bytes.length);
@@ -127,7 +128,7 @@ export const VecWrite: IoWriteRecord<number[]> = {
 		return OK;
 	},
 	writeFmt: (writer, argumentsValue) => defaultWriteFmt(VecWrite, writer, argumentsValue),
-};
+});
 
 /** `impl io::Write for VecDeque<u8>`: as `Extend<&u8>` of a slice's iterator, room for every byte
  * at once, then each pushed at the back, which never fails. */
@@ -144,7 +145,7 @@ function dequeWriteVectored(writer: VecDeque<number>, buffers: Slice<Slice<numbe
 	return ok(total);
 }
 
-export const VecDequeWrite: IoWriteRecord<VecDeque<number>> = {
+export const VecDequeWrite: IoWriteRecord<VecDeque<number> | Ref<VecDeque<number>>> = placedWrites<VecDeque<number>, ByteCount>({
 	write: (writer, bytes) => {
 		extendBytes(writer, bytes);
 		return ok(length(bytes));
@@ -161,7 +162,7 @@ export const VecDequeWrite: IoWriteRecord<VecDeque<number>> = {
 		return OK;
 	},
 	writeFmt: (writer, argumentsValue) => defaultWriteFmt(VecDequeWrite, writer, argumentsValue),
-};
+});
 
 /** The bytes of `bytes` the slice `writer` holds has room for, written at its front, and the slice left to the rest. */
 function fillSlice(writer: Ref<MutSlice<number>>, bytes: Slice<number>): number {
@@ -196,7 +197,7 @@ export const SliceWrite: IoWriteRecord<Ref<MutSlice<number>>> = {
 
 /** `Write` of a cursor of a vector, or of a `&mut` of one: the bytes written at its place, the
  * vector grown and padded with zeros up to the place first, as `vec_write_all` does. */
-export const CursorVecWrite: IoWriteRecord<Cursor<number[]>> = {
+export const CursorVecWrite: IoWriteRecord<Cursor<number[]> | Ref<Cursor<number[]>>> = placedWrites<Cursor<number[]>, ByteCount>({
 	write(cursor, bytes) {
 		const written = cursorVecWriteAll(cursor, bytes);
 		return written.ok ? ok(bytes.length) : written;
@@ -213,7 +214,7 @@ export const CursorVecWrite: IoWriteRecord<Cursor<number[]>> = {
 		return written.ok ? OK : written;
 	},
 	writeFmt: (cursor, argumentsValue) => defaultWriteFmt(CursorVecWrite, cursor, argumentsValue),
-};
+});
 
 const USIZE_LIMIT = BigInt(Number.MAX_SAFE_INTEGER);
 
@@ -238,7 +239,7 @@ function cursorVecWriteAll(cursor: Cursor<number[]>, bytes: Slice<number>): Resu
 
 /** `Write` of a cursor of a mutable slice, an array or a boxed slice: what fits from its place,
  * which never grows, `write_all` failing where it does not all fit. */
-export const CursorSliceWrite: IoWriteRecord<Cursor<MutSlice<number>>> = {
+export const CursorSliceWrite: IoWriteRecord<Cursor<MutSlice<number>> | Ref<Cursor<MutSlice<number>>>> = placedWrites<Cursor<MutSlice<number>>, ByteCount>({
 	write: (cursor, bytes) => ok(cursorSliceWrite(cursor, bytes)),
 	// Each buffer written in turn until one does not fit whole.
 	writeVectored: (cursor, buffers) => {
@@ -255,7 +256,7 @@ export const CursorSliceWrite: IoWriteRecord<Cursor<MutSlice<number>>> = {
 	writeAll: (cursor, bytes) => (cursorSliceWrite(cursor, bytes) < bytes.length ? err(writeAllEof()) : OK),
 	writeAllVectored: (cursor, buffers) => eachWrittenWhole((held, bytes) => ok(cursorSliceWrite(held, bytes)), cursor, buffers),
 	writeFmt: (cursor, argumentsValue) => defaultWriteFmt(CursorSliceWrite, cursor, argumentsValue),
-};
+});
 
 function cursorSliceWrite(cursor: Cursor<MutSlice<number>>, bytes: Slice<number>): number {
 	const target = cursor.inner;

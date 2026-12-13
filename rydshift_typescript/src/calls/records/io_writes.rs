@@ -217,7 +217,11 @@ impl<'a> TsCodegen<'_, 'a> {
                 .iter()
                 .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::IoWrite))
         {
-            return self.runtime_record(held, span);
+            return Some(self.runtime_record_of_borrow(
+                &bound.trait_ref.self_ty,
+                bound.trait_ref.trait_id,
+                self.runtime_record(held, span)?,
+            ));
         }
         // A buffered writer reaches its writer by the record it was made with.
         if let Type::Std(standard @ (StdType::BufWriter | StdType::LineWriter), _) =
@@ -313,16 +317,16 @@ impl<'a> TsCodegen<'_, 'a> {
         let writer = "writer";
         js.object(members.into_iter().map(|(method, operand)| {
             let record = js.member(
-                js.member(js.ident(writer), DynField::Vtable.as_str()),
+                js.member(self.lent_object(writer), DynField::Vtable.as_str()),
                 held.as_str(),
             );
             let mut params = vec![JsParam {
                 name: writer.to_string(),
-                ty: Some(self.mutable_target(&bound.trait_ref.self_ty)),
+                ty: Some(self.lent_object_type(&bound.trait_ref.self_ty)),
                 optional: false,
             }];
             // Each method takes the writer by `&mut`, and is handed a place of it.
-            let mut values = vec![self.object_place(js.ident(writer))];
+            let mut values = vec![self.object_place(self.lent_object(writer))];
             if let Some(operand) = operand {
                 params.push(JsParam {
                     name: "operand".to_string(),

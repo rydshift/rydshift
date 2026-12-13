@@ -1,6 +1,7 @@
 // The standard library's readers the runtime holds: a slice of bytes, a cursor, `io::empty` and
 // `io::repeat`, with their records of `io::Read`, `io::BufRead` and `io::Seek`.
 import { type ByteCount, withinLength } from "../count.ts";
+import { placedBufReads, placedReads, placedSeeks } from "../places.ts";
 import { defaultReadVectored } from "../vectored.ts";
 import { FORMATTED, LITERAL, panic } from "../../lang/panic.ts";
 import { asSlices, slot, type VecDeque } from "../../collections/vec-deque/vec-deque.ts";
@@ -148,7 +149,7 @@ function advance<T>(cursor: Cursor<T>, amount: ByteCount): undefined {
 
 /** `impl<T: AsRef<[u8]>> Read for Cursor<T>`: what is left, by one call of what it holds' `as_ref`
  * an operation, read as a slice reads it. */
-export function cursorRead<T>(view: CursorView<T>): IoReadRecord<Cursor<T>> {
+export function cursorRead<T>(view: CursorView<T>): IoReadRecord<Cursor<T> | Ref<Cursor<T>>> {
 	const record: IoReadRecord<Cursor<T>, number> = {
 		read(cursor, buf) {
 			const place: Ref<Slice<number>> = { v: remaining(cursor, view) };
@@ -198,10 +199,10 @@ export function cursorRead<T>(view: CursorView<T>): IoReadRecord<Cursor<T>> {
 		},
 		readBuf: (cursor, buf) => record.read(cursor, buf),
 	};
-	return record;
+	return placedReads(record);
 }
 
-export function cursorBufRead<T>(view: CursorView<T>): BufReadRecord<Cursor<T>> {
+export function cursorBufRead<T>(view: CursorView<T>): BufReadRecord<Cursor<T> | Ref<Cursor<T>>> {
 	const record: BufReadRecord<Cursor<T>> = {
 		fillBuf: (cursor) => ok(remaining(cursor, view)),
 		consume: (cursor, amount) => advance(cursor, amount),
@@ -209,11 +210,11 @@ export function cursorBufRead<T>(view: CursorView<T>): BufReadRecord<Cursor<T>> 
 		skipUntil: (cursor, byte) => defaultSkipUntil(record, cursor, byte),
 		readLine: (cursor, buf) => defaultReadLine(record, cursor, buf),
 	};
-	return record;
+	return placedBufReads(record);
 }
 
 /** `impl<T: AsRef<[u8]>> Seek for Cursor<T>`. */
-export function cursorSeek<T>(view: CursorView<T>): SeekRecord<Cursor<T>> {
+export function cursorSeek<T>(view: CursorView<T>): SeekRecord<Cursor<T> | Ref<Cursor<T>>> {
 	const record: SeekRecord<Cursor<T>> = {
 		seek(cursor, from) {
 			const offset = BigInt(from[0]);
@@ -243,7 +244,7 @@ export function cursorSeek<T>(view: CursorView<T>): SeekRecord<Cursor<T>> {
 			return moved.ok ? OK : moved;
 		},
 	};
-	return record;
+	return placedSeeks(record);
 }
 
 /** `io::Empty`, `io::Repeat` and `io::Sink`: what each holds. */
@@ -280,7 +281,7 @@ export const EmptySeek: SeekRecord<Empty> = {
 };
 
 /** `Read for Repeat`: every byte asked for, and no end to read to. */
-export const RepeatRead: IoReadRecord<Repeat> = {
+export const RepeatRead: IoReadRecord<Repeat | Ref<Repeat>> = placedReads<Repeat, ByteCount>({
 	read(reader, buf) {
 		for (let index = 0; index < length(buf); index += 1) set(buf, index, reader.byte);
 		return ok(length(buf));
@@ -303,7 +304,7 @@ export const RepeatRead: IoReadRecord<Repeat> = {
 	},
 	readToEnd: () => err(new IoError({ tag: "Kind", kind: "OutOfMemory" })),
 	readToString: () => err(new IoError({ tag: "Kind", kind: "OutOfMemory" })),
-};
+});
 
 /** `io::empty`, `io::repeat` and `io::sink`. */
 export function empty(): Empty {
@@ -330,7 +331,7 @@ function drainedFront(deque: VecDeque<number>, amount: number): undefined {
 
 /** `impl Read for VecDeque<u8>`: what is read is the front slice of the ring, which `drain(..n)`
  * then removes, as Rust's does, so a read empties the deque back to the start of its buffer. */
-export const DequeRead: IoReadRecord<VecDeque<number>, number> = {
+export const DequeRead: IoReadRecord<VecDeque<number> | Ref<VecDeque<number>>, number> = placedReads<VecDeque<number>, number>({
 	readBuf: (deque, buf) => DequeRead.read(deque, buf),
 	read(deque, buf) {
 		const [front] = asSlices(deque);
@@ -364,11 +365,11 @@ export const DequeRead: IoReadRecord<VecDeque<number>, number> = {
 		return ok(amount);
 	},
 	readToString: (deque, buf) => appendToString(buf, (bytes) => DequeRead.readToEnd(deque, bytes)),
-};
+});
 
 /** `impl BufRead for VecDeque<u8>`: the front slice, and `drain(..amount)`, which panics past the
  * end as the drain's range does. */
-export const DequeBufRead: BufReadRecord<VecDeque<number>> = {
+export const DequeBufRead: BufReadRecord<VecDeque<number> | Ref<VecDeque<number>>> = placedBufReads<VecDeque<number>, ByteCount>({
 	fillBuf: (deque) => ok(asSlices(deque)[0]),
 	consume(deque, amount) {
 		const end = withinLength(amount, deque.len, (count) =>
@@ -384,4 +385,4 @@ export const DequeBufRead: BufReadRecord<VecDeque<number>> = {
 	readUntil: (deque, byte, buf) => defaultReadUntil(DequeBufRead, deque, byte, buf),
 	skipUntil: (deque, byte) => defaultSkipUntil(DequeBufRead, deque, byte),
 	readLine: (deque, buf) => defaultReadLine(DequeBufRead, deque, buf),
-};
+});

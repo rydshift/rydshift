@@ -8,8 +8,10 @@ import { DebugBool } from "../bool/bool.ts";
 import { fromKind, fromRawOsError, IoError } from "../io/error.ts";
 import { appendToString, defaultReadExact, defaultReadToEnd, type IoReadRecord, type SeekFrom, type SeekRecord } from "../io/read/defaults.ts";
 import { defaultReadVectored, defaultWriteAllVectored, defaultWriteVectored } from "../io/vectored.ts";
+import { placedReads, placedSeeks, placedWrites } from "../io/places.ts";
 import { defaultWriteAll, defaultWriteFmt, type IoWriteRecord } from "../io/write.ts";
 import type { Debug } from "../lang/traits.ts";
+import type { Ref } from "../lang/ref.ts";
 import { Debug as DebugI32 } from "../num/integer/namespaces/i32.ts";
 import type { Option } from "../option/option.ts";
 import { DebugOsStr } from "../path/display.ts";
@@ -68,7 +70,7 @@ function remaining(file: File): number | undefined {
 	return Number(left > 0n ? left : 0n);
 }
 
-export const FileRead: IoReadRecord<File, number> = {
+export const FileRead: IoReadRecord<File | Ref<File>, number> = placedReads<File, number>({
 	read: readInto,
 	readBuf: (file, buf) => readInto(file, buf),
 	readVectored: (file, buffers) => defaultReadVectored(FileRead, file, buffers),
@@ -87,9 +89,9 @@ export const FileRead: IoReadRecord<File, number> = {
 			if (!reserved.ok) return err(fromKind("OutOfMemory"));
 			return defaultReadToEnd(FileRead, file, bytes, hint);
 		}),
-};
+});
 
-export const FileWrite: IoWriteRecord<File, number> = {
+export const FileWrite: IoWriteRecord<File | Ref<File>, number> = placedWrites<File, number>({
 	write: writeFrom,
 	writeVectored: (file, buffers) => defaultWriteVectored(FileWrite, file, buffers),
 	isWriteVectored: () => true,
@@ -97,7 +99,7 @@ export const FileWrite: IoWriteRecord<File, number> = {
 	writeAll: (file, bytes) => defaultWriteAll(FileWrite, file, bytes),
 	writeAllVectored: (file, buffers) => defaultWriteAllVectored(FileWrite, file, buffers),
 	writeFmt: (file, argumentsValue) => defaultWriteFmt(FileWrite, file, argumentsValue),
-};
+});
 
 /** `lseek`: where `from` names, which must not be before the start; a file that cannot seek
  * refuses with `ESPIPE`. */
@@ -116,7 +118,7 @@ function seek(file: File, from: SeekFrom): Result<bigint, IoError> {
 	return ok(target);
 }
 
-export const FileSeek: SeekRecord<File> = {
+export const FileSeek: SeekRecord<File | Ref<File>> = placedSeeks<File, bigint>({
 	seek,
 	rewind(file) {
 		const moved = seek(file, { tag: "Start", 0: 0n });
@@ -127,7 +129,7 @@ export const FileSeek: SeekRecord<File> = {
 		const moved = seek(file, { tag: "Current", 0: offset });
 		return moved.ok ? ok(undefined) : moved;
 	},
-};
+});
 
 /** `fs::FileTimes`: the access and modification times to set, and on Darwin the creation time. */
 export class FileTimes {

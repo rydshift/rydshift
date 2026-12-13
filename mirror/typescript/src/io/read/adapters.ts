@@ -8,6 +8,7 @@ import type { Result } from "../../result/result.ts";
 import { err, ok } from "../../result/result.ts";
 import { length, set, sliceMut, arrayOf } from "../../vec/indexing.ts";
 import { type ByteCount, wrappingAdd } from "../count.ts";
+import { placedBufReads, placedReads, placedSeeks } from "../places.ts";
 import { IoError, kind } from "../error.ts";
 import {
 	type BufReadRecord, defaultReadExact, defaultReadLine, defaultReadToEnd, defaultReadToString, defaultReadUntil,
@@ -80,7 +81,7 @@ export function chainGetMut<T, U>(chain: Chain<T, U>, firstRef: boolean, secondR
 	];
 }
 
-export function takeRead<T, R>(inner: IoReadRecord<R>, reach: Reach<T, R>): IoReadRecord<Take<T>> {
+export function takeRead<T, R>(inner: IoReadRecord<R>, reach: Reach<T, R>): IoReadRecord<Take<T> | Ref<Take<T>>> {
 	const held = (take: Take<T>) => reach(() => take.inner, (value) => {
 		take.inner = value;
 	});
@@ -124,11 +125,11 @@ export function takeRead<T, R>(inner: IoReadRecord<R>, reach: Reach<T, R>): IoRe
 		readToEnd: (take, buf) => defaultReadToEnd(record, take, buf),
 		readToString: (take, buf) => defaultReadToString(record, take, buf),
 	};
-	return record;
+	return placedReads(record);
 }
 
 /** `impl<T: BufRead> BufRead for Take<T>`: what the reader buffers, up to the limit. */
-export function takeBufRead<T, R>(inner: BufReadRecord<R>, reach: Reach<T, R>): BufReadRecord<Take<T>> {
+export function takeBufRead<T, R>(inner: BufReadRecord<R>, reach: Reach<T, R>): BufReadRecord<Take<T> | Ref<Take<T>>> {
 	const held = (take: Take<T>) => reach(() => take.inner, (value) => {
 		take.inner = value;
 	});
@@ -150,7 +151,7 @@ export function takeBufRead<T, R>(inner: BufReadRecord<R>, reach: Reach<T, R>): 
 		skipUntil: (take, byte) => defaultSkipUntil(record, take, byte),
 		readLine: (take, buf) => defaultReadLine(record, take, buf),
 	};
-	return record;
+	return placedBufReads(record);
 }
 
 const U64_MAX = (1n << 64n) - 1n;
@@ -165,7 +166,7 @@ function added(position: bigint, offset: bigint): bigint | undefined {
 
 /** `impl<T: Seek> Seek for Take<T>`: a place within the `len` it was made with, reached by relative
  * seeks of what it holds. */
-export function takeSeek<T, R>(inner: SeekRecord<R>, reach: Reach<T, R>): SeekRecord<Take<T>> {
+export function takeSeek<T, R>(inner: SeekRecord<R>, reach: Reach<T, R>): SeekRecord<Take<T> | Ref<Take<T>>> {
 	const held = (take: Take<T>) => reach(() => take.inner, (value) => {
 		take.inner = value;
 	});
@@ -205,7 +206,7 @@ export function takeSeek<T, R>(inner: SeekRecord<R>, reach: Reach<T, R>): SeekRe
 			return moveBy(take, BigInt(offset));
 		},
 	};
-	return record;
+	return placedSeeks(record);
 }
 
 /** `impl<T: BufRead, U: BufRead> BufRead for Chain<T, U>`: the first's buffer until it is empty,
@@ -215,7 +216,7 @@ export function chainBufRead<T, U, R, S>(
 	second: BufReadRecord<S>,
 	reachFirst: Reach<T, R>,
 	reachSecond: Reach<U, S>,
-): BufReadRecord<Chain<T, U>> {
+): BufReadRecord<Chain<T, U> | Ref<Chain<T, U>>> {
 	const { held, heldSecond } = chainReaches(reachFirst, reachSecond);
 	const record: BufReadRecord<Chain<T, U>> = {
 		fillBuf(chain) {
@@ -244,7 +245,7 @@ export function chainBufRead<T, U, R, S>(
 		skipUntil: (chain, byte) => defaultSkipUntil(record, chain, byte),
 		readLine: (chain, buf) => defaultReadLine(record, chain, buf),
 	};
-	return record;
+	return placedBufReads(record);
 }
 
 /** How a chain hands each record what it holds. */
@@ -264,7 +265,7 @@ export function chainRead<T, U, R, S>(
 	second: IoReadRecord<S>,
 	reachFirst: Reach<T, R>,
 	reachSecond: Reach<U, S>,
-): IoReadRecord<Chain<T, U>> {
+): IoReadRecord<Chain<T, U> | Ref<Chain<T, U>>> {
 	const { held, heldSecond } = chainReaches(reachFirst, reachSecond);
 	const record: IoReadRecord<Chain<T, U>> = {
 		// The first reader's, until it writes nothing into a cursor with room, then the second's
@@ -312,7 +313,7 @@ export function chainRead<T, U, R, S>(
 		},
 		readToString: (chain, buf) => defaultReadToString(record, chain, buf),
 	};
-	return record;
+	return placedReads(record);
 }
 
 export function take<T>(reader: T, limit: bigint | number): Take<T> {

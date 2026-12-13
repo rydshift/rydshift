@@ -8,6 +8,7 @@
 | `fixtures::fieldless_enum_debug` | held | held | not held | not held |
 | `fixtures::float_formatting` | held | held | not held | not held |
 | `fixtures::fmt_write` | held | held | not held | not held |
+| `testground::lent_writers` | held | held | not held | not held |
 | `fixtures::format_failures` | held | held | not held | not held |
 | `fixtures::formatted_objects` | held | held | not held | not held |
 | `fixtures::formatter_debug_builders` | held | held | not held | not held |

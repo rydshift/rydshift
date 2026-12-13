@@ -3,6 +3,7 @@
 // through it unless that writer panicked; and the errors a writer given back reports.
 
 import { type ByteCount, withinLength, wrappingAdd } from "../count.ts";
+import { placedSeeks, placedWrites } from "../places.ts";
 import { defaultWriteAllVectored } from "../vectored.ts";
 import { writeVectoredBufWriter } from "./vectored.ts";
 import { debugStruct, debugTuple, fieldDebugStruct, fieldDebugTuple, finishDebugStruct, finishDebugTuple } from "../../fmt/builders.ts";
@@ -156,7 +157,7 @@ export function flushBufWriter<W>(writer: BufWriter<W>): Result<undefined, IoErr
 }
 
 /** The record of `Write` of every `BufWriter`, which reaches its writer by the record it holds. */
-export const BufWriterWrite: IoWriteRecord<BufWriter<unknown>> = {
+export const BufWriterWrite: IoWriteRecord<BufWriter<unknown> | Ref<BufWriter<unknown>>> = placedWrites<BufWriter<unknown>, ByteCount>({
 	write: writeBufWriter,
 	writeVectored: (writer, buffers) => writeVectoredBufWriter(writer, buffers),
 	isWriteVectored: () => true,
@@ -164,10 +165,10 @@ export const BufWriterWrite: IoWriteRecord<BufWriter<unknown>> = {
 	writeAll: writeAllBufWriter,
 	writeAllVectored: (writer, buffers) => defaultWriteAllVectored(BufWriterWrite, writer, buffers),
 	writeFmt: (writer, argumentsValue: Arguments) => defaultWriteFmt(BufWriterWrite, writer, argumentsValue),
-};
+});
 
 /** `Seek`: what is buffered flushed first. */
-export function bufWriterSeek<W, H>(inner: SeekRecord<H>, reach: Reach<W, H>): SeekRecord<BufWriter<W>> {
+export function bufWriterSeek<W, H>(inner: SeekRecord<H>, reach: Reach<W, H>): SeekRecord<BufWriter<W> | Ref<BufWriter<W>>> {
 	const record: SeekRecord<BufWriter<W>> = {
 		seek(writer, from) {
 			const flushed = flushBuf(writer);
@@ -180,7 +181,7 @@ export function bufWriterSeek<W, H>(inner: SeekRecord<H>, reach: Reach<W, H>): S
 		streamPosition: (writer) => defaultStreamPosition(record, writer),
 		seekRelative: (writer, offset) => defaultSeekRelative(record, writer, offset),
 	};
-	return record;
+	return placedSeeks(record);
 }
 
 /** The drop of a `BufWriter`: what it buffers flushed, its failure ignored, unless its writer panicked. */

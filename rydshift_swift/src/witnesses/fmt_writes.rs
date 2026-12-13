@@ -9,6 +9,7 @@ use rydshift_ir::types::Type;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
+use crate::types;
 
 impl SwiftCodegen<'_> {
     /// The witness of the standard impl of `fmt::Write` `proof` selects.
@@ -30,6 +31,10 @@ impl SwiftCodegen<'_> {
                     );
                     return None;
                 };
+                // A borrow Swift holds as the object it refers to writes as the object does.
+                if types::mutable_reference_is_object(pointee) {
+                    return self.witness_type(inner, span);
+                }
                 Some(
                     Runtime::MutRef
                         .ty(vec![self.swift_type(pointee, Some(span))?])

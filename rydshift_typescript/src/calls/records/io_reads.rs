@@ -204,7 +204,9 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         match &bound.trait_ref.self_ty {
             // A box, and a `&mut`, read as what they reach.
-            Type::Std(StdType::Box, _) | Type::Reference { mutable: true, .. } => nested(0),
+            self_ty @ (Type::Std(StdType::Box, _) | Type::Reference { mutable: true, .. }) => {
+                Some(self.runtime_record_of_borrow(self_ty, bound.trait_ref.trait_id, nested(0)?))
+            }
             // A cursor reads what it holds by its `AsRef<[u8]>`, which its impl is bound by.
             Type::Std(StdType::Cursor, _) => {
                 let Some(viewing) = bound.nested.iter().find(|nested| {
@@ -309,14 +311,19 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// How an adapter or an iterator of a reader hands a record what it holds, of `ty`: the
-    /// value itself, where a `&mut` of it is the value, an object; the place of its field
-    /// otherwise.
+    /// value itself, where a `&mut` of it is the value, an object, or where it is a borrow held as
+    /// the object it refers to, whose record takes that; the place of its field otherwise.
     pub(crate) fn reach(&self, ty: &Type) -> JsExpression<'a> {
-        let reach = if self.reference_is_boxed(ty) {
-            "placedReach"
+        let placed = if let Type::Reference {
+            mutable: true,
+            pointee,
+        } = ty
+        {
+            self.lent_by_place(true, pointee)
         } else {
-            "heldReach"
+            self.reference_is_boxed(ty)
         };
+        let reach = if placed { "placedReach" } else { "heldReach" };
         self.runtime_member(RuntimeValue::Io, reach)
     }
 
@@ -360,12 +367,12 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .map(|(method, operands)| {
                 let record = js.member(
-                    js.member(js.ident(reader), DynField::Vtable.as_str()),
+                    js.member(self.lent_object(reader), DynField::Vtable.as_str()),
                     held.as_str(),
                 );
                 let params = std::iter::once(JsParam {
                     name: reader.to_string(),
-                    ty: Some(self.mutable_target(&bound.trait_ref.self_ty)),
+                    ty: Some(self.lent_object_type(&bound.trait_ref.self_ty)),
                     optional: false,
                 })
                 .chain(operands.iter().map(|name| JsParam {
@@ -375,7 +382,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }))
                 .collect();
                 // Each method takes the reader by `&mut`, and is handed a place of it.
-                let values = std::iter::once(self.object_place(js.ident(reader)))
+                let values = std::iter::once(self.object_place(self.lent_object(reader)))
                     .chain(operands.iter().map(|name| js.ident(name)));
                 (
                     method.as_str().to_string(),
@@ -386,12 +393,12 @@ impl<'a> TsCodegen<'_, 'a> {
         // `read_buf`, which only the runtime calls, the object's own.
         if held == TraitRecordMember::IoRead {
             let record = js.member(
-                js.member(js.ident(reader), DynField::Vtable.as_str()),
+                js.member(self.lent_object(reader), DynField::Vtable.as_str()),
                 held.as_str(),
             );
             let params = std::iter::once(JsParam {
                 name: reader.to_string(),
-                ty: Some(self.mutable_target(&bound.trait_ref.self_ty)),
+                ty: Some(self.lent_object_type(&bound.trait_ref.self_ty)),
                 optional: false,
             })
             .chain(["buf", "cursor"].into_iter().map(|name| JsParam {
@@ -401,7 +408,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }))
             .collect();
             let values = [
-                self.object_place(js.ident(reader)),
+                self.object_place(self.lent_object(reader)),
                 js.ident("buf"),
                 js.ident("cursor"),
             ];

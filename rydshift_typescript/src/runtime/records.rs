@@ -62,6 +62,15 @@ pub enum RefRecordMethod {
     /// `PartialEq` and `PartialOrd` of a shared borrow: the value's, called at the borrow's site.
     SharedPartialEq,
     SharedPartialOrd,
+    /// The traits of writing, reading and seeking, whose record of a place of the borrow reaches
+    /// the borrow.
+    FmtWrite,
+    IoWrite,
+    IoRead,
+    BufRead,
+    /// `BufRead` as the runtime takes it, without the record of `Read` a bound by it holds.
+    BufReadAlone,
+    Seek,
 }
 
 impl RefRecordMethod {
@@ -84,6 +93,21 @@ impl RefRecordMethod {
         .map(|(_, method)| method)
     }
 
+    /// The function for a trait of writing, reading or seeking, whose methods write to the place
+    /// they are lent.
+    pub fn of_place(trait_id: TraitId) -> Option<Self> {
+        [
+            (StdTrait::FmtWrite, Self::FmtWrite),
+            (StdTrait::IoWrite, Self::IoWrite),
+            (StdTrait::IoRead, Self::IoRead),
+            (StdTrait::BufRead, Self::BufRead),
+            (StdTrait::Seek, Self::Seek),
+        ]
+        .into_iter()
+        .find(|(candidate, _)| trait_id == TraitId::Std(*candidate))
+        .map(|(_, method)| method)
+    }
+
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::DefaultStr => "defaultStr",
@@ -97,6 +121,12 @@ impl RefRecordMethod {
             Self::CloneShared => "cloneShared",
             Self::SharedPartialEq => "sharedPartialEq",
             Self::SharedPartialOrd => "sharedPartialOrd",
+            Self::FmtWrite => "fmtWrite",
+            Self::IoWrite => "ioWrite",
+            Self::IoRead => "ioRead",
+            Self::BufRead => "bufRead",
+            Self::BufReadAlone => "bufReadAlone",
+            Self::Seek => "seek",
         }
     }
 }
