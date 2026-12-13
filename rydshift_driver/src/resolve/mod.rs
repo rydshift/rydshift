@@ -146,6 +146,9 @@ pub struct Resolver<'tcx> {
     host_items: RefCell<FxHashMap<DefId, Option<host::HostItem>>>,
     /// What `[translation]` decides of the crate.
     translation: Translation,
+    /// What the settings name that the crate does not have, where another crate of its package has
+    /// its name and may have it.
+    unnamed: Option<Rc<RefCell<Vec<String>>>>,
     /// The island values the crate is analysed with and those its classification finds
     /// (`classify/crossing/proxies/values.rs`).
     island_values: RefCell<classify::crossing::proxies::values::IslandValues<'tcx>>,

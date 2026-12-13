@@ -71,6 +71,15 @@ impl Resolver<'_> {
         self.failure.set(Some(self.tcx.dcx().err(message.into())));
     }
 
+    /// Reports why a path of the settings names nothing in the crate, or keeps it where another
+    /// crate of its package has the crate's name.
+    pub fn error_unnamed(&self, message: String) {
+        match &self.unnamed {
+            Some(unnamed) => unnamed.borrow_mut().push(message),
+            None => self.error_unplaced(message),
+        }
+    }
+
     /// Runs `body` with nothing it reports reported.
     pub fn quietly<T>(&self, body: impl FnOnce() -> T) -> T {
         let loud = self.quiet.replace(true);

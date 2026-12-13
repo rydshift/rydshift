@@ -2,6 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
+use rydshift_ir::island::manifest::Unit;
 use serde::Deserialize;
 
 use super::toolchain::Toolchain;
@@ -39,6 +40,27 @@ impl Package {
             .iter()
             .filter(|target| target.is_library() || target.is_binary())
             .map(Target::crate_name)
+            .collect()
+    }
+
+    /// Whether each of its crates named `crate_name` is its library or a binary.
+    pub(super) fn units_named(&self, crate_name: &str) -> Vec<Unit> {
+        self.targets
+            .iter()
+            .filter(|target| target.crate_name() == crate_name)
+            .filter_map(|target| match (target.is_library(), target.is_binary()) {
+                (true, _) => Some(Unit::Library),
+                (false, true) => Some(Unit::Binary),
+                (false, false) => None,
+            })
+            .collect()
+    }
+
+    /// The names its library shares with a binary.
+    pub(super) fn namesakes(&self) -> Vec<String> {
+        self.library()
+            .filter(|name| self.units_named(name).len() > 1)
+            .into_iter()
             .collect()
     }
 
@@ -84,6 +106,11 @@ pub enum Packages {
 }
 
 impl Metadata {
+    /// The names a library and a binary of one package share.
+    pub(super) fn namesakes(&self) -> Vec<String> {
+        self.packages.iter().flat_map(Package::namesakes).collect()
+    }
+
     /// The crate names of every package's library and binaries.
     pub(super) fn crates(&self) -> impl Iterator<Item = String> {
         self.packages.iter().flat_map(Package::crates)

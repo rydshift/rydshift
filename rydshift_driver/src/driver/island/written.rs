@@ -3,6 +3,7 @@
 //! (`copies.rs`), the copy's.
 
 use std::collections::BTreeSet;
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::island::manifest::{Hosted, Injection, Manifest, Position, SourceFile};
@@ -10,92 +11,144 @@ use rydshift_ir::island::shim::rooted::{reached_crates, standard_names};
 use rydshift_ir::island::shim::{payloads_module, record_injections, wire_files, wire_module};
 
 use super::copies::{copied_position, is_copy};
-use super::session::{given_root, source_files};
-use super::{DEPENDENCIES, HOSTED, own_manifests, read_json};
+use super::session::source_files;
+use super::{DEPENDENCIES, HOSTED, OWN, read_json};
+use crate::driver::freshness::DRIVER_SOURCES;
+use crate::driver::messages::resolved;
 use crate::driver::tool::for_target;
 
-/// What is written into the crate whose manifest is kept as `name`, compiled with `args`: its
-/// manifest when it has an island of its own, the source file of its root module, what is
-/// written into its source and the files served beside it. A crate the host compiles, a build
-/// script's or a procedural macro's, has nothing written into it for codecs alone.
-pub(super) type Written = (Option<Manifest>, PathBuf, Vec<Injection>, Vec<SourceFile>);
-
-pub(super) fn find_written(
-    manifests: &Path,
-    role: Role<'_>,
-    name: &str,
-    args: &[String],
-) -> Result<Option<Written>, String> {
-    let Some((manifest, root, injections, files)) = kept_written(manifests, role, name)? else {
-        return Ok(None);
-    };
-    if manifest.is_none() && !for_target(args) {
-        return Ok(None);
-    }
-    let directory = std::env::var_os("CARGO_MANIFEST_DIR").map(PathBuf::from);
-    let written = match directory {
-        Some(copy) if is_copy(&copy) => {
-            let Some(moved) = Moved::of(&root, &copy, args)? else {
-                return Ok(None);
-            };
-            (
-                manifest,
-                moved.path(&root)?,
-                moved.injections(injections)?,
-                moved.files(files)?,
-            )
-        }
-        Some(_) | None => (manifest, root, injections, files),
-    };
-    // Another version of the crate has the same name, and nothing is written into it.
-    Ok(given_root(args, &written.1).is_some().then_some(written))
+/// What is written into a crate.
+pub(super) struct Written {
+    /// The crate's manifest, where it has an island of its own.
+    pub manifest: Option<Manifest>,
+    /// The source file of its root module.
+    pub root: PathBuf,
+    pub injections: Vec<Injection>,
+    /// The files served beside its source.
+    pub files: Vec<SourceFile>,
 }
 
 /// What a crate is to the island it is compiled for.
 #[derive(Clone, Copy)]
-pub(super) enum Role<'name> {
-    /// A crate of this package, whose island it is.
-    Package(&'name str),
+pub(super) enum Role {
+    /// A crate of the package whose island it is.
+    Package,
     Dependency,
 }
 
-impl Role<'_> {
-    /// Where in `manifests` the manifest of a crate in this role is.
-    pub(super) fn directory(self, manifests: &Path) -> PathBuf {
-        match self {
-            Role::Package(package) => own_manifests(manifests, package),
-            Role::Dependency => manifests.join(DEPENDENCIES),
+/// What `manifests` say is written into the crate kept as `name`, which is `role` and compiled with
+/// `args`, at the files its session reads. A crate the host compiles, a build script's or a
+/// procedural macro's, has nothing written into it.
+pub(super) fn find_written(
+    manifests: &Path,
+    role: Role,
+    name: &str,
+    args: &[String],
+) -> Result<Option<Written>, String> {
+    if !for_target(args) {
+        return Ok(None);
+    }
+    for given in source_files(args) {
+        let given = resolved(given)?;
+        let Some(written) = kept_written(manifests, role, name, &given)? else {
+            continue;
+        };
+        return match Moved::of(&written.root, &given) {
+            Some(moved) => moved.written(written).map(Some),
+            None => Ok(Some(written)),
+        };
+    }
+    Ok(None)
+}
+
+/// The hash of what compiles the crate kept as `name`, which is `role` and whose root is `given`:
+/// what is written into it, and for a package's own the driver its sessions are of, which
+/// `sessions` names.
+pub(super) fn written_hash(
+    manifests: &Path,
+    role: Role,
+    name: &str,
+    given: &Path,
+    sessions: &str,
+) -> Result<Option<u64>, String> {
+    let written = kept_written(manifests, role, name, given)?;
+    let mut hasher = DefaultHasher::new();
+    match (role, &written) {
+        (Role::Dependency, None) => return Ok(None),
+        (Role::Dependency, Some(_)) => {}
+        (Role::Package, _) => sessions.hash(&mut hasher),
+    }
+    if let Some(written) = written {
+        written.hash(name, &mut hasher)?;
+    }
+    Ok(Some(hasher.finish()))
+}
+
+/// The driver that compiles an island's crates and the platforms it tells them of.
+pub(super) fn sessions(platforms: &str) -> String {
+    format!("{DRIVER_SOURCES} {platforms}")
+}
+
+/// What `manifests` say is written into the crate kept as `name`, which is `role` and whose root is
+/// `given`, at the files the analysis read. Another version of a crate has the same name, and has
+/// what is written into it kept beside.
+fn kept_written(
+    manifests: &Path,
+    role: Role,
+    name: &str,
+    given: &Path,
+) -> Result<Option<Written>, String> {
+    let of_crate = |root: &Path| root == given || Moved::of(root, given).is_some();
+    let own = match role {
+        Role::Package => vec![manifests.join(OWN).join(format!("{name}.json"))],
+        Role::Dependency => kept_in(&manifests.join(DEPENDENCIES).join(name))?,
+    };
+    for path in own.iter().filter(|path| path.is_file()) {
+        let manifest: Manifest = read_json(path)?;
+        if of_crate(&manifest.root) {
+            return Ok(Some(of_manifest(manifest)));
         }
+    }
+    let hosted = match role {
+        Role::Package => Vec::new(),
+        Role::Dependency => kept_in(&manifests.join(HOSTED).join(name))?,
+    };
+    for path in hosted {
+        let written: Hosted = read_json(&path)?;
+        if of_crate(&written.root) {
+            return Ok(Some(of_hosted(&written)));
+        }
+    }
+    Ok(None)
+}
+
+/// The files in `directory`, where there is one.
+fn kept_in(directory: &Path) -> Result<Vec<PathBuf>, String> {
+    let failed = |error: std::io::Error| format!("cannot read {}: {error}", directory.display());
+    match std::fs::read_dir(directory) {
+        Ok(entries) => entries
+            .map(|entry| entry.map(|entry| entry.path()).map_err(failed))
+            .collect(),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(Vec::new()),
+        Err(error) => Err(failed(error)),
     }
 }
 
-/// What the manifests kept as `name` of a crate that is `role` say is written, at the files the
-/// analysis read.
-pub(super) fn kept_written(
-    manifests: &Path,
-    role: Role<'_>,
-    name: &str,
-) -> Result<Option<Written>, String> {
-    let path = role.directory(manifests).join(name);
-    if path.is_file() {
-        let manifest: Manifest = read_json(&path)?;
-        let mut injections = manifest.injections.clone();
-        injections.extend(record_injections(
-            manifest.records.iter().map(|(_, record)| record),
-        ));
-        rooted_names(&mut injections, &manifest.root);
-        return Ok(Some((
-            Some(manifest.clone()),
-            manifest.root,
-            injections,
-            manifest.files,
-        )));
+fn of_manifest(manifest: Manifest) -> Written {
+    let mut injections = manifest.injections.clone();
+    injections.extend(record_injections(
+        manifest.records.iter().map(|(_, record)| record),
+    ));
+    rooted_names(&mut injections, &manifest.root);
+    Written {
+        root: manifest.root.clone(),
+        injections,
+        files: manifest.files.clone(),
+        manifest: Some(manifest),
     }
-    let hosted = manifests.join(HOSTED).join(name);
-    if !hosted.is_file() {
-        return Ok(None);
-    }
-    let written: Hosted = read_json(&hosted)?;
+}
+
+fn of_hosted(written: &Hosted) -> Written {
     let mut injections = record_injections(written.records.iter().map(|(_, record)| record));
     for source in [wire_module(), payloads_module(&[])] {
         injections.push(Injection {
@@ -105,8 +158,40 @@ pub(super) fn kept_written(
         });
     }
     rooted_names(&mut injections, &written.root);
-    let files = wire_files(&written.root);
-    Ok(Some((None, written.root, injections, files)))
+    Written {
+        manifest: None,
+        root: written.root.clone(),
+        injections,
+        files: wire_files(&written.root),
+    }
+}
+
+impl Written {
+    /// Hashes what compiles the crate kept as `name`: its manifest, but for what was generated of
+    /// it and where, and what this driver writes into the crate of it, which is no file cargo could
+    /// look at.
+    fn hash(&self, name: &str, hasher: &mut DefaultHasher) -> Result<(), String> {
+        if let Some(manifest) = &self.manifest {
+            let compiled = Manifest {
+                artifact: PathBuf::new(),
+                output: Vec::new(),
+                ..manifest.clone()
+            };
+            serde_json::to_string(&compiled)
+                .map_err(|error| format!("cannot compare what is written into {name}: {error}"))?
+                .hash(hasher);
+        }
+        self.root.hash(hasher);
+        for injection in &self.injections {
+            injection.file.hash(hasher);
+            injection.source.hash(hasher);
+        }
+        for served in &self.files {
+            served.path.hash(hasher);
+            served.source.hash(hasher);
+        }
+        Ok(())
+    }
 }
 
 /// Declares at `root` a name for each crate what is written into the crate reaches, once every
@@ -153,30 +238,27 @@ struct Moved {
 }
 
 impl Moved {
-    /// The package of the crate whose root the analysis read at `root`, copied to `copy`, where
-    /// rustc is given that root of it.
-    fn of(root: &Path, copy: &Path, args: &[String]) -> Result<Option<Moved>, String> {
-        let copy = resolved(copy)?;
-        for given in source_files(args) {
-            let given = resolved(given)?;
-            let Ok(relative) = given.strip_prefix(&copy) else {
-                continue;
-            };
-            if !root.ends_with(relative) {
-                continue;
-            }
-            let analysed = root.ancestors().nth(relative.components().count());
-            // A copy's directory is named for its package's version, as the registry's is.
-            if let Some(analysed) = analysed
-                && analysed.file_name() == copy.file_name()
-            {
-                return Ok(Some(Moved {
-                    analysed: analysed.to_path_buf(),
-                    copy,
-                }));
-            }
-        }
-        Ok(None)
+    /// The package of the crate whose root the analysis read at `root`, where `given`, the root
+    /// rustc is given, is that of an island's copy of it.
+    fn of(root: &Path, given: &Path) -> Option<Moved> {
+        let copy = given.ancestors().find(|directory| is_copy(directory))?;
+        let relative = given.strip_prefix(copy).ok()?;
+        let analysed = root.ancestors().nth(relative.components().count())?;
+        // A copy's directory is named for its package's version, as the registry's is.
+        (root.ends_with(relative) && analysed.file_name() == copy.file_name()).then(|| Moved {
+            analysed: analysed.to_path_buf(),
+            copy: copy.to_path_buf(),
+        })
+    }
+
+    /// `written` at the files of the copy.
+    fn written(&self, written: Written) -> Result<Written, String> {
+        Ok(Written {
+            manifest: written.manifest,
+            root: self.path(&written.root)?,
+            injections: self.injections(written.injections)?,
+            files: self.files(written.files)?,
+        })
     }
 
     /// Where the copy has the file the analysis read at `path`.
@@ -230,10 +312,6 @@ impl Moved {
     }
 }
 
-fn resolved(path: &Path) -> Result<PathBuf, String> {
-    std::fs::canonicalize(path).map_err(|error| format!("cannot find {}: {error}", path.display()))
-}
-
 #[cfg(test)]
 mod tests {
     use std::path::{Path, PathBuf};
@@ -275,15 +353,14 @@ mod tests {
             std::fs::write(directory.join("src/lib.rs"), text).expect("a file");
         }
         let root = analysed.join("src/lib.rs");
-        let given = copy.join("src/lib.rs").to_string_lossy().into_owned();
-        let found = Moved::of(&root, &copy, std::slice::from_ref(&given));
+        let given = copy.join("src/lib.rs");
+        let found = Moved::of(&root, &given);
         let other = Moved::of(
             Path::new("/registry/surrealdb-types-3.0.0/src/lib.rs"),
-            &copy,
-            &[given],
+            &given,
         );
         let offset = text.rfind('}').expect("a brace");
-        let moved = found.expect("the files resolve").map(|moved| {
+        let moved = found.map(|moved| {
             moved.injections(vec![Injection {
                 file: root,
                 position: Position::Brace(u64::try_from(offset).expect("a small offset")),
@@ -306,6 +383,6 @@ mod tests {
                 Position::Brace(u64::try_from(brace).expect("a small offset"))
             )]
         );
-        assert!(other.expect("the files resolve").is_none());
+        assert!(other.is_none());
     }
 }

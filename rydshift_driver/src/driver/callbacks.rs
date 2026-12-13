@@ -3,6 +3,7 @@
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use std::rc::Rc;
 
 use rustc_driver::Compilation;
 use rustc_hir::def_id::LOCAL_CRATE;
@@ -24,6 +25,7 @@ use super::injected::Appending;
 use super::island::write_manifest;
 use super::link::{Reach, linked_crates, write_reach};
 use super::packaging::Kept;
+use super::unnamed::{self, Unnamed};
 use crate::pipeline::{Analyzed, Resolved};
 use crate::resolve::local_crate_key;
 
@@ -70,6 +72,8 @@ pub(super) struct Callbacks {
     pub(super) back_end: Plugin,
     /// What `[translation]` decides of the crate.
     pub(super) translation: Translation,
+    /// What is done with a path of the settings that names nothing in the crate.
+    pub(super) unnamed: Unnamed,
     /// Where each crate leaves its IR for the crates that link it, when it is built with them.
     pub(super) links: Option<PathBuf>,
     pub(super) after: Compilation,
@@ -197,6 +201,10 @@ impl Callbacks {
         analyzed = analyzed
             .translating(self.translation.clone())
             .injecting(self.island_values.clone());
+        let unnamed = Rc::default();
+        if !matches!(self.unnamed, Unnamed::Refused) {
+            analyzed = analyzed.sharing_its_name(Rc::clone(&unnamed));
+        }
         let no_islands = Forced::default();
         let forced = match &self.role {
             Role::Package { forced, .. } => forced,
@@ -220,6 +228,18 @@ impl Callbacks {
             }
         };
         let mut resolved = selected.resolve();
+        match &self.unnamed {
+            Unnamed::Refused => {}
+            Unnamed::Kept(path) => {
+                unnamed::keep(path, &unnamed.borrow())
+                    .map_err(|message| format!("rydshift: {message}"))?;
+            }
+            Unnamed::Noted => {
+                for message in unnamed.borrow().iter() {
+                    tcx.dcx().note(unnamed::noted(message));
+                }
+            }
+        }
         // A library is handed on to the crates that link it, which are analysed after it.
         if let Some(links) = &self.links
             && tcx.entry_fn(()).is_none()
@@ -297,7 +317,7 @@ impl Callbacks {
                         string_capacity: generation.string_capacity,
                         read_capacity: generation.read_capacity,
                     };
-                    write_reach(reach, local_crate_key(tcx), &crate_reach)
+                    write_reach(reach, &crate_reach)
                         .map_err(|message| format!("rydshift: {message}"))?;
                 }
                 if let Some((path, mut kept)) = kept {

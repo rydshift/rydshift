@@ -18,7 +18,7 @@ read once into its crate and names (`island/path.rs`), handed to the wrapper as
 a path that names nothing, several items, or an item that cannot be an island by name (a
 constant, a static, a generic function, one written in a function, a method its trait
 provides) is an error, and so is a crate the package does not have, or for settings at the
-workspace's root no package of it has, or `[island]` without the opt-in. `jobs` is how many crates the island's build compiles at once, its cargo's
+workspace's root no package of it has, or `[island]` without the opt-in. A library and a binary of one package may share a crate name, and a path that begins with it is of either: it is refused where neither has what it names (`driver/unnamed.rs`). `jobs` is how many crates the island's build compiles at once, its cargo's
 `--jobs`, which is cargo's own count when it is absent: an optimized compilation of a large crate
 takes several times the memory its analysis does, so a machine that analyses two crates at once
 may compile only one. It changes nothing the analysis keeps. Unknown keys are errors.
@@ -270,13 +270,13 @@ APIs moved, and in `resolve/format.rs` if the `format_args!` template encoding c
 
 `build --workspace` builds every package of the workspace that has a library or a binary, but those
 `--exclude` names, each into `<out>/<package>` and by default under `rydshift/workspace/<backend>/`.
-Each is translated as a build of it alone translates it, with two differences: the features of
-every dependency are chosen for the whole workspace, as `cargo build --workspace` chooses them
-(cargo's `resolver.feature-unification`), and what the packages depend on is shared. A dependency is
-analysed once, and compiled once for each target an island of the workspace has. A build script
-or a procedural macro is compiled once for the analysis and the islands together, as both give the
-host the same profile. A build of one package with `-p` keeps to that package's features, and
-packages built so in turn share what they happen to build alike.
+Each is translated as a build of it alone with `-p` translates it, its dependencies with the features
+it asks of them: one feature more can be what no output language has. What the packages depend on is
+shared as cargo shares it. A dependency is analysed once for each set of features the packages have
+it with, and compiled once for each besides for every target an island of the workspace has. A build
+script or a procedural macro is compiled once for the analysis and the islands together, as both give
+the host the same profile. Packages built in turn with `-p` share the same, with each other and with
+a build of the workspace.
 
 A library other members depend on is two things: a crate of its own package, whose generated code
 is the package's, and a dependency, whose IR keeps more in the island for the crates that link it.
@@ -287,8 +287,10 @@ replaces the other, and a package built after another discards nothing of it.
 The islands are built once every package is analysed. What any of them writes into a dependency is
 written into it together (`driver/island/shared.rs`), so it is compiled once, and an island exports
 of it only the functions of crates it holds (`island/exports.rs`), which leaves its linker to drop
-the rest. Two packages that reach two versions of one crate, each with something written in, cannot
-share, as an island knows its crates by name, and their islands are built one after the other.
+the rest. A dependency two packages have with other features is two crates, each with what the
+packages that link it write into it: the sessions of a package's islands are told what is written
+into each crate that package links, and each says beside cargo's unit what it wrote and the features
+it had, by which a build knows the units it can keep (`island/units.rs`).
 
 ## Resuming a build
 
@@ -307,6 +309,6 @@ in it was done under that record.
   features and dependencies a crate was built with, and the package the code of the last, so a unit
   that did not make that code is run again (`driver/build/check.rs`).
 - An island is compiled crate by crate, each kept as soon as it is done, and a built island is
-  kept while nothing it is made of changes (`island/cache.rs`).
+  kept while nothing it is made of changes (`island/cache.rs`, `island/units.rs`).
 
 A crate that was being analysed or compiled when the build stopped starts over.

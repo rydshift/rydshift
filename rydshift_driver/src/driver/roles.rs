@@ -5,6 +5,8 @@
 
 use std::path::{Path, PathBuf};
 
+use rydshift_ir::island::manifest::{Unit, unit_name};
+
 use super::PACKAGE_ENV;
 use super::resume::remove_directory;
 
@@ -39,17 +41,6 @@ pub(super) fn host_arguments() -> impl Iterator<Item = &'static str> {
     .into_iter()
 }
 
-/// The arguments that have cargo choose the features of every crate for the whole workspace, so
-/// that its packages share each dependency.
-pub(super) fn workspace_arguments() -> impl Iterator<Item = &'static str> {
-    [
-        "-Zfeature-unification",
-        "--config",
-        "resolver.feature-unification=\"workspace\"",
-    ]
-    .into_iter()
-}
-
 /// Whether cargo runs this session for a crate of the package the build is of.
 pub(super) fn is_package() -> bool {
     std::env::var_os("CARGO_PRIMARY_PACKAGE").is_some()
@@ -58,7 +49,7 @@ pub(super) fn is_package() -> bool {
 }
 
 /// Where cargo keeps the unit whose outputs rustc writes to `out_dir`.
-fn unit_of(out_dir: &Path) -> Result<&Path, String> {
+pub(super) fn unit_of(out_dir: &Path) -> Result<&Path, String> {
     out_dir.parent().ok_or_else(|| {
         format!(
             "rydshift: cargo keeps no unit around its output directory {}",
@@ -101,54 +92,68 @@ pub(super) fn forget(out_dir: &Path) -> Result<(), String> {
     remove_directory(unit_of(out_dir)?)
 }
 
-/// Units cargo keeps in a profile's directory.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(super) enum Units<'name> {
-    /// Those of the package, as the package built.
-    Package(&'name str),
-    /// Those of the library crate, as a dependency.
-    Dependency(&'name str),
-    /// Those of the library crate, as either.
-    Library(&'name str),
+/// Whether the unit whose outputs rustc writes to `out_dir` is one of the package built.
+pub(super) fn is_marked(out_dir: &Path) -> Result<bool, String> {
+    Ok(unit_of(out_dir)?.join(MARKER).exists())
 }
 
-impl Units<'_> {
-    /// Whether the unit at `unit` of the package `package` is one of them.
-    fn holds(self, package: &str, unit: &Path) -> Result<bool, String> {
-        let marked = || unit.join(MARKER).exists();
-        match self {
-            Units::Package(name) => Ok(package == name && marked()),
-            Units::Dependency(name) => Ok(is_library(unit, name)? && !marked()),
-            Units::Library(name) => is_library(unit, name),
-        }
-    }
+/// A library or a binary cargo keeps in a profile's directory.
+pub(super) struct Kept {
+    /// The unit's directory.
+    pub path: PathBuf,
+    pub package: String,
+    /// The name rydshift's files have for the crate.
+    pub name: String,
+    /// Whether it is a crate of the package built.
+    pub marked: bool,
 }
 
-/// Whether the unit at `unit` is the library crate `name`, whose package may be named otherwise:
-/// cargo names a library's fingerprint for the crate.
-fn is_library(unit: &Path, name: &str) -> Result<bool, String> {
-    Ok(directories_or_files(&unit.join("fingerprint"))?
-        .iter()
-        .filter_map(|path| path.file_name()?.to_str()?.strip_prefix("lib-"))
-        .any(|library| library.replace('-', "_") == name))
-}
-
-/// Has cargo forget `units`, kept in `debug`, the profile directory of a target.
-pub(super) fn forget_units(debug: &Path, units: &[Units<'_>]) -> Result<(), String> {
-    if units.is_empty() {
-        return Ok(());
-    }
+/// The libraries and binaries cargo keeps in `debug`, the profile directory of a target.
+pub(super) fn kept_units(debug: &Path) -> Result<Vec<Kept>, String> {
+    let mut kept = Vec::new();
     for package in directories_or_files(&debug.join("build"))? {
         let Some(name) = package.file_name().and_then(|name| name.to_str()) else {
             continue;
         };
         for unit in directories_or_files(&package)? {
-            for held in units {
-                if held.holds(name, &unit)? {
-                    remove_directory(&unit)?;
-                    break;
-                }
-            }
+            let Some(crate_name) = kept_name(&unit)? else {
+                continue;
+            };
+            kept.push(Kept {
+                package: name.to_owned(),
+                name: crate_name,
+                marked: unit.join(MARKER).exists(),
+                path: unit,
+            });
+        }
+    }
+    Ok(kept)
+}
+
+/// The name rydshift's files have for the crate of the unit at `unit`, where it is a library or a
+/// binary: cargo names its fingerprint for the target.
+fn kept_name(unit: &Path) -> Result<Option<String>, String> {
+    Ok(directories_or_files(&unit.join("fingerprint"))?
+        .iter()
+        .filter_map(|path| path.file_name()?.to_str())
+        .find_map(|file| {
+            let (kind, target) = file.split_once('-')?;
+            // What cargo says of the target is in a file of the same name and an extension.
+            let kind = match (kind, target.contains('.')) {
+                ("lib", false) => Unit::Library,
+                ("bin", false) => Unit::Binary,
+                (_, _) => return None,
+            };
+            Some(unit_name(kind, &target.replace('-', "_")))
+        }))
+}
+
+/// Has cargo forget the crates of the package `package` kept in `debug`, the profile directory of
+/// a target, as the package built.
+pub(super) fn forget_package(debug: &Path, package: &str) -> Result<(), String> {
+    for unit in kept_units(debug)? {
+        if unit.marked && unit.package == package {
+            remove_directory(&unit.path)?;
         }
     }
     Ok(())
@@ -171,7 +176,7 @@ fn directories_or_files(directory: &Path) -> Result<Vec<PathBuf>, String> {
 mod tests {
     use std::path::{Path, PathBuf};
 
-    use super::{Units, forget, forget_units, is_recorded, mark, record_unit};
+    use super::{forget, forget_package, is_recorded, kept_units, mark, record_unit};
     use crate::driver::resume::remove_directory;
 
     fn scratch(test: &str) -> Result<PathBuf, String> {
@@ -194,20 +199,32 @@ mod tests {
     }
 
     #[test]
-    fn a_crate_is_forgotten_as_the_role_it_is_named_by() -> Result<(), String> {
+    fn a_package_is_forgotten_as_the_one_built_and_not_as_a_dependency() -> Result<(), String> {
         let debug = scratch("forgotten")?;
         let built = unit(&debug, "md-5", "a", "md5")?;
         let linked = unit(&debug, "md-5", "b", "md5")?;
-        let other = unit(&debug, "md-5-more", "c", "md5_more")?;
+        let other = unit(&debug, "md-5-more", "c", "md5-more")?;
+        std::fs::write(debug.join("build/md-5/b/fingerprint/lib-md5.json"), "")
+            .map_err(|error| error.to_string())?;
         mark(&built)?;
+        let mut kept: Vec<(String, String, bool)> = kept_units(&debug)?
+            .into_iter()
+            .map(|unit| (unit.package, unit.name, unit.marked))
+            .collect();
+        kept.sort();
+        let named =
+            |package: &str, name: &str, marked| (package.to_owned(), name.to_owned(), marked);
+        assert_eq!(
+            kept,
+            [
+                named("md-5", "lib-md5", false),
+                named("md-5", "lib-md5", true),
+                named("md-5-more", "lib-md5_more", false),
+            ]
+        );
 
-        forget_units(&debug, &[Units::Dependency("md5")])?;
-        assert!(built.exists() && !linked.exists() && other.exists());
-        unit(&debug, "md-5", "b", "md5")?;
-        forget_units(&debug, &[Units::Package("md-5")])?;
+        forget_package(&debug, "md-5")?;
         assert!(!built.exists() && linked.exists() && other.exists());
-        forget_units(&debug, &[Units::Library("md5")])?;
-        assert!(!linked.exists() && other.exists());
         remove_directory(&debug)
     }
 

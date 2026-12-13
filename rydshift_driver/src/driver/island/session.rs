@@ -12,13 +12,12 @@ use rustc_interface::interface::{Compiler, Config};
 use rustc_middle::ty::TyCtxt;
 use rustc_span::source_map::{FileLoader, RealFileLoader};
 use rydshift_ir::host::HostPlatform;
-use rydshift_ir::island::manifest::{
-    Injection, Manifest, SourceFile, Unit, inject, manifest_file_name,
-};
+use rydshift_ir::island::manifest::{Injection, Manifest, SourceFile, Unit, inject, unit_name};
 use rydshift_ir::island::shim::{ISLAND_FEATURES, PROXY_FEATURES};
 
 use super::super::BINARY_ENV;
 use super::super::callbacks::STABLE_SOLVER;
+use super::super::messages::resolved;
 use super::super::roles::{is_package, mark};
 use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
 use super::super::wrapper::compiled_unchanged;
@@ -29,7 +28,8 @@ use super::patched::{self, Patched};
 use super::random;
 use super::system::AnalysedSystem;
 use super::toolchain::TABLES;
-use super::written::{Role, find_written, reached};
+use super::units::record;
+use super::written::{Role, Written, find_written, reached, sessions, written_hash};
 use crate::resolve::classify::layout::layout_facts;
 
 /// Reads source files from disk, writes into the ones the manifest names, and serves the
@@ -248,15 +248,19 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     let crate_name = value_of(rustc_args, "--crate-name")
         .unwrap_or_default()
         .to_owned();
-    let name = manifest_file_name(unit, &crate_name);
-    let package = match own_package(rustc_args) {
-        Ok(package) => package,
+    let name = unit_name(unit, &crate_name);
+    let found = role_of(rustc_args).and_then(|role| {
+        let written = find_written(manifests, role, &name, rustc_args)?;
+        record_written(manifests, role, &name, rustc_args)?;
+        Ok(written)
+    });
+    let found = match found {
+        Ok(found) => found,
         Err(message) => {
             eprintln!("error: {message}");
             return ExitCode::FAILURE;
         }
     };
-    let role = package.as_deref().map_or(Role::Dependency, Role::Package);
     if let Err(message) = rewrite_binary(&mut args, unit, &crate_name) {
         eprintln!("error: {message}");
         return ExitCode::FAILURE;
@@ -286,25 +290,26 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     };
     // A crate of the package's manifest, or else a dependency's, or else one that has only
     // codecs written into it, or only a backend, or only patches, or only its own system.
-    let (manifest, root, mut injections, files) = match (
-        find_written(manifests, role, &name, &args),
-        &backend,
-        &patched,
-    ) {
-        (Ok(Some(found)), _, _) => found,
-        (Ok(None), None, None) if system.is_some() => {
+    let written = |root: PathBuf| Written {
+        manifest: None,
+        root,
+        injections: Vec::new(),
+        files: Vec::new(),
+    };
+    let Written {
+        manifest,
+        root,
+        mut injections,
+        files,
+    } = match (found, &backend, &patched) {
+        (Some(found), _, _) => found,
+        (None, None, None) if system.is_some() => {
             let root = source_files(&args).next().map(PathBuf::from);
-            (None, root.unwrap_or_default(), Vec::new(), Vec::new())
+            written(root.unwrap_or_default())
         }
-        (Ok(None), Some(backend), _) => {
-            (None, backend.injection.file.clone(), Vec::new(), Vec::new())
-        }
-        (Ok(None), None, Some(patched)) => (None, patched.root.clone(), Vec::new(), Vec::new()),
-        (Ok(None), None, None) => return compiled_as_it_is(args),
-        (Err(message), _, _) => {
-            eprintln!("error: {message}");
-            return ExitCode::FAILURE;
-        }
+        (None, Some(backend), _) => written(backend.injection.file.clone()),
+        (None, None, Some(patched)) => written(patched.root.clone()),
+        (None, None, None) => return compiled_as_it_is(args),
     };
     if let Some(backend) = backend {
         args.extend(backend.flags);
@@ -391,18 +396,38 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     code
 }
 
-/// The package the crate of these rustc arguments is of, where the island is the package's: its
-/// unit is marked as one.
-fn own_package(rustc_args: &[String]) -> Result<Option<String>, String> {
+/// What the crate of these rustc arguments is to the island: the unit of a package's own is marked
+/// as one.
+fn role_of(rustc_args: &[String]) -> Result<Role, String> {
     if !is_package() || !for_target(rustc_args) {
-        return Ok(None);
+        return Ok(Role::Dependency);
     }
     if let Some(out_dir) = value_of(rustc_args, "--out-dir") {
         mark(Path::new(out_dir))?;
     }
-    std::env::var("CARGO_PKG_NAME")
-        .map(Some)
-        .map_err(|error| format!("rydshift: cargo names no package of an island's crate: {error}"))
+    Ok(Role::Package)
+}
+
+/// Says beside the unit of these rustc arguments what `manifests` has written into its crate, kept
+/// as `name`, where it is compiled for the target.
+fn record_written(
+    manifests: &Path,
+    role: Role,
+    name: &str,
+    rustc_args: &[String],
+) -> Result<(), String> {
+    let (true, Some(given)) = (for_target(rustc_args), source_files(rustc_args).next()) else {
+        return Ok(());
+    };
+    let platforms = std::env::var(PLATFORMS_ENV).map_err(untold)?;
+    let written = written_hash(
+        manifests,
+        role,
+        name,
+        &resolved(given)?,
+        &sessions(&platforms),
+    )?;
+    record(rustc_args, written)
 }
 
 /// The files of Rust source among `args`.
@@ -461,10 +486,9 @@ fn compiled_as_it_is(mut args: Vec<String>) -> ExitCode {
 /// The platforms the back end reaches, which the build that runs the island's cargo tells it of,
 /// so the island compiles the code the analysis read.
 fn island_platforms() -> Result<BTreeSet<HostPlatform>, String> {
-    let written = std::env::var(PLATFORMS_ENV).map_err(|error| {
-        format!(
-            "rydshift: an island's session is not told the platforms its back end reaches: {error}"
-        )
-    })?;
-    platforms_of(&written)
+    platforms_of(&std::env::var(PLATFORMS_ENV).map_err(untold)?)
+}
+
+fn untold(error: std::env::VarError) -> String {
+    format!("rydshift: an island's session is not told the platforms its back end reaches: {error}")
 }

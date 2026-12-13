@@ -8,14 +8,16 @@ mod sessions;
 mod support;
 
 use std::path::{Path, PathBuf};
+use std::process::Output;
 
 use deno::deno;
 use sessions::{Session, Sessions, forget_runs, sessions};
 use support::{driver, scratch, text, write};
 
-/// `base`, which `app` depends on, and `tool`, each of `low`, which is no package of the workspace
-/// and has an island function, and which `base` and `app` take other features of.
-const CRATES: [&str; 5] = ["base", "app", "tool", "low", "marks"];
+/// `base`, which `app` depends on, and `tool`, each of `far` and `low`, which are no packages of the
+/// workspace and have an island function each. The three have `far` alike, and `low` with other
+/// features each, one of which has a type that is written into it.
+const CRATES: [&str; 6] = ["base", "app", "tool", "low", "far", "marks"];
 
 struct Workspace {
     directory: PathBuf,
@@ -37,18 +39,16 @@ impl Workspace {
             ),
             (
                 "work/rydshift.toml",
-                "backend = \"typescript\"\nislands = true\n\n[island]\nfunctions = [\"base::kept\"]\n"
+                "backend = \"typescript\"\nislands = true\n\n[island]\nfunctions = [\"base::kept\", \"app::paired\"]\n\n[translation.modules.\"app::sums\"]\nintegers = \"wrapping\"\n"
                     .to_owned(),
             ),
             (
                 "low/Cargo.toml",
                 package("low", "[features]\ndoubled = []\ntripled = []\n\n[workspace]\n"),
             ),
-            (
-                "low/src/lib.rs",
-                "pub fn read(value: u32) -> u32 {\n    let pointer = std::ptr::NonNull::<u8>::dangling();\n    value + u32::from(pointer != std::ptr::NonNull::dangling())\n}\n\n#[cfg(feature = \"doubled\")]\npub fn doubled(value: u32) -> u32 {\n    read(value) * 2\n}\n\n#[cfg(feature = \"tripled\")]\npub fn tripled(value: u32) -> u32 {\n    read(value) * 3\n}\n"
-                    .to_owned(),
-            ),
+            ("low/src/lib.rs", format!("{READ}{FEATURES}")),
+            ("far/Cargo.toml", package("far", "[workspace]\n")),
+            ("far/src/lib.rs", READ.to_owned()),
             (
                 "work/marks/Cargo.toml",
                 package("marks", "[lib]\nproc-macro = true\n"),
@@ -62,33 +62,36 @@ impl Workspace {
                 "work/base/Cargo.toml",
                 package(
                     "base",
-                    "[dependencies]\nlow = { path = \"../../low\", features = [\"doubled\"] }\nmarks = { path = \"../marks\" }\n",
+                    "[dependencies]\nfar = { path = \"../../far\" }\nlow = { path = \"../../low\", features = [\"doubled\"] }\nmarks = { path = \"../marks\" }\n",
                 ),
             ),
             (
                 "work/base/src/lib.rs",
-                "#[marks::marked]\npub fn kept(value: u32) -> u32 {\n    value + 1\n}\n\npub fn base(value: u32) -> u32 {\n    low::doubled(value)\n}\n"
+                "#[marks::marked]\npub fn kept(value: u32) -> u32 {\n    value + 1\n}\n\npub fn base(value: u32) -> u32 {\n    low::doubled(far::read(value))\n}\n"
                     .to_owned(),
             ),
             (
                 "work/app/Cargo.toml",
                 package(
                     "app",
-                    "[dependencies]\nbase = { path = \"../base\" }\nlow = { path = \"../../low\", features = [\"tripled\"] }\n",
+                    "[dependencies]\nbase = { path = \"../base\" }\nfar = { path = \"../../far\" }\nlow = { path = \"../../low\", features = [\"tripled\"] }\n",
                 ),
             ),
             (
                 "work/app/src/lib.rs",
-                "pub fn app(value: u32) -> u32 {\n    base::base(low::tripled(value))\n}\n"
+                "pub fn app(value: u32) -> u32 {\n    base::base(low::tripled(far::read(value)))\n}\n\npub fn paired(value: u32) -> low::Pair {\n    low::Pair::of(sums::next(value))\n}\n\nmod sums {\n    pub fn next(value: u32) -> u32 {\n        value.wrapping_add(1)\n    }\n}\n"
                     .to_owned(),
             ),
             (
                 "work/app/src/main.rs",
-                "fn main() {\n    println!(\"{}\", app::app(low::read(7)));\n}\n".to_owned(),
+                "fn main() {\n    println!(\"{} {}\", app::app(low::read(7)), app::paired(5).sum());\n}\n".to_owned(),
             ),
             (
                 "work/tool/Cargo.toml",
-                package("tool", "[dependencies]\nlow = { path = \"../../low\" }\n"),
+                package(
+                    "tool",
+                    "[dependencies]\nfar = { path = \"../../far\" }\nlow = { path = \"../../low\" }\n",
+                ),
             ),
             ("work/tool/src/main.rs", TOOL.to_owned()),
         ] {
@@ -105,11 +108,14 @@ impl Workspace {
         self.directory.join("out")
     }
 
-    /// Builds what `selected` names, and gives the sessions that ran.
-    fn build(&self, selected: &[&str]) -> Result<Sessions, String> {
-        let runs = self.directory.join("runs");
-        forget_runs(&runs)?;
-        let built = driver()
+    /// Where the sessions of a build are kept.
+    fn runs(&self) -> PathBuf {
+        self.directory.join("runs")
+    }
+
+    /// Runs a build of what `selected` names.
+    fn run(&self, selected: &[&str]) -> Result<Output, String> {
+        driver()
             .arg("build")
             .args(selected)
             .arg("--manifest-path")
@@ -118,18 +124,61 @@ impl Workspace {
             .arg(self.directory.join("target"))
             .arg("--out")
             .arg(self.out())
-            .env("RYDSHIFT_KEEP_RUNS", &runs)
+            .env("RYDSHIFT_KEEP_RUNS", self.runs())
             .output()
-            .map_err(|error| format!("cannot run rydshift: {error}"))?;
+            .map_err(|error| format!("cannot run rydshift: {error}"))
+    }
+
+    /// Builds what `selected` names, and gives the sessions that ran.
+    fn build(&self, selected: &[&str]) -> Result<Sessions, String> {
+        forget_runs(&self.runs())?;
+        let built = self.run(selected)?;
         println!("{}", text(&built.stderr));
         if !built.status.success() {
             return Err("the build failed".to_owned());
         }
-        sessions(&runs, &CRATES)
+        sessions(&self.runs(), &CRATES)
     }
 }
 
-const TOOL: &str = "fn main() {\n    println!(\"{}\", low::read(7));\n}\n";
+const TOOL: &str = "fn main() {\n    println!(\"{}\", far::read(low::read(7)));\n}\n";
+
+/// A function no output language has, for what it reads of a pointer.
+const READ: &str = "pub fn read(value: u32) -> u32 {
+    let pointer = std::ptr::NonNull::<u8>::dangling();
+    value + u32::from(pointer != std::ptr::NonNull::dangling())
+}
+";
+
+/// What `low` has besides, each with a feature.
+const FEATURES: &str = "
+#[cfg(feature = \"doubled\")]
+pub fn doubled(value: u32) -> u32 {
+    read(value) * 2
+}
+
+#[cfg(feature = \"tripled\")]
+pub fn tripled(value: u32) -> u32 {
+    read(value) * 3
+}
+
+#[cfg(feature = \"tripled\")]
+pub struct Pair {
+    left: u32,
+    right: u32,
+}
+
+#[cfg(feature = \"tripled\")]
+impl Pair {
+    pub fn of(value: u32) -> Pair {
+        Pair { left: value, right: value }
+    }
+
+    pub fn sum(&self) -> u32 {
+        self.left + self.right
+    }
+}
+";
 
 fn counted(expected: &[(&str, Session)]) -> Sessions {
     expected
@@ -153,11 +202,12 @@ fn the_packages_of_a_workspace_share_what_they_depend_on() -> Result<(), String>
     let workspace = Workspace::new("workspace")?;
     let ran = workspace.build(&["--workspace"])?;
     // `base` is what a build of it makes, and a dependency of `app`, which are two. The binary of
-    // `app` reaches `low` itself, so it has an island of its own, which holds the library.
+    // `app` reaches `low` itself, so it has an island of its own, which holds the library. Each
+    // package has `low` with features of its own, as a build of it alone has.
     let mut expected = counted(&[
         ("marks", Session::Host),
-        ("low", Session::Dependency),
-        ("low", Session::DependencyIsland),
+        ("far", Session::Dependency),
+        ("far", Session::DependencyIsland),
         ("base", Session::Package),
         ("base", Session::PackageIsland),
         ("base", Session::Dependency),
@@ -167,6 +217,8 @@ fn the_packages_of_a_workspace_share_what_they_depend_on() -> Result<(), String>
     ]);
     expected.insert(("app".to_owned(), Session::Package), 2);
     expected.insert(("app".to_owned(), Session::PackageIsland), 3);
+    expected.insert(("low".to_owned(), Session::Dependency), 3);
+    expected.insert(("low".to_owned(), Session::DependencyIsland), 3);
     assert_eq!(ran, expected);
 
     let out = workspace.out();
@@ -181,7 +233,7 @@ fn the_packages_of_a_workspace_share_what_they_depend_on() -> Result<(), String>
     ] {
         assert!(out.join(file).is_file(), "no {file} was written");
     }
-    for (script, printed) in [("app/bin/app.ts", "42\n"), ("tool/bin/tool.ts", "7\n")] {
+    for (script, printed) in [("app/bin/app.ts", "42 12\n"), ("tool/bin/tool.ts", "7\n")] {
         let ran = deno(&out.join(script))?;
         assert_eq!(text(&ran.stdout), printed, "{}", text(&ran.stderr));
     }
@@ -209,13 +261,42 @@ fn a_package_built_after_another_discards_nothing_of_it() -> Result<(), String> 
     let workspace = Workspace::new("one-by-one")?;
     workspace.build(&["-p", "base"])?;
     workspace.build(&["-p", "tool"])?;
-    let again = workspace.build(&["-p", "base"])?;
-    // What is written into `low` is what the package built reaches of it; no analysis is redone.
-    assert!(
-        again
-            .keys()
-            .all(|(_, session)| !matches!(session, Session::Package | Session::Dependency)),
-        "{again:?}"
+    assert_eq!(workspace.build(&["-p", "base"])?, Sessions::new());
+    // Nor is anything of either done again for the workspace: what is left is `app`, and what it
+    // has `low` with.
+    let mut left = counted(&[
+        ("low", Session::Dependency),
+        ("low", Session::DependencyIsland),
+        ("base", Session::Dependency),
+        ("base", Session::DependencyIsland),
+    ]);
+    left.insert(("app".to_owned(), Session::Package), 2);
+    left.insert(("app".to_owned(), Session::PackageIsland), 3);
+    assert_eq!(workspace.build(&["--workspace"])?, left);
+    Ok(())
+}
+
+#[test]
+fn a_path_is_refused_where_neither_crate_of_its_name_has_it() -> Result<(), String> {
+    let workspace = Workspace::new("namesakes")?;
+    write(
+        &workspace.directory.join("work/rydshift.toml"),
+        "backend = \"typescript\"\nislands = true\n\n[island]\nfunctions = [\"app::paired\", \"app::main\", \"app::lost\"]\n\n[translation.modules.\"app::nowhere\"]\nintegers = \"wrapping\"\n",
+    )?;
+    let ran = workspace.run(&["-p", "app"])?;
+    let said = text(&ran.stderr);
+    assert!(!ran.status.success(), "{said}");
+    // `paired` is the library's and `main` the binary's.
+    let errors: Vec<&str> = said
+        .lines()
+        .filter(|line| line.starts_with("error"))
+        .collect();
+    assert_eq!(
+        errors,
+        [
+            "error: rydshift: `[island]` sets `app::lost` aside, and the crate has no function of that path",
+            "error: rydshift: `[translation.modules.\"app::nowhere\"]` names no module of the crate",
+        ]
     );
     Ok(())
 }

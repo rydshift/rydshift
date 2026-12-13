@@ -17,6 +17,8 @@ use crate::resolve::Resolver;
 pub(super) struct ForcedItems {
     pub symbols: BTreeSet<SymbolId>,
     pub errors: Vec<String>,
+    /// Why each path that names nothing in the crate does.
+    pub unnamed: Vec<String>,
 }
 
 /// The names an item is addressed by after the crate's: each module it is in, the type of the
@@ -110,7 +112,7 @@ pub(super) fn forced_items(resolver: &Resolver<'_>, forced: &Forced) -> ForcedIt
             .filter(|def| tcx.def_kind(*def) != DefKind::Mod)
             .collect();
         match found.as_slice() {
-            [] => items.errors.push(format!(
+            [] => items.unnamed.push(format!(
                 "rydshift: `[island]` sets `{path}` aside, and the crate has no function of that path"
             )),
             [def] => match unaddressable(tcx, *def) {
@@ -130,7 +132,7 @@ pub(super) fn forced_items(resolver: &Resolver<'_>, forced: &Forced) -> ForcedIt
             .into_iter()
             .find(|def| tcx.def_kind(*def) == DefKind::Mod)
         else {
-            items.errors.push(format!(
+            items.unnamed.push(format!(
                 "rydshift: `[island]` sets `{path}` aside, and the crate has no module of that path"
             ));
             continue;

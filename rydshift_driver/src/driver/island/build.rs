@@ -5,7 +5,7 @@ use std::num::NonZeroUsize;
 use std::path::Path;
 use std::process::Command as Process;
 
-use rydshift_ir::backend::{BuiltIsland, Codegen};
+use rydshift_ir::backend::{BuiltIsland, Codegen, IslandTarget};
 use rydshift_ir::island::manifest::{Manifest, crate_key, held_target};
 
 use super::super::toolchain::Toolchain;
@@ -14,8 +14,10 @@ use super::cache::{island_cache_stamp, prepare_island_target_dir};
 use super::copies::copies;
 use super::exports::HELD_ENV;
 use super::panics::{PanicFlags, panic_flags};
-use super::target::compiled_target;
-use crate::driver::freshness::DRIVER_SOURCES;
+use super::target::{CompiledTarget, compiled_target};
+use super::units::{Expected, forget_others};
+use super::written::sessions;
+use crate::driver::messages;
 use crate::driver::roles::{host_arguments, package_arguments};
 use crate::driver::tool::PLATFORMS_ENV;
 use crate::driver::{BINARY_ENV, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
@@ -43,17 +45,6 @@ pub(in crate::driver) struct Cargo<'build> {
     pub jobs: Option<NonZeroUsize>,
 }
 
-fn run(mut cargo: Process, what: &str) -> Result<(), String> {
-    let status = cargo
-        .status()
-        .map_err(|error| format!("cannot run {what}: {error}"))?;
-    if status.success() {
-        Ok(())
-    } else {
-        Err(format!("rydshift: {what} failed"))
-    }
-}
-
 /// Which target of the package an island is built from.
 pub(super) enum Built<'target> {
     Library,
@@ -61,65 +52,52 @@ pub(super) enum Built<'target> {
     Binary(&'target str),
 }
 
-/// Builds the island that holds the crates of `held`, the last of which it is built for, and
-/// puts it in `out`. `manifests` is where the wrapper finds what is written into each crate.
-fn build_island(
+/// An island to build.
+struct Island<'build> {
+    built: &'build Built<'build>,
+    /// The crates it holds.
+    held: &'build [&'build Manifest],
+    /// The one of them it is built for.
+    manifest: &'build Manifest,
+    target: &'build IslandTarget,
+}
+
+/// The cargo run that builds `island`, for `compiled`, what its target is to cargo, with the arguments `copied` that have it compile copies of packages.
+fn command(
     cargo: &Cargo<'_>,
     manifests: &Path,
-    built: &Built<'_>,
-    held: &[&Manifest],
-    out: &Path,
-) -> Result<(), String> {
-    let (Some(manifest), Some(target)) = (held.last(), held_target(held)) else {
-        return Ok(());
-    };
-    let name = &manifest.crate_name;
-    let compiled = compiled_target(
-        cargo.toolchain,
+    island: &Island<'_>,
+    compiled: &CompiledTarget,
+    copied: &[String],
+) -> Result<Process, String> {
+    let Island {
+        built,
+        held,
+        manifest,
         target,
-        manifest.atomic_width,
-        manifest.table_group,
-    )?;
-    let kept = cargo.target_dir.join(&compiled.directory);
+    } = island;
+    let name = &manifest.crate_name;
     let mut build = cargo.toolchain.cargo();
     build
         .arg("rustc")
         .args(cargo.arguments)
         .args(package_arguments(cargo.package))
-        .args(host_arguments());
+        .args(host_arguments())
+        .args(copied)
+        .arg(messages::FORMAT);
     if let Some(jobs) = cargo.jobs {
         build.args(["--jobs", &jobs.to_string()]);
     }
-    let (artifact, file) = match built {
+    let artifact = match built {
         Built::Library => {
             build.arg("--lib");
-            (&target.library, target.library.file_name(name))
+            &target.library
         }
         Built::Binary(binary) => {
             build.args(["--bin", binary]);
-            let file = match target.binary.crate_type {
-                // The session writes it where cargo has the binary.
-                Some(_) => format!("{binary}{}", executable_suffix(&target.triple)),
-                None => target.binary.file_name(binary),
-            };
-            (&target.binary, file)
+            &target.binary
         }
     };
-    let path = cargo
-        .target_dir
-        .join(&compiled.directory)
-        .join("debug")
-        .join(file);
-    let island_stamp = island_cache_stamp(manifest, &compiled.rust_flags(manifest.panics));
-    prepare_island_target_dir(
-        &kept,
-        manifests,
-        cargo.package,
-        &island_stamp,
-        &format!("{DRIVER_SOURCES} {}", cargo.platforms),
-    )?;
-    // A package whose manifest leaves WASI without what unix has is compiled from a copy.
-    build.args(copies(cargo.toolchain, cargo.manifest_path, &kept)?);
     match (built, artifact.crate_type) {
         (Built::Library, Some(crate_type)) => {
             build
@@ -189,7 +167,64 @@ fn build_island(
         .env(ISLAND_ENV, manifests)
         .env_remove(OUT_ENV)
         .env_remove(MANIFESTS_ENV);
-    run(build, &format!("the build of the island of `{name}`"))?;
+    Ok(build)
+}
+
+/// Builds the island that holds the crates of `held`, the last of which it is built for, and
+/// puts it in `out`. `manifests` is where the wrapper finds what is written into each crate, and
+/// `expected` how every package of the build has each crate compiled.
+fn build_island(
+    cargo: &Cargo<'_>,
+    manifests: &Path,
+    expected: &[Expected<'_>],
+    built: &Built<'_>,
+    held: &[&Manifest],
+    out: &Path,
+) -> Result<(), String> {
+    let (Some(manifest), Some(target)) = (held.last(), held_target(held)) else {
+        return Ok(());
+    };
+    let name = &manifest.crate_name;
+    let compiled = compiled_target(
+        cargo.toolchain,
+        target,
+        manifest.atomic_width,
+        manifest.table_group,
+    )?;
+    let kept = cargo.target_dir.join(&compiled.directory);
+    let file = match built {
+        Built::Library => target.library.file_name(name),
+        Built::Binary(binary) => match target.binary.crate_type {
+            // The session writes it where cargo has the binary.
+            Some(_) => format!("{binary}{}", executable_suffix(&target.triple)),
+            None => target.binary.file_name(binary),
+        },
+    };
+    let path = kept.join("debug").join(file);
+    let island_stamp = island_cache_stamp(manifest, &compiled.rust_flags(manifest.panics));
+    prepare_island_target_dir(&kept, &island_stamp, expected)?;
+    // A package whose manifest leaves WASI without what unix has is compiled from a copy.
+    let copied = copies(cargo.toolchain, cargo.manifest_path, &kept)?;
+    let island = Island {
+        built,
+        held,
+        manifest,
+        target,
+    };
+    let run = || -> Result<messages::Ran, String> {
+        messages::run(command(cargo, manifests, &island, &compiled, &copied)?)
+    };
+    let mut ran = run()?;
+    // Cargo keeps a crate by what it knows of it, and may have kept one compiled for another
+    // package of the build, with something else written into it.
+    if forget_others(&kept, manifests, &sessions(cargo.platforms), &ran.artifacts)? {
+        ran = run()?;
+    }
+    if !ran.succeeded {
+        return Err(format!(
+            "rydshift: the build of the island of `{name}` failed"
+        ));
+    }
     let bytes =
         std::fs::read(&path).map_err(|error| format!("cannot read {}: {error}", path.display()))?;
     cargo.back_end.check_island(&BuiltIsland {
@@ -240,11 +275,12 @@ fn leave_out(manifest: &Manifest, out: &Path) -> Result<(), String> {
 pub(super) fn build_or_leave_out(
     cargo: &Cargo<'_>,
     manifests: &Path,
+    expected: &[Expected<'_>],
     built: &Built<'_>,
     held: &[&Manifest],
     out: &Path,
 ) -> Result<(), String> {
-    build_island(cargo, manifests, built, held, out).map_err(|failure| {
+    build_island(cargo, manifests, expected, built, held, out).map_err(|failure| {
         match held.last().map(|manifest| leave_out(manifest, out)) {
             Some(Err(removal)) => format!("{failure}\n{removal}"),
             Some(Ok(())) | None => failure,

@@ -3,6 +3,7 @@
 
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
+use std::rc::Rc;
 
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
@@ -67,6 +68,7 @@ pub fn declare_crate(
     errors: Errors,
     absent: BTreeSet<ItemPath>,
     translation: Translation,
+    unnamed: Option<Rc<RefCell<Vec<String>>>>,
 ) -> (Resolver<'_>, Vec<LocalDefId>) {
     let root = CRATE_DEF_ID;
     let mut module_defs: Vec<LocalDefId> = vec![root];
@@ -157,6 +159,7 @@ pub fn declare_crate(
         linked_identities,
         host_items: RefCell::default(),
         translation,
+        unnamed,
         island_values: RefCell::default(),
         attribute_settings: RefCell::default(),
         integer_sites: RefCell::default(),

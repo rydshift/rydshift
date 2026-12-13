@@ -32,14 +32,14 @@ pub fn crate_key(unit: Unit, crate_name: &str) -> String {
     format!("{unit}:{crate_name}")
 }
 
-/// The file the manifest of a crate is kept in: a package's library and a binary of the same
-/// name are two crates.
-pub fn manifest_file_name(unit: Unit, crate_name: &str) -> String {
+/// The name the files of a build have for a crate of a package: its library and a binary of the
+/// same name are two crates.
+pub fn unit_name(unit: Unit, crate_name: &str) -> String {
     let unit = match unit {
         Unit::Library => "lib",
         Unit::Binary => "bin",
     };
-    format!("{unit}-{crate_name}.json")
+    format!("{unit}-{crate_name}")
 }
 
 /// The name an export of a crate's island has, which no other crate of the program uses.
@@ -348,7 +348,7 @@ pub struct Manifest {
 impl Manifest {
     /// The file the manifest is kept in.
     pub fn file_name(&self) -> String {
-        manifest_file_name(self.unit, &self.crate_name)
+        format!("{}.json", unit_name(self.unit, &self.crate_name))
     }
 }
 

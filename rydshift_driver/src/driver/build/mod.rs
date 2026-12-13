@@ -18,6 +18,8 @@ mod check;
 mod package;
 mod settings;
 
+use check::Checked;
+
 /// What a build is for.
 pub(super) enum Purpose {
     /// The package's library and binaries, with what they reach of their dependencies.
@@ -51,7 +53,7 @@ impl Purpose {
     }
 }
 
-/// How much of its workspace a build is of, which decides the features its dependencies have.
+/// How much of its workspace a build is of.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(super) enum Extent {
     Package,
@@ -96,6 +98,7 @@ struct Analysed {
     directory: PathBuf,
     /// Where its crates keep how their islands are built.
     manifests: PathBuf,
+    checked: Checked,
     out: PathBuf,
     dependencies: DependencyIslands,
     back_end: Plugin,
@@ -184,6 +187,8 @@ impl Build<'_> {
                         jobs: package.island_jobs,
                     },
                     manifests: &package.manifests,
+                    crates: &package.checked.crates,
+                    linked: &package.checked.linked,
                     out: &package.out,
                     dependencies: &package.dependencies,
                 })

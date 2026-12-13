@@ -28,7 +28,7 @@ wrapper compiles without the compiler's callbacks is compiled by rustc in the wr
     `replay`) in `mod.rs`; the build
     of a package or of a workspace in `build/`: the settings of each package (`settings.rs`), its
     analysis (`package.rs`) and the cargo run that does it (`check.rs`), and then the islands of
-    all; what a crate is to a build, one of its package's or a dependency, and how cargo is told, in
+    all; what cargo says of the crates of a run in `messages.rs`; what a crate is to a build, one of its package's or a dependency, and how cargo is told, in
     `roles.rs`; the cargo wrapper mode, which tells one from the other, in `wrapper.rs`, and the
     rustc callbacks that run the compiler after
     analysis in `callbacks.rs`. Every session, the island's included, proves traits as stable
@@ -47,6 +47,7 @@ wrapper compiles without the compiler's callbacks is compiled by rustc in the wr
     finished or not (`docs/building.md`). `island/` builds a
     crate's island: `build.rs` is the second cargo run and the checks on what it produced,
     `shared.rs` what the islands of a build's packages write into the crates they share,
+    `units.rs` which of those cargo kept were compiled with it,
     `exports.rs` what each then exports of them,
     `session.rs` the rustc session inside it, whose file loader writes the exports into the
     source as it is read, `file.rs` the package written around a file `compile` is given,

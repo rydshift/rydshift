@@ -9,9 +9,10 @@
 //! A module with something untranslatable is reported and left out; the other modules go on,
 //! and the failure travels with the stages so the build still fails at the end.
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::collections::BTreeSet;
 use std::path::PathBuf;
+use std::rc::Rc;
 
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::TyCtxt;
@@ -57,6 +58,9 @@ pub struct Analyzed<'tcx> {
     absent: BTreeSet<ItemPath>,
     /// What `[translation]` decides of the crate.
     translation: Translation,
+    /// Where what the settings name that the crate does not have is kept, where another crate of
+    /// its package has its name.
+    unnamed: Option<Rc<RefCell<Vec<String>>>>,
     /// The code of the island values the crate is analysed with.
     injected: Families,
     /// What writes out each item's bodies once it is resolved, where the build keeps its IR.
@@ -73,6 +77,7 @@ impl<'tcx> Analyzed<'tcx> {
             errors: Errors::Reported,
             absent: BTreeSet::new(),
             translation: Translation::default(),
+            unnamed: None,
             injected: Families::default(),
             bodies: None,
         }
@@ -88,6 +93,7 @@ impl<'tcx> Analyzed<'tcx> {
             errors: Errors::Deferred,
             absent: BTreeSet::new(),
             translation: Translation::default(),
+            unnamed: None,
             injected: Families::default(),
             bodies: None,
         }
@@ -104,6 +110,7 @@ impl<'tcx> Analyzed<'tcx> {
             errors: Errors::Deferred,
             absent,
             translation: Translation::default(),
+            unnamed: None,
             injected: Families::default(),
             bodies: None,
         }
@@ -137,6 +144,15 @@ impl<'tcx> Analyzed<'tcx> {
         }
     }
 
+    /// Another crate of its package has the crate's name: what the settings name that this one does
+    /// not have is kept in `unnamed`, and is no error of it.
+    pub fn sharing_its_name(self, unnamed: Rc<RefCell<Vec<String>>>) -> Self {
+        Analyzed {
+            unnamed: Some(unnamed),
+            ..self
+        }
+    }
+
     /// Names every item and finds what each needs that an output language may not express.
     /// Nothing is resolved yet.
     /// What `forced` names is set aside whatever it needs. `crossing` is what of the build's
@@ -148,6 +164,7 @@ impl<'tcx> Analyzed<'tcx> {
             self.errors,
             self.absent,
             self.translation,
+            self.unnamed,
         );
         resolver.analysed_with(self.injected);
         if let Some(bodies) = self.bodies {

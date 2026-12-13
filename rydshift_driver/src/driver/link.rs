@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 
 use rustc_middle::ty::TyCtxt;
 use rydshift_ir::capacity::StringCapacity;
-use rydshift_ir::island::manifest::Unit;
+use rydshift_ir::island::manifest::{Unit, unit_name};
 use rydshift_ir::link::{LinkedParts, read_library};
 use rydshift_ir::symbol::{CrateKey, SymbolId};
 use serde::{Deserialize, Serialize};
@@ -41,10 +41,10 @@ pub(super) struct Reach {
     pub read_capacity: StringCapacity,
 }
 
-/// Keeps what the crate `key` reaches of its dependencies in `directory`, for the build that
-/// generates them.
-pub(super) fn write_reach(directory: &Path, key: CrateKey, reach: &Reach) -> Result<(), String> {
-    let path = directory.join(format!("{:016x}.json", key.0));
+/// Keeps what a crate of the package reaches of its dependencies in `directory`, for the build that
+/// generates them, in place of what the same crate reached when cargo compiled it otherwise.
+pub(super) fn write_reach(directory: &Path, reach: &Reach) -> Result<(), String> {
+    let path = directory.join(format!("{}.json", unit_name(reach.unit, &reach.crate_name)));
     std::fs::create_dir_all(directory)
         .and_then(|()| File::create(&path))
         .map_err(|error| format!("cannot write {}: {error}", path.display()))

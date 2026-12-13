@@ -1,8 +1,10 @@
 //! A file compiled alone, and the package written around it that its island is built from.
 
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::backend::Codegen;
+use rydshift_ir::island::manifest::{Unit, unit_name};
 
 use super::super::toolchain::Toolchain;
 use super::build::Cargo;
@@ -10,6 +12,7 @@ use super::program::{Program, build_islands};
 use crate::driver::CrateKind;
 use crate::driver::back_end::capabilities;
 use crate::driver::dependencies::DependencyIslands;
+use crate::driver::messages::{Artifact, resolved};
 use crate::driver::tool::platforms_written;
 
 /// Where a file compiled alone has its island built; `rydshift/compile` in the user's cache
@@ -160,10 +163,23 @@ impl FileCrate {
             binaries: &binaries,
             jobs: None,
         };
+        let unit = match self.kind {
+            CrateKind::Library => Unit::Library,
+            CrateKind::Binary => Unit::Binary,
+        };
+        let krate = Artifact {
+            name: unit_name(unit, &self.crate_name),
+            manifest_path: cargo_toml.clone(),
+            root: resolved(&self.file)?,
+            features: BTreeSet::new(),
+            out_dir: PathBuf::new(),
+        };
         // A single file has no dependencies.
         let program = Program {
             cargo,
             manifests: &manifests,
+            crates: &[krate],
+            linked: &[],
             out,
             dependencies: &DependencyIslands::default(),
         };

@@ -89,7 +89,7 @@ impl<'tcx> Resolver<'tcx> {
             };
             let is_module = self.module_ids.keys().any(names);
             if !is_module {
-                self.error_unplaced(format!(
+                self.error_unnamed(format!(
                     "rydshift: `[translation.modules.\"{}\"]` names no module of the crate",
                     scoped.module
                 ));

@@ -9,6 +9,7 @@ use rydshift_ir::Origin;
 use rydshift_ir::backend::Capabilities;
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::decisions::Chosen;
+use rydshift_ir::island::manifest::{Unit, unit_name};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::island::shim::values::Families;
 use rydshift_ir::link::ItemPath;
@@ -23,6 +24,7 @@ use super::registry::{Generator, Registry};
 use super::resume::remove_directory;
 use super::roles::{is_package, mark, record_unit};
 use super::toolchain::Toolchain;
+use super::unnamed::{self, Unnamed};
 use super::{
     CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV,
     PACKAGED_ENV, REACH_ENV, STRING_CAPACITY_ENV, TRANSLATION_ENV,
@@ -120,6 +122,16 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
         }
         _ => None,
     };
+    let unnamed = match (&role, value_of(rustc_args, "--crate-name")) {
+        (Some(Role::Package { out, .. }), Some(name)) if unnamed::is_shared(name) => out
+            .parent()
+            .and_then(Path::parent)
+            .map_or(Unnamed::Refused, |package| {
+                Unnamed::Kept(unnamed::kept_at(package, &kept_as(rustc_args, name)))
+            }),
+        (Some(Role::Dependency { .. }), Some(name)) if unnamed::is_shared(name) => Unnamed::Noted,
+        (_, _) => Unnamed::Refused,
+    };
     match (role, generating) {
         (Some(role), Some(generating)) => run_rustc(
             rustc_and_args.to_vec(),
@@ -127,6 +139,7 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
                 role,
                 back_end: generating.plugin,
                 translation: generating.translation,
+                unnamed,
                 links,
                 after: Compilation::Continue,
                 failed: false,
@@ -142,11 +155,11 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
 /// compile.
 fn kept_as(rustc_args: &[String], crate_name: &str) -> String {
     let unit = if is_binary_crate_args(rustc_args) {
-        "bin"
+        Unit::Binary
     } else {
-        "lib"
+        Unit::Library
     };
-    format!("{unit}-{crate_name}")
+    unit_name(unit, crate_name)
 }
 
 /// Marks the unit these rustc arguments are of as the package's, and says beside `generated` that
@@ -394,6 +407,7 @@ pub(super) fn compile_file(
         },
         back_end: plugin.clone(),
         translation: Translation::of_back_end(capabilities.decisions),
+        unnamed: Unnamed::Refused,
         links: None,
         after: Compilation::Stop,
         island_values: Families::default(),

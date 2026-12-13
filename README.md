@@ -224,7 +224,8 @@ pixi run rydshift build --backend swift --workspace --out out/      # every pack
 
 Without `--out` a build writes to `rydshift/<backend>/` in the package's target directory, or
 `rydshift/workspace/<backend>/` with `--workspace`, emptied first, and says where it wrote. The
-packages of a workspace built together share each dependency, analysed and compiled once. For TypeScript a library's root module is `out/index.ts`, its module `a::b` is
+packages of a workspace built together share each dependency they have with the same features,
+analysed and compiled once. For TypeScript a library's root module is `out/index.ts`, its module `a::b` is
 `out/a/b.ts`, and a binary's root module is `out/bin/<name>.ts`, which runs `main`
 when executed (`deno run -A out/bin/my_tool.ts`). For Swift a library's root module
 is `out/lib.swift`, its module `a::b` is `out/a.b.swift` (a Swift module rejects two

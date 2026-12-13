@@ -57,6 +57,9 @@ pub fn scan_crate(
     for error in &forced.errors {
         resolver.error_unplaced(error);
     }
+    for path in &forced.unnamed {
+        resolver.error_unnamed(path.clone());
+    }
     let mut found = Found {
         resolver,
         sites: BTreeMap::new(),

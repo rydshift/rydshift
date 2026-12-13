@@ -11,6 +11,7 @@ mod island;
 mod jobs;
 mod kept;
 mod link;
+mod messages;
 mod metadata;
 mod packaging;
 mod registry;
@@ -18,6 +19,7 @@ mod resume;
 mod roles;
 mod tool;
 mod toolchain;
+mod unnamed;
 pub(super) mod wrapper;
 
 use std::path::{Path, PathBuf};
@@ -33,9 +35,9 @@ pub const USAGE: &str = "usage:
       rydshift.toml names, into <dir>, by default <target dir>/rydshift/<backend>. What they reach of each dependency is generated with them, unless
       the registry has a published translation of it. With --workspace, every package of the
       workspace that has a library or a binary and is not excluded is compiled, each into
-      <dir>/<package>, by default <target dir>/rydshift/workspace/<backend>/<package>, and they
-      share each dependency, whose features are chosen for the whole workspace. Settings come
-      from rydshift.toml beside the package manifest or at the workspace root.
+      <dir>/<package>, by default <target dir>/rydshift/workspace/<backend>/<package>, as a build
+      of it alone compiles it, and they share each dependency they have with the same features.
+      Settings come from rydshift.toml beside the package manifest or at the workspace root.
   rydshift-driver compile --backend <name> [--bin] [--islands] <file.rs> --out <dir>
       Compile a single file as a library crate, or as a binary with --bin.
   rydshift-driver package [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
