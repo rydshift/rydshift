@@ -23,6 +23,7 @@ use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
 use super::super::wrapper::compiled_unchanged;
 use super::binary::BinaryArtifact;
 use super::coherence::take_codecs;
+use super::dep_info::forget_served;
 use super::patched::{self, Patched};
 use super::random;
 use super::system::AnalysedSystem;
@@ -365,6 +366,10 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         rustc_driver::compiler_entrypoint(&args, &mut callbacks)
     });
     if callbacks.failed {
+        return ExitCode::FAILURE;
+    }
+    if let Err(message) = forget_served(&args) {
+        eprintln!("error: {message}");
         return ExitCode::FAILURE;
     }
     code

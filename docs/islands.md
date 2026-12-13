@@ -495,4 +495,6 @@ another number of times is refused, saying so. The island's build is kept under 
 every patch, so a change to one compiles the island again, as cargo sees no file or flag of the
 crate change. Under the same stamp, a crate whose exports or hosted records changed since the last
 build is removed from the island's target directory, so cargo compiles it again with what is
-written into it (`island/cache.rs`).
+written into it, and so are the package's when the driver was rebuilt; an island none of this
+touches is kept (`island/cache.rs`). What is written into a crate is on no disk, so rustc's list of
+dependencies leaves it out, or cargo would compile the crate every time (`island/dep_info.rs`).

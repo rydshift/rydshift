@@ -25,9 +25,12 @@ pub(super) fn find_written(
     name: &str,
     args: &[String],
 ) -> Result<Option<Written>, String> {
-    let Some((manifest, root, injections, files)) = kept_written(manifests, name, args)? else {
+    let Some((manifest, root, injections, files)) = kept_written(manifests, name)? else {
         return Ok(None);
     };
+    if manifest.is_none() && !for_target(args) {
+        return Ok(None);
+    }
     let directory = std::env::var_os("CARGO_MANIFEST_DIR").map(PathBuf::from);
     let written = match directory {
         Some(copy) if is_copy(&copy) => {
@@ -48,7 +51,7 @@ pub(super) fn find_written(
 }
 
 /// What the manifests kept as `name` say is written, at the files the analysis read.
-fn kept_written(manifests: &Path, name: &str, args: &[String]) -> Result<Option<Written>, String> {
+pub(super) fn kept_written(manifests: &Path, name: &str) -> Result<Option<Written>, String> {
     let own = [
         manifests.join(name),
         manifests.join(DEPENDENCIES).join(name),
@@ -70,7 +73,7 @@ fn kept_written(manifests: &Path, name: &str, args: &[String]) -> Result<Option<
         )));
     }
     let hosted = manifests.join(HOSTED).join(name);
-    if !hosted.is_file() || !for_target(args) {
+    if !hosted.is_file() {
         return Ok(None);
     }
     let written: Hosted = read_json(&hosted)?;

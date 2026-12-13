@@ -295,6 +295,7 @@ impl Callbacks {
                         symbols: reached,
                         island_file: generation.island_file.clone(),
                         string_capacity: generation.string_capacity,
+                        read_capacity: generation.read_capacity,
                     };
                     write_reach(reach, local_crate_key(tcx), &crate_reach)
                         .map_err(|message| format!("rydshift: {message}"))?;
@@ -335,6 +336,7 @@ struct Generation {
     island_file: Option<PathBuf>,
     failed: bool,
     string_capacity: StringCapacity,
+    read_capacity: StringCapacity,
 }
 
 /// Generates a crate of the package into `out`, and keeps how its island is built.
@@ -348,7 +350,7 @@ fn generate(
 ) -> Generation {
     let generated = resolved.generate(backend, program);
     let island_file = generated.island_file.clone();
-    let string_capacity = generated.string_capacity;
+    let (string_capacity, read_capacity) = (generated.string_capacity, generated.read_capacity);
     // A crate that could not be generated is not written: what was would be part of a program.
     if generated.failure.is_some() {
         return Generation {
@@ -356,6 +358,7 @@ fn generate(
             island_file,
             failed: true,
             string_capacity,
+            read_capacity,
         };
     }
     let mut failed = false;
@@ -369,6 +372,7 @@ fn generate(
             island_file,
             failed: true,
             string_capacity,
+            read_capacity,
         };
     }
     let mut files = Vec::with_capacity(generated.files.len());
@@ -395,11 +399,12 @@ fn generate(
         island_file,
         failed,
         string_capacity,
+        read_capacity,
     }
 }
 
 /// Whether `args` compiles a binary crate alone (no library crate type that other crates link).
-fn is_binary_crate_args(args: &[String]) -> bool {
+pub(super) fn is_binary_crate_args(args: &[String]) -> bool {
     let mut saw_bin = false;
     let mut saw_lib = false;
     let mut iter = args.iter();

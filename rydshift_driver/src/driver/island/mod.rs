@@ -3,9 +3,10 @@
 
 mod binary;
 pub(in crate::driver) mod build;
-mod cache;
+pub(in crate::driver) mod cache;
 mod coherence;
 mod copies;
+mod dep_info;
 pub(in crate::driver) mod file;
 mod panics;
 mod patched;

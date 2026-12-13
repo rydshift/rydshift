@@ -237,12 +237,7 @@ there, with the dependency's diagnostics as notes; with the opt-in, what uses on
 instead, in the package and in a dependency alike, and the island, which compiles the dependency
 as it is, calls it (`classify::island_callers`). An item with a platform's attribute (`rydshift_tool::web`) is the platform's, whatever crate
 declares it: a call of it is the platform's operation wherever it is, and an error where the
-back end does not reach the platform. Cargo
-keeps a dependency it compiled for as long as its source is the same, so the analysis under
-the target directory is cleared whenever the sources the analysis is compiled from, the back
-end, the opt-in, `[island]` or the registry changes (`driver/freshness.rs`). The sources are
-hashed by the driver's build script without their comments, and without the island's build,
-which runs after the analysis and leaves it as it is.
+back end does not reach the platform.
 
 A dependency the registry has a translation of, for its version, its features and
 `CONVENTIONS` (the back end's naming and calling conventions, raised whenever they change),
@@ -270,3 +265,23 @@ crate that loads one address the same instance, so a program has one copy of eac
 `rust-toolchain.toml` pins the nightly with its `rustc-dev` component. rydshift
 uses `rustc_private`, so bumping the pin can require changes wherever compiler
 APIs moved, and in `resolve/format.rs` if the `format_args!` template encoding changed.
+
+## Resuming a build
+
+A build that stopped, at an error, a kill or a timeout, goes on from the crates it finished when it
+is run again (`driver/resume.rs`). What an analysis is valid for is recorded beside its directory,
+in `<target dir>/rydshift/cache/`, before any crate is analysed there, so what cargo counts as done
+in it was done under that record.
+
+- A dependency is analysed again when its source changes, or when the sources the analysis is
+  compiled from, what the back end says it can do, the opt-in, `[island]`, `[translation]` or the
+  registry do. The driver's build script hashes those sources without their comments, and without
+  what runs around the analysis: the build itself and the island's (`build/sources.rs`).
+- A crate of the package is analysed and generated again when its source or anything it depends on
+  changes, or when the driver or the back end is rebuilt. Each keeps its generated code in the
+  directory, which a build copies to where it writes, so a library is kept when a binary after it
+  fails.
+- An island is compiled crate by crate, each kept as soon as it is done, and a built island is
+  kept while nothing it is made of changes (`island/cache.rs`).
+
+A crate that was being analysed or compiled when the build stopped starts over.

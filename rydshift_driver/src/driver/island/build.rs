@@ -14,6 +14,7 @@ use super::cache::{island_cache_stamp, prepare_island_target_dir};
 use super::copies::copies;
 use super::panics::{PanicFlags, panic_flags};
 use super::target::compiled_target;
+use crate::driver::freshness::DRIVER_SOURCES;
 use crate::driver::tool::PLATFORMS_ENV;
 use crate::driver::{BINARY_ENV, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
 
@@ -104,7 +105,14 @@ fn build_island(
         .join("debug")
         .join(file);
     let island_stamp = island_cache_stamp(manifest, &compiled.rust_flags(manifest.panics));
-    prepare_island_target_dir(&kept, manifests, cargo.package, &path, &island_stamp)?;
+    prepare_island_target_dir(
+        &kept,
+        manifests,
+        cargo.package,
+        &path,
+        &island_stamp,
+        &format!("{DRIVER_SOURCES} {}", cargo.platforms),
+    )?;
     // A package whose manifest leaves WASI without what unix has is compiled from a copy.
     build.args(copies(cargo.toolchain, cargo.manifest_path, &kept)?);
     match (built, artifact.crate_type) {

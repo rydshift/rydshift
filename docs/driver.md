@@ -39,8 +39,9 @@ wrapper compiles without the compiler's callbacks is compiled by rustc in the wr
     prints the frames. `dependencies.rs` generates what the package reaches of its
     dependencies once it is analysed; `registry.rs` reads the registry of published
     translations (`registry.toml`, beside the crate's manifest) and `packaging.rs` finishes a
-    `package` build; `freshness.rs` clears the
-    analysis when the compiler or the build's configuration changes. `island/` builds a
+    `package` build; `freshness.rs` stamps what an
+    analysis depends on and `resume.rs` keeps what an earlier build did under the same stamp,
+    finished or not (`docs/building.md`). `island/` builds a
     crate's island: `build.rs` is the second cargo run and the checks on what it produced,
     `session.rs` the rustc session inside it, whose file loader writes the exports into the
     source as it is read, `file.rs` the package written around a file `compile` is given,

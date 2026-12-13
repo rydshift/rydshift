@@ -1,38 +1,15 @@
 //! The command line, run as whoever uses it runs it: files compiled alone, and what comes of
 //! them run under Deno.
 
+mod support;
+
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-/// A directory of this test's own, emptied.
-fn scratch(name: &str) -> Result<PathBuf, String> {
-    let directory = Path::new(env!("CARGO_TARGET_TMPDIR"))
-        .join("cli")
-        .join(name);
-    match std::fs::remove_dir_all(&directory) {
-        Ok(()) => {}
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-        Err(error) => return Err(format!("cannot empty {}: {error}", directory.display())),
-    }
-    std::fs::create_dir_all(&directory)
-        .map_err(|error| format!("cannot make {}: {error}", directory.display()))?;
-    Ok(directory)
-}
+use support::{driver, scratch, text, write};
 
 /// The back end the tests generate with, as a command names it after its subcommand.
 const BACK_END: [&str; 2] = ["--backend", "typescript"];
-
-/// The driver, with the TypeScript back end's plugin built beside it.
-fn driver() -> Command {
-    let driver = Path::new(env!("CARGO_BIN_EXE_rydshift-driver"));
-    let plugin = driver.with_file_name(format!(
-        "rydshift-typescript{}",
-        std::env::consts::EXE_SUFFIX
-    ));
-    let mut command = Command::new(driver);
-    command.env("RYDSHIFT_PLUGIN", plugin);
-    command
-}
 
 /// Runs the compiler with `arguments`. Every file compiled alone builds its island under one
 /// directory, so the standard library for the island's target is compiled once for all.
@@ -59,15 +36,6 @@ fn deno(script: &Path) -> Result<Output, String> {
         .arg(script)
         .output()
         .map_err(|error| format!("cannot run deno: {error}"))
-}
-
-fn text(bytes: &[u8]) -> String {
-    String::from_utf8_lossy(bytes).into_owned()
-}
-
-fn write(path: &Path, content: &str) -> Result<(), String> {
-    std::fs::write(path, content)
-        .map_err(|error| format!("cannot write {}: {error}", path.display()))
 }
 
 const LIBRARY: &str = r#"

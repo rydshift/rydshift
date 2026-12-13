@@ -16,10 +16,11 @@ use rydshift_ir::plugin::{Islands, Options};
 use rydshift_ir::translation::{Declared, Translation};
 
 use super::back_end::{self, Plugin};
-use super::callbacks::{Callbacks, Packaging, Role, run_rustc};
+use super::callbacks::{Callbacks, Packaging, Role, is_binary_crate_args, run_rustc};
 use super::island::file::FileCrate;
 use super::island::session;
 use super::registry::{Generator, Registry};
+use super::resume::remove_directory;
 use super::toolchain::Toolchain;
 use super::{
     CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV, PACKAGE_ENV,
@@ -74,8 +75,10 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
                 crate_name,
             }),
             Some(out),
-        ) => match forced_for(crate_name) {
-            Ok(forced) => Some(Role::Package {
+        ) => match forced_for(crate_name)
+            .and_then(|forced| Ok((forced, own_directory(&out, rustc_args, crate_name)?)))
+        {
+            Ok((forced, out)) => Some(Role::Package {
                 out,
                 forced,
                 manifests: std::env::var_os(MANIFESTS_ENV).map(PathBuf::from),
@@ -130,6 +133,23 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
         ),
         (None, _) | (_, None) => compiled_unchanged(rustc, rustc_args),
     }
+}
+
+/// The directory under `generated` of the code of the package's crate `crate_name`, which these
+/// rustc arguments compile, emptied of what an earlier session of it generated.
+fn own_directory(
+    generated: &Path,
+    rustc_args: &[String],
+    crate_name: &str,
+) -> Result<PathBuf, String> {
+    let unit = if is_binary_crate_args(rustc_args) {
+        "bin"
+    } else {
+        "lib"
+    };
+    let directory = generated.join(format!("{unit}-{crate_name}"));
+    remove_directory(&directory)?;
+    Ok(directory)
 }
 
 /// Runs `rustc` on `args` in place of the wrapper, which holds no memory while it compiles, where

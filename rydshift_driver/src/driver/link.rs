@@ -36,8 +36,9 @@ pub(super) struct Reach {
     /// functions too.
     pub island_file: Option<PathBuf>,
     /// What the crate decided of strings' capacity, from its code and the crates it links.
-    #[serde(default)]
     pub string_capacity: StringCapacity,
+    /// What its code and the crates it links say of it, whatever the build told it.
+    pub read_capacity: StringCapacity,
 }
 
 /// Keeps what the crate `key` reaches of its dependencies in `directory`, for the build that

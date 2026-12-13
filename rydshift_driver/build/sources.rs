@@ -4,13 +4,24 @@
 use std::hash::{DefaultHasher, Hash};
 use std::path::{Path, PathBuf};
 
-/// The files of the island's build, under the driver's `src/`, which no analysis runs: a change
-/// to one leaves what was analysed as it is.
-pub const ISLAND_STAGE: [&str; 12] = [
+/// The files under the driver's `src/` that run around the analysis, the build's own and the
+/// island's: no crate's session runs one, so a change to one leaves what was analysed as it is.
+pub const AROUND: [&str; 24] = [
+    "driver/build.rs",
+    "driver/config.rs",
+    "driver/dependencies.rs",
+    "driver/freshness.rs",
+    "driver/jobs.rs",
+    "driver/kept.rs",
+    "driver/metadata.rs",
+    "driver/resume.rs",
+    "driver/resume/tests.rs",
     "driver/island/binary.rs",
     "driver/island/build.rs",
     "driver/island/cache.rs",
+    "driver/island/coherence.rs",
     "driver/island/copies.rs",
+    "driver/island/dep_info.rs",
     "driver/island/panics.rs",
     "driver/island/patched/mod.rs",
     "driver/island/patched/crates.rs",
@@ -19,6 +30,7 @@ pub const ISLAND_STAGE: [&str; 12] = [
     "driver/island/session.rs",
     "driver/island/target.rs",
     "driver/island/wasmtime_platform.rs.txt",
+    "driver/island/written.rs",
 ];
 
 /// The directory of the island's toolchain under the driver's `src/`, and its files the analysis
@@ -32,7 +44,7 @@ pub const ISLAND_TOOLCHAIN_READ: [&str; 2] = [
 /// Whether `relative`, a path under the driver's `src/` with `/` between its parts, is read by
 /// an analysis.
 pub fn analysed(relative: &str) -> bool {
-    if ISLAND_STAGE.contains(&relative) {
+    if AROUND.contains(&relative) {
         return false;
     }
     !relative.starts_with(ISLAND_TOOLCHAIN) || ISLAND_TOOLCHAIN_READ.contains(&relative)

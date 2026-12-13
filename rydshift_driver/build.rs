@@ -1,6 +1,6 @@
 //! Hashes the sources an analysis depends on into `RYDSHIFT_ANALYSIS_SOURCES`, which the stamp of
-//! a target directory's analysis holds: a driver rebuilt for a change to the island's build alone
-//! keeps what it analysed.
+//! a target directory's analysis holds: a driver rebuilt for a change to what runs around the
+//! analysis alone keeps what it analysed. `RYDSHIFT_DRIVER_SOURCES` is the hash of all of them.
 
 #[path = "build/sources.rs"]
 mod sources;
@@ -16,10 +16,13 @@ fn main() -> Result<(), String> {
         .parent()
         .ok_or_else(|| format!("{} has no parent directory", driver.display()))?;
     let mut hasher = DefaultHasher::new();
+    let mut around = DefaultHasher::new();
     let source = driver.join("src");
     for (name, path) in sources::files(&source)? {
         if sources::analysed(&name) {
             sources::hash_file(&format!("src/{name}"), &path, &mut hasher)?;
+        } else {
+            sources::hash_file(&format!("src/{name}"), &path, &mut around)?;
         }
     }
     let ir = workspace.join("rydshift_ir").join("src");
@@ -47,6 +50,11 @@ fn main() -> Result<(), String> {
     println!(
         "cargo::rustc-env=RYDSHIFT_ANALYSIS_SOURCES={:016x}",
         hasher.finish()
+    );
+    println!(
+        "cargo::rustc-env=RYDSHIFT_DRIVER_SOURCES={:016x}{:016x}",
+        hasher.finish(),
+        around.finish()
     );
     Ok(())
 }

@@ -14,6 +14,7 @@ mod link;
 mod metadata;
 mod packaging;
 mod registry;
+mod resume;
 mod tool;
 mod toolchain;
 pub(super) mod wrapper;

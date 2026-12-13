@@ -1,7 +1,8 @@
 //! What an island's target directory keeps between builds. Cargo sees neither what is written
 //! into a crate nor the island's settings, so the directory is emptied when the settings change,
-//! and a crate whose manifests changed is removed from it, to be compiled again; every other
-//! crate stays compiled.
+//! and a crate whose manifests changed is removed from it, to be compiled again, as are the
+//! package's where the driver that compiles them changed; every other crate stays compiled, and
+//! an island of a build that stopped after it stays built.
 
 use std::collections::BTreeMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
@@ -11,6 +12,7 @@ use rydshift_ir::island::manifest::Manifest;
 
 use super::copies::hash_copies;
 use super::patched::hash_patches;
+use super::written::kept_written;
 use super::{DEPENDENCIES, HOSTED};
 
 /// The settings an island's target directory was compiled with.
@@ -29,18 +31,22 @@ pub(super) fn island_cache_stamp(manifest: &Manifest, rust_flags: &[String]) -> 
 
 /// Readies `kept`, the island's target directory, for a build with the settings `stamp` of the
 /// crates whose manifests are under `manifests`: emptied where its settings were others, and
-/// otherwise rid of the island `artifact_path`, of `package`'s crate and of each crate whose
-/// manifests are not those it was compiled with.
+/// otherwise rid of each crate whose manifests are not those it was compiled with. `package`'s
+/// crates, whose sessions are the driver `sessions` names, and the island `artifact_path` go where
+/// the package's manifests or those sessions changed, or the island is not there.
 pub(super) fn prepare_island_target_dir(
     kept: &Path,
     manifests: &Path,
     package: &str,
     artifact_path: &Path,
     stamp: &str,
+    sessions: &str,
 ) -> Result<(), String> {
+    let package = package.replace('-', "_");
+    let sessions_file = kept.join("sessions.txt");
     let stamp_file = kept.join("island.stamp");
     let injected_file = kept.join("injected.txt");
-    let current = injected_crates(manifests)?;
+    let current = injected_crates(manifests, &package)?;
     let stamp_matches = match std::fs::read_to_string(&stamp_file) {
         Ok(existing) => existing == stamp,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => false,
@@ -53,8 +59,19 @@ pub(super) fn prepare_island_target_dir(
             Err(error) => return Err(format!("cannot read {}: {error}", injected_file.display())),
         };
         let mut purged = changed(&previous, &current);
-        purged.push(package.replace('-', "_"));
-        remove_file(artifact_path)?;
+        let same_sessions = match std::fs::read_to_string(&sessions_file) {
+            Ok(existing) => existing == sessions,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => false,
+            Err(error) => return Err(format!("cannot read {}: {error}", sessions_file.display())),
+        };
+        if !same_sessions || !artifact_path.exists() {
+            purged.push(package.clone());
+        }
+        // The list goes before anything it vouches for: a build stopped here purges again.
+        remove_file(&injected_file)?;
+        if purged.contains(&package) {
+            remove_file(artifact_path)?;
+        }
         purge(&kept.join("debug"), &purged)?;
     } else {
         match std::fs::remove_dir_all(kept) {
@@ -67,12 +84,15 @@ pub(super) fn prepare_island_target_dir(
         std::fs::write(&stamp_file, stamp)
             .map_err(|error| format!("cannot write {}: {error}", stamp_file.display()))?;
     }
+    std::fs::write(&sessions_file, sessions)
+        .map_err(|error| format!("cannot write {}: {error}", sessions_file.display()))?;
     std::fs::write(&injected_file, written_injected(&current))
         .map_err(|error| format!("cannot write {}: {error}", injected_file.display()))
 }
 
-/// Each crate something is written into, by its name, with a hash of its manifests.
-fn injected_crates(manifests: &Path) -> Result<BTreeMap<String, u64>, String> {
+/// Each crate something is written into, by its name, with a hash of its manifests: every crate
+/// of `package`, which cargo compiles in one directory, by the package's.
+fn injected_crates(manifests: &Path, package: &str) -> Result<BTreeMap<String, u64>, String> {
     let mut hashers: BTreeMap<String, DefaultHasher> = BTreeMap::new();
     for directory in [
         manifests.to_path_buf(),
@@ -105,9 +125,28 @@ fn injected_crates(manifests: &Path) -> Result<BTreeMap<String, u64>, String> {
             };
             let bytes = std::fs::read(&file)
                 .map_err(|error| format!("cannot read {}: {error}", file.display()))?;
-            let hasher = hashers.entry(crate_name.replace('-', "_")).or_default();
+            let name = if directory == manifests {
+                package.to_owned()
+            } else {
+                crate_name.replace('-', "_")
+            };
+            let hasher = hashers.entry(name).or_default();
             file.hash(hasher);
             bytes.hash(hasher);
+            // What is written into the crate is made of its manifest by this driver, and is no
+            // file cargo could look at.
+            let written = file
+                .file_name()
+                .and_then(|name| name.to_str())
+                .map_or(Ok(None), |name| kept_written(manifests, name))?;
+            if let Some((_, _, injections, files)) = written {
+                for injection in injections {
+                    injection.source.hash(hasher);
+                }
+                for served in files {
+                    served.source.hash(hasher);
+                }
+            }
         }
     }
     Ok(hashers
@@ -162,10 +201,10 @@ fn remove_file(path: &Path) -> Result<(), String> {
     }
 }
 
-/// Removes from `debug`, the island's profile directory, what cargo compiled of each crate of
+/// Removes from `debug`, the profile directory of a target, what cargo compiled of each crate of
 /// `crates`: its package's directory under `build`, which holds its fingerprints and outputs,
 /// and its incremental sessions.
-fn purge(debug: &Path, crates: &[String]) -> Result<(), String> {
+pub(in crate::driver) fn purge(debug: &Path, crates: &[String]) -> Result<(), String> {
     let kinds: [(&str, fn(&str) -> Option<String>); 2] =
         [("build", package_crate), ("incremental", session_crate)];
     for (directory, crate_of) in kinds {

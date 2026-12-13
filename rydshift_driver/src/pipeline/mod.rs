@@ -457,6 +457,7 @@ impl Resolved<'_> {
             files,
             failure,
             string_capacity,
+            read_capacity: read,
         }
     }
 }
@@ -472,4 +473,6 @@ pub struct Generated {
     pub failure: Option<ErrorGuaranteed>,
     /// What the crate was generated deciding of strings' capacity.
     pub string_capacity: StringCapacity,
+    /// What the crate's code and the crates it links say of it, whatever the build decided.
+    pub read_capacity: StringCapacity,
 }
