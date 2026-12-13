@@ -9,7 +9,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
-use super::super::place::may_be_nullish;
+use super::super::place::nullish::may_be_nullish;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::cells::{CellMember, GuardMember, PeekMutMember};
 use super::super::runtime::javascript::RcField;

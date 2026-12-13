@@ -137,6 +137,7 @@ pub mod held_callables;
 pub mod held_crossings;
 pub mod held_objects;
 pub mod held_standards;
+pub mod held_variants;
 pub mod holding_objects;
 pub mod homed_items;
 pub mod impl_choice;

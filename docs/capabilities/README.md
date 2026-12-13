@@ -52,7 +52,7 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Iterators](iterators.md) | 63 of 63 | 63 of 63 | 0 of 63 | 0 of 63 |
 | [Memory, layouts and pointers](memory.md) | 37 of 37 | 37 of 37 | 0 of 37 | 0 of 37 |
 | [Panics, binaries and exit status](panics.md) | 72 of 72 | 72 of 72 | 0 of 72 | 0 of 72 |
-| [Patterns](patterns.md) | 18 of 18 | 18 of 18 | 0 of 18 | 0 of 18 |
+| [Patterns](patterns.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Platforms and projects](platforms.md) | 18 of 18 | 39 of 39 | n/a | n/a |
 | [Rejections](rejections.md) | 55 of 55 | 47 of 47 | 0 of 30 | 0 of 30 |
 | [Text](text.md) | 17 of 17 | 17 of 17 | 0 of 17 | 0 of 17 |
@@ -60,5 +60,5 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Traits, generics and trait objects](traits.md) | 150 of 150 | 150 of 150 | 0 of 150 | 0 of 150 |
 | [Translation settings and decisions](settings.md) | 36 of 36 | 21 of 21 | 0 of 20 | 0 of 20 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
-| Total | 998 of 998 | 996 of 996 | 0 of 939 | 0 of 939 |
+| Total | 999 of 999 | 997 of 997 | 0 of 940 | 0 of 940 |
 <!-- capabilities: end -->

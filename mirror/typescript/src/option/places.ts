@@ -9,17 +9,20 @@ import { empty, once } from "../iter/sources.ts";
 import type { Option } from "./option.ts";
 import { some, unwrapSome } from "./option.ts";
 
-function mutablePayload<T>(place: Ref<Option<T>>, boxed: true): Ref<T>;
-function mutablePayload<T>(place: Ref<Option<T>>, boxed: false): T;
-function mutablePayload<T>(place: Ref<Option<T>>, boxed: boolean): T | Ref<T> {
-	const payload = unwrapSome(place.v);
-	if (!boxed) return payload;
+/** The place of what the option at `place` holds, which holds something. */
+export function payloadRef<T>(place: Ref<Option<T>>): Ref<T> {
 	return ref(
 		() => unwrapSome(place.v),
 		(value) => {
 			place.v = some(value);
 		},
 	);
+}
+
+function mutablePayload<T>(place: Ref<Option<T>>, boxed: true): Ref<T>;
+function mutablePayload<T>(place: Ref<Option<T>>, boxed: false): T;
+function mutablePayload<T>(place: Ref<Option<T>>, boxed: boolean): T | Ref<T> {
+	return boxed ? payloadRef(place) : unwrapSome(place.v);
 }
 
 export function optionAsMut<T>(place: Ref<Option<T>>, boxed: true): Option<Ref<T>>;

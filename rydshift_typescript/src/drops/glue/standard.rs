@@ -14,7 +14,7 @@ use super::super::shapes::{StdDrop, std_drop};
 use crate::TsCodegen;
 use crate::index_number;
 use crate::js::Param as JsParam;
-use crate::place::may_be_nullish;
+use crate::place::nullish::may_be_nullish;
 use crate::runtime::RuntimeValue;
 use crate::runtime::cells::{CellMember, GuardMember, LockMember, TryLockVariant};
 use crate::runtime::collection::CollectionMethod;

@@ -11,7 +11,7 @@ use super::super::index_number;
 use super::super::js::{Function as JsFunction, Param as JsParam};
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::{AdtField, ResultField};
-use crate::place::may_be_nullish;
+use crate::place::nullish::may_be_nullish;
 
 /// The proof that `ty` is `Copy` through a bound in scope.
 pub(super) fn bound_part<'proof>(parts: &'proof [Proof], ty: &Type) -> Option<&'proof Proof> {

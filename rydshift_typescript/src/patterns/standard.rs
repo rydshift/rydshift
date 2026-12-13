@@ -26,8 +26,40 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         place: &PatternPlace,
     ) -> JsExpression<'a> {
-        let variant = self.std_variant_condition(constructor, place);
-        let mut conditions = vec![variant];
+        let mut conditions = Vec::new();
+        let held = match constructor {
+            StdConstructor::ResultOk | StdConstructor::ResultErr | StdConstructor::Tagged(_) => {
+                Some(self.held_variant(place, ty, fields, &mut conditions))
+            }
+            StdConstructor::OptionNone
+            | StdConstructor::OptionSome
+            | StdConstructor::OrderingLess
+            | StdConstructor::OrderingEqual
+            | StdConstructor::OrderingGreater
+            | StdConstructor::AssertEq
+            | StdConstructor::AssertNe
+            | StdConstructor::AssertMatch
+            | StdConstructor::Reverse
+            | StdConstructor::SendError
+            | StdConstructor::ProcessOutput
+            | StdConstructor::AssertUnwindSafe
+            | StdConstructor::Wrapping
+            | StdConstructor::Saturating
+            | StdConstructor::RangeFull
+            | StdConstructor::PhantomData
+            | StdConstructor::FmtError
+            | StdConstructor::Alignment(_)
+            | StdConstructor::EntryOccupied(_)
+            | StdConstructor::EntryVacant(_)
+            | StdConstructor::AtomicOrdering(_)
+            | StdConstructor::MulticastScope(_)
+            | StdConstructor::IoErrorKind(_)
+            | StdConstructor::FpCategory(_)
+            | StdConstructor::Delimiter(_)
+            | StdConstructor::Spacing(_) => None,
+        };
+        let place = held.as_ref().unwrap_or(place);
+        conditions.push(self.std_variant_condition(constructor, place));
         for (index, pattern) in fields {
             if matches!(pattern, Pattern::Tuple(fields) if fields.is_empty()) {
                 continue;

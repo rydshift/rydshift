@@ -1,24 +1,28 @@
 //! Rust places used while matching patterns.
 
+mod narrowing;
+pub(crate) mod nullish;
+
 use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::pattern::ReferenceMutability;
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::expressions::program_callables::references::FieldPlace;
-use super::js::Param as JsParam;
-use super::runtime::RuntimeValue;
-use super::runtime::dynamic::DynField;
-use super::runtime::javascript::{ReferenceField, std_field_member};
-use super::runtime::vec::VecMethod;
-use super::types::boxed::boxed_mutable_reference;
-use super::{TsCodegen, index_number};
+use crate::expressions::program_callables::references::FieldPlace;
 use crate::index::CrateIndex;
+use crate::js::Param as JsParam;
+use crate::place::nullish::may_be_nullish;
+use crate::runtime::RuntimeValue;
+use crate::runtime::dynamic::DynField;
+use crate::runtime::javascript::{ReferenceField, std_field_member};
+use crate::runtime::option_result::OptionResultMethod;
+use crate::runtime::vec::VecMethod;
+use crate::types::boxed::boxed_mutable_reference;
+use crate::{TsCodegen, index_number};
 
 #[derive(Clone, Debug)]
-pub(super) enum PatternPlace {
+pub(crate) enum PatternPlace {
     Local(String),
     Field(Box<PatternPlace>, String),
     Index(Box<PatternPlace>, PatternIndex),
@@ -32,21 +36,21 @@ pub(super) enum PatternPlace {
 }
 
 #[derive(Clone, Debug)]
-pub(super) struct Given {
+pub(crate) struct Given {
     place: FieldPlace,
     ty: Type,
     span: SpanId,
 }
 
 #[derive(Clone, Debug)]
-pub(super) enum PatternIndex {
+pub(crate) enum PatternIndex {
     Number(usize),
     SliceNumber(usize),
     FromEnd(usize),
 }
 
 #[derive(Clone, Debug)]
-pub(super) struct Payload {
+pub(crate) struct Payload {
     ty: Type,
     holding: Holding,
 }
@@ -62,7 +66,7 @@ impl PatternPlace {
     /// What a pattern is matched against: the place `scrutinee` names. A copy of a `Copy` place
     /// is the place, since what the pattern binds it copies or borrows, and a binding by mutable
     /// reference then writes the place and not a copy of it.
-    pub(super) fn of_scrutinee(codegen: &TsCodegen<'_, '_>, scrutinee: &Expression) -> Self {
+    pub(crate) fn of_scrutinee(codegen: &TsCodegen<'_, '_>, scrutinee: &Expression) -> Self {
         let matched = if let ExpressionKind::Copy { operand, .. } = &scrutinee.kind {
             operand
         } else {
@@ -71,7 +75,7 @@ impl PatternPlace {
         Self::of_expression(codegen, matched)
     }
 
-    pub(super) fn of_expression(codegen: &TsCodegen<'_, '_>, expression: &Expression) -> Self {
+    pub(crate) fn of_expression(codegen: &TsCodegen<'_, '_>, expression: &Expression) -> Self {
         match &expression.kind {
             ExpressionKind::Local(local) => codegen
                 .local_name(*local)
@@ -202,12 +206,12 @@ impl PatternPlace {
         Self::Local(name)
     }
 
-    pub(super) fn field(self, key: impl Into<String>) -> Self {
+    pub(crate) fn field(self, key: impl Into<String>) -> Self {
         Self::Field(Box::new(self), key.into())
     }
 
     /// The field `place` this is, of type `ty` where it is matched, as it is read there.
-    pub(super) fn given(
+    pub(crate) fn given(
         self,
         codegen: &TsCodegen<'_, '_>,
         place: FieldPlace,
@@ -227,11 +231,11 @@ impl PatternPlace {
         )
     }
 
-    pub(super) fn index(self, index: PatternIndex) -> Self {
+    pub(crate) fn index(self, index: PatternIndex) -> Self {
         Self::Index(Box::new(self), index)
     }
 
-    pub(super) fn some_payload(self, ty: Type) -> Self {
+    pub(crate) fn some_payload(self, ty: Type) -> Self {
         let holding = if may_be_nullish(&ty) {
             Holding::Boxed
         } else {
@@ -240,7 +244,7 @@ impl PatternPlace {
         Self::SomePayload(Box::new(self), Payload { ty, holding })
     }
 
-    pub(super) fn dereference(
+    pub(crate) fn dereference(
         self,
         mutability: ReferenceMutability,
         pointee: &Type,
@@ -260,43 +264,7 @@ impl PatternPlace {
         }
     }
 
-    pub(super) fn without_narrowing(&self) -> Self {
-        match self {
-            Self::Local(name) => Self::Local(name.clone()),
-            Self::Field(base, key) => base.without_narrowing().field(key.clone()),
-            Self::Index(base, index) => {
-                Self::Index(Box::new(base.without_narrowing()), index.clone())
-            }
-            Self::RefValue(base) => Self::RefValue(Box::new(base.without_narrowing())),
-            Self::SomePayload(base, payload) => {
-                let mut payload = payload.clone();
-                payload.holding = match payload.holding {
-                    Holding::Bare | Holding::Unnarrowed => Holding::Unnarrowed,
-                    Holding::Boxed => Holding::Boxed,
-                };
-                Self::SomePayload(Box::new(base.without_narrowing()), payload)
-            }
-            Self::ObjectDeref(base) => Self::ObjectDeref(Box::new(base.without_narrowing())),
-            Self::GenericDeref(base) => Self::GenericDeref(Box::new(base.without_narrowing())),
-            Self::Given(base, given) => {
-                Self::Given(Box::new(base.without_narrowing()), given.clone())
-            }
-        }
-    }
-
-    fn narrows(&self) -> bool {
-        match self {
-            Self::Local(_) => true,
-            Self::Field(base, _) | Self::RefValue(base) | Self::ObjectDeref(base) => base.narrows(),
-            Self::SomePayload(base, payload) => match payload.holding {
-                Holding::Bare => base.narrows(),
-                Holding::Unnarrowed | Holding::Boxed => false,
-            },
-            Self::Index(_, _) | Self::GenericDeref(_) | Self::Given(_, _) => false,
-        }
-    }
-
-    pub(super) fn read<'a>(&self, codegen: &TsCodegen<'_, 'a>) -> JsExpression<'a> {
+    pub(crate) fn read<'a>(&self, codegen: &TsCodegen<'_, 'a>) -> JsExpression<'a> {
         match self {
             Self::Local(name) => codegen.js.ident(name),
             Self::Field(base, key) => codegen.js.member(base.read(codegen), key),
@@ -389,7 +357,7 @@ impl PatternPlace {
         }
     }
 
-    pub(super) fn borrow_mut<'a>(
+    pub(crate) fn borrow_mut<'a>(
         &self,
         codegen: &TsCodegen<'_, 'a>,
         pointee: &Type,
@@ -397,40 +365,88 @@ impl PatternPlace {
         if !codegen.reference_is_boxed(pointee) {
             return self.read(codegen);
         }
+        if let Self::GenericDeref(base) = self {
+            return base.read(codegen);
+        }
+        if let Some(reference) = self.reference(codegen) {
+            return reference;
+        }
+        let replacement = codegen.temp("value");
+        let closure_place = self.without_narrowing();
+        let getter = codegen
+            .js
+            .arrow_expr(Vec::new(), closure_place.read(codegen));
+        let setter = codegen.js.arrow_expr(
+            vec![JsParam {
+                name: replacement.clone(),
+                ty: Some(codegen.compile_type(pointee)),
+                optional: false,
+            }],
+            closure_place.assign(codegen, codegen.js.ident(&replacement)),
+        );
+        codegen
+            .js
+            .call(codegen.runtime(RuntimeValue::Ref), [getter, setter])
+    }
+
+    /// The reference object of the place, made of what holds it as it is now: what it is read from
+    /// is narrowed here and would not be in a closure. None for a place that is a local's.
+    fn reference<'a>(&self, codegen: &TsCodegen<'_, 'a>) -> Option<JsExpression<'a>> {
+        let field = |base: &Self, key| {
+            codegen.js.call(
+                codegen.runtime(RuntimeValue::FieldRef),
+                [base.read(codegen), key],
+            )
+        };
         match self {
-            Self::RefValue(base) | Self::GenericDeref(base) => base.read(codegen),
-            Self::Field(base, key) => {
-                let key = key.parse::<u32>().map_or_else(
+            Self::RefValue(base) => Some(base.read(codegen)),
+            Self::Field(base, key) => Some(field(
+                base,
+                key.parse::<u32>().map_or_else(
                     |_| codegen.js.string(key),
                     |position| codegen.js.number(f64::from(position)),
-                );
-                codegen.js.call(
-                    codegen.runtime(RuntimeValue::FieldRef),
-                    [base.read(codegen), key],
-                )
+                ),
+            )),
+            Self::Index(base, PatternIndex::Number(index)) => {
+                Some(field(base, codegen.js.number(index_number(*index))))
             }
-            Self::Local(_)
-            | Self::Index(_, _)
-            | Self::SomePayload(_, _)
-            | Self::ObjectDeref(_)
-            | Self::Given(_, _) => {
-                let replacement = codegen.temp("value");
-                let closure_place = self.without_narrowing();
-                let getter = codegen
-                    .js
-                    .arrow_expr(Vec::new(), closure_place.read(codegen));
-                let setter = codegen.js.arrow_expr(
+            // The pattern has found the slice as long as its elements need it to be.
+            Self::Index(
+                base,
+                index @ (PatternIndex::SliceNumber(_) | PatternIndex::FromEnd(_)),
+            ) => Some(codegen.js.call(
+                codegen.runtime_member(RuntimeValue::Vec, "indexMutUnchecked"),
+                [base.read(codegen), index.expression(codegen, base)],
+            )),
+            Self::SomePayload(base, payload) => Some(codegen.js.call_typed(
+                codegen.runtime_member(
+                    RuntimeValue::Option,
+                    OptionResultMethod::PayloadRef.as_str(),
+                ),
+                vec![codegen.compile_type(&payload.ty)],
+                [base.reference(codegen)?],
+            )),
+            Self::Given(base, given) => {
+                let held = codegen.temp("value");
+                let mapping = codegen.js.arrow_expr(
                     vec![JsParam {
-                        name: replacement.clone(),
-                        ty: Some(codegen.compile_type(pointee)),
+                        name: held.clone(),
+                        ty: None,
                         optional: false,
                     }],
-                    closure_place.assign(codegen, codegen.js.ident(&replacement)),
+                    codegen.field_given(
+                        codegen.js.ident(&held),
+                        given.place,
+                        &given.ty,
+                        given.span,
+                    ),
                 );
-                codegen
-                    .js
-                    .call(codegen.runtime(RuntimeValue::Ref), [getter, setter])
+                Some(codegen.js.call(
+                    codegen.runtime(RuntimeValue::MappedRef),
+                    [base.reference(codegen)?, mapping],
+                ))
             }
+            Self::Local(_) | Self::ObjectDeref(_) | Self::GenericDeref(_) => None,
         }
     }
 }
@@ -446,45 +462,5 @@ impl PatternIndex {
                 codegen.js.number(index_number(*count)),
             ),
         }
-    }
-}
-
-pub(crate) fn may_be_nullish(ty: &Type) -> bool {
-    match ty {
-        Type::Unit
-        | Type::Never
-        | Type::Parameter(_)
-        | Type::Projection { .. }
-        | Type::Host(_)
-        | Type::RawPointer { .. } => true,
-        Type::Reference { pointee, .. } => may_be_nullish(pointee),
-        Type::Tuple(fields) => fields.is_empty(),
-        Type::Std(
-            StdType::Option
-            | StdType::MaybeUninit
-            | StdType::PhantomData
-            | StdType::Stdout
-            | StdType::StdoutLock
-            | StdType::Stderr
-            | StdType::StderrLock
-            | StdType::Stdin
-            | StdType::StdinLock,
-            _,
-        ) => true,
-        Type::Std(
-            StdType::Box | StdType::Pin | StdType::ManuallyDrop | StdType::UnsafeCell,
-            arguments,
-        ) => arguments.first().is_none_or(may_be_nullish),
-        Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Array { .. }
-        | Type::Slice(_)
-        | Type::Function { .. }
-        | Type::TraitObject(_)
-        | Type::Adt(..)
-        | Type::Std(_, _) => false,
     }
 }

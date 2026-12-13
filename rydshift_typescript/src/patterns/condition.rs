@@ -166,6 +166,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(declared) = self.body.get().and_then(|body| body.local(local)) else {
             return self.js.bool(false);
         };
+        let mut assignments = Vec::new();
         let value = match read {
             BindingRead::Move | BindingRead::Shared => place.read(self),
             BindingRead::Copy { bound_parts, span } => {
@@ -180,10 +181,22 @@ impl<'a> TsCodegen<'_, 'a> {
                 if statements.is_empty() {
                     copied
                 } else {
+                    // The copy is made in a closure, of what the place holds as it is now.
+                    let held = self.temp("held");
+                    self.push(self.js.let_decl(
+                        &held,
+                        Some(self.compile_type(&declared.ty)),
+                        None,
+                        false,
+                    ));
+                    assignments.push(
+                        self.js
+                            .assign(self.js.target_ident(&held), place.read(self)),
+                    );
                     let mut closure_copy = None;
                     let closure_statements = self.collect(|| {
                         closure_copy = Some(self.copy_value(
-                            place.without_narrowing().read(self),
+                            self.js.ident(&held),
                             &declared.ty,
                             bound_parts,
                             *span,
@@ -217,7 +230,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | Type::Std(_, _) => place.read(self),
             },
         };
-        let mut assignments = vec![self.js.assign(self.js.target_ident(&name), value)];
+        assignments.push(self.js.assign(self.js.target_ident(&name), value));
         if let Some(flag) = self.drop_flags.borrow().get(&local)
             && !self.guarded_bindings.get()
         {
@@ -324,6 +337,12 @@ impl<'a> TsCodegen<'_, 'a> {
             );
         }
         let mut conditions = Vec::new();
+        let held = if definition.kind == AdtKind::Enum {
+            Some(self.held_variant(place, ty, fields, &mut conditions))
+        } else {
+            None
+        };
+        let place = held.as_ref().unwrap_or(place);
         if definition.kind == AdtKind::Enum {
             conditions.push(self.js.binary(
                 self.js.member(place.read(self), AdtField::Tag.as_str()),

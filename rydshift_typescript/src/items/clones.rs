@@ -16,7 +16,7 @@ use super::super::runtime::javascript::ArrayMember;
 use super::super::runtime::methods::StrMethod;
 use super::super::runtime::trait_records::TraitMethod;
 use super::super::{TsCodegen, index_number};
-use crate::place::may_be_nullish;
+use crate::place::nullish::may_be_nullish;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn clone_value(

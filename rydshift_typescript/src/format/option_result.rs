@@ -10,7 +10,7 @@ use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::calls::option_result::option_result_method;
-use super::super::place::may_be_nullish;
+use super::super::place::nullish::may_be_nullish;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::option_result::OptionResultMethod;
 use super::super::types::boxed::boxed_mutable_reference;

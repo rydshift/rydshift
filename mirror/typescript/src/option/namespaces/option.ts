@@ -52,4 +52,5 @@ export {
 	optionGetOrInsertDefault as getOrInsertDefault,
 	optionInsert as insert,
 	optionIterMut as iterMut,
+	payloadRef,
 } from "../places.ts";

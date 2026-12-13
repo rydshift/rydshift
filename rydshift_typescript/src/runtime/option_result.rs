@@ -49,6 +49,7 @@ pub enum OptionResultMethod {
     ExpectUnchecked,
     UnwrapErrUnchecked,
     ExpectErrUnchecked,
+    PayloadRef,
 }
 
 impl OptionResultMethod {
@@ -101,6 +102,7 @@ impl OptionResultMethod {
             Self::ExpectUnchecked => "expectUnchecked",
             Self::UnwrapErrUnchecked => "unwrapErrUnchecked",
             Self::ExpectErrUnchecked => "expectErrUnchecked",
+            Self::PayloadRef => "payloadRef",
         }
     }
 }
