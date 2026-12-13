@@ -7,8 +7,12 @@
 //! `BStr` does or in a trait object, are shown, lent, changed through a trait's impl for a
 //! reference to them, and given and dropped in their boxes. A failure that boxes what stays in
 //! the island, generic over how it is shown by a marker alone, as clap's `Error` is, is shown
-//! through generic code that calls the style's own function with a reference to it.
+//! through generic code that calls the style's own function with a reference to it. Text is
+//! compared with a list by an impl no export can take, beside the standard library's impls of the
+//! same trait for the same type. Values that cross themselves are ordered by an impl only an
+//! island runs.
 
+use std::cmp::Ordering;
 use std::marker::PhantomData;
 use std::ptr::NonNull;
 
@@ -176,6 +180,46 @@ impl<Value, Separator> Listed<Value, Separator> {
     /// Each separator, in order.
     pub fn separators(&self) -> impl Iterator<Item = &Separator> {
         self.inner.iter().map(|(_, separator)| separator)
+    }
+}
+
+/// A value ordered by an impl only an island runs.
+#[derive(Clone, Copy, Debug)]
+pub struct Ranked<T> {
+    pub rank: T,
+}
+
+impl<T: Ord + Copy> Ord for Ranked<T> {
+    fn cmp(&self, other: &Self) -> Ordering {
+        let rank = self.rank;
+        let pointer = &raw const rank;
+        // SAFETY: `pointer` points at `rank`, which outlives the read.
+        unsafe { pointer.read() }.cmp(&other.rank)
+    }
+}
+
+impl<T: Ord + Copy> PartialOrd for Ranked<T> {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl<T: Ord + Copy> PartialEq for Ranked<T> {
+    fn eq(&self, other: &Self) -> bool {
+        self.cmp(other) == Ordering::Equal
+    }
+}
+
+impl<T: Ord + Copy> Eq for Ranked<T> {}
+
+/// Whether the text is as long as the list, read through a raw pointer. Generic over what the list
+/// holds, so no export can take it.
+impl<Value, Separator> PartialEq<Listed<Value, Separator>> for &str {
+    fn eq(&self, listed: &Listed<Value, Separator>) -> bool {
+        let length = self.len();
+        let pointer = &raw const length;
+        // SAFETY: `pointer` points at `length`, which outlives the read.
+        unsafe { pointer.read() == listed.values().count() }
     }
 }
 

@@ -7,7 +7,6 @@ use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::thir::visit::{Visitor, walk_expr, walk_pat};
 use rustc_middle::thir::{AdtExprBase, Expr, ExprKind, Pat, PatKind, Thir};
 use rustc_middle::ty::adjustment::PointerCoercion;
-use rustc_middle::ty::fast_reject::SimplifiedType;
 use rustc_middle::ty::{TraitRef, Ty, TyCtxt, TyKind, TypingEnv};
 use rustc_span::Span;
 use rydshift_ir::need::Need;
@@ -42,7 +41,7 @@ pub(super) struct Built {
 
 /// What one body does that classification needs to know.
 #[derive(Default)]
-pub(super) struct Scanned {
+pub(super) struct Scanned<'tcx> {
     pub sites: Vec<(Need, Span)>,
     /// The functions, constants and statics of the crate that the body names.
     pub named: Vec<DefId>,
@@ -50,10 +49,9 @@ pub(super) struct Scanned {
     /// the impl it selects where the body's types select one.
     pub linked: Vec<DefId>,
     /// Each trait that what the body calls requires of a type, by its bounds at the body's
-    /// types, or that the body makes a trait object of a value of a type for, with that type
-    /// as rustc simplifies it: generic code reaches the methods of that impl through the trait,
-    /// and only so.
-    pub bounds: Vec<(DefId, SimplifiedType)>,
+    /// types, or that the body makes a trait object of a value of a type for, at the trait's
+    /// arguments: generic code reaches the methods of that impl through the trait, and only so.
+    pub bounds: Vec<TraitRef<'tcx>>,
     /// Each value of a struct or an enum the body builds of fields alone.
     pub built: Vec<Built>,
     /// The structs, enums and unions whose representation the body reaches, whose fields it
@@ -75,11 +73,11 @@ struct BodyScan<'scan, 'tcx> {
     tcx: TyCtxt<'tcx>,
     typing_env: TypingEnv<'tcx>,
     thir: &'scan Thir<'tcx>,
-    scanned: Scanned,
+    scanned: Scanned<'tcx>,
     need_bounds: bool,
     need_island_details: bool,
     seen_bounds: FxHashSet<TraitRef<'tcx>>,
-    seen_bound_keys: FxHashSet<(DefId, SimplifiedType)>,
+    seen_required: FxHashSet<TraitRef<'tcx>>,
     seen_linked: FxHashSet<DefId>,
     seen_mentioned: FxHashSet<DefId>,
     called: FxHashSet<Span>,
@@ -383,7 +381,7 @@ pub(super) fn scan_body<'tcx>(
     owner: LocalDefId,
     need_bounds: bool,
     need_island_details: bool,
-) -> Scanned {
+) -> Scanned<'tcx> {
     let tcx = resolver.tcx;
     let Ok((thir, root)) = tcx.thir_body(owner) else {
         return Scanned::default();
@@ -398,7 +396,7 @@ pub(super) fn scan_body<'tcx>(
         need_bounds,
         need_island_details,
         seen_bounds: FxHashSet::default(),
-        seen_bound_keys: FxHashSet::default(),
+        seen_required: FxHashSet::default(),
         seen_linked: FxHashSet::default(),
         seen_mentioned: FxHashSet::default(),
         called: FxHashSet::default(),

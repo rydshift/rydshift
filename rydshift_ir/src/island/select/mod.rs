@@ -242,17 +242,17 @@ pub fn select(
         symbols,
     ));
     if let IslandSupport::Enabled(host) = &capabilities.islands {
-        selection
-            .set_aside
-            .extend(
-                classification
-                    .island_callers
-                    .keys()
-                    .filter_map(|owner| match owner {
-                        Owner::Item(symbol) => Some(*symbol),
-                        Owner::Module(_) => None,
-                    }),
-            );
+        selection.set_aside.extend(
+            classification
+                .island_callers
+                .keys()
+                .filter_map(|owner| match owner {
+                    Owner::Item(symbol) => Some(*symbol),
+                    Owner::Module(_) => None,
+                })
+                // The program's half of an island value is no code the island has.
+                .filter(|symbol| !classification.anchored.contains(symbol)),
+        );
         // A seeded type that cannot be held by a handle keeps its values translated, and the
         // item of its impl that could not be an island function says why.
         selection.set_aside.extend(

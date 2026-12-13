@@ -10,7 +10,8 @@
 //! through generic code that requires the trait, a type of it that holds one, and its impl of a
 //! trait for text that gives a kept value borrowing the text, and a list only it can build,
 //! generic over what it holds, lent with such values in it, and a failure boxing one, generic over
-//! its style by a marker alone, lent to its style's island function; a function of a dependency that cannot
+//! its style by a marker alone, lent to its style's island function; text compared with text in
+//! translated code beside impls only an island runs that compare it with other types; a function of a dependency that cannot
 //! be translated, which sets what calls it aside; a dependency nothing is written into, compiled
 //! as cargo asks, whose generic code holds only where traits are proved as stable Rust does; a
 //! library's island state its binaries share
@@ -29,9 +30,38 @@ use fixtures_islands_handle_dependency::{
 };
 use fixtures_islands_no_std_dependency::{inside_macro, weigh};
 use fixtures_islands_plain_dependency::shared_total;
+use std::cell::RefCell;
 use std::fmt::Display;
 use std::ptr::NonNull;
 use std::sync::atomic::{AtomicPtr, AtomicU32, Ordering};
+
+/// Compares text with the dependency's list through the impl only an island runs.
+fn as_long(text: &str, listed: &Listed<IslandValue, Bag>) -> bool {
+    text == *listed
+}
+
+/// A value text is compared with in the island.
+struct Tagged<T>(T);
+
+impl<T: Display> PartialEq<Tagged<T>> for &str {
+    fn eq(&self, tagged: &Tagged<T>) -> bool {
+        set_aside!();
+        *self == tagged.0.to_string()
+    }
+}
+
+fn tags(text: &str, tag: u8) -> bool {
+    text == Tagged(tag)
+}
+
+/// Looks for text among texts, which asks of `&str` only its comparison with itself: the impls
+/// that compare it with what is above are the island's, and this is not. What it takes crosses to
+/// no island.
+fn known(texts: &RefCell<Vec<&'static str>>, text: &'static str) -> bool {
+    texts.borrow().contains(&text)
+}
+
+static KNOWN: fn(&RefCell<Vec<&'static str>>, &'static str) -> bool = known;
 
 /// The labels and totals of a list only the dependency can build, generic over what it lists,
 /// lent to this crate's island: a copy of each value the list holds, read where the island keeps
@@ -380,6 +410,10 @@ pub fn main() {
     listed.push(IslandValue::new("three"), Bag::new());
     println!("{}", listing(&listed));
     println!("{}", listing(&Listed::new()));
+    println!("{} {}", as_long("abc", &listed), as_long("ab", &listed));
+    println!("{} {}", tags("7", 7), tags("8", 7));
+    let texts = RefCell::new(vec!["one", "two"]);
+    println!("{} {}", KNOWN(&texts, "two"), KNOWN(&texts, "three"));
     let failure: Failure = Failure::new("no input");
     println!("{} / {}", Plain::show(&failure), failure.shown());
     println!("{}", Failure::<Plain>::new("7").shown());

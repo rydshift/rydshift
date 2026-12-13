@@ -41,6 +41,7 @@ pub mod island_mutable_borrows;
 pub mod island_no_std;
 pub mod island_options;
 pub mod island_ordered;
+pub mod island_ordered_in_islands;
 pub mod island_output;
 pub mod island_panics;
 pub mod island_paths;

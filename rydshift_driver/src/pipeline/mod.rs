@@ -17,7 +17,7 @@ use std::rc::Rc;
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::TyCtxt;
 use rustc_span::ErrorGuaranteed;
-use rydshift_ir::backend::{Capabilities, Codegen, Diagnostics, IslandCrossing, Items, OutputFile};
+use rydshift_ir::backend::{Capabilities, Codegen, Diagnostics, Items, OutputFile};
 use rydshift_ir::capacity::{CapacityReads, StringCapacity};
 use rydshift_ir::island::classification::{Classification, Hosting};
 use rydshift_ir::island::home::{IslandHome, has_island_functions};
@@ -155,9 +155,9 @@ impl<'tcx> Analyzed<'tcx> {
 
     /// Names every item and finds what each needs that an output language may not express.
     /// Nothing is resolved yet.
-    /// What `forced` names is set aside whatever it needs. `crossing` is what of the build's
-    /// islands decides what crosses to them, where it has them.
-    pub fn classify(self, forced: &Forced, crossing: Option<IslandCrossing>) -> Classified<'tcx> {
+    /// What `forced` names is set aside whatever it needs. `capabilities` say what the back end
+    /// expresses, and what of the build's islands decides what crosses to them.
+    pub fn classify(self, forced: &Forced, capabilities: &Capabilities) -> Classified<'tcx> {
         let (resolver, modules) = declare_crate(
             self.tcx,
             self.linked,
@@ -171,7 +171,7 @@ impl<'tcx> Analyzed<'tcx> {
             resolver.writing_bodies(bodies);
         }
         let spans_after_declare = resolver.span_count();
-        let scanned = scan_crate(&resolver, &modules, forced, crossing);
+        let scanned = scan_crate(&resolver, &modules, forced, capabilities);
         let classification = scanned.finalize(&resolver, &BTreeSet::new());
         Classified {
             resolver,
@@ -189,7 +189,7 @@ impl<'tcx> Analyzed<'tcx> {
 pub struct Classified<'tcx> {
     resolver: Resolver<'tcx>,
     modules: Vec<LocalDefId>,
-    scanned: ScannedCrate,
+    scanned: ScannedCrate<'tcx>,
     classification: Classification,
     spans_after_declare: usize,
     origin: Origin,

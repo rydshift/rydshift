@@ -212,7 +212,7 @@ impl Callbacks {
         };
         let capabilities = self.back_end.validated_capabilities()?;
         let selected = match analyzed
-            .classify(forced, capabilities.islands.crossing())
+            .classify(forced, &capabilities)
             .select(&capabilities)
         {
             Ok(selected) => selected,

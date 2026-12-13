@@ -9,8 +9,10 @@
 //! dependency can build, generic over what it holds, is lent to this crate's island with such
 //! values in it. A failure that boxes such a value, generic over its style by a marker alone, is
 //! shown by the style's island function, lent the failure, directly and through the generic
-//! method that calls it.
+//! method that calls it. Text compared with text stays translated beside impls only an island runs
+//! that compare it with a type of the dependency's and one of this crate's.
 
+use std::cell::RefCell;
 use std::fmt::Display;
 use std::ptr::NonNull;
 
@@ -91,6 +93,34 @@ fn sacked(sack: &Sack) -> String {
     format!("{} holds {}", sack.label, sack.bag.total())
 }
 
+/// Compares text with the dependency's list through the impl only an island runs.
+fn as_long(text: &str, listed: &Listed<IslandValue, Bag>) -> bool {
+    text == *listed
+}
+
+/// A value text is compared with in the island.
+struct Tagged<T>(T);
+
+impl<T: Display> PartialEq<Tagged<T>> for &str {
+    fn eq(&self, tagged: &Tagged<T>) -> bool {
+        set_aside!();
+        *self == tagged.0.to_string()
+    }
+}
+
+fn tags(text: &str, tag: u8) -> bool {
+    text == Tagged(tag)
+}
+
+/// Looks for text among texts, which asks of `&str` only its comparison with itself: the impls
+/// that compare it with what is above are the island's, and this is not. What it takes crosses to
+/// no island.
+fn known(texts: &RefCell<Vec<&'static str>>, text: &'static str) -> bool {
+    texts.borrow().contains(&text)
+}
+
+static KNOWN: fn(&RefCell<Vec<&'static str>>, &'static str) -> bool = known;
+
 /// Counts letters through the dependency's impl of its trait for text, in this crate's island.
 fn letter_count(text: &str) -> usize {
     text.letters().count()
@@ -138,6 +168,10 @@ pub fn main() {
     listed.push(IslandValue::new("three"), Bag::new());
     println!("{}", listing(&listed));
     println!("{}", listing(&Listed::new()));
+    println!("{} {}", as_long("abc", &listed), as_long("ab", &listed));
+    println!("{} {}", tags("7", 7), tags("8", 7));
+    let texts = RefCell::new(vec!["one", "two"]);
+    println!("{} {}", KNOWN(&texts, "two"), KNOWN(&texts, "three"));
     let failure: Failure = Failure::new("no input");
     println!("{} / {}", Plain::show(&failure), failure.shown());
     println!("{}", Failure::<Plain>::new("7").shown());

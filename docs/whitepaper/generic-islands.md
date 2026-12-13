@@ -223,7 +223,11 @@ the program calls on one of theirs, as `Self::labels(&keys)` of the keys a seria
 
 A provided method is forwarded like any, since the program's record holds the one its impl
 overrides. One whose own bounds on the slot do not hold (`Iterator::is_sorted` where the item is
-not `PartialOrd`) is left to the default: no code can call it, the function included. A bound of
+not `PartialOrd`) is left to the default: no code can call it, the function included. So is one
+whose bound only an impl that an island runs meets (`Iterator::max` where the item's `Ord` reads
+through a raw pointer and cannot be an island function): translated code has no such impl, and the
+island orders what it walks by the default, unless an impl outside the standard library overrides
+the method, whose own code the default is not. A bound of
 the method's own type parameters is the caller's to meet, and is not what decides it, except where
 it asks a slot's proxy for a trait the proxy does not implement (`Iterator::partial_cmp` of an
 iterator whose item's proxy is not `PartialOrd`): the proxy implements its slot's traits and no

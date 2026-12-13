@@ -18,6 +18,7 @@ use super::super::{
 use super::signature::signature;
 use super::visible::Visible;
 use super::{Associated, Family, VALUE_PREFIX, mention_name};
+use crate::resolve::Resolver;
 use method::method;
 use unmet::{unbuilt, unmet};
 
@@ -167,11 +168,12 @@ fn reference<'tcx>(
 /// the unstable features of the standard library they implement, `injected` those the crate
 /// is analysed with for them.
 pub(super) fn program<'tcx>(
-    tcx: TyCtxt<'tcx>,
+    resolver: &Resolver<'tcx>,
     family: &Family<'tcx>,
     visible: &Visible,
     injected: &BTreeSet<String>,
 ) -> Result<(String, Vec<ValueFunction<'tcx>>, BTreeSet<String>), UnproxiedMethod> {
+    let tcx = resolver.tcx;
     let mut features = BTreeSet::new();
     // A feature the crate enables itself is not enabled again, which rustc refuses.
     let mut unstable = |def: DefId| {
@@ -275,7 +277,7 @@ pub(super) fn program<'tcx>(
                         // overrides, is left to its default.
                         if tcx.defaultness(item.def_id).has_value()
                             && (idle(tcx, item.def_id)
-                                || unmet(tcx, family, trait_ref, item.def_id)
+                                || unmet(resolver, family, trait_ref, item.def_id)
                                 || unbuilt(tcx, trait_ref, item.def_id)
                                 || names_unstable(tcx, item.def_id, |feature| {
                                     tcx.features().enabled(feature)

@@ -2,10 +2,10 @@
 //! what it calls, and the traits of the trait objects it makes.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::fast_reject::{TreatParams, simplify_type};
 use rustc_middle::ty::{EarlyBinder, GenericArgsRef, Instance, InstanceKind, TraitRef, Ty, TyKind};
 
 use super::BodyScan;
+use crate::resolve::classify::bounds::simplified;
 use crate::resolve::classify::implied::implied;
 use crate::resolve::selection::revealed;
 
@@ -65,13 +65,11 @@ impl<'tcx> BodyScan<'_, 'tcx> {
             return;
         }
         for required in implied(self.resolver, self.typing_env, bound) {
-            if let Some(simplified) = simplify_type(
-                self.tcx,
-                required.self_ty(),
-                TreatParams::InstantiateWithInfer,
-            ) && self.seen_bound_keys.insert((required.def_id, simplified))
+            let required = self.tcx.erase_and_anonymize_regions(required);
+            if simplified(self.tcx, required.self_ty()).is_some()
+                && self.seen_required.insert(required)
             {
-                self.scanned.bounds.push((required.def_id, simplified));
+                self.scanned.bounds.push(required);
             }
         }
     }

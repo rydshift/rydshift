@@ -5,10 +5,12 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{self, Ty, TyCtxt, TypeVisitableExt, Upcast};
 use rustc_type_ir::Interner;
 
-use super::super::super::super::super::super::selection::holds;
 use super::super::super::methods::{Numbered, method_args};
 use super::super::super::unbuildable_answer;
 use super::super::{Associated, Family, key_of};
+use crate::resolve::Resolver;
+use crate::resolve::classify::bounds::only_an_island_meets;
+use crate::resolve::selection::holds;
 
 /// Whether `method` of `trait_ref` answers a type of the trait's crate, holding the island value,
 /// that no other crate builds (`unbuildable_answer`).
@@ -38,13 +40,15 @@ pub(super) fn unbuilt<'tcx>(
 /// sibling's (`for_each` of an iterator of them), or equated to a type that holds an island value
 /// (`Iterator::unzip`): the table holds the island's own values, which no proxy takes or is. So
 /// is one whose own type parameter's associated type is bound at one of the family's island
-/// values (`Iterator::try_find`'s `R::Residual: Residual<Option<Self::Item>>`).
+/// values (`Iterator::try_find`'s `R::Residual: Residual<Option<Self::Item>>`). So is one whose
+/// bound only an island's impl meets, which no translated code has.
 pub(super) fn unmet<'tcx>(
-    tcx: TyCtxt<'tcx>,
+    resolver: &Resolver<'tcx>,
     family: &Family<'tcx>,
     trait_ref: ty::TraitRef<'tcx>,
     method: DefId,
 ) -> bool {
+    let tcx = resolver.tcx;
     let (arguments, _) = method_args(tcx, method, trait_ref, Numbered::IslandValue);
     let clauses: Vec<ty::Clause<'tcx>> = tcx
         .clauses_of(method)
@@ -180,12 +184,16 @@ pub(super) fn unmet<'tcx>(
         });
     equated
         || clauses.iter().any(|clause| {
-            if clause.as_trait_clause().is_none() {
-                return false;
-            }
             // An associated type the bounds fix is the island value they fix it to, or a type of
             // its own, an island value of another family among them, which the solver answers for.
-            unmet_by(tcx, family, family.fixing(tcx, *clause))
+            let clause = family.fixing(tcx, *clause);
+            let Some(bound) = clause.as_trait_clause() else {
+                return false;
+            };
+            let bound = tcx.instantiate_bound_regions_with_erased(bound).trait_ref;
+            unmet_by(tcx, family, clause)
+                || (!bound.has_non_region_param()
+                    && only_an_island_meets(resolver, ty::TypingEnv::fully_monomorphized(), bound))
         })
 }
 

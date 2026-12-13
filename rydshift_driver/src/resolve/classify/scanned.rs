@@ -4,9 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
-use rustc_data_structures::fx::{FxHashMap, FxHashSet};
-use rustc_hir::def_id::DefId;
-use rustc_middle::ty::fast_reject::SimplifiedType;
+use rustc_data_structures::fx::FxHashSet;
 use rustc_span::Span;
 use rydshift_ir::backend::IslandCrossing;
 use rydshift_ir::island::classification::refusals::CannotCross;
@@ -18,23 +16,25 @@ use rydshift_ir::island::renamed::Renamed;
 use rydshift_ir::need::{Need, NeedSite};
 use rydshift_ir::symbol::{SpanId, SymbolId};
 
+use super::bounds::Required;
 use super::built::{add_constructors, constructors};
 use super::crossing::Crosser;
+use super::crossing::proxies::values::anchored;
 use super::found::Found;
 use super::handles::{dependency_kept, destructors, handle_types, holding_types, trait_impls};
+use super::island_run::{Known, find_island_run};
 use super::scan::Built;
 use crate::resolve::Resolver;
 
 /// The mutable tables filled by walking declarations and bodies once per crate.
 #[derive(Clone)]
-pub(super) struct FoundData {
+pub(super) struct FoundData<'tcx> {
     pub(super) sites: BTreeMap<Owner, Vec<(Need, Span)>>,
     pub(super) named: BTreeMap<SymbolId, BTreeSet<Owner>>,
     pub(super) touched: BTreeMap<SymbolId, BTreeMap<Owner, Span>>,
     pub(super) mentioned: BTreeMap<SymbolId, BTreeSet<Owner>>,
     pub(super) addressed: BTreeSet<SymbolId>,
-    pub(super) bound: FxHashMap<(DefId, SimplifiedType), BTreeSet<Owner>>,
-    pub(super) bound_trait: FxHashMap<DefId, BTreeSet<Owner>>,
+    pub(super) required: Required<'tcx>,
     pub(super) built: BTreeMap<SymbolId, Vec<(Owner, Built)>>,
 }
 
@@ -56,13 +56,15 @@ pub(super) struct IslandScan {
 
 /// The result of scanning a crate's declarations and THIR bodies once, ready to finalize
 /// against any `seeded` set of kept island types.
-pub struct ScannedCrate {
-    pub(super) found: FoundData,
+pub struct ScannedCrate<'tcx> {
+    pub(super) found: FoundData<'tcx>,
     pub(super) enclosing: BTreeMap<SymbolId, SymbolId>,
     pub(super) forced: BTreeSet<SymbolId>,
     pub(super) island_callers: BTreeMap<Owner, (SymbolId, SpanId)>,
     pub(super) linked_threads: bool,
     pub(super) session: Session,
+    /// The needs the back end's language expresses itself.
+    pub(super) expresses: BTreeSet<Need>,
     pub(super) island: Option<IslandScan>,
 }
 
@@ -92,9 +94,13 @@ fn collect_needs(
         .collect()
 }
 
-impl ScannedCrate {
+impl<'tcx> ScannedCrate<'tcx> {
     /// Builds a `Classification` from this scan for `seeded`.
-    pub fn finalize(&self, resolver: &Resolver<'_>, seeded: &BTreeSet<SymbolId>) -> Classification {
+    pub fn finalize(
+        &self,
+        resolver: &Resolver<'tcx>,
+        seeded: &BTreeSet<SymbolId>,
+    ) -> Classification {
         let Some(island) = &self.island else {
             return Classification {
                 needs: collect_needs(resolver, self.found.sites.clone()),
@@ -133,8 +139,7 @@ impl ScannedCrate {
             touched: self.found.touched.clone(),
             mentioned: self.found.mentioned.clone(),
             addressed: self.found.addressed.clone(),
-            bound: self.found.bound.clone(),
-            bound_trait: self.found.bound_trait.clone(),
+            required: self.found.required.clone(),
             built: self.found.built.clone(),
         };
         // A type that has a need, and one whose destructor names a static that holds state: its
@@ -250,7 +255,7 @@ impl ScannedCrate {
             .collect();
         // A generic function the program calls is an export at host proxies where nothing in the
         // island stands in its place, which selection decides.
-        let generic: Vec<(SymbolId, rustc_hir::def_id::LocalDefId)> = resolver
+        let generic: BTreeMap<SymbolId, rustc_hir::def_id::LocalDefId> = resolver
             .symbol_ids
             .borrow()
             .iter()
@@ -259,10 +264,36 @@ impl ScannedCrate {
             })
             .filter_map(|(def, symbol)| Some((*symbol, def.as_local()?)))
             .collect();
-        let proxied = generic
-            .into_iter()
-            .map(|(symbol, def)| (symbol, crosser.proxied(symbol, def)))
-            .collect();
+        // Those only an island runs are found first: a proxy forwards no method whose bound only
+        // one of them meets.
+        let anchored = anchored(resolver);
+        let needy = found
+            .sites
+            .iter()
+            .filter(|(_, sites)| sites.iter().any(|(need, _)| !self.expresses.contains(need)))
+            .map(|(owner, _)| owner)
+            .chain(self.island_callers.keys())
+            .filter_map(|owner| match owner {
+                Owner::Item(symbol) => Some(*symbol),
+                Owner::Module(_) => None,
+            });
+        resolver.island_run.borrow_mut().clear();
+        let mut proxied = find_island_run(
+            resolver,
+            &mut crosser,
+            needy,
+            &Known {
+                candidates: &candidates,
+                generic: &generic,
+                reach: &reach,
+                anchored: &anchored,
+            },
+        );
+        for (symbol, def) in generic {
+            proxied
+                .entry(symbol)
+                .or_insert_with(|| crosser.proxied(symbol, def));
+        }
         let constructors = add_constructors(constructors, &mut candidates, &mut reach);
         let needs = collect_needs(resolver, found.sites);
         Classification {
@@ -283,7 +314,7 @@ impl ScannedCrate {
             representations,
             mentions,
             forced: self.forced.clone(),
-            anchored: super::crossing::proxies::values::anchored(resolver),
+            anchored,
             island_callers: self.island_callers.clone(),
             linked_threads: self.linked_threads,
             constructors,

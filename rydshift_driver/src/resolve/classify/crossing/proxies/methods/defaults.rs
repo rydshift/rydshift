@@ -3,6 +3,7 @@
 use rustc_attr_ir::LangItem;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty;
+use rustc_middle::ty::TyCtxt;
 use rustc_middle::ty::fast_reject::DeepRejectCtxt;
 
 use super::super::super::super::super::selection::holds;
@@ -10,6 +11,7 @@ use super::super::super::Crosser;
 use super::super::slots::Slots;
 use super::super::{idle, names, names_unstable, unbuildable_answer};
 use super::{Numbered, method_args};
+use crate::resolve::classify::bounds::only_an_island_meets;
 
 impl<'tcx> Crosser<'_, 'tcx> {
     /// Whether the proxy leaves the method `def` of `trait_ref` to the trait's default. One whose
@@ -21,7 +23,9 @@ impl<'tcx> Crosser<'_, 'tcx> {
     /// one whose output is a type of the trait's crate, holding the slot, that code outside that
     /// crate cannot build, as `Iterator::map` gives a `Map<Self, F>` only `core` makes, has no
     /// override that returns, so the default is what returns. So is one that is unstable, or
-    /// names what is (`names_unstable`, `docs/whitepaper/generic-islands.md`).
+    /// names what is (`names_unstable`, `docs/whitepaper/generic-islands.md`). A bound that only an
+    /// island's impl meets is one no translated code has: where no impl of the program's overrides
+    /// the method, the default, run in the island, is what Rust runs.
     pub(super) fn left_to_default(
         &self,
         def: DefId,
@@ -121,7 +125,16 @@ impl<'tcx> Crosser<'_, 'tcx> {
                         .as_type()
                         .is_some_and(|term| names(term, &own))
             });
-        if unmet || unproxied || impossible || pinned {
+        let met_in_island = clauses
+            .iter()
+            .filter(|clause| !names(**clause, &own))
+            .filter_map(|clause| clause.as_trait_clause())
+            .any(|bound| {
+                let bound = tcx.instantiate_bound_regions_with_erased(bound).trait_ref;
+                only_an_island_meets(self.resolver, typing_env, bound)
+            })
+            && !overridden(tcx, trait_ref.def_id, def);
+        if unmet || unproxied || impossible || pinned || met_in_island {
             return true;
         }
         let output = tcx
@@ -132,4 +145,21 @@ impl<'tcx> Crosser<'_, 'tcx> {
             .output();
         unbuildable_answer(tcx, trait_ref.def_id, output, trait_ref.self_ty())
     }
+}
+
+/// Whether an impl of `declaring` outside the standard library, whose own overrides compute what
+/// the defaults do, overrides its method `def`.
+fn overridden(tcx: TyCtxt<'_>, declaring: DefId, def: DefId) -> bool {
+    let standard = [
+        rustc_span::sym::core,
+        rustc_span::sym::alloc,
+        rustc_span::sym::std,
+    ];
+    tcx.all_impls(declaring)
+        .filter(|implementation| !standard.contains(&tcx.crate_name(implementation.krate)))
+        .any(|implementation| {
+            tcx.associated_item_def_ids(implementation)
+                .iter()
+                .any(|item| tcx.associated_item(*item).trait_item_def_id() == Some(def))
+        })
 }

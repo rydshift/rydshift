@@ -41,6 +41,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_no_std` | held | held | not held | not held |
 | `fixtures_islands::island_options` | held | held | not held | not held |
 | `fixtures_islands::island_ordered` | held | held | not held | not held |
+| `fixtures_islands::island_ordered_in_islands` | held | held | not held | not held |
 | `fixtures_islands::island_output` | held | held | not held | not held |
 | `fixtures_islands::island_panics` | held | held | not held | not held |
 | `fixtures_islands::island_paths` | held | held | not held | not held |
@@ -90,6 +91,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::crossed_hosted` | held | held | not held | not held |
 | `testground_islands::crossed_linked` | held | held | not held | not held |
 | `testground_islands::crossed_ordered` | held | held | not held | not held |
+| `testground_islands::crossed_ordered_in_islands` | held | held | not held | not held |
 | `testground_islands::crossed_paths` | held | held | not held | not held |
 | `testground_islands::crossed_random` | held | held | not held | not held |
 | `testground_islands::crossed_reexports` | held | held | not held | not held |

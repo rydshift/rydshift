@@ -11,7 +11,9 @@ own types in the program's island. So is one that names an item a linked crate c
 translate (`Library::failures`), which the island compiles as it is: regress's `Regex::with_flags`
 reaches memchr's searcher, whose vectors of the x86 target nothing translated has, and the crates
 above call it from the island. A method of a trait's impl is reached through the trait only
-where something calls generic code with a bound that requires the trait of the impl's type, makes
+where something calls generic code with a bound that requires the trait of the impl's type at
+arguments the impl may have, as `PartialEq<Value>` for `&str` answers no `&str: PartialEq<&str>`
+(`classify/bounds.rs`), makes
 a trait object of the trait of a value of the type, or, for `main`'s `Termination`, returns one,
 or where such a bound or trait object requires it in turn, through the trait's supertraits and
 what the impl rustc selects asks, as `io::Error::new`'s `Into<Box<dyn Error>>` requires the

@@ -108,6 +108,8 @@ pub struct Resolver<'tcx> {
     linked_failure_list: Vec<Failure>,
     /// The generic functions of linked crates that only an island runs.
     linked_island_only: BTreeSet<SymbolId>,
+    /// The crate's own items that classification found only an island runs.
+    island_run: RefCell<BTreeSet<SymbolId>>,
     /// The linked crates whose island code runs threads.
     linked_threads: BTreeSet<CrateKey>,
     /// The crates each linked crate links.

@@ -2,17 +2,16 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
-use rustc_hir::def_id::{DefId, LocalDefId};
+use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::Ty;
-use rustc_middle::ty::fast_reject::SimplifiedType;
 use rustc_span::Span;
 use rydshift_ir::island::classification::Owner;
 use rydshift_ir::need::Need;
 use rydshift_ir::symbol::SymbolId;
 
 use super::super::Resolver;
+use super::bounds::Required;
 use super::scan::{Built, type_needs};
 
 /// The needs found so far: by owner, each at most once per place.
@@ -29,10 +28,8 @@ pub(super) struct Found<'r, 'tcx> {
     pub(super) mentioned: BTreeMap<SymbolId, BTreeSet<Owner>>,
     /// The structs and enums of the crate the address of a value of may be read.
     pub(super) addressed: BTreeSet<SymbolId>,
-    /// For each trait and type, what reaches the type's impl of it through the trait; and for
-    /// each trait, what reaches any impl of it so.
-    pub(super) bound: FxHashMap<(DefId, SimplifiedType), BTreeSet<Owner>>,
-    pub(super) bound_trait: FxHashMap<DefId, BTreeSet<Owner>>,
+    /// What reaches the impls of traits through the traits.
+    pub(super) required: Required<'tcx>,
     /// For each struct and enum of the crate, what builds a value of it of fields alone.
     pub(super) built: BTreeMap<SymbolId, Vec<(Owner, Built)>>,
 }

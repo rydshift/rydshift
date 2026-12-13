@@ -58,10 +58,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     let written = family.root().to_owned();
                     let mentioned = family.mentioned.clone();
                     let siblings = family.siblings.iter().map(|sibling| sibling.ty).collect();
-                    self.resolver
-                        .island_values
-                        .borrow_mut()
-                        .found(tcx, family, self.finding)?;
+                    self.resolver.island_values.borrow_mut().found(
+                        self.resolver,
+                        family,
+                        self.finding,
+                    )?;
                     found.push(OwnParameter {
                         ty,
                         parameter: parameter.name.to_string(),
@@ -80,7 +81,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             self.resolver
                 .island_values
                 .borrow_mut()
-                .found(tcx, family, self.finding)?;
+                .found(self.resolver, family, self.finding)?;
             found.push(OwnParameter {
                 ty: object.object,
                 parameter: written(object.lasting(tcx)),

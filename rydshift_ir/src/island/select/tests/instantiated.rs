@@ -116,6 +116,17 @@ fn what_names_linked_code_only_an_island_runs_is_set_aside_with_it() {
 }
 
 #[test]
+fn the_programs_half_of_an_island_value_is_never_set_aside_for_what_it_names() {
+    let mut crate_facts = generic(Reach::Named(BTreeSet::new()));
+    crate_facts.island_callers =
+        BTreeMap::from([(Owner::Item(symbol_id(5)), (symbol_id(6), span_id(40)))]);
+    crate_facts.anchored = BTreeSet::from([symbol_id(5)]);
+    let selection = select(&crate_facts, &enabled(), &symbols());
+    assert!(!selection.set_aside.contains(&symbol_id(5)));
+    assert!(!selection.islands.contains_key(&symbol_id(5)));
+}
+
+#[test]
 fn a_declaration_of_no_item_that_names_linked_code_only_an_island_runs_goes_with_the_island() {
     let mut crate_facts = generic(Reach::Named(BTreeSet::new()));
     crate_facts.island_callers =

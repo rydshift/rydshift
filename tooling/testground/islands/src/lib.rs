@@ -27,6 +27,7 @@ pub mod crossed_held_handles;
 pub mod crossed_hosted;
 pub mod crossed_linked;
 pub mod crossed_ordered;
+pub mod crossed_ordered_in_islands;
 pub mod crossed_paths;
 pub mod crossed_random;
 pub mod crossed_reexports;

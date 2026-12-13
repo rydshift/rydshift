@@ -144,6 +144,7 @@ pub fn declare_crate(
         linked_failures,
         linked_failure_list,
         linked_island_only,
+        island_run: RefCell::default(),
         linked_threads,
         linked_links,
         absent,

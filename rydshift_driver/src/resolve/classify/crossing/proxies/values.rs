@@ -33,6 +33,7 @@ pub(super) mod signature;
 pub(in crate::resolve) mod visible;
 pub(super) mod written;
 
+use crate::resolve::Resolver;
 pub(in crate::resolve) use associated::Associated;
 use folding::{Fixing, Writing};
 pub(super) use mentions::{MENTION_PREFIX, mention_name, mention_slots};
@@ -70,7 +71,7 @@ impl<'tcx> IslandValues<'tcx> {
     /// Keeps `family` and its code, or why it has none.
     pub(super) fn found(
         &mut self,
-        tcx: TyCtxt<'tcx>,
+        resolver: &Resolver<'tcx>,
         family: Family<'tcx>,
         finder: Option<SymbolId>,
     ) -> Result<(), UnproxiedMethod> {
@@ -79,9 +80,11 @@ impl<'tcx> IslandValues<'tcx> {
         if self.families.contains_key(&name) {
             return Ok(());
         }
-        let visible = self.visible.get_or_insert_with(|| Visible::of(tcx));
+        let visible = self
+            .visible
+            .get_or_insert_with(|| Visible::of(resolver.tcx));
         let (text, functions, features) =
-            written::program(tcx, &family, visible, &self.injected_features)?;
+            written::program(resolver, &family, visible, &self.injected_features)?;
         let text = visible.renamed(&text);
         self.features.insert(name.clone(), features);
         for function in functions {
@@ -451,7 +454,7 @@ impl<'tcx> Family<'tcx> {
 /// The items of the program's half of island values the crate holds, each but the island
 /// functions of their methods, which the program calls.
 pub(in crate::resolve) fn anchored(
-    resolver: &crate::resolve::Resolver<'_>,
+    resolver: &Resolver<'_>,
 ) -> BTreeSet<rydshift_ir::symbol::SymbolId> {
     let tcx = resolver.tcx;
     tcx.hir_crate_items(())

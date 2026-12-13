@@ -3,17 +3,17 @@
 
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def::DefKind;
-use rustc_hir::def_id::DefId;
-use rustc_middle::ty::fast_reject::{SimplifiedType, TreatParams, simplify_type};
+use rustc_middle::ty::TraitRef;
 use rydshift_ir::symbol::SymbolId;
 
+use super::bounds::may_answer;
 use crate::resolve::Resolver;
 
-/// For each trait and type asked of it, the first method of a linked impl of the trait for the
-/// type, or for any type, that only an island runs.
+/// For each bound asked of it, the first method of a linked impl that may answer it that only an
+/// island runs.
 pub(super) struct Through<'r, 'tcx> {
     resolver: &'r Resolver<'tcx>,
-    found: FxHashMap<(DefId, SimplifiedType), Option<SymbolId>>,
+    found: FxHashMap<TraitRef<'tcx>, Option<SymbolId>>,
 }
 
 impl<'r, 'tcx> Through<'r, 'tcx> {
@@ -24,24 +24,17 @@ impl<'r, 'tcx> Through<'r, 'tcx> {
         }
     }
 
-    /// The first method of a linked impl of `bound` for `ty` that only an island runs.
-    pub(super) fn island_only(&mut self, bound: DefId, ty: SimplifiedType) -> Option<SymbolId> {
+    /// The first method of a linked impl that may answer `bound` that only an island runs.
+    pub(super) fn island_only(&mut self, bound: TraitRef<'tcx>) -> Option<SymbolId> {
         if !self.resolver.links_island_only() {
             return None;
         }
         let resolver = self.resolver;
-        *self.found.entry((bound, ty)).or_insert_with(|| {
+        *self.found.entry(bound).or_insert_with(|| {
             let tcx = resolver.tcx;
-            tcx.all_impls(bound)
+            tcx.all_impls(bound.def_id)
                 .filter(|implementation| !implementation.is_local())
-                .filter(|implementation| {
-                    let implemented = tcx
-                        .type_of(*implementation)
-                        .instantiate_identity()
-                        .skip_normalization();
-                    simplify_type(tcx, implemented, TreatParams::InstantiateWithInfer)
-                        .is_none_or(|simplified| simplified == ty)
-                })
+                .filter(|implementation| may_answer(tcx, *implementation, bound))
                 .flat_map(|implementation| tcx.associated_item_def_ids(implementation))
                 .filter(|item| tcx.def_kind(**item) == DefKind::AssocFn)
                 .filter_map(|item| resolver.symbol_of(*item))

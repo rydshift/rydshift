@@ -2,6 +2,7 @@
 //! may have no exact form for. A need is read off rustc's own types and THIR, so an item
 //! that has one never has to be resolved to find it.
 
+mod bounds;
 mod built;
 pub(in crate::resolve) mod crossing;
 mod forced;
@@ -10,6 +11,7 @@ mod found;
 mod handles;
 mod home;
 mod implied;
+mod island_run;
 pub(crate) mod layout;
 mod linked_place;
 mod placement;
@@ -21,9 +23,8 @@ mod type_needs;
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::{LOCAL_CRATE, LocalDefId};
-use rydshift_ir::backend::IslandCrossing;
+use rydshift_ir::backend::Capabilities;
 use rydshift_ir::island::classification::{Owner, PlatformCall, Session};
 use rydshift_ir::island::manifest::Unit;
 use rydshift_ir::island::path::Forced;
@@ -32,6 +33,7 @@ use rydshift_ir::symbol::SymbolId;
 use super::Resolver;
 use super::items::free_items;
 use super::thread_local::ThreadLocalPart;
+use bounds::Required;
 use forced::forced_items;
 use foreign::foreign_imports;
 use found::Found;
@@ -44,14 +46,16 @@ use scanned::{FoundData, IslandScan};
 use through::Through;
 
 /// Scans the crate's declarations and THIR bodies once for classification. Symbols must already
-/// be declared. `crossing` is what of the build's islands decides what crosses to them, where it
-/// has them. Call `ScannedCrate::finalize` to build a `Classification` for a given `seeded` set.
-pub fn scan_crate(
-    resolver: &Resolver<'_>,
+/// be declared. `capabilities` say what the back end expresses, and what of the build's islands
+/// decides what crosses to them. Call `ScannedCrate::finalize` to build a `Classification` for a
+/// given `seeded` set.
+pub fn scan_crate<'tcx>(
+    resolver: &Resolver<'tcx>,
     modules: &[LocalDefId],
     forced: &Forced,
-    crossing: Option<IslandCrossing>,
-) -> ScannedCrate {
+    capabilities: &Capabilities,
+) -> ScannedCrate<'tcx> {
+    let crossing = capabilities.islands.crossing();
     let tcx = resolver.tcx;
     let forced = forced_items(resolver, forced);
     for error in &forced.errors {
@@ -67,8 +71,7 @@ pub fn scan_crate(
         touched: BTreeMap::new(),
         mentioned: BTreeMap::new(),
         addressed: BTreeSet::new(),
-        bound: FxHashMap::default(),
-        bound_trait: FxHashMap::default(),
+        required: Required::default(),
         built: BTreeMap::new(),
     };
     for module in modules {
@@ -125,7 +128,7 @@ pub fn scan_crate(
                 scanned
                     .bounds
                     .iter()
-                    .filter_map(|(bound, ty)| through.island_only(*bound, *ty)),
+                    .filter_map(|bound| through.island_only(*bound)),
             )
             .collect();
         linked_threads = linked_threads
@@ -137,9 +140,8 @@ pub fn scan_crate(
                 .entry(by)
                 .or_insert_with(|| (symbol, resolver.span(tcx.def_span(def))));
         }
-        for (bound, ty) in scanned.bounds {
-            found.bound_trait.entry(bound).or_default().insert(by);
-            found.bound.entry((bound, ty)).or_default().insert(by);
+        for bound in scanned.bounds {
+            found.required.add(tcx, bound, by);
         }
         for built in scanned.built {
             if let Some(adt) = resolver.symbol_of(built.adt) {
@@ -264,8 +266,7 @@ pub fn scan_crate(
             touched: found.touched,
             mentioned: found.mentioned,
             addressed: found.addressed,
-            bound: found.bound,
-            bound_trait: found.bound_trait,
+            required: found.required,
             built: found.built,
         },
         enclosing,
@@ -273,6 +274,7 @@ pub fn scan_crate(
         island_callers,
         linked_threads,
         session,
+        expresses: capabilities.expresses.clone(),
         island,
     }
 }

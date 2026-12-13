@@ -5,7 +5,6 @@ use std::collections::BTreeSet;
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId};
-use rustc_middle::ty::fast_reject::{SimplifiedType, TreatParams, simplify_type};
 use rustc_span::sym;
 use rydshift_ir::island::classification::{Owner, Reach};
 use rydshift_ir::symbol::SymbolId;
@@ -89,12 +88,9 @@ impl Found<'_, '_> {
             DefKind::Fn | DefKind::Const | DefKind::Static { .. } => true,
             DefKind::AssocFn => match self.implemented(def) {
                 Some(Implemented::Destructor) => false,
-                Some(Implemented::Trait(bound, Some(ty))) => {
-                    named.extend(self.bound.get(&(bound, ty)).into_iter().flatten().copied());
-                    true
-                }
-                Some(Implemented::Trait(bound, None)) => {
-                    named.extend(self.bound_trait.get(&bound).into_iter().flatten().copied());
+                Some(Implemented::Trait(bound)) => {
+                    let implementation = tcx.local_parent(def).to_def_id();
+                    named.extend(self.required.answered_by(tcx, implementation, bound));
                     true
                 }
                 None => true,
@@ -160,8 +156,7 @@ impl Found<'_, '_> {
                 .all(|adt| named(adt.did()))
     }
 
-    /// Of a method of a trait's impl, the trait and the impl's type as rustc simplifies it,
-    /// which a blanket impl has none of. `None` for a method of a type's own impl.
+    /// Of a method of a trait's impl, the trait. `None` for a method of a type's own impl.
     fn implemented(&self, def: LocalDefId) -> Option<Implemented> {
         let tcx = self.resolver.tcx;
         let implementation = tcx.local_parent(def);
@@ -172,19 +167,12 @@ impl Found<'_, '_> {
         if tcx.lang_items().drop_trait() == Some(bound) {
             return Some(Implemented::Destructor);
         }
-        let ty = tcx
-            .type_of(implementation)
-            .instantiate_identity()
-            .skip_normalization();
-        Some(Implemented::Trait(
-            bound,
-            simplify_type(tcx, ty, TreatParams::InstantiateWithInfer),
-        ))
+        Some(Implemented::Trait(bound))
     }
 }
 
 /// What a method of a trait's impl implements.
 enum Implemented {
     Destructor,
-    Trait(DefId, Option<SimplifiedType>),
+    Trait(DefId),
 }
