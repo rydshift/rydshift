@@ -90,10 +90,12 @@ pub fn main() {
         walked(&answered) == answered.keys().cloned().collect::<Vec<_>>()
     );
     let (made, order) = built(20);
+    // Whether the room of the entry taken out is room again depends on where the random keys of
+    // the hasher put its neighbours.
     println!(
         "{} {} {}",
         made.len(),
-        made.capacity(),
+        matches!(made.capacity(), 27 | 28),
         made.keys().cloned().collect::<Vec<_>>() == order
     );
     // Room beyond what the map holds crosses with it.
