@@ -7,7 +7,7 @@ use super::super::classification::homes::Place;
 use super::super::classification::records::{Record, RecordCodec, RecordCrossing};
 use super::super::manifest::Injection;
 use super::bridged::{bridged_impls, host_wire, relayed_impls};
-use super::lent::{kept_copying, lent_codec};
+use super::lent::{kept_codec, lent_codec};
 use super::records::{
     borrowing_giving, owned_lending, record_decoding, record_encoding, record_forgetting,
     record_giving,
@@ -52,8 +52,8 @@ pub fn codecs_module(records: &[&Record]) -> String {
                     source.push_str(&lent_codec(record, shape, *lifetimes));
                 }
             }
-            RecordCodec::Kept { lifetimes } => {
-                source.push_str(&kept_copying(record, *lifetimes));
+            RecordCodec::Kept { lifetimes, copied } => {
+                source.push_str(&kept_codec(record, *lifetimes, *copied));
             }
             RecordCodec::Bridged { host, .. } => {
                 let (own, host) = (format!("crate::{WIRE_MODULE}"), host_wire(host));

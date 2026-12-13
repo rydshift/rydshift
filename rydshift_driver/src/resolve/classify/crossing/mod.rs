@@ -5,7 +5,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use rustc_hir::def_id::LocalDefId;
-use rustc_middle::ty::{FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, UintTy};
+use rustc_middle::ty::{
+    FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, TypingEnv, UintTy,
+};
 use rydshift_ir::backend::{IslandCrossing, IslandMemory};
 use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::island::classification::handles::HandleType;
@@ -345,7 +347,16 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         if self.handle(ty, &mut Walked::default()) {
             return match (self.behind, ty.kind()) {
                 (Behind::Shared, TyKind::Adt(adt, _)) => self.kept_copy(ty, *adt, walked),
-                (Behind::Owned | Behind::Shared, _) => Err(Refused::of(ty, Some(Why::Held))),
+                // A struct or an enum moves it through its codec, which names its size.
+                (Behind::Moved, TyKind::Adt(adt, _))
+                    if !self.walking.is_empty()
+                        && ty.is_sized(tcx, TypingEnv::fully_monomorphized()) =>
+                {
+                    self.kept_codec(ty, *adt, walked)
+                }
+                (Behind::Owned | Behind::Shown | Behind::Shared | Behind::Moved, _) => {
+                    Err(Refused::of(ty, Some(Why::Held)))
+                }
             };
         }
         match ty.kind() {

@@ -36,7 +36,7 @@ pub(super) fn bridged_impls(
     if lends {
         let (decoding, decoded, required) = generics(record, &format!("{from}::Decode"), UNKEYED);
         source.push_str(&format!(
-            "impl{decoding} {to}::Decode for {decoded}{required} {{ fn decode(input: &mut {to}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {to}::Malformed> {{ let mut bridged = {from}::Input::new(input.rest()); let value = <Self as {from}::Decode>::decode(&mut bridged).map_err(|malformed| {{ let (kind, detail) = malformed.parts(); {to}::Malformed::from_parts(kind, detail) }})?; *input = {to}::Input::new(bridged.rest()); crate::__rydshift_extern_core::result::Result::Ok(value) }} }} "
+            "impl{decoding} {to}::Decode for {decoded}{required} {{ fn decode(input: &mut {to}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {to}::Malformed> {{ let mut bridged = {from}::Input::continued(input.rest(), input.gives_up()); let value = <Self as {from}::Decode>::decode(&mut bridged).map_err(|malformed| {{ let (kind, detail) = malformed.parts(); {to}::Malformed::from_parts(kind, detail) }})?; *input = {to}::Input::continued(bridged.rest(), input.gives_up()); crate::__rydshift_extern_core::result::Result::Ok(value) }} }} "
         ));
         let (forgetting, forgotten, required) =
             generics(record, &format!("{from}::Forget"), UNKEYED);
@@ -51,7 +51,7 @@ pub(super) fn bridged_impls(
 /// that holds it, by the record's codec. A value lent for what it borrows is in no such type.
 pub(super) fn relayed_impls(record: &Record) -> String {
     let (lifetimes, gives, lends) = match record.codec {
-        RecordCodec::Kept { lifetimes } => (lifetimes, false, true),
+        RecordCodec::Kept { lifetimes, .. } => (lifetimes, true, true),
         RecordCodec::Fields {
             crossing: RecordCrossing::Borrowing { lifetimes, ways },
             ..

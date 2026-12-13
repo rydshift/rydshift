@@ -38,7 +38,7 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
         )
     };
     match given {
-        Shape::Part(GivenPart::Encoded) => given_value(value),
+        Shape::Part(GivenPart::Encoded | GivenPart::Held) => given_value(value),
         Shape::Part(GivenPart::ShownError) => encode(&format!("{wire}::error::show({value})")),
         Shape::Part(GivenPart::Handle) => encode(&format!("{wire}::handle::give({value})")),
         Shape::Part(GivenPart::Shown) => encode(&format!("{wire}::handle::show({value})")),

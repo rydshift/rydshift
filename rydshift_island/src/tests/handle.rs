@@ -6,10 +6,10 @@ use std::{boxed::Box, vec, vec::Vec};
 
 use crate::wire::handle::{
     Address, Elements, Placed, borrow, borrow_elements, borrow_elements_mut, borrow_mut,
-    borrow_placed, borrow_placed_mut, give, give_boxed, release, release_placed, show,
+    borrow_placed, borrow_placed_mut, copied, give, give_boxed, release, release_placed, show,
     show_elements, take,
 };
-use crate::wire::{Decode, Encode, Input};
+use crate::wire::{Decode, Encode, Input, Malformed};
 
 /// A value that counts how many times it is dropped.
 struct Counted {
@@ -42,6 +42,54 @@ fn a_value_given_is_the_value_taken_back_and_is_dropped_once() {
     // SAFETY: `address` was given for a `Counted` just now, and is taken back once.
     let taken: Counted = unsafe { take(address) };
     assert_eq!(taken.value, 7);
+    drop(taken);
+    assert_eq!(drops.get(), 1);
+}
+
+/// Reads a value as the codec the compiler writes for one the island keeps does.
+impl Decode for Counted {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        let address = Address::decode(input)?;
+        // SAFETY: each test hands over an address given for a `Counted`, once where it is given
+        // up, and forgets the copy of one that is not.
+        Ok(unsafe {
+            if input.gives_up() {
+                take(address)
+            } else {
+                copied(address)
+            }
+        })
+    }
+}
+
+#[test]
+fn a_value_inside_another_is_moved_where_the_host_gives_it_up_and_copied_where_it_lends_it() {
+    let (value, drops) = counted(7);
+    let mut bytes = Vec::new();
+    assert_eq!(1_u8.encode(&mut bytes), Ok(()));
+    assert_eq!(give(value).encode(&mut bytes), Ok(()));
+    let lent = Option::<Counted>::decode(&mut Input::new(&bytes));
+    assert!(matches!(&lent, Ok(Some(lent)) if lent.value == 7));
+    std::mem::forget(lent);
+    let mut input = Input::new(&bytes);
+    let taken = input.giving_up(Option::<Counted>::decode);
+    assert!(matches!(&taken, Ok(Some(taken)) if taken.value == 7));
+    assert!(!input.gives_up());
+    assert_eq!(drops.get(), 0);
+    drop(taken);
+    assert_eq!(drops.get(), 1);
+}
+
+#[test]
+fn what_a_value_was_read_of_is_dropped_where_the_rest_of_it_is_malformed() {
+    let (value, drops) = counted(1);
+    let mut bytes = Vec::new();
+    assert_eq!(give(value).encode(&mut bytes), Ok(()));
+    bytes.push(2);
+    let mut input = Input::new(&bytes);
+    let taken = input.giving_up(<(Counted, bool)>::decode);
+    assert!(taken.is_err());
+    assert!(!input.gives_up());
     drop(taken);
     assert_eq!(drops.get(), 1);
 }

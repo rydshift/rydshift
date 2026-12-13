@@ -70,7 +70,7 @@ fn a_record_generic_over_what_only_a_marker_names_is_written_at_any_of_it() {
 }
 
 #[test]
-fn a_value_kept_of_a_type_generic_over_what_only_a_marker_names_is_copied_at_any_of_it() {
+fn a_value_kept_of_a_type_generic_over_what_only_a_marker_names_crosses_at_any_of_it() {
     let mut failure = record("Failure", RecordShape::Struct(Fields::Unit));
     failure.parameters = vec![RecordParameter::Type {
         name: "S".to_owned(),
@@ -79,10 +79,14 @@ fn a_value_kept_of_a_type_generic_over_what_only_a_marker_names_is_copied_at_any
         read: false,
     }];
     failure.bounds = vec!["S: crate::Style".to_owned()];
-    failure.codec = RecordCodec::Kept { lifetimes: 0 };
+    failure.codec = RecordCodec::Kept {
+        lifetimes: 0,
+        copied: false,
+    };
     let written = codecs_module(&[&failure]);
     for expected in [
         "impl<S> crate::__rydshift_wire::Decode for super::Failure<S> where S: crate::Style {",
+        "impl<S> crate::__rydshift_wire::Give for super::Failure<S> where S: crate::Style {",
         "impl<S> crate::__rydshift_wire::Forget for super::Failure<S> where S: crate::Style {",
     ] {
         assert!(written.contains(expected), "{expected} in {written}");

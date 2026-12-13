@@ -324,7 +324,7 @@ fn what_reaches_into_a_kept_value_and_cannot_be_an_island_is_reported_where_it_d
             .collect::<Vec<_>>(),
         [(
             span_id(40),
-            "rydshift: the values of `item2` stay in the island, and `item4` cannot be an island function to reach into one: its parameter `buffers` is a `Vec<Buffer>`, and a `Buffer` stays in the island, and crosses by value by itself or in a container of the standard library, which is not what holds it"
+            "rydshift: the values of `item2` stay in the island, and `item4` cannot be an island function to reach into one: its parameter `buffers` is a `Vec<Buffer>`, and a `Buffer` stays in the island, and crosses with what holds it only where that is moved or lent to the island"
         )]
     );
 }

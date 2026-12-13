@@ -1,7 +1,8 @@
 //@ flags: --islands
 // A struct, an enum or a union with a need keeps its values in the island, and translated code
-// holds each by a handle. A handle crosses by itself, by reference, in a container of the standard
-// library, or in what is lent behind a shared reference, and nothing else that crosses holds one.
+// holds each by a handle. A handle crosses by itself, by reference, or with what holds it where
+// that is moved or lent to the island, and not in what a reference given back refers to, whose copy
+// on the other side would hold it beside it.
 // A type that is generic over a type has no handles: its values never leave the island.
 
 /// A labelled number behind a raw pointer.
@@ -29,9 +30,10 @@ pub struct Numbered<T> {
     pub value: T,
 }
 
-pub fn label(cell: Numbered<Cell>) -> String {
-    format!("{} {}", cell.number, cell.value.label)
-    //~^ ERROR rydshift: the values of `Cell` stay in the island, and `label` cannot be an island function to reach into one: its parameter `cell` is a `Numbered<Cell>`, and a `Cell` stays in the island, and crosses by value by itself or in a container of the standard library, which is not what holds it
+pub fn labelled(cell: &Numbered<Cell>) -> &Numbered<Cell> {
+    assert!(!cell.value.label.is_empty());
+    //~^ ERROR rydshift: the values of `Cell` stay in the island, and `labelled` cannot be an island function to reach into one: it returns a `&Numbered<Cell>`, and a `Cell` stays in the island, and crosses with what holds it only where that is moved or lent to the island
+    cell
 }
 
 pub fn pair(left: &str, right: &str) -> (Cell, Cell) {

@@ -53,6 +53,7 @@ pub mod proxy;
 pub mod shared;
 pub mod taken;
 
+use crate::__rydshift_extern_core::mem;
 use crate::__rydshift_extern_std::convert::{TryFrom, TryInto};
 use crate::__rydshift_extern_std::fmt;
 use crate::__rydshift_extern_std::{string::String, vec::Vec};
@@ -272,11 +273,36 @@ impl fmt::Display for Fault {
 /// The bytes a call was handed, read from the front.
 pub struct Input<'bytes> {
     bytes: &'bytes [u8],
+    gives_up: bool,
 }
 
 impl<'bytes> Input<'bytes> {
     pub fn new(bytes: &'bytes [u8]) -> Self {
-        Input { bytes }
+        Input::continued(bytes, false)
+    }
+
+    /// What another crate's codec left of a call's bytes, or leaves another's, read on as they
+    /// were.
+    pub fn continued(bytes: &'bytes [u8], gives_up: bool) -> Self {
+        Input { bytes, gives_up }
+    }
+
+    /// Whether the host gives up the values the island keeps in what is being read: each is
+    /// moved out of where it is kept, and is otherwise read as a copy of it there.
+    pub fn gives_up(&self) -> bool {
+        self.gives_up
+    }
+
+    /// What `read` reads of a value the host gives up, the values the island keeps in it among
+    /// it.
+    pub fn giving_up<Value>(
+        &mut self,
+        read: impl FnOnce(&mut Self) -> Result<Value, Malformed>,
+    ) -> Result<Value, Malformed> {
+        let outer = mem::replace(&mut self.gives_up, true);
+        let value = read(self);
+        self.gives_up = outer;
+        value
     }
 
     /// What is left to read, which a linked crate's codec reads on from.

@@ -61,7 +61,7 @@ impl Record {
         match self.codec {
             RecordCodec::Fields { crossing, .. } => crossing,
             RecordCodec::Bridged { ways, .. } => RecordCrossing::Bytes { ways },
-            RecordCodec::Kept { .. } => RecordCrossing::Bytes { ways: Ways::Lent },
+            RecordCodec::Kept { .. } => RecordCrossing::Bytes { ways: Ways::Both },
         }
     }
 
@@ -92,8 +92,13 @@ impl Record {
                     ways: others,
                 },
             ) if host == others_host => *ways = ways.and(*others),
-            (RecordCodec::Kept { lifetimes }, RecordCodec::Kept { lifetimes: others })
-                if lifetimes == others => {}
+            (
+                RecordCodec::Kept { lifetimes, copied },
+                RecordCodec::Kept {
+                    lifetimes: others,
+                    copied: others_copied,
+                },
+            ) if lifetimes == others && copied == others_copied => {}
             (
                 RecordCodec::Fields { .. } | RecordCodec::Bridged { .. } | RecordCodec::Kept { .. },
                 _,
@@ -118,10 +123,11 @@ pub enum RecordCodec {
     /// As plain data crossing `ways`, through the codec of the linked crate `host`, which
     /// declares the type and alone can name its fields.
     Bridged { host: String, ways: Ways },
-    /// A value the island keeps, generic over `lifetimes` lifetimes, inside a value lent behind a
-    /// shared reference: read as a copy of the value where it is kept, by its handle, and let go
-    /// of without its destructor.
-    Kept { lifetimes: usize },
+    /// A value the island keeps, generic over `lifetimes` lifetimes, inside a value of another
+    /// type, written as its handle. Lent behind a shared reference, or of a type that is `Copy`,
+    /// which is `copied`, it is read as a copy of the value where it is kept; taken with what
+    /// holds it, it is moved out of there.
+    Kept { lifetimes: usize, copied: bool },
 }
 
 /// How a value of a record's type crosses.

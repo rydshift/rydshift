@@ -9,6 +9,7 @@ use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::island::classification::records::{Ways, Writer};
 use rydshift_ir::std_item::StdTrait;
 
+use super::lending::Behind;
 use super::proxies::values::is_values_module;
 use super::{Crosser, Walked};
 use crate::resolve::selection::{holds, std_trait_def};
@@ -29,7 +30,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
             };
             let mut crossed = Walked::default();
             // One that cannot cross as its value is held by its handle, as any payload is.
-            if self.value(ty, &mut crossed, Ways::Both).is_err() {
+            let value = self.where_it_is(Behind::Owned, |crosser| {
+                crosser.value(ty, &mut crossed, Ways::Both)
+            });
+            if value.is_err() {
                 continue;
             }
             walked.records.extend(crossed.records);

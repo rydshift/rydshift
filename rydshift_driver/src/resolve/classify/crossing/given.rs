@@ -8,6 +8,7 @@ use rydshift_ir::island::classification::shape::Shape;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::StdAssociatedType;
 
+use super::lending::Behind;
 use super::normalized::field_type;
 use super::parts::Direction;
 use super::{Crosser, Refused, Walked, os_text};
@@ -72,12 +73,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
         self.addressed(ty, borrowed)?;
         // The program reads what the reference refers to and holds none of it: a shared
         // allocation in it is shown, which the island holds still.
-        match borrowed.kind() {
+        self.where_it_is(Behind::Shown, |crosser| match borrowed.kind() {
             TyKind::Str => Ok(()),
-            TyKind::Slice(element) => self.encoded(*element, walked),
-            _ if os_text(self.tcx(), borrowed) => Ok(()),
-            _ => self.encoded(borrowed, walked),
-        }
+            TyKind::Slice(element) => crosser.encoded(*element, walked),
+            _ if os_text(crosser.tcx(), borrowed) => Ok(()),
+            _ => crosser.encoded(borrowed, walked),
+        })
         .map(|()| Given::ENCODED)
     }
 
@@ -174,9 +175,13 @@ impl<'tcx> Crosser<'_, 'tcx> {
         self.encoded(owned, walked)
     }
 
-    /// Checks that `ty`, a part of what a function gives back, crosses as bytes.
+    /// Checks that `ty`, a part of what a function gives back, crosses as bytes, with what the
+    /// island keeps in it by its handle where what holds it is moved.
     pub(super) fn encoded(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<(), Refused> {
-        if self.given(ty, walked)?.is_encoded() {
+        let given = self.given(ty, walked)?;
+        let moved = self.behind == Behind::Moved
+            && !given.any(&|part| !matches!(part, GivenPart::Encoded | GivenPart::Held));
+        if given.is_encoded() || moved {
             Ok(())
         } else {
             Err(Refused::of(ty, Some(Why::Held)))
@@ -201,6 +206,11 @@ impl<'tcx> Direction<'tcx> for Giving {
         walked: &mut Walked,
     ) -> Result<Option<Given>, Refused> {
         if crosser.handle(ty, walked) {
+            // In a struct or an enum it is written by that one's codec, through its own.
+            if crosser.behind == Behind::Moved {
+                crosser.value(ty, walked, Ways::Given)?;
+                return Ok(Some(Shape::Part(GivenPart::Held)));
+            }
             return Ok(Some(Given::HANDLE));
         }
         if let TyKind::Ref(_, borrowed, mutability) = ty.kind() {
@@ -211,7 +221,9 @@ impl<'tcx> Direction<'tcx> for Giving {
             };
         }
         match crosser.std_type(ty) {
-            Some(StdType::Cow) => crosser.cow(ty, walked)?,
+            Some(StdType::Cow) => {
+                crosser.where_it_is(Behind::Shown, |crosser| crosser.cow(ty, walked))?;
+            }
             Some(StdType::IoError) => crosser.payloads_crossing(walked),
             Some(StdType::FromUtf8Error) => {}
             Some(_) | None => return Ok(None),
@@ -228,10 +240,17 @@ impl<'tcx> Direction<'tcx> for Giving {
         walked: &mut Walked,
     ) -> Result<(), Refused> {
         match ty.kind() {
-            TyKind::Adt(adt, arguments) if crosser.holds_borrow(ty) => crosser
-                .borrowing_record(ty, *adt, arguments, walked, Ways::Given)
-                .map_err(|refused| refused.seeding(crosser.holdable(*adt))),
+            TyKind::Adt(adt, arguments) if crosser.holds_borrow(ty) => {
+                let held = crosser.holdable(*adt);
+                crosser
+                    .where_it_is(crosser.field_behind(held), |crosser| {
+                        crosser.borrowing_record(ty, *adt, arguments, walked, Ways::Given)
+                    })
+                    .map_err(|refused| refused.seeding(held))
+            }
             _ => crosser.value(ty, walked, Ways::Given),
         }
     }
+
+    const HELD: GivenPart = GivenPart::Held;
 }

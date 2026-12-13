@@ -23,6 +23,7 @@ pub mod crossed_failures;
 pub mod crossed_generics;
 pub mod crossed_given_handles;
 pub mod crossed_hashed;
+pub mod crossed_held_handles;
 pub mod crossed_hosted;
 pub mod crossed_linked;
 pub mod crossed_ordered;

@@ -9,6 +9,7 @@ use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::island::classification::shape::{Part, Shape};
 use rydshift_ir::std_item::StdType;
 
+use super::lending::Behind;
 use super::{Crosser, LONGEST_TUPLE, Refused, Walked, is_global_allocator};
 
 /// The way a value crosses, which says how what is no container crosses.
@@ -26,13 +27,17 @@ pub(super) trait Direction<'tcx> {
         walked: &mut Walked,
     ) -> Result<Option<Shape<Self::Part>>, Refused>;
 
-    /// Checks that `ty`, which is no container, crosses as bytes.
+    /// Checks that `ty`, which is no container, crosses as bytes, each value the island keeps in
+    /// it by its handle.
     fn bytes(
         &self,
         crosser: &mut Crosser<'_, 'tcx>,
         ty: Ty<'tcx>,
         walked: &mut Walked,
     ) -> Result<(), Refused>;
+
+    /// What crosses as bytes with values the island keeps in it.
+    const HELD: Self::Part;
 }
 
 /// What a function takes by value, or is lent to change, which its ways tell apart.
@@ -71,6 +76,8 @@ impl<'tcx> Direction<'tcx> for Taking {
     ) -> Result<(), Refused> {
         crosser.value(ty, walked, self.ways)
     }
+
+    const HELD: TakenPart = TakenPart::Held;
 }
 
 impl<'tcx> Crosser<'_, 'tcx> {
@@ -83,6 +90,18 @@ impl<'tcx> Crosser<'_, 'tcx> {
         ways: Ways,
     ) -> Result<Taken, Refused> {
         self.parts(&Taking { ways }, ty, walked)
+    }
+
+    /// What `walk` finds of a value that is where `behind` says.
+    pub(super) fn where_it_is<Found>(
+        &mut self,
+        behind: Behind,
+        walk: impl FnOnce(&mut Self) -> Found,
+    ) -> Found {
+        let outer = std::mem::replace(&mut self.behind, behind);
+        let found = walk(self);
+        self.behind = outer;
+        found
     }
 
     /// The parts of a value of type `ty` as they cross `direction`.
@@ -198,7 +217,19 @@ impl<'tcx> Crosser<'_, 'tcx> {
         ty: Ty<'tcx>,
         walked: &mut Walked,
     ) -> Result<Shape<Crossing::Part>, Refused> {
-        direction.bytes(self, ty, walked)?;
-        Ok(Shape::ENCODED)
+        // A part of a struct or an enum is written by its codec, which what holds it answers for.
+        if !self.walking.is_empty() {
+            return direction.bytes(self, ty, walked).map(|()| Shape::ENCODED);
+        }
+        let behind = match self.behind {
+            Behind::Shown => Behind::Shown,
+            Behind::Owned | Behind::Shared | Behind::Moved => Behind::Moved,
+        };
+        self.where_it_is(behind, |crosser| direction.bytes(crosser, ty, walked))?;
+        Ok(Shape::Part(if self.holds_kept(ty) {
+            Crossing::HELD
+        } else {
+            Crossing::Part::ENCODED
+        }))
     }
 }

@@ -30,6 +30,9 @@ pub(super) fn take(taken: &Taken, input: &str, depth: usize) -> String {
     };
     match taken {
         Shape::Part(TakenPart::Encoded) => read,
+        Shape::Part(TakenPart::Held) => {
+            format!("{wire}::Input::giving_up({input}, {wire}::Decode::decode)?")
+        }
         Shape::Part(TakenPart::Moved) => format!("unsafe {{ {wire}::handle::take({read}) }}"),
         Shape::Part(TakenPart::Copied) => {
             format!("*unsafe {{ {wire}::handle::borrow_placed({read}) }}")

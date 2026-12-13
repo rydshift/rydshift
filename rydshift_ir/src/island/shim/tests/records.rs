@@ -417,22 +417,38 @@ fn the_codecs_of_one_module_are_written_together_before_its_end() {
 }
 
 #[test]
-fn a_value_the_island_keeps_inside_one_lent_is_read_as_a_copy_where_it_is_kept() {
-    let kept = Record {
+fn a_value_the_island_keeps_inside_another_crosses_by_its_handle() {
+    let kept = |copied: bool| Record {
         name: "super::Words".to_owned(),
         parameters: Vec::new(),
         bounds: Vec::new(),
         through: Vec::new(),
         relays: BTreeSet::new(),
         place: place(),
-        codec: RecordCodec::Kept { lifetimes: 1 },
+        codec: RecordCodec::Kept {
+            lifetimes: 1,
+            copied,
+        },
         uses: BTreeSet::new(),
     };
     let wire = "crate::__rydshift_wire";
-    assert_eq!(
-        codecs_module(&[&kept]),
+    let copy = format!("unsafe {{ {wire}::handle::copied(address) }}");
+    let moved = codecs_module(&[&kept(false)]);
+    for expected in [
+        format!("impl {wire}::Encode for super::Words<'_> {{"),
+        format!("{wire}::Encode::encode(&{wire}::handle::show(self), output)"),
+        format!("impl {wire}::Give for super::Words<'_> {{"),
+        format!("{wire}::Encode::encode(&{wire}::handle::give(self), output)"),
         format!(
-            "mod __rydshift_codecs {{ impl {wire}::Decode for super::Words<'_> {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ let address = <{wire}::handle::Address as {wire}::Decode>::decode(input)?; crate::__rydshift_extern_core::result::Result::Ok(unsafe {{ {wire}::handle::copied(address) }}) }} }} impl {wire}::Forget for super::Words<'_> {{ fn forget(self) {{ crate::__rydshift_extern_core::mem::forget(self) }} }}  }}"
-        )
-    );
+            "Result::Ok(if input.gives_up() {{ unsafe {{ {wire}::handle::take(address) }} }} else {{ {copy} }})"
+        ),
+        format!(
+            "impl {wire}::Forget for super::Words<'_> {{ fn forget(self) {{ crate::__rydshift_extern_core::mem::forget(self) }} }}"
+        ),
+    ] {
+        assert!(moved.contains(&expected), "{expected} in {moved}");
+    }
+    // One of a `Copy` type stays the host's however it is read.
+    let copied = codecs_module(&[&kept(true)]);
+    assert!(copied.contains(&format!("Result::Ok({copy})")), "{copied}");
 }

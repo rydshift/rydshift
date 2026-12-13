@@ -331,8 +331,8 @@ pub enum Why {
     OwnedInBorrow,
     /// An array whose length is a parameter.
     UnknownLength,
-    /// A value of it stays in an island, and the handle to it crosses only by itself, or in
-    /// what is lent behind a shared reference.
+    /// A value of it stays in an island, and what holds it crosses as a copy the island would
+    /// hold beside it.
     Held,
     /// A value of it stays in an island and may change through a shared reference, which the
     /// copy of it a value lent behind one holds would not.
@@ -380,7 +380,7 @@ impl fmt::Display for Why {
             Why::OwnedInBorrow => formatter.write_str("is owned beside what is borrowed"),
             Why::UnknownLength => formatter.write_str("has a length that is not known"),
             Why::Held => formatter.write_str(
-                "stays in the island, and crosses by value by itself or in a container of the standard library, which is not what holds it",
+                "stays in the island, and crosses with what holds it only where that is moved or lent to the island",
             ),
             Why::Interior => formatter.write_str(
                 "stays in the island and may change through a shared reference, which the copy lent in its place would not",

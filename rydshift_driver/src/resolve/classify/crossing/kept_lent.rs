@@ -76,7 +76,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     Some(Why::ShowsLent)
                 }
                 TyKind::Ref(_, borrowed, _) if self.kept_behind(*borrowed) => None,
-                _ if self.handle(part, &mut Walked::default()) => None,
+                _ if self.holds_unnamed_kept(part) => None,
                 _ => continue,
             };
             let borrowed = regions(part);
@@ -120,7 +120,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             // What a function pointer takes, under lifetimes of its own, the value does not hold.
             if stored.is_empty()
                 || part.has_escaping_bound_vars()
-                || !self.handle(part, &mut Walked::default())
+                || !self.holds_unnamed_kept(part)
                 || !mutability.is_mut()
                     && tcx
                         .erase_and_anonymize_regions(part)
@@ -197,6 +197,16 @@ impl<'tcx> Crosser<'_, 'tcx> {
             | Lend::Formatter
             | Lend::Proxy { .. } => false,
         }
+    }
+
+    /// Whether `ty` is a value the island keeps, or a struct or an enum that crosses field by
+    /// field and may hold one its arguments do not name, which borrows no more than it does.
+    fn holds_unnamed_kept(&self, ty: Ty<'tcx>) -> bool {
+        self.handle(ty, &mut Walked::default())
+            || matches!(ty.kind(), TyKind::Adt(..))
+                && self.std_type(ty).is_none()
+                && !ty.has_escaping_bound_vars()
+                && self.holds_kept(ty)
     }
 
     /// Whether `ty` is a value the island keeps, or a slice of them, which a reference reaches

@@ -104,6 +104,9 @@ pub enum GivenPart {
     ShownError,
     /// A value the island keeps, written as the handle the host holds it by from then on.
     Handle,
+    /// As bytes, through its codec, by value, with each value the island keeps in it written as
+    /// the handle the host holds it by from then on.
+    Held,
     /// A reference to a value the island keeps, written as where the value is.
     Shown,
     /// A slice of values the island keeps, written as where its elements are and how many.
@@ -129,6 +132,9 @@ impl Given {
 pub enum TakenPart {
     /// From its bytes, through its codec.
     Encoded,
+    /// From its bytes, through its codec, with each value the island keeps in it by the handle
+    /// the host gives up.
+    Held,
     /// A value the island keeps, by the handle the host gives up.
     Moved,
     /// A value the island keeps of a type that is `Copy`, copied out of where the host keeps
@@ -148,6 +154,7 @@ impl Taken {
     pub fn given_back(&self) -> Given {
         self.map(&|part| match part {
             TakenPart::Encoded => GivenPart::Encoded,
+            TakenPart::Held => GivenPart::Held,
             TakenPart::Moved | TakenPart::Copied => GivenPart::Handle,
         })
     }

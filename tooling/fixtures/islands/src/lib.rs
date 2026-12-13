@@ -28,6 +28,7 @@ pub mod island_generics;
 pub mod island_given_handles;
 pub mod island_handles;
 pub mod island_hashed;
+pub mod island_held_handles;
 pub mod island_helpers;
 pub mod island_hosted;
 pub mod island_impl_handles;

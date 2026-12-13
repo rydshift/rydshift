@@ -6,8 +6,7 @@ use std::collections::BTreeSet;
 use rustc_hir::def::{CtorKind, DefKind};
 use rustc_hir::def_id::{DefId, LOCAL_CRATE};
 use rustc_middle::ty::{
-    AdtDef, GenericArgKind, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt, TyKind,
-    TypeVisitableExt, VariantDef,
+    AdtDef, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt, TypeVisitableExt, VariantDef,
 };
 use rydshift_ir::island::classification::homes::Place;
 use rydshift_ir::island::classification::records::{
@@ -18,12 +17,13 @@ use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::symbol::SymbolId;
 
 use super::super::linked_place::linked_root;
-use super::lived::run_lived;
+use super::lending::Behind;
 use super::normalized::field_type;
 use super::owned::owned_in;
-use super::{Crosser, Refused, Walked, borrows, holds_values, is_marker};
+use super::{Crosser, Refused, Walked, holds_values, is_marker};
 use named::sealed;
 
+mod borrowing;
 pub(in crate::resolve::classify) mod named;
 mod relayed;
 mod through;
@@ -83,8 +83,20 @@ impl<'tcx> Crosser<'_, 'tcx> {
         ways: Ways,
     ) -> Result<(), Refused> {
         let seed = self.holdable(adt);
-        self.record_fields(ty, adt, arguments, walked, ways)
-            .map_err(|refused| self.unheld(ty, adt).unwrap_or(refused).seeding(seed))
+        self.where_it_is(self.field_behind(seed), |crosser| {
+            crosser.record_fields(ty, adt, arguments, walked, ways)
+        })
+        .map_err(|refused| self.unheld(ty, adt).unwrap_or(refused).seeding(seed))
+    }
+
+    /// Where the fields of a struct or an enum are, one `held` says a handle could hold: what
+    /// holds a value the island keeps is kept whole where it can be, and is otherwise moved
+    /// field by field where it is moved.
+    pub(super) fn field_behind(&self, held: Option<SymbolId>) -> Behind {
+        match (self.behind, held) {
+            (Behind::Moved, Some(_)) => Behind::Owned,
+            (behind, _) => behind,
+        }
     }
 
     /// Why `adt`, whose values have a need, cannot stay in the island held by handles, which
@@ -136,7 +148,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
             Some(RecordCrossing::Bytes { ways: known }) => (Some(known), known.and(ways) == known),
             Some(RecordCrossing::Borrowing { .. }) | None => (None, false),
         };
-        if (covered && !instantiated) || self.walked_for(&key, ways) {
+        // One found to cross moved, with a value the island keeps in it, may not cross here.
+        let settled = covered
+            && !instantiated
+            && (local.is_some() || self.behind == Behind::Moved || !self.holds_kept(ty));
+        if settled || self.walked_for(&key, ways) {
             return Ok(());
         }
         let ways = known.map_or(ways, |known| known.and(ways));
@@ -397,75 +413,6 @@ fn lent_generically(tcx: TyCtxt<'_>, did: DefId, lifetimes: usize) -> bool {
                 .param_env(did)
                 .caller_bounds()
                 .any(|clause| clause.has_free_regions()))
-}
-
-impl<'tcx> Crosser<'_, 'tcx> {
-    /// Whether a value of `ty` may borrow other than what lives for the rest of the run, which
-    /// crosses as bytes (`holds_borrow`). A value the island keeps, of a type that names no
-    /// lifetime, borrows only what lives for the run, and crosses by its handle, so it holds none.
-    pub(super) fn holds_borrow(&self, ty: Ty<'tcx>) -> bool {
-        let kept = |part: Ty<'tcx>| match part.kind() {
-            TyKind::Adt(adt, arguments) => {
-                !arguments
-                    .iter()
-                    .any(|argument| argument.as_region().is_some())
-                    && self
-                        .resolver
-                        .symbol_of(adt.did())
-                        .is_some_and(|symbol| matches!(self.handles.get(&symbol), Some(Ok(_))))
-            }
-            _ => false,
-        };
-        holds_borrow(self.tcx(), ty, &mut Vec::new(), &kept)
-    }
-
-    /// Whether a value of `ty` may borrow as `holds_borrow` says, outside the values the island
-    /// keeps in it, each of which crosses by its handle whatever it borrows.
-    pub(super) fn borrows_beside_kept(&self, ty: Ty<'tcx>) -> bool {
-        holds_borrow(self.tcx(), ty, &mut Vec::new(), &|part| {
-            self.handle(part, &mut Walked::default())
-        })
-    }
-}
-
-/// Whether a value of `ty` may borrow other than what lives for the rest of the run, which
-/// crosses as bytes. A struct or an enum of no crate of the standard library borrows where a
-/// field does, at any depth, whatever lifetimes it names; one of the standard library wherever
-/// it names one; a marker never, nor what `kept` says crosses by a handle. `seen` is the structs
-/// and enums looked into, each at its arguments: one met again holds a borrow only where the walk
-/// that first met it found one, and that walk has answered already.
-fn holds_borrow<'tcx>(
-    tcx: TyCtxt<'tcx>,
-    ty: Ty<'tcx>,
-    seen: &mut Vec<Ty<'tcx>>,
-    kept: &dyn Fn(Ty<'tcx>) -> bool,
-) -> bool {
-    match ty.kind() {
-        _ if is_marker(ty) || run_lived(ty) || kept(ty) => false,
-        TyKind::Ref(..) => true,
-        TyKind::Adt(adt, arguments)
-            if !STANDARD_CRATES.contains(&tcx.crate_name(adt.did().krate).as_str()) =>
-        {
-            if seen.contains(&ty) {
-                return false;
-            }
-            seen.push(ty);
-            adt.all_fields()
-                .any(|field| holds_borrow(tcx, field_type(tcx, field, arguments), seen, kept))
-        }
-        TyKind::Adt(_, arguments) => arguments.iter().any(|argument| match argument.kind() {
-            GenericArgKind::Lifetime(_) => true,
-            GenericArgKind::Type(argument) => holds_borrow(tcx, argument, seen, kept),
-            GenericArgKind::Const(_) => false,
-        }),
-        TyKind::Tuple(fields) => fields
-            .iter()
-            .any(|field| holds_borrow(tcx, field, seen, kept)),
-        TyKind::Array(element, _) | TyKind::Slice(element) => {
-            holds_borrow(tcx, *element, seen, kept)
-        }
-        _ => borrows(ty),
-    }
 }
 
 /// The fields of `variant` as a pattern names them.

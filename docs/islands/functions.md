@@ -235,7 +235,14 @@ written (`Given`, `wire/parts.rs`), and one already in a box is handed over in i
 read (`Lend::Taken`, `shim/taking.rs`), and the function drops it; one of a `Copy` type is copied
 out, since the program still holds its own. Lent to change, the container is read the same way and
 what the function leaves of it is written back as new handles, also when it panics
-(`Lend::ChangedParts`). A struct or an enum generic over types holds no such value by value. A value whose size only a pointer to it knows, which ends in a slice, in
+(`Lend::ChangedParts`). A struct or an enum a handle cannot hold, one generic over types or a
+linked crate's, holds such values too, at any depth: each is written as its handle by the codec
+written beside its type (`RecordCodec::Kept`), so the codec of what holds it moves it into a box of
+its own as it is given back (`GivenPart::Held`), and out of where it is kept as it is taken or lent
+to change (`TakenPart::Held`). The same codec reads a copy of one lent, so the bytes being read say
+whether the host gives up what is in them (`Input::giving_up`). What a reference given back refers
+to is copied to the program, which would hold the same value as the island, so no such value may be
+in it (`Why::Held`). A value whose size only a pointer to it knows, which ends in a slice, in
 text or in a trait object, as winnow's `BStr` does, is held by its address and that pointer's
 metadata, the length or the vtable as one of the island's words (`Pointer::Wide`,
 `handle::Placed`, `Island.wideHandle`, `IslandWideHandle`); its drop export takes both. The

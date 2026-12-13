@@ -26,10 +26,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
     /// value is lent only behind a reference, which `owned_in` checks where it is not.
     pub(super) fn lent(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<(), Refused> {
         // What is owned in a value lent is lent behind a reference, or refused (`owned_in`).
-        let outer = std::mem::replace(&mut self.behind, Behind::Shared);
-        let lent = self.lent_value(ty, walked);
-        self.behind = outer;
-        lent
+        self.where_it_is(Behind::Shared, |crosser| crosser.lent_value(ty, walked))
     }
 
     fn lent_value(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<(), Refused> {
@@ -200,18 +197,29 @@ impl<'tcx> Crosser<'_, 'tcx> {
         adt: AdtDef<'tcx>,
         walked: &mut Walked,
     ) -> Result<(), Refused> {
+        if !ty.is_freeze(self.tcx(), TypingEnv::fully_monomorphized()) {
+            return Err(Refused::of(ty, Some(Why::Interior)));
+        }
+        self.kept_codec(ty, adt, walked)
+    }
+
+    /// Checks that `adt`, whose values the island keeps, crosses by its handle inside a value of
+    /// another type, through a codec of its own.
+    pub(super) fn kept_codec(
+        &mut self,
+        ty: Ty<'tcx>,
+        adt: AdtDef<'tcx>,
+        walked: &mut Walked,
+    ) -> Result<(), Refused> {
         let tcx = self.tcx();
         if !self.handle(ty, walked) {
             return Err(Refused::of(ty, None));
-        }
-        if !ty.is_freeze(tcx, TypingEnv::fully_monomorphized()) {
-            return Err(Refused::of(ty, Some(Why::Interior)));
         }
         let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
             return Err(Refused::of(ty, None));
         };
         if let Some(crossed) =
-            self.relayed(adt, symbol, |crosser| crosser.kept_copy(ty, adt, walked))
+            self.relayed(adt, symbol, |crosser| crosser.kept_codec(ty, adt, walked))
         {
             return crossed;
         }
@@ -264,7 +272,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 through: Vec::new(),
                 relays: BTreeSet::new(),
                 place,
-                codec: RecordCodec::Kept { lifetimes },
+                codec: RecordCodec::Kept {
+                    lifetimes,
+                    copied: self.copied(ty),
+                },
                 uses: BTreeSet::new(),
             },
         );
@@ -272,10 +283,13 @@ impl<'tcx> Crosser<'_, 'tcx> {
     }
 }
 
-/// Where a value being walked is: one the export owns, or one behind a shared reference, where
-/// a value the island keeps is read as a copy of it.
+/// Where a value being walked is, which says how a value the island keeps in it crosses: not at
+/// all in one the export owns a copy of, or one copied out of what a reference given back shows,
+/// as a copy of it behind a shared reference, or moved with what holds it.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(super) enum Behind {
     Owned,
+    Shown,
     Shared,
+    Moved,
 }
