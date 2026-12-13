@@ -1,7 +1,7 @@
 //@ flags: --islands
 // A struct, an enum or a union with a need keeps its values in the island, and translated code
-// holds each by a handle. A handle crosses by itself, by reference, given back in an option or a
-// result, or in what is lent behind a shared reference, and nothing else that crosses holds one.
+// holds each by a handle. A handle crosses by itself, by reference, in a container of the standard
+// library, or in what is lent behind a shared reference, and nothing else that crosses holds one.
 // A type that is generic over a type has no handles: its values never leave the island.
 
 /// A labelled number behind a raw pointer.
@@ -23,9 +23,15 @@ impl Cell {
     }
 }
 
-pub fn labels(cells: Vec<Cell>) -> Vec<String> {
-    cells.into_iter().map(|cell| cell.label).collect()
-    //~^ ERROR rydshift: the values of `Cell` stay in the island, and `labels` cannot be an island function to reach into one: its parameter `cells` is a `std::vec::Vec<Cell>`, and a `Cell` stays in the island, and no value that crosses but one lent behind a shared reference can hold it
+/// A value of any type beside a number.
+pub struct Numbered<T> {
+    pub number: u8,
+    pub value: T,
+}
+
+pub fn label(cell: Numbered<Cell>) -> String {
+    format!("{} {}", cell.number, cell.value.label)
+    //~^ ERROR rydshift: the values of `Cell` stay in the island, and `label` cannot be an island function to reach into one: its parameter `cell` is a `Numbered<Cell>`, and a `Cell` stays in the island, and crosses by value by itself or in a container of the standard library, which is not what holds it
 }
 
 pub fn pair(left: &str, right: &str) -> (Cell, Cell) {

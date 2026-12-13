@@ -3,7 +3,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::super::classification::crossing::{Crossing, Given, Lend};
+use super::super::classification::crossing::{Crossing, GivenPart, Lend};
 use super::super::classification::refusals::CannotCross;
 use super::super::classification::{Candidate, Classification, Owner, Reach};
 use super::Rejection;
@@ -85,25 +85,11 @@ pub(super) fn row_callers(
 
 /// Whether what crosses lends or gives a slice of values the island keeps.
 fn lends_rows(crossing: &Crossing) -> bool {
-    fn gives(given: &Given) -> bool {
-        match given {
-            Given::ShownElements => true,
-            Given::Option(inner) => gives(inner),
-            Given::Result(success, failure) => gives(success) || gives(failure),
-            Given::ControlFlow(broken, continued) => gives(broken) || gives(continued),
-            Given::Tuple(fields) => fields.iter().any(gives),
-            Given::Vec(inner) | Given::Box(inner) | Given::Array(inner) => gives(inner),
-            Given::Encoded
-            | Given::ShownError
-            | Given::Handle
-            | Given::Shown
-            | Given::Proxy { .. } => false,
-        }
-    }
     match crossing {
         Crossing::Direct { .. } => false,
         Crossing::Bytes { params, output } => {
-            params.iter().any(|lend| matches!(lend, Lend::Elements(_))) || gives(output)
+            params.iter().any(|lend| matches!(lend, Lend::Elements(_)))
+                || output.any(&|part| *part == GivenPart::ShownElements)
         }
     }
 }

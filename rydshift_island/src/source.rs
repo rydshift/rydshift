@@ -21,7 +21,7 @@ pub const FEATURES: [&str; 8] = [
 ];
 
 /// The island's half of the byte codec, a module tree: each file by its path in the tree.
-pub const WIRE: [(&str, &str); 29] = [
+pub const WIRE: [(&str, &str); 30] = [
     ("mod.rs", include_str!("wire/mod.rs")),
     ("addresses.rs", include_str!("wire/addresses.rs")),
     ("boxed.rs", include_str!("wire/boxed.rs")),
@@ -44,6 +44,7 @@ pub const WIRE: [(&str, &str); 29] = [
     ("messages.rs", include_str!("wire/messages.rs")),
     ("ordered.rs", include_str!("wire/ordered.rs")),
     ("ordering.rs", include_str!("wire/ordering.rs")),
+    ("parts.rs", include_str!("wire/parts.rs")),
     ("paths.rs", include_str!("wire/paths.rs")),
     ("payload.rs", include_str!("wire/payload.rs")),
     ("primitive.rs", include_str!("wire/primitive.rs")),

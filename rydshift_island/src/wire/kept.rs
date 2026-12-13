@@ -16,7 +16,10 @@ struct Kept {
     /// Freed as the call ends.
     call: Vec<*mut dyn Any>,
     /// Kept by each value the call gives, and by the call itself until it ends.
-    shared: Vec<Rc<Shared>>,
+    shared: Keeps,
+    /// Where each value the host holds is that may store what the call keeps, and keeps that too
+    /// once the call ends.
+    storing: Vec<usize>,
     /// The frame, further out, that keeps what this call keeps, where one does.
     into: Option<usize>,
 }
@@ -101,6 +104,14 @@ impl Frame {
 
 impl Drop for Frame {
     fn drop(&mut self) {
+        let storing = FRAMES.with_borrow_mut(|frames| {
+            frames
+                .last_mut()
+                .map(|frame| std::mem::take(&mut frame.storing))
+        });
+        for address in storing.unwrap_or_default() {
+            handed(address);
+        }
         // Taken out first, so a destructor that keeps something finds the frames free.
         let kept = FRAMES.with_borrow_mut(Vec::pop).unwrap_or_default();
         for value in kept.call {
@@ -159,27 +170,30 @@ fn kept_at<Value>(value: Value) -> *mut Value {
         free: free_shared::<Value>,
     });
     FRAMES.with_borrow_mut(|frames| match keeping(frames) {
-        Some(frame) => frame.shared.push(kept),
+        Some(frame) => frame.shared.add(kept),
         // Nothing would free it before every borrow of it ends.
         None => std::mem::forget(kept),
     });
     at
 }
 
-/// What a value the island gives keeps of what its call's arguments were read into.
+/// What a value the island gives keeps of what its call's arguments were read into, each by where
+/// its count is, so that what two values both keep is kept once.
 #[derive(Clone, Default)]
-pub struct Keeps(Vec<Rc<Shared>>);
+pub struct Keeps(BTreeMap<*const Shared, Rc<Shared>>);
 
 impl Keeps {
+    fn add(&mut self, kept: Rc<Shared>) {
+        self.0.insert(Rc::as_ptr(&kept), kept);
+    }
+
     /// What a value given now keeps: what the innermost call shares, which the value may
     /// borrow.
     pub fn now() -> Keeps {
         FRAMES.with_borrow(|frames| {
-            Keeps(
-                keeping_ref(frames)
-                    .map(|frame| frame.shared.clone())
-                    .unwrap_or_default(),
-            )
+            keeping_ref(frames)
+                .map(|frame| frame.shared.clone())
+                .unwrap_or_default()
         })
     }
 
@@ -191,7 +205,7 @@ impl Keeps {
             return;
         }
         FRAMES.with_borrow_mut(|frames| match keeping(frames) {
-            Some(frame) => frame.shared.extend(self.0),
+            Some(frame) => frame.shared.0.extend(self.0),
             None => std::mem::forget(self.0),
         });
     }
@@ -203,6 +217,16 @@ pub fn handed(address: usize) {
     if !keeps.0.is_empty() {
         HANDLED.with_borrow_mut(|handled| handled.insert(address, keeps));
     }
+}
+
+/// Has the value the host holds at `address`, which is lent to the innermost call, keep what the
+/// call keeps once it ends, as the value may have stored a borrow of any of it.
+pub fn storing(address: usize) {
+    FRAMES.with_borrow_mut(|frames| {
+        if let Some(frame) = frames.last_mut() {
+            frame.storing.push(address);
+        }
+    });
 }
 
 /// What the value at `address`, which the host gave back or let go of, kept.

@@ -22,7 +22,7 @@ fn failures(kept: bool) -> Classification {
         ..declared(
             Crossing::Bytes {
                 params: vec![Lend::Owned],
-                output: Given::Handle,
+                output: Given::HANDLE,
             },
             "failures.rs",
             Position::End,

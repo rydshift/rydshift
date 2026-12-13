@@ -42,7 +42,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             let lend = self.lend(ty, &mut walked).ok()?;
             if !matches!(
                 lend,
-                Lend::Owned | Lend::Handle(Access::Moved | Access::Copied)
+                Lend::Owned | Lend::Taken(_) | Lend::Handle(Access::Moved | Access::Copied)
             ) {
                 return None;
             }

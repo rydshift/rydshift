@@ -1,6 +1,7 @@
 //! What an export writes of what an island function gave back, as its crossing says.
 
-use super::super::classification::crossing::Given;
+use super::super::classification::crossing::{Given, GivenPart};
+use super::super::classification::shape::Shape;
 use super::WIRE_MODULE;
 
 /// The statements that write `value`, which is what a function gave back or a part of it,
@@ -24,13 +25,27 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
             None => format!("{path} => {{ {}}} ", encode(&format!("{tag}_u8"))),
         }
     };
+    // A container of any number of values, each written as it is moved out.
+    let through = |function: &str, inner: &Given| {
+        format!(
+            "{wire}::{function}({value}, {output}, |given{depth}, written{depth}| {{ {}crate::__rydshift_extern_core::result::Result::Ok(()) }})?; ",
+            give(
+                inner,
+                &format!("given{depth}"),
+                &format!("written{depth}"),
+                depth.saturating_add(1)
+            )
+        )
+    };
     match given {
-        Given::Encoded => given_value(value),
-        Given::ShownError => encode(&format!("{wire}::error::show({value})")),
-        Given::Handle => encode(&format!("{wire}::handle::give({value})")),
-        Given::Shown => encode(&format!("{wire}::handle::show({value})")),
-        Given::ShownElements => encode(&format!("{wire}::handle::show_elements({value})")),
-        Given::Option(inner) => format!(
+        Shape::Part(GivenPart::Encoded) => given_value(value),
+        Shape::Part(GivenPart::ShownError) => encode(&format!("{wire}::error::show({value})")),
+        Shape::Part(GivenPart::Handle) => encode(&format!("{wire}::handle::give({value})")),
+        Shape::Part(GivenPart::Shown) => encode(&format!("{wire}::handle::show({value})")),
+        Shape::Part(GivenPart::ShownElements) => {
+            encode(&format!("{wire}::handle::show_elements({value})"))
+        }
+        Shape::Option(inner) => format!(
             "match {value} {{ {}{}}} ",
             side(
                 "crate::__rydshift_extern_core::option::Option::None",
@@ -43,7 +58,7 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
                 Some(inner)
             )
         ),
-        Given::Result(success, failure) => format!(
+        Shape::Result(success, failure) => format!(
             "match {value} {{ {}{}}} ",
             side(
                 "crate::__rydshift_extern_core::result::Result::Ok",
@@ -56,7 +71,7 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
                 Some(failure)
             )
         ),
-        Given::ControlFlow(broken, continued) => format!(
+        Shape::ControlFlow(broken, continued) => format!(
             "match {value} {{ {}{}}} ",
             side(
                 "crate::__rydshift_extern_core::ops::ControlFlow::Continue",
@@ -69,7 +84,7 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
                 Some(broken)
             )
         ),
-        Given::Tuple(fields) => {
+        Shape::Tuple(fields) => {
             let names = (0..fields.len())
                 .map(|index| format!("given{depth}_{index}"))
                 .collect::<Vec<_>>();
@@ -80,21 +95,25 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
                 .collect::<String>();
             format!("{{ let ({},) = {value}; {written}}} ", names.join(", "))
         }
-        Given::Vec(inner) => format!(
-            "{wire}::give_vec({value}, {output}, |given{depth}, written{depth}| {{ {}crate::__rydshift_extern_core::result::Result::Ok(()) }})?; ",
-            give(
-                inner,
-                &format!("given{depth}"),
-                &format!("written{depth}"),
-                depth.saturating_add(1)
+        Shape::Vec(inner) => through("parts::give_vec", inner),
+        Shape::Slice(inner) => through("parts::give_slice", inner),
+        Shape::BTreeMap(inner) => through("parts::give_map", inner),
+        Shape::HashMap(inner) => through("hashed::give_hash_map", inner),
+        // A range is its start, then its end.
+        Shape::Range(inner) => {
+            let (start, end) = (format!("given{depth}_0"), format!("given{depth}_1"));
+            format!(
+                "{{ let crate::__rydshift_extern_core::ops::Range {{ start: {start}, end: {end} }} = {value}; {}{}}} ",
+                give(inner, &start, output, depth.saturating_add(1)),
+                give(inner, &end, output, depth.saturating_add(1))
             )
-        ),
+        }
         // A boxed value the island keeps stays in its box, which may hold what only a pointer
         // knows the size of.
-        Given::Box(inner) if **inner == Given::Handle => {
+        Shape::Box(inner) if **inner == Given::HANDLE => {
             encode(&format!("{wire}::handle::give_boxed({value})"))
         }
-        Given::Box(inner) => format!(
+        Shape::Box(inner) => format!(
             "{{ let given{depth} = *{value}; {}}} ",
             give(
                 inner,
@@ -103,7 +122,7 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
                 depth.saturating_add(1)
             )
         ),
-        Given::Array(inner) => format!(
+        Shape::Array(inner) => format!(
             "for given{depth} in {value} {{ {}}} ",
             give(
                 inner,
@@ -113,6 +132,6 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
             )
         ),
         // The program takes back the value the proxy holds by its entry.
-        Given::Proxy { .. } => encode(&format!("{value}.0.into_entry()")),
+        Shape::Part(GivenPart::Proxy { .. }) => encode(&format!("{value}.0.into_entry()")),
     }
 }

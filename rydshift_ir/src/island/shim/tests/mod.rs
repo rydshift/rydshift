@@ -167,7 +167,7 @@ fn a_slice_is_taken_as_where_its_elements_start_and_how_many_there_are() {
 fn an_export_in_bytes_holds_what_it_reads_and_hands_it_on_or_lends_it() {
     let crossing = Crossing::Bytes {
         params: vec![Lend::Owned, Lend::Lent],
-        output: Given::Encoded,
+        output: Given::ENCODED,
     };
     assert_eq!(
         export(
@@ -183,7 +183,7 @@ fn an_export_in_bytes_holds_what_it_reads_and_hands_it_on_or_lends_it() {
 fn a_reference_to_what_borrows_is_handed_to_what_the_export_lends_of_it() {
     let crossing = Crossing::Bytes {
         params: vec![Lend::Referenced],
-        output: Given::Encoded,
+        output: Given::ENCODED,
     };
     let written = export(
         "__rydshift_island_5",
@@ -208,7 +208,7 @@ fn a_reference_to_what_borrows_is_handed_to_what_the_export_lends_of_it() {
 fn a_slice_whose_elements_borrow_is_handed_the_elements_the_export_lends() {
     let crossing = Crossing::Bytes {
         params: vec![Lend::LentElements],
-        output: Given::Encoded,
+        output: Given::ENCODED,
     };
     let written = export(
         "__rydshift_island_5",
@@ -227,7 +227,7 @@ fn a_slice_whose_elements_borrow_is_handed_the_elements_the_export_lends() {
 fn what_a_function_is_lent_to_change_is_written_back_however_the_call_ends() {
     let crossing = Crossing::Bytes {
         params: vec![Lend::Changed, Lend::Lent],
-        output: Given::Encoded,
+        output: Given::ENCODED,
     };
     assert_eq!(
         export(
@@ -243,7 +243,7 @@ fn what_a_function_is_lent_to_change_is_written_back_however_the_call_ends() {
 fn an_unsafe_function_in_bytes_is_called_in_an_unsafe_block() {
     let crossing = Crossing::Bytes {
         params: Vec::new(),
-        output: Given::Encoded,
+        output: Given::ENCODED,
     };
     let written = export(
         "__rydshift_island_5",
@@ -260,7 +260,7 @@ fn an_unsafe_function_in_bytes_is_called_in_an_unsafe_block() {
 fn what_is_written_into_a_module_is_one_line() {
     let crossing = Crossing::Bytes {
         params: vec![Lend::Owned],
-        output: Given::Encoded,
+        output: Given::ENCODED,
     };
     let row = record("Row", RecordShape::Struct(Fields::Tuple(1)));
     let pulse = home("super::pulse", Safety::Safe);
@@ -290,7 +290,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
             .map(|file| file.source.as_str())
             .unwrap_or_default()
     };
-    assert_eq!(files.len(), 29);
+    assert_eq!(files.len(), 30);
     for (name, named) in [
         ("mod.rs", "pub trait Encode"),
         ("mod.rs", "pub mod give;"),
@@ -394,7 +394,7 @@ fn what_the_host_reaches_of_the_support_is_exported_under_the_crate_s_key() {
 fn a_lent_formatter_writes_into_text_the_export_gives_back_however_the_call_ends() {
     let crossing = Crossing::Bytes {
         params: vec![Lend::Handle(Access::Shared), Lend::Formatter],
-        output: Given::Encoded,
+        output: Given::ENCODED,
     };
     let written = export(
         "__rydshift_island_7",

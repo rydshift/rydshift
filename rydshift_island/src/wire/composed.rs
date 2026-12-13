@@ -4,6 +4,7 @@
 use crate::__rydshift_extern_std::ops::ControlFlow;
 use crate::__rydshift_extern_std::{borrow::ToOwned, vec::Vec};
 
+use super::parts::{take_control_flow, take_option, take_result};
 use super::{Decode, Encode, Input, Malformed, TooLong, encode_variant};
 
 impl<Value: Encode> Encode for Option<Value> {
@@ -20,11 +21,7 @@ impl<Value: Encode> Encode for Option<Value> {
 
 impl<Value: Decode> Decode for Option<Value> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        match u8::decode(input)? {
-            0 => Ok(None),
-            1 => Value::decode(input).map(Some),
-            byte => Err(Malformed::Tag(byte)),
-        }
+        take_option(input, Value::decode)
     }
 }
 
@@ -45,11 +42,7 @@ impl<Value: Encode, Failure: Encode> Encode for Result<Value, Failure> {
 
 impl<Value: Decode, Failure: Decode> Decode for Result<Value, Failure> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        match u8::decode(input)? {
-            0 => Value::decode(input).map(Ok),
-            1 => Failure::decode(input).map(Err),
-            byte => Err(Malformed::Tag(byte)),
-        }
+        take_result(input, Value::decode, Failure::decode)
     }
 }
 
@@ -71,11 +64,7 @@ impl<Broken: Encode, Continued: Encode> Encode for ControlFlow<Broken, Continued
 
 impl<Broken: Decode, Continued: Decode> Decode for ControlFlow<Broken, Continued> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        match u8::decode(input)? {
-            0 => Continued::decode(input).map(ControlFlow::Continue),
-            1 => Broken::decode(input).map(ControlFlow::Break),
-            byte => Err(Malformed::Tag(byte)),
-        }
+        take_control_flow(input, Broken::decode, Continued::decode)
     }
 }
 

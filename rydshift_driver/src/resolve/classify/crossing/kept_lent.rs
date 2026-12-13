@@ -1,0 +1,319 @@
+//! What the values the island keeps may borrow of a function's parameters lent as bytes, which
+//! the export keeps for as long as those values live: what it holds is otherwise gone once the
+//! call returns.
+
+use rustc_hir::def_id::LocalDefId;
+use rustc_middle::ty::{ClauseKind, Region, Ty, TyKind, TypeVisitableExt, TypingEnv};
+use rydshift_ir::island::classification::crossing::{Access, Borrowed, Lend};
+use rydshift_ir::island::classification::refusals::{CannotCross, Why};
+
+use super::{Crosser, Refused, Walked};
+
+/// The parameters of a function and what it gives back, as their types cross.
+pub(super) struct Declared<'item, 'tcx> {
+    pub(super) names: &'item [String],
+    pub(super) inputs: &'item [Ty<'tcx>],
+    pub(super) output: Ty<'tcx>,
+}
+
+impl<'tcx> Crosser<'_, 'tcx> {
+    /// Keeps what each value the island keeps, among what `def` gives back and what it may store
+    /// a borrow in, may borrow of the parameters lent as bytes, as `lends` lends them, for as long
+    /// as the value lives. What is lent shared is kept so (`Lend::Kept`); what is changed and
+    /// written back, and what holds an `io::Error`, whose payload is the host's for the call alone,
+    /// cannot be. Nor is what holds a value the island keeps kept so: it is lent as a copy, which
+    /// no handle may stand for.
+    pub(super) fn keep_lent(
+        &self,
+        def: LocalDefId,
+        declared: &Declared<'_, 'tcx>,
+        lends: &mut [Lend],
+    ) -> Result<(), CannotCross> {
+        let tcx = self.tcx();
+        // The function's own lifetimes are named, as a question of a type they are in needs.
+        let signature = tcx.liberate_late_bound_regions(
+            def.to_def_id(),
+            tcx.fn_sig(def).instantiate_identity().skip_normalization(),
+        );
+        let outlived = self.outlived(def, signature.inputs(), signature.output());
+        self.keep_for_output(signature.inputs(), signature.output(), &outlived, lends)
+            .map_err(|refused| CannotCross::Output {
+                ty: refused.within(declared.output),
+            })?;
+        for (index, input) in signature.inputs().iter().enumerate() {
+            self.keep_for_stored(signature.inputs(), index, &outlived, lends)
+                .map_err(|refused| CannotCross::Parameter {
+                    name: declared
+                        .names
+                        .get(index)
+                        .cloned()
+                        .unwrap_or_else(|| format!("argument{index}")),
+                    ty: refused.within(declared.inputs.get(index).copied().unwrap_or(*input)),
+                })?;
+        }
+        Ok(())
+    }
+
+    /// Keeps what the parts of `output` may borrow. A reference to an error trait object, which
+    /// stays in the island, or to what holds an `io::Error`, may borrow nothing lent as bytes. A
+    /// reference to a value the island keeps, or to a slice of them, borrows through the
+    /// reference, which may point into bytes it was lent, as a value made of them by a cast of its
+    /// pointer does; one to a borrow of such a value borrows the export's borrow through its outer
+    /// references.
+    fn keep_for_output(
+        &self,
+        inputs: &[Ty<'tcx>],
+        output: Ty<'tcx>,
+        outlived: &Outlived<'tcx>,
+        lends: &mut [Lend],
+    ) -> Result<(), Refused> {
+        for part in output.walk().filter_map(|part| part.as_type()) {
+            let never = match part.kind() {
+                TyKind::Ref(_, borrowed, _) if self.error_object(*borrowed) => {
+                    Some(Why::BorrowsLent)
+                }
+                TyKind::Ref(_, borrowed, _) if self.holds_io_error(*borrowed) => {
+                    Some(Why::ShowsLent)
+                }
+                TyKind::Ref(_, borrowed, _) if self.kept_behind(*borrowed) => None,
+                _ if self.handle(part, &mut Walked::default()) => None,
+                _ => continue,
+            };
+            let borrowed = regions(part);
+            for (input, lend) in inputs.iter().zip(lends.iter_mut()) {
+                if !outlived.any(&lent_regions(*input, lend), &borrowed) {
+                    continue;
+                }
+                let why = match &never {
+                    Some(why) => why.clone(),
+                    None if self.keep_parameter(*input, lend) => continue,
+                    None => Why::BorrowsLent,
+                };
+                return Err(Refused::of(
+                    self.tcx().erase_and_anonymize_regions(part),
+                    Some(why),
+                ));
+            }
+        }
+        Ok(())
+    }
+
+    /// Keeps what the function may store in the values the island keeps of the parameter at
+    /// `index`: one lent to be changed, or that changes through a shared reference, takes in what
+    /// any other parameter borrows for as long as it may. Where one is changed in place, what it
+    /// keeps from then on is what the call does (`Lend::Storing`); one given back as a new handle
+    /// keeps that as any other given does.
+    fn keep_for_stored(
+        &self,
+        inputs: &[Ty<'tcx>],
+        index: usize,
+        outlived: &Outlived<'tcx>,
+        lends: &mut [Lend],
+    ) -> Result<(), Refused> {
+        let Some(TyKind::Ref(_, changed, mutability)) = inputs.get(index).map(|input| input.kind())
+        else {
+            return Ok(());
+        };
+        let tcx = self.tcx();
+        for part in changed.walk().filter_map(|part| part.as_type()) {
+            let stored = regions(part);
+            // What a function pointer takes, under lifetimes of its own, the value does not hold.
+            if stored.is_empty()
+                || part.has_escaping_bound_vars()
+                || !self.handle(part, &mut Walked::default())
+                || !mutability.is_mut()
+                    && tcx
+                        .erase_and_anonymize_regions(part)
+                        .is_freeze(tcx, TypingEnv::fully_monomorphized())
+            {
+                continue;
+            }
+            let refused = || {
+                Refused::of(
+                    tcx.erase_and_anonymize_regions(part),
+                    Some(Why::BorrowsLent),
+                )
+            };
+            let mut stores = false;
+            for (other, (input, lend)) in inputs.iter().zip(lends.iter_mut()).enumerate() {
+                if other == index || !outlived.any(&regions(*input), &stored) {
+                    continue;
+                }
+                stores = true;
+                if outlived.any(&lent_regions(*input, lend), &stored)
+                    && !self.keep_parameter(*input, lend)
+                {
+                    return Err(refused());
+                }
+            }
+            if !stores {
+                continue;
+            }
+            let Some(lend) = lends.get_mut(index) else {
+                continue;
+            };
+            match lend {
+                Lend::Handle(Access::Mutable) => *lend = Lend::Storing(Borrowed::Mutable),
+                Lend::Handle(Access::Shared) => *lend = Lend::Storing(Borrowed::Shared),
+                Lend::Storing(_) | Lend::ChangedParts(_) => {}
+                // The value that holds these is not known where they are lent.
+                Lend::Handle(Access::Moved | Access::Copied)
+                | Lend::HandleReferenced(_)
+                | Lend::Elements(_)
+                | Lend::Owned
+                | Lend::Taken(_)
+                | Lend::Lent
+                | Lend::Referenced
+                | Lend::LentElements
+                | Lend::Kept
+                | Lend::Changed
+                | Lend::Formatter
+                | Lend::Proxy { .. } => return Err(refused()),
+            }
+        }
+        Ok(())
+    }
+
+    /// Keeps the parameter `input`, lent as `lend` says, for the values that may borrow it, and
+    /// whether it can be kept.
+    fn keep_parameter(&self, input: Ty<'tcx>, lend: &mut Lend) -> bool {
+        match lend {
+            Lend::Lent | Lend::Kept if !self.holds_io_error(input) && !self.holds_kept(input) => {
+                *lend = Lend::Kept;
+                true
+            }
+            Lend::Owned
+            | Lend::Taken(_)
+            | Lend::Lent
+            | Lend::Referenced
+            | Lend::LentElements
+            | Lend::Kept
+            | Lend::Changed
+            | Lend::ChangedParts(_)
+            | Lend::Handle(_)
+            | Lend::Storing(_)
+            | Lend::HandleReferenced(_)
+            | Lend::Elements(_)
+            | Lend::Formatter
+            | Lend::Proxy { .. } => false,
+        }
+    }
+
+    /// Whether `ty` is a value the island keeps, or a slice of them, which a reference reaches
+    /// where they are.
+    fn kept_behind(&self, ty: Ty<'tcx>) -> bool {
+        let held = match ty.kind() {
+            TyKind::Slice(element) => *element,
+            _ => ty,
+        };
+        self.handle(held, &mut Walked::default())
+    }
+
+    /// The lifetimes of `def` that outlive others: those its bounds and those of the structs and
+    /// enums in its signature say, and those inside a reference, which outlive its own.
+    fn outlived(&self, def: LocalDefId, inputs: &[Ty<'tcx>], output: Ty<'tcx>) -> Outlived<'tcx> {
+        let tcx = self.tcx();
+        let mut pairs = Vec::new();
+        let mut bounded = |clause: ClauseKind<'tcx>| {
+            if let ClauseKind::RegionOutlives(outlives) = clause {
+                pairs.push((outlives.0, outlives.1));
+            }
+        };
+        for clause in tcx.clauses_of(def).instantiate_identity(tcx).clauses {
+            bounded(clause.skip_normalization().kind().skip_binder());
+        }
+        let parts = || {
+            inputs
+                .iter()
+                .copied()
+                .chain([output])
+                .flat_map(|ty| ty.walk())
+                .filter_map(|part| part.as_type())
+                .filter(|part| !part.has_escaping_bound_vars())
+        };
+        for part in parts() {
+            if let TyKind::Adt(adt, arguments) = part.kind() {
+                for clause in tcx
+                    .clauses_of(adt.did())
+                    .instantiate(tcx, arguments)
+                    .clauses
+                {
+                    bounded(clause.skip_normalization().kind().skip_binder());
+                }
+            }
+        }
+        for part in parts() {
+            if let TyKind::Ref(region, borrowed, _) = part.kind() {
+                pairs.extend(regions(*borrowed).into_iter().map(|inner| (inner, *region)));
+            }
+        }
+        Outlived(pairs)
+    }
+}
+
+/// Pairs of lifetimes of which the first outlives the second.
+struct Outlived<'tcx>(Vec<(Region<'tcx>, Region<'tcx>)>);
+
+impl<'tcx> Outlived<'tcx> {
+    /// Whether any of `longer` is one of `shorter`, or outlives one through any number of bounds:
+    /// what it borrows may then be borrowed for the other.
+    fn any(&self, longer: &[Region<'tcx>], shorter: &[Region<'tcx>]) -> bool {
+        let mut reached = longer.to_vec();
+        let mut next = 0_usize;
+        while let Some(region) = reached.get(next).copied() {
+            if shorter.contains(&region) {
+                return true;
+            }
+            for (outlives, outlived) in &self.0 {
+                if *outlives == region && !reached.contains(outlived) {
+                    reached.push(*outlived);
+                }
+            }
+            next = next.saturating_add(1);
+        }
+        false
+    }
+}
+
+/// The lifetimes `ty` names, but for `'static`.
+fn regions(ty: Ty<'_>) -> Vec<Region<'_>> {
+    ty.walk()
+        .filter_map(|part| part.as_region())
+        .filter(|region| !region.is_static())
+        .collect()
+}
+
+/// The lifetimes of `input` for which what the export holds for the call is lent, as `lend` lends
+/// it. A value the island keeps is lent or taken where it is, and what it borrows it keeps itself;
+/// what holds one and is lent to change is the export's through its own reference alone.
+fn lent_regions<'tcx>(input: Ty<'tcx>, lend: &Lend) -> Vec<Region<'tcx>> {
+    match lend {
+        Lend::Handle(_) | Lend::Storing(_) | Lend::Elements(_) | Lend::Taken(_) => Vec::new(),
+        Lend::ChangedParts(_) => outer_regions(input, 1),
+        Lend::HandleReferenced(through) => outer_regions(input, *through),
+        Lend::Owned
+        | Lend::Lent
+        | Lend::Referenced
+        | Lend::LentElements
+        | Lend::Kept
+        | Lend::Changed
+        | Lend::Formatter
+        | Lend::Proxy { .. } => regions(input),
+    }
+}
+
+/// The lifetimes of the outermost `through` references of `ty`, in order.
+fn outer_regions(ty: Ty<'_>, through: u32) -> Vec<Region<'_>> {
+    let mut outer = Vec::new();
+    let mut current = ty;
+    for _ in 0..through {
+        let TyKind::Ref(region, inner, _) = current.kind() else {
+            break;
+        };
+        if !region.is_static() {
+            outer.push(*region);
+        }
+        current = *inner;
+    }
+    outer
+}

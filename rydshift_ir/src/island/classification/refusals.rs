@@ -380,7 +380,7 @@ impl fmt::Display for Why {
             Why::OwnedInBorrow => formatter.write_str("is owned beside what is borrowed"),
             Why::UnknownLength => formatter.write_str("has a length that is not known"),
             Why::Held => formatter.write_str(
-                "stays in the island, and no value that crosses but one lent behind a shared reference can hold it",
+                "stays in the island, and crosses by value by itself or in a container of the standard library, which is not what holds it",
             ),
             Why::Interior => formatter.write_str(
                 "stays in the island and may change through a shared reference, which the copy lent in its place would not",

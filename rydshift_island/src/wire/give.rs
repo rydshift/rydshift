@@ -9,7 +9,8 @@ use crate::__rydshift_extern_std::collections::{BTreeMap, BTreeSet};
 use crate::__rydshift_extern_std::ops::Range;
 use crate::__rydshift_extern_std::{borrow::ToOwned, boxed::Box, string::String, vec::Vec};
 
-use super::{Encode, TooLong, encode_length, encode_vector_layout};
+use super::parts::{give_map, give_slice, give_vec};
+use super::{Encode, TooLong};
 
 /// A value a function gives back or was lent to change, written by value.
 pub trait Give {
@@ -109,20 +110,13 @@ impl<Value: Give> Give for Box<Value> {
 /// A boxed slice is its elements, as a slice is, with no room beyond them.
 impl<Element: Give> Give for Box<[Element]> {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        encode_length(self.len(), output)?;
-        self.into_vec()
-            .into_iter()
-            .try_for_each(|element| element.give(output))
+        give_slice(self, output, Element::give)
     }
 }
 
 impl<Element: Give> Give for Vec<Element> {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        let capacity = self.capacity();
-        encode_length(self.len(), output)?;
-        self.into_iter()
-            .try_for_each(|element| element.give(output))?;
-        encode_vector_layout::<Element>(capacity, output)
+        give_vec(self, output, Element::give)
     }
 }
 
@@ -185,11 +179,7 @@ impl<Index: Give> Give for Range<Index> {
 /// An ordered map's keys are compared by the standard library alone, so only its values move.
 impl<Key: Encode, Value: Give> Give for BTreeMap<Key, Value> {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        encode_length(self.len(), output)?;
-        self.into_iter().try_for_each(|(key, value)| {
-            key.encode(output)?;
-            value.give(output)
-        })
+        give_map(self, output, Value::give)
     }
 }
 

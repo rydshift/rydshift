@@ -22,7 +22,7 @@ fn buffers() -> Classification {
         ..declared(
             Crossing::Bytes {
                 params: vec![Lend::Handle(Access::Shared)],
-                output: Given::Encoded,
+                output: Given::ENCODED,
             },
             "lib.rs",
             Position::End,
@@ -33,7 +33,7 @@ fn buffers() -> Classification {
         ..declared(
             Crossing::Bytes {
                 params: Vec::new(),
-                output: Given::Handle,
+                output: Given::HANDLE,
             },
             "lib.rs",
             Position::End,
@@ -134,7 +134,7 @@ fn a_dependency_handle_reuses_its_dependency_release_export() {
         ..declared(
             Crossing::Bytes {
                 params: vec![Lend::Handle(Access::Moved)],
-                output: Given::Handle,
+                output: Given::HANDLE,
             },
             "lib.rs",
             Position::End,
@@ -324,7 +324,7 @@ fn what_reaches_into_a_kept_value_and_cannot_be_an_island_is_reported_where_it_d
             .collect::<Vec<_>>(),
         [(
             span_id(40),
-            "rydshift: the values of `item2` stay in the island, and `item4` cannot be an island function to reach into one: its parameter `buffers` is a `Vec<Buffer>`, and a `Buffer` stays in the island, and no value that crosses but one lent behind a shared reference can hold it"
+            "rydshift: the values of `item2` stay in the island, and `item4` cannot be an island function to reach into one: its parameter `buffers` is a `Vec<Buffer>`, and a `Buffer` stays in the island, and crosses by value by itself or in a container of the standard library, which is not what holds it"
         )]
     );
 }
@@ -335,7 +335,7 @@ fn forced(crosses: bool) -> Classification {
         Ok(declared(
             Crossing::Bytes {
                 params: Vec::new(),
-                output: Given::Encoded,
+                output: Given::ENCODED,
             },
             "lib.rs",
             Position::End,

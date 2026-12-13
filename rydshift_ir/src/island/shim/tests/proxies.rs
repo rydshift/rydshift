@@ -173,7 +173,7 @@ fn the_proxies_module_is_named_by_the_function_as_the_export_need_be_no_identifi
             slot: 0,
             access: Access::Moved,
         }],
-        output: Given::Encoded,
+        output: Given::ENCODED,
     };
     let proxies = iterated();
     let written = exports_module(

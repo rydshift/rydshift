@@ -6,7 +6,7 @@ use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::adt::Adt;
 use rydshift_ir::call::{ConstArgument, Proof, TraitId};
 use rydshift_ir::island::home::Scalar;
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -146,6 +146,16 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.uncrossed(span, crossing, "a slice of values that stay in an island")
                 }
             },
+            // A box owns its slice, whose elements cross as a vector's do.
+            Type::Std(StdType::Box, arguments)
+                if let Some(Type::Slice(element)) = arguments.first()
+                    && self.stays_in_island(element) =>
+            {
+                self.js.call(
+                    self.island_member(IslandMember::Vec),
+                    [self.crossing_wire(element, crossing, span)],
+                )
+            }
             Type::Slice(element) => self.js.call(
                 self.island_member(IslandMember::Vec),
                 [self.crossing_wire(element, crossing, span)],

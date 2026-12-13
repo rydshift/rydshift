@@ -25,7 +25,7 @@ its length and its entries in the order it iterates, and from the island the siz
 is read back by inserting them in that order into a map of the same state, room and entry size
 (`hashed.ts`: `Island.hashMap`, `Island.hashSet`), which
 the island's standard library keeps in insertion order as `InsertedStore` does
-(`docs/islands.md`).
+(`docs/islands/system.md`).
 
 What the host provides is listed twice, here and in the back end's `runtime/island_imports.rs`
 (`WasiFunction`, `ErrorFunction`, `ThreadImport`), which is what a built island's imports are checked
@@ -66,7 +66,7 @@ it through `error_format`, `error_text`, `error_source` and `error_release`, whi
 island owned it: a lent one stays the program's. The program holds an error the island keeps by its
 address (`errors.ts`): one it owns drops through the island's `error_release` export, and the slot of
 a reference to one the island gave back is let go of once a `FinalizationRegistry` finds nothing holds
-it. A payload of a type of the island's crate crosses as its value (`docs/islands.md`): the module
+it. A payload of a type of the island's crate crosses as its value (`docs/islands/errors.md`): the module
 that declares the type registers, by rustc's identity of the type, the island's codec of its value,
 which may hold what stays in the island, and what makes its error vtable (`registerPayload`), and
 each module that calls the island imports that module, so the registration runs before any call;
@@ -78,13 +78,13 @@ an error of the program's aborts. The island's standard library numbers an error
 `pixi run generate:wasi-errnos` from the `libc` crate the toolchain vendors), `os_errno` WASI's of
 the host's, and `os_kind` and
 `os_text` give the host's kind and text of one, by the table of `io/os-errors.ts`, as the program's
-own do (`docs/islands.md`). `proc_exit` is the one that cannot return, so
+own do (`docs/islands/errors.md`). `proc_exit` is the one that cannot return, so
 `std::process::exit` inside an island is exact where there is a process to end and not in a browser,
 where it unwinds through the island.
 
 The host gives an island every call of WASI's first version, and the module `rydshift_sockets`,
 which the island's C library makes sockets and socket pairs, resolves names and makes pipes
-through (`docs/islands.md`). The standard streams are each thread's host's own; every other descriptor is
+through (`docs/islands/system.md`). The standard streams are each thread's host's own; every other descriptor is
 held by one worker of the island's, started as the island is made where it makes any and the
 program runs in a process (`system/`). The worker never waits: a thread sends it a call with a
 shared channel and waits on the channel, and the worker answers into it at once or once the event

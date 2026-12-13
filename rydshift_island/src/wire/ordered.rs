@@ -5,6 +5,7 @@
 use crate::__rydshift_extern_std::collections::{BTreeMap, BTreeSet};
 use crate::__rydshift_extern_std::vec::Vec;
 
+use super::parts::take_map;
 use super::{Decode, Encode, Input, Malformed, TooLong, encode_length};
 
 impl<Key: Encode, Value: Encode> Encode for BTreeMap<Key, Value> {
@@ -19,18 +20,7 @@ impl<Key: Encode, Value: Encode> Encode for BTreeMap<Key, Value> {
 
 impl<Key: Decode + Ord, Value: Decode> Decode for BTreeMap<Key, Value> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        let length = input.length()?;
-        let mut map = BTreeMap::new();
-        for _ in 0..length {
-            let key = Key::decode(input)?;
-            let value = Value::decode(input)?;
-            // Each key follows the one before it, as a map's keys are written.
-            if map.last_key_value().is_some_and(|(last, _)| *last >= key) {
-                return Err(Malformed::Unordered);
-            }
-            map.insert(key, value);
-        }
-        Ok(map)
+        take_map(input, Value::decode)
     }
 }
 

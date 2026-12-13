@@ -134,6 +134,7 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
             "messages.rs",
             "ordered.rs",
             "ordering.rs",
+            "parts.rs",
             "paths.rs",
             "payload.rs",
             "primitive.rs",
@@ -343,7 +344,7 @@ fn a_struct_that_crosses_has_its_codec_written_once_with_those_it_reaches() {
         ..declared(
             Crossing::Bytes {
                 params: vec![Lend::Owned],
-                output: Given::Encoded,
+                output: Given::ENCODED,
             },
             file,
             Position::End,

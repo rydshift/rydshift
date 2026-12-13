@@ -44,6 +44,7 @@ pub mod lend;
 pub mod messages;
 pub mod ordered;
 pub mod ordering;
+pub mod parts;
 #[cfg(any(unix, target_os = "wasi"))]
 pub mod paths;
 pub mod payload;
@@ -375,21 +376,6 @@ impl<Element: Encode> Encode for Vec<Element> {
     }
 }
 
-/// Writes `elements`, given back, as a vector's codec writes one, each element moved into
-/// what `give` writes of it: a value the island keeps among it is held from then on.
-pub fn give_vec<Element>(
-    elements: Vec<Element>,
-    output: &mut Vec<u8>,
-    mut give: impl FnMut(Element, &mut Vec<u8>) -> Result<(), TooLong>,
-) -> Result<(), TooLong> {
-    let capacity = elements.capacity();
-    encode_length(elements.len(), output)?;
-    for element in elements {
-        give(element, output)?;
-    }
-    encode_vector_layout::<Element>(capacity, output)
-}
-
 /// What follows a vector's elements: its capacity, and the size and alignment of an element.
 fn encode_vector_layout<Element>(capacity: usize, output: &mut Vec<u8>) -> Result<(), TooLong> {
     let capacity = if std::mem::size_of::<Element>() == 0 {
@@ -408,29 +394,7 @@ fn encode_vector_layout<Element>(capacity: usize, output: &mut Vec<u8>) -> Resul
 
 impl<Element: Decode> Decode for Vec<Element> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        let length = input.length()?;
-        // The length is what the bytes say, and is not trusted with an allocation: no more
-        // is set aside ahead than the bytes left could hold if an element were one byte.
-        let mut elements = Vec::with_capacity(length.min(input.bytes.len()));
-        for _ in 0..length {
-            elements.push(Element::decode(input)?);
-        }
-        let raw_capacity = u64::decode(input)?;
-        // The host's layout of the elements, which this side knows as its own.
-        let _size = u64::decode(input)?;
-        let _alignment = u64::decode(input)?;
-        let capacity = if std::mem::size_of::<Element>() == 0 && raw_capacity == u64::MAX {
-            usize::MAX
-        } else {
-            usize::try_from(raw_capacity).map_err(|_| Malformed::Capacity)?
-        };
-        valid_capacity::<Element>(length, capacity)?;
-        let mut exact = Vec::new();
-        exact
-            .try_reserve_exact(capacity)
-            .map_err(|_| Malformed::Capacity)?;
-        exact.extend(elements);
-        Ok(exact)
+        parts::take_vec(input, Element::decode)
     }
 }
 
@@ -457,12 +421,7 @@ impl<Element: Encode, const LENGTH: usize> Encode for [Element; LENGTH] {
 
 impl<Element: Decode, const LENGTH: usize> Decode for [Element; LENGTH] {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        let mut elements = Vec::with_capacity(LENGTH.min(input.bytes.len()));
-        for _ in 0..LENGTH {
-            elements.push(Element::decode(input)?);
-        }
-        // As many elements were read as the array has.
-        elements.try_into().map_err(|_| Malformed::Truncated)
+        parts::take_array(input, Element::decode)
     }
 }
 

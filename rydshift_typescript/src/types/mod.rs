@@ -281,6 +281,13 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 self.runtime_type(RuntimeType::HandleElements)
             }
+            // A box owns its slice, whose elements the program holds as a vector's.
+            Type::Std(StdType::Box, arguments)
+                if self.island_signature.get()
+                    && let Some(Type::Slice(element)) = arguments.first() =>
+            {
+                js.ty_array(self.compile_type(element))
+            }
             Type::Slice(element)
                 if self.island_signature.get() && self.stays_in_island(element) =>
             {

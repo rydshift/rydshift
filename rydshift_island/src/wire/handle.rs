@@ -209,6 +209,22 @@ pub unsafe fn take<Value>(address: Address) -> Value {
     *unsafe { Box::from_raw(ptr::with_exposed_provenance_mut::<Value>(address.0)) }
 }
 
+/// The box `placed` is, which the host gives back to the island: a value whose size only a
+/// pointer to it knows is moved in no other way.
+///
+/// # Safety
+///
+/// `placed` was given by [`give`] or [`give_boxed`] for a `Value`, and is not handed back again.
+pub unsafe fn take_boxed<Value: ?Sized>(placed: Placed<Value>) -> Box<Value>
+where
+    <Value as Pointee>::Metadata: Extent,
+{
+    kept::handed_back(placed.address.0).adopt();
+    // SAFETY: the box at `placed` was made for a `Value`, and the caller hands it over: nothing
+    // else holds it.
+    unsafe { Box::from_raw(placed.pointer()) }
+}
+
 /// The value at `address`, lent.
 ///
 /// # Safety
@@ -272,6 +288,36 @@ where
     kept::lent(placed.address.0);
     // SAFETY: `placed` is a live `Value` that only this borrow reaches, as the caller promises.
     unsafe { &mut *placed.pointer() }
+}
+
+/// The value at `placed`, lent as `borrow_placed` lends it, which may store what the call keeps
+/// through the borrow: it keeps that from the end of the call.
+///
+/// # Safety
+///
+/// As for [`borrow_placed`].
+pub unsafe fn borrow_storing<'value, Value: ?Sized>(placed: Placed<Value>) -> &'value Value
+where
+    <Value as Pointee>::Metadata: Extent,
+{
+    kept::storing(placed.address.0);
+    // SAFETY: the caller's promise is `borrow_placed`'s.
+    unsafe { borrow_placed(placed) }
+}
+
+/// The value at `placed`, lent as `borrow_placed_mut` lends it, which may store what the call
+/// keeps: it keeps that from the end of the call.
+///
+/// # Safety
+///
+/// As for [`borrow_placed_mut`].
+pub unsafe fn borrow_storing_mut<'value, Value: ?Sized>(placed: Placed<Value>) -> &'value mut Value
+where
+    <Value as Pointee>::Metadata: Extent,
+{
+    kept::storing(placed.address.0);
+    // SAFETY: the caller's promise is `borrow_placed_mut`'s.
+    unsafe { borrow_placed_mut(placed) }
 }
 
 /// Drops the value at `address`, which the host held and holds no more.

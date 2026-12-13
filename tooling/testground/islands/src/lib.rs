@@ -36,6 +36,7 @@ pub mod crossed_sequences;
 pub mod crossed_shapes;
 pub mod crossed_shared;
 pub mod crossed_system;
+pub mod crossed_taken_handles;
 pub mod crossed_threads;
 pub mod crossed_tokio;
 pub mod crossed_types;

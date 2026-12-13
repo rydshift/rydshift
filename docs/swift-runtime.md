@@ -269,7 +269,7 @@ throw a panic the island caught as the program's own; `Island.lendSlice` and its
 holds them in a program of one thread and otherwise a copy written back under their lock;
 `IslandCodecs` is the host's half of
 `rydshift_island/src/wire/`, held to `corpus.txt` (`IslandWireTests`), and a formatter crosses
-as its options (`Island.formatter`, `Island.formatted`). An error crosses as `docs/islands.md`
+as its options (`Island.formatter`, `Island.formatted`). An error crosses as `docs/islands/errors.md`
 says: the island reaches a payload of the program's through the C functions
 `IslandHostErrors.swift` exports, `rydshift_error_*`, and the program one the island keeps through
 `IslandErrorKept` (`IslandErrors.swift`), a `DynError` whose glue drops it there. A payload of a

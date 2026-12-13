@@ -5,8 +5,9 @@ use std::cell::Cell;
 use std::rc::Rc;
 use std::vec::Vec;
 
+use crate::wire::handle::{Placed, borrow_storing_mut, give, release};
 use crate::wire::island_values::{bind, within};
-use crate::wire::kept::{Frame, depth, keep};
+use crate::wire::kept::{Frame, depth, keep, keep_shared};
 
 /// Says how many times it is dropped.
 struct Counted(Rc<Cell<u32>>);
@@ -183,4 +184,22 @@ fn one_island_value_is_lent_where_it_is_however_it_is_held() {
         .ok()
         .map(Cell::get);
     assert_eq!((read, held.get()), (Some(9), 9));
+}
+
+#[test]
+fn a_value_that_stores_a_borrow_keeps_what_the_calls_that_lent_it_kept() {
+    let drops = Rc::new(Cell::new(0));
+    let address = give(Vec::<*const Counted>::new());
+    for _ in 0..2 {
+        let _frame = Frame::enter();
+        // SAFETY: the borrow ends with the frame, or with the value that stores it.
+        let kept = unsafe { keep_shared(Counted(Rc::clone(&drops))) };
+        // SAFETY: `address` is a live vector that nothing else reaches while it is lent.
+        let stored: &mut Vec<*const Counted> = unsafe { borrow_storing_mut(Placed::at(address)) };
+        stored.push(kept);
+    }
+    assert_eq!(drops.get(), 0);
+    // SAFETY: `address` was given for this vector, and is released once.
+    unsafe { release::<Vec<*const Counted>>(address) };
+    assert_eq!(drops.get(), 2);
 }

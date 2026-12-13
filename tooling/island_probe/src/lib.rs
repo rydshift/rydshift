@@ -392,7 +392,7 @@ pub extern "C" fn probe_tallies() {
         for (place, name) in (0_u32..).zip(names) {
             tallies.push((place, Tally { name, count: place }));
         }
-        wire::give_vec(tallies, output, |(place, tally), output| {
+        wire::parts::give_vec(tallies, output, |(place, tally), output| {
             wire::Encode::encode(&place, output)?;
             wire::Encode::encode(&wire::handle::give(tally), output)
         })?;

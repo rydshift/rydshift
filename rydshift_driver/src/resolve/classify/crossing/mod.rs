@@ -28,10 +28,12 @@ mod candidate;
 mod constructor;
 mod given;
 mod hashed;
+mod kept_lent;
 mod lending;
 mod lived;
 mod normalized;
 mod owned;
+mod parts;
 mod payloads;
 pub(in crate::resolve) mod proxies;
 pub(super) mod records;
@@ -417,12 +419,8 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                     None => return self.record(ty, *adt, arguments, walked, ways),
                     Some(_) => return Err(Refused::of(ty, None)),
                 };
-                // An ordered collection is rebuilt on the other side by comparing its keys.
-                if matches!(standard, Some(StdType::BTreeMap | StdType::BTreeSet))
-                    && let Some(key) = arguments.types().next()
-                    && !compared_plainly(tcx, key)
-                {
-                    return Err(Refused::of(key, Some(Why::ComparedKey)));
+                if matches!(standard, Some(StdType::BTreeMap | StdType::BTreeSet)) {
+                    self.rebuilt_in_order(ty, arguments, held)?;
                 }
                 let allocator = arguments.types().nth(held).filter(|_| allocated);
                 if allocator.is_some_and(|allocator| !is_global_allocator(tcx, allocator)) {

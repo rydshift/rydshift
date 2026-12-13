@@ -25,6 +25,14 @@ pub(crate) use pointers::Addressing;
 use system::{c_text_type, env_type, fs_type, path_type, proc_macro_type, process_type};
 
 impl SwiftCodegen<'_> {
+    /// The Swift type of a slice of `element`.
+    fn slice_type(&self, element: &Type, span: Option<SpanId>) -> Option<SwiftType> {
+        Some(SwiftType::Named {
+            path: vec!["Swift".to_owned(), "ArraySlice".to_owned()],
+            arguments: vec![self.swift_type(element, span)?],
+        })
+    }
+
     /// The Swift type of `ty`, or `None` once what it cannot write is reported at `span`.
     pub(crate) fn swift_type(&self, ty: &Type, span: Option<SpanId>) -> Option<SwiftType> {
         Some(match ty {
@@ -136,6 +144,12 @@ impl SwiftCodegen<'_> {
                     arguments.first().and_then(|held| self.signature(held)) =>
             {
                 self.callable_wrapper_type(Runtime::Owning, &signature, span)?
+            }
+            // A box owns its slice, which no row the island lends is.
+            Type::Std(StdType::Box, arguments)
+                if let Some(Type::Slice(element)) = arguments.first() =>
+            {
+                Runtime::Box.ty(vec![self.slice_type(element, span)?])
             }
             // A box's second parameter is its allocator, which only an unstable feature names.
             Type::Std(StdType::Box, arguments) => Runtime::Box.ty(arguments
@@ -370,10 +384,7 @@ impl SwiftCodegen<'_> {
                 associated,
             } => self.projection_type(trait_ref, associated, span)?,
             // A shared borrow of a slice is a view of what it borrows.
-            Type::Slice(element) => SwiftType::Named {
-                path: vec!["Swift".to_owned(), "ArraySlice".to_owned()],
-                arguments: vec![self.swift_type(element, span)?],
-            },
+            Type::Slice(element) => self.slice_type(element, span)?,
             // A `#[track_caller]` closure takes the location each call hands it, last.
             Type::Function {
                 params,

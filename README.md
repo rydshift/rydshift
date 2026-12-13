@@ -289,7 +289,7 @@ functions = ["codec::tables::decode", "codec::tables::Table::lookup"]
 modules = ["codec::simd"]
 ```
 
-What crosses and how is [docs/islands.md](docs/islands.md); how an island is
+What crosses and how is [docs/islands/](docs/islands/README.md); how an island is
 built, and the toolchain its first build makes, is
 [docs/building.md](docs/building.md).
 

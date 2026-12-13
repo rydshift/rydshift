@@ -15,6 +15,7 @@ pub mod homes;
 pub mod proxies;
 pub mod records;
 pub mod refusals;
+pub mod shape;
 
 use crossing::Crossing;
 use handles::HandleType;

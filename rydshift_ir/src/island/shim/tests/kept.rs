@@ -4,8 +4,11 @@
 use super::super::{Copied, Released, exports_module};
 use super::{export, home};
 use crate::adt::Pointer;
-use crate::island::classification::crossing::{Access, Borrowed, Crossing, Given, Lend};
+use crate::island::classification::crossing::{
+    Access, Borrowed, Crossing, Given, GivenPart, Lend, Taken, TakenPart,
+};
 use crate::island::classification::homes::Safety;
+use crate::island::classification::shape::Shape;
 
 #[test]
 fn a_value_the_island_keeps_is_handed_on_by_its_handle_and_given_back_as_one() {
@@ -15,7 +18,7 @@ fn a_value_the_island_keeps_is_handed_on_by_its_handle_and_given_back_as_one() {
             Lend::Handle(Access::Shared),
             Lend::Handle(Access::Mutable),
         ],
-        output: Given::Option(Box::new(Given::Handle)),
+        output: Given::Option(Box::new(Given::HANDLE)),
     };
     assert_eq!(
         export(
@@ -34,7 +37,7 @@ fn a_slice_of_kept_values_is_lent_and_given_where_its_elements_are() {
             Lend::Elements(Borrowed::Shared),
             Lend::Elements(Borrowed::Mutable),
         ],
-        output: Given::ShownElements,
+        output: Given::Part(GivenPart::ShownElements),
     };
     let written = export(
         "__rydshift_island_4",
@@ -53,7 +56,7 @@ fn a_slice_of_kept_values_is_lent_and_given_where_its_elements_are() {
 fn a_copy_of_a_kept_value_is_read_where_the_host_keeps_holding_it() {
     let crossing = Crossing::Bytes {
         params: vec![Lend::Handle(Access::Copied)],
-        output: Given::Encoded,
+        output: Given::ENCODED,
     };
     let written = export(
         "__rydshift_island_5",
@@ -73,8 +76,8 @@ fn either_side_of_a_result_is_given_as_it_crosses() {
     let crossing = Crossing::Bytes {
         params: vec![Lend::Handle(Access::Shared)],
         output: Given::Result(
-            Box::new(Given::Shown),
-            Box::new(Given::Option(Box::new(Given::Encoded))),
+            Box::new(Given::Part(GivenPart::Shown)),
+            Box::new(Given::Option(Box::new(Given::ENCODED))),
         ),
     };
     let written = export(
@@ -93,9 +96,9 @@ fn kept_values_inside_tuples_vectors_boxes_and_arrays_are_each_given() {
     let crossing = Crossing::Bytes {
         params: Vec::new(),
         output: Given::Tuple(vec![
-            Given::Vec(Box::new(Given::Tuple(vec![Given::Encoded, Given::Handle]))),
-            Given::Box(Box::new(Given::Handle)),
-            Given::Array(Box::new(Given::Handle)),
+            Given::Vec(Box::new(Given::Tuple(vec![Given::ENCODED, Given::HANDLE]))),
+            Given::Box(Box::new(Given::HANDLE)),
+            Given::Array(Box::new(Given::HANDLE)),
         ]),
     };
     let written = export(
@@ -104,7 +107,79 @@ fn kept_values_inside_tuples_vectors_boxes_and_arrays_are_each_given() {
         &home("super::made", Safety::Safe),
     );
     assert!(
-        written.contains("{ let (given0_0, given0_1, given0_2,) = answer; crate::__rydshift_wire::give_vec(given0_0, output, |given1, written1| { { let (given2_0, given2_1,) = given1; crate::__rydshift_wire::Give::give(given2_0, written1)?; crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given2_1), written1)?; } crate::__rydshift_extern_core::result::Result::Ok(()) })?; crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give_boxed(given0_1), output)?; for given1 in given0_2 { crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given1), output)?; } } "),
+        written.contains("{ let (given0_0, given0_1, given0_2,) = answer; crate::__rydshift_wire::parts::give_vec(given0_0, output, |given1, written1| { { let (given2_0, given2_1,) = given1; crate::__rydshift_wire::Give::give(given2_0, written1)?; crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given2_1), written1)?; } crate::__rydshift_extern_core::result::Result::Ok(()) })?; crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give_boxed(given0_1), output)?; for given1 in given0_2 { crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given1), output)?; } } "),
+        "{written}"
+    );
+}
+
+#[test]
+fn kept_values_inside_what_a_function_takes_are_each_moved_out() {
+    let moved = || Box::new(Shape::Part(TakenPart::Moved));
+    let crossing = Crossing::Bytes {
+        params: vec![
+            Lend::Taken(Shape::Vec(Box::new(Shape::Tuple(vec![
+                Taken::ENCODED,
+                Shape::Part(TakenPart::Moved),
+            ])))),
+            Lend::Taken(Shape::Box(moved())),
+            Lend::Taken(Shape::Option(Box::new(Shape::Part(TakenPart::Copied)))),
+        ],
+        output: Given::ENCODED,
+    };
+    let written = export(
+        "__rydshift_island_9",
+        &crossing,
+        &home("super::taken", Safety::Safe),
+    );
+    for expected in [
+        "let held0 = crate::__rydshift_wire::parts::take_vec(&mut input, |input0| crate::__rydshift_extern_core::result::Result::Ok((crate::__rydshift_wire::Decode::decode(input0)?,unsafe { crate::__rydshift_wire::handle::take(crate::__rydshift_wire::Decode::decode(input0)?) },)))?; ",
+        "let held1 = unsafe { crate::__rydshift_wire::handle::take_boxed(crate::__rydshift_wire::Decode::decode(&mut input)?) }; ",
+        "let held2 = crate::__rydshift_wire::parts::take_option(&mut input, |input0| crate::__rydshift_extern_core::result::Result::Ok(*unsafe { crate::__rydshift_wire::handle::borrow_placed(crate::__rydshift_wire::Decode::decode(input0)?) }))?; ",
+        "super::taken(held0, held1, held2)",
+    ] {
+        assert!(written.contains(expected), "{expected}\n{written}");
+    }
+}
+
+#[test]
+fn kept_values_inside_what_a_function_changes_are_given_back_however_the_call_ends() {
+    let crossing = Crossing::Bytes {
+        params: vec![Lend::ChangedParts(Shape::HashMap(Box::new(Shape::Part(
+            TakenPart::Moved,
+        ))))],
+        output: Given::ENCODED,
+    };
+    let written = export(
+        "__rydshift_island_9",
+        &crossing,
+        &home("super::changed", Safety::Safe),
+    );
+    for expected in [
+        "let mut held0 = crate::__rydshift_wire::hashed::take_hash_map(&mut input, |input0| ",
+        "super::changed(&mut held0)",
+        "})); crate::__rydshift_wire::hashed::give_hash_map(held0, output, |given0, written0| { crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given0), written0)?; crate::__rydshift_extern_core::result::Result::Ok(()) })?; match outcome",
+    ] {
+        assert!(written.contains(expected), "{expected}\n{written}");
+    }
+}
+
+#[test]
+fn a_kept_value_that_may_store_a_parameter_keeps_what_the_call_does() {
+    let crossing = Crossing::Bytes {
+        params: vec![
+            Lend::Storing(Borrowed::Mutable),
+            Lend::Storing(Borrowed::Shared),
+            Lend::Kept,
+        ],
+        output: Given::ENCODED,
+    };
+    let written = export(
+        "__rydshift_island_9",
+        &crossing,
+        &home("super::stored", Safety::Safe),
+    );
+    assert!(
+        written.contains("super::stored(unsafe { crate::__rydshift_wire::handle::borrow_storing_mut(held0) }, unsafe { crate::__rydshift_wire::handle::borrow_storing(held1) }, lent2)"),
         "{written}"
     );
 }

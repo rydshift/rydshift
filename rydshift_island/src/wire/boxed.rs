@@ -1,5 +1,6 @@
 //! Boxes, of a value, of text and of a slice, and ranges.
 
+use super::parts::{take_range, take_slice};
 use super::{Decode, Encode, Input, Malformed, TooLong};
 use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
@@ -27,13 +28,7 @@ impl Decode for Box<str> {
 /// A boxed slice is its elements, as a slice is, with no room beyond them.
 impl<Element: Decode> Decode for Box<[Element]> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        let length = input.length()?;
-        // The length is what the bytes say, and is not trusted with an allocation.
-        let mut elements = Vec::with_capacity(length.min(input.bytes.len()));
-        for _ in 0..length {
-            elements.push(Element::decode(input)?);
-        }
-        Ok(elements.into_boxed_slice())
+        take_slice(input, Element::decode)
     }
 }
 
@@ -47,7 +42,6 @@ impl<Index: Encode> Encode for std::ops::Range<Index> {
 
 impl<Index: Decode> Decode for std::ops::Range<Index> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        let start = Index::decode(input)?;
-        Ok(start..Index::decode(input)?)
+        take_range(input, Index::decode)
     }
 }

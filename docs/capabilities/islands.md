@@ -58,6 +58,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_system` | held | held | not held | not held |
 | `fixtures_islands::island_statics` | held | held | not held | not held |
 | `fixtures_islands::island_structs` | held | held | not held | not held |
+| `fixtures_islands::island_taken_handles` | held | held | not held | not held |
 | `fixtures_islands::island_text` | held | held | not held | not held |
 | `fixtures_islands::island_thread_locals` | held | held | not held | not held |
 | `fixtures_islands::island_tokio` | held | held | not held | not held |
@@ -97,6 +98,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `testground_islands::crossed_shapes` | held | held | not held | not held |
 | `testground_islands::crossed_shared` | held | held | not held | not held |
 | `testground_islands::crossed_system` | held | held | not held | not held |
+| `testground_islands::crossed_taken_handles` | held | held | not held | not held |
 | `testground_islands::crossed_threads` | held | held | not held | not held |
 | `testground_islands::crossed_tokio` | held | held | not held | not held |
 | `testground_islands::crossed_types` | held | held | not held | not held |

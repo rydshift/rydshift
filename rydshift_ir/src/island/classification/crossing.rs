@@ -1,5 +1,6 @@
 //! How the values of a function cross to an island and back.
 
+use super::shape::{Part, Shape};
 use crate::island::home::{Convention, DirectParam, Scalar};
 
 /// How the values of a function cross to an island and back.
@@ -26,10 +27,13 @@ impl Crossing {
 }
 
 /// How an export hands a function a value it read.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Lend {
     /// The value itself, which the function takes.
     Owned,
+    /// The value itself, which holds values the island keeps: the export moves each out of
+    /// where it is kept as it reads the value around it.
+    Taken(Taken),
     /// What the parameter borrows is held by the export and lent for the call: the
     /// parameter is a shared reference, or is made of them.
     Lent,
@@ -45,6 +49,12 @@ pub enum Lend {
     /// The parameter is a mutable reference: what it borrows is held by the export, lent to
     /// be changed, and written back when the call ends, however it ends.
     Changed,
+    /// As `Changed`, of what holds values the island keeps: each is the function's for the call,
+    /// and those it leaves are written back as new handles.
+    ChangedParts(Taken),
+    /// The parameter is a reference to a value the island keeps that may store what another
+    /// parameter borrows: what the call keeps, the value keeps from then on too.
+    Storing(Borrowed),
     /// The parameter is a value the island keeps, or a reference to one: the export reads
     /// the handle the host holds it by.
     Handle(Access),
@@ -83,9 +93,9 @@ pub enum Borrowed {
     Mutable,
 }
 
-/// How what a function gives back is written for the host.
+/// How a part of what a function gives back is written for the host.
 #[derive(Clone, PartialEq, Eq, Debug)]
-pub enum Given {
+pub enum GivenPart {
     /// As bytes, through its codec, by value: what holds an `io::Error` keeps the error's
     /// payload in the island, and what holds a `FromUtf8Error` gives up its bytes.
     Encoded,
@@ -98,28 +108,47 @@ pub enum Given {
     Shown,
     /// A slice of values the island keeps, written as where its elements are and how many.
     ShownElements,
-    /// An option of what is given.
-    Option(Box<Given>),
-    /// A result of what is given on each side.
-    Result(Box<Given>, Box<Given>),
-    /// A `ControlFlow` of what is given when it breaks and when it continues.
-    ControlFlow(Box<Given>, Box<Given>),
-    /// A tuple of what is given in each field, one of them at least no bytes alone.
-    Tuple(Vec<Given>),
-    /// A vector, each element given as this, then its capacity as its codec writes it.
-    Vec(Box<Given>),
-    /// A box of what is given.
-    Box(Box<Given>),
-    /// An array, each element given as this.
-    Array(Box<Given>),
     /// A value of the program's, of the function's slot at this place, held by a proxy: the
     /// program takes back the value its entry holds.
     Proxy { slot: usize },
 }
 
+impl Part for GivenPart {
+    const ENCODED: Self = GivenPart::Encoded;
+}
+
+/// How what a function gives back is written for the host.
+pub type Given = Shape<GivenPart>;
+
 impl Given {
-    /// Whether what is given is bytes and nothing else.
-    pub fn is_encoded(&self) -> bool {
-        *self == Given::Encoded
+    pub const HANDLE: Given = Shape::Part(GivenPart::Handle);
+}
+
+/// How an export reads a part of a value the function is handed, or is lent to change.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum TakenPart {
+    /// From its bytes, through its codec.
+    Encoded,
+    /// A value the island keeps, by the handle the host gives up.
+    Moved,
+    /// A value the island keeps of a type that is `Copy`, copied out of where the host keeps
+    /// holding it.
+    Copied,
+}
+
+impl Part for TakenPart {
+    const ENCODED: Self = TakenPart::Encoded;
+}
+
+/// How an export reads a value the function is handed, or is lent to change.
+pub type Taken = Shape<TakenPart>;
+
+impl Taken {
+    /// How what the function leaves of the value is written back.
+    pub fn given_back(&self) -> Given {
+        self.map(&|part| match part {
+            TakenPart::Encoded => GivenPart::Encoded,
+            TakenPart::Moved | TakenPart::Copied => GivenPart::Handle,
+        })
     }
 }

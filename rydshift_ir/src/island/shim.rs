@@ -12,6 +12,7 @@ use super::manifest::SourceFile;
 use crate::adt::Pointer;
 use crate::island::home::{DirectParam, Scalar};
 use giving::give;
+use taking::take;
 
 /// The module the support source is written into, at the root of the crate.
 const SUPPORT_MODULE: &str = "__rydshift_support";
@@ -196,26 +197,39 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
         // The type of what is read is the function's to say: the export names none, but
         // that of a handle, which is an address whatever the value is.
         let (mutable, ty) = match lend {
-            Lend::Changed => ("mut ", String::new()),
+            Lend::Changed | Lend::ChangedParts(_) => ("mut ", String::new()),
             Lend::Handle(Access::Moved) => ("", format!(": {wire}::handle::Address")),
             Lend::Handle(Access::Copied | Access::Shared | Access::Mutable)
+            | Lend::Storing(_)
             | Lend::HandleReferenced(_) => ("", format!(": {wire}::handle::Placed<_>")),
             Lend::Elements(_) => ("", format!(": {wire}::handle::Elements")),
             Lend::Formatter => ("", format!(": {wire}::format::Spec")),
             Lend::Proxy { .. } => ("", ": u64".to_owned()),
-            Lend::Owned | Lend::Lent | Lend::Referenced | Lend::LentElements | Lend::Kept => {
-                ("", String::new())
-            }
+            Lend::Owned
+            | Lend::Taken(_)
+            | Lend::Lent
+            | Lend::Referenced
+            | Lend::LentElements
+            | Lend::Kept => ("", String::new()),
         };
         // What is lent for the call alone is read as such: an error the island keeps stays
         // where the host holds it.
-        let read = format!("{wire}::Decode::decode(&mut input)");
-        let read = if matches!(lend, Lend::Lent | Lend::Referenced | Lend::LentElements) {
-            format!("{wire}::io::lending(|| {read})")
-        } else {
-            read
+        let read = match lend {
+            Lend::Lent | Lend::Referenced | Lend::LentElements => {
+                format!("{wire}::io::lending(|| {wire}::Decode::decode(&mut input))?")
+            }
+            Lend::Taken(taken) | Lend::ChangedParts(taken) => take(taken, "&mut input", 0),
+            Lend::Owned
+            | Lend::Kept
+            | Lend::Changed
+            | Lend::Handle(_)
+            | Lend::Storing(_)
+            | Lend::HandleReferenced(_)
+            | Lend::Elements(_)
+            | Lend::Formatter
+            | Lend::Proxy { .. } => format!("{wire}::Decode::decode(&mut input)?"),
         };
-        held.push_str(&format!("let {mutable}held{index}{ty} = {read}?; "));
+        held.push_str(&format!("let {mutable}held{index}{ty} = {read}; "));
         // What a value the island keeps may borrow is kept by each value the call gives.
         if *lend == Lend::Kept {
             held.push_str(&format!(
@@ -236,10 +250,13 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             Lend::Referenced => Some(format!("{wire}::lend::Lent::lend")),
             Lend::LentElements => Some(format!("{wire}::elements::LentElements::lend")),
             Lend::Owned
+            | Lend::Taken(_)
             | Lend::Lent
             | Lend::Kept
             | Lend::Changed
+            | Lend::ChangedParts(_)
             | Lend::Handle(_)
+            | Lend::Storing(_)
             | Lend::HandleReferenced(_)
             | Lend::Elements(_)
             | Lend::Formatter
@@ -262,16 +279,19 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
         let handed =
             |function: &str| format!("unsafe {{ {wire}::handle::{function}(held{index}) }}");
         arguments.push(match lend {
-            Lend::Owned => format!("held{index}"),
+            Lend::Owned | Lend::Taken(_) => format!("held{index}"),
             Lend::Lent | Lend::Kept => format!("lent{index}"),
             Lend::Referenced => format!("&*lent{index}"),
             Lend::LentElements => format!("&**lent{index}"),
             Lend::Changed => format!("{wire}::lend::LentMut::lend(&mut held{index})"),
+            Lend::ChangedParts(_) => format!("&mut held{index}"),
             Lend::Handle(Access::Moved) => handed("take"),
             // A copy is read out of the box, which the host keeps.
             Lend::Handle(Access::Copied) => format!("*{}", handed("borrow_placed")),
             Lend::Handle(Access::Shared) => handed("borrow_placed"),
             Lend::Handle(Access::Mutable) => handed("borrow_placed_mut"),
+            Lend::Storing(Borrowed::Shared) => handed("borrow_storing"),
+            Lend::Storing(Borrowed::Mutable) => handed("borrow_storing_mut"),
             Lend::HandleReferenced(through) => format!(
                 "{}{}",
                 (0..*through).map(|_| '&').collect::<String>(),
@@ -288,6 +308,12 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             Lend::Changed => {
                 changed.push_str(&format!("{wire}::Give::give(held{index}, output)?; "));
             }
+            Lend::ChangedParts(taken) => changed.push_str(&give(
+                &taken.given_back(),
+                &format!("held{index}"),
+                "output",
+                0,
+            )),
             // What was written is text: the buffer it was written into is the island's own.
             Lend::Formatter => {
                 changed.push_str(&format!(
@@ -295,11 +321,13 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
                 ));
             }
             Lend::Owned
+            | Lend::Taken(_)
             | Lend::Lent
             | Lend::Referenced
             | Lend::LentElements
             | Lend::Kept
             | Lend::Handle(_)
+            | Lend::Storing(_)
             | Lend::HandleReferenced(_)
             | Lend::Elements(_)
             | Lend::Proxy { .. } => {}
@@ -413,6 +441,7 @@ mod payloads;
 mod proxies;
 mod records;
 pub mod rooted;
+mod taking;
 pub mod values;
 
 pub use proxies::{proxies_path, slot_types};

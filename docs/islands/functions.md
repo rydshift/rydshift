@@ -1,51 +1,4 @@
-# Islands
-
-What an island is compiled from, what crosses to it and how.
-
-## `rydshift_island/`
-
-What a crate with islands stands on. `src/support.rs` runs an
-island function for an export, catches a panic with its message and every destructor run,
-and hands the host what was written. Its panic hook prints nothing on a thread running an
-island function for its caller: the program reports the panic that reaches it, and one the
-island catches itself is silent. A native island compiled to abort ends the process where it
-panics, so it reports the panic itself, on the thread the host named through `name_thread`
-(the name and the identifier its own report would print), which std, never having started the
-host's threads, does not know. A thread the island spawned reports its panics through the
-hook it found, as Rust's does (`tests/hook.rs`, in a process of its own). `src/wire/` is
-the island's half of the byte codec (`mod.rs`), how an export lends a function what the
-function borrows (`lend.rs`: `Lent`, and `LentMut` for what it borrows to change), and the
-handles of values that stay in the island (`handle.rs`). The compiler writes the support
-into the crate an island is compiled from as it is, and serves the codec's files beside
-the crate's root where the module tree looks for them, so the support names nothing but
-`std`, and a file of the codec nothing but `std` and its own module tree. Each reaches the
-standard library through `__rydshift_extern_core` and `__rydshift_extern_std`, and every other
-path written into a crate reaches another crate through a name like them
-(`shim/rooted.rs`): `standard_names` declares one at the root of each crate anything is written
-into for each crate the written code names. A crate of edition 2015 resolves an import or a path
-from the root from its own root, where `core` never is, nor a crate it names only outside an
-import, and a bare path reaches an item of the module named like the crate, which a `crate::`
-path to a declared name never does. A crate may be `#![no_std]`, so neither leans on the
-standard prelude: the crate around them is `#![no_std]` with `extern crate std;` and the two
-names, as the island's rustc runs every crate with `--extern std`, and each file imports what it
-uses (`Vec`, `Box`, `String`, `format!`, `ToOwned`, `TryFrom`), as a crate of
-edition 2015 or 2018 has no `TryFrom` in its prelude, and an array is moved element by element
-through `IntoIterator::into_iter`, as its method iterates by reference before 2021. The crate around
-them exists to compile and test them, and the fixture probe takes a panic's message the
-way the support does. `corpus.txt` is values and the bytes they cross as in each direction,
-host to island and then island to host:
-the tests of both halves of the codec read it, so a change to the bytes is a change to it.
-
-## `tooling/island_probe/`
-
-A crate with islands written by hand, the support source included
-as a module of it the way an injected crate has it. `pixi run build:island-probe` builds
-it for `wasm64-wasip1` against the sysroot whose standard library unwinds, which is how an
-island is built (`tooling/island-probe.ts`, through `rydshift island-toolchain`). Unwinding must
-be asked of the compiler by flag (`-C panic=unwind`): a cargo profile cannot ask for it on a
-target whose default is to abort, and a build without it succeeds and aborts on a panic.
-
-## An island function is exactly the function
+# An island function is exactly the function
 
 A set-aside item that cannot be an island function, and whose local callers are all items, is
 called by those callers inside the island, and each caller is the export in its place: rustc
@@ -272,10 +225,17 @@ reference, which is not `Freeze`, is refused there, since the copy would not cha
 handle crosses as `T`, `&T` or `&mut T`, or a shared reference to a `&T` through any number of
 them, which the export lends as a borrow of its own (`Lend::HandleReferenced`), borrowed for as
 long as the program likes, `'static` among it, since what it reaches is kept by the island until the program lets go of it,
-and comes back as `T`, `&T`, or inside an `Option`, a `Result`, a tuple, a `Vec`, a `Box` or an
-array, any of them inside another, each value the island keeps moved into a box of its own as the
-rest is written (`Given`, `give_vec`), and one already in a box handed over in it
-(`handle::give_boxed`). A value whose size only a pointer to it knows, which ends in a slice, in
+and comes back as `T` or `&T`. It crosses by value inside a container of the standard library too:
+an `Option`, a `Result`, a `ControlFlow`, a tuple, a `Vec`, a `Box`, a boxed slice, an array, a
+`Range` or the values of a `BTreeMap` or a `HashMap`, any of them inside another. Such a value is
+described by its parts (`classification/shape.rs`, `crossing/parts.rs`), which one walk reads for
+both ways. Given back, each value the island keeps is moved into a box of its own as the rest is
+written (`Given`, `wire/parts.rs`), and one already in a box is handed over in it
+(`handle::give_boxed`). Handed to a function, each is moved out of where it is kept as the rest is
+read (`Lend::Taken`, `shim/taking.rs`), and the function drops it; one of a `Copy` type is copied
+out, since the program still holds its own. Lent to change, the container is read the same way and
+what the function leaves of it is written back as new handles, also when it panics
+(`Lend::ChangedParts`). A struct or an enum generic over types holds no such value by value. A value whose size only a pointer to it knows, which ends in a slice, in
 text or in a trait object, as winnow's `BStr` does, is held by its address and that pointer's
 metadata, the length or the vtable as one of the island's words (`Pointer::Wide`,
 `handle::Placed`, `Island.wideHandle`, `IslandWideHandle`); its drop export takes both. The
@@ -286,7 +246,9 @@ program lends it shared as bytes, which a value made of them by a cast of its po
 `wire/kept.rs`): every export enters a frame, what is kept is shared by the frame and each value
 the call gives, a value given back or lent hands what it keeps to the call it goes to, and the
 last of them to be dropped frees it. A shown value or slice keeps it until another is shown where
-it is. A method of an island value of a family generic over lifetimes is an export whose frame
+it is. A value lent to change, or that may change through a shared reference, may store what
+another parameter borrows for as long as the value's own lifetime, or for longer: it keeps what the
+call keeps from the end of the call (`Lend::Storing`, `kept::storing`, `crossing/kept_lent.rs`). A method of an island value of a family generic over lifetimes is an export whose frame
 keeps what it keeps in the frame of the call that bound the family's types, whose lifetimes those
 are (`island_values::within`, `Frame::kept_in`): an item the program's iterator lends for one, as
 `Extend<&'a str>` takes, lives as long as the vector the island extends with it. What the export lends to be changed and written back, or what holds an `io::Error`, cannot
@@ -333,168 +295,3 @@ derive wraps its impl in, is exported from the module around that item, named th
 type and trait as rustc prints them. What is written names no type: an export's held values and
 a codec's fields are whatever the function and the type declare, so a private type in a
 private module crosses like any other.
-
-## Errors
-
-An `io::Error` crosses as the form it holds (`wire/io.rs`): the operating system's number, a
-kind, a kind and the library's message, a kind and text the program made, a kind and the handle
-of a payload of the program's, or a kind and the address of a payload the island keeps, which
-the island follows with the payload's size and alignment as it gives one back, so `size_of_val`
-and `align_of_val` read them. A kind crosses as its name. A payload stays on the side that made
-it and drops there as its owner drops it. The island holds one of the program's by its handle
-(`HostError`), and formats it, asks for its source and lets go of it through the host's functions
-(`wire/error.rs`): the module `rydshift`'s imports in a WebAssembly island, the C functions
-`rydshift_error_*` the Swift runtime exports to a native one. Letting go says whether the island
-owned it, as one it was lent stays the program's. The program holds one the island keeps by its
-address, and formats it, asks for its source and drops it through the support's exports
-(`shim/entries.rs`). Handed back to the island that keeps it, by value, it is that island's again;
-another crate's island keeps it in a slot of its own crate's type, so to this one it is the
-program's, as any.
-
-A payload of a type of the crate's crosses as its value, so either side tells it apart by its
-type, `is` and `downcast` among it. Classification walks, wherever an `io::Error` crosses, each
-struct and enum of the crate that is not generic and implements `Error`, `Send` and `Sync`, but an
-island value's, which stands for a value of the island's of its own type, as a
-record that crosses both ways (`crossing/payloads.rs`, `Classification::payloads`), and the island
-reads, gives back and lets go of each through functions written beside its codec and exported by
-names rustc's identity of the type makes, which the crate's root table declares
-(`shim/payloads.rs`, `__rydshift_payloads`, `wire/payload.rs`). The program writes such a payload
-as a kind, its handle, the identity and its value's bytes after their length: an island that
-holds the type reads the value and lets go of the handle, given or lent, and one that does not
-holds the handle as any. The island gives one back as a kind, the identity and the value only
-where the program holds the type, which it asks through the host's `payload_known`, and keeps it
-by its address otherwise. The program registers how to make the error object of each such type
-before it calls its island, so an error the island made of one is given back as its value even
-where the program boxes none itself: the driver proves `From<T> for Box<dyn Error + Send + Sync>`
-of each, which carries the impl of `Error` and the layout the object keeps
-(`resolve/island_payloads.rs`, `Crate::island_payloads`). The TypeScript back end registers the
-copy of the object a worker's message would carry in the module that declares the type, which each
-module that calls the island imports; the Swift back end registers it with the runtime's
-`IslandPayloads` as the crate's root namespace makes its island's entries, which every island call
-reads first.
-
-What the island gives back, and what it was lent to change, it gives by value (`wire/give.rs`,
-`Give`): a value that holds nothing that moves is written as it encodes, an `io::Error` moves its
-payload into the island's keeping, a `FromUtf8Error` gives up its bytes, and a container, a struct
-or an enum gives each of its parts the same way (`record_giving`), so what holds an error at any
-depth crosses as the error does. A reference to an `io::Error` the island gives back keeps its
-payload where it is: the program reads one of its own by its handle, and holds one of the island's
-by a reference the island keeps until nothing of the program holds it, one to a payload lent for
-the call being to the payload the host keeps. So it is refused where it may borrow a parameter
-lent for the call alone (`Why::ShowsLent`), and so is a `&dyn Error` given back, which the island
-keeps the same way (`Given::ShownError`, `Why::BorrowsLent`). A `FromUtf8Error` crosses as its
-bytes, which a reference to one copies, and the other side finds the error in them again.
-
-A panic the program raises while it formats an error for the island waits until the island has
-returned, and goes on from there: the island is told formatting failed. A thread the island
-spawned has no program to reach, so it aborts where it reaches an error of the program's.
-
-A native island's errors of the operating system are its host's already. A WebAssembly island's
-standard library is compiled with what makes them its host's (`toolchain/host_errors.rs`): where
-WASI's number of a failed call enters an error it becomes the host's (`errno`, `err2io`, a thread's
-start and join, a socket's `take_error`), what compares an error's number with one of WASI's names
-compares it with the host's number of that name, and an error's kind and text are what the host gives (`os_code`,
-`os_kind`, `os_text`). So an island reads `from_raw_os_error` and `raw_os_error` as the program
-does, and an error's number crosses as it is. The constants of the `libc` crate and C's `errno` are
-WASI's, as a constant cannot be read from the host: mio, tokio and socket2 compare an error's number
-with the host's number of such a constant, and errno and rustix convert theirs where one becomes
-an `io::Error` or is read from one (`island/patched/`, by `os_code` and `os_errno`). Code that
-compares `raw_os_error` with a constant of `libc` itself compares two numberings; `kind` compares
-them all.
-
-Its hash tables are the program's (`toolchain/tables/`). hashbrown reads control bytes in the group
-of the target the crate was analysed for, which `--cfg rydshift_table_group` names to the standard
-library as it is compiled (`group.rs`, `exact.rs.txt`): a portable group of that target's width and
-masks where it has a vector one, so a map's room and where it puts each entry are the analysed
-target's. A map of `RandomState` keeps its entries in the order they were inserted
-(`ordered.rs`, `ordered.rs.txt`), as a translated one does: an entry takes the next bucket, so every
-walk of the buckets goes in that order, and lookups go through an index of the entries' hashes
-kept after the control bytes, with the top bit of `growth_left` marking such a table. It grows,
-shrinks and makes room as the TypeScript runtime's `InsertedStore` does, hashing every entry before
-any moves, and `RandomState` hands over its keys and is made from them (`rydshift_keys`,
-`rydshift_from_keys`, unstable under `rydshift_tables`), which only an island built on this
-standard library is compiled to call (`--cfg rydshift_tables`). Every edit keeps the lines it is on,
-so no panic of the library moves from where Rust reports it. The library's files are named as rustc's
-build names them, and its sysroot links to the toolchain's `rust-src` (`toolchain/placed.rs`), so a
-panic inside it is at the path Rust gives. What these change is hashed into where the island
-toolchain is kept, with where the toolchain's source is, so a change to them builds the toolchain
-again.
-
-A WebAssembly island reaches the program's file system, sockets, working directory and child
-processes as a program compiled for a Unix does. Its target is WASI's first version, whose calls
-carry every descriptor, with the environment `p2`, so the standard library, its C library and
-crates such as mio, socket2 and tokio take the paths of a system with sockets. The program's own
-crates, those of its workspace and of paths beside it, are compiled for the system they were
-analysed for, so a function behind `cfg(unix)` is the one the analysis read (`island/system.rs`):
-rustc is given that system's cfgs, and each predicate of their source that names one of WASI's
-alone reads as false. What their dependencies' macros write asks of both systems, and so does what
-Cargo gives a system alone: a dependency under `[target.'cfg(unix)'.dependencies]` is not there,
-which the island's build says. The processor is the island's, so a function behind a `target_arch`
-the island lacks has no export, which is refused. The standard library
-is patched to keep the first version's calls for its arguments, its randomness and its descriptors
-(`toolchain/second.rs`): the bindings of the second version's interfaces compile for 32-bit
-addresses only. Its C library, a fork of wasi-libc (`toolchain/wasi-libc.patch`), keeps the first
-version's calls and gives the second's socket interface and constants, made over the host's module
-`rydshift_sockets` (`toolchain/sockets.c`); the working directory is the process's, which `getcwd`
-and `chdir` ask the host for, every path is under the root, a file and a directory are created
-with the mode `open` and `mkdir` are given, under the host's umask, a file's status is the host's
-whole status of it, its owner, group, device and blocks included, its mode and owner are set as
-the host's are, `F_DUPFD` and `dup` ask the host for a duplicate (it declares no `dup2` or
-`dup3`: the standard streams are the program's own, which an island cannot put another descriptor
-in place of), and `nice` moves the calling thread's priority as the host's system does. A build
-script's C is compiled against that library with `toolchain/forced.h` included first: a library of
-the BoringSSL family, AWS-LC among them, takes WASI to have no sockets or threads and drops its
-locks, and keeps both in an island, its locks where the target has threads. Its standard library
-compiles unix's process code and `std::os::unix::process`, whose children the host starts, waits on
-and signals through the module `rydshift_process` (`toolchain/process.rs`), with pipes made through
-`pipe2`; a wait status is read as the host's system lays one out. What a child is made with in a
-process of its own before its program runs, supplementary groups, a process group, another root or
-code of `pre_exec`, no host gives, and `exec`, which would replace the island's process, no host
-does: each fails as unsupported. It compiles `std::os::unix::fs` too, with the status of a file
-read from the C library's (`toolchain/unix_fs.rs`), so a copy keeps its source's permissions and
-`chown`, `fchown` and `lchown` set the host's owners; no host makes a FIFO or changes its root, and
-`mkfifo` and `chroot` fail as unsupported. A file's five locks are `flock`'s, which the C library
-asks the host for (`toolchain/files.c`): the host takes each on the open file through a handle the
-descriptor's entry keeps until the open file is closed, and a lock that waits does so off the
-worker, as Deno's `lock` waits on its own threads (`island/system/locks.ts`). Node takes none,
-and each fails there as unsupported, as Rust's library does on a system without `flock`. It compiles `std::os::unix::net` too
-(`toolchain/unix_net.rs`), with the `libc` crate it is compiled with given the Unix family's
-address and `socketpair`, and an address's storage as large as the C library's: a stream socket at
-a path or an abstract name, which its listener leaves the file of as Linux does, and connected
-pairs of streams and of datagrams. No host binds a Unix datagram socket to a name, so making one
-other than a pair's fails as unsupported, and a stream socket bound to a name of its own connects
-to none. A datagram socket joins and leaves groups of both versions, and takes the limits and the
-loop of their datagrams, with the system's error for what it refuses, which the host works out
-where Deno gives every failure as `EINVAL` (`island/system/multicast.ts`); Deno takes no multicast
-limit of 0, which fails there. `hostname` and `available_parallelism` are the host's
-(`toolchain/system.c`). `home_dir` takes `HOME`, then the account's home as the
-host finds it, `current_exe` is the program's file, and `split_paths` and `join_paths` work at
-unix's `:`. mio, tokio, dirs-sys, rustix and ring assume less of a WASI system than the island's host
-gives, so the island compiles their WASI code as Unix's (`island/patched/`): mio and tokio wake a
-thread waiting in `poll` through a pipe, tokio's runtime of many threads is not refused and its TCP
-stream has the descriptor `socket2` reads its options through, dirs-sys reads the account's
-directories, rustix has `nice`, ring reads its randomness through getrandom, as it does on WASI
-for 32-bit memory, and rustls-platform-verifier trusts the system's certificates, which
-rustls-native-certs reads where openssl-probe finds them on Linux. A dependency a manifest gives
-unix alone is given WASI too where the island needs it: rustls-platform-verifier's and
-rustls-native-certs's are, by copies of the two packages under the island's target directory with
-their manifests replaced (`island/copies.rs`), which cargo takes in place of crates.io's and
-resolves into a lockfile of the island's own, leaving the package's untouched. surrealdb's packages
-take the wasm family for the browser: on it a process has no id, events run one after another,
-DNS is not asked and there are no cloud buckets, GraphQL or remote engines. Their copies read every
-`target_family = "wasm"` of their sources and manifests as the wasm family other than WASI, and
-surrealdb's build script likewise, so the island compiles their native code, as the program has it. What is written into a crate is written into its copy, at the places the copy has what the analysis
-read (`island/written.rs`). wasmtime has no layer of its own for WASI and asks its embedder for one, which
-the island writes into it (`island/wasmtime_platform.rs.txt`): its thread-local slots are the
-standard library's, and its virtual memory, which its pooling allocator, shared memories and stacks
-of stack switching need, is the allocator's, zeroed and never protected. It keeps the defaults it
-has where there is no virtual memory, so each instance's memory is reserved no further than it
-grows, and it compiles WebAssembly to Pulley, its interpreter, which checks every access itself.
-Each patch names the text it replaces and how many times, and a version of a crate that holds it
-another number of times is refused, saying so. The island's build is kept under a stamp that holds
-every patch, so a change to one compiles the island again, as cargo sees no file or flag of the
-crate change. Under the same stamp, a crate whose exports or hosted records changed since the last
-build is removed from the island's target directory, so cargo compiles it again with what is
-written into it, and so are the package's own when the driver was rebuilt (`island/units.rs`). A
-workspace's islands share their dependencies (`docs/building.md`). What is written into a crate is on no disk, so rustc's list of
-dependencies leaves it out, or cargo would compile the crate every time (`island/dep_info.rs`).

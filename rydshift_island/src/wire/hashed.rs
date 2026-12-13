@@ -62,6 +62,41 @@ fn decode_room(input: &mut Input<'_>) -> Result<(RandomState, usize, usize), Mal
     Ok((state, capacity, length))
 }
 
+/// Reads a map as its codec does, each value as `value` reads one.
+pub fn take_hash_map<Key: Decode + Eq + Hash, Value>(
+    input: &mut Input<'_>,
+    mut value: impl FnMut(&mut Input<'_>) -> Result<Value, Malformed>,
+) -> Result<HashMap<Key, Value, RandomState>, Malformed> {
+    let (state, capacity, length) = decode_room(input)?;
+    let mut map = HashMap::with_hasher(state);
+    made_room(map.try_reserve(capacity), || map.capacity(), capacity)?;
+    for _ in 0..length {
+        let key = Key::decode(input)?;
+        let held = value(input)?;
+        match map.entry(key) {
+            Entry::Occupied(_) => return Err(Malformed::Repeated),
+            Entry::Vacant(vacant) => {
+                vacant.insert(held);
+            }
+        }
+    }
+    Ok(map)
+}
+
+/// Writes `map`, given back: its keys are compared and hashed by the standard library alone, so
+/// each is written as it encodes, and its values move into what `give` writes.
+pub fn give_hash_map<Key: Encode, Value>(
+    map: HashMap<Key, Value, RandomState>,
+    output: &mut Vec<u8>,
+    mut give: impl FnMut(Value, &mut Vec<u8>) -> Result<(), TooLong>,
+) -> Result<(), TooLong> {
+    encode_room::<(Key, Value)>(map.hasher(), map.capacity(), map.len(), output)?;
+    map.into_iter().try_for_each(|(key, value)| {
+        key.encode(output)?;
+        give(value, output)
+    })
+}
+
 /// Whether a collection made room for `capacity` and has exactly that: room there is no memory
 /// for is malformed, not a reason to abort, and so is a room no table has.
 fn made_room(
@@ -89,31 +124,14 @@ impl<Key: Encode, Value: Encode> Encode for HashMap<Key, Value, RandomState> {
 
 impl<Key: Decode + Eq + Hash, Value: Decode> Decode for HashMap<Key, Value, RandomState> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        let (state, capacity, length) = decode_room(input)?;
-        let mut map = HashMap::with_hasher(state);
-        made_room(map.try_reserve(capacity), || map.capacity(), capacity)?;
-        for _ in 0..length {
-            let key = Key::decode(input)?;
-            let value = Value::decode(input)?;
-            match map.entry(key) {
-                Entry::Occupied(_) => return Err(Malformed::Repeated),
-                Entry::Vacant(vacant) => {
-                    vacant.insert(value);
-                }
-            }
-        }
-        Ok(map)
+        take_hash_map(input, Value::decode)
     }
 }
 
 /// A map's keys are hashed by the standard library alone, so only its values move.
 impl<Key: Encode, Value: Give> Give for HashMap<Key, Value, RandomState> {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        encode_room::<(Key, Value)>(self.hasher(), self.capacity(), self.len(), output)?;
-        self.into_iter().try_for_each(|(key, value)| {
-            key.encode(output)?;
-            value.give(output)
-        })
+        give_hash_map(self, output, Value::give)
     }
 }
 

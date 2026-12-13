@@ -6,12 +6,13 @@ use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::print::PrintTraitRefExt;
 use rustc_middle::ty::{self, Ty};
 use rydshift_ir::island::classification::Candidate;
-use rydshift_ir::island::classification::crossing::{Access, Crossing, Given, Lend};
+use rydshift_ir::island::classification::crossing::{Access, Crossing, Given, GivenPart, Lend};
 use rydshift_ir::island::classification::refusals::CannotCross;
 use rydshift_ir::island::home::DirectParam;
 use rydshift_ir::symbol::SymbolId;
 
 use super::super::home::{home, instantiated_function};
+use super::kept_lent::Declared;
 use super::proxies::slots::Slots;
 use super::proxies::values::is_values_module;
 use super::{Crosser, Walked, direct_param, is_generic, normalized, scalar};
@@ -182,7 +183,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
         }
         let proxied_output = slots
             .and_then(|slots| slots.place(tcx, output))
-            .map(|slot| Given::Proxy { slot });
+            .map(|slot| Given::Part(GivenPart::Proxy { slot }));
         let given = match proxied_output {
             Some(given) => Ok(given),
             None => self.given(as_entries(tcx, output, slots), &mut walked),
@@ -190,10 +191,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
         .map_err(|refused| CannotCross::Output {
             ty: refused.within(output),
         })?;
-        self.keep_lent(def, &mut lends)
-            .map_err(|refused| CannotCross::Output {
-                ty: refused.within(output),
-            })?;
+        let declared = Declared {
+            names: &names,
+            inputs: &inputs,
+            output,
+        };
+        self.keep_lent(def, &declared, &mut lends)?;
         // A proxy crosses as its entry, which the export reads among the bytes.
         let direct: Option<Vec<DirectParam>> = inputs
             .iter()

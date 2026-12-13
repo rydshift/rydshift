@@ -418,6 +418,14 @@ impl<'tcx> Crosser<'_, 'tcx> {
         };
         holds_borrow(self.tcx(), ty, &mut Vec::new(), &kept)
     }
+
+    /// Whether a value of `ty` may borrow as `holds_borrow` says, outside the values the island
+    /// keeps in it, each of which crosses by its handle whatever it borrows.
+    pub(super) fn borrows_beside_kept(&self, ty: Ty<'tcx>) -> bool {
+        holds_borrow(self.tcx(), ty, &mut Vec::new(), &|part| {
+            self.handle(part, &mut Walked::default())
+        })
+    }
 }
 
 /// Whether a value of `ty` may borrow other than what lives for the rest of the run, which

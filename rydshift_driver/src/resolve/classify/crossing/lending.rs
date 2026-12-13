@@ -9,6 +9,7 @@ use rustc_middle::ty::{AdtDef, GenericParamDefKind, Ty, TyKind, TypingEnv};
 use rydshift_ir::island::classification::crossing::{Access, Borrowed, Lend};
 use rydshift_ir::island::classification::records::{Record, RecordCodec, RecordKey, Ways, Writer};
 use rydshift_ir::island::classification::refusals::Why;
+use rydshift_ir::island::classification::shape::Shape;
 use rydshift_ir::island::shim::rooted::rooted;
 use rydshift_ir::std_item::StdType;
 
@@ -122,11 +123,18 @@ impl<'tcx> Crosser<'_, 'tcx> {
             return Ok(Lend::Owned);
         }
         // The export holds anything else it lends for the call, and no longer.
-        if ty
-            .walk()
-            .filter_map(|part| part.as_region())
-            .any(|region| region.is_static())
-        {
+        // A value the island keeps borrows what lives as long as it says wherever it is held.
+        let mut parts = ty.walk();
+        let mut lasting = false;
+        while let Some(part) = parts.next() {
+            if let Some(part) = part.as_type()
+                && self.handle(part, walked)
+            {
+                parts.skip_current_subtree();
+            }
+            lasting |= part.as_region().is_some_and(|region| region.is_static());
+        }
+        if lasting {
             return Err(Refused::of(ty, Some(Why::Static)));
         }
         if access == Access::Mutable && self.std_type(held) == Some(StdType::Formatter) {
@@ -135,14 +143,20 @@ impl<'tcx> Crosser<'_, 'tcx> {
         if let TyKind::Ref(_, borrowed, mutability) = ty.kind()
             && mutability.is_mut()
         {
-            return match borrowed.kind() {
-                // Text is changed in place only by what knows its bytes. What is changed is
-                // written back.
-                TyKind::Str => Err(Refused::of(ty, None)),
-                TyKind::Slice(element) => self.value(*element, walked, Ways::Both),
-                _ => self.value(*borrowed, walked, Ways::Both),
-            }
-            .map(|()| Lend::Changed);
+            // What is changed is written back.
+            let changed = match borrowed.kind() {
+                // Text is changed in place only by what knows its bytes.
+                TyKind::Str => return Err(Refused::of(ty, None)),
+                TyKind::Slice(element) => {
+                    Shape::holding(self.taken(*element, walked, Ways::Both)?, Shape::Slice)
+                }
+                _ => self.taken(*borrowed, walked, Ways::Both)?,
+            };
+            return Ok(if changed.is_encoded() {
+                Lend::Changed
+            } else {
+                Lend::ChangedParts(changed)
+            });
         }
         // A slice whose elements borrow is lent element by element into elements the export
         // holds for the call.
@@ -159,7 +173,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
         {
             return self.lent(*borrowed, walked).map(|()| Lend::Referenced);
         }
-        if self.holds_borrow(ty) {
+        if self.borrows_beside_kept(ty) {
             self.lent(ty, walked)?;
             // Handed by value, what is owned beside a borrow would be the function's to drop,
             // and the program's still.
@@ -168,7 +182,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
             }
             Ok(Lend::Lent)
         } else {
-            self.value(ty, walked, Ways::Lent).map(|()| Lend::Owned)
+            let taken = self.taken(ty, walked, Ways::Lent)?;
+            Ok(if taken.is_encoded() {
+                Lend::Owned
+            } else {
+                Lend::Taken(taken)
+            })
         }
     }
 

@@ -46,7 +46,7 @@ fn a_vector_given_element_by_element_is_written_as_its_codec_writes_it() {
     elements.extend([(1_u16, 2_u8), (3, 4)]);
     let expected = encoded(&elements);
     let mut given = Vec::new();
-    let written = crate::wire::give_vec(elements, &mut given, |(left, right), output| {
+    let written = crate::wire::parts::give_vec(elements, &mut given, |(left, right), output| {
         left.encode(output)?;
         right.encode(output)
     });
@@ -54,10 +54,34 @@ fn a_vector_given_element_by_element_is_written_as_its_codec_writes_it() {
     assert_eq!(Ok(given), expected);
     let mut empty = Vec::new();
     assert_eq!(
-        crate::wire::give_vec(Vec::<()>::new(), &mut empty, |(), _| Ok(())),
+        crate::wire::parts::give_vec(Vec::<()>::new(), &mut empty, |(), _| Ok(())),
         Ok(())
     );
     assert_eq!(Ok(empty), encoded(&Vec::<()>::new()));
+}
+
+#[test]
+fn a_container_taken_part_by_part_is_read_as_its_codec_reads_it() {
+    let mut elements = Vec::with_capacity(6);
+    elements.extend([1_u16, 2]);
+    let bytes = encoded(&elements).unwrap_or_default();
+    let taken = crate::wire::parts::take_vec(&mut Input::new(&bytes), u16::decode);
+    assert_eq!(taken.as_ref().map(Vec::capacity), Ok(6));
+    assert_eq!(taken, Ok(elements));
+    let map = BTreeMap::from([(1_u8, 'a'), (2, 'b')]);
+    let bytes = encoded(&map).unwrap_or_default();
+    assert_eq!(
+        crate::wire::parts::take_map(&mut Input::new(&bytes), char::decode),
+        Ok(map)
+    );
+    assert_eq!(
+        crate::wire::parts::take_array::<u8, 3>(&mut Input::new(&[1, 2]), u8::decode),
+        Err(Malformed::Truncated)
+    );
+    assert_eq!(
+        crate::wire::parts::take_control_flow(&mut Input::new(&[4]), u8::decode, u8::decode),
+        Err(Malformed::Tag(4))
+    );
 }
 
 #[test]
