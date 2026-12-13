@@ -142,7 +142,7 @@ impl<'tcx> Standing<'_, 'tcx> {
                 | DefKind::Trait
                 | DefKind::TyAlias
                 | DefKind::Fn
-                | DefKind::Const { .. }
+                | DefKind::Const
                 | DefKind::Static { .. } => {
                     let named = match (within, child.reexport_chain.first()) {
                         (Some(_), _) | (None, Some(Through::Glob(_))) => Named::WithOthers,

@@ -224,12 +224,10 @@ impl<'ir> Lowering<'ir, '_> {
             .chain(&callee.own.params)
             .cloned()
             .collect();
-        let bounds: Vec<TraitRef> = callee_bounds(callee).cloned().collect();
         // A callee that takes no function crosses only the ranges of what the runtime steps, and
         // what an impl that takes one holds it in.
         if functions.is_empty() {
-            let mut ranges =
-                Instantiation::plain(params, type_arguments.to_vec(), Vec::new(), bounds);
+            let mut ranges = Instantiation::plain(params, type_arguments.to_vec(), Vec::new());
             ranges.stand_ins = self.module.impl_selves(callee, &ranges, span)?;
             let erased =
                 self.module
@@ -286,7 +284,6 @@ impl<'ir> Lowering<'ir, '_> {
             stand_ins: Vec::new(),
             normalized: Vec::new(),
             declared: Vec::new(),
-            bounds,
         };
         instantiation.stand_ins = self.module.impl_selves(callee, &instantiation, span)?;
         let erased =

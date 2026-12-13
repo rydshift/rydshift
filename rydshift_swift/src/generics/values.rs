@@ -6,7 +6,7 @@
 use std::borrow::Cow;
 
 use rydshift_ir::call::{Call, MethodArguments, Proof, ProofSource, TraitId};
-use rydshift_ir::generics::{GenericParam, GenericParamId, TraitRef};
+use rydshift_ir::generics::{GenericParam, GenericParamId};
 use rydshift_ir::item::{CallerKind, RequirementCaller};
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
@@ -108,7 +108,6 @@ impl<'ir> Lowering<'ir, '_> {
             taken.push((self.fresh("argument"), self.ty(param, span)?));
         }
         let declared_params = function.parameter_types();
-        let lending: Vec<&TraitRef> = bounds().collect();
         let mut body = Vec::new();
         let mut values = Vec::new();
         for (position, ((name, _), (declared, instantiated))) in taken
@@ -120,13 +119,7 @@ impl<'ir> Lowering<'ir, '_> {
             let passed = crate::items::inout::passed_place(function, position).is_some();
             let mut value = handed(function, position, value);
             if !passed {
-                self.lend_generic_place(
-                    &mut value,
-                    (instantiated, declared),
-                    &lending,
-                    span,
-                    &mut body,
-                )?;
+                self.lend_generic_place(&mut value, (instantiated, declared), span, &mut body)?;
             }
             values.push(value);
         }
@@ -334,10 +327,6 @@ impl<'ir> Lowering<'ir, '_> {
         for param in params {
             taken.push((self.fresh("argument"), self.ty(param, span)?));
         }
-        let lending: Vec<&TraitRef> = [&trait_item.generics, &declared.generics]
-            .into_iter()
-            .flat_map(|generics| &generics.bounds)
-            .collect();
         let mut body = Vec::new();
         let mut arguments = Vec::new();
         for (position, ((name, _), (declared_param, instantiated))) in taken
@@ -354,7 +343,6 @@ impl<'ir> Lowering<'ir, '_> {
                 self.lend_generic_place(
                     &mut value,
                     (instantiated, declared_param),
-                    &lending,
                     span,
                     &mut body,
                 )?;

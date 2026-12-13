@@ -161,7 +161,7 @@ impl<'ir> Lowering<'ir, '_> {
         self.witness_method_call(&site, arguments, output, span, out)
     }
 
-    /// Each of `values`, of `arguments` to a method held to `bounds` and declared to take `params`, that is a `&mut`
+    /// Each of `values`, of `arguments` to a method declared to take `params`, that is a `&mut`
     /// the method holds as one of a type parameter or a projection, as generic code takes it: a
     /// mutable slice the place of its elements, and an object of the runtime's that changes in
     /// place its `MutRef`. An argument `passed` is handed as a place already.
@@ -169,7 +169,6 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         values: &mut [SwiftExpression],
         (arguments, params, passed): (&[Expression], &[Type], &[bool]),
-        bounds: &[&TraitRef],
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
@@ -179,7 +178,7 @@ impl<'ir> Lowering<'ir, '_> {
             if passed.get(position) == Some(&true) {
                 continue;
             }
-            self.lend_generic_place(value, (&argument.ty, param), bounds, span, out)?;
+            self.lend_generic_place(value, (&argument.ty, param), span, out)?;
         }
         Some(())
     }
@@ -200,17 +199,9 @@ impl<'ir> Lowering<'ir, '_> {
             .map(|position| declared_place(site.params, site.lending, position).is_some())
             .collect();
         let mut passed_arguments = self.passed_arguments(&passed, arguments, span, out)?;
-        let bounds: Vec<&TraitRef> = site
-            .trait_item
-            .map(|trait_item| &trait_item.generics)
-            .into_iter()
-            .chain([site.generics])
-            .flat_map(|generics| &generics.bounds)
-            .collect();
         self.lent_generic_places(
             &mut passed_arguments.values,
             (arguments, site.params, &passed),
-            &bounds,
             span,
             out,
         )?;

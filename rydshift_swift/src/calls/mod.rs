@@ -71,6 +71,7 @@ use rydshift_ir::types::Type;
 
 use self::discarded::Discarding;
 use crate::body::Lowering;
+use crate::generics::crossed::lent_places::lent_pointee;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{Expression as SwiftExpression, Statement};
@@ -303,9 +304,10 @@ pub(crate) fn proof_of(proofs: &[Proof], by: StdTrait) -> Option<&Proof> {
 }
 
 impl<'ir> Lowering<'ir, '_> {
-    /// `made`, of `ty`, what a call through the witness of a bound the item is handed gives. On
-    /// the main actor it is made through the runtime's `Fresh`, as Swift holds what a conformance
-    /// that may be isolated gives apart from the caller's values, though one thread runs both.
+    /// `made`, of `ty`, what a call through the witness of a bound the item is handed gives, a
+    /// `&mut` the bound lends as the place of it generic code holds. On the main actor it is made
+    /// through the runtime's `Fresh`, as Swift holds what a conformance that may be isolated gives
+    /// apart from the caller's values, though one thread runs both.
     fn given_by_bound(
         &self,
         made: SwiftExpression,
@@ -319,6 +321,12 @@ impl<'ir> Lowering<'ir, '_> {
                 ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
             )
         });
+        let made = match call.proofs.first() {
+            Some(proof) if lent_pointee(ty).is_some() => {
+                self.module.lent_by_bound(made, proof, span)?
+            }
+            Some(_) | None => made,
+        };
         let mut generic = Vec::new();
         ty.collect_parameters(&mut generic);
         if !handed || generic.is_empty() || !self.module.on_main_actor.get() {

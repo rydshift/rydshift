@@ -58,6 +58,9 @@ The standard library's iterators and adapters, the program's own, and what each 
 | `testground::iteration` | held | held | not held | not held |
 | `testground::iterator_shapes` | held | held | not held | not held |
 | `testground::iterator_states` | held | held | not held | not held |
+| `testground::lent_phases` | held | held | not held | not held |
+| `testground::lent_steppers` | held | held | not held | not held |
+| `testground::named_states` | held | held | not held | not held |
 | `testground::object_steps` | held | held | not held | not held |
 | `testground::own_consumers` | held | held | not held | not held |
 | `testground::own_folds` | held | held | not held | not held |

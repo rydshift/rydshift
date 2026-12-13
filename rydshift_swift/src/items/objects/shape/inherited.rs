@@ -21,7 +21,7 @@ pub(crate) fn inherited_object(
         |_, member| {
             let inherited_ty = match &member.id {
                 // What the object fixes an associated type at gives it, which it does not hold.
-                ObjectMember::BoundItem { .. } => Type::Never,
+                ObjectMember::BoundItem(_) => Type::Never,
                 ObjectMember::Parameter(position, _) => trait_ref
                     .types()
                     .nth(*position)

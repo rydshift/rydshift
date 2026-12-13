@@ -39,41 +39,20 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
-        let called = self.compile_expr(callee);
         // A mutable reference to a callable type parameter can be either the callable object
         // itself or a `Ref` when the caller's place must be replaceable, and one to any other
-        // boxed place is its `Ref`. Read through it before invoking it so a preceding
+        // boxed place is its `Ref`. Each borrow is read through before the call, so a preceding
         // `*function = other` is observed.
-        let called = match &callee.ty {
-            ty if self.generic_reference(ty) => {
-                js.call(self.runtime(RuntimeValue::Deref), [called])
+        let mut called = self.compile_expr(callee);
+        let mut reached = &callee.ty;
+        while let Type::Reference { mutable, pointee } = reached {
+            if self.generic_reference(reached) {
+                called = js.call(self.runtime(RuntimeValue::Deref), [called]);
+            } else if *mutable && self.reference_is_boxed(pointee) {
+                called = js.member(called, ReferenceField::Value.as_str());
             }
-            Type::Reference {
-                mutable: true,
-                pointee,
-            } if self.reference_is_boxed(pointee) => {
-                js.member(called, ReferenceField::Value.as_str())
-            }
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Reference { .. }
-            | Type::RawPointer { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Host(_)
-            | Type::Adt(..)
-            | Type::Std(..)
-            | Type::Parameter(_)
-            | Type::Projection { .. } => called,
-        };
+            reached = pointee;
+        }
         // An object whose trait has a function supertrait is called as the function it holds,
         // and dropped, where the call consumes it, as the object.
         let function = |object: JsExpression<'a>| {

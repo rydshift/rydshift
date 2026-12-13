@@ -11,9 +11,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::types::{
-    AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Ty, Type, Tys,
-};
+use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Ty, Type, Tys};
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
@@ -319,7 +317,10 @@ impl<'a> TsCodegen<'_, 'a> {
             // The methods its impl writes; the runtime's defaults stand for the rest.
             TraitId::Std(StdTrait::Hasher) => self.runtime_type_with_arguments(
                 RuntimeType::HasherRecord,
-                vec![self.compile_type(self_ty)],
+                vec![
+                    self.mutable_target(self_ty),
+                    self.compile_type(&Type::Int(IntType::Usize)),
+                ],
             ),
             // What makes a hasher, as the runtime's, from the state.
             TraitId::Std(StdTrait::BuildHasher) => self.runtime_type_with_arguments(
@@ -376,34 +377,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self_ty,
                 &Type::Int(IntType::Usize),
             ),
-            // The error that caused the value's, as a trait object, and the deprecated
-            // description and cause.
-            TraitId::Std(StdTrait::Error) => {
-                let value = Type::Reference {
-                    mutable: false,
-                    pointee: Ty::new(self_ty.clone()),
-                };
-                let caused = Type::Std(
-                    StdType::Option,
-                    Tys::new(vec![Type::Reference {
-                        mutable: false,
-                        pointee: Ty::new(Type::TraitObject(Box::new(TraitObject {
-                            trait_id: TraitId::Std(StdTrait::Error),
-                            arguments: Vec::new(),
-                            associated: Vec::new(),
-                        }))),
-                    }]),
-                );
-                let text = Type::Reference {
-                    mutable: false,
-                    pointee: Ty::new(Type::Str),
-                };
-                self.js.ty_intersection(vec![
-                    self.unary_record(TraitMethod::Source, &value, &caused, false),
-                    self.unary_record(TraitMethod::Description, &value, &text, false),
-                    self.unary_record(TraitMethod::Cause, &value, &caused, false),
-                ])
-            }
+            TraitId::Std(StdTrait::Error) => self.error_record_type(self_ty),
             TraitId::Std(StdTrait::ToString) => self.unary_record(
                 TraitMethod::ToString,
                 self_ty,
@@ -453,6 +427,13 @@ impl<'a> TsCodegen<'_, 'a> {
                         })
                     }
                 };
+                let viewed = bound.types().next().unwrap_or(self_ty);
+                // Only what a mutable view gives may be a place generic code made.
+                let given = if view.mutable() {
+                    self.of_either(|| borrow(viewed))
+                } else {
+                    borrow(viewed)
+                };
                 self.js.ty_literal(vec![self.js.method_signature(
                     TraitMethod::of_view(view).as_str(),
                     Vec::new(),
@@ -461,7 +442,7 @@ impl<'a> TsCodegen<'_, 'a> {
                         ty: Some(borrow(self_ty)),
                         optional: false,
                     }],
-                    self.of_either(|| borrow(bound.types().next().unwrap_or(self_ty))),
+                    given,
                 )])
             }
             // What generic code makes, takes apart and makes again of a `Try` type.

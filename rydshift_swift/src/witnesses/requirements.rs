@@ -119,74 +119,12 @@ impl SwiftCodegen<'_> {
                 continue;
             };
             let trait_id = trait_ref.trait_id;
-            let build_hasher = matches!(
-                (trait_id, associated),
-                (
-                    TraitId::Std(StdTrait::BuildHasher),
-                    AssociatedTypeId::Std(StdAssociatedType::Hasher)
-                )
-            );
-            let name = match (trait_id, associated) {
-                (
-                    TraitId::Std(StdTrait::Iterator),
-                    AssociatedTypeId::Std(StdAssociatedType::Item),
-                )
-                | (
-                    TraitId::Std(StdTrait::Future | StdTrait::Binary(_) | StdTrait::Unary(_)),
-                    AssociatedTypeId::Std(StdAssociatedType::Output),
-                )
-                | (
-                    TraitId::Std(StdTrait::IntoIterator),
-                    AssociatedTypeId::Std(StdAssociatedType::Item | StdAssociatedType::IntoIter),
-                )
-                | (
-                    TraitId::Std(StdTrait::Deref),
-                    AssociatedTypeId::Std(StdAssociatedType::Target),
-                )
-                | (
-                    TraitId::Std(StdTrait::FromStr),
-                    AssociatedTypeId::Std(StdAssociatedType::Err),
-                )
-                | (
-                    TraitId::Std(StdTrait::TryFrom | StdTrait::TryInto),
-                    AssociatedTypeId::Std(StdAssociatedType::Error),
-                )
-                | (
-                    TraitId::Std(StdTrait::ToOwned),
-                    AssociatedTypeId::Std(StdAssociatedType::Owned),
-                )
-                | (
-                    TraitId::Std(StdTrait::Index | StdTrait::SliceIndex),
-                    AssociatedTypeId::Std(StdAssociatedType::Output),
-                )
-                | (
-                    TraitId::Std(StdTrait::Try),
-                    AssociatedTypeId::Std(StdAssociatedType::Output | StdAssociatedType::Residual),
-                )
-                | (
-                    TraitId::Std(StdTrait::Residual),
-                    AssociatedTypeId::Std(StdAssociatedType::TryType),
-                )
-                | (TraitId::User(_), AssociatedTypeId::User(_)) => self.associated_name(associated),
-                (
-                    TraitId::Std(StdTrait::BuildHasher),
-                    AssociatedTypeId::Std(StdAssociatedType::Hasher),
-                ) => Some("Hashing".to_owned()),
-                (TraitId::Std(_) | TraitId::User(_), AssociatedTypeId::Std(_))
-                | (TraitId::Std(_), AssociatedTypeId::User(_)) => None,
-            };
-            let Some(name) = name else {
+            let Some(left) = self.associated_member(fixed, trait_id, associated) else {
                 self.error(
                     span,
                     "rydshift: a projection equality names no associated type of its trait",
                 );
                 return None;
-            };
-            let left = fixed.member(&name, Vec::new());
-            let left = if build_hasher {
-                left.member("Value", Vec::new())
-            } else {
-                left
             };
             requirements.push(Requirement {
                 left,
@@ -195,6 +133,60 @@ impl SwiftCodegen<'_> {
             });
         }
         Some(requirements)
+    }
+
+    /// The associated type of `witness`, of a bound by `trait_id`, that is what the impl gives as
+    /// `associated`.
+    pub(crate) fn associated_member(
+        &self,
+        witness: SwiftType,
+        trait_id: TraitId,
+        associated: &AssociatedTypeId,
+    ) -> Option<SwiftType> {
+        let name = match (trait_id, associated) {
+            (TraitId::Std(StdTrait::Iterator), AssociatedTypeId::Std(StdAssociatedType::Item))
+            | (
+                TraitId::Std(StdTrait::Future | StdTrait::Binary(_) | StdTrait::Unary(_)),
+                AssociatedTypeId::Std(StdAssociatedType::Output),
+            )
+            | (
+                TraitId::Std(StdTrait::IntoIterator),
+                AssociatedTypeId::Std(StdAssociatedType::Item | StdAssociatedType::IntoIter),
+            )
+            | (TraitId::Std(StdTrait::Deref), AssociatedTypeId::Std(StdAssociatedType::Target))
+            | (TraitId::Std(StdTrait::FromStr), AssociatedTypeId::Std(StdAssociatedType::Err))
+            | (
+                TraitId::Std(StdTrait::TryFrom | StdTrait::TryInto),
+                AssociatedTypeId::Std(StdAssociatedType::Error),
+            )
+            | (TraitId::Std(StdTrait::ToOwned), AssociatedTypeId::Std(StdAssociatedType::Owned))
+            | (
+                TraitId::Std(StdTrait::Index | StdTrait::SliceIndex),
+                AssociatedTypeId::Std(StdAssociatedType::Output),
+            )
+            | (
+                TraitId::Std(StdTrait::Try),
+                AssociatedTypeId::Std(StdAssociatedType::Output | StdAssociatedType::Residual),
+            )
+            | (
+                TraitId::Std(StdTrait::Residual),
+                AssociatedTypeId::Std(StdAssociatedType::TryType),
+            )
+            | (TraitId::User(_), AssociatedTypeId::User(_)) => self.associated_name(associated),
+            (
+                TraitId::Std(StdTrait::BuildHasher),
+                AssociatedTypeId::Std(StdAssociatedType::Hasher),
+            ) => {
+                return Some(
+                    witness
+                        .member("Hashing", Vec::new())
+                        .member("Value", Vec::new()),
+                );
+            }
+            (TraitId::Std(_) | TraitId::User(_), AssociatedTypeId::Std(_))
+            | (TraitId::Std(_), AssociatedTypeId::User(_)) => None,
+        };
+        Some(witness.member(&name?, Vec::new()))
     }
 
     /// The associated type the witness of `bound`, by a generic trait of the standard library's

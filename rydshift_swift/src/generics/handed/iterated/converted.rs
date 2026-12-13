@@ -14,7 +14,7 @@ use rydshift_ir::symbol::SpanId;
 
 use crate::SwiftCodegen;
 use crate::items::traits::forwarder::converted::{FormMember, converted_runtime};
-use crate::runtime::{Runtime, Viewed};
+use crate::runtime::{LendingName, Runtime, Viewed};
 use crate::swift::Type as SwiftType;
 
 /// What a forwarder of the view of an iterator is never asked for at the impl's form: the witness
@@ -94,7 +94,7 @@ impl SwiftCodegen<'_> {
         } else if standard == StdTrait::View(ViewTrait::Borrow) && reflexive {
             Runtime::Itself.ty(vec![held()])
         } else if standard == StdTrait::View(ViewTrait::BorrowMut) && reflexive {
-            Runtime::LentIter.ty(vec![held(), item()?])
+            Runtime::Lending(LendingName::Iter).ty(vec![held(), item()?])
         } else if standard == StdTrait::ToOwned {
             Runtime::Viewed(Viewed::ConvertedToOwned).ty(vec![caller.clone(), held()])
         } else if standard == StdTrait::Any {

@@ -45,7 +45,7 @@ export function programIter<I, T>(wire: Wire<I>, make: (iterator: I) => RecordIt
 		holds: (value) => value instanceof RecordIter,
 		write(writer, value) {
 			if (!(value instanceof RecordIter)) return unheld("an iterator of the program's");
-			wire.encode(writer, value.iterator);
+			wire.encode(writer, value.value);
 		},
 		read: (reader) => make(wire.decode(reader)),
 		clone: (value, at) => {

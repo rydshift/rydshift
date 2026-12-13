@@ -71,6 +71,10 @@ pub enum RefRecordMethod {
     /// `BufRead` as the runtime takes it, without the record of `Read` a bound by it holds.
     BufReadAlone,
     Seek,
+    /// `Future`, whose `poll` takes the place of the borrow that polls.
+    Future,
+    /// `Future` of a pin of a pointer of the program's, polled through its `DerefMut`.
+    PinnedFuture,
 }
 
 impl RefRecordMethod {
@@ -93,8 +97,8 @@ impl RefRecordMethod {
         .map(|(_, method)| method)
     }
 
-    /// The function for a trait of writing, reading or seeking, whose methods write to the place
-    /// they are lent.
+    /// The function for `Future` or a trait of writing, reading or seeking, whose methods write to
+    /// the place they are lent.
     pub fn of_place(trait_id: TraitId) -> Option<Self> {
         [
             (StdTrait::FmtWrite, Self::FmtWrite),
@@ -102,6 +106,7 @@ impl RefRecordMethod {
             (StdTrait::IoRead, Self::IoRead),
             (StdTrait::BufRead, Self::BufRead),
             (StdTrait::Seek, Self::Seek),
+            (StdTrait::Future, Self::Future),
         ]
         .into_iter()
         .find(|(candidate, _)| trait_id == TraitId::Std(*candidate))
@@ -127,6 +132,8 @@ impl RefRecordMethod {
             Self::BufRead => "bufRead",
             Self::BufReadAlone => "bufReadAlone",
             Self::Seek => "seek",
+            Self::Future => "future",
+            Self::PinnedFuture => "pinnedFuture",
         }
     }
 }

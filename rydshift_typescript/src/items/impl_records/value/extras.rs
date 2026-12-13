@@ -135,10 +135,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 );
             }
             for (bound_index, proof) in associated.proofs.iter().enumerate() {
-                // Generic code holds a hasher as the runtime's, so nothing reads the record of
-                // an associated type's `Hasher`.
+                // What a `BuildHasher` makes is the runtime's hasher, whose record nothing reads
+                // from this one.
                 if !runtime_bound(proof.trait_ref.trait_id)
-                    || proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher)
+                    || trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher)
                 {
                     continue;
                 }

@@ -207,7 +207,7 @@ impl<'ir> Lowering<'ir, '_> {
             .collect();
         let mut passed_arguments = self.passed_arguments(&passed, arguments, span, out)?;
         let values = &mut passed_arguments.values;
-        self.lent_objects(values, arguments, (parent, function), span, out)?;
+        self.lent_objects(values, arguments, function, span, out)?;
         let signature = Callee {
             parent,
             own: &function.generics,

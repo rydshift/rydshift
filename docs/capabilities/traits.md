@@ -133,12 +133,14 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `testground::inferred_arguments` | held | held | not held | not held |
 | `testground::interlinked_records` | held | held | not held | not held |
 | `testground::lent_objects` | held | held | not held | not held |
+| `testground::lent_targets` | held | held | not held | not held |
 | `testground::objects` | held | held | not held | not held |
 | `testground::opaque_returns` | held | held | not held | not held |
 | `testground::operator_objects` | held | held | not held | not held |
 | `testground::reached_objects` | held | held | not held | not held |
 | `testground::rebased_requirements` | held | held | not held | not held |
 | `testground::self_boxed` | held | held | not held | not held |
+| `testground::shared_bounds` | held | held | not held | not held |
 | `testground::standard_object_reaches` | held | held | not held | not held |
 | `testground::std_bounds_extra` | held | held | not held | not held |
 | `testground::std_bounds_tour` | held | held | not held | not held |

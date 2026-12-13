@@ -1,7 +1,7 @@
-//! What the defaults of a trait drop of what its bounds on `Self` give, as an iterator's item
-//! of a trait that extends `Iterator`: each impl's witness drops one, by a requirement of the
-//! trait's protocol, and a default reaches it through an enum beside the protocol, as it reaches
-//! the drop of `Self`.
+//! What the defaults of a trait drop of what its bounds on `Self` and on its type parameters give,
+//! as an iterator's item of a trait that extends `Iterator` or is generic over one: each impl's
+//! witness drops one, by a requirement of the trait's protocol, and a default reaches it through
+//! an enum beside the protocol, as it reaches the drop of `Self`.
 
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::{Impl, Trait};
@@ -19,8 +19,8 @@ use crate::swift::{
 };
 use crate::witnesses::associated::{associated_drop, bound_member};
 
-/// What the bounds of `trait_item` on `Self` give that its defaults may drop: the position of
-/// each bound, the bound, and what it gives.
+/// What the bounds of `trait_item` on `Self` and its type parameters give that its defaults may
+/// drop: the position of each bound, the bound, and what it gives.
 pub(crate) fn self_projections(trait_item: &Trait) -> Vec<(usize, &TraitRef, StdAssociatedType)> {
     if !drops_self(trait_item) {
         return Vec::new();
@@ -30,7 +30,7 @@ pub(crate) fn self_projections(trait_item: &Trait) -> Vec<(usize, &TraitRef, Std
         &trait_item.generics.projections,
     )
     .into_iter()
-    .filter(|(_, bound, _)| matches!(&bound.self_ty, Type::Parameter(id) if id.is_self))
+    .filter(|(_, bound, _)| matches!(&bound.self_ty, Type::Parameter(_)))
     .collect()
 }
 
@@ -165,14 +165,18 @@ impl SwiftCodegen<'_> {
     ) -> Option<Vec<Declaration>> {
         let mut members = Vec::new();
         for (position, bound, associated) in self_projections(trait_item) {
-            let given = projection(
-                &TraitRef {
-                    trait_id: bound.trait_id,
-                    self_ty: implementation.self_ty.clone(),
-                    arguments: bound.arguments.clone(),
-                },
-                associated,
-            );
+            let Some(given) = implementation
+                .trait_ref
+                .as_ref()
+                .and_then(|implemented| self.instantiated_trait_ref(implemented, bound))
+            else {
+                self.error(
+                    place,
+                    "rydshift: an impl of a trait's bounds without the trait it is of",
+                );
+                return None;
+            };
+            let given = projection(&given, associated);
             members.push(Declaration::Function(SwiftFunction {
                 name: associated_drop(&given_name(position, associated)),
                 is_static: true,

@@ -12,6 +12,8 @@ pub enum FutureFunction {
     ContextWaker,
     WakerWake,
     BoxPin,
+    /// `Pin::into_inner` and `into_inner_unchecked`: the pointer the pin holds.
+    PinIntoInner,
     PinAsMut,
     /// `Pin::as_ref`, `get_ref` and `into_ref`: the shared pin of what a pin's pointer reaches.
     PinAsRef,
@@ -42,6 +44,9 @@ impl FutureFunction {
                 Some(Self::WakerWake)
             }
             "alloc::boxed::Box::pin" => Some(Self::BoxPin),
+            "core::pin::Pin::into_inner" | "core::pin::Pin::into_inner_unchecked" => {
+                Some(Self::PinIntoInner)
+            }
             "core::pin::Pin::as_mut"
             | "core::pin::Pin::get_mut"
             | "core::pin::Pin::get_unchecked_mut" => Some(Self::PinAsMut),

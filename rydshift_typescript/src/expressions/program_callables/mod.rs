@@ -12,6 +12,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
+pub(in crate::expressions) mod borrows;
 pub(crate) mod fields;
 mod given_back;
 mod holds;
@@ -92,8 +93,9 @@ impl<'a> TsCodegen<'_, 'a> {
         })
     }
 
-    /// `value`, of `ty`, as the function generic code takes where `ty` is a type of the program's
-    /// that implements a function trait `proofs` select; `value` itself otherwise.
+    /// `value`, of `ty`, as the function generic code takes where `ty` is a `&mut` of a function,
+    /// or a type of the program's that implements a function trait `proofs` select; `value` itself
+    /// otherwise.
     pub(crate) fn program_callable<'p>(
         &self,
         value: JsExpression<'a>,
@@ -101,6 +103,12 @@ impl<'a> TsCodegen<'_, 'a> {
         proofs: impl IntoIterator<Item = &'p Proof>,
         span: SpanId,
     ) -> JsExpression<'a> {
+        if self.callable_borrow(ty) {
+            return self.js.call(
+                self.runtime_member(RuntimeValue::Closure, ClosureMethod::Borrowed.as_str()),
+                [value],
+            );
+        }
         let held = ty.peel_references();
         let Some((proof, method)) = Self::function_proof(ty, proofs) else {
             return value;

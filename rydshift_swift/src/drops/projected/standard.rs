@@ -35,6 +35,12 @@ impl SwiftCodegen<'_> {
         {
             return indexed_type(&proof.trait_ref.self_ty, proof.trait_ref.types().next());
         }
+        if proof.trait_ref.trait_id == TraitId::Std(StdTrait::SliceIndex)
+            && associated == StdAssociatedType::Output
+        {
+            let indexed = proof.trait_ref.types().next()?;
+            return indexed_type(indexed, Some(&proof.trait_ref.self_ty));
+        }
         if proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher)
             && associated == StdAssociatedType::Hasher
         {
@@ -82,7 +88,7 @@ fn is_c_str(ty: &Type, kind: CStrType) -> bool {
 }
 
 /// The target of a standard `Deref` impl.
-fn deref_target(ty: &Type) -> Option<Type> {
+pub(super) fn deref_target(ty: &Type) -> Option<Type> {
     match ty {
         // A `CString` dereferences to the `CStr` it owns.
         Type::Std(StdType::CStr(CStrType::CString), _) => Some(c_str(CStrType::CStr)),
@@ -169,7 +175,7 @@ fn owned_type(proof: &Proof) -> Option<Type> {
 
 /// What a standard `Index` of `ty` by `index` gives: an element at a position, a slice or text at
 /// a range, and the value of a key.
-fn indexed_type(ty: &Type, index: Option<&Type>) -> Option<Type> {
+pub(super) fn indexed_type(ty: &Type, index: Option<&Type>) -> Option<Type> {
     let ranged = index.is_some_and(range_index);
     match ty {
         Type::Std(StdType::Vec, arguments) => {

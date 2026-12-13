@@ -60,7 +60,7 @@ trait Nesting {
 fn nested<Codec: Nesting, R>(codec: &mut Codec, enter: impl FnOnce(&mut Codec) -> R) -> R {
     let depth = codec.depth().wrapping_add(1);
     *codec.depth() = depth;
-    let entered = if depth % LEVELS_BETWEEN_LOOKS == 0 {
+    let entered = if depth.is_multiple_of(LEVELS_BETWEEN_LOOKS) {
         stacker::maybe_grow(RED_ZONE, GROWN_BY, || enter(&mut *codec))
     } else {
         enter(&mut *codec)

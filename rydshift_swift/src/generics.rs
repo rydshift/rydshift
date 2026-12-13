@@ -31,9 +31,9 @@ use self::callables::callable;
 use crate::SwiftCodegen;
 use crate::drops::glues::{drop_glue_generic, drop_glue_name};
 use crate::runtime::{Reading, Runtime, Tries};
-use crate::swift::{Generic, Param, Relation, Requirement, Type as SwiftType};
+use crate::swift::{Generic, Param, Requirement, Type as SwiftType};
 use crate::types::parameter;
-use crate::witnesses::associated::{bound_member, supertrait_bounds};
+use crate::witnesses::shared_impls::Witnessed;
 
 /// The type parameters of `generics`, which Swift declares: a const parameter is none of Swift's
 /// (`items/consts.rs`).
@@ -272,6 +272,7 @@ impl<'ir> SwiftCodegen<'ir> {
         span: SpanId,
         witnesses: &mut Witnesses,
     ) -> Option<()> {
+        let mut scope = Vec::new();
         for (position, bound) in generics.bounds.iter().enumerate() {
             witnesses
                 .requirements
@@ -292,26 +293,10 @@ impl<'ir> SwiftCodegen<'ir> {
                 &generics.projections,
                 span,
             )?);
-            // A supertrait the item is bound by too is the one the bound's witness names, so the
-            // two witnesses agree on what the supertrait gives.
-            for (member, supertrait) in supertrait_bounds(bound.trait_id).iter().enumerate() {
-                let Some(other) = generics.bounds.iter().position(|other| {
-                    other.trait_id == *supertrait
-                        && other.self_ty == bound.self_ty
-                        && other.arguments == bound.arguments
-                        && self.witnessed(other)
-                }) else {
-                    continue;
-                };
-                witnesses.requirements.push(Requirement {
-                    left: witness.clone().member(&bound_member(member), Vec::new()),
-                    relation: Relation::Same,
-                    right: SwiftType::Named {
-                        path: vec![witness_parameter(offset.saturating_add(other))],
-                        arguments: Vec::new(),
-                    },
-                });
-            }
+            scope.push(Witnessed {
+                witness: witness.clone(),
+                bound: bound.clone(),
+            });
             witnesses.generics.push(Generic {
                 name: name.clone(),
                 conforms: Some(protocol),
@@ -324,6 +309,21 @@ impl<'ir> SwiftCodegen<'ir> {
                 inout: false,
             });
         }
+        let enclosing: Vec<Witnessed> = self
+            .bounds
+            .borrow()
+            .iter()
+            .filter(|(index, bound)| *index < offset && self.witnessed(bound))
+            .map(|(index, bound)| Witnessed {
+                witness: self.bound_witness(*index),
+                bound: bound.clone(),
+            })
+            .collect();
+        witnesses.requirements.extend(
+            self.shared_impls(&enclosing, &scope, None, span)?
+                .into_iter()
+                .map(|(_, requirement)| requirement),
+        );
         Some(())
     }
 

@@ -96,6 +96,23 @@ impl Lowering<'_, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<Option<SwiftExpression>> {
+        // A `&mut` of a function the callee may keep or give back.
+        if let Type::Parameter(param) = declared
+            && instantiation.owning.contains(param)
+            && self
+                .module
+                .lent_function(&instantiation.instantiated(declared))
+        {
+            let crossing = (instantiation, toward);
+            return Some(self.crossed_lent_function(
+                value.clone(),
+                declared,
+                param,
+                crossing,
+                span,
+                out,
+            ));
+        }
         if toward == Toward::Callee
             && let Type::Reference {
                 mutable: true,

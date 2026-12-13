@@ -1,6 +1,7 @@
 //! What a crate's items are, by their ids: what code that names one needs of it.
 
 mod contents;
+mod given;
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
@@ -10,12 +11,10 @@ use rydshift_ir::adt::Adt;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::item::{Function, Impl, Item, Trait, TraitMethod};
-use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{CrateKey, ModuleId, SymbolId};
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, Module};
 
-use crate::items::projected::instantiates;
 use crate::paths;
 use crate::reexports::{declared_names, reexport_names};
 use contents::Contents;
@@ -414,15 +413,6 @@ impl<'ir> CrateIndex<'ir> {
         self.implemented_adts.contains(&(adt, trait_id))
     }
 
-    /// The crate's impl of `trait_id` for exactly `ty`.
-    pub(crate) fn impl_of(&self, trait_id: TraitId, ty: &Type) -> Option<&'ir Impl> {
-        self.impls_by_trait
-            .get(&trait_id)?
-            .iter()
-            .copied()
-            .find(|implementation| implementation.self_ty == *ty)
-    }
-
     /// The proof that `ty` implements `trait_id`, which stands for a protocol a type conforms to
     /// itself, among those the crate's calls and impls hand on.
     pub(crate) fn content(&self, trait_id: SymbolId, ty: &Type) -> Option<&Proof> {
@@ -442,33 +432,6 @@ impl<'ir> CrateIndex<'ir> {
             .unwrap_or(&[])
             .iter()
             .copied()
-    }
-
-    /// What the crate's impl of `Iterator` for `ty` gives: its `Item`, at the arguments `ty`
-    /// puts in the impl's type parameters where the impl is generic.
-    pub(crate) fn iterator_item(&self, ty: &Type) -> Option<Type> {
-        self.impls_of(TraitId::Std(StdTrait::Iterator))
-            .find_map(|implementation| {
-                let wanted: Vec<Type> = implementation
-                    .generics
-                    .params
-                    .iter()
-                    .map(|param| Type::Parameter(param.id.clone()))
-                    .collect();
-                let mut found = vec![None; wanted.len()];
-                if !instantiates(&implementation.self_ty, ty, &wanted, &mut found) {
-                    return None;
-                }
-                let item = implementation.associated_types.iter().find(|associated| {
-                    associated.id == AssociatedTypeId::Std(StdAssociatedType::Item)
-                })?;
-                Some(item.ty.with_parameters(&|parameter| {
-                    wanted
-                        .iter()
-                        .position(|wanted| *wanted == Type::Parameter(parameter.clone()))
-                        .and_then(|position| found.get(position).cloned().flatten())
-                }))
-            })
     }
 
     pub(crate) fn implementation(&self, symbol: SymbolId) -> Option<&'ir Impl> {

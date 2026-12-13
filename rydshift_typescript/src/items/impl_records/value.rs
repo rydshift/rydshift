@@ -19,6 +19,7 @@ use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
 use crate::runtime::RuntimeValue;
 use crate::runtime::island::IslandMember;
+use crate::runtime::records::HasherForwarding;
 use crate::runtime::types::RuntimeType;
 
 use super::member_bounds::std_member_contract;
@@ -31,6 +32,7 @@ mod caller;
 mod copied;
 mod either;
 mod extras;
+pub(super) mod lent;
 mod named;
 
 use caller::member_caller;
@@ -81,6 +83,16 @@ impl<'a> TsCodegen<'_, 'a> {
                                 if **pointee == implementation.self_ty)
                             && held_object(ty, self.index)
                     }
+                })
+                .collect();
+            let lent: Vec<_> = parameter_types
+                .iter()
+                .enumerate()
+                .map(|(index, ty)| {
+                    self.lent_parameter(trait_ref.trait_id, trait_item.zip(declared), index, ty)
+                        .or_else(|| {
+                            self.held_itself(&[&implementation.generics, &function.generics], ty)
+                        })
                 })
                 .collect();
             let made_by_generic =
@@ -138,7 +150,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     }))
                 })
             };
-            let own = self
+            // What hashes a value hands the member the runtime's hasher, whose record is known.
+            let hashes = trait_ref.trait_id == TraitId::Std(StdTrait::Hash);
+            let mut own = self
                 .member_generics(
                     member_generics,
                     &at_impl,
@@ -157,6 +171,10 @@ impl<'a> TsCodegen<'_, 'a> {
                     }),
                     &self.js,
                 );
+            if hashes {
+                own.dictionaries.clear();
+                own.glue.clear();
+            }
             let own_caller = own.caller.is_some();
             let own_codecs = own.codec_names();
             let own_consts = own.const_names();
@@ -171,12 +189,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 .map(|(index, ((ty, either), made))| JsParam {
                     name: format!("arg{index}"),
                     ty: Some(
-                        if self.hasher_parameter(
-                            ty,
-                            Some(&implementation.generics),
-                            &function.generics,
-                        ) {
+                        if (hashes && index == 1)
+                            || self.hasher_parameter(
+                                ty,
+                                Some(&implementation.generics),
+                                &function.generics,
+                            )
+                        {
                             self.runtime_type(RuntimeType::Hasher)
+                        } else if lent.get(index).is_some_and(Option::is_some) {
+                            self.lent_parameter_type(ty)
                         } else if *either {
                             self.js.ty_union(vec![
                                 self.compile_type(ty),
@@ -198,9 +220,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 .iter()
                 .zip(&object_behind_generic)
                 .zip(made_by_generic)
-                .map(|((param, either), made)| {
+                .zip(lent)
+                .map(|(((param, either), made), lent)| {
                     let argument = self.js.ident(&param.name);
-                    if *either {
+                    if let Some(how) = lent {
+                        self.lent_argument(how, argument)
+                    } else if *either {
                         self.js.call(self.runtime(RuntimeValue::Deref), [argument])
                     } else {
                         match made {
@@ -275,6 +300,15 @@ impl<'a> TsCodegen<'_, 'a> {
             );
             for bound in &function.generics.bounds {
                 if !Self::has_bound_dictionary(bound) {
+                    continue;
+                }
+                if hashes {
+                    arguments.push(
+                        self.runtime_member(
+                            RuntimeValue::Hasher,
+                            HasherForwarding::Record.as_str(),
+                        ),
+                    );
                     continue;
                 }
                 // What the standard library's impls of `Try` give is written as its type.

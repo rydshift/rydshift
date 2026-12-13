@@ -1,6 +1,5 @@
 //! The Swift type of a projection of an associated type, and the witness of the impl that proves it.
 
-use super::super::places::LENT;
 use super::{associated_bound_member, bound_member, supertrait_position};
 use crate::SwiftCodegen;
 use crate::items::traits::erased_associated::erased_value;
@@ -10,34 +9,6 @@ use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
-
-/// Whether the witness of `bound` lends a `&mut` of `pointee`, what its supertrait reaches, in a
-/// form of its own (`LENT`).
-pub(crate) fn lends(bound: &TraitRef, pointee: &Type) -> bool {
-    let Type::Projection {
-        trait_ref,
-        associated,
-    } = pointee
-    else {
-        return false;
-    };
-    let mutable_trait = match (trait_ref.trait_id, associated) {
-        (TraitId::Std(StdTrait::Deref), AssociatedTypeId::Std(StdAssociatedType::Target)) => {
-            StdTrait::DerefMut
-        }
-        (TraitId::Std(StdTrait::Index), AssociatedTypeId::Std(StdAssociatedType::Output)) => {
-            StdTrait::IndexMut
-        }
-        // What an index reaches lent is the same impl's.
-        (TraitId::Std(StdTrait::SliceIndex), AssociatedTypeId::Std(StdAssociatedType::Output)) => {
-            StdTrait::SliceIndex
-        }
-        _ => return false,
-    };
-    bound.trait_id == TraitId::Std(mutable_trait)
-        && bound.self_ty == trait_ref.self_ty
-        && bound.arguments == trait_ref.arguments
-}
 
 impl<'ir> SwiftCodegen<'ir> {
     /// The concrete type an equality in the current generic scope fixes `projection` to.
@@ -113,18 +84,6 @@ impl<'ir> SwiftCodegen<'ir> {
         )
     }
 
-    /// The representation a `DerefMut` or `IndexMut` witness lends for a mutable borrow of its
-    /// supertrait's associated target. This remains known through `Lent` when no equality fixes
-    /// the target to a concrete Rust type.
-    pub(crate) fn lent_projection_type(&self, pointee: &Type) -> Option<SwiftType> {
-        let index = self
-            .bounds
-            .borrow()
-            .iter()
-            .find_map(|(index, bound)| lends(bound, pointee).then_some(*index))?;
-        Some(self.bound_witness(index).member(LENT, Vec::new()))
-    }
-
     /// The witness of the impl that proves `trait_ref`: a bound in scope, or one an associated
     /// type of the trait of a bound in scope is declared with.
     pub(in crate::witnesses) fn projected_witness(
@@ -180,6 +139,17 @@ impl<'ir> SwiftCodegen<'ir> {
             .find(|(bound, _)| bound == trait_ref)
         {
             return Some(witness.clone());
+        }
+        // Or it is of a supertrait of that bound, which the bound's witness names.
+        let inherited =
+            self.object_member_witnesses
+                .borrow()
+                .iter()
+                .find_map(|(bound, witness)| {
+                    self.user_supertrait_witness(bound, trait_ref, witness.clone(), &mut Vec::new())
+                });
+        if inherited.is_some() {
+            return inherited;
         }
         let index = self
             .bounds

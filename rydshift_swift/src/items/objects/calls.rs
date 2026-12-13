@@ -5,7 +5,6 @@ use std::borrow::Cow;
 use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::RequirementCaller;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::StdType;
@@ -141,10 +140,6 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let bounds: Vec<&TraitRef> = [&trait_item.generics, &held.method.generics]
-            .into_iter()
-            .flat_map(|generics| &generics.bounds)
-            .collect();
         self.lent_generic_places(
             &mut passed_arguments.values,
             (
@@ -152,7 +147,6 @@ impl<'ir> Lowering<'ir, '_> {
                 held.method.params.get(1..).unwrap_or_default(),
                 passed.get(1..).unwrap_or_default(),
             ),
-            &bounds,
             span,
             out,
         )?;

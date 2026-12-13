@@ -1,4 +1,6 @@
-//! The types the standard library implements `Try` for, and the outputs and errors they hold.
+//! What the standard library's impls give an associated type of a type of theirs: the outputs and
+//! errors of the types it implements `Try` for, and what an iterator or a future behind a pointer
+//! gives.
 
 use super::{AssociatedTypeId, StdAssociatedType, Type, Tys};
 use crate::call::TraitId;
@@ -52,13 +54,64 @@ pub fn family(ty: &Type) -> Option<Family<'_>> {
     None
 }
 
+/// What an iterator or a future `ty` is a pointer to, whose impl Rust's impl for the pointer
+/// forwards to. A pin of a pointer the standard library does not know forwards to what its
+/// `Deref` reaches.
+fn forwarded(trait_id: StdTrait, ty: &Type) -> Option<Type> {
+    if let Type::Reference {
+        mutable: true,
+        pointee,
+    } = ty
+    {
+        return Some((**pointee).clone());
+    }
+    let Type::Std(std_type, held) = ty else {
+        return None;
+    };
+    match (std_type, trait_id) {
+        (StdType::Box, _) | (StdType::AssertUnwindSafe, StdTrait::Future) => held.first().cloned(),
+        (StdType::Pin, StdTrait::Future) => {
+            let pointer = held.first()?;
+            if matches!(
+                pointer,
+                Type::Reference { .. } | Type::Std(StdType::Box | StdType::Pin, _)
+            ) {
+                return forwarded(trait_id, pointer);
+            }
+            Some(Type::Projection {
+                trait_ref: Box::new(TraitRef {
+                    trait_id: TraitId::Std(StdTrait::Deref),
+                    self_ty: pointer.clone(),
+                    arguments: Vec::new(),
+                }),
+                associated: AssociatedTypeId::Std(StdAssociatedType::Target),
+            })
+        }
+        (_, _) => None,
+    }
+}
+
 /// What the standard library's impls give `associated` of `trait_ref` where its self type is of
-/// one of their families: `Try::Output` and `Try::Residual`, and `Residual::TryType` of a residual
+/// one of their families: `Iterator::Item` and `Future::Output` of a pointer, which are those of
+/// what it points to, `Try::Output` and `Try::Residual`, and `Residual::TryType` of a residual
 /// (`Option<!>`, `Result<!, E>`, `ControlFlow<B, !>`). A `ControlFlow` is held as `[C, B]`.
 pub fn standard_projection(trait_ref: &TraitRef, associated: &AssociatedTypeId) -> Option<Type> {
     let AssociatedTypeId::Std(associated) = associated else {
         return None;
     };
+    if let (TraitId::Std(trait_id @ StdTrait::Iterator), StdAssociatedType::Item)
+    | (TraitId::Std(trait_id @ StdTrait::Future), StdAssociatedType::Output) =
+        (trait_ref.trait_id, associated)
+    {
+        return Some(Type::Projection {
+            trait_ref: Box::new(TraitRef {
+                trait_id: trait_ref.trait_id,
+                self_ty: forwarded(trait_id, &trait_ref.self_ty)?,
+                arguments: trait_ref.arguments.clone(),
+            }),
+            associated: AssociatedTypeId::Std(*associated),
+        });
+    }
     let Type::Std(std_type, held) = &trait_ref.self_ty else {
         return None;
     };
@@ -108,7 +161,7 @@ pub fn standard_projection(trait_ref: &TraitRef, associated: &AssociatedTypeId) 
     }
 }
 
-/// `ty` with each projection the standard library's impls of `Try` and `Residual` give a type
+/// `ty` with each projection the standard library's impls give a type
 /// replaced by that type, innermost first.
 pub fn standard_projections(ty: &Type) -> Type {
     let mut current = ty.clone();

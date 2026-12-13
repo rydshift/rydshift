@@ -199,11 +199,31 @@ depending on the TypeScript representation of a particular enum.
 Layout queries include checked array layout construction, retaining `Layout::array`'s `Result` and
 exact byte counts past JavaScript's safe integer range.
 
+## Lending an iterator or a hasher
+
+Generic code lends an `I: Iterator` or an `H: Hasher` by `&mut` as the object it is, not as a `Ref`,
+since nearly every such type is an object. A type that is the name of its own state, an enum of no
+data, is not one: the runtime's `lent` and `lentField` give its place instead, typed as the value.
+The runtime's own iterator of a record keeps a place for such a value (`held`). The member of an
+impl's record that takes one reads the place or the value from what it is handed
+(`impl_records/value/lent.rs`), and generic code reads and assigns through such a borrow as through
+one of a type parameter it knows nothing of (`deref`, `assignThrough`).
+
+## Lending a function
+
+Generic code that may keep a `&mut F` of a function, in a struct, a vector or what it gives back, is
+handed a function that calls what the borrow's place holds and carries the borrow
+(`program_callables/borrows.rs`, `Closure.borrowed`); the caller takes the borrow out again. Where
+the callee only calls it, it is the function itself.
+
 ## Hashers
 
-A hasher of translated code is wrapped when generic code takes it through a `Hasher` bound, or as
-the hasher a `BuildHasher` makes, so the runtime can call the translated impl's methods, and is
-taken back out when that code returns it or drops it. A `BuildHasher` record keeps `build_hasher`
-and an overridden `hash_one` separately: maps use the former, while a direct `hash_one` call uses
-the latter. A `ToOwned` record also keeps the `Borrow` record Rust requires of its `Owned`
-associated type, so generic code can borrow an owned value through that declared associated bound.
+Code generic by `H: Hasher` is handed the record of `Hasher`, as of any trait, and holds the hasher
+as it is. Where that code hashes, the call wraps the hasher and its record as the runtime's
+`Hasher`, which calls the impl's methods (`hash/forwarding.ts`, `calls/hashers.rs`); a hasher of the
+runtime's is handed on as itself. What a `BuildHasher` makes is the runtime's `Hasher` already, made
+by its record, and is taken back out when the code returns it to a caller that names its type. A
+`BuildHasher` record keeps `build_hasher` and an overridden `hash_one` separately: maps use the
+former, while a direct `hash_one` call uses the latter. A `ToOwned` record also keeps the `Borrow`
+record Rust requires of its `Owned` associated type, so generic code can borrow an owned value
+through that declared associated bound.

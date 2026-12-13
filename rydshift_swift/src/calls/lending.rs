@@ -2,7 +2,6 @@
 //! of a type parameter.
 
 use rydshift_ir::expression::Expression;
-use rydshift_ir::generics::{Generics, TraitRef};
 use rydshift_ir::item::{Code, Function};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -13,11 +12,9 @@ use crate::generics::crossed::lent_places::lent_pointee;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
-use crate::witnesses::associated::lends;
 
 impl<'ir> Lowering<'ir, '_> {
-    /// `values`, the arguments of a call of `function`, whose impl or trait is generic at `parent`,
-    /// each a `MutRef` where the parameter is a
+    /// `values`, the arguments of a call of `function`, each a `MutRef` where the parameter is a
     /// `&mut` of a type parameter and the argument one of an object of the runtime's, which is the
     /// object: generic code writes through the reference, and the object takes what it writes in
     /// place, as an assignment through a `&mut` of it does.
@@ -25,15 +22,10 @@ impl<'ir> Lowering<'ir, '_> {
         &mut self,
         values: &mut [SwiftExpression],
         arguments: &'ir [Expression],
-        (parent, function): (Option<&Generics>, &'ir Function),
+        function: &'ir Function,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        let bounds: Vec<&TraitRef> = parent
-            .into_iter()
-            .chain([&function.generics])
-            .flat_map(|generics| &generics.bounds)
-            .collect();
         let (Code::Body { params, .. } | Code::Declared { params, .. }) = &function.code else {
             return Some(());
         };
@@ -66,7 +58,7 @@ impl<'ir> Lowering<'ir, '_> {
             if matches!(argument.ty, Type::TraitObject(_)) {
                 *value = self.spilled_object_place(value.clone(), pointee, span, out)?;
             } else {
-                self.lend_generic_place(value, (&argument.ty, &param.ty), &bounds, span, out)?;
+                self.lend_generic_place(value, (&argument.ty, &param.ty), span, out)?;
             }
         }
         Some(())
@@ -74,24 +66,19 @@ impl<'ir> Lowering<'ir, '_> {
 
     /// `value`, of `argument`, made the `MutRef` generic code takes it as where `declared` is a
     /// `&mut` of a type parameter or a projection and `argument` one of an object of the
-    /// runtime's or of a slice, which is the object or a `MutSlice`; left as it is otherwise, and
-    /// where the witness of one of `bounds`, the callee's, lends the slice as a `MutSlice`.
+    /// runtime's or of a slice, which is the object or a `MutSlice`; left as it is otherwise.
     pub(crate) fn lend_generic_place(
         &mut self,
         value: &mut SwiftExpression,
         (argument, declared): (&Type, &Type),
-        bounds: &[&TraitRef],
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        if let Some(generic @ (Type::Parameter(_) | Type::Projection { .. })) =
-            lent_pointee(declared)
+        if let Some(Type::Parameter(_) | Type::Projection { .. }) = lent_pointee(declared)
             && let Some(pointee) = lent_pointee(argument)
         {
             if matches!(pointee, Type::Slice(_)) {
-                if !bounds.iter().any(|bound| lends(bound, generic)) {
-                    *value = value.clone().member("genericPlace");
-                }
+                *value = value.clone().member("genericPlace");
             } else if mutable_reference_is_object(pointee) {
                 *value = self.spilled_object_place(value.clone(), pointee, span, out)?;
             }

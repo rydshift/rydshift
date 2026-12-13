@@ -51,8 +51,8 @@ final class FsDirStream {
 
 /// `fs::ReadDir`: a directory's entries in the order `readdir` gives them, until it ends or fails.
 public final class FsReadDir: Iter<RustResult<FsDirEntry, IoError>> {
-    let stream: FsDirStream
-    let root: Vec<UInt8>
+    var stream: FsDirStream
+    var root: Vec<UInt8>
     var ended = false
 
     init(_ stream: FsDirStream, _ root: Vec<UInt8>) {

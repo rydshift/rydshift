@@ -131,7 +131,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 }
                 ObjectMember::Parameter(..)
                 | ObjectMember::Associated(_)
-                | ObjectMember::BoundItem { .. } => associated
+                | ObjectMember::BoundItem(_) => associated
                     .witness_path
                     .iter()
                     .fold(witness.clone(), |ty, member| ty.member(member, Vec::new())),
@@ -144,42 +144,31 @@ impl<'ir> SwiftCodegen<'ir> {
         // Each supertrait of the crate's is the impl's witness of it, which a type the trait
         // writes of it names, and what its object's protocol declares of its own is the
         // witness's too.
+        for supertrait in &shape.supertraits {
+            if let Inherited::User(_) = supertrait.inherited {
+                members.push(Declaration::TypeAlias {
+                    name: supertrait.witness.clone(),
+                    ty: witness.clone().member(&supertrait.witness, Vec::new()),
+                });
+            }
+        }
         let mut declared: Vec<String> = shape
             .associated
             .iter()
             .map(|associated| associated.name.clone())
             .collect();
-        for supertrait in &shape.supertraits {
-            let Inherited::User(symbol) = supertrait.inherited else {
-                continue;
-            };
-            let inherited = witness.clone().member(&supertrait.witness, Vec::new());
-            members.push(Declaration::TypeAlias {
-                name: supertrait.witness.clone(),
-                ty: inherited.clone(),
-            });
-            let inherited_shape = self.object_shape_at(symbol, Some(place))?;
-            let bounds =
-                self.object_member_bounds(&inherited_shape, &owner_opened(&inherited_shape))?;
-            members.extend(Self::member_bound_aliases(&bounds, &inherited));
-            for associated in &inherited_shape.associated {
-                if declared.contains(&associated.name) {
-                    continue;
-                }
-                declared.push(associated.name.clone());
-                members.push(Declaration::TypeAlias {
-                    name: associated.name.clone(),
-                    ty: associated
-                        .witness_path
-                        .iter()
-                        .fold(inherited.clone(), |ty, member| {
-                            ty.member(member, Vec::new())
-                        }),
-                });
+        let member_bounds = self.object_member_bounds(shape, opened)?;
+        let aliases = Self::member_bound_aliases(&member_bounds, &witness)
+            .into_iter()
+            .chain(self.supertrait_aliases(shape, &witness, place)?);
+        for alias in aliases {
+            if let Declaration::TypeAlias { name, .. } = &alias
+                && !declared.contains(name)
+            {
+                declared.push(name.clone());
+                members.push(alias);
             }
         }
-        let member_bounds = self.object_member_bounds(shape, opened)?;
-        members.extend(Self::member_bound_aliases(&member_bounds, &witness));
         let implied: Vec<ReachedStandard> = self
             .reached_standards(shape, opened, place)?
             .into_iter()
@@ -249,5 +238,39 @@ impl<'ir> SwiftCodegen<'ir> {
             requirements,
             members,
         })
+    }
+
+    /// The associated types the protocols `shape`'s refines declare, each what the witness of that
+    /// supertrait, which `witness` of `shape`'s own trait names, gives.
+    fn supertrait_aliases(
+        &self,
+        shape: &ObjectShape<'ir>,
+        witness: &SwiftType,
+        place: SpanId,
+    ) -> Option<Vec<Declaration>> {
+        let mut aliases = Vec::new();
+        for supertrait in &shape.supertraits {
+            let Inherited::User(symbol) = supertrait.inherited else {
+                continue;
+            };
+            let inherited = witness.clone().member(&supertrait.witness, Vec::new());
+            let inherited_shape = self.object_shape_at(symbol, Some(place))?;
+            let bounds =
+                self.object_member_bounds(&inherited_shape, &owner_opened(&inherited_shape))?;
+            aliases.extend(Self::member_bound_aliases(&bounds, &inherited));
+            for associated in &inherited_shape.associated {
+                aliases.push(Declaration::TypeAlias {
+                    name: associated.name.clone(),
+                    ty: associated
+                        .witness_path
+                        .iter()
+                        .fold(inherited.clone(), |ty, member| {
+                            ty.member(member, Vec::new())
+                        }),
+                });
+            }
+            aliases.extend(self.supertrait_aliases(&inherited_shape, &inherited, place)?);
+        }
+        Some(aliases)
     }
 }

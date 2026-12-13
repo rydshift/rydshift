@@ -176,6 +176,7 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             }
             Some(SelectedImpl::Impl { impl_id, arguments }) => {
                 nested = self.impl_bound_proofs(impl_id, arguments, span);
+                nested.extend(self.pinned_pointer_proof(selected, span));
                 nested.extend(self.default_key_proofs(selected, span));
                 nested.extend(self.default_adapter_proofs(selected, span));
                 layouts = self.default_growth(selected, span);

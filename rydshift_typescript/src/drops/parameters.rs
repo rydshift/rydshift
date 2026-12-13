@@ -143,11 +143,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.parameter_glue
                     .borrow_mut()
                     .insert(ty.clone(), name.clone());
-                if self.hasher_parameter(&ty, parent, own) {
-                    self.hasher_glue_parameter(name)
-                } else {
-                    self.glue_parameter(name, &ty)
-                }
+                self.glue_parameter(name, &ty)
             })
             .collect()
     }
@@ -318,33 +314,10 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// Whether the code being written holds `ty` as the runtime's hasher: a parameter its bounds
-    /// bound by `Hasher`, or the hasher a `BuildHasher` makes where no equality fixes it.
-    fn held_hasher(&self, ty: &Type) -> bool {
-        if held_as_runtime_hasher(ty) {
-            return !self.projections.contains(ty);
-        }
-        matches!(ty, Type::Parameter(_))
-            && self.bounds.borrow().iter().any(|bound| {
-                bound.self_ty == *ty && bound.trait_id == TraitId::Std(StdTrait::Hasher)
-            })
-    }
-
-    /// A glue parameter for a type parameter represented by the runtime's hasher.
-    pub(crate) fn hasher_glue_parameter(&self, name: String) -> JsParam<'a> {
-        let glue = self.js.ty_function(
-            vec![JsParam {
-                name: RecordParameter::Value.as_str().to_string(),
-                ty: Some(self.runtime_type(RuntimeType::Hasher)),
-                optional: false,
-            }],
-            self.js.ty_void(),
-        );
-        JsParam {
-            name,
-            ty: Some(glue),
-            optional: true,
-        }
+    /// Whether the code being written holds `ty` as the runtime's hasher: what a `BuildHasher`
+    /// makes where no equality fixes it.
+    pub(crate) fn held_hasher(&self, ty: &Type) -> bool {
+        held_as_runtime_hasher(ty) && !self.projections.contains(ty)
     }
 
     /// What a record's member hands the function of `parent` it forwards to: for each of the
@@ -414,15 +387,8 @@ impl<'a> TsCodegen<'_, 'a> {
             .zip(arguments)
             .filter(|((_, handed), _)| *handed)
             .map(|((parameter, _), argument)| {
-                self.drop_function(argument).map(|glue| {
-                    let parameter_ty = Type::Parameter(parameter.clone());
-                    let glue = if self.hasher_parameter(&parameter_ty, parent, own) {
-                        self.hasher_glue(glue, argument)
-                    } else {
-                        glue
-                    };
-                    adapted(parameter, argument, glue)
-                })
+                self.drop_function(argument)
+                    .map(|glue| adapted(parameter, argument, glue))
             })
             .collect();
         self.trailing_optional(glue)

@@ -294,6 +294,7 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::PartialOrd
             | StdTrait::Ord
             | StdTrait::Hash
+            | StdTrait::Hasher
             | StdTrait::BuildHasher
             | StdTrait::Default
             | StdTrait::Binary(_)
@@ -332,7 +333,6 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
         ) => true,
         TraitId::Std(
             StdTrait::Eq
-            | StdTrait::Hasher
             | StdTrait::StructuralPartialEq
             | StdTrait::TrivialClone
             | StdTrait::Sized

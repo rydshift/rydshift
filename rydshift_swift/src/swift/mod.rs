@@ -164,7 +164,7 @@ pub struct Generic {
 }
 
 /// `left == right` or `left: right`, of a `where` clause.
-#[derive(Clone, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Requirement {
     pub left: Type,
     pub relation: Relation,

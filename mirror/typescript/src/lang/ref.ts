@@ -77,6 +77,17 @@ export function deref<T>(value: T | Ref<T>): T {
 }
 
 /**
+ * What a `&mut &mut T` lends as a `&mut T`: the place the outer borrow holds, or the borrow itself
+ * where it is no place of a place.
+ */
+export function reborrowed<B>(borrow: B | Ref<B>): B;
+export function reborrowed(borrow: unknown): unknown {
+	if (!isRef(borrow)) return borrow;
+	const held = borrow.v;
+	return isRef(held) ? held : borrow;
+}
+
+/**
  * `value`, a `&mut` of an object that generic code may have made, as code that names the object
  * holds it: what the reference to its place holds, or the object itself. A guard is an object of
  * its own, whatever it lends.
@@ -93,6 +104,34 @@ function isPlace<T>(value: T | Ref<T>): value is Ref<T> {
 /** `reference`, read as what `mapping` makes of the value its place holds, and written as it is. */
 export function mappedRef<H, T extends H>(reference: Ref<H>, mapping: (value: H) => T): Ref<T> {
 	return new MappedRef(reference, mapping);
+}
+
+/**
+ * A `&mut` of what generic code steps or hashes into, an object unless it is a type that is the
+ * name of its own state: the object itself, and the place of such a name.
+ */
+export function lent<T>(place: T | Ref<T>): T;
+export function lent<T>(place: T | Ref<T>): T | Ref<T> {
+	if (!isRef(place)) return place;
+	const value = place.v;
+	return isObject(value) ? value : place;
+}
+
+/** `lent` of the place of a field. */
+export function lentField<O, K extends keyof O>(object: O, key: K): O[K];
+export function lentField<O, K extends keyof O>(object: O, key: K): O[K] | Ref<O[K]> {
+	const value = object[key];
+	return isObject(value) ? value : new FieldRef(object, key);
+}
+
+/** What steps `value` by itself: `value`, or a place of its own for one that is no object. */
+export function held<T>(value: T): T;
+export function held<T>(value: T): T | Ref<T> {
+	return isObject(value) ? value : new CellRef(value);
+}
+
+function isObject(value: unknown): boolean {
+	return (typeof value === "object" && value !== null) || typeof value === "function";
 }
 
 /**

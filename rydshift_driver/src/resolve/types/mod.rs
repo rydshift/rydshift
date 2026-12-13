@@ -421,8 +421,8 @@ impl<'tcx> Resolver<'tcx> {
                         .map_or(Type::Never, |self_ty| self.resolve_type(self_ty, span)),
                     arguments: self.generic_arguments(alias.args.iter().skip(1), span),
                 };
-                // What the standard library's impls of `Try` and `Residual` give a type of their
-                // families, where the item's own bounds hide those impls.
+                // What the standard library's impls give a type of theirs, where the item's own
+                // bounds hide those impls.
                 if let Some(made) = standard_projection(&trait_ref, &associated) {
                     return made;
                 }

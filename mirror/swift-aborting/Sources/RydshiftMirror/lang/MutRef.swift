@@ -20,6 +20,12 @@ public struct MutRef<Element> {
         self.placeAddress = nil
     }
 
+    /// The reference to a place of its own that holds `value`.
+    @inlinable public init(holding value: Element) {
+        var held = value
+        self.init(get: { held }, set: { (written: Element) in held = written })
+    }
+
     /// A `&mut` of an object of the runtime's, which `exchange` makes take a value in place.
     @inlinable public init(
         get read: @escaping () -> Element, set write: @escaping (Element) -> Void,

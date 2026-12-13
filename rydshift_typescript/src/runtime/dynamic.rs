@@ -76,6 +76,8 @@ pub enum ClosureMethod {
     /// The function made of a value of the program's, which carries the value, and the value it
     /// carries, which what generic code gives back is again.
     Callable,
+    /// The function generic code takes for a `&mut` of one, which carries the borrow.
+    Borrowed,
     HeldBy,
     /// What `FnOnce` takes of the function made of a value of the program's: the value.
     Taken,
@@ -129,6 +131,7 @@ impl ClosureMethod {
             Self::Remade => "remade",
             Self::CallablesOf => "callablesOf",
             Self::Callable => "callable",
+            Self::Borrowed => "borrowed",
             Self::HeldBy => "heldBy",
             Self::Taken => "taken",
             Self::HeldGlue => "heldGlue",

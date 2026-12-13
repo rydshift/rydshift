@@ -35,7 +35,7 @@ pub(crate) fn fixing(
             ObjectMember::Parameter(_, id) if id == parameter => member.fixed(object),
             ObjectMember::Parameter(..)
             | ObjectMember::Associated(_)
-            | ObjectMember::BoundItem { .. } => None,
+            | ObjectMember::BoundItem(_) => None,
         }),
         Type::Unit
         | Type::Never
@@ -75,7 +75,7 @@ pub(crate) fn opened_object(
             ObjectMember::Parameter(..) => types.push(ty),
             ObjectMember::Associated(id) => associated.push((id.clone(), ty)),
             // What the object fixes an associated type at gives it.
-            ObjectMember::BoundItem { .. } => {}
+            ObjectMember::BoundItem(_) => {}
         }
     }
     let mut types = types.into_iter();

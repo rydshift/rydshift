@@ -61,18 +61,7 @@ impl SwiftCodegen<'_> {
             .filter(|param| matches!(param.kind, GenericParamKind::Type))
             .map(|param| at_impl.ty(&Type::Parameter(param.id.clone())))
             .collect();
-        let mut instantiation = Instantiation::plain(
-            params,
-            arguments,
-            Vec::new(),
-            trait_item
-                .generics
-                .bounds
-                .iter()
-                .chain(&method.generics.bounds)
-                .cloned()
-                .collect(),
-        );
+        let mut instantiation = Instantiation::plain(params, arguments, Vec::new());
         let mut normalized = Vec::new();
         let declared = method.params.iter().chain(std::iter::once(&method.output));
         let own = taken

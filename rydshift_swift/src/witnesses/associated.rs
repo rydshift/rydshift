@@ -7,8 +7,6 @@
 mod erased;
 mod projections;
 
-pub(crate) use projections::lends;
-
 use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
@@ -143,7 +141,7 @@ impl<'ir> SwiftCodegen<'ir> {
 
     /// The witness of the bound at `index` of the item being generated. In a trait's protocol its
     /// own is `Self`, and each other the trait declares the associated type that witnesses it.
-    fn bound_witness(&self, index: usize) -> SwiftType {
+    pub(crate) fn bound_witness(&self, index: usize) -> SwiftType {
         if self.self_bound.get() == Some(index) {
             return SwiftType::Conforming;
         }

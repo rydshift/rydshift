@@ -89,7 +89,17 @@ impl<'a> TsCodegen<'_, 'a> {
                     arguments.iter().map(|argument| &argument.ty),
                     output,
                 );
-                let called = if Self::converts_program_callables(call) {
+                let carries = callee.as_ref().is_some_and(|callee| {
+                    self.carries_borrowed_callables(
+                        callee,
+                        arguments.iter().map(|argument| &argument.ty),
+                        Called {
+                            call,
+                            generics: (callee.parent_generics, &callee.function.generics),
+                        },
+                    )
+                });
+                let called = if carries || Self::converts_program_callables(call) {
                     self.erased_call(self.symbol(*symbol, span), values, output)
                 } else {
                     self.js

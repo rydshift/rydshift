@@ -4,6 +4,8 @@ export {
   abortImmediatelyOnPanic,
   abortOnPanic,
   asRef,
+  lent,
+  lentField,
   AssertUnwindSafe,
   assignInPlace,
   assignThrough,

@@ -47,6 +47,27 @@ impl Lowering<'_, '_> {
     ) -> Option<SwiftExpression> {
         let instantiated = instantiation.instantiated(declared);
         let owned = self.owning_moved_in(value, &instantiated, span, out)?;
+        self.crossed_owned(
+            owned,
+            (declared, &instantiated),
+            param,
+            instantiation,
+            span,
+            out,
+        )
+    }
+
+    /// `owned`, the `Owning` of a function value of `instantiated` at the caller, called as the
+    /// callee calls `param`, which `declared` is.
+    pub(super) fn crossed_owned(
+        &mut self,
+        owned: SwiftExpression,
+        (declared, instantiated): (&Type, &Type),
+        param: &GenericParamId,
+        instantiation: &Instantiation,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
         if self.module.lends_place_to(param, instantiation) {
             return self.crossed_callable(
                 owned,
@@ -63,10 +84,10 @@ impl Lowering<'_, '_> {
             .iter()
             .find(|erased| erased.param == *param)
             .is_none_or(|erased| erased.located);
-        if !located || self.module.takes_locations(&instantiated) {
+        if !located || self.module.takes_locations(instantiated) {
             Some(owned)
         } else {
-            self.located_callable(owned, &instantiated, span, out)
+            self.located_callable(owned, instantiated, span, out)
         }
     }
 

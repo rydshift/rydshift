@@ -117,7 +117,9 @@ impl<'ir> SwiftCodegen<'ir> {
                         place,
                         implied: conformer.implied,
                     };
-                    self.conformer_members(&inherited, &inherited_conformer, seen, members)?;
+                    self.within_supertrait(&inherited, &inherited_opened, place, || {
+                        self.conformer_members(&inherited, &inherited_conformer, seen, members)
+                    })??;
                 }
                 Inherited::Any if seen.insert("dynAny".to_owned()) => {
                     members.push(Declaration::Function(any_implementation(

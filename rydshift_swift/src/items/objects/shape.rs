@@ -25,6 +25,7 @@ use crate::witnesses::associated::copied;
 mod inherited;
 pub(crate) use inherited::inherited_object;
 mod bound_items;
+pub(crate) use bound_items::{BoundItem, ItemNamed};
 mod bounds;
 mod fixed;
 mod parameter_bounds;
@@ -144,10 +145,7 @@ impl Formatted {
 pub(crate) enum ObjectMember {
     Parameter(usize, GenericParamId),
     Associated(AssociatedTypeId),
-    BoundItem {
-        bound: TraitRef,
-        item: AssociatedTypeId,
-    },
+    BoundItem(BoundItem),
 }
 
 /// A type parameter or associated type of a trait, which a trait object of it fixes: its protocol
@@ -173,9 +171,7 @@ impl ObjectAssociated {
                 .iter()
                 .find(|(fixed, _)| fixed == id)
                 .map(|(_, ty)| ty.clone()),
-            ObjectMember::BoundItem { bound, item } => {
-                bound_items::fixed_bound_item(&self.name, bound, item, object)
-            }
+            ObjectMember::BoundItem(item) => Some(item.fixed(&self.name, object)),
         }
     }
 }

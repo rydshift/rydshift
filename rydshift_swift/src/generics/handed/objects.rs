@@ -6,7 +6,7 @@ use rydshift_ir::generics::GenericParam;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, Type};
 
-use super::{Callee, Handed, callee_bounds, declared};
+use super::{Callee, Handed, declared};
 use crate::body::Lowering;
 use crate::generics::crossed::Instantiation;
 use crate::generics::crossed::lent_places::names_generic_place;
@@ -61,12 +61,7 @@ impl Lowering<'_, '_> {
                 &mut normalized,
             );
         }
-        let instantiation = Instantiation::plain(
-            params.to_vec(),
-            arguments,
-            normalized,
-            callee_bounds(callee).cloned().collect(),
-        );
+        let instantiation = Instantiation::plain(params.to_vec(), arguments, normalized);
         self.crossed_arguments(values, argument_types, callee, instantiation, span, out)
     }
 }

@@ -80,10 +80,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 } else {
                     TraitMethod::BuildHasher
                 };
-                return self.js.call(
+                let made = self.js.call(
                     self.js.member(record, member.as_str()),
                     self.operands(arguments),
                 );
+                // Code that names the hasher's type holds the hasher the runtime's wraps.
+                return if member == TraitMethod::BuildHasher && !self.held_hasher(output) {
+                    self.original_hasher(made, output)
+                } else {
+                    made
+                };
             }
             StdTraitMethodName::Write(written) => {
                 return self.write_call(

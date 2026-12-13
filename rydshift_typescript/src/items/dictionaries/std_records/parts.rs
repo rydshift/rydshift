@@ -1,12 +1,14 @@
-//! The record type of a unary operator, and what a bound's projection gives.
+//! The record types of a unary operator, `Clone` and `Error`, and what a bound's projection gives.
 
 use crate::TsCodegen;
 use crate::js::Param as JsParam;
 use crate::runtime::records::RecordParameter;
 use crate::runtime::trait_records::TraitMethod;
 use oxc_ast::ast::TSType;
+use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::TraitRef;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Ty, Type, Tys};
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn clone_record_type(&self, ty: &Type) -> TSType<'a> {
@@ -34,6 +36,35 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.ty_undefined(),
         )]);
         self.js.ty_intersection(vec![clone, clone_from])
+    }
+
+    /// The error that caused the value's, as a trait object, and the deprecated description and
+    /// cause.
+    pub(super) fn error_record_type(&self, self_ty: &Type) -> TSType<'a> {
+        let value = Type::Reference {
+            mutable: false,
+            pointee: Ty::new(self_ty.clone()),
+        };
+        let caused = Type::Std(
+            StdType::Option,
+            Tys::new(vec![Type::Reference {
+                mutable: false,
+                pointee: Ty::new(Type::TraitObject(Box::new(TraitObject {
+                    trait_id: TraitId::Std(StdTrait::Error),
+                    arguments: Vec::new(),
+                    associated: Vec::new(),
+                }))),
+            }]),
+        );
+        let text = Type::Reference {
+            mutable: false,
+            pointee: Ty::new(Type::Str),
+        };
+        self.js.ty_intersection(vec![
+            self.unary_record(TraitMethod::Source, &value, &caused, false),
+            self.unary_record(TraitMethod::Description, &value, &text, false),
+            self.unary_record(TraitMethod::Cause, &value, &caused, false),
+        ])
     }
 
     /// The record type of a one-operand method; one an impl may track its caller by takes where

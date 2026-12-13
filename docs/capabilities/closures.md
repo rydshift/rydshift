@@ -38,5 +38,6 @@ Closures, what they capture, function pointers, and closures handed through gene
 | `testground::crossed_views` | held | held | not held | not held |
 | `testground::held_callables` | held | held | not held | not held |
 | `testground::held_crossings` | held | held | not held | not held |
+| `testground::lent_callables` | held | held | not held | not held |
 | `testground::lent_closures` | held | held | not held | not held |
 | `testground::std_closures` | held | held | not held | not held |

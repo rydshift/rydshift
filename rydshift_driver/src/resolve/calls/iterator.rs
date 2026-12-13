@@ -385,9 +385,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         )
     }
 
-    /// Whether a value of type `ty` is iterated through its own impls rather than as a type of
-    /// the standard library's: a type of the program's, a type parameter, or an associated type
-    /// generic code names.
     /// The proofs of what wraps `iterator` steps it from the back and asks its length through,
     /// where it has them.
     pub(super) fn iterator_extensions(&self, iterator: Ty<'tcx>, span: Span) -> Vec<Proof> {
@@ -429,6 +426,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 })
     }
 
+    /// Whether a value of type `ty` is iterated through its own impls rather than as a type of
+    /// the standard library's: a type of the program's, a type parameter, or an associated type
+    /// generic code names.
     pub(super) fn program_iterable(&self, ty: Ty<'tcx>) -> bool {
         match ty.kind() {
             TyKind::Param(_) | TyKind::Alias(..) => true,

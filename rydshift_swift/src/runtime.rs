@@ -6,6 +6,7 @@ mod concurrency;
 mod conversion;
 pub(crate) mod island;
 mod layouts;
+mod lending;
 mod names;
 pub(crate) mod owning;
 mod programs;
@@ -19,6 +20,7 @@ pub(crate) use concurrency::Concurrency;
 pub(crate) use conversion::Conversion;
 pub(crate) use island::IslandType;
 pub(crate) use layouts::LayoutName;
+pub(crate) use lending::LendingName;
 pub(crate) use programs::{Arithmetic, Form, ProgramName, SideHolder, SideMember, SideOf};
 pub(crate) use reading::Reading;
 pub(crate) use tries::Tries;
@@ -410,11 +412,7 @@ pub(crate) enum Runtime {
     Iterable,
     IteratingAs,
     IteratingThrough,
-    LentExchanged,
-    LentHeld,
-    LentIter,
-    LentPlace,
-    LentThrough,
+    Lending(LendingName),
     NumberProduct,
     ProductWitness,
     Reflexive,

@@ -33,6 +33,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let parameter = RecordParameter::Value.as_str();
         let self_ty = &bound.trait_ref.self_ty;
         let mutable = trait_id == StdTrait::DerefMut;
+        if let Some(pointer) = bound.pinned_pointer(trait_id) {
+            return self.trait_record(pointer, span);
+        }
         if mutable && matches!(self_ty.peel_references(), Type::Std(StdType::RefMut, _)) {
             let self_type = self.compile_type(self_ty);
             let parameter_type = self.js.ty_union(vec![

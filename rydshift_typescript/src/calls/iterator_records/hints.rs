@@ -1,7 +1,9 @@
 //! The impl's own `next` and `size_hint` in an `Iterator` record.
 
 use oxc_ast::ast::Expression as JsExpression;
+use rydshift_ir::call::TraitId;
 use rydshift_ir::item::Function;
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -21,15 +23,16 @@ impl<'a> TsCodegen<'_, 'a> {
         layouts: usize,
         span: SpanId,
     ) -> JsExpression<'a> {
+        let (iterator, stepped) = self.iterator_receiver(self_ty, function);
         if !function.caller.tracks() {
-            return self.iterator_member(self_ty, |iterator| self.js.call(callee, [iterator]));
+            let call = self.js.call(callee, [stepped]);
+            return self.js.arrow_expr(vec![iterator], call);
         }
-        let iterator = RecordParameter::Iterator.as_str();
         let at = JsParam {
             optional: true,
             ..self.caller_param()
         };
-        let arguments = [self.js.ident(iterator)]
+        let arguments = [stepped]
             .into_iter()
             .chain((0..layouts).map(|_| self.js.undefined()))
             // Or, where none is handed, the method's definition, as Rust's shim hands.
@@ -37,16 +40,35 @@ impl<'a> TsCodegen<'_, 'a> {
                 .forwarded_caller(function, true, span)
                 .unwrap_or_else(|| self.js.ident(&at.name))]);
         let call = self.js.call(callee, arguments);
-        self.js.arrow_expr(
-            vec![
-                JsParam {
-                    name: iterator.to_string(),
-                    ty: Some(self.compile_type(self_ty)),
-                    optional: false,
-                },
-                at,
-            ],
-            call,
+        self.js.arrow_expr(vec![iterator, at], call)
+    }
+
+    /// The first parameter of a member of an `Iterator` record of `self_ty`, and what `function`,
+    /// the impl's, takes of it.
+    pub(super) fn iterator_receiver(
+        &self,
+        self_ty: &Type,
+        function: &Function,
+    ) -> (JsParam<'a>, JsExpression<'a>) {
+        let iterator = RecordParameter::Iterator.as_str();
+        let stepped = self.js.ident(iterator);
+        let lent = function.parameter_types().first().and_then(|receiver| {
+            self.lent_parameter(TraitId::Std(StdTrait::Iterator), None, 0, receiver)
+        });
+        let (ty, stepped) = match lent {
+            Some(how) => (
+                self.lent_parameter_type(self_ty),
+                self.lent_argument(how, stepped),
+            ),
+            None => (self.compile_type(self_ty), stepped),
+        };
+        (
+            JsParam {
+                name: iterator.to_string(),
+                ty: Some(ty),
+                optional: false,
+            },
+            stepped,
         )
     }
 }

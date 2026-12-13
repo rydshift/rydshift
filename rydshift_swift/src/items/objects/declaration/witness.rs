@@ -112,18 +112,19 @@ impl<'ir> SwiftCodegen<'ir> {
                         self.swift_type(&member, span)?
                     }
                     // What the witness of the bound it is of gives.
-                    ObjectMember::BoundItem { .. } => {
-                        let (Some(bound_member), Some(item)) = (
-                            associated.witness_path.iter().rev().nth(1),
-                            associated.witness_path.last(),
-                        ) else {
+                    ObjectMember::BoundItem(_) => {
+                        let Some((held, members)) = associated.witness_path.split_first() else {
                             self.error(
                                 place,
                                 "rydshift: an associated type of a bound a trait object's method names, without its bound's witness",
                             );
                             return None;
                         };
-                        SwiftType::named(bound_member, &[]).member(item, Vec::new())
+                        members
+                            .iter()
+                            .fold(SwiftType::named(held, &[]), |ty, member| {
+                                ty.member(member, Vec::new())
+                            })
                     }
                 };
                 members.push(Declaration::TypeAlias {
@@ -189,7 +190,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     }
                     ObjectMember::Parameter(..)
                     | ObjectMember::Associated(_)
-                    | ObjectMember::BoundItem { .. } => None,
+                    | ObjectMember::BoundItem(_) => None,
                 });
             let ty = match erased {
                 Some(parameter) => self
@@ -215,7 +216,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let associated_arguments = (0..owner.associated.len())
             .map(|index| self.swift_type(&owner_member(owner, index), span))
             .collect::<Option<Vec<_>>>()?;
-        let parameters = self.parameter_bounds(owner, &opened, place)?;
+        let parameters = self.parameter_bounds(owner, place)?;
         if !conformed.route.is_empty()
             && shape
                 .methods

@@ -2,7 +2,7 @@ import type { Clone } from "./traits.ts";
 import { ArrayIter, Iter } from "../iter/iter.ts";
 import { map } from "../iter/adapters.ts";
 import type { Rc, Weak } from "../rc/rc.ts";
-import { isRef, ref } from "./ref.ts";
+import { isRef, ref, type Ref } from "./ref.ts";
 import type { LazyCell, OnceCell } from "../cell/once.ts";
 import { bufferOf, made as madeIn } from "../vec/capacity.ts";
 import { checked, length, set, type Slice } from "../vec/indexing.ts";
@@ -106,6 +106,27 @@ export function callable<F extends object>(made: F, held: unknown, drop?: () => 
   callables.set(made, held);
   if (drop !== undefined) drops.set(made, drop);
   return made;
+}
+
+/**
+ * `borrow`, a `&mut` of a function, as the function generic code takes for it: each call is of the
+ * function its place holds then, and what generic code gives back of it is `borrow` again.
+ */
+export function borrowed<F>(borrow: F | Ref<F>): F;
+export function borrowed(borrow: unknown): unknown {
+  return callable((...handed: unknown[]): unknown => Reflect.apply(reached(borrow), undefined, handed), borrow);
+}
+
+/** The function `borrow` reaches, through however many borrows. */
+function reached(borrow: unknown): (...handed: unknown[]) => unknown {
+  let value = borrow;
+  while (isRef(value)) value = value.v;
+  if (!isFunction(value)) throw new TypeError("rydshift: a borrow of a function reaches no function");
+  return value;
+}
+
+function isFunction(value: unknown): value is (...handed: unknown[]) => unknown {
+  return typeof value === "function";
 }
 
 /** What drops the value of the program's each function made of one holds, where it has glue. */

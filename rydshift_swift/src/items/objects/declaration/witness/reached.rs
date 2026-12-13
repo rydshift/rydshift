@@ -72,14 +72,14 @@ impl<'ir> SwiftCodegen<'ir> {
         Some(
             parameters
                 .iter()
-                .position(|reached| {
+                .find(|reached| {
                     reached.symbol == shape.symbol
                         && reached.position == position
                         && reached.object == conformed.object
                 })
-                .map(|index| Declaration::TypeAlias {
+                .map(|reached| Declaration::TypeAlias {
                     name: bound_member(position),
-                    ty: SwiftType::named(&parameter_bound_generic(index), &[]),
+                    ty: SwiftType::named(&parameter_bound_generic(reached.generic), &[]),
                 }),
         )
     }

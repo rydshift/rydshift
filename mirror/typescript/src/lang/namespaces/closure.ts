@@ -8,6 +8,7 @@ export {
 	cloneShared,
 	callablesOf,
 	callable,
+	borrowed,
 	heldBy,
 	heldGlue,
 	heldRecord,

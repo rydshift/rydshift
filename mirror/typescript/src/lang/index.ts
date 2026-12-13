@@ -20,7 +20,7 @@ export type DynBound<Value, ObjectRecord, Record> = Value extends DynObject<unkn
 
 export { abortImmediatelyOnPanic, abortOnPanic, continued, continueUnwinding, LITERAL, panic, panicFormatted, panicLiteral, RustPanic, unwinding } from "./panic.ts";
 export { fill, knot, unfilled } from "./knot.ts";
-export { asRef, assignInPlace, assignThrough, cell, deref, derefPlace, fieldRef, indexRef, isRef, mappedRef, ref, REF_BRAND } from "./ref.ts";
+export { asRef, assignInPlace, assignThrough, cell, deref, derefPlace, fieldRef, indexRef, isRef, lent, lentField, mappedRef, ref, REF_BRAND } from "./ref.ts";
 export type { Ref } from "./ref.ts";
 export type { DynVtable, ErrorVtable } from "./dyn.ts";
 export type { Glue, Remade } from "./closure.ts";

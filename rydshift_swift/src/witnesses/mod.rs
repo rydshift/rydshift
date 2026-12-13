@@ -15,12 +15,14 @@ mod env;
 mod fmt_writes;
 mod forwarded;
 mod fs;
+mod futures;
 mod identity;
 mod impls;
 mod iterables;
 mod iterator_defaults;
 mod iterators;
 mod keys;
+mod lending;
 pub(crate) mod names;
 pub(crate) mod operators;
 pub(crate) mod owning;
@@ -35,6 +37,7 @@ mod ranges;
 mod readers;
 mod requirements;
 mod shared;
+pub(crate) mod shared_impls;
 mod slice_index;
 mod standard;
 mod termination;
@@ -189,7 +192,7 @@ impl SwiftCodegen<'_> {
                     return None;
                 };
                 let layouts = self.witness_layouts(implementation.symbol, proof.layouts, span)?;
-                self.laid_witness(
+                let witness = self.laid_witness(
                     implementation,
                     Instantiated {
                         types: &proof.type_arguments,
@@ -199,7 +202,8 @@ impl SwiftCodegen<'_> {
                     },
                     layouts,
                     span,
-                )
+                )?;
+                self.lent_as_known(witness, implementation, proof, span)
             }
             // A range of what the runtime steps, handed to generic code that holds it as its ends.
             ProofSource::Standard
@@ -284,32 +288,8 @@ impl SwiftCodegen<'_> {
             {
                 self.build_hasher_witness(&proof.trait_ref.self_ty, proof, span)
             }
-            // `future::ready`'s future is the runtime's, polled by its own `poll`.
-            ProofSource::Standard
-                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Future)
-                    && let Some(output) =
-                        types::runtime_future_output(&proof.trait_ref.self_ty) =>
-            {
-                Some(Runtime::Polled.ty(vec![self.swift_type(output, Some(span))?]))
-            }
-            ProofSource::Standard
-                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Future)
-                    && matches!(
-                        proof.trait_ref.self_ty,
-                        Type::Std(StdType::AssertUnwindSafe, _)
-                    ) =>
-            {
-                let Some(held) = proof.nested.first() else {
-                    self.error(
-                        span,
-                        "rydshift: an `AssertUnwindSafe` future without its held future's impl",
-                    );
-                    return None;
-                };
-                Some(
-                    self.swift_type(&proof.trait_ref.self_ty, Some(span))?
-                        .member("Future", vec![self.witness_type(held, span)?]),
-                )
+            ProofSource::Standard if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Future) => {
+                self.future_witness(proof, span)
             }
             ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::IoWrite) =>

@@ -77,10 +77,6 @@ impl SwiftCodegen<'_> {
             Type::Reference {
                 mutable: true,
                 pointee,
-            } if let Some(lent) = self.lent_projection_type(pointee) => lent,
-            Type::Reference {
-                mutable: true,
-                pointee,
             } if super::mutable_reference_is_object(pointee) => self.swift_type(pointee, span)?,
             Type::Reference {
                 mutable: true,

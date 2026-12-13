@@ -39,7 +39,7 @@ public final class EnvArgsOs: Iter<Vec<UInt8>> {
 
 /// `env::Args`: the arguments as strings, each `unwrap`ped.
 public final class EnvArgs: Iter<RustString> {
-    let inner: EnvArgsOs
+    var inner: EnvArgsOs
 
     init(_ inner: EnvArgsOs) {
         self.inner = inner
@@ -77,7 +77,7 @@ public final class EnvVarsOs: Iter<(Vec<UInt8>, Vec<UInt8>)> {
 
 /// `env::Vars`: the variables as strings, the name `unwrap`ped before the value.
 public final class EnvVars: Iter<(RustString, RustString)> {
-    let inner: EnvVarsOs
+    var inner: EnvVarsOs
 
     init(_ inner: EnvVarsOs) {
         self.inner = inner

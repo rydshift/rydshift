@@ -159,10 +159,10 @@ public final class PathComponents: Iter<PathComponent> {
     static let separator: UInt8 = 0x2F
     static let dot: UInt8 = 0x2E
 
-    let path: [UInt8]
+    var path: [UInt8]
     var start: Swift.Int
     var end: Swift.Int
-    let hasPhysicalRoot: Swift.Bool
+    var hasPhysicalRoot: Swift.Bool
     var front: PathState
     var back: PathState
     /// Where the last component `next_back` gave starts in the path.
@@ -307,7 +307,7 @@ public final class PathComponents: Iter<PathComponent> {
 
 /// `path::Iter`: the components, each as its `OsStr`.
 public final class PathIter: Iter<Vec<UInt8>> {
-    let inner: PathComponents
+    var inner: PathComponents
 
     init(_ inner: PathComponents) {
         self.inner = inner

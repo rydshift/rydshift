@@ -2,10 +2,12 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::call::supertraits::SupertraitStep;
-use rydshift_ir::generics::{GenericArgument, GenericParam, ProjectionEquality, TraitRef};
+use rydshift_ir::generics::{
+    GenericArgument, GenericParam, GenericParamId, ParamOwner, ProjectionEquality, TraitRef,
+};
 use rydshift_ir::types::{StdAssociatedType, Type};
 
-use super::{given, projection};
+use super::{given, projected_of, projection};
 use crate::SwiftCodegen;
 use crate::witnesses::associated::supertrait_bounds;
 
@@ -29,12 +31,31 @@ impl SwiftCodegen<'_> {
         let mut expanded = Vec::new();
         for (index, bound) in bounds.enumerate() {
             // What a bound of `Self` gives, the witness or the protocol holds the glue of.
-            if !matches!(&bound.self_ty, Type::Parameter(param) if !param.is_self) {
+            let handed = match &bound.self_ty {
+                Type::Parameter(param) => !param.is_self,
+                ty => projected_of(ty).is_some_and(|param| self.declares_for_calls(param)),
+            };
+            if !handed {
                 continue;
             }
             expanded.extend(self.expanded_bound(index, bound, projections));
         }
         expanded
+    }
+
+    /// Whether every call that binds `param` binds the bounds of what it gives too. A trait's or
+    /// its impl's is not: a method's own bound of what one gives, the impl may know the type of.
+    fn declares_for_calls(&self, param: &GenericParamId) -> bool {
+        let ParamOwner::Item(owner) = param.owner else {
+            return !param.is_self;
+        };
+        !param.is_self
+            && self.context.index.trait_item(owner).is_none()
+            && self
+                .context
+                .index
+                .implementation(owner)
+                .is_none_or(|implementation| implementation.trait_ref.is_none())
     }
 
     /// What `bound` and its supertraits give that generic code is handed the glue of, where

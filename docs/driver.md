@@ -192,6 +192,9 @@ wrapper compiles without the compiler's callbacks is compiled by rustc in the wr
     named in full is its name, a pin's `map_unchecked` is the pin of what its closure gives of
     the pin's reference, whose call hands a tracked closure the line `core::pin` calls it on,
     and `ManuallyDrop::drop` and `take` read the slot's value out, the first then dropping it.
+    A dereference of a pin of a pointer other than a reference or a box, and its `as_ref` and
+    `as_mut`, is the pointer's own `Deref` or `DerefMut` (`calls/pinned_pointers.rs`), and
+    `Rc::pin` and `Arc::pin` are `new`.
     An impl of nightly `Iterator::try_fold` is the one standard generic
     method whose `Try` bound is represented by the iterator runtimes instead of a trait record:
     `generics.rs` omits that bound and its `Output` equality, and `types/mod.rs` normalizes the

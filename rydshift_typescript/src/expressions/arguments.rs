@@ -1,9 +1,9 @@
 //! The arguments of a call of a function of the crate, as the function takes them.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Call, TraitId};
+use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
-use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -13,7 +13,9 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
 use super::construction::mutable_slice_source;
+use super::program_callables::borrows::Keeping;
 use super::program_callables::{Called, Turning};
+use crate::types::lending::stepped;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `value`, the argument at `index` of a call of `callee`: a hasher of the crate's as the
@@ -45,6 +47,12 @@ impl<'a> TsCodegen<'_, 'a> {
             generics: (callee.parent_generics, &callee.function.generics),
         });
         let value = match &argument.ty {
+            ty if callable
+                && self.callable_borrow(ty)
+                && Self::keeping(callee, index, &declared) == Keeping::Keeps =>
+            {
+                self.program_callable(value, ty, call.callable_proofs(), span)
+            }
             ty if callable && self.generic_reference(ty) => {
                 self.js.call(self.runtime(RuntimeValue::Deref), [value])
             }
@@ -65,8 +73,8 @@ impl<'a> TsCodegen<'_, 'a> {
             ty if self.holds_turned(&declared, ty, turning) => {
                 self.program_callables_in(value, &declared, ty, turning, span)
             }
-            ty if self.stepped_behind_reference(&declared, ty, callee) => {
-                self.js.member(value, ReferenceField::Value.as_str())
+            ty if self.lent_to_stepped(&declared, ty, callee) => {
+                self.js.call(self.runtime(RuntimeValue::Lent), [value])
             }
             ty => self.lent_references(value, Some(&declared), ty, span),
         };
@@ -92,9 +100,9 @@ impl<'a> TsCodegen<'_, 'a> {
         )
     }
 
-    /// Whether `handed`, a `&mut` of a mutable reference the caller holds as a reference object,
-    /// is of what `callee` declares an iterator, which it steps as the object it is.
-    fn stepped_behind_reference(
+    /// Whether `handed`, a `&mut` the caller holds as a reference object, is of what `callee`
+    /// declares an iterator or a hasher, which is lent as itself (`lent_itself`).
+    fn lent_to_stepped(
         &self,
         declared: &Type,
         handed: &Type,
@@ -103,7 +111,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let (
             Type::Reference {
                 mutable: true,
-                pointee: stepped,
+                pointee: referent,
             },
             Type::Reference {
                 mutable: true,
@@ -113,16 +121,13 @@ impl<'a> TsCodegen<'_, 'a> {
         else {
             return false;
         };
-        matches!(held.as_ref(), Type::Reference { mutable: true, .. })
-            && self.reference_is_boxed(held)
+        self.reference_is_boxed(held)
             && callee
                 .parent_generics
                 .into_iter()
                 .chain([&callee.function.generics])
                 .flat_map(|generics| &generics.bounds)
-                .any(|bound| {
-                    bound.trait_id == TraitId::Std(StdTrait::Iterator) && bound.self_ty == **stepped
-                })
+                .any(|bound| stepped(bound.trait_id) && bound.self_ty == **referent)
     }
 
     /// `value`, the pair of a struct of the crate's that holds a trait object in its last field

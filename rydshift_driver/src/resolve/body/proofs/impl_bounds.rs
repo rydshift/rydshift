@@ -1,7 +1,7 @@
 //! The proofs an impl's record is made with: one of each bound it declares that has a record.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::GenericArgsRef;
+use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, TyKind};
 use rustc_span::Span;
 use rydshift_ir::call::Proof;
 use rydshift_ir::generics::TraitRef;
@@ -54,5 +54,26 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 }
             })
             .collect()
+    }
+
+    /// The proof of `DerefMut` of the pointer of a pin whose `DerefMut` is `selected`, which the
+    /// standard library's impl names in no bound: it declares one by a private trait of its own
+    /// that every such pointer has.
+    pub(super) fn pinned_pointer_proof(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Option<Proof> {
+        let tcx = self.resolver.tcx;
+        let TyKind::Adt(adt, arguments) = selected.self_ty().kind() else {
+            return None;
+        };
+        if tcx.lang_items().deref_mut_trait() != Some(selected.def_id)
+            || tcx.lang_items().pin_type() != Some(adt.did())
+        {
+            return None;
+        }
+        let pointer = arguments.types().next()?;
+        Some(self.selected_proof(RustTraitRef::new(tcx, selected.def_id, [pointer]), span))
     }
 }

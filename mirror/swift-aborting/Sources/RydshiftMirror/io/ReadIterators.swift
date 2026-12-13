@@ -7,8 +7,8 @@
 public final class IoBytes<Reader>: Iter<RustResult<UInt8, IoError>> {
     var reader: Reader
     var dropReader: ((Reader) -> Void)?
-    let read: (MutRef<Reader>, MutSlice<UInt8>) -> RustResult<Swift.UInt, IoError>
-    let hint: (Reader) -> SizeHint
+    var read: (MutRef<Reader>, MutSlice<UInt8>) -> RustResult<Swift.UInt, IoError>
+    var hint: (Reader) -> SizeHint
 
     /// Its `size_hint` is the reader's `SizeHint`, which `hinting` gives.
     public init<Reading: IoReadWitness, Hinting: ReaderSizeHint>(
@@ -69,7 +69,7 @@ public final class IoBytes<Reader>: Iter<RustResult<UInt8, IoError>> {
 public final class IoLines<Reader>: Iter<RustResult<RustString, IoError>> {
     var reader: Reader
     var dropReader: ((Reader) -> Void)?
-    let readLine: (MutRef<Reader>, RustString) -> RustResult<Swift.UInt, IoError>
+    var readLine: (MutRef<Reader>, RustString) -> RustResult<Swift.UInt, IoError>
 
     public init<Reading: IoBufReadWitness>(_ reader: Reader, _ reading: Reading.Type) where Reading.Value == Reader {
         self.reader = reader
@@ -124,8 +124,8 @@ public final class IoLines<Reader>: Iter<RustResult<RustString, IoError>> {
 public final class IoSplit<Reader>: Iter<RustResult<Vec<UInt8>, IoError>> {
     var reader: Reader
     var dropReader: ((Reader) -> Void)?
-    let delimiter: UInt8
-    let readUntil: (MutRef<Reader>, UInt8, Vec<UInt8>) -> RustResult<Swift.UInt, IoError>
+    var delimiter: UInt8
+    var readUntil: (MutRef<Reader>, UInt8, Vec<UInt8>) -> RustResult<Swift.UInt, IoError>
 
     public init<Reading: IoBufReadWitness>(_ reader: Reader, _ reading: Reading.Type, _ delimiter: UInt8)
     where Reading.Value == Reader {

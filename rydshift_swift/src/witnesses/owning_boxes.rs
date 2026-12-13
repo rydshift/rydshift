@@ -10,8 +10,8 @@ use rydshift_ir::types::Type;
 use super::runtime_type;
 use crate::SwiftCodegen;
 use crate::paths;
-use crate::runtime::Runtime;
 use crate::runtime::thrown::{panic_type, panics};
+use crate::runtime::{LendingName, Runtime};
 use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Param, Statement,
     Type as SwiftType,
@@ -85,7 +85,7 @@ impl SwiftCodegen<'_> {
         if self.swift_type(contents, Some(span))? == boxed {
             let runtime = match reach {
                 Reach::Shared => Runtime::Itself,
-                Reach::Lent => Runtime::LentHeld,
+                Reach::Lent => Runtime::Lending(LendingName::Held),
             };
             return Some(runtime_type(runtime, vec![boxed]));
         }

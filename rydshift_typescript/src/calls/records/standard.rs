@@ -10,6 +10,7 @@ use rydshift_ir::types::Type;
 use super::super::super::TsCodegen;
 use super::super::super::expressions::pointer_records::pointed_at;
 use super::super::super::runtime::RuntimeValue;
+use super::super::super::runtime::records::RefRecordMethod;
 use super::super::super::runtime::trait_records::TraitRecordMember;
 use super::super::super::runtime::types::RuntimeType;
 
@@ -101,7 +102,8 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.trait_record(proof, span);
         }
         // A pin, as the pointer it holds, is the future that pointer leads to: `Pin<P>` and a box
-        // are what they hold, so the record is the future's own.
+        // are what they hold, so the record is the future's own, reached through the `DerefMut`
+        // of any other pointer.
         if member == TraitRecordMember::Future
             && matches!(
                 bound.trait_ref.self_ty.peel_references(),
@@ -112,7 +114,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 .iter()
                 .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Future))
         {
-            return self.trait_record(future, span);
+            let record = self.trait_record(future, span)?;
+            let Some(pointer) = bound.pinned_pointer(StdTrait::DerefMut) else {
+                return Some(record);
+            };
+            let pointer = self.trait_record(pointer, span)?;
+            return Some(self.js.call(
+                self.runtime_member(
+                    RuntimeValue::RefRecord,
+                    RefRecordMethod::PinnedFuture.as_str(),
+                ),
+                [record, pointer],
+            ));
         }
         if member == TraitRecordMember::Default
             && let Some(record) = self.iterator_default_record(bound, span)

@@ -1,7 +1,7 @@
 // The records of reading, seeking and writing for code generic over the reader or writer: it lends
 // what it holds by the place it holds it in, whatever that is, where code that names the type
 // lends an object itself. Each record here reaches what the standard library's takes from either.
-import { deref, isRef, type Ref } from "../lang/ref.ts";
+import { deref, type Ref, reborrowed } from "../lang/ref.ts";
 import type { WriteRecord } from "../fmt/write.ts";
 import type { BufReadRecord, IoReadRecord, SeekRecord } from "./read/defaults.ts";
 import type { IoWriteRecord } from "./write.ts";
@@ -67,27 +67,18 @@ export const placedReads = <R, C>(record: IoReadRecord<R, C>): IoReadRecord<R | 
 export const placedBufReads = <R, C>(record: BufReadRecord<R, C>): BufReadRecord<R | Ref<R>, C> => throughBufReads(record, deref<R>);
 export const placedSeeks = <S, P>(record: SeekRecord<S, P>): SeekRecord<S | Ref<S>, P> => throughSeeks(record, deref<S>);
 
-/** What a `&mut &mut T` lends as a `&mut T`: the place the outer borrow holds, or the borrow
- * itself where it is no place of a place. */
-function lent<B>(borrow: B | Ref<B>): B;
-function lent(borrow: unknown): unknown {
-	if (!isRef(borrow)) return borrow;
-	const held = borrow.v;
-	return isRef(held) ? held : borrow;
-}
-
 /** The record of a `&mut T`, made of the record of `T`, which takes a `&mut T` itself. */
-export const fmtWrite = <B>(inner: WriteRecord<B>): WriteRecord<B | Ref<B>> => throughFmtWrites(inner, lent<B>);
-export const ioWrite = <B, C>(inner: IoWriteRecord<B, C>): IoWriteRecord<B | Ref<B>, C> => throughWrites(inner, lent<B>);
-export const ioRead = <B, C>(inner: IoReadRecord<B, C>): IoReadRecord<B | Ref<B>, C> => throughReads(inner, lent<B>);
-export const seek = <B, P>(inner: SeekRecord<B, P>): SeekRecord<B | Ref<B>, P> => throughSeeks(inner, lent<B>);
+export const fmtWrite = <B>(inner: WriteRecord<B>): WriteRecord<B | Ref<B>> => throughFmtWrites(inner, reborrowed<B>);
+export const ioWrite = <B, C>(inner: IoWriteRecord<B, C>): IoWriteRecord<B | Ref<B>, C> => throughWrites(inner, reborrowed<B>);
+export const ioRead = <B, C>(inner: IoReadRecord<B, C>): IoReadRecord<B | Ref<B>, C> => throughReads(inner, reborrowed<B>);
+export const seek = <B, P>(inner: SeekRecord<B, P>): SeekRecord<B | Ref<B>, P> => throughSeeks(inner, reborrowed<B>);
 
 /** `BufRead` of a `&mut T`, with the record of `Read` its supertrait gives where it holds one. */
 export function bufRead<B, C>(
 	inner: BufReadRecord<B, C> & { readonly IoRead: IoReadRecord<B, C> },
 ): BufReadRecord<B | Ref<B>, C> & { readonly IoRead: IoReadRecord<B | Ref<B>, C> } {
-	return { ...throughBufReads(inner, lent<B>), IoRead: ioRead(inner.IoRead) };
+	return { ...throughBufReads(inner, reborrowed<B>), IoRead: ioRead(inner.IoRead) };
 }
 
 /** `BufRead` of a `&mut T` as the runtime takes it, which is handed `Read` by itself. */
-export const bufReadAlone = <B, C>(inner: BufReadRecord<B, C>): BufReadRecord<B | Ref<B>, C> => throughBufReads(inner, lent<B>);
+export const bufReadAlone = <B, C>(inner: BufReadRecord<B, C>): BufReadRecord<B | Ref<B>, C> => throughBufReads(inner, reborrowed<B>);

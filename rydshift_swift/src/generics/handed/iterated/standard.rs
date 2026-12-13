@@ -16,7 +16,7 @@ use rydshift_ir::types::Type;
 
 use super::View;
 use crate::SwiftCodegen;
-use crate::runtime::{Runtime, Viewed};
+use crate::runtime::{LendingName, Runtime, Viewed};
 use crate::swift::Type as SwiftType;
 
 /// What a forwarder of the view of an iterator is never asked for: the witness of a trait no
@@ -86,7 +86,7 @@ impl SwiftCodegen<'_> {
             }
             StdTrait::View(ViewTrait::BorrowMut) => {
                 reflexive()?;
-                Runtime::LentIter.ty(vec![held(), view.item.clone()])
+                Runtime::Lending(LendingName::Iter).ty(vec![held(), view.item.clone()])
             }
             StdTrait::IntoIterator => Runtime::Iterable.ty(vec![view.witness.clone()]),
             StdTrait::View(ViewTrait::AsRef) => {

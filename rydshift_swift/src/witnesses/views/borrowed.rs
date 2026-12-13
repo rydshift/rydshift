@@ -12,7 +12,7 @@ use super::super::owning_boxes::Reach;
 use super::super::runtime_type;
 use super::{Viewed, viewed};
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{LendingName, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types::iterators::yielded;
 use crate::types::mutable_reference_is_object;
@@ -180,9 +180,10 @@ impl SwiftCodegen<'_> {
                 ViewTrait::BorrowMut if *mutable && as_value && **pointee == *target => {
                     self.lent_view(lends_held, target, held, span)
                 }
-                ViewTrait::BorrowMut if *mutable && **pointee == *target => {
-                    Some(runtime_type(Runtime::LentThrough, vec![swift(target)?]))
-                }
+                ViewTrait::BorrowMut if *mutable && **pointee == *target => Some(runtime_type(
+                    Runtime::Lending(LendingName::Through),
+                    vec![swift(target)?],
+                )),
                 ViewTrait::AsMut if *mutable && as_value => forwarded(),
                 ViewTrait::AsMut if *mutable => {
                     Some(runtime_type(Runtime::AsMutThrough, vec![forwarded()?]))
@@ -259,18 +260,30 @@ impl SwiftCodegen<'_> {
     ) -> Option<SwiftType> {
         let swift_held = self.swift_type(held, Some(span))?;
         if lends_held {
-            return Some(runtime_type(Runtime::LentHeld, vec![swift_held]));
+            return Some(runtime_type(
+                Runtime::Lending(LendingName::Held),
+                vec![swift_held],
+            ));
         }
         if mutable_reference_is_object(target) {
             if let Some(item) = yielded(target) {
                 let item = self.swift_type(&item, Some(span))?;
-                return Some(runtime_type(Runtime::LentIter, vec![swift_held, item]));
+                return Some(runtime_type(
+                    Runtime::Lending(LendingName::Iter),
+                    vec![swift_held, item],
+                ));
             }
             // Nothing is written into an unsized trait object.
             if !matches!(target, Type::TraitObject(_)) {
-                return Some(runtime_type(Runtime::LentExchanged, vec![swift_held]));
+                return Some(runtime_type(
+                    Runtime::Lending(LendingName::Exchanged),
+                    vec![swift_held],
+                ));
             }
         }
-        Some(runtime_type(Runtime::LentPlace, vec![swift_held]))
+        Some(runtime_type(
+            Runtime::Lending(LendingName::Place),
+            vec![swift_held],
+        ))
     }
 }

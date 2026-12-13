@@ -12,8 +12,8 @@ pub(super) struct MirCall<'tcx> {
     pub(super) fn_span: Span,
 }
 
-pub(super) fn calls<'mir, 'tcx>(
-    body: &'mir Body<'tcx>,
+pub(super) fn calls<'tcx>(
+    body: &Body<'tcx>,
     tcx: TyCtxt<'tcx>,
 ) -> impl Iterator<Item = MirCall<'tcx>> {
     body.basic_blocks.iter().filter_map(move |block| {
@@ -38,8 +38,8 @@ pub(super) fn calls<'mir, 'tcx>(
 }
 
 /// The closures a body makes, and what each is of.
-pub(super) fn closures_made<'mir, 'tcx>(
-    body: &'mir Body<'tcx>,
+pub(super) fn closures_made<'tcx>(
+    body: &Body<'tcx>,
 ) -> impl Iterator<Item = (DefId, GenericArgsRef<'tcx>)> {
     body.basic_blocks
         .iter()

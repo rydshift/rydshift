@@ -256,7 +256,6 @@ impl SwiftCodegen<'_> {
             stand_ins: Vec::new(),
             normalized: Vec::new(),
             declared: Vec::new(),
-            bounds: implementation.generics.bounds.clone(),
         };
         instantiation.stand_ins = self.parameter_selves(
             &implementation.generics.bounds,

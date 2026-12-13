@@ -19,7 +19,7 @@ impl<'a> TsCodegen<'_, 'a> {
         match &place.kind {
             ExpressionKind::Copy { operand: inner, .. } => self.compile_place(inner),
             ExpressionKind::Borrow { place, .. } => self.compile_place(place),
-            ExpressionKind::Deref(inner) if self.generic_reference(&inner.ty) => self.js.call(
+            ExpressionKind::Deref(inner) if self.either_reference(&inner.ty) => self.js.call(
                 self.runtime(RuntimeValue::Deref),
                 [self.compile_expr(inner)],
             ),
@@ -170,7 +170,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Option<oxc_ast::ast::AssignmentTarget<'a>> {
         match &target.kind {
             ExpressionKind::Copy { operand: inner, .. } => self.assignment_target(inner, span),
-            ExpressionKind::Deref(inner) if self.generic_reference(&inner.ty) => {
+            ExpressionKind::Deref(inner) if self.either_reference(&inner.ty) => {
                 let reference = self.js.call(
                     self.runtime(RuntimeValue::AsRef),
                     [self.compile_expr(inner)],

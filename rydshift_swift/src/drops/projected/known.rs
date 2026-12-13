@@ -10,6 +10,7 @@ use rydshift_ir::types::tried::standard_projection;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type, Tys};
 
 use super::given;
+use super::standard::{deref_target, indexed_type};
 use crate::SwiftCodegen;
 use crate::types::iterators::yielded;
 use crate::types::runtime_future_output;
@@ -56,9 +57,22 @@ impl SwiftCodegen<'_> {
         if !given(trait_ref.trait_id).contains(associated) {
             return None;
         }
+        // What a projection gives is what it gives of the type that projection is.
+        if let Type::Projection { .. } = &trait_ref.self_ty
+            && let Some(self_ty) = self.known_projection(&trait_ref.self_ty)
+        {
+            let reached = Type::Projection {
+                trait_ref: Box::new(TraitRef {
+                    self_ty,
+                    ..(**trait_ref).clone()
+                }),
+                associated: AssociatedTypeId::Std(*associated),
+            };
+            return Some(self.known_projection(&reached).unwrap_or(reached));
+        }
         if let Some(standard) = standard_projection(trait_ref, &AssociatedTypeId::Std(*associated))
         {
-            return Some(standard);
+            return Some(self.known_projection(&standard).unwrap_or(standard));
         }
         // What stops the flow of a short-circuiting fold being written is its result parameter,
         // which names the stop.
@@ -107,25 +121,33 @@ impl SwiftCodegen<'_> {
                     | Type::Host(_) => None,
                 }
             }
+            StdAssociatedType::Target => deref_target(&trait_ref.self_ty),
+            StdAssociatedType::Output if trait_ref.trait_id == TraitId::Std(StdTrait::Index) => {
+                indexed_type(&trait_ref.self_ty, trait_ref.types().next())
+            }
+            StdAssociatedType::Output
+                if trait_ref.trait_id == TraitId::Std(StdTrait::SliceIndex) =>
+            {
+                trait_ref
+                    .types()
+                    .next()
+                    .and_then(|indexed| indexed_type(indexed, Some(&trait_ref.self_ty)))
+            }
             StdAssociatedType::Content
-            | StdAssociatedType::Target
             | StdAssociatedType::Err
             | StdAssociatedType::Error
             | StdAssociatedType::Residual
             | StdAssociatedType::TryType
-            | StdAssociatedType::Owned => None,
-            StdAssociatedType::Output | StdAssociatedType::Hasher => None,
+            | StdAssociatedType::Owned
+            | StdAssociatedType::Output
+            | StdAssociatedType::Hasher => None,
         };
         known
             .or_else(|| self.declared_projection(projected, trait_ref))
             .or_else(|| {
                 self.context
                     .index
-                    .impl_of(trait_ref.trait_id, &trait_ref.self_ty)?
-                    .associated_types
-                    .iter()
-                    .find(|value| value.id == AssociatedTypeId::Std(*associated))
-                    .map(|value| value.ty.clone())
+                    .given_by_impl(trait_ref, &AssociatedTypeId::Std(*associated))
             })
     }
 
@@ -172,17 +194,9 @@ impl SwiftCodegen<'_> {
 }
 
 /// What a trait object of the crate's whose trait has an iterator supertrait yields, which its
-/// type fixes, behind a box or a `&mut`, which step it as Rust's impls for them do.
+/// type fixes.
 fn object_item(ty: &Type) -> Option<Type> {
     match ty {
-        Type::Reference {
-            mutable: true,
-            pointee,
-        } => yielded(pointee).or_else(|| object_item(pointee)),
-        Type::Std(StdType::Box, held) => {
-            let inner = held.first()?;
-            yielded(inner).or_else(|| object_item(inner))
-        }
         Type::TraitObject(object) => object
             .associated
             .iter()

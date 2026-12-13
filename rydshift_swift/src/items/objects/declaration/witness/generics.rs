@@ -18,6 +18,10 @@ use crate::swift::{
     Argument, Declaration, Expression, Function as SwiftFunction, Generic, Relation, Requirement,
     Statement, Type as SwiftType,
 };
+use crate::witnesses::shared_impls::Witnessed;
+
+/// What the generics of an object's witness for the types its vtable leaves open are named by.
+const ASSOCIATED_GENERIC: &str = "ObjectAssociated";
 
 impl SwiftCodegen<'_> {
     /// What the witnesses of `shape`'s object are generic at: the types its vtable leaves open,
@@ -62,22 +66,24 @@ impl SwiftCodegen<'_> {
         }
         // The impl of each bound of other than `Self` its trait and the supertraits its
         // namespace declares witnesses of declare.
-        for (index, reached) in self
-            .parameter_bounds(shape, &opened, place)?
-            .into_iter()
-            .enumerate()
-        {
-            let name = parameter_bound_generic(index);
-            generics.push(Generic {
-                name: name.clone(),
-                conforms: Some(self.witness_protocol(reached.bound.trait_id, place)?),
-            });
-            requirements.extend(self.bound_requirements(
+        for reached in &self.parameter_bounds(shape, place)? {
+            let name = parameter_bound_generic(reached.generic);
+            if !generics.iter().any(|generic| generic.name == name) {
+                generics.push(Generic {
+                    name: name.clone(),
+                    conforms: Some(self.witness_protocol(reached.bound.trait_id, place)?),
+                });
+            }
+            for requirement in self.bound_requirements(
                 &SwiftType::named(&name, &[]),
                 &reached.bound,
                 &reached.projections,
                 place,
-            )?);
+            )? {
+                if !requirements.contains(&requirement) {
+                    requirements.push(requirement);
+                }
+            }
             for equality in &reached.erased {
                 let Type::Projection { associated, .. } = &equality.projection else {
                     continue;
@@ -86,10 +92,22 @@ impl SwiftCodegen<'_> {
                     left: SwiftType::named(&name, &[])
                         .member(&self.associated_name(associated)?, Vec::new()),
                     relation: Relation::Same,
-                    right: self.written_by_protocol(&reached, &equality.value, place)?,
+                    right: self.written_by_protocol(reached, &equality.value, place)?,
                 });
             }
         }
+        // The protocols the witnesses conform to hold an impl two of them name to be one.
+        let mut scope: Vec<Witnessed> = Vec::new();
+        for (bound, witness) in self.object_witness_bound_generics(shape, place)? {
+            if !scope.iter().any(|known| known.witness == witness) {
+                scope.push(Witnessed { witness, bound });
+            }
+        }
+        requirements.extend(
+            self.shared_impls(&[], &scope, None, place)?
+                .into_iter()
+                .map(|(_, requirement)| requirement),
+        );
         // The impl of `Iterator` of what each held `IntoIterator` supertrait makes.
         for iterable in self.reached_iterables(shape, &opened, place)? {
             let Some(iterator) = iterable.types.iterator() else {
@@ -127,23 +145,31 @@ impl SwiftCodegen<'_> {
 }
 
 impl SwiftCodegen<'_> {
-    /// Each bound of an associated type of `shape`'s trait at the generics of the object's
-    /// witnesses, with the generic that is its impl.
+    /// Each bound of an associated type of `shape`'s trait, and each of a parameter of it and of
+    /// its supertraits, at the generics of the object's witnesses, with the generic that is its
+    /// impl.
     pub(in crate::items::objects::declaration) fn object_witness_bound_generics(
         &self,
         shape: &ObjectShape<'_>,
+        place: SpanId,
     ) -> Option<Vec<(TraitRef, SwiftType)>> {
         let opened = owner_opened(shape);
-        Some(
-            self.object_associated_bounds(shape)?
-                .into_iter()
-                .map(|bound| {
-                    let (fixed, _) = self.fixed_object_bound(shape, &opened, &bound);
-                    let generic = associated_bound_generic(bound.associated, bound.position);
-                    (fixed, SwiftType::named(&generic, &[]))
-                })
-                .collect(),
-        )
+        let associated = self
+            .object_associated_bounds(shape)?
+            .into_iter()
+            .map(|bound| {
+                let (fixed, _) = self.fixed_object_bound(shape, &opened, &bound);
+                let generic = associated_bound_generic(bound.associated, bound.position);
+                (fixed, SwiftType::named(&generic, &[]))
+            });
+        let parameters = self
+            .parameter_bounds(shape, place)?
+            .into_iter()
+            .map(|reached| {
+                let generic = parameter_bound_generic(reached.generic);
+                (reached.bound, SwiftType::named(&generic, &[]))
+            });
+        Some(associated.chain(parameters).collect())
     }
 }
 
@@ -188,7 +214,16 @@ pub(super) fn parameter_bound_generic(index: usize) -> String {
 }
 
 pub(super) fn associated_generic_usize(index: usize) -> String {
-    format!("ObjectAssociated{index}")
+    format!("{ASSOCIATED_GENERIC}{index}")
+}
+
+/// Whether `parameter`, a placeholder, is a generic an object's witness has for a type its vtable
+/// leaves open.
+pub(crate) fn witness_generic(parameter: &GenericParamId) -> bool {
+    parameter
+        .name
+        .strip_prefix(ASSOCIATED_GENERIC)
+        .is_some_and(|index| index.parse::<usize>().is_ok())
 }
 
 /// The generic of an object's witness that is the impl of the bound at `position` of its
@@ -276,7 +311,7 @@ pub(super) fn owner_member(owner: &ObjectShape<'_>, index: usize) -> Type {
 }
 
 /// The object of `owner`'s trait, its open types the generics of its witness.
-pub(in crate::items::objects::declaration) fn owner_opened(owner: &ObjectShape<'_>) -> TraitObject {
+pub(crate) fn owner_opened(owner: &ObjectShape<'_>) -> TraitObject {
     opened_object(
         owner.symbol,
         &owner.associated,
@@ -286,9 +321,6 @@ pub(in crate::items::objects::declaration) fn owner_opened(owner: &ObjectShape<'
 }
 
 impl SwiftCodegen<'_> {
-    /// Each of `owner`'s members that is a parameter the owner's trait erases, by the name its
-    /// witness writes it as, with what the owner's protocol writes it as, which a supertrait's
-    /// witness writes it as too.
     /// What `shape`'s trait's protocol writes the items of its iterator supertrait as, where the
     /// trait fixes them at a parameter it erases.
     pub(super) fn erased_items(
@@ -319,6 +351,9 @@ impl SwiftCodegen<'_> {
         })?))
     }
 
+    /// Each of `owner`'s members that is a parameter the owner's trait erases, by the name its
+    /// witness writes it as, with what the owner's protocol writes it as, which a supertrait's
+    /// witness writes it as too.
     pub(in crate::items::objects::declaration) fn owner_erased_members(
         &self,
         owner: &ObjectShape<'_>,
@@ -356,7 +391,7 @@ pub(super) fn owner_associated(owner: &ObjectShape<'_>, ty: &Type) -> Option<usi
 
 /// The position among `owner`'s types of `ty`, where it is the member its witness writes there,
 /// whatever its witness is handed for it.
-pub(super) fn owner_member_index(owner: &ObjectShape<'_>, ty: &Type) -> Option<usize> {
+pub(crate) fn owner_member_index(owner: &ObjectShape<'_>, ty: &Type) -> Option<usize> {
     let Type::Parameter(parameter) = ty else {
         return None;
     };

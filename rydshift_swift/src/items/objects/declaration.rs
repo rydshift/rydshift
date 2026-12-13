@@ -19,6 +19,7 @@ mod support;
 mod viewed;
 mod viewed_user;
 mod witness;
+pub(super) use witness::generics::{owner_member_index, owner_opened, witness_generic};
 
 use rydshift_ir::generics::{GenericParamId, ParamOwner, Placeholder};
 use rydshift_ir::item::RequirementCaller;
@@ -150,7 +151,8 @@ impl<'ir> SwiftCodegen<'ir> {
         // The protocol and its conformers name the witness of a bound of an associated type as an
         // associated type of the protocol's.
         let member_bounds = self.object_member_bounds(shape, &opened)?;
-        let witnesses = Self::member_bound_witnesses(&member_bounds);
+        let mut witnesses = Self::member_bound_witnesses(&member_bounds);
+        witnesses.extend(self.supertrait_member_witnesses(shape, &opened, place)?);
         let (protocol, mut namespace_members) = self.with_member_witnesses(witnesses, || {
             let protocol = self.object_protocol_declaration(
                 shape,
@@ -166,8 +168,9 @@ impl<'ir> SwiftCodegen<'ir> {
             Some((protocol, conformers))
         })?;
         if shape.complete {
-            // The object's witnesses are generic at the impl of each bound of an associated type.
-            let witnesses = self.object_witness_bound_generics(shape)?;
+            // The object's witnesses are generic at the impl of each bound of an associated type or
+            // a parameter.
+            let witnesses = self.object_witness_bound_generics(shape, place)?;
             let declared = self.with_member_witnesses(witnesses, || {
                 let mut declared = vec![self.object_witness_declaration(shape, span)?];
                 declared.extend(self.supertrait_witnesses(shape, place)?);

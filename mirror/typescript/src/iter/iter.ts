@@ -325,7 +325,7 @@ import type { Option } from "../option/option.ts";
 import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
 import type { Ref } from "../lang/ref.ts";
-import { cell, ref } from "../lang/ref.ts";
+import { cell, deref, held, ref } from "../lang/ref.ts";
 import { panic } from "../lang/panic.ts";
 import { from } from "./sources.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
@@ -1271,15 +1271,24 @@ export class ByRefIter<T> extends Iter<T> {
 
 
 export class RecordIter<I, T> extends Iter<T> {
+  readonly iterator: I;
+  /** Whether `iterator` is a place made here of one that is no object. */
+  private readonly placed: boolean;
   constructor(
-    readonly iterator: I,
+    iterator: I,
     readonly record: IteratorRecord<I, T>,
     readonly dropIterator?: (iterator: I) => void,
   ) {
     super();
+    this.iterator = held(iterator);
+    this.placed = this.iterator !== iterator;
   }
   override get programIterator(): unknown {
-    return this.iterator;
+    return this.value;
+  }
+  /** The iterator as the program holds it. */
+  get value(): I {
+    return this.placed ? deref(this.iterator) : this.iterator;
   }
   /** A standard iterator reached through its record is `TrustedLen` where it is; a program's is
    * not. */
@@ -1416,7 +1425,7 @@ export class RecordIter<I, T> extends Iter<T> {
     return stepped.ok ? 0 : stepped.error;
   }
   override drop(): undefined {
-    this.dropIterator?.(this.iterator);
+    this.dropIterator?.(this.value);
     return undefined;
   }
 }

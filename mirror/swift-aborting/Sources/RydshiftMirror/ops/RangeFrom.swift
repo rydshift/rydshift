@@ -4,7 +4,7 @@
 /// not check overflow.
 public final class RustRangeFrom<Subject: RustStep>: Iter<Subject> {
     public var start: Subject
-    let checks: OverflowChecks
+    var checks: OverflowChecks
 
     public init(_ start: Subject, _ checks: OverflowChecks) {
         self.start = start

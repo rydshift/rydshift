@@ -66,33 +66,38 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// `hasher`, a borrow of the hasher `proof` proves `Hasher` for, as the runtime's: one of the
-    /// crate's wrapped by the record of its impl, and the runtime's as it is, which is what
-    /// generic code holds.
+    /// crate's, or of a type generic code knows by its record, wrapped by the record, and the
+    /// runtime's as it is.
     pub(crate) fn runtime_hasher(
         &self,
         hasher: JsExpression<'a>,
         proof: &Proof,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        if self.held_hasher(&proof.trait_ref.self_ty) {
+            return Some(hasher);
+        }
         match &proof.source {
-            ProofSource::Local(_) => Some(self.js.call(
+            ProofSource::Local(_)
+            | ProofSource::EnclosingBound { .. }
+            | ProofSource::AssociatedTypeBound { .. } => Some(self.js.call(
                 self.runtime_member(
                     RuntimeValue::Hasher,
                     HasherForwarding::held(self.program.integers).as_str(),
                 ),
                 [hasher, self.trait_record(proof, span)?],
             )),
-            // A borrow of a hasher is the hasher it borrows.
-            ProofSource::Standard if matches!(proof.trait_ref.self_ty, Type::Reference { .. }) => {
-                let borrowed = proof
+            // A borrow or a box of a hasher is the hasher it reaches.
+            ProofSource::Standard => {
+                let reached = proof
                     .nested
                     .iter()
-                    .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher))?;
-                self.runtime_hasher(hasher, borrowed, span)
+                    .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher));
+                match reached {
+                    Some(reached) => self.runtime_hasher(hasher, reached, span),
+                    None => Some(hasher),
+                }
             }
-            ProofSource::Standard
-            | ProofSource::EnclosingBound { .. }
-            | ProofSource::AssociatedTypeBound { .. } => Some(hasher),
             ProofSource::Vtable { .. } => Some(self.js.call(
                 self.runtime_member(
                     RuntimeValue::Hasher,
@@ -169,7 +174,8 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// The argument `value` of a call of the crate's `callee`, which declares the parameter
-    /// `declared`: a hasher of the crate's handed as a hasher is the runtime's wrapper of it.
+    /// `declared`: a hasher of the crate's handed as one a `BuildHasher` makes is the runtime's
+    /// wrapper of it.
     pub(crate) fn hasher_argument(
         &self,
         value: JsExpression<'a>,
@@ -274,10 +280,6 @@ impl<'a> TsCodegen<'_, 'a> {
         callee: Option<&FunctionDeclaration<'_>>,
         output: &Type,
     ) -> JsExpression<'a> {
-        let bound = call.proofs.iter().any(|proof| {
-            proof.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher)
-                && proof.trait_ref.self_ty == *output
-        });
         let made = callee.is_some_and(|callee| {
             self.hasher_parameter(
                 &callee.function.output,
@@ -288,13 +290,18 @@ impl<'a> TsCodegen<'_, 'a> {
                 .and_then(|build| self.made_hasher(build))
                 .is_some()
         });
-        if !(bound || made) {
+        if !made {
             return called;
         }
+        self.original_hasher(called, output)
+    }
+
+    /// The hasher of type `ty` that `made`, a hasher of the runtime's, is or wraps.
+    pub(super) fn original_hasher(&self, made: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
         self.js.call_typed(
             self.runtime_member(RuntimeValue::Hasher, HasherForwarding::Original.as_str()),
-            vec![self.compile_type(output)],
-            [called],
+            vec![self.compile_type(ty)],
+            [made],
         )
     }
 }
@@ -378,20 +385,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     );
                     return None;
                 };
-                if matches!(
-                    proof.source,
-                    ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
-                ) {
-                    Some(self.js.call(
-                        self.runtime_member(
-                            RuntimeValue::Hasher,
-                            HasherForwarding::held(self.program.integers).as_str(),
-                        ),
-                        [call, self.trait_record(proof, span)?],
-                    ))
-                } else {
-                    self.runtime_hasher(call, proof, span)
-                }
+                self.runtime_hasher(call, proof, span)
             }
             Some(BuildHasherMethod::HashOne) => Some(call),
             None => {

@@ -160,7 +160,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                 }
             }
-            FutureFunction::BoxPin => match values.next_back() {
+            FutureFunction::BoxPin | FutureFunction::PinIntoInner => match values.next_back() {
                 Some(value) => value,
                 None => self.rejected(span, "rydshift: transparent pin operation without a value"),
             },

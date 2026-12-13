@@ -179,33 +179,24 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     }
 
     /// Whether a parameter or result of type `ty`, of an item with these generics, is held as
-    /// the runtime's hasher: a type parameter bound by `Hasher`, the hasher a `BuildHasher`
-    /// makes where no equality fixes it, or a borrow of either.
+    /// the runtime's hasher: what a `BuildHasher` makes where no equality fixes it, or a borrow
+    /// of that.
     pub(crate) fn hasher_parameter(
         &self,
         ty: &Type,
         parent: Option<&Generics>,
         own: &Generics,
     ) -> bool {
-        let peeled = match ty {
+        let made = match ty {
             Type::Reference { pointee, .. } => pointee.as_ref(),
             other => other,
         };
-        let generics = || parent.into_iter().chain(std::iter::once(own));
-        if held_as_runtime_hasher(peeled) {
-            return !generics()
+        held_as_runtime_hasher(made)
+            && !parent
+                .into_iter()
+                .chain([own])
                 .flat_map(|generics| &generics.projections)
-                .any(|equality| equality.projection == *peeled);
-        }
-        let Type::Parameter(parameter) = peeled else {
-            return false;
-        };
-        generics()
-            .flat_map(|generics| &generics.bounds)
-            .any(|bound| {
-                bound.self_ty == Type::Parameter(parameter.clone())
-                    && bound.trait_id == TraitId::Std(StdTrait::Hasher)
-            })
+                .any(|equality| equality.projection == *made)
     }
 
     fn function(

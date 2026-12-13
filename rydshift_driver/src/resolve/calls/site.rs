@@ -9,6 +9,7 @@ use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use super::super::body::BodyResolver;
 
 /// Where a call is, what it gives, and the types of what it is handed.
+#[derive(Clone)]
 pub(in crate::resolve) struct CallSite<'tcx> {
     pub span: Span,
     /// The span of the function operand, which rustc uses as a tracked caller's location.

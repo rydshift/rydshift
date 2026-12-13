@@ -15,7 +15,7 @@ use super::conversions::Library;
 use super::owning_boxes::Reach;
 use super::runtime_type;
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{LendingName, Runtime};
 use crate::swift::{Declaration, Type as SwiftType};
 use crate::types::changed_in_place;
 
@@ -24,7 +24,7 @@ pub(super) const LENT: &str = "Lent";
 
 /// What a bound whose protocol names a `&mut` it lends as `Lent` lends a `&mut` of: the place
 /// supertrait's associated type of `DerefMut` and `IndexMut`, and a `SliceIndex`'s own `Output`.
-fn lent_projection(bound: &TraitRef) -> Option<Type> {
+pub(super) fn lent_projection(bound: &TraitRef) -> Option<Type> {
     match bound.trait_id {
         TraitId::Std(StdTrait::DerefMut | StdTrait::IndexMut) => place_projection(bound),
         TraitId::Std(StdTrait::SliceIndex) => Some(supertrait_projection(
@@ -34,6 +34,12 @@ fn lent_projection(bound: &TraitRef) -> Option<Type> {
         )),
         TraitId::Std(_) | TraitId::User(_) => None,
     }
+}
+
+/// Whether generic code names `ty` by a parameter or a projection alone, whose form it does not
+/// know.
+pub(super) const fn generic(ty: &Type) -> bool {
+    matches!(ty, Type::Parameter(_) | Type::Projection { .. })
 }
 
 /// What a `&mut` of `place` is.
@@ -57,7 +63,8 @@ fn nested_standard<'a>(proof: &'a Proof, wanted: StdTrait, self_ty: &Type) -> Op
 
 impl SwiftCodegen<'_> {
     /// The `&mut` a bound by `DerefMut` or `IndexMut` lends, where `projections` fix what it
-    /// borrows. Without an equality its witness's unconstrained `Lent` carries the representation.
+    /// borrows to a type whose form every caller knows. Otherwise its witness lends it in the
+    /// form of the type the caller has, which generic code holds the place of (`lent_by_bound`).
     pub(super) fn lent_place(
         &self,
         bound: &TraitRef,
@@ -69,7 +76,11 @@ impl SwiftCodegen<'_> {
                 .iter()
                 .find(|equality| equality.projection == projection)
         });
-        Some(fixed.map(|fixed| mutable(&fixed.value)))
+        Some(
+            fixed
+                .filter(|fixed| !generic(&fixed.value))
+                .map(|fixed| mutable(&fixed.value)),
+        )
     }
 
     /// The `Lent` of the witness of `implementation`, the crate's impl of `DerefMut` or
@@ -318,7 +329,7 @@ impl SwiftCodegen<'_> {
         match held {
             // A buffer of vectored io lends the bytes it views, which change where they are.
             Type::Std(StdType::IoSliceMut, _) => Some(runtime_type(
-                Runtime::LentHeld,
+                Runtime::Lending(LendingName::Held),
                 vec![self.swift_type(held, Some(span))?],
             )),
             Type::Std(StdType::Pin, arguments) if let Some(pinned) = arguments.first() => {
@@ -345,9 +356,9 @@ impl SwiftCodegen<'_> {
             }
             Type::Std(StdType::ManuallyDrop, arguments) if let Some(inner) = arguments.first() => {
                 let witness = if changed_in_place(inner) {
-                    Runtime::LentHeld
+                    Runtime::Lending(LendingName::Held)
                 } else {
-                    Runtime::LentPlace
+                    Runtime::Lending(LendingName::Place)
                 };
                 Some(runtime_type(
                     witness,
@@ -400,7 +411,7 @@ impl SwiftCodegen<'_> {
             } => {
                 if crate::types::mutable_reference_is_object(pointee) {
                     Some(runtime_type(
-                        Runtime::LentHeld,
+                        Runtime::Lending(LendingName::Held),
                         vec![self.swift_type(pointee, Some(span))?],
                     ))
                 } else {

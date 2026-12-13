@@ -171,6 +171,12 @@ impl SwiftCodegen<'_> {
             Library::ToString => self.witness_to_string(proof, span),
             Library::ToOwned => self.owned_witness(proof, span),
             Library::View(view) => self.view_witness(view, proof, span),
+            Library::Deref if let Some(pointer) = proof.pinned_pointer(StdTrait::Deref) => {
+                self.witness_type(pointer, span)
+            }
+            Library::DerefMut if let Some(pointer) = proof.pinned_pointer(StdTrait::DerefMut) => {
+                self.witness_type(pointer, span)
+            }
             Library::Deref => self.deref_witness(held, &proof.nested, span),
             Library::DerefMut => self.deref_mut_witness(held, span),
             Library::Index | Library::IndexMut => {

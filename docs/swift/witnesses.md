@@ -34,6 +34,14 @@ its fields' witnesses (`lang/Tuples.swift`: `TupleDebug`, `TuplePartialOrd`), si
 cannot declare one, and an `Option`'s the runtime's `Option<T>`; a vector's `Clone` witness is also
 handed its elements' drop glue where a later clone that panics must drop those already made.
 
+The impl of a trait for a type is one, so wherever the trait of a bound names the impl another bound
+in scope does, as `Feed` of `trait Feed<I: Iterator>` does beside `I: Iterator`, a `where` clause
+makes the two witnesses one type (`Witness3.Bound2 == Witness2`), and where the trait's bound is of a
+type the code names, what it gives is written as the type that is. Functions, methods, impls,
+protocols and the witnesses of trait objects all take these from `witnesses/shared_impls.rs`. A trait
+object's witnesses have one generic for each such impl, however many of its traits name it
+(`items/objects/shape/parameter_bounds.rs`).
+
 A vector's, array's, or deque's `IndexMut<usize>` witness lends a scalar element through `MutRef`,
 while an element represented by a runtime object is lent as that object itself. Vector, array, and
 slice range witnesses use the selected `RangeBounds` witness and lend a `MutSlice`; their shared
@@ -42,17 +50,22 @@ shared or mutable text view. Hash-map and tree-map witnesses carry the selected 
 hashing, equality, and ordering proofs. A box's `DerefMut` witness makes the same distinction for
 its contents. A mutable reference's `Deref` witness reads its `MutRef`, and its `DerefMut` witness
 lends that place. Pins delegate to the pointer they pin; cell and lock guards lend the place they
-guard. A `DerefMut` or `IndexMut` bound whose associated target remains generic carries its
-mutable-borrow representation as the witness's unconstrained `Lent` associated type
-(`witnesses/places.rs`, `witnesses/associated.rs`).
+guard. The witness's `Lent` is what it lends, in the form of the type that is: a bound that fixes its
+target to a type whose form is known requires it, and any other leaves it open
+(`witnesses/places.rs`). Generic code holds a `&mut` of a parameter or a projection as a `MutRef`, so
+what such a bound lends is made one where the call gives it, by the runtime's `GenericPlaces`
+(`borrow/GenericPlaces.swift`). An impl of the crate's that lends a `&mut` of a parameter or a
+projection lends a `MutRef` too; where the code that names the impl knows the target as a slice or an
+object of the runtime's, its witness is wrapped to lend the `MutSlice` or the object
+(`witnesses/lending.rs`).
 
 A `SliceIndex` witness (`slice/SliceIndex.swift`) has a `get`, `getMut`, `index` and `indexMut` for
 each index of a slice or of text. A position is lent through `MutRef`, or as the object itself when
 the element is a runtime object. A range is lent as a `MutSlice` or a `MutRef<Str>`, and a pair of
-`Bound`s the same way. Its `Lent` is pinned where a bound fixes its `Output`. Generic code indexes a
-slice, a vector or text by a type parameter through the witness (`calls/indexing/generic.rs`). The
-`Index` and `IndexMut` it hands on are the runtime's `IndexBy` and `IndexMutBy` over the witness
-(`witnesses/slice_index.rs`).
+`Bound`s the same way. Its `Lent` is required and converted as that of `IndexMut` is. Generic code
+indexes a slice, a vector or text by a type parameter through the witness
+(`calls/indexing/generic.rs`). The `Index` and `IndexMut` it hands on are the runtime's `IndexBy`
+and `IndexMutBy` over the witness (`witnesses/slice_index.rs`).
 
 A `ToString` witness is the standard blanket impl at the `Display` proof trait selection necessarily
 nests. Repeated bounds naming the same supertrait at the same arguments use the first witness slot,

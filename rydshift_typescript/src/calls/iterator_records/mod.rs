@@ -209,14 +209,11 @@ impl<'a> TsCodegen<'_, 'a> {
             .into_iter()
             .filter_map(|overridden| {
                 let function = method(overridden.rust_name())?;
-                let iterator = RecordParameter::Iterator.as_str();
                 let index = RecordParameter::Index.as_str();
-                let mut params = vec![JsParam {
-                    name: iterator.to_string(),
-                    ty: Some(self.compile_type(&bound.trait_ref.self_ty)),
-                    optional: false,
-                }];
-                let mut arguments = vec![self.js.ident(iterator)];
+                let (iterator, stepped) =
+                    self.iterator_receiver(&bound.trait_ref.self_ty, function);
+                let mut params = vec![iterator];
+                let mut arguments = vec![stepped];
                 match overridden {
                     IteratorOverride::Nth | IteratorOverride::AdvanceBy => {
                         params.push(JsParam {

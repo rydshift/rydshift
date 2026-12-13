@@ -5,8 +5,8 @@
 //! struct `adts.rs`, a type of the standard library's `standard.rs`, an iterator `iterators.rs`, a
 //! range, an io adapter or a guard `adapters.rs`, an object of a trait of the crate's
 //! `objects.rs`, a pointer, cell or lock `shared.rs`, a place handed `inout` `inout.rs`, what
-//! Swift writes alike on both sides `alike.rs`, what views a new iterator `views.rs`, and a `&mut`
-//! of a type parameter's place `lent_places.rs`.
+//! Swift writes alike on both sides `alike.rs`, what views a new iterator `views.rs`, a `&mut` of a
+//! type parameter's place `lent_places.rs`, and one of a function `lent_functions.rs`.
 
 pub(super) mod adapters;
 pub(crate) mod adts;
@@ -17,6 +17,7 @@ mod inout;
 pub(crate) mod instantiation;
 mod iterators;
 mod lent;
+mod lent_functions;
 pub(crate) mod lent_places;
 pub(crate) mod made;
 mod objects;
@@ -32,7 +33,7 @@ mod types;
 pub(crate) mod views;
 
 use rydshift_ir::call::TraitId;
-use rydshift_ir::generics::{GenericParam, GenericParamId, TraitRef};
+use rydshift_ir::generics::{GenericParam, GenericParamId};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
@@ -70,8 +71,6 @@ pub(crate) struct Instantiation {
     /// Each projection of `normalized` as the callee writes it, with the type the selected impl
     /// gives at the callee's types: what the callee holds a value of it as.
     pub(crate) declared: Vec<(Type, Type)>,
-    /// The callee's bounds, whose witnesses lend what some of them reach in a form of their own.
-    pub(super) bounds: Vec<TraitRef>,
 }
 
 /// A type parameter whose values the callee holds as another type of its own, and the glue that

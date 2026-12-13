@@ -2,7 +2,7 @@
 //! whatever the parameter stands for, where the caller holds the same borrow as the object it
 //! refers to, or as a `MutSlice`.
 
-use rydshift_ir::generics::{GenericParamId, TraitRef};
+use rydshift_ir::generics::GenericParamId;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Ty, Type};
 
@@ -13,7 +13,6 @@ use crate::generics::callables::Erased;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::mutable_reference_is_object;
-use crate::witnesses::associated::lends;
 
 /// What the caller holds a `&mut` the callee holds as a `MutRef` as.
 pub(in crate::generics) enum LentPlace {
@@ -68,13 +67,12 @@ fn generic_pointee(ty: &Type) -> Option<&Ty> {
 }
 
 impl Instantiation {
-    /// An instantiation of `params`, held to `bounds`, at `arguments` by code that takes none of
+    /// An instantiation of `params` at `arguments` by code that takes none of
     /// them as a function.
     pub(crate) fn plain(
         params: Vec<rydshift_ir::generics::GenericParam>,
         arguments: Vec<Type>,
         normalized: Vec<(Type, Type)>,
-        bounds: Vec<TraitRef>,
     ) -> Self {
         Self {
             owning: Vec::new(),
@@ -86,7 +84,6 @@ impl Instantiation {
             stand_ins: Vec::new(),
             normalized,
             declared: Vec::new(),
-            bounds,
         }
     }
 }
@@ -111,14 +108,9 @@ impl SwiftCodegen<'_> {
         {
             return None;
         }
-        let lent = instantiation
-            .bounds
-            .iter()
-            .any(|bound| lends(bound, pointee));
         let pointee = instantiation.instantiated(pointee);
         if matches!(pointee, Type::Slice(_)) {
-            // A window a witness lends is the caller's `MutSlice` on both sides.
-            (!lent).then_some(LentPlace::Slice)
+            Some(LentPlace::Slice)
         } else if mutable_reference_is_object(&pointee) {
             Some(LentPlace::Object(pointee))
         } else {

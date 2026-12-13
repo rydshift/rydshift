@@ -55,11 +55,14 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        Some(
-            witness
-                .member(if mutable { "getMut" } else { "get" })
-                .call(vec![position, container]),
-        )
+        let got = witness
+            .member(if mutable { "getMut" } else { "get" })
+            .call(vec![position, container]);
+        if mutable {
+            self.module.lent_by_bound(got, indexing, span)
+        } else {
+            Some(got)
+        }
     }
 
     /// What `base` reaches at `index` by the `SliceIndex` the impl `proof` selects is bound by.
@@ -150,6 +153,11 @@ impl<'ir> Lowering<'ir, '_> {
                 },
             ])
             .tried();
+        let reached = if mutable {
+            self.module.lent_by_bound(reached, indexing, span)?
+        } else {
+            reached
+        };
         // A place written is what the `&mut` lent reaches.
         Some(if access == GenericAccess::Write {
             reached.member("value")

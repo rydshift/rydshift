@@ -18,6 +18,7 @@ mod manual_drops;
 mod non_zero;
 mod option_deref;
 mod pin_maps;
+mod pinned_pointers;
 mod pointers;
 mod proofs;
 mod provided;
@@ -145,6 +146,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             }
             return made;
         }
+        let operands = match self.pinned_pointer_call(site, def_id, generic_args, operands) {
+            Ok(made) => return made,
+            Err(operands) => operands,
+        };
         let span = site.span;
         self.refuse_addressed_bounds(def_id, generic_args, span);
         let operands = self.pointer_functions(def_id, generic_args, operands);

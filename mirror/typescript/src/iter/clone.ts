@@ -163,7 +163,7 @@ export function cloneCrossedEnumerate<T, U>(source: Clone<Iter<T>>): Clone<MapIt
 
 /** An iterator of the program's, cloned by its own `Clone`. */
 export function cloneRecord<I, T>(inner: Clone<I>): Clone<RecordIter<I, T>> {
-  return { clone: (iterator, at) => new RecordIter(inner.clone(iterator.iterator, at), iterator.record, iterator.dropIterator) };
+  return { clone: (iterator, at) => new RecordIter(inner.clone(iterator.value, at), iterator.record, iterator.dropIterator) };
 }
 
 /** `Map<I, F>`: `I: Clone, F: Clone`. */

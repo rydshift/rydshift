@@ -42,6 +42,7 @@ impl<'ir> Lowering<'ir, '_> {
             // the context an async body is resumed with is the poll's.
             FutureFunction::IntoFuture
             | FutureFunction::PinNewUnchecked
+            | FutureFunction::PinIntoInner
             | FutureFunction::GetContext => operand()?,
             FutureFunction::Poll => {
                 let (future, context) = (operand()?, operand()?);

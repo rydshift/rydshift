@@ -4,7 +4,7 @@
 use std::borrow::Cow;
 
 use rydshift_ir::call::Proof;
-use rydshift_ir::generics::{Generics, TraitRef};
+use rydshift_ir::generics::Generics;
 use rydshift_ir::pattern::Pattern;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -12,9 +12,11 @@ use rydshift_ir::types::Type;
 use super::VariantOf;
 use crate::body::Lowering;
 use crate::body::patterns::binds_in_place;
+use crate::generics::callables::erased_by;
 use crate::generics::crossed::GivenBack;
 use crate::generics::crossed::lent_places::names_generic_place;
 use crate::generics::handed::Callee;
+use crate::generics::type_params;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 impl Lowering<'_, '_> {
@@ -29,9 +31,8 @@ impl Lowering<'_, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        let bounds: Vec<&TraitRef> = generics.bounds.iter().collect();
         for ((value, argument), declared) in values.iter_mut().zip(argument_types).zip(&declared) {
-            self.lend_generic_place(value, (argument, declared), &bounds, span, out)?;
+            self.lend_generic_place(value, (argument, declared), span, out)?;
         }
         let callee = Callee {
             parent: None,
@@ -149,6 +150,24 @@ impl Lowering<'_, '_> {
         let Type::Parameter(param) = declared else {
             return Some(place);
         };
+        // A `&mut` of a function the type holds as a function is kept beside it.
+        let argument = type_params(&adt.generics)
+            .position(|declared| declared.id == *param)
+            .and_then(|position| type_arguments.get(position));
+        if let Some(borrow) = argument
+            && self.module.lent_function(borrow)
+            && type_params(&adt.generics).any(|declared| {
+                declared.id == *param && erased_by(declared, adt.generics.bounds.iter())
+            })
+        {
+            let ty = self.ty(borrow, span)?;
+            return Some(
+                place
+                    .member("programPlace")
+                    .call(vec![SwiftExpression::Metatype(ty)])
+                    .member("value"),
+            );
+        }
         let programs = self.module.program_callables(
             None,
             &adt.generics,

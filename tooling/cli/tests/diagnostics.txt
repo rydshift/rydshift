@@ -72,7 +72,7 @@ environment: rydshift: the island is not compiled with the overflow checks and d
 environment: rydshift: the island of {path} is not built: its path has a quote or a line break
 environment: rydshift: the library was not packaged: cannot read {}: {error}
 environment: rydshift: the list of installed plugins at {} cannot be read: {error}
-environment: rydshift: the package `{package}` has no library to package
+environment: rydshift: the package `{}` has no library to package
 environment: rydshift: the plugin `{}` is the back end `{}` built against rydshift_ir {}, and the driver is built against {IR_VERSION}: it is not installed
 environment: rydshift: the plugin `{}` was not built
 environment: rydshift: the plugin at {} is the back end `{}`, and the build names `{name}`
@@ -187,7 +187,6 @@ internal: rydshift: a channel without the type of its messages
 internal: rydshift: a panic location names no source file
 internal: rydshift: a panic that unwinds, in a program that aborts on one
 internal: rydshift: a panic without its caller location
-internal: rydshift: an `AssertUnwindSafe` future without its held future's impl
 internal: rydshift: an async body that is no coroutine
 internal: rydshift: an object of a trait of the standard library's as one of the crate's
 internal: rydshift: an integer's shift by what is not an integer
@@ -945,7 +944,7 @@ internal: rydshift: a standard-library function value reached Swift lowering wit
 internal: rydshift: a function value reached Swift lowering without its indexed definition
 internal: rydshift: a trait function value reached generic function lowering
 internal: rydshift: an erased callable argument reached Swift lowering without a callable signature
-internal: rydshift: borrowed callable lowering received a non-reference
+internal: rydshift: an impl of a trait's bounds without the trait it is of
 internal: rydshift: an array unsized to a slice behind other than a pointer or a cell
 internal: rydshift: a lent future reached owned future construction
 internal: rydshift: a borrowed future object without a mutable-reference target
@@ -1386,6 +1385,8 @@ internal: rydshift: the associated types of a bound's associated types are not k
 internal: rydshift: the associated types of an impl's bounds' associated types are not known where its record is made; this is a bug in rydshift
 internal: rydshift: the associated types of a default method's bounds' associated types are not known where the impl calls it; this is a bug in rydshift
 internal: rydshift: an impl's supertrait has no proof among its trait's bounds; this is a bug in rydshift
+internal: rydshift: the TypeScript back end does not translate {}
+internal: rydshift: {} is not in the package an island compiles a copy of: {error}
 environment: rydshift: CARGO_BUILD_JOBS is not UTF-8
 environment: rydshift: CARGO_BUILD_JOBS is `{text}`, not a number of jobs: {error}
 environment: rydshift: CARGO_BUILD_JOBS is 0, and cargo runs no job at 0

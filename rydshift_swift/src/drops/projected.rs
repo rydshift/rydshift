@@ -6,7 +6,7 @@
 
 use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
-use rydshift_ir::generics::{Generics, ProjectionEquality, TraitRef};
+use rydshift_ir::generics::{GenericParamId, Generics, ProjectionEquality, TraitRef};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
@@ -57,7 +57,7 @@ pub(crate) enum ProjectedGlue {
 
 /// The associated types a bound by `trait_id` gives values of, where it is one of the standard
 /// library's whose values generic code drops: what `into_iter` makes, then what that gives.
-pub(super) fn given(trait_id: TraitId) -> &'static [StdAssociatedType] {
+pub(crate) fn given(trait_id: TraitId) -> &'static [StdAssociatedType] {
     match trait_id {
         TraitId::Std(StdTrait::Iterator) => &[StdAssociatedType::Item],
         TraitId::Std(StdTrait::Future) => &[StdAssociatedType::Output],
@@ -66,7 +66,7 @@ pub(super) fn given(trait_id: TraitId) -> &'static [StdAssociatedType] {
         }
         TraitId::Std(StdTrait::Deref) => &[StdAssociatedType::Target],
         TraitId::Std(StdTrait::ToOwned) => &[StdAssociatedType::Owned],
-        TraitId::Std(StdTrait::Index) => &[StdAssociatedType::Output],
+        TraitId::Std(StdTrait::Index | StdTrait::SliceIndex) => &[StdAssociatedType::Output],
         TraitId::Std(StdTrait::BuildHasher) => &[StdAssociatedType::Hasher],
         TraitId::Std(StdTrait::Try) => &[StdAssociatedType::Output, StdAssociatedType::Residual],
         TraitId::Std(StdTrait::Residual) => &[StdAssociatedType::TryType],
@@ -83,15 +83,18 @@ pub(super) fn projection(bound: &TraitRef, associated: StdAssociatedType) -> Typ
 }
 
 /// The bounds among `bounds`, by their index, whose values of what they give generic code is
-/// handed a glue type for: those of a type parameter whose projection no equality fixes,
-/// which the resolver would have written as the type it is fixed to.
+/// handed a glue type for: those of a type parameter, or of what a bound of one gives, whose
+/// projection no equality fixes, which the resolver would have written as the type it is fixed to.
 pub(crate) fn projected_bounds<'bound>(
     bounds: impl Iterator<Item = &'bound TraitRef>,
     projections: &[ProjectionEquality],
 ) -> Vec<(usize, &'bound TraitRef, StdAssociatedType)> {
     bounds
         .enumerate()
-        .filter(|(_, bound)| matches!(bound.self_ty, Type::Parameter(_)))
+        .filter(|(_, bound)| match &bound.self_ty {
+            Type::Parameter(_) => true,
+            ty => projected_of(ty).is_some_and(|param| !param.is_self),
+        })
         .flat_map(move |(index, bound)| {
             given(bound.trait_id)
                 .iter()
@@ -103,6 +106,37 @@ pub(crate) fn projected_bounds<'bound>(
                 .map(move |associated| (index, bound, *associated))
         })
         .collect()
+}
+
+/// The type parameter `ty` is a projection of, through however many: `P` of `<P::Target as
+/// Future>::Output`.
+pub(super) fn projected_of(ty: &Type) -> Option<&GenericParamId> {
+    let mut projected = ty;
+    while let Type::Projection { trait_ref, .. } = projected {
+        projected = &trait_ref.self_ty;
+    }
+    match projected {
+        Type::Parameter(param) if projected != ty => Some(param),
+        Type::Parameter(_)
+        | Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Reference { .. }
+        | Type::RawPointer { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::Projection { .. }
+        | Type::Host(_) => None,
+    }
 }
 
 /// The proof among what an impl of `IntoIterator` is handed that what its `into_iter` makes is

@@ -8,7 +8,7 @@ use rydshift_ir::expression::{CallReceiver, Expression, ExpressionKind};
 use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_sites::LibrarySite;
-use rydshift_ir::symbol::{CallerLocation, StdPanicSite};
+use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
 use super::super::body::{BodyResolver, FnTrait};
@@ -62,25 +62,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return Ok(self.unsupported_value(site));
         };
         let span = self.resolver.span(site.span);
-        let call = |item: FutureFunction, argument: Expression, ty| Expression {
-            kind: ExpressionKind::Call {
-                call: Call {
-                    item: CallItem::Std(StdItem::Future(item)),
-                    type_arguments: Vec::new(),
-                    selected_self_ty: None,
-                    const_arguments: Vec::new(),
-                    proofs: Vec::new(),
-                    layouts: None,
-                    caller: None,
-                    site: None,
-                    provided: None,
-                },
-                arguments: vec![argument],
-            },
-            ty,
-            span,
-        };
-        let reached = call(reach, pin, self.ty(reference, site.span));
+        let reached = pin_call(reach, pin, self.ty(reference, site.span), span);
         // `map_unchecked` calls the closure by `FnOnce`: a tracked closure reports the line it is
         // called on in `core::pin`, and a tracked function the line of `call_once`'s shim.
         let shim = trait_site(FnTrait::FnOnce);
@@ -118,11 +100,39 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             ty: self.ty(mapped, site.span),
             span,
         };
-        Ok(call(
+        Ok(pin_call(
             FutureFunction::PinNewUnchecked,
             given,
             self.ty(site.output, site.span),
+            span,
         ))
+    }
+}
+
+/// The call of `item`, a function of `core::pin`, of `argument`, which gives a value of `ty`.
+pub(super) fn pin_call(
+    item: FutureFunction,
+    argument: Expression,
+    ty: Type,
+    span: SpanId,
+) -> Expression {
+    Expression {
+        kind: ExpressionKind::Call {
+            call: Call {
+                item: CallItem::Std(StdItem::Future(item)),
+                type_arguments: Vec::new(),
+                selected_self_ty: None,
+                const_arguments: Vec::new(),
+                proofs: Vec::new(),
+                layouts: None,
+                caller: None,
+                site: None,
+                provided: None,
+            },
+            arguments: vec![argument],
+        },
+        ty,
+        span,
     }
 }
 

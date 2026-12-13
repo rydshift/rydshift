@@ -4,7 +4,7 @@ use oxc_ast::ast::{TSSignature, TSType};
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::generics::{GenericArgument, GenericParam, GenericParamKind, TraitRef};
 use rydshift_ir::item::AssociatedTypeDeclaration;
-use rydshift_ir::types::{AssociatedTypeId, Ty, Type};
+use rydshift_ir::types::{AssociatedTypeId, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::drops::carries_associated_glue;
@@ -25,18 +25,13 @@ impl<'a> TsCodegen<'_, 'a> {
             trait_ref: Box::new(bound.clone()),
             associated: associated.clone(),
         };
-        // A slice is never held by value but borrowed, as generic code holds a borrow of the
-        // type the parameter it names it by stands for.
-        let held = match self.fixed_projection(&projection) {
-            Some(slice @ Type::Slice(_)) => Type::Reference {
-                mutable: true,
-                pointee: Ty::new(slice),
-            },
-            Some(_) | None => projection,
-        };
+        // A slice is never held by value, so nothing drops one.
+        if let Some(Type::Slice(_)) = self.fixed_projection(&projection) {
+            return None;
+        }
         Some(self.js.optional_property_signature(
             &self.associated_drop_member_name(associated)?,
-            self.value_glue_type(&held),
+            self.value_glue_type(&projection),
         ))
     }
 

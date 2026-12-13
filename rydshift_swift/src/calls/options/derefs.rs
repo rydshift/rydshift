@@ -337,6 +337,7 @@ impl<'ir> Lowering<'ir, '_> {
             .member("derefMut")
             .call(vec![Expression::Name(name.clone())])
             .tried();
+        let lent = self.module.lent_by_bound(lent, proof, span)?;
         Some(
             option
                 .member("mapPayload")

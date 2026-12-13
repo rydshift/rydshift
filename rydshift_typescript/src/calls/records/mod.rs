@@ -102,6 +102,14 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     fn proved_record(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
+        // What a `BuildHasher` makes is the runtime's hasher wherever generic code holds it.
+        if bound.trait_ref.trait_id == TraitId::Std(StdTrait::Hasher)
+            && self.held_hasher(&bound.trait_ref.self_ty)
+        {
+            return Some(
+                self.runtime_member(RuntimeValue::Hasher, HasherForwarding::Record.as_str()),
+            );
+        }
         match bound.source {
             ProofSource::EnclosingBound {
                 index,
@@ -307,6 +315,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 return Some(
                     self.runtime_member(RuntimeValue::Hasher, HasherForwarding::Record.as_str()),
                 );
+            }
+            // A box is the hasher it holds.
+            TraitId::Std(StdTrait::Hasher)
+                if let Some(held) = bound
+                    .nested
+                    .iter()
+                    .find(|nested| nested.trait_ref.trait_id == bound.trait_ref.trait_id) =>
+            {
+                return self.trait_record(held, span);
             }
             TraitId::Std(StdTrait::Fmt(_)) => return self.fmt_record_for_bound(bound, span),
             TraitId::Std(StdTrait::Termination) => return self.termination_record(bound, span),

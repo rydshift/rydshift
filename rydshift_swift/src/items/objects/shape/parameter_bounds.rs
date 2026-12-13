@@ -16,6 +16,7 @@ use super::inherited_object;
 use super::{Inherited, ObjectMember, ObjectShape, is_self};
 use crate::SwiftCodegen;
 use crate::generics::callables::{Erased, ErasedOf, erased};
+use crate::items::objects::declaration::{owner_member_index, owner_opened};
 use crate::items::objects::supertrait_witness_name;
 use crate::items::objects::viewed::viewed_requirement;
 use crate::swift::Type as SwiftType;
@@ -35,6 +36,9 @@ pub(crate) struct ParameterBound {
     /// Those that name a parameter the trait takes as a function, as the trait declares them: the
     /// protocol holds that parameter otherwise than the object does.
     pub(crate) erased: Vec<ProjectionEquality>,
+    /// Which of the witnesses' generics its impl is: every trait that declares the same bound of
+    /// the same type names one impl.
+    pub(crate) generic: usize,
 }
 
 /// Whether `ty` names one of `params`.
@@ -153,20 +157,55 @@ impl<'ir> SwiftCodegen<'ir> {
     }
 
     /// The bounds of other than `Self` that `owner`'s trait and each supertrait its namespace
-    /// declares a witness of declare, each at the types `object`, the owner's, gives it: in the
-    /// order the witnesses are generic at their impls.
+    /// declares a witness of declare, each at the generics of the owner's witnesses.
     pub(crate) fn parameter_bounds(
+        &self,
+        owner: &ObjectShape<'ir>,
+        place: SpanId,
+    ) -> Option<Vec<ParameterBound>> {
+        let opened = owner_opened(owner);
+        let mut bounds = Vec::new();
+        self.declared_parameter_bounds(owner, &opened, &mut bounds)?;
+        for reached in self.reached_supertrait_objects(owner, &opened, place)? {
+            self.declared_parameter_bounds(&reached.shape, &reached.object, &mut bounds)?;
+        }
+        Some(bounds)
+    }
+
+    /// The bounds whose impls `owner`'s witnesses are generic at beside those of associated types,
+    /// in the order of those generics, each at the types `object`, the owner's, gives it. Two
+    /// generics stay two where the object gives their bounds the same type.
+    pub(crate) fn parameter_bounds_at(
         &self,
         owner: &ObjectShape<'ir>,
         object: &TraitObject,
         place: SpanId,
-    ) -> Option<Vec<ParameterBound>> {
-        let mut bounds = Vec::new();
-        self.declared_parameter_bounds(owner, object, &mut bounds)?;
-        for reached in self.reached_supertrait_objects(owner, object, place)? {
-            self.declared_parameter_bounds(&reached.shape, &reached.object, &mut bounds)?;
-        }
-        Some(bounds)
+    ) -> Option<Vec<TraitRef>> {
+        let opened = owner_opened(owner);
+        let given = |ty: &Type| {
+            ty.replaced(&|part| {
+                if matches!(part, Type::TraitObject(named) if **named == opened) {
+                    return Some(Type::TraitObject(Box::new(object.clone())));
+                }
+                owner_member_index(owner, part)
+                    .and_then(|index| owner.associated.get(index))
+                    .and_then(|member| member.fixed(object))
+            })
+        };
+        let mut distinct = 0usize;
+        Some(
+            self.parameter_bounds(owner, place)?
+                .iter()
+                .filter(|reached| {
+                    let first = reached.generic == distinct;
+                    if first {
+                        distinct = distinct.saturating_add(1);
+                    }
+                    first
+                })
+                .map(|reached| reached.bound.map_types(given))
+                .collect(),
+        )
     }
 
     fn declared_parameter_bounds(
@@ -190,16 +229,29 @@ impl<'ir> SwiftCodegen<'ir> {
                         )
                     })
                     .partition(|equality| names_any(&equality.value, &functions));
+                let bound = fixed_trait_ref(shape, object, bound);
+                let generic = bounds
+                    .iter()
+                    .find(|declared| declared.bound == bound)
+                    .map(|declared| declared.generic)
+                    .or_else(|| {
+                        bounds
+                            .iter()
+                            .map(|declared| declared.generic.saturating_add(1))
+                            .max()
+                    })
+                    .unwrap_or(0);
                 bounds.push(ParameterBound {
                     symbol: shape.symbol,
                     object: object.clone(),
                     position,
-                    bound: fixed_trait_ref(shape, object, bound),
+                    bound,
                     projections: fixed
                         .into_iter()
                         .map(|equality| fixed_equality(shape, object, equality))
                         .collect(),
                     erased: erased.into_iter().cloned().collect(),
+                    generic,
                 });
             }
         }

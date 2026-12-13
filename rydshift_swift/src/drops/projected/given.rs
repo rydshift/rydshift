@@ -100,6 +100,16 @@ impl SwiftCodegen<'_> {
             {
                 self.given_type(held, StdAssociatedType::Item, span)
             }
+            // A pointer to a future gives what the future does.
+            ProofSource::Standard | ProofSource::Builtin
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Future)
+                    && runtime_future_output(&proof.trait_ref.self_ty).is_none()
+                    && let Some(held) = proof.nested.iter().find(|nested| {
+                        nested.trait_ref.trait_id == TraitId::Std(StdTrait::Future)
+                    }) =>
+            {
+                self.given_type(held, associated, span)
+            }
             ProofSource::Standard | ProofSource::Builtin => {
                 let known =
                     self.standard_given_type(proof, associated)

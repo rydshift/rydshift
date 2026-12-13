@@ -15,7 +15,7 @@ impl<'a> TsCodegen<'_, 'a> {
     /// the reference itself, which is the value.
     pub(super) fn dereferenced(&self, inner: &Expression) -> JsExpression<'a> {
         let reference = self.compile_expr(without_copy(inner));
-        if self.generic_reference(&inner.ty) {
+        if self.either_reference(&inner.ty) {
             return self.js.call(self.runtime(RuntimeValue::Deref), [reference]);
         }
         if let Type::Reference {

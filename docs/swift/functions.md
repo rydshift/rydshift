@@ -67,6 +67,11 @@ locations; a tracked callable keeps them and observes the function-trait locatio
 witnesses handed for the bound are adapted to that same located wrapper. A borrow of a callable
 parameter already carrying those locations is handed on without a second adaptation.
 
+A `&mut` of a function handed where the callee holds an `Owning`, which it may keep or give back, is
+an `Owning` that reads the borrow at each call and keeps it (`generics/crossed/lent_functions.rs`,
+`Owning.keeping`): the caller takes the borrow back out of what the call gives, and reads and writes
+a field that holds one through it.
+
 ## Closures that are cloned
 
 A closure whose clone copies what it holds is an `Owning` too, made by a local function of its

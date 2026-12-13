@@ -7,7 +7,9 @@ use rydshift_ir::types::{TraitObject, Type};
 
 use super::super::callables::callable_requirement;
 use super::super::layout::layout_requirement;
-use super::super::shape::{Inherited, ObjectMember, ObjectShape, fixing, inherited_object};
+use super::super::shape::{
+    Inherited, ItemNamed, ObjectMember, ObjectShape, fixing, inherited_object,
+};
 use super::super::viewed::ViewForm;
 use super::iterator;
 use super::support::{
@@ -94,14 +96,16 @@ impl<'ir> SwiftCodegen<'ir> {
             .collect::<Vec<_>>();
         // An associated type of a bound a method names is what the bound's witness gives.
         for associated in &shape.associated {
-            if let ObjectMember::BoundItem { .. } = associated.id
-                && let (Some(bound_member), Some(item)) = (
-                    associated.witness_path.iter().rev().nth(1),
-                    associated.witness_path.last(),
-                )
+            if let ObjectMember::BoundItem(item) = &associated.id
+                && let ItemNamed::Own { path, .. } = &item.named
+                && let Some((witness, members)) = path.split_first()
             {
                 requirements.push(Requirement {
-                    left: SwiftType::named(bound_member, &[]).member(item, Vec::new()),
+                    left: members
+                        .iter()
+                        .fold(SwiftType::named(witness, &[]), |ty, member| {
+                            ty.member(member, Vec::new())
+                        }),
                     relation: Relation::Same,
                     right: SwiftType::named(&associated.name, &[]),
                 });

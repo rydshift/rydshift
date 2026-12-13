@@ -93,8 +93,10 @@ glue enums beside the trait protocol (`drops/projected/associated.rs`). Where th
 of is known, what it gives is dropped as that type, and where it is an associated type of the
 crate's, as what that type's bound fixes it to. A witness holds that glue for its impl's bounds
 (`Drop<Name><index>`, `drops/projected/witnesses.rs`), and a trait's default reaches what its bounds
-on `Self` give through an enum beside its protocol that calls the witness's
-`_dropBound<index><Name>` (`drops/projected/defaults.rs`). A type's glue as a type is
+on `Self` and on its type parameters give through an enum beside its protocol that calls the
+witness's `_dropBound<index><Name>` (`drops/projected/defaults.rs`). A method's own bound on
+what a bound of its trait's parameter gives is handed no such glue, and a value of it that would
+drop is an error. A type's glue as a type is
 `drop_glue_type` (`drops/glues.rs`): a type parameter's, the runtime's `NoGlue`, or a glue enum of
 the module, generic at each type parameter and projection its value names and at the kind of each
 constant a value in it is at of the code that names the enum (`drops/glues/constants.rs`).

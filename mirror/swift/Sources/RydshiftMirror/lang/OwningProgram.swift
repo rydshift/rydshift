@@ -3,13 +3,13 @@
 // value. Generic code gives it back as the value again, a `&mut` of it reaches the caller's own,
 // and each other trait generic code is bound by is the value's, read through it.
 
-/// The place of the program's value an `Owning` was made of, and whether a call by `FnOnce` took
-/// the value out of it.
 /// What clones the program's value a function was made of, whatever its type.
 protocol ProgramClones {
     var cloning: ((Location) throws(Panic) -> AnyObject)? { get }
 }
 
+/// The place of the program's value an `Owning` was made of, and whether a call by `FnOnce` took
+/// the value out of it.
 final class ProgramPlace<Program>: ProgramClones {
     var cloning: ((Location) throws(Panic) -> AnyObject)? { cloneAt }
 
@@ -45,7 +45,7 @@ extension Owning {
         }, drop: glue.map { (glue: @escaping (Program) throws(Panic) -> Void) in programDropping(held, glue) })
         made.program = held
         let remade = { (value: Program) -> Owning<repeat each Argument, Output> in
-            Owning.program(Owning.place(of: value), consumes: consumes, call, drop: glue, clone: clone)
+            Owning.program(MutRef(holding: value), consumes: consumes, call, drop: glue, clone: clone)
         }
         held.remake = programRemake(remade)
         if let clone {
@@ -63,7 +63,7 @@ extension Owning {
         drop glue: ((Program) throws(Panic) -> Void)?,
         clone: ((Program, Location) throws(Panic) -> Program)?
     ) -> Owning<repeat each Argument, Output> {
-        program(place(of: value), consumes: consumes, call, drop: glue, clone: clone)
+        program(MutRef(holding: value), consumes: consumes, call, drop: glue, clone: clone)
     }
 
     /// The `Owning` of a value of the program's that generic code is lent: the caller's own place,
@@ -75,10 +75,11 @@ extension Owning {
         program(place, consumes: false, call, drop: nil, clone: nil)
     }
 
-    /// A place of its own that holds `value`.
-    static func place<Program>(of value: Program) -> MutRef<Program> {
-        var held = value
-        return MutRef(get: { held }, set: { (written: Program) in held = written })
+    /// This, made of the borrow of a function at `borrow`, which generic code that keeps this gives
+    /// back as the borrow again.
+    public func keeping<Borrow>(_ borrow: MutRef<Borrow>) -> Owning<repeat each Argument, Output> {
+        program = ProgramPlace(borrow)
+        return self
     }
 
     /// The place of the program's value it was made of, which generic code gives back as the

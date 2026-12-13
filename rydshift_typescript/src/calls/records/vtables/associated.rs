@@ -46,7 +46,7 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             for (bound_index, bound) in associated.bounds.iter().enumerate() {
                 if !runtime_bound(bound.trait_id)
-                    || bound.trait_id == TraitId::Std(StdTrait::Hasher)
+                    || trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher)
                 {
                     continue;
                 }

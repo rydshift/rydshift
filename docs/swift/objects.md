@@ -68,7 +68,12 @@ as their place.
 An object of a trait with associated types names each by the name the trait's protocol gives it,
 which the object's own witness declares; a type parameter of the trait is a primary associated type
 of the object protocol too, before them, so `dyn Convert<u64>` is `any
-Object_Convert<Swift.UInt64>`.
+Object_Convert<Swift.UInt64>`. What a method of the vtable names of a bound is an associated type as
+well: what a bound of an associated type gives, and what one of the trait's own parameters does, as
+`I::Item` in an object of `trait Feed<I: Iterator>`. Each conformer takes it from the witness of the
+bound the impl's witness holds, and an object of a trait that extends this one from the supertrait's
+(`items/objects/shape/bound_items.rs`). An object that names what a parameter's bound gives is
+refused where generic code holds it in another form than its caller.
 
 A `self: Rc<Self>` or `self: Arc<Self>` method is a requirement generic at the object's `Rc`, which
 the call hands first and consumes, and of which the conformer hands the impl an `Rc` of the value

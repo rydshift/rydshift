@@ -7,6 +7,7 @@ mod fixed;
 mod iterated;
 mod iterators;
 pub(crate) mod known;
+pub(crate) mod lending;
 mod projections;
 mod standard;
 
@@ -20,7 +21,7 @@ use rydshift_ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, 
 use super::TsCodegen;
 use super::runtime::types::RuntimeType;
 use crate::decisions::IntegerHolding;
-use boxed::{boxed_mutable_reference, written_by_runtime};
+use boxed::written_by_runtime;
 use known::Computed;
 
 /// `(usize, Option<usize>)`, what `Iterator::size_hint` gives.
@@ -146,89 +147,6 @@ impl<'a> TsCodegen<'_, 'a> {
                     && !written_by_runtime(pointee)
                     && !self.reference_is_boxed(pointee)
         )
-    }
-
-    /// Whether a mutable borrow of `pointee` is a reference object. A callable type parameter
-    /// needs one because generic code may replace the function. A type parameter or an associated
-    /// type that stands for an iterator is an object, which a borrow reaches directly.
-    pub(crate) fn reference_is_boxed(&self, pointee: &Type) -> bool {
-        if matches!(pointee, Type::Projection { .. }) {
-            let resolved = self.fixed_projection(pointee);
-            if let Some(resolved) = resolved {
-                return self.reference_is_boxed(&resolved);
-            }
-        }
-        let peeled = pointee.peel_references();
-        // The hasher a `BuildHasher` makes is the runtime's `Hasher`, an object a borrow
-        // reaches directly, as the record of `Hash` takes it.
-        if held_as_runtime_hasher(peeled) {
-            return false;
-        }
-        let callable = matches!(peeled, Type::Parameter(parameter)
-            if self.callable_parameters.borrow().contains_key(parameter));
-        let iterator = match peeled {
-            Type::Projection {
-                trait_ref,
-                associated: AssociatedTypeId::Std(StdAssociatedType::IntoIter),
-            } if trait_ref.trait_id == TraitId::Std(StdTrait::IntoIterator) => true,
-            // An iterator by a bound of the function's, or by what its trait declares of the
-            // associated type (`type Bytes: Iterator`).
-            Type::Parameter(_) | Type::Projection { .. } => {
-                self.bounds.borrow().iter().any(|bound| {
-                    bound.trait_id == TraitId::Std(StdTrait::Iterator) && bound.self_ty == *peeled
-                }) || self.declared_iterator(peeled)
-            }
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Reference { .. }
-            | Type::RawPointer { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::TraitObject(_)
-            | Type::Adt(..)
-            | Type::Std(..)
-            | Type::Host(_) => false,
-            Type::Function { .. } => return true,
-        };
-        if iterator {
-            return false;
-        }
-        if callable {
-            return true;
-        }
-        boxed_mutable_reference(pointee, self.index)
-    }
-
-    /// Whether `ty` is an associated type of a trait of the crate's that its declaration bounds
-    /// by `Iterator`.
-    fn declared_iterator(&self, ty: &Type) -> bool {
-        let Type::Projection {
-            trait_ref,
-            associated,
-        } = ty
-        else {
-            return false;
-        };
-        self.index
-            .user_trait(trait_ref.trait_id)
-            .and_then(|declaration| {
-                declaration
-                    .associated_types
-                    .iter()
-                    .find(|declared| declared.id == *associated)
-            })
-            .is_some_and(|declared| {
-                declared
-                    .bounds
-                    .iter()
-                    .any(|bound| bound.trait_id == TraitId::Std(StdTrait::Iterator))
-            })
     }
 
     /// The type of a method's receiver parameter whose declared type is `declared` and which

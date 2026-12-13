@@ -128,6 +128,8 @@ runtime_names! {
         AssignThrough => "assignThrough",
         AssignInPlace => "assignInPlace",
         AsRef => "asRef",
+        Lent => "lent",
+        LentField => "lentField",
         Rc => "Rc",
         Weak => "Weak",
         Cell => "Cell",

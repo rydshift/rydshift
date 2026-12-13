@@ -169,14 +169,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 .map(|(index, param)| {
                     let name = Positional::Drop.name(first_glue.saturating_add(index));
                     let ty = Type::Parameter(param.id.clone());
-                    (
-                        param.id.clone(),
-                        if self.hasher_parameter(&ty, None, own) {
-                            self.hasher_glue_parameter(name)
-                        } else {
-                            self.glue_parameter(name, &ty)
-                        },
-                    )
+                    (param.id.clone(), self.glue_parameter(name, &ty))
                 })
                 .collect(),
         }

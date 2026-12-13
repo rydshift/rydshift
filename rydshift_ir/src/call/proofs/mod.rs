@@ -8,7 +8,7 @@ use std::sync::Arc;
 
 use super::{EqCapability, Proof, ProofNode, ProofSource, Recurrence, TraitId, TrustedCapability};
 use crate::generics::TraitRef;
-use crate::std_item::StdTrait;
+use crate::std_item::{StdTrait, StdType};
 use crate::types::Type;
 
 impl Proof {
@@ -30,6 +30,25 @@ impl Proof {
     /// How many handles hold this proof's node, this one among them.
     pub fn holders(&self) -> usize {
         Arc::strong_count(&self.0)
+    }
+}
+
+impl Proof {
+    /// The proof of `trait_id`, `Deref` or `DerefMut`, of the pointer this proof's type pins, where
+    /// it is a pin of other than a reference or a box, whose pin reaches what they point to as
+    /// they do.
+    pub fn pinned_pointer(&self, trait_id: StdTrait) -> Option<&Proof> {
+        let Type::Std(StdType::Pin, pinned) = self.trait_ref.self_ty.peel_references() else {
+            return None;
+        };
+        let pointer = pinned.first()?;
+        if matches!(pointer, Type::Reference { .. } | Type::Std(StdType::Box, _)) {
+            return None;
+        }
+        self.nested.iter().find(|nested| {
+            nested.trait_ref.trait_id == TraitId::Std(trait_id)
+                && nested.trait_ref.self_ty == *pointer
+        })
     }
 }
 

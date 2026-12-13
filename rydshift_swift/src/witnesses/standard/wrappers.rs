@@ -64,11 +64,12 @@ impl SwiftCodegen<'_> {
                 | Witnessed::PartialEq
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
-                | Witnessed::Hash => Some(
+                | Witnessed::Hash
+                | Witnessed::Hasher => Some(
                     self.swift_type(ty, Some(span))?
                         .member(name, vec![nested(0)?]),
                 ),
-                Witnessed::Format(_) | Witnessed::Copy | Witnessed::Hasher => absent(),
+                Witnessed::Format(_) | Witnessed::Copy => absent(),
             },
             // A `ManuallyDrop` is the value it holds. Only `Debug` writes the wrapper.
             Type::Std(StdType::ManuallyDrop, held) => Some(match witnessed {

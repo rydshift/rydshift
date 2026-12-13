@@ -1,6 +1,7 @@
 //! The records of borrows.
 
 use oxc_ast::ast::{Expression as JsExpression, TSType};
+use oxc_span::SPAN;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::Type;
@@ -25,6 +26,12 @@ impl<'a> TsCodegen<'_, 'a> {
         // which an impl that tracks its caller reports.
         let trait_id = bound.trait_ref.trait_id;
         let equality = trait_id == TraitId::Std(StdTrait::PartialEq);
+        // A borrow of a hasher that is the name of its own state is its place, which the
+        // hasher's own record takes and is not typed to.
+        if trait_id == TraitId::Std(StdTrait::Hasher) && mutable && self.reference_is_boxed(pointee)
+        {
+            return JsExpression::new_ts_as_expression(SPAN, record, self.js.ty_never(), &self.js);
+        }
         let through = if let Some(method) = RefRecordMethod::of_place(trait_id) {
             self.lent_by_place(mutable, pointee).then_some(method)
         } else if equality || trait_id == TraitId::Std(StdTrait::PartialOrd) {

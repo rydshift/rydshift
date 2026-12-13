@@ -43,6 +43,11 @@ impl Lowering<'_, '_> {
             return self.module.unsupported(Some(span), CROSSING);
         };
         let shape = self.module.object_shape_at(symbol, Some(span))?;
+        // The other side's protocol asks for the witness of a bound of a parameter it names what
+        // gives, of that side's form of the parameter, which no impl has.
+        if !self.module.named_parameter_bounds(&shape)?.is_empty() {
+            return self.module.unsupported(Some(span), CROSSING);
+        }
         // The proofs of the methods' own bounds at the object, as the caller holds it.
         let body = self.body;
         let instantiated = instantiation.instantiated(declared);

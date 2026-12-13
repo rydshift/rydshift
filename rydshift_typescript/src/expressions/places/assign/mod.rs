@@ -1,6 +1,7 @@
 //! Stores, compound assignment and mutable borrows.
 
 mod dropping;
+mod lent;
 
 use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
 use rydshift_ir::adt::AdtKind;
@@ -52,7 +53,13 @@ impl<'a> TsCodegen<'_, 'a> {
             place: inner,
         } = &place.kind
         {
-            return self.mutable_borrow_with_holding(inner, span, boxed);
+            let borrow = self.mutable_borrow_with_holding(inner, span, boxed);
+            // A borrow of a borrow is the place that holds the inner one.
+            return if boxed || !self.reference_is_boxed(&place.ty) {
+                borrow
+            } else {
+                self.js.call(self.runtime(RuntimeValue::CellRef), [borrow])
+            };
         }
         if let ExpressionKind::StdField { base, field } = &place.kind
             && std_field_member(*field).is_none()
@@ -66,7 +73,11 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.mutable_borrow_with_holding(boxed, span, true);
         }
         if !boxed && !self.reference_is_boxed(&place.ty) {
-            return self.compile_expr(place);
+            return if self.lent_itself(&place.ty) {
+                self.lent_borrow(place, span)
+            } else {
+                self.compile_expr(place)
+            };
         }
         if let ExpressionKind::Deref(inner) = &place.kind
             && matches!(
@@ -224,7 +235,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return;
         }
         if let ExpressionKind::Deref(reference) = &target.kind
-            && self.generic_reference(&reference.ty)
+            && self.either_reference(&reference.ty)
         {
             let store = js.call(
                 self.runtime(RuntimeValue::AssignThrough),
@@ -343,7 +354,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let js = &self.js;
         let value = ReferenceField::Value.as_str();
         if let ExpressionKind::Deref(reference) = &target.kind
-            && self.generic_reference(&reference.ty)
+            && self.either_reference(&reference.ty)
         {
             let reference = js.call(
                 self.runtime(RuntimeValue::AsRef),
