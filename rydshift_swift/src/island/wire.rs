@@ -146,6 +146,11 @@ impl SwiftCodegen<'_> {
                 None => self.uncrossed(span, "a vector of nothing"),
             },
             Type::Std(StdType::Box, arguments) => match arguments.first() {
+                // A box owns its slice, whose elements cross as a vector's do.
+                Some(Type::Slice(element)) => Some(codecs(Codec::Box).call(vec![applied(
+                    Codec::Slice,
+                    std::slice::from_ref(&**element),
+                )?])),
                 Some(inner) => applied(Codec::Box, std::slice::from_ref(inner)),
                 None => self.uncrossed(span, "a box of nothing"),
             },
@@ -176,7 +181,8 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::Path(PathType::OsStr | PathType::Path), _) => {
                 Some(codecs(Codec::OsBytes))
             }
-            // An ordered collection is built again with how its keys compare.
+            // An ordered collection is built again with how its keys compare, and a map with what
+            // drops its entries, which it holds.
             Type::Std(standard @ (StdType::BTreeMap | StdType::BTreeSet), arguments) => {
                 let held = if *standard == StdType::BTreeMap { 2 } else { 1 };
                 let Some(key) = arguments.first() else {
@@ -196,6 +202,11 @@ impl SwiftCodegen<'_> {
                     key,
                     span,
                 )?));
+                if let Codec::BTreeMap = codec
+                    && let Some(value) = arguments.get(1)
+                {
+                    parts.extend(self.map_drops(key, value, span)?);
+                }
                 Some(codecs(codec).call(parts))
             }
             // A hashed collection of the default hasher is built again from its entries in the

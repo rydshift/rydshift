@@ -5,7 +5,8 @@
 extension IslandCodecs {
     /// `BTreeMap<K, V>`, whose keys `Ordered` compares once the program holds it.
     public static func btreeMap<Key, Payload, Ordered: OrdWitness>(
-        _ key: IslandCodec<Key>, _ value: IslandCodec<Payload>, _ ordered: Ordered.Type
+        _ key: IslandCodec<Key>, _ value: IslandCodec<Payload>, _ ordered: Ordered.Type,
+        _ drops: EntryDrops<Key, Payload> = .none
     ) -> IslandCodec<BTreeMap<Key, Payload>> where Ordered.Value == Key {
         IslandCodec(
             encode: { (map: BTreeMap<Key, Payload>, writer: inout IslandWriter) throws(Panic) in
@@ -23,7 +24,7 @@ extension IslandCodecs {
                     let held = try key.decode(&reader)
                     pairs.append((held, try value.decode(&reader)))
                 }
-                let map = BTreeMap<Key, Payload>.new(ordered)
+                let map = BTreeMap<Key, Payload>.new(ordered, drops)
                 if pairs.isEmpty { return map }
                 let (root, count) = TreeNode<Key, Payload>(height: 0).bulkPush(pairs)
                 map.root = root

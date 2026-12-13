@@ -7,6 +7,7 @@ use rydshift_ir::types::Type;
 
 use super::collections::collection_parts;
 use super::hash_maps::Hashed;
+use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Literal, Type as SwiftType};
@@ -53,13 +54,39 @@ impl EntryGlue {
     }
 }
 
+impl SwiftCodegen<'_> {
+    /// The closure that drops a value of `ty`, or `None` within where it has no glue.
+    fn glue_drop(&self, ty: &Type, span: SpanId) -> Option<Option<SwiftExpression>> {
+        if !self.has_glue(ty, span)? {
+            return Some(None);
+        }
+        self.dropping_closure(ty, span).map(Some)
+    }
+
+    /// The runtime's `EntryDrops` of a map from `key` to `value`, or `None` within where neither
+    /// has glue.
+    pub(crate) fn map_drops(
+        &self,
+        key: &Type,
+        value: &Type,
+        span: SpanId,
+    ) -> Option<Option<SwiftExpression>> {
+        Some(
+            EntryGlue {
+                key: self.swift_type(key, Some(span))?,
+                value: self.swift_type(value, Some(span))?,
+                key_drop: self.glue_drop(key, span)?,
+                value_drop: self.glue_drop(value, span)?,
+            }
+            .drops(),
+        )
+    }
+}
+
 impl Lowering<'_, '_> {
     /// The closure that drops a value of `ty`, or `None` within where it has no glue.
     pub(super) fn glue_drop(&self, ty: &Type, span: SpanId) -> Option<Option<SwiftExpression>> {
-        if !self.module.has_glue(ty, span)? {
-            return Some(None);
-        }
-        self.module.dropping_closure(ty, span).map(Some)
+        self.module.glue_drop(ty, span)
     }
 
     /// The drops of what a hash table of `parts` holds: a map's key and value, the first two of
