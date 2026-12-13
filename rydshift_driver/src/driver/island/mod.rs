@@ -7,22 +7,27 @@ pub(in crate::driver) mod cache;
 mod coherence;
 mod copies;
 mod dep_info;
+mod exports;
 pub(in crate::driver) mod file;
 mod panics;
 mod patched;
 pub(in crate::driver) mod program;
 mod random;
 pub(super) mod session;
+mod shared;
 mod system;
 mod target;
 pub(in crate::driver) mod toolchain;
 mod written;
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use rydshift_ir::island::manifest::Manifest;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
+
+/// The directory of the manifests where each package's own are, in one named for it.
+const PACKAGES: &str = "packages";
 
 /// The directory of the manifests where the manifests of the dependencies whose island
 /// functions an island holds are.
@@ -32,6 +37,11 @@ const DEPENDENCIES: &str = "dependencies";
 /// own is: codecs of its types only it can build, which crates whose islands cross them write
 /// through it.
 const HOSTED: &str = "hosted";
+
+/// Where in `manifests` those of the crates of `package` are.
+fn own_manifests(manifests: &Path, package: &str) -> PathBuf {
+    manifests.join(PACKAGES).join(package)
+}
 
 /// What a session or a build left at `path`.
 fn read_json<Value: DeserializeOwned>(path: &Path) -> Result<Value, String> {

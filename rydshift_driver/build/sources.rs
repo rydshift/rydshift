@@ -6,8 +6,11 @@ use std::path::{Path, PathBuf};
 
 /// The files under the driver's `src/` that run around the analysis, the build's own and the
 /// island's: no crate's session runs one, so a change to one leaves what was analysed as it is.
-pub const AROUND: [&str; 24] = [
-    "driver/build.rs",
+pub const AROUND: [&str; 30] = [
+    "driver/build/mod.rs",
+    "driver/build/check.rs",
+    "driver/build/package.rs",
+    "driver/build/settings.rs",
     "driver/config.rs",
     "driver/dependencies.rs",
     "driver/freshness.rs",
@@ -16,18 +19,21 @@ pub const AROUND: [&str; 24] = [
     "driver/metadata.rs",
     "driver/resume.rs",
     "driver/resume/tests.rs",
+    "driver/roles.rs",
     "driver/island/binary.rs",
     "driver/island/build.rs",
     "driver/island/cache.rs",
     "driver/island/coherence.rs",
     "driver/island/copies.rs",
     "driver/island/dep_info.rs",
+    "driver/island/exports.rs",
     "driver/island/panics.rs",
     "driver/island/patched/mod.rs",
     "driver/island/patched/crates.rs",
     "driver/island/program.rs",
     "driver/island/random.rs",
     "driver/island/session.rs",
+    "driver/island/shared.rs",
     "driver/island/target.rs",
     "driver/island/wasmtime_platform.rs.txt",
     "driver/island/written.rs",

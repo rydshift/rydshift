@@ -1,10 +1,13 @@
 //! A build that stopped, run again: what it finished is kept, and only the rest is done.
 
+#[path = "support/sessions.rs"]
+mod sessions;
 mod support;
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
+use sessions::{Session, forget_runs, sessions};
 use support::{driver, scratch, text, write};
 
 /// A package with a library, a binary and a dependency, and where its builds go.
@@ -15,7 +18,7 @@ struct Project {
 
 /// The sessions a build ran: what each analysed, or compiled into an island, by crate.
 #[derive(Debug, Default, PartialEq, Eq)]
-struct Sessions {
+struct Ran {
     analysed: BTreeSet<String>,
     islands: BTreeSet<String>,
 }
@@ -54,13 +57,9 @@ impl Project {
     }
 
     /// Builds the package into `out`: whether it succeeded, and the sessions it ran.
-    fn build(&self, out: &Path) -> Result<(bool, Sessions), String> {
+    fn build(&self, out: &Path) -> Result<(bool, Ran), String> {
         let runs = self.directory.join("runs");
-        match std::fs::remove_dir_all(&runs) {
-            Ok(()) => {}
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-            Err(error) => return Err(error.to_string()),
-        }
+        forget_runs(&runs)?;
         let built = driver()
             .args(["build", "--backend", "typescript", "--islands"])
             .arg("--manifest-path")
@@ -74,34 +73,15 @@ impl Project {
             .output()
             .map_err(|error| format!("cannot run rydshift: {error}"))?;
         println!("{}", text(&built.stderr));
-        let mut sessions = Sessions::default();
-        let entries = match std::fs::read_dir(&runs) {
-            Ok(entries) => entries,
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-                return Ok((built.status.success(), sessions));
-            }
-            Err(error) => return Err(error.to_string()),
-        };
-        for entry in entries {
-            let path = entry.map_err(|error| error.to_string())?.path();
-            let run = std::fs::read_to_string(&path).map_err(|error| error.to_string())?;
-            let name = path
-                .file_stem()
-                .and_then(|stem| stem.to_str())
-                .and_then(|stem| stem.rsplit_once('-'))
-                .map(|(name, _)| name.to_owned())
-                .ok_or("a kept run has no crate")?;
-            // Cargo asks what rustc knows of a target with a crate of no source.
-            if !["base", "app", "tool"].contains(&name.as_str()) {
-                continue;
-            }
-            if run.contains("\"RYDSHIFT_ISLAND\"") {
-                sessions.islands.insert(name);
-            } else {
-                sessions.analysed.insert(name);
-            }
+        let mut ran = Ran::default();
+        for (name, session) in sessions(&runs, &["base", "app", "tool"])?.into_keys() {
+            match session {
+                Session::Package | Session::Dependency => ran.analysed.insert(name),
+                Session::PackageIsland | Session::DependencyIsland => ran.islands.insert(name),
+                Session::Host => return Err(format!("`{name}` was compiled for the host")),
+            };
         }
-        Ok((built.status.success(), sessions))
+        Ok((built.status.success(), ran))
     }
 }
 
@@ -131,7 +111,7 @@ fn a_build_goes_on_from_where_the_last_one_stopped() -> Result<(), String> {
     let elsewhere = project.directory.join("elsewhere");
     let (built, sessions) = project.build(&elsewhere)?;
     assert!(built);
-    assert_eq!(sessions, Sessions::default());
+    assert_eq!(sessions, Ran::default());
     for file in written {
         let read = |out: &Path| std::fs::read(out.join(file)).map_err(|error| error.to_string());
         assert_eq!(read(&elsewhere)?, read(&out)?, "{file} differs");

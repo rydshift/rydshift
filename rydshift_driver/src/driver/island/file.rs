@@ -6,7 +6,7 @@ use rydshift_ir::backend::Codegen;
 
 use super::super::toolchain::Toolchain;
 use super::build::Cargo;
-use super::program::build_islands;
+use super::program::{Program, build_islands};
 use crate::driver::CrateKind;
 use crate::driver::back_end::capabilities;
 use crate::driver::dependencies::DependencyIslands;
@@ -135,7 +135,7 @@ impl FileCrate {
         std::fs::write(&cargo_toml, self.cargo_manifest()?)
             .map_err(|error| format!("cannot write {}: {error}", cargo_toml.display()))?;
         let target_dir = self.package.join("target");
-        let common = vec![
+        let arguments = vec![
             "-p".to_string(),
             self.crate_name.clone(),
             "--manifest-path".to_string(),
@@ -152,8 +152,7 @@ impl FileCrate {
             toolchain,
             back_end,
             exe,
-            common: &common,
-            features: &[],
+            arguments: &arguments,
             platforms: &platforms,
             package: &self.crate_name,
             manifest_path: Some(&cargo_toml),
@@ -162,7 +161,13 @@ impl FileCrate {
             jobs: None,
         };
         // A single file has no dependencies.
-        build_islands(&cargo, &manifests, out, &DependencyIslands::default())
+        let program = Program {
+            cargo,
+            manifests: &manifests,
+            out,
+            dependencies: &DependencyIslands::default(),
+        };
+        build_islands(&[program], &self.package.join("islands"))
     }
 }
 

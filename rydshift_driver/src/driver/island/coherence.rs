@@ -5,18 +5,16 @@
 
 use rustc_hir::def_id::{CrateNum, DefId, LocalDefId};
 use rustc_interface::DEFAULT_QUERY_PROVIDERS;
-use rustc_interface::interface::Config;
 use rustc_middle::ty::TyCtxt;
 use rustc_middle::ty::fast_reject::{SimplifiedType, TreatParams, simplify_type};
+use rustc_middle::util::Providers;
 use rustc_span::ErrorGuaranteed;
 use rydshift_ir::island::shim::WIRE_MODULE;
 
-/// Has the session of `config` take such impls.
-pub(super) fn take_codecs(config: &mut Config) {
-    config.override_queries = Some(|_, providers| {
-        providers.queries.orphan_check_impl = orphan_check_impl;
-        providers.extern_queries.implementations_of_trait = implementations_of_trait;
-    });
+/// Has the queries of `providers` take such impls.
+pub(super) fn take_codecs(providers: &mut Providers) {
+    providers.queries.orphan_check_impl = orphan_check_impl;
+    providers.extern_queries.implementations_of_trait = implementations_of_trait;
 }
 
 fn orphan_check_impl(tcx: TyCtxt<'_>, implementation: LocalDefId) -> Result<(), ErrorGuaranteed> {

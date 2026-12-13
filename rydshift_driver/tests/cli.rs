@@ -1,11 +1,14 @@
 //! The command line, run as whoever uses it runs it: files compiled alone, and what comes of
 //! them run under Deno.
 
+#[path = "support/deno.rs"]
+mod deno;
 mod support;
 
 use std::path::{Path, PathBuf};
-use std::process::{Command, Output};
+use std::process::Output;
 
+use deno::deno;
 use support::{driver, scratch, text, write};
 
 /// The back end the tests generate with, as a command names it after its subcommand.
@@ -27,15 +30,6 @@ fn rydshift(arguments: &[&str]) -> Result<Output, String> {
         )
         .output()
         .map_err(|error| format!("cannot run rydshift: {error}"))
-}
-
-fn deno(script: &Path) -> Result<Output, String> {
-    Command::new("deno")
-        .args(["run", "-A", "--import-map"])
-        .arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("../deno.json"))
-        .arg(script)
-        .output()
-        .map_err(|error| format!("cannot run deno: {error}"))
 }
 
 const LIBRARY: &str = r#"

@@ -15,6 +15,7 @@ mod metadata;
 mod packaging;
 mod registry;
 mod resume;
+mod roles;
 mod tool;
 mod toolchain;
 pub(super) mod wrapper;
@@ -22,15 +23,19 @@ pub(super) mod wrapper;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
+use metadata::Packages;
 use rydshift_ir::plugin::Islands;
 
 pub const USAGE: &str = "usage:
-  rydshift-driver build [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
-                        [--backend <name>] [--islands] [--out <dir>]
+  rydshift-driver build [--manifest-path <Cargo.toml>] [-p <package> | --workspace [--exclude <package>]...]
+                        [--target-dir <dir>] [--backend <name>] [--islands] [--out <dir>]
       Compile a package's library and binaries with a back end, the one named or the one
       rydshift.toml names, into <dir>, by default <target dir>/rydshift/<backend>. What they reach of each dependency is generated with them, unless
-      the registry has a published translation of it. Settings come from rydshift.toml beside
-      the package manifest or at the workspace root.
+      the registry has a published translation of it. With --workspace, every package of the
+      workspace that has a library or a binary and is not excluded is compiled, each into
+      <dir>/<package>, by default <target dir>/rydshift/workspace/<backend>/<package>, and they
+      share each dependency, whose features are chosen for the whole workspace. Settings come
+      from rydshift.toml beside the package manifest or at the workspace root.
   rydshift-driver compile --backend <name> [--bin] [--islands] <file.rs> --out <dir>
       Compile a single file as a library crate, or as a binary with --bin.
   rydshift-driver package [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
@@ -49,7 +54,7 @@ pub const USAGE: &str = "usage:
 
 /// Where the wrapper writes output; set by `rydshift build` for the cargo-run wrapper.
 const OUT_ENV: &str = "RYDSHIFT_OUT";
-/// The package the wrapper translates; other crates are compiled normally.
+/// The package the wrapper translates the crates of; its dependencies are analysed for it.
 const PACKAGE_ENV: &str = "RYDSHIFT_PACKAGE";
 /// Set for the wrapper when the build opted in to islands.
 const OPT_IN_ENV: &str = "RYDSHIFT_OPT_IN";
@@ -84,11 +89,11 @@ pub enum CrateKind {
 pub enum Command {
     Build {
         manifest_path: Option<PathBuf>,
-        package: Option<String>,
+        packages: Packages,
         target_dir: Option<PathBuf>,
         back_end: Option<String>,
         islands: Islands,
-        /// Where it writes, or `<target dir>/rydshift/<back end>`.
+        /// Where it writes, or where `build::Purpose` says under `<target dir>/rydshift`.
         out: Option<PathBuf>,
     },
     Compile {
@@ -121,6 +126,8 @@ impl Command {
         let subcommand = rest.next().ok_or("missing command")?;
         let mut manifest_path = None;
         let mut package = None;
+        let mut workspace = false;
+        let mut excluded = Vec::new();
         let mut target_dir = None;
         let mut out = None;
         let mut file = None;
@@ -139,6 +146,8 @@ impl Command {
                 "-p" | "--package" => {
                     package = Some(rest.next().ok_or("--package needs a value")?.clone())
                 }
+                "--workspace" => workspace = true,
+                "--exclude" => excluded.push(rest.next().ok_or("--exclude needs a value")?.clone()),
                 "--target-dir" => {
                     target_dir = Some(PathBuf::from(
                         rest.next().ok_or("--target-dir needs a value")?,
@@ -162,12 +171,25 @@ impl Command {
                 }
             }
         }
+        if workspace && subcommand != "build" {
+            return Err("--workspace is an option of `build`".to_string());
+        }
+        if workspace && package.is_some() {
+            return Err("--workspace builds every package, and --package names one".to_string());
+        }
+        if !workspace && !excluded.is_empty() {
+            return Err("--exclude leaves a package out of --workspace".to_string());
+        }
         // A single file has no target directory to write under.
         let required = |out: Option<PathBuf>| out.ok_or("--out is required");
         match subcommand.as_str() {
             "build" => Ok(Command::Build {
                 manifest_path,
-                package,
+                packages: if workspace {
+                    Packages::Workspace { excluded }
+                } else {
+                    Packages::One(package)
+                },
                 target_dir,
                 back_end,
                 islands,
@@ -205,7 +227,7 @@ impl Command {
         match self {
             Command::Build {
                 manifest_path,
-                package,
+                packages,
                 target_dir,
                 back_end,
                 islands,
@@ -213,7 +235,7 @@ impl Command {
             } => reported(build::build(
                 &build::Selection {
                     manifest_path: manifest_path.as_deref(),
-                    package: package.as_deref(),
+                    packages,
                     target_dir: target_dir.as_deref(),
                 },
                 &build::Generation {
@@ -242,7 +264,7 @@ impl Command {
             } => reported(build::build(
                 &build::Selection {
                     manifest_path: manifest_path.as_deref(),
-                    package: package.as_deref(),
+                    packages: Packages::One(package),
                     target_dir: target_dir.as_deref(),
                 },
                 &build::Generation {

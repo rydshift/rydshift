@@ -38,11 +38,14 @@ pub(super) fn hash_patches(hasher: &mut impl Hasher) {
     (WASMTIME_PLATFORM, WASMTIME_FLAGS).hash(hasher);
 }
 
+/// A text of a file, what it is replaced by, and how often the file holds it.
+pub(super) type Edit = (&'static str, &'static str, usize);
+
 /// What a crate is compiled with in place of its files: each file's replacements, the flags it is
 /// compiled with and what is written at the end of its root.
 pub(super) struct Patched {
     pub root: PathBuf,
-    pub files: Vec<(PathBuf, Vec<(&'static str, &'static str, usize)>)>,
+    pub files: Vec<(PathBuf, Vec<Edit>)>,
     pub flags: Vec<String>,
     pub injections: Vec<Injection>,
 }
@@ -57,7 +60,7 @@ pub(super) fn patched(args: &[String]) -> Result<Option<Patched>, String> {
     }
     let root = crate_root(args, name)?;
     let directory = root.parent().unwrap_or(Path::new("."));
-    let mut files: Vec<(PathBuf, Vec<(&'static str, &'static str, usize)>)> = Vec::new();
+    let mut files: Vec<(PathBuf, Vec<Edit>)> = Vec::new();
     for replacement in replacements {
         let file = replacement
             .file
@@ -93,7 +96,7 @@ pub(super) fn replaced(
     mut text: String,
     package: &str,
     file: &Path,
-    edits: &[(&'static str, &'static str, usize)],
+    edits: &[Edit],
 ) -> Result<String, String> {
     for (from, to, times) in edits {
         let found = text.matches(from).count();

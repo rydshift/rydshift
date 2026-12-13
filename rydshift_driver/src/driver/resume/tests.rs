@@ -62,7 +62,7 @@ fn the_package_is_analysed_again_only_under_another_stamp() -> Result<(), String
         analysis.ready_package("app", "back end 1", Unobserved, &clean)?,
         Unobserved
     );
-    let generated = analysis.generated().join("lib-app/index.ts");
+    let generated = analysis.package("app").generated().join("lib-app/index.ts");
     write(&generated, "code")?;
     write(&analysis.links().join("dep.json"), "ir")?;
 
@@ -84,10 +84,13 @@ fn the_package_is_analysed_again_only_under_another_stamp() -> Result<(), String
     told.ready_package("app", "back end 2", Unobserved, &clean)?;
     assert!(!generated.exists() && told.links().join("dep.json").exists());
 
-    // Another package may depend on this one, which is then analysed as a dependency.
+    // Another package analysed here leaves this one's files, which a later build of it finds.
+    write(&generated, "code")?;
     cleaned.borrow_mut().clear();
     told.ready_package("tool", "back end 2", Unobserved, &clean)?;
-    assert_eq!(*cleaned.borrow(), ["app", "tool"]);
+    told.ready_package("app", "back end 2", Unobserved, &clean)?;
+    assert_eq!(*cleaned.borrow(), ["tool"]);
+    assert!(generated.exists());
     super::remove_directory(&root)
 }
 
@@ -100,16 +103,16 @@ fn a_package_whose_cleaning_failed_is_cleaned_by_the_next_build() -> Result<(), 
     let failing = |_: &str| Err("stopped".to_owned());
     assert!(
         analysis
-            .ready_package("tool", "1", Unobserved, &failing)
+            .ready_package("app", "2", Unobserved, &failing)
             .is_err()
     );
     let cleaned = RefCell::new(Vec::new());
     let mut again = Analysis::open(&directory, "host", "first")?;
-    again.ready_package("tool", "1", Unobserved, &|name| {
+    again.ready_package("app", "1", Unobserved, &|name| {
         cleaned.borrow_mut().push(name.to_owned());
         Ok(())
     })?;
-    assert_eq!(*cleaned.borrow(), ["app", "tool"]);
+    assert_eq!(*cleaned.borrow(), ["app"]);
     super::remove_directory(&root)
 }
 

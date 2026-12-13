@@ -6,15 +6,17 @@ use std::path::Path;
 use std::process::Command as Process;
 
 use rydshift_ir::backend::{BuiltIsland, Codegen};
-use rydshift_ir::island::manifest::{Manifest, held_target};
+use rydshift_ir::island::manifest::{Manifest, crate_key, held_target};
 
 use super::super::toolchain::Toolchain;
-use super::binary::BinaryArtifact;
+use super::binary::{BinaryArtifact, executable_suffix};
 use super::cache::{island_cache_stamp, prepare_island_target_dir};
 use super::copies::copies;
+use super::exports::HELD_ENV;
 use super::panics::{PanicFlags, panic_flags};
 use super::target::compiled_target;
 use crate::driver::freshness::DRIVER_SOURCES;
+use crate::driver::roles::{host_arguments, package_arguments};
 use crate::driver::tool::PLATFORMS_ENV;
 use crate::driver::{BINARY_ENV, ISLAND_ENV, MANIFESTS_ENV, OUT_ENV, PACKAGE_ENV};
 
@@ -25,11 +27,9 @@ pub(in crate::driver) struct Cargo<'build> {
     pub back_end: &'build dyn Codegen,
     /// This program, which cargo runs in place of rustc.
     pub exe: &'build Path,
-    /// The arguments every cargo run of the build takes: the package, where it is, and the
-    /// target directory.
-    pub common: &'build [String],
-    /// The package's features, which every run but `cargo clean` takes.
-    pub features: &'build [String],
+    /// The arguments every cargo run of the build takes: the package, where it is, its features
+    /// and the target directory.
+    pub arguments: &'build [String],
     /// The platforms the back end reaches, as the island's sessions are told of them.
     pub platforms: &'build str,
     pub package: &'build str,
@@ -62,7 +62,7 @@ pub(super) enum Built<'target> {
 }
 
 /// Builds the island that holds the crates of `held`, the last of which it is built for, and
-/// puts it in `out`. The manifests are in `manifests`, where the wrapper finds each crate's.
+/// puts it in `out`. `manifests` is where the wrapper finds what is written into each crate.
 fn build_island(
     cargo: &Cargo<'_>,
     manifests: &Path,
@@ -80,12 +80,13 @@ fn build_island(
         manifest.atomic_width,
         manifest.table_group,
     )?;
-    // Cargo does not know what is written into crates that hold island code or codecs. Keep
-    // untouched dependencies cached while purging every previously or currently injected crate
-    // whenever the island build settings match.
     let kept = cargo.target_dir.join(&compiled.directory);
     let mut build = cargo.toolchain.cargo();
-    build.arg("rustc").args(cargo.common).args(cargo.features);
+    build
+        .arg("rustc")
+        .args(cargo.arguments)
+        .args(package_arguments(cargo.package))
+        .args(host_arguments());
     if let Some(jobs) = cargo.jobs {
         build.args(["--jobs", &jobs.to_string()]);
     }
@@ -96,7 +97,12 @@ fn build_island(
         }
         Built::Binary(binary) => {
             build.args(["--bin", binary]);
-            (&target.binary, target.binary.file_name(binary))
+            let file = match target.binary.crate_type {
+                // The session writes it where cargo has the binary.
+                Some(_) => format!("{binary}{}", executable_suffix(&target.triple)),
+                None => target.binary.file_name(binary),
+            };
+            (&target.binary, file)
         }
     };
     let path = cargo
@@ -109,7 +115,6 @@ fn build_island(
         &kept,
         manifests,
         cargo.package,
-        &path,
         &island_stamp,
         &format!("{DRIVER_SOURCES} {}", cargo.platforms),
     )?;
@@ -123,14 +128,10 @@ fn build_island(
         }
         // Cargo takes a crate type for a library alone, so the binary's session is told it.
         (Built::Binary(_), Some(crate_type)) => {
-            if let Some(directory) = path.parent() {
-                std::fs::create_dir_all(directory)
-                    .map_err(|error| format!("cannot create {}: {error}", directory.display()))?;
-            }
             let binary = serde_json::to_string(&BinaryArtifact {
                 crate_name: name.clone(),
                 crate_type,
-                path: path.clone(),
+                executable_suffix: executable_suffix(&target.triple).to_owned(),
             })
             .map_err(|error| format!("cannot pass on the island of `{name}`: {error}"))?;
             build.env(BINARY_ENV, binary);
@@ -148,7 +149,6 @@ fn build_island(
         // translate, and runs as fast as rustc makes it. Optimizing keeps the profile's
         // overflow checks and debug assertions, which the island's session holds to the
         // analysis's.
-        "-Zcodegen-backend",
         "--config",
         "profile.dev.codegen-backend=\"llvm\"",
         "--config",
@@ -172,9 +172,16 @@ fn build_island(
     if !artifact.flags.is_empty() {
         build.arg("--").args(&artifact.flags);
     }
+    let held_keys: Vec<String> = held
+        .iter()
+        .map(|manifest| crate_key(manifest.unit, &manifest.crate_name))
+        .collect();
+    let held_keys = serde_json::to_string(&held_keys)
+        .map_err(|error| format!("cannot pass on what the island of `{name}` holds: {error}"))?;
     // Every crate of the island goes through the wrapper, a dependency with island functions
     // the package reaches too.
     build
+        .env(HELD_ENV, held_keys)
         .env("RUSTC_WRAPPER", cargo.exe)
         .env_remove("RUSTC_WORKSPACE_WRAPPER")
         .env(PACKAGE_ENV, cargo.package)

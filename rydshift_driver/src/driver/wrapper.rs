@@ -21,9 +21,10 @@ use super::island::file::FileCrate;
 use super::island::session;
 use super::registry::{Generator, Registry};
 use super::resume::remove_directory;
+use super::roles::{is_package, mark, record_unit};
 use super::toolchain::Toolchain;
 use super::{
-    CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV, PACKAGE_ENV,
+    CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV,
     PACKAGED_ENV, REACH_ENV, STRING_CAPACITY_ENV, TRANSLATION_ENV,
 };
 
@@ -75,9 +76,11 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
                 crate_name,
             }),
             Some(out),
-        ) => match forced_for(crate_name)
-            .and_then(|forced| Ok((forced, own_directory(&out, rustc_args, crate_name)?)))
-        {
+        ) => match forced_for(crate_name).and_then(|forced| {
+            let kept_as = kept_as(rustc_args, crate_name);
+            made_by_this_unit(&out, rustc_args, &kept_as)?;
+            Ok((forced, own_directory(&out, &kept_as)?))
+        }) {
             Ok((forced, out)) => Some(Role::Package {
                 out,
                 forced,
@@ -135,19 +138,34 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
     }
 }
 
-/// The directory under `generated` of the code of the package's crate `crate_name`, which these
-/// rustc arguments compile, emptied of what an earlier session of it generated.
-fn own_directory(
-    generated: &Path,
-    rustc_args: &[String],
-    crate_name: &str,
-) -> Result<PathBuf, String> {
+/// The name the package's files have for its crate `crate_name`, which these rustc arguments
+/// compile.
+fn kept_as(rustc_args: &[String], crate_name: &str) -> String {
     let unit = if is_binary_crate_args(rustc_args) {
         "bin"
     } else {
         "lib"
     };
-    let directory = generated.join(format!("{unit}-{crate_name}"));
+    format!("{unit}-{crate_name}")
+}
+
+/// Marks the unit these rustc arguments are of as the package's, and says beside `generated` that
+/// the crate's files are the ones it makes.
+fn made_by_this_unit(generated: &Path, rustc_args: &[String], kept_as: &str) -> Result<(), String> {
+    let (Some(out_dir), Some(package)) = (value_of(rustc_args, "--out-dir"), generated.parent())
+    else {
+        return Err(format!(
+            "rydshift: cargo compiles `{kept_as}` with no output directory"
+        ));
+    };
+    mark(Path::new(out_dir))?;
+    record_unit(package, kept_as, Path::new(out_dir))
+}
+
+/// The directory under `generated` of the code of the crate kept as `kept_as`, emptied of what an
+/// earlier session of it generated.
+fn own_directory(generated: &Path, kept_as: &str) -> Result<PathBuf, String> {
+    let directory = generated.join(kept_as);
     remove_directory(&directory)?;
     Ok(directory)
 }
@@ -255,10 +273,7 @@ fn compiled(rustc_args: &[String]) -> Option<Compiled<'_>> {
     {
         return None;
     }
-    let is_package = std::env::var("CARGO_PRIMARY_PACKAGE").is_ok()
-        && std::env::var(PACKAGE_ENV)
-            .is_ok_and(|package| std::env::var("CARGO_PKG_NAME").is_ok_and(|name| name == package));
-    let unit = if is_package {
+    let unit = if is_package() {
         BuildUnit::Package
     } else if value_of(rustc_args, "--target").is_some() {
         BuildUnit::Dependency

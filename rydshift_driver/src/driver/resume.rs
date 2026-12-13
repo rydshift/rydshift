@@ -3,11 +3,14 @@
 //! analysis is valid for is recorded beside the directory before any crate is analysed there, so
 //! whatever cargo says is done in it was done under that record.
 //!
-//! The dependencies are held to one stamp and the package to another: a dependency's session
-//! generates nothing, so a rebuilt back end leaves its IR as it is. Each crate of the package keeps
-//! what it generates and how its island is built in the directory, and cargo says which of them
-//! are still what their sources say.
+//! The dependencies are held to one stamp and each package to another: a dependency's session
+//! generates nothing, so a rebuilt back end leaves its IR as it is. Each crate of a package keeps
+//! what it generates and how its island is built in the package's directory, and cargo says which
+//! of them are still what their sources say. The packages of a workspace are analysed in one
+//! directory, each as the package and, where another depends on it, as a dependency, which are
+//! units of their own to cargo (`roles.rs`).
 
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::capacity::StringCapacity;
@@ -18,13 +21,13 @@ use serde::{Deserialize, Serialize};
 struct Record {
     /// The stamp of every crate's analysis.
     analysis: String,
-    /// The package whose crates were analysed as the package's, and not as a dependency's.
-    package: Option<PackageRecord>,
+    /// The packages whose crates were analysed as the package's, and not as a dependency's, by
+    /// name.
+    packages: BTreeMap<String, PackageRecord>,
 }
 
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 struct PackageRecord {
-    name: String,
     stamp: String,
     /// What its crates are told of strings' capacity in the program.
     string_capacity: StringCapacity,
@@ -47,7 +50,7 @@ impl Analysis {
             directory: directory.to_path_buf(),
             record: Record {
                 analysis: stamp.to_owned(),
-                package: None,
+                packages: BTreeMap::new(),
             },
             file,
         };
@@ -59,11 +62,7 @@ impl Analysis {
         }
         // The record goes first: one that outlived part of what it is of would vouch for it.
         remove_file(&analysis.file)?;
-        for cleared in [
-            directory.join(host),
-            analysis.links(),
-            analysis.of_package(),
-        ] {
+        for cleared in [directory.join(host), analysis.links(), analysis.packages()] {
             remove_directory(&cleared)?;
         }
         analysis.write()?;
@@ -75,34 +74,21 @@ impl Analysis {
         self.directory.join("links")
     }
 
-    /// Where the package's crates keep what they make.
-    fn of_package(&self) -> PathBuf {
-        self.directory.join("package")
+    /// Where each package's crates keep what they make.
+    fn packages(&self) -> PathBuf {
+        self.directory.join("packages")
     }
 
-    /// Where each crate of the package keeps how its island is built.
-    pub(super) fn manifests(&self) -> PathBuf {
-        self.of_package().join("manifests")
-    }
-
-    /// Where each crate of the package says what it reaches of its dependencies.
-    pub(super) fn reach(&self) -> PathBuf {
-        self.of_package().join("reach")
-    }
-
-    /// Where each crate of the package keeps its generated code, in a directory of its own.
-    pub(super) fn generated(&self) -> PathBuf {
-        self.of_package().join("generated")
-    }
-
-    /// Where a library packaged to publish says what the package has.
-    pub(super) fn packaged(&self) -> PathBuf {
-        self.of_package().join("packaged.json")
+    /// Where the crates of the package `name` keep what they make.
+    pub(super) fn package(&self, name: &str) -> PackageFiles {
+        PackageFiles {
+            directory: self.packages().join(name),
+        }
     }
 
     /// Readies the directory for the crates of the package `name` under `stamp`, and gives what
     /// they are told of strings' capacity: what those already analysed there were, and otherwise
-    /// `string_capacity`. `clean` has cargo forget a package's crates.
+    /// `string_capacity`. `clean` has cargo forget the package's crates.
     pub(super) fn ready_package(
         &mut self,
         name: &str,
@@ -110,8 +96,7 @@ impl Analysis {
         string_capacity: StringCapacity,
         clean: &dyn Fn(&str) -> Result<(), String>,
     ) -> Result<StringCapacity, String> {
-        if let Some(package) = &self.record.package
-            && package.name == name
+        if let Some(package) = self.record.packages.get(name)
             && package.stamp == stamp
         {
             return Ok(package.string_capacity);
@@ -128,22 +113,18 @@ impl Analysis {
         string_capacity: StringCapacity,
         clean: &dyn Fn(&str) -> Result<(), String>,
     ) -> Result<(), String> {
-        // Another package analysed here may be a dependency of this one, which its crates'
-        // sessions analyse otherwise. It stays recorded until it is cleaned.
-        if let Some(package) = &self.record.package
-            && package.name != name
-        {
-            clean(&package.name)?;
-        }
-        self.record.package = None;
+        // A record that outlived part of what it is of would vouch for it.
+        self.record.packages.remove(name);
         self.write()?;
         clean(name)?;
-        remove_directory(&self.of_package())?;
-        self.record.package = Some(PackageRecord {
-            name: name.to_owned(),
-            stamp: stamp.to_owned(),
-            string_capacity,
-        });
+        remove_directory(&self.package(name).directory)?;
+        self.record.packages.insert(
+            name.to_owned(),
+            PackageRecord {
+                stamp: stamp.to_owned(),
+                string_capacity,
+            },
+        );
         self.write()
     }
 
@@ -158,6 +139,38 @@ impl Analysis {
             .and_then(|()| std::fs::write(&written, text))
             .and_then(|()| std::fs::rename(&written, &self.file))
             .map_err(|error| format!("cannot write {}: {error}", self.file.display()))
+    }
+}
+
+/// What the crates of a package keep of their analysis, in a directory of the package's own.
+pub(super) struct PackageFiles {
+    directory: PathBuf,
+}
+
+impl PackageFiles {
+    /// The package's directory.
+    pub(super) fn directory(&self) -> &Path {
+        &self.directory
+    }
+
+    /// Where each crate keeps how its island is built.
+    pub(super) fn manifests(&self) -> PathBuf {
+        self.directory.join("manifests")
+    }
+
+    /// Where each crate says what it reaches of its dependencies.
+    pub(super) fn reach(&self) -> PathBuf {
+        self.directory.join("reach")
+    }
+
+    /// Where each crate keeps its generated code, in a directory of its own.
+    pub(super) fn generated(&self) -> PathBuf {
+        self.directory.join("generated")
+    }
+
+    /// Where a library packaged to publish says what the package has.
+    pub(super) fn packaged(&self) -> PathBuf {
+        self.directory.join("packaged.json")
     }
 }
 

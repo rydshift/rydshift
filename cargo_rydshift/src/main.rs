@@ -9,8 +9,8 @@ mod toolchain;
 use std::process::ExitCode;
 
 const USAGE: &str = "usage:
-  cargo rydshift build [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
-                       [--backend <name>] [--islands] [--out <dir>]
+  cargo rydshift build [--manifest-path <Cargo.toml>] [-p <package> | --workspace [--exclude <package>]...]
+                       [--target-dir <dir>] [--backend <name>] [--islands] [--out <dir>]
   cargo rydshift compile --backend <name> [--bin] [--islands] <file.rs> --out <dir>
   cargo rydshift package [--manifest-path <Cargo.toml>] [-p <package>] [--target-dir <dir>]
                          [--backend <name>] [--islands] --name <name> [--specifier <specifier>]
@@ -20,7 +20,8 @@ const USAGE: &str = "usage:
   cargo rydshift replay <file>
 
   `build` and `package` write under the target directory, in rydshift/<backend> and
-  rydshift/package/<backend>, without --out. `build`, `compile`, `package`,
+  rydshift/package/<backend>, without --out, and `build --workspace` in
+  rydshift/workspace/<backend>/<package>. `build`, `compile`, `package`,
   `island-toolchain` and `replay` run the driver; `rydshift-driver`
   without arguments says what each does. `install` builds a back end's plugin with the driver's toolchain and lists
   it under RYDSHIFT_HOME, refusing one built against another rydshift_ir.";

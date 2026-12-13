@@ -60,7 +60,7 @@ runtime is a SwiftPM package tested with Swift Testing, on the Swift `.swift-ver
 
 ```bash
 pixi run build
-pixi run rydshift build --manifest-path <Cargo.toml> [-p <package>] [--target-dir <dir>] [--backend <name>] [--islands] [--out <dir>]
+pixi run rydshift build --manifest-path <Cargo.toml> [-p <package> | --workspace [--exclude <package>]...] [--target-dir <dir>] [--backend <name>] [--islands] [--out <dir>]
 pixi run rydshift compile --backend <name> [--bin] [--islands] <file.rs> --out <dir>
 pixi run rydshift package --manifest-path <Cargo.toml> [-p <package>] [--backend <name>] --name <@scope/name> [--specifier <specifier>] [--out <dir>]
 ```

@@ -11,7 +11,7 @@ use rydshift_ir::island::shim::{payloads_module, record_injections, wire_files, 
 
 use super::copies::{copied_position, is_copy};
 use super::session::{given_root, source_files};
-use super::{DEPENDENCIES, HOSTED, read_json};
+use super::{DEPENDENCIES, HOSTED, own_manifests, read_json};
 use crate::driver::tool::for_target;
 
 /// What is written into the crate whose manifest is kept as `name`, compiled with `args`: its
@@ -22,10 +22,11 @@ pub(super) type Written = (Option<Manifest>, PathBuf, Vec<Injection>, Vec<Source
 
 pub(super) fn find_written(
     manifests: &Path,
+    role: Role<'_>,
     name: &str,
     args: &[String],
 ) -> Result<Option<Written>, String> {
-    let Some((manifest, root, injections, files)) = kept_written(manifests, name)? else {
+    let Some((manifest, root, injections, files)) = kept_written(manifests, role, name)? else {
         return Ok(None);
     };
     if manifest.is_none() && !for_target(args) {
@@ -50,15 +51,33 @@ pub(super) fn find_written(
     Ok(given_root(args, &written.1).is_some().then_some(written))
 }
 
-/// What the manifests kept as `name` say is written, at the files the analysis read.
-pub(super) fn kept_written(manifests: &Path, name: &str) -> Result<Option<Written>, String> {
-    let own = [
-        manifests.join(name),
-        manifests.join(DEPENDENCIES).join(name),
-    ]
-    .into_iter()
-    .find(|path| path.is_file());
-    if let Some(path) = own {
+/// What a crate is to the island it is compiled for.
+#[derive(Clone, Copy)]
+pub(super) enum Role<'name> {
+    /// A crate of this package, whose island it is.
+    Package(&'name str),
+    Dependency,
+}
+
+impl Role<'_> {
+    /// Where in `manifests` the manifest of a crate in this role is.
+    pub(super) fn directory(self, manifests: &Path) -> PathBuf {
+        match self {
+            Role::Package(package) => own_manifests(manifests, package),
+            Role::Dependency => manifests.join(DEPENDENCIES),
+        }
+    }
+}
+
+/// What the manifests kept as `name` of a crate that is `role` say is written, at the files the
+/// analysis read.
+pub(super) fn kept_written(
+    manifests: &Path,
+    role: Role<'_>,
+    name: &str,
+) -> Result<Option<Written>, String> {
+    let path = role.directory(manifests).join(name);
+    if path.is_file() {
         let manifest: Manifest = read_json(&path)?;
         let mut injections = manifest.injections.clone();
         injections.extend(record_injections(

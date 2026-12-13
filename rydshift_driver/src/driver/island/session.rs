@@ -19,16 +19,17 @@ use rydshift_ir::island::shim::{ISLAND_FEATURES, PROXY_FEATURES};
 
 use super::super::BINARY_ENV;
 use super::super::callbacks::STABLE_SOLVER;
+use super::super::roles::{is_package, mark};
 use super::super::tool::{PLATFORMS_ENV, declare_tool, for_target, platforms_of};
 use super::super::wrapper::compiled_unchanged;
 use super::binary::BinaryArtifact;
-use super::coherence::take_codecs;
 use super::dep_info::forget_served;
+use super::exports::{provide, read_held};
 use super::patched::{self, Patched};
 use super::random;
 use super::system::AnalysedSystem;
 use super::toolchain::TABLES;
-use super::written::{find_written, reached};
+use super::written::{Role, find_written, reached};
 use crate::resolve::classify::layout::layout_facts;
 
 /// Reads source files from disk, writes into the ones the manifest names, and serves the
@@ -167,7 +168,7 @@ struct Callbacks {
 impl rustc_driver::Callbacks for Callbacks {
     fn config(&mut self, config: &mut Config) {
         super::super::callbacks::stable_solver(config);
-        take_codecs(config);
+        provide(config);
         if let Some(loader) = self.loader.take() {
             config.file_loader = Some(Box::new(loader));
         }
@@ -235,6 +236,10 @@ pub(super) fn value_of<'args>(args: &'args [String], flag: &str) -> Option<&'arg
 /// set aside, and is compiled as it is: a binary's island holds its library whether or not
 /// the library has island functions of its own.
 pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCode {
+    if let Err(message) = read_held() {
+        eprintln!("error: {message}");
+        return ExitCode::FAILURE;
+    }
     let rustc_args = args.get(1..).unwrap_or_default();
     let unit = match value_of(rustc_args, "--crate-type") {
         Some("bin") => Unit::Binary,
@@ -244,6 +249,14 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         .unwrap_or_default()
         .to_owned();
     let name = manifest_file_name(unit, &crate_name);
+    let package = match own_package(rustc_args) {
+        Ok(package) => package,
+        Err(message) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+    };
+    let role = package.as_deref().map_or(Role::Dependency, Role::Package);
     if let Err(message) = rewrite_binary(&mut args, unit, &crate_name) {
         eprintln!("error: {message}");
         return ExitCode::FAILURE;
@@ -273,23 +286,26 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     };
     // A crate of the package's manifest, or else a dependency's, or else one that has only
     // codecs written into it, or only a backend, or only patches, or only its own system.
-    let (manifest, root, mut injections, files) =
-        match (find_written(manifests, &name, &args), &backend, &patched) {
-            (Ok(Some(found)), _, _) => found,
-            (Ok(None), None, None) if system.is_some() => {
-                let root = source_files(&args).next().map(PathBuf::from);
-                (None, root.unwrap_or_default(), Vec::new(), Vec::new())
-            }
-            (Ok(None), Some(backend), _) => {
-                (None, backend.injection.file.clone(), Vec::new(), Vec::new())
-            }
-            (Ok(None), None, Some(patched)) => (None, patched.root.clone(), Vec::new(), Vec::new()),
-            (Ok(None), None, None) => return compiled_as_it_is(args),
-            (Err(message), _, _) => {
-                eprintln!("error: {message}");
-                return ExitCode::FAILURE;
-            }
-        };
+    let (manifest, root, mut injections, files) = match (
+        find_written(manifests, role, &name, &args),
+        &backend,
+        &patched,
+    ) {
+        (Ok(Some(found)), _, _) => found,
+        (Ok(None), None, None) if system.is_some() => {
+            let root = source_files(&args).next().map(PathBuf::from);
+            (None, root.unwrap_or_default(), Vec::new(), Vec::new())
+        }
+        (Ok(None), Some(backend), _) => {
+            (None, backend.injection.file.clone(), Vec::new(), Vec::new())
+        }
+        (Ok(None), None, Some(patched)) => (None, patched.root.clone(), Vec::new(), Vec::new()),
+        (Ok(None), None, None) => return compiled_as_it_is(args),
+        (Err(message), _, _) => {
+            eprintln!("error: {message}");
+            return ExitCode::FAILURE;
+        }
+    };
     if let Some(backend) = backend {
         args.extend(backend.flags);
         injections.push(backend.injection);
@@ -373,6 +389,20 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         return ExitCode::FAILURE;
     }
     code
+}
+
+/// The package the crate of these rustc arguments is of, where the island is the package's: its
+/// unit is marked as one.
+fn own_package(rustc_args: &[String]) -> Result<Option<String>, String> {
+    if !is_package() || !for_target(rustc_args) {
+        return Ok(None);
+    }
+    if let Some(out_dir) = value_of(rustc_args, "--out-dir") {
+        mark(Path::new(out_dir))?;
+    }
+    std::env::var("CARGO_PKG_NAME")
+        .map(Some)
+        .map_err(|error| format!("rydshift: cargo names no package of an island's crate: {error}"))
 }
 
 /// The files of Rust source among `args`.

@@ -17,8 +17,8 @@ read once into its crate and names (`island/path.rs`), handed to the wrapper as
 `RYDSHIFT_ISLANDS`, and matched against the items of its crate (`resolve/classify/forced.rs`):
 a path that names nothing, several items, or an item that cannot be an island by name (a
 constant, a static, a generic function, one written in a function, a method its trait
-provides) is an error, and so is a crate the package does not have, or `[island]` without
-the opt-in. `jobs` is how many crates the island's build compiles at once, its cargo's
+provides) is an error, and so is a crate the package does not have, or for settings at the
+workspace's root no package of it has, or `[island]` without the opt-in. `jobs` is how many crates the island's build compiles at once, its cargo's
 `--jobs`, which is cargo's own count when it is absent: an optimized compilation of a large crate
 takes several times the memory its analysis does, so a machine that analyses two crates at once
 may compile only one. It changes nothing the analysis keeps. Unknown keys are errors.
@@ -80,7 +80,7 @@ crate of the package decides it from its own code and what the crates it links s
 reads (`CapacityReads`, in `Resolved::generate`) and says so in its reach; where the package's binary reads it and its
 library, analysed first, could not see that, the build analyses the package's crates again
 with `RYDSHIFT_STRING_CAPACITY` set, and generates the dependencies deciding it alike
-(`driver/build.rs`, `driver/dependencies.rs`).
+(`driver/build/`, `driver/dependencies.rs`).
 
 How a TypeScript program holds its integers is `holding` (`IntegerHolding`). Under `bigint`,
 `isize` and `usize` are bigints (the runtime's `UsizeWide` and `IsizeWide`), and the runtime still
@@ -266,6 +266,30 @@ crate that loads one address the same instance, so a program has one copy of eac
 uses `rustc_private`, so bumping the pin can require changes wherever compiler
 APIs moved, and in `resolve/format.rs` if the `format_args!` template encoding changed.
 
+## Building a workspace
+
+`build --workspace` builds every package of the workspace that has a library or a binary, but those
+`--exclude` names, each into `<out>/<package>` and by default under `rydshift/workspace/<backend>/`.
+Each is translated as a build of it alone translates it, with two differences: the features of
+every dependency are chosen for the whole workspace, as `cargo build --workspace` chooses them
+(cargo's `resolver.feature-unification`), and what the packages depend on is shared. A dependency is
+analysed once, and compiled once for each target an island of the workspace has. A build script
+or a procedural macro is compiled once for the analysis and the islands together, as both give the
+host the same profile. A build of one package with `-p` keeps to that package's features, and
+packages built so in turn share what they happen to build alike.
+
+A library other members depend on is two things: a crate of its own package, whose generated code
+is the package's, and a dependency, whose IR keeps more in the island for the crates that link it.
+It is analysed as each, once, and so compiled into islands as each, once. Cargo tells the two apart
+by a flag no code reads on the crates of the package a run is for (`driver/roles.rs`), so neither
+replaces the other, and a package built after another discards nothing of it.
+
+The islands are built once every package is analysed. What any of them writes into a dependency is
+written into it together (`driver/island/shared.rs`), so it is compiled once, and an island exports
+of it only the functions of crates it holds (`island/exports.rs`), which leaves its linker to drop
+the rest. Two packages that reach two versions of one crate, each with something written in, cannot
+share, as an island knows its crates by name, and their islands are built one after the other.
+
 ## Resuming a build
 
 A build that stopped, at an error, a kill or a timeout, goes on from the crates it finished when it
@@ -274,13 +298,14 @@ in `<target dir>/rydshift/cache/`, before any crate is analysed there, so what c
 in it was done under that record.
 
 - A dependency is analysed again when its source changes, or when the sources the analysis is
-  compiled from, what the back end says it can do, the opt-in, `[island]`, `[translation]` or the
-  registry do. The driver's build script hashes those sources without their comments, and without
+  compiled from, what the back end says it can do, the opt-in, `[translation]` or the registry do. The driver's build script hashes those sources without their comments, and without
   what runs around the analysis: the build itself and the island's (`build/sources.rs`).
-- A crate of the package is analysed and generated again when its source or anything it depends on
-  changes, or when the driver or the back end is rebuilt. Each keeps its generated code in the
-  directory, which a build copies to where it writes, so a library is kept when a binary after it
-  fails.
+- A crate of a package is analysed and generated again when its source or anything it depends on
+  changes, or when `[island]` does or the driver or the back end is rebuilt. Each keeps its
+  generated code in the directory, under its package's name, which a build copies to where it
+  writes, so a library is kept when a binary after it fails. Cargo keeps a unit for each set of
+  features and dependencies a crate was built with, and the package the code of the last, so a unit
+  that did not make that code is run again (`driver/build/check.rs`).
 - An island is compiled crate by crate, each kept as soon as it is done, and a built island is
   kept while nothing it is made of changes (`island/cache.rs`).
 

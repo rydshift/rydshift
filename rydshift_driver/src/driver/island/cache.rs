@@ -1,19 +1,22 @@
 //! What an island's target directory keeps between builds. Cargo sees neither what is written
 //! into a crate nor the island's settings, so the directory is emptied when the settings change,
-//! and a crate whose manifests changed is removed from it, to be compiled again, as are the
-//! package's where the driver that compiles them changed; every other crate stays compiled, and
+//! and a crate whose manifests changed is removed from it, to be compiled again, as are a
+//! package's own where the driver that compiles them changed; every other crate stays compiled, and
 //! an island of a build that stopped after it stays built.
 
 use std::collections::BTreeMap;
+use std::fmt;
 use std::hash::{DefaultHasher, Hash, Hasher};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use rydshift_ir::island::manifest::Manifest;
 
+use super::HOSTED;
 use super::copies::hash_copies;
 use super::patched::hash_patches;
-use super::written::kept_written;
-use super::{DEPENDENCIES, HOSTED};
+use super::written::{Role, kept_written};
+use crate::driver::resume::remove_directory;
+use crate::driver::roles::{Units, forget_units};
 
 /// The settings an island's target directory was compiled with.
 pub(super) fn island_cache_stamp(manifest: &Manifest, rust_flags: &[String]) -> String {
@@ -29,265 +32,281 @@ pub(super) fn island_cache_stamp(manifest: &Manifest, rust_flags: &[String]) -> 
     format!("{:016x}", hasher.finish())
 }
 
-/// Readies `kept`, the island's target directory, for a build with the settings `stamp` of the
-/// crates whose manifests are under `manifests`: emptied where its settings were others, and
-/// otherwise rid of each crate whose manifests are not those it was compiled with. `package`'s
-/// crates, whose sessions are the driver `sessions` names, and the island `artifact_path` go where
-/// the package's manifests or those sessions changed, or the island is not there.
+/// Crates something is written into, which are compiled again when it changes.
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
+enum Injected {
+    /// The crates of a package whose islands are its own.
+    Package(String),
+    /// A dependency with island functions.
+    Dependency(String),
+    /// A crate with codecs written into it alone, whatever it is to an island.
+    Hosted(String),
+}
+
+impl Injected {
+    fn units(&self) -> Units<'_> {
+        match self {
+            Injected::Package(name) => Units::Package(name),
+            Injected::Dependency(name) => Units::Dependency(name),
+            Injected::Hosted(name) => Units::Library(name),
+        }
+    }
+
+    /// The crates the word `kind` and `name` say, as `Display` writes them.
+    fn of(kind: &str, name: &str) -> Option<Injected> {
+        let name = name.to_owned();
+        match kind {
+            "package" => Some(Injected::Package(name)),
+            "dependency" => Some(Injected::Dependency(name)),
+            "hosted" => Some(Injected::Hosted(name)),
+            _ => None,
+        }
+    }
+}
+
+impl fmt::Display for Injected {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Injected::Package(name) => write!(formatter, "package {name}"),
+            Injected::Dependency(name) => write!(formatter, "dependency {name}"),
+            Injected::Hosted(name) => write!(formatter, "hosted {name}"),
+        }
+    }
+}
+
+/// Readies `kept`, the island's target directory, for a build with the settings `stamp` of an
+/// island of `package`, its crates' manifests under `manifests`: emptied where its settings were
+/// others, and otherwise rid of each crate whose manifests are not those it was compiled with, and
+/// of the package's own where their sessions are not the driver `sessions` names. What was
+/// written into another package's own crates is that package's to compare.
 pub(super) fn prepare_island_target_dir(
     kept: &Path,
     manifests: &Path,
     package: &str,
-    artifact_path: &Path,
     stamp: &str,
     sessions: &str,
 ) -> Result<(), String> {
-    let package = package.replace('-', "_");
-    let sessions_file = kept.join("sessions.txt");
     let stamp_file = kept.join("island.stamp");
     let injected_file = kept.join("injected.txt");
-    let current = injected_crates(manifests, &package)?;
-    let stamp_matches = match std::fs::read_to_string(&stamp_file) {
-        Ok(existing) => existing == stamp,
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => false,
-        Err(error) => return Err(format!("cannot read {}: {error}", stamp_file.display())),
-    };
-    if stamp_matches {
-        let previous = match std::fs::read_to_string(&injected_file) {
-            Ok(previous) => read_injected(&previous),
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => BTreeMap::new(),
-            Err(error) => return Err(format!("cannot read {}: {error}", injected_file.display())),
-        };
-        let mut purged = changed(&previous, &current);
-        let same_sessions = match std::fs::read_to_string(&sessions_file) {
-            Ok(existing) => existing == sessions,
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => false,
-            Err(error) => return Err(format!("cannot read {}: {error}", sessions_file.display())),
-        };
-        if !same_sessions || !artifact_path.exists() {
-            purged.push(package.clone());
-        }
-        // The list goes before anything it vouches for: a build stopped here purges again.
-        remove_file(&injected_file)?;
-        if purged.contains(&package) {
-            remove_file(artifact_path)?;
-        }
-        purge(&kept.join("debug"), &purged)?;
+    let mut current = injected_crates(manifests, package, sessions)?;
+    let stamp_matches = read(&stamp_file)?.is_some_and(|existing| existing == stamp);
+    let previous = if stamp_matches {
+        read(&injected_file)?
+            .map_or_else(|| Some(BTreeMap::new()), |written| read_injected(&written))
     } else {
-        match std::fs::remove_dir_all(kept) {
-            Ok(()) => {}
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-            Err(error) => return Err(format!("cannot remove {}: {error}", kept.display())),
+        None
+    };
+    match previous {
+        Some(previous) => {
+            let own = Injected::Package(package.to_owned());
+            current.extend(
+                previous
+                    .iter()
+                    .filter(|(injected, _)| {
+                        matches!(injected, Injected::Package(_)) && **injected != own
+                    })
+                    .map(|(injected, hash)| (injected.clone(), *hash)),
+            );
+            let purged = changed(&previous, &current);
+            if purged.is_empty() {
+                return Ok(());
+            }
+            // The list goes before anything it vouches for: a build stopped here purges again.
+            let vouched: BTreeMap<Injected, u64> = previous
+                .into_iter()
+                .filter(|(injected, _)| !purged.contains(injected))
+                .collect();
+            write(&injected_file, &written_injected(&vouched))?;
+            let units: Vec<Units<'_>> = purged.iter().map(Injected::units).collect();
+            forget_units(&kept.join("debug"), &units)?;
         }
-        std::fs::create_dir_all(kept)
-            .map_err(|error| format!("cannot create {}: {error}", kept.display()))?;
-        std::fs::write(&stamp_file, stamp)
-            .map_err(|error| format!("cannot write {}: {error}", stamp_file.display()))?;
+        None => {
+            remove_directory(kept)?;
+            std::fs::create_dir_all(kept)
+                .map_err(|error| format!("cannot create {}: {error}", kept.display()))?;
+            write(&injected_file, "")?;
+            write(&stamp_file, stamp)?;
+        }
     }
-    std::fs::write(&sessions_file, sessions)
-        .map_err(|error| format!("cannot write {}: {error}", sessions_file.display()))?;
-    std::fs::write(&injected_file, written_injected(&current))
-        .map_err(|error| format!("cannot write {}: {error}", injected_file.display()))
+    write(&injected_file, &written_injected(&current))
 }
 
-/// Each crate something is written into, by its name, with a hash of its manifests: every crate
-/// of `package`, which cargo compiles in one directory, by the package's.
-fn injected_crates(manifests: &Path, package: &str) -> Result<BTreeMap<String, u64>, String> {
-    let mut hashers: BTreeMap<String, DefaultHasher> = BTreeMap::new();
-    for directory in [
-        manifests.to_path_buf(),
-        manifests.join(DEPENDENCIES),
-        manifests.join(HOSTED),
+/// Crates something is written into, with a hash of it.
+type Hashes = BTreeMap<Injected, u64>;
+
+/// What is written into each crate under `manifests`: the crates of `package`, whose sessions are
+/// the driver `sessions` names, the dependencies, and the crates with codecs written into them.
+fn injected_crates(manifests: &Path, package: &str, sessions: &str) -> Result<Hashes, String> {
+    let mut own = DefaultHasher::new();
+    sessions.hash(&mut own);
+    let role = Role::Package(package);
+    for (_, file) in kept_in(&role.directory(manifests))? {
+        hash_written(manifests, role, &file, &mut own)?;
+    }
+    let mut hashes = BTreeMap::from([(Injected::Package(package.to_owned()), own.finish())]);
+    let dependencies = Role::Dependency.directory(manifests);
+    for (directory, injected) in [
+        (dependencies, Injected::Dependency as fn(String) -> Injected),
+        (manifests.join(HOSTED), Injected::Hosted),
     ] {
-        let entries = match std::fs::read_dir(&directory) {
-            Ok(entries) => entries,
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
-            Err(error) => return Err(format!("cannot read {}: {error}", directory.display())),
-        };
-        let mut files = Vec::new();
-        for entry in entries {
-            let entry =
-                entry.map_err(|error| format!("cannot read {}: {error}", directory.display()))?;
-            files.push(entry.path());
-        }
-        files.sort();
-        for file in files {
-            let Some(crate_name) = file
-                .file_name()
-                .and_then(|name| name.to_str())
-                .and_then(|name| name.strip_suffix(".json"))
-                .and_then(|stem| {
-                    stem.strip_prefix("lib-")
-                        .or_else(|| stem.strip_prefix("bin-"))
-                })
-            else {
-                continue;
-            };
-            let bytes = std::fs::read(&file)
-                .map_err(|error| format!("cannot read {}: {error}", file.display()))?;
-            let name = if directory == manifests {
-                package.to_owned()
-            } else {
-                crate_name.replace('-', "_")
-            };
-            let hasher = hashers.entry(name).or_default();
-            file.hash(hasher);
-            bytes.hash(hasher);
-            // What is written into the crate is made of its manifest by this driver, and is no
-            // file cargo could look at.
-            let written = file
-                .file_name()
-                .and_then(|name| name.to_str())
-                .map_or(Ok(None), |name| kept_written(manifests, name))?;
-            if let Some((_, _, injections, files)) = written {
-                for injection in injections {
-                    injection.source.hash(hasher);
-                }
-                for served in files {
-                    served.source.hash(hasher);
-                }
-            }
+        for (crate_name, file) in kept_in(&directory)? {
+            let mut hasher = DefaultHasher::new();
+            hash_written(manifests, Role::Dependency, &file, &mut hasher)?;
+            hashes.insert(injected(crate_name), hasher.finish());
         }
     }
-    Ok(hashers
-        .into_iter()
-        .map(|(name, hasher)| (name, hasher.finish()))
-        .collect())
+    Ok(hashes)
 }
 
-/// The crates of `injected.txt`, a line `<crate> <hash>` each; a line without a hash is a crate
-/// whose manifests are not known.
-fn read_injected(text: &str) -> BTreeMap<String, Option<u64>> {
-    text.lines()
-        .filter(|line| !line.is_empty())
-        .map(|line| match line.split_once(' ') {
-            Some((name, hash)) => (name.to_owned(), u64::from_str_radix(hash, 16).ok()),
-            None => (line.to_owned(), None),
-        })
-        .collect()
-}
-
-fn written_injected(crates: &BTreeMap<String, u64>) -> String {
-    crates
-        .iter()
-        .map(|(name, hash)| format!("{name} {hash:016x}\n"))
-        .collect()
-}
-
-/// The crates whose manifests differ between `previous` and `current`, or that are in one alone.
-fn changed(
-    previous: &BTreeMap<String, Option<u64>>,
-    current: &BTreeMap<String, u64>,
-) -> Vec<String> {
-    let mut changed: Vec<String> = current
-        .iter()
-        .filter(|(name, hash)| previous.get(*name) != Some(&Some(**hash)))
-        .map(|(name, _)| name.clone())
-        .collect();
-    changed.extend(
-        previous
-            .keys()
-            .filter(|name| !current.contains_key(*name))
-            .cloned(),
-    );
-    changed
-}
-
-fn remove_file(path: &Path) -> Result<(), String> {
-    match std::fs::remove_file(path) {
-        Ok(()) => Ok(()),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
-        Err(error) => Err(format!("cannot remove {}: {error}", path.display())),
-    }
-}
-
-/// Removes from `debug`, the profile directory of a target, what cargo compiled of each crate of
-/// `crates`: its package's directory under `build`, which holds its fingerprints and outputs,
-/// and its incremental sessions.
-pub(in crate::driver) fn purge(debug: &Path, crates: &[String]) -> Result<(), String> {
-    let kinds: [(&str, fn(&str) -> Option<String>); 2] =
-        [("build", package_crate), ("incremental", session_crate)];
-    for (directory, crate_of) in kinds {
-        let directory = debug.join(directory);
-        let entries = match std::fs::read_dir(&directory) {
-            Ok(entries) => entries,
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
-            Err(error) => return Err(format!("cannot read {}: {error}", directory.display())),
+/// The crate each manifest in `directory` is of, and the name it is kept as, in order.
+fn kept_in(directory: &Path) -> Result<Vec<(String, String)>, String> {
+    let entries = match std::fs::read_dir(directory) {
+        Ok(entries) => entries,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(error) => return Err(format!("cannot read {}: {error}", directory.display())),
+    };
+    let mut kept = Vec::new();
+    for entry in entries {
+        let entry =
+            entry.map_err(|error| format!("cannot read {}: {error}", directory.display()))?;
+        let Ok(file) = entry.file_name().into_string() else {
+            continue;
         };
-        for entry in entries {
-            let entry =
-                entry.map_err(|error| format!("cannot read {}: {error}", directory.display()))?;
-            let Some(name) = entry.file_name().to_str().and_then(crate_of) else {
-                continue;
-            };
-            if crates.contains(&name) {
-                let path = entry.path();
-                match std::fs::remove_dir_all(&path) {
-                    Ok(()) => {}
-                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-                    Err(error) => return Err(format!("cannot remove {}: {error}", path.display())),
-                }
-            }
-        }
+        let crate_name = file
+            .strip_suffix(".json")
+            .and_then(|stem| stem.split_once('-'))
+            .map(|(_, crate_name)| crate_name.to_owned());
+        kept.extend(crate_name.map(|crate_name| (crate_name, file)));
+    }
+    kept.sort();
+    Ok(kept)
+}
+
+/// Hashes what compiles the crate kept as `file`: its manifest, but for what was generated of it
+/// and where, and what this driver writes into the crate of it, which is no file cargo could look
+/// at.
+fn hash_written(
+    manifests: &Path,
+    role: Role<'_>,
+    file: &str,
+    hasher: &mut DefaultHasher,
+) -> Result<(), String> {
+    file.hash(hasher);
+    let Some((manifest, root, injections, files)) = kept_written(manifests, role, file)? else {
+        return Ok(());
+    };
+    if let Some(manifest) = manifest {
+        let compiled = Manifest {
+            artifact: PathBuf::new(),
+            output: Vec::new(),
+            ..manifest
+        };
+        serde_json::to_string(&compiled)
+            .map_err(|error| format!("cannot compare what is written into {file}: {error}"))?
+            .hash(hasher);
+    }
+    root.hash(hasher);
+    for injection in injections {
+        injection.file.hash(hasher);
+        injection.source.hash(hasher);
+    }
+    for served in files {
+        served.path.hash(hasher);
+        served.source.hash(hasher);
     }
     Ok(())
 }
 
-/// The crate of a package's directory under `build`, which is named for the package.
-fn package_crate(directory: &str) -> Option<String> {
-    Some(directory.replace('-', "_"))
+/// The crates of `injected.txt`, a line each of what they are to an island, their name and the
+/// hash of what is written into them, or nothing where it is no such list.
+fn read_injected(text: &str) -> Option<Hashes> {
+    text.lines()
+        .map(|line| {
+            let mut parts = line.split(' ');
+            let injected = Injected::of(parts.next()?, parts.next()?)?;
+            let hash = u64::from_str_radix(parts.next()?, 16).ok()?;
+            Some((injected, hash))
+        })
+        .collect()
 }
 
-/// The crate of an incremental session's directory, `<crate>-<hash>`.
-fn session_crate(directory: &str) -> Option<String> {
-    directory
-        .rsplit_once('-')
-        .map(|(crate_name, _)| crate_name.to_owned())
+fn written_injected(crates: &Hashes) -> String {
+    crates
+        .iter()
+        .map(|(injected, hash)| format!("{injected} {hash:016x}\n"))
+        .collect()
+}
+
+/// The crates whose hashes differ between `previous` and `current`, or that are in one alone.
+fn changed(previous: &Hashes, current: &Hashes) -> Vec<Injected> {
+    current
+        .iter()
+        .filter(|(injected, hash)| previous.get(*injected) != Some(*hash))
+        .map(|(injected, _)| injected)
+        .chain(
+            previous
+                .keys()
+                .filter(|injected| !current.contains_key(*injected)),
+        )
+        .cloned()
+        .collect()
+}
+
+/// The text of `path`, where there is one.
+fn read(path: &Path) -> Result<Option<String>, String> {
+    match std::fs::read_to_string(path) {
+        Ok(text) => Ok(Some(text)),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(format!("cannot read {}: {error}", path.display())),
+    }
+}
+
+fn write(path: &Path, text: &str) -> Result<(), String> {
+    std::fs::write(path, text).map_err(|error| format!("cannot write {}: {error}", path.display()))
 }
 
 #[cfg(test)]
 mod tests {
     use std::collections::BTreeMap;
 
-    use super::{changed, package_crate, read_injected, session_crate, written_injected};
+    use super::{Hashes, Injected, changed, read_injected, written_injected};
+
+    fn dependency(name: &str) -> Injected {
+        Injected::Dependency(name.to_owned())
+    }
 
     #[test]
     fn a_crate_is_purged_only_where_its_manifests_changed() {
-        let current = BTreeMap::from([
-            ("chrono".to_owned(), 1_u64),
-            ("evenframe_core".to_owned(), 2),
-            ("toml".to_owned(), 3),
+        let current: Hashes = BTreeMap::from([
+            (dependency("chrono"), 1),
+            (dependency("toml"), 3),
+            (Injected::Package("evenframe_core".to_owned()), 2),
         ]);
-        let previous = read_injected(&written_injected(&BTreeMap::from([
-            ("chrono".to_owned(), 1_u64),
-            ("evenframe_core".to_owned(), 5),
-            ("uuid".to_owned(), 4),
-        ])));
+        let written = written_injected(&BTreeMap::from([
+            (dependency("chrono"), 1),
+            (dependency("uuid"), 4),
+            (Injected::Package("evenframe_core".to_owned()), 5),
+            (Injected::Hosted("toml".to_owned()), 3),
+        ]));
+        let previous = read_injected(&written).expect("the list that was written");
         let mut purged = changed(&previous, &current);
         purged.sort();
-        assert_eq!(purged, ["evenframe_core", "toml", "uuid"]);
+        assert_eq!(
+            purged,
+            [
+                Injected::Package("evenframe_core".to_owned()),
+                dependency("toml"),
+                dependency("uuid"),
+                Injected::Hosted("toml".to_owned()),
+            ]
+        );
+        assert_eq!(changed(&current, &current), []);
     }
 
     #[test]
-    fn a_crate_kept_without_a_hash_is_purged() {
-        let current = BTreeMap::from([("chrono".to_owned(), 1_u64)]);
-        assert_eq!(changed(&read_injected("chrono\n"), &current), ["chrono"]);
-    }
-
-    #[test]
-    fn a_directory_names_its_crate_exactly() {
-        assert_eq!(
-            package_crate("aho-corasick").as_deref(),
-            Some("aho_corasick")
-        );
-        assert_eq!(
-            session_crate("surrealdb_core-2lv2qz0f4w3z6").as_deref(),
-            Some("surrealdb_core")
-        );
-        assert_ne!(
-            package_crate("evenframe_core").as_deref(),
-            Some("evenframe")
-        );
-        assert_ne!(package_crate("toml_edit").as_deref(), Some("toml"));
+    fn a_list_that_is_not_one_vouches_for_nothing() {
+        assert_eq!(read_injected(""), Some(BTreeMap::new()));
+        assert_eq!(read_injected("chrono 0000000000000001\n"), None);
+        assert_eq!(read_injected("dependency chrono\n"), None);
     }
 }

@@ -141,6 +141,11 @@ impl Config {
         })
     }
 
+    /// Whether the settings are those beside a manifest in `directory`.
+    pub(super) fn is_beside(&self, directory: &Path) -> bool {
+        self.from.as_deref().and_then(Path::parent) == Some(directory)
+    }
+
     fn read(path: &Path, text: &str) -> Result<Config, String> {
         let config =
             Config::parse(text).map_err(|error| format!("invalid {}: {error}", path.display()))?;

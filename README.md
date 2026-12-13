@@ -219,10 +219,12 @@ beside the manifest (`backend = "swift"`); a build that names none is an error:
 ```bash
 pixi run rydshift build --backend typescript --manifest-path path/to/Cargo.toml --out out/
 pixi run rydshift build --backend swift -p my_crate --out out/      # one package of a workspace
+pixi run rydshift build --backend swift --workspace --out out/      # every package, each in out/<package>/
 ```
 
-Without `--out` a build writes to `rydshift/<backend>/` in the package's target directory,
-emptied first, and says where it wrote. For TypeScript a library's root module is `out/index.ts`, its module `a::b` is
+Without `--out` a build writes to `rydshift/<backend>/` in the package's target directory, or
+`rydshift/workspace/<backend>/` with `--workspace`, emptied first, and says where it wrote. The
+packages of a workspace built together share each dependency, analysed and compiled once. For TypeScript a library's root module is `out/index.ts`, its module `a::b` is
 `out/a/b.ts`, and a binary's root module is `out/bin/<name>.ts`, which runs `main`
 when executed (`deno run -A out/bin/my_tool.ts`). For Swift a library's root module
 is `out/lib.swift`, its module `a::b` is `out/a.b.swift` (a Swift module rejects two
