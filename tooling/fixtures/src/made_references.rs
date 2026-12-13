@@ -55,6 +55,10 @@ impl Slot<'_, i32> {
     }
 }
 impl<Value: Clone, const N: usize> Slot<'_, [Value; N]> {
+    #[expect(
+        clippy::unused_enumerate_index,
+        reason = "the pairs an enumeration makes of the borrows"
+    )]
     fn fill(self, value: &Value) -> usize {
         for (_, place) in self.0[..].iter_mut().enumerate() {
             *place = value.clone();

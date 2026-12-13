@@ -124,6 +124,7 @@ fn outcomes(pair: &mut (Result<Part, String>, Option<Result<u32, Part>>)) -> Str
     }
 }
 
+#[expect(clippy::type_complexity, reason = "enums held in enums and a tuple")]
 fn tagged(
     pair: (
         Option<Cow<'_, str>>,

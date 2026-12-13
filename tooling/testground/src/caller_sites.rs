@@ -245,6 +245,14 @@ impl From<u8> for Named {
     }
 }
 
+#[expect(
+    clippy::unnecessary_map_on_constructor,
+    reason = "`map` is what calls the callable"
+)]
+#[expect(
+    clippy::unnecessary_literal_unwrap,
+    reason = "`unwrap_or_else` is what calls the closure"
+)]
 fn library_calls() {
     let closure = #[track_caller]
     |value: u8| {

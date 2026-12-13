@@ -28,6 +28,19 @@ impl Drop for Dropped {
     }
 }
 
+#[expect(
+    clippy::double_ended_iterator_last,
+    reason = "`last` is what calls the closure for each item"
+)]
+#[expect(
+    clippy::manual_inspect,
+    reason = "`map` is what calls the tracked closure"
+)]
+#[expect(clippy::map_clone, reason = "a map under another is what is zipped")]
+#[expect(
+    clippy::unnecessary_fold,
+    reason = "`fold` is what steps the mapped iterator"
+)]
 pub fn main() {
     let tracked = #[track_caller]
     |value: u8| {

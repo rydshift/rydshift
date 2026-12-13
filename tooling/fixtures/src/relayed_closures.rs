@@ -5,6 +5,10 @@
 
 use std::panic::Location;
 
+#[expect(
+    clippy::unnecessary_map_on_constructor,
+    reason = "`map` is what calls the callable"
+)]
 fn mapped<Call: FnOnce(u8) -> u32>(call: Call) -> Option<u32> {
     Some(1).map(call)
 }
@@ -15,6 +19,10 @@ fn either<Call: Fn(u8) -> u32 + Clone>(call: Call) -> u32 {
     call(1) + Some(2).map(call.clone()).unwrap_or(0) + Some(3).map(&call).unwrap_or(0)
 }
 #[track_caller]
+#[expect(
+    clippy::unnecessary_literal_unwrap,
+    reason = "`unwrap_or_else` is what calls the closure"
+)]
 fn here<Call: FnOnce() -> u32>(call: Call) -> u32 {
     None.unwrap_or_else(call)
 }
@@ -31,6 +39,10 @@ trait Apply {
     fn apply(self) -> u32;
 }
 impl<Call: FnOnce() -> u32> Apply for Call {
+    #[expect(
+        clippy::unnecessary_literal_unwrap,
+        reason = "`unwrap_or_else` is what calls the closure"
+    )]
     fn apply(self) -> u32 {
         None.unwrap_or_else(self)
     }

@@ -3,6 +3,10 @@
 
 use fixtures_dependency_base::sealed::{Finds, Reach, Shown, found, shown};
 
+#[expect(
+    clippy::needless_borrows_for_generic_args,
+    reason = "a borrow is what is handed on"
+)]
 pub fn main() {
     let reach = Reach { start: 1, end: 4 };
     println!("{} {}", found("sealed", reach), found("sealed", &reach));

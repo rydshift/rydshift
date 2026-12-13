@@ -39,6 +39,10 @@ impl Holder for Local {
     }
 }
 
+#[expect(
+    clippy::needless_borrows_for_generic_args,
+    reason = "a borrow is what is handed on"
+)]
 pub fn main() {
     println!("{}", measured(&Local));
     println!("{}", Local.hold(1_u8).0.1);

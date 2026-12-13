@@ -16,6 +16,10 @@ fn tracked_through<Call: FnOnce() -> u32>(call: Call) -> u32 {
     defaulted(call)
 }
 
+#[expect(
+    clippy::needless_borrows_for_generic_args,
+    reason = "a borrow is what is handed on"
+)]
 pub fn main() {
     let tracked = #[track_caller]
     |value: u8| {

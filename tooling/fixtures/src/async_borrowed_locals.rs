@@ -160,6 +160,10 @@ fn unfinished() {
     println!("{steps}");
 }
 
+#[expect(
+    clippy::needless_late_init,
+    reason = "a variable given its value in a branch"
+)]
 fn later_given() {
     let number;
     if std::env::args().count() > 100 {

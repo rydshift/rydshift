@@ -7,30 +7,38 @@ struct Counter {
     count: i32,
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn items<Value>(list: &mut Vec<Value>) -> std::slice::IterMut<'_, Value> {
     list.iter_mut()
 }
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn opaque<Value>(list: &mut Vec<Value>) -> impl Iterator<Item = &mut Value> {
     list.iter_mut().rev()
 }
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn boxed<Value>(list: &mut Vec<Value>) -> Box<dyn Iterator<Item = &mut Value> + '_> {
     Box::new(list.iter_mut())
 }
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn gathered<Value>(list: &mut Vec<Value>) -> Vec<&mut Value> {
     list.iter_mut().collect()
 }
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn tried<Value>(list: &mut Vec<Value>) -> Result<&mut Value, String> {
     list.first_mut().ok_or_else(|| "none".to_string())
 }
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn failed<Value>(list: &mut Vec<Value>) -> Result<i32, &mut Value> {
     match list.first_mut() {
         Some(first) => Err(first),
         None => Ok(1),
     }
 }
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn paired<Value>(list: &mut Vec<Value>) -> Option<(&mut Value, usize)> {
     list.first_mut().map(|first| (first, 3))
 }
+#[expect(clippy::redundant_allocation, reason = "a borrow held in a box")]
 fn held<Value>(value: &mut Value) -> Box<&mut Value> {
     Box::new(value)
 }
@@ -61,6 +69,7 @@ impl<'a, Value> Iterator for Walk<'a, Value> {
         self.rest.next()
     }
 }
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn walk<Value>(list: &mut Vec<Value>) -> Walk<'_, Value> {
     Walk {
         rest: list.iter_mut(),

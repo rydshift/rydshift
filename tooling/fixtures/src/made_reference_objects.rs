@@ -240,26 +240,32 @@ fn taken<Value>(value: Option<&mut Value>, with: Value) -> bool {
     }
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn reversed<Value>(values: &mut Vec<Value>) -> VecDeque<&mut Value> {
     values.iter_mut().rev().collect()
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn keyed<Value>(values: &mut Vec<Value>) -> BTreeMap<usize, &mut Value> {
     values.iter_mut().enumerate().collect()
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn each<Value>(values: &mut Vec<Value>) -> std::slice::IterMut<'_, Value> {
     values.iter_mut()
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn skipping<Value>(values: &mut Vec<Value>) -> impl Iterator<Item = &mut Value> {
     values.iter_mut().skip(1)
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn counted<Value>(values: &mut Vec<Value>) -> impl Iterator<Item = (usize, &mut Value)> {
     values.iter_mut().enumerate()
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn paired<'a, Value>(
     values: &'a mut Vec<Value>,
     others: &'a mut Vec<Value>,
@@ -267,6 +273,7 @@ fn paired<'a, Value>(
     values.iter_mut().zip(others.iter_mut())
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn chained<'a, Value>(
     values: &'a mut Vec<Value>,
     others: &'a mut Vec<Value>,
@@ -280,6 +287,7 @@ fn chained<'a, Value>(
         .fuse()
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn boxed<'a, Value>(values: &'a mut Vec<Value>) -> Box<dyn Iterator<Item = &'a mut Value> + 'a> {
     Box::new(values.iter_mut())
 }
@@ -296,6 +304,7 @@ fn stepped<'a, Value: 'a>(
     count
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn lent<Value>(values: &mut Vec<Value>, read: impl Fn(&mut Vec<&mut Value>)) -> usize {
     let mut held: Vec<&mut Value> = values.iter_mut().collect();
     read(&mut held);

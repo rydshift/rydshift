@@ -54,12 +54,14 @@ impl<Value> IndexMut<usize> for Guard<Value> {
     }
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn share<'a, Value>(cell: &RefCell<Vec<&'a mut Value>>, list: &'a mut Vec<Value>) {
     for value in list.iter_mut() {
         cell.borrow_mut().push(value);
     }
 }
 
+#[expect(clippy::redundant_allocation, reason = "a borrow held in a box")]
 fn boxed<Value>(value: &mut Value) -> Box<&mut Value> {
     Box::new(value)
 }
@@ -80,6 +82,10 @@ fn guard() -> Guard<Counter> {
     }
 }
 
+#[expect(
+    clippy::explicit_auto_deref,
+    reason = "a place reached through two borrows"
+)]
 fn reached<Held>(held: &mut Held) -> i32
 where
     Held: AsMut<Counter>
@@ -153,6 +159,10 @@ trait Reached: AsMut<Counter> + DerefMut<Target = Counter> {
 }
 impl Reached for Guard<Counter> {}
 
+#[expect(
+    clippy::explicit_auto_deref,
+    reason = "a place reached through two borrows"
+)]
 pub fn main() {
     let mut second = guard();
     println!(

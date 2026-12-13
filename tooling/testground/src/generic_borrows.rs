@@ -263,6 +263,7 @@ fn finished<Output>(future: impl Future<Output = Output>) -> Output {
     }
 }
 
+#[expect(clippy::ptr_arg, reason = "a borrow of a vector in generic code")]
 fn head<Value>(values: &mut Vec<Value>) -> &mut Value {
     &mut values[0]
 }
@@ -294,6 +295,10 @@ fn advance<'a>(slot: &mut &'a mut Counter, next: &'a mut Counter) {
     *slot = next;
 }
 
+#[expect(
+    clippy::iter_next_slice,
+    reason = "a borrow of a borrow the iterator lends"
+)]
 fn slots() {
     let mut first = Counter { count: 1 };
     let mut second = Counter { count: 2 };
@@ -381,6 +386,7 @@ fn share<'a, Value>(cell: &RefCell<Vec<&'a mut Value>>, list: &'a mut [Value]) {
     }
 }
 
+#[expect(clippy::redundant_allocation, reason = "a borrow held in a box")]
 fn in_box<Value>(value: &mut Value) -> Box<&mut Value> {
     Box::new(value)
 }

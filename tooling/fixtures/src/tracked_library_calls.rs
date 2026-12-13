@@ -18,6 +18,14 @@ fn plain(value: u8) -> u8 {
     value
 }
 
+#[expect(
+    clippy::unnecessary_literal_unwrap,
+    reason = "`unwrap_or_else` is what calls the closure"
+)]
+#[expect(
+    clippy::unnecessary_map_on_constructor,
+    reason = "`map` is what calls the callable"
+)]
 pub fn main() {
     let tracked = #[track_caller]
     |value: u8| {

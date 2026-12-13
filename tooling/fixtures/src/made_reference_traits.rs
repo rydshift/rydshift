@@ -122,6 +122,7 @@ fn finished<Output>(future: impl Future<Output = Output>) -> Output {
     }
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn head<Value>(values: &mut Vec<Value>) -> &mut Value {
     &mut values[0]
 }
@@ -140,14 +141,17 @@ fn through<Value>(value: &mut Value, change: fn(&mut Value) -> i32) -> i32 {
     change(value) + change(value)
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn slots<Value>(values: &mut Vec<Value>) -> VecDeque<&mut Value> {
     values.iter_mut().rev().collect()
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn keyed<Value>(values: &mut Vec<Value>) -> BTreeMap<usize, &mut Value> {
     values.iter_mut().enumerate().collect()
 }
 
+#[expect(clippy::ptr_arg, reason = "what a borrow of a vector lends")]
 fn lent<Value>(values: &mut Vec<Value>, read: impl Fn(&mut Vec<&mut Value>)) -> usize {
     let mut held: Vec<&mut Value> = values.iter_mut().collect();
     read(&mut held);

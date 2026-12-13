@@ -11,6 +11,7 @@ fn advance<'a>(slot: &mut &'a mut Counter, next: &'a mut Counter) {
 struct Cursor<'a> {
     at: &'a mut Counter,
 }
+#[expect(clippy::never_loop, reason = "a loop left from inside its first turn")]
 pub fn main() {
     let mut first = Counter { count: 1 };
     let mut second = Counter { count: 2 };

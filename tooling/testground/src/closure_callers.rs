@@ -29,6 +29,19 @@ mod mapped {
         }
     }
 
+    #[expect(
+        clippy::unnecessary_fold,
+        reason = "`fold` is what steps the mapped iterator"
+    )]
+    #[expect(clippy::map_clone, reason = "a map under another is what is zipped")]
+    #[expect(
+        clippy::manual_inspect,
+        reason = "`map` is what calls the tracked closure"
+    )]
+    #[expect(
+        clippy::double_ended_iterator_last,
+        reason = "`last` is what calls the closure for each item"
+    )]
     pub fn main() {
         let tracked = #[track_caller]
         |value: u8| {
@@ -145,6 +158,10 @@ mod mapped {
 mod relayed {
     use std::panic::Location;
 
+    #[expect(
+        clippy::unnecessary_map_on_constructor,
+        reason = "`map` is what calls the callable handed on"
+    )]
     fn mapped<Call: FnOnce(u8) -> u32>(call: Call) -> Option<u32> {
         Some(1).map(call)
     }
@@ -155,6 +172,10 @@ mod relayed {
         call(1) + Some(2).map(call.clone()).unwrap_or(0) + Some(3).map(&call).unwrap_or(0)
     }
     #[track_caller]
+    #[expect(
+        clippy::unnecessary_literal_unwrap,
+        reason = "`unwrap_or_else` is what calls the callable handed on"
+    )]
     fn here<Call: FnOnce() -> u32>(call: Call) -> u32 {
         None.unwrap_or_else(call)
     }
@@ -171,6 +192,10 @@ mod relayed {
         fn apply(self) -> u32;
     }
     impl<Call: FnOnce() -> u32> Apply for Call {
+        #[expect(
+            clippy::unnecessary_literal_unwrap,
+            reason = "`unwrap_or_else` is what calls the callable handed on"
+        )]
         fn apply(self) -> u32 {
             None.unwrap_or_else(self)
         }

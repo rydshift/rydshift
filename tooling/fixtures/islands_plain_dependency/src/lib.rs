@@ -7,6 +7,10 @@
 use std::sync::Arc;
 
 /// Elements read one at a time, each borrowing the batch.
+#[expect(
+    clippy::len_without_is_empty,
+    reason = "a trait of as few methods as its crossing takes"
+)]
 pub trait Batch: Send + Sync + 'static {
     type Element<'a>: Copy;
 
