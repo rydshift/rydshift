@@ -1,5 +1,8 @@
 //! The parts of the IR's items that are reached, generated and failed on their own.
 
+#[cfg(test)]
+mod tests;
+
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -8,6 +11,7 @@ use crate::call::CallItem;
 use crate::held::HeldItems;
 use crate::host::web::workers::{ClosureInstances, ValueInstances};
 use crate::item::{Item, Trait};
+use crate::references::bounds::generics_symbols;
 use crate::references::calls::call_symbols;
 use crate::references::shapes::type_symbols;
 use crate::references::{References, expression_symbols, function_symbols, item_symbols};
@@ -116,6 +120,8 @@ pub fn reach_units(item: &Item) -> Vec<ReachUnit> {
     };
     let mut own = Uses::default();
     type_symbols(&implementation.self_ty, &mut own);
+    // A function of it is declared with the records of its bounds.
+    generics_symbols(&implementation.generics, &mut own);
     let mut units = vec![ReachUnit {
         symbol: implementation.symbol,
         declared: vec![implementation.symbol],

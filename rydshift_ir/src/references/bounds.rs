@@ -8,7 +8,7 @@ use super::shapes::type_symbols;
 
 /// The traits `generics` bounds its parameters by, whose records its code is handed and whose
 /// record types its signature names, and the types the bounds name.
-pub(super) fn generics_symbols(generics: &Generics, symbols: &mut dyn References) {
+pub fn generics_symbols(generics: &Generics, symbols: &mut dyn References) {
     for bound in &generics.bounds {
         bound_symbols(bound, symbols);
     }

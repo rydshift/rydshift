@@ -10,7 +10,7 @@ use crate::expression::{ClosureKind, Expression, ExpressionKind, MatchArm};
 use crate::item::{Code, Item};
 use crate::symbol::SymbolId;
 
-mod bounds;
+pub mod bounds;
 pub mod calls;
 pub mod coercions;
 pub mod proofs;
