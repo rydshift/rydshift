@@ -131,6 +131,11 @@ impl SwiftCodegen<'_> {
                 };
                 Some(Runtime::FsFile.ty(Vec::new()).member(member, Vec::new()))
             }
+            (Type::Std(StdType::Process(process), _), ReadTrait::Read) => Some(
+                Runtime::ProcessHeld(*process)
+                    .ty(Vec::new())
+                    .member("IoRead", Vec::new()),
+            ),
             // Standard input reads the one buffer the process keeps of it.
             (Type::Std(StdType::Stdin, _), ReadTrait::Read) => {
                 runtime(Reading::StdinRead, Vec::new())

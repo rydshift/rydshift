@@ -350,10 +350,11 @@ internal: rydshift: a displayed panic without its value
 internal: rydshift: a downcast without its trait object
 internal: rydshift: a file system function without the `AsRef` it views its operand by
 internal: rydshift: a process function without the `AsRef` it views its operand by
+internal: rydshift: a child's stream without the `Into<Stdio>` it is bound by
 internal: rydshift: a command's `args` or `envs` without its iterator or the views of its items
 internal: rydshift: an `Output` built without each of its fields
 internal: rydshift: an `Output` built of a field it does not have
-internal: rydshift: a pattern of a field `Output` does not have
+internal: rydshift: a pattern of a field the finished or running child does not have
 internal: rydshift: a formatted argument without its trait
 internal: rydshift: a function value that is not a function
 internal: rydshift: a layout its item is not handed

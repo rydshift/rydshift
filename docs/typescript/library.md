@@ -52,7 +52,7 @@ lock fails with the `Unsupported` error Rust's library gives on a system without
 are as fine as the host gives them: nanoseconds in Node, and in Deno milliseconds, a change time
 whole seconds. `SystemTime::now` is the host's clock, which is whole milliseconds.
 
-`std::process` runs a child to its end with `status` and `output` (`process/`). A `Command` holds
+`std::process` runs a child to its end with `status` and `output` (`process/spawn.ts`). A `Command` holds
 what Rust's Unix `Command` holds: its arguments as C strings, each one holding a NUL replaced by
 `<string-with-nul>` and noted so the spawn fails with `InvalidInput`, and its environment changes as
 `CommandEnv` keeps them, sorted by their bytes, with whether it set or removed `PATH`. The child is
@@ -71,9 +71,27 @@ signal's name, which is mapped back to its number. Neither host reports a core d
 never has its core bit. `output`'s vectors grow as `read_to_end` grows one reading a pipe that holds
 everything the child wrote. The hosts take arguments and environment values only as text, so one
 that is not UTF-8 fails the spawn with `InvalidInput`. Under `status`, a stream the command pipes is
-read by the host where Rust's child would block once the pipe filled. In a browser both calls give
-Rust's `Unsupported` error. A child's stream made of a file or another child's pipe has no form
-here, and the back end refuses it where it is called.
+read by the host where Rust's child would block once the pipe filled. In a browser every call gives
+Rust's `Unsupported` error.
+
+`spawn` starts a child that runs beside the program (`process/child.ts`). The host moves a pipe's
+bytes only as its event loop turns, which the program's thread never lets it, so the first child
+starts a worker (`process/descriptors.ts`), the one an island's descriptors are kept in
+(`island/system/`), which starts each child and holds the program's end of its pipes. The program
+sends the worker a call and waits on it, as it would wait in the system's: a read waits for the
+child to write, a write for room in a pipe of Linux's 64 KiB, and `wait` for the child to end. What
+the worker has not handed a child when the process ends is handed over first, as the system keeps it
+for the child (`island/system/pumps.ts`). `wait_with_output` reads both pipes as they come, each
+vector grown as if its pipe held everything at once.
+
+A stream made of something the program holds sends `status` and `output` the same way. Another
+child's pipe is the worker's already. A file is handed to the child by its descriptor where the two
+can share the offset, which a file keeps the kernel's equal to for as long as it is only read and
+written (`fs/offsets.ts`): after a seek the kernel's is moved up to the program's by reading what is
+between, and after the child ran Linux tells where it left it. Where the offset cannot be shared, a
+seek back or a system that does not tell, the worker opens the file again and moves the bytes
+itself, at an offset the program reads and sets through it. `File::try_clone` shares one descriptor,
+as the hosts have no `dup`.
 
 ## Capacities and strings
 

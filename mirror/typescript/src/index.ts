@@ -315,8 +315,14 @@ export {
 } from "./time/index.ts";
 export type { DurationType, InstantType, SystemTimeType, SystemTimeErrorType, TryFromFloatSecsErrorType } from "./time/index.ts";
 export { eprint, Io, print, ProcessExit } from "./io/index.ts";
-export { ExitCode, Process, ProcessCommand, ProcessExitStatus, ProcessOutput, ProcessStdio } from "./process/index.ts";
-export type { ProcessCommandType, ProcessExitStatusType, ProcessOutputType, ProcessStdioType } from "./process/index.ts";
+export {
+	ExitCode, Process, ProcessChild, ProcessChildStderr, ProcessChildStdin, ProcessChildStdout, ProcessCommand, ProcessExitStatus,
+	ProcessOutput, ProcessStdio,
+} from "./process/index.ts";
+export type {
+	ProcessChildStderrType, ProcessChildStdinType, ProcessChildStdoutType, ProcessChildType, ProcessCommandType,
+	ProcessExitStatusType, ProcessOutputType, ProcessStdioType,
+} from "./process/index.ts";
 export {
 	AddrParseError, IpAddr, Ipv4Addr, Ipv6Addr, Ipv6MulticastScope, SocketAddr, SocketAddrV4, SocketAddrV6,
 } from "./net/index.ts";

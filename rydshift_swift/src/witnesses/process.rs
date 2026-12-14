@@ -2,7 +2,6 @@
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
@@ -38,12 +37,8 @@ impl SwiftCodegen<'_> {
         else {
             return None;
         };
-        let runtime = match process {
-            ProcessType::Command => Runtime::ProcessCommand,
-            ProcessType::Stdio => Runtime::ProcessStdio,
-            ProcessType::ExitStatus => Runtime::ProcessExitStatus,
-            ProcessType::Output => Runtime::ProcessOutput,
-        };
-        named(trait_id).map(|name| runtime_type(runtime, Vec::new()).member(name, Vec::new()))
+        named(trait_id).map(|name| {
+            runtime_type(Runtime::ProcessHeld(*process), Vec::new()).member(name, Vec::new())
+        })
     }
 }

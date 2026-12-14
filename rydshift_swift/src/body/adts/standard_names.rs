@@ -99,7 +99,7 @@ pub(super) fn ordering_case(constructor: &StdConstructor) -> Option<&'static str
         | StdConstructor::FpCategory(_)
         | StdConstructor::Delimiter(_)
         | StdConstructor::Spacing(_)
-        | StdConstructor::ProcessOutput => None,
+        | StdConstructor::Process(_) => None,
     }
 }
 

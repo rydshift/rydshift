@@ -67,6 +67,15 @@ export function errnoNamed(code: string): number | undefined {
 	return ERRNO_BY_NAME.get(code);
 }
 
+/** The name a platform's error code has of WASI's number `errno`. */
+export function errnoName(errno: number): string | undefined {
+	return ERRNO_NAMES[errno];
+}
+
+/** What a child's standard stream is, in a `spawn`: the one its parent has, the descriptor beside
+ * it, nothing, or the descriptor beside it as the process numbers it. */
+export const StreamKind = { INHERITED: 0, DESCRIPTOR: 1, NULL: 2, HOST: 3 } as const;
+
 /** The kinds of file WASI names. */
 export const Filetype = {
 	UNKNOWN: 0,
@@ -184,9 +193,11 @@ export type Call =
 	| { op: "pipe"; flags: number }
 	| { op: "pair"; family: number; type: number; protocol: number }
 	| { op: "duplicate"; fd: number; lowest: number }
+	| { op: "adopt"; fd: number; offset: bigint; reads: boolean; writes: boolean; append: boolean }
 	| { op: "release"; fd: number }
 	| { op: "spawn"; request: Uint8Array; streams: number[] }
 	| { op: "wait"; id: number; block: boolean }
+	| { op: "settle" }
 	| { op: "signal"; id: number; signal: number; group: boolean };
 
 /** What a thread sends: its channel, and what it asks. */
@@ -217,7 +228,7 @@ const OPS = new Set([
 	"write", "seek", "tell", "readdir", "prestat", "open", "path_filestat", "path_set_times", "mkdir", "rmdir",
 	"unlink", "rename", "link", "symlink", "readlink", "poll", "socket", "connect", "bind", "listen", "accept",
 	"local_address", "peer_address", "send", "receive", "shutdown", "get_option", "set_option", "resolve", "pipe", "pair",
-	"duplicate", "release", "spawn", "wait", "signal",
+	"duplicate", "adopt", "release", "spawn", "wait", "settle", "signal",
 ]);
 
 /** A call by its operation: the worker is sent only what `SystemClient` builds from a `Call`. */

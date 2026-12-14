@@ -10,6 +10,7 @@ import type { RustString } from "../string/rust-string.ts";
 import { components, componentBytes, parent } from "../path/components.ts";
 import { isAbsolute, isEmpty, pushPath, stripPrefix } from "../path/path.ts";
 import { newOsString, type OsBytes, ofText, toOsString } from "../path/os-str.ts";
+import type { Option } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import { reservedExactly } from "../vec/capacity.ts";
@@ -223,6 +224,23 @@ export { readDir };
 export const setPermissions = (path: OsBytes, permissions: Permissions): Result<undefined, IoError> =>
 	withPath(path, (fs, host) => {
 		fs.chmodSync(host, permissions.mode);
+		return undefined;
+	});
+
+/** An owner or a group as the host takes one: -1 leaves it as it is. */
+const owner = (id: Option<number>): number => id ?? -1;
+
+/** `os::unix::fs::chown`, of what a link names. */
+export const chown = (path: OsBytes, uid: Option<number>, gid: Option<number>): Result<undefined, IoError> =>
+	withPath(path, (fs, host) => {
+		fs.chownSync(host, owner(uid), owner(gid));
+		return undefined;
+	});
+
+/** `os::unix::fs::lchown`, of a link itself. */
+export const lchown = (path: OsBytes, uid: Option<number>, gid: Option<number>): Result<undefined, IoError> =>
+	withPath(path, (fs, host) => {
+		fs.lchownSync(host, owner(uid), owner(gid));
 		return undefined;
 	});
 

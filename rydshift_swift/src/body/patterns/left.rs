@@ -9,7 +9,6 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type, Tys};
 
 use crate::body::Lowering;
-use crate::body::adts::process_output::output_field_type;
 use crate::body::adts::standard::entry_held;
 
 impl Lowering<'_, '_> {
@@ -63,14 +62,16 @@ impl Lowering<'_, '_> {
                 } else {
                     &[]
                 };
-                // An `Output` leaves each field its pattern does not move out.
-                if *constructor == StdConstructor::ProcessOutput {
-                    for index in 0..3 {
-                        let Some(part) = StdField::of_output(index).and_then(output_field_type)
-                        else {
+                // An `Output` or a `Child` leaves each field its pattern does not move out.
+                if let StdConstructor::Process(held) = constructor {
+                    for standard in StdField::process_fields(*held) {
+                        let Some(part) = standard.process_type() else {
                             return glue();
                         };
-                        let left = match fields.iter().find(|(field, _)| *field == index) {
+                        let named = fields.iter().find(|(field, _)| {
+                            StdField::of_process(*held, *field) == Some(*standard)
+                        });
+                        let left = match named {
                             Some((_, field)) => self.leaves_glue(field, &part, span)?,
                             None => self.module.has_glue(&part, span)?,
                         };
@@ -159,7 +160,7 @@ impl Lowering<'_, '_> {
                     | StdConstructor::AssertMatch
                     | StdConstructor::RangeFull
                     | StdConstructor::FmtError
-                    | StdConstructor::ProcessOutput => return glue(),
+                    | StdConstructor::Process(_) => return glue(),
                 };
                 match (payload, fields.first()) {
                     (Some(payload), Some((_, field))) => self.leaves_glue(field, &payload, span)?,

@@ -1,6 +1,8 @@
 //! `std::process`'s child processes as Rust's Unix library runs them: a command built up and run
 //! to its end, the streams it hands the child, and the wait status and output it gives back.
 
+use crate::std_sites::LibrarySite;
+
 /// A type of `std::process` that runs a child.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
 #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
@@ -14,6 +16,14 @@ pub enum ProcessType {
     ExitStatus,
     /// `process::Output`: a finished child's status and what it wrote, with public fields.
     Output,
+    /// `process::Child`: a running child, whose piped streams are public fields.
+    Child,
+    /// `process::ChildStdin`: the end of the pipe a child reads, which the parent writes.
+    ChildStdin,
+    /// `process::ChildStdout` and `process::ChildStderr`: the ends of the pipes a child writes,
+    /// which the parent reads.
+    ChildStdout,
+    ChildStderr,
 }
 
 impl ProcessType {
@@ -24,8 +34,25 @@ impl ProcessType {
             "std::process::Stdio" => Self::Stdio,
             "std::process::ExitStatus" => Self::ExitStatus,
             "std::process::Output" => Self::Output,
+            "std::process::Child" => Self::Child,
+            "std::process::ChildStdin" => Self::ChildStdin,
+            "std::process::ChildStdout" => Self::ChildStdout,
+            "std::process::ChildStderr" => Self::ChildStderr,
             _ => return None,
         })
+    }
+
+    /// The TypeScript runtime's function that closes the descriptors a value of it holds, as it
+    /// drops: a command those of the streams it was given, a stream the one it was made of, and
+    /// a child those of its pipes; none where it holds none.
+    pub const fn drop_name(self) -> Option<&'static str> {
+        match self {
+            Self::Command => Some("dropCommand"),
+            Self::Stdio => Some("dropStdio"),
+            Self::Child => Some("dropChild"),
+            Self::ChildStdin | Self::ChildStdout | Self::ChildStderr => Some("dropChildStream"),
+            Self::ExitStatus | Self::Output => None,
+        }
     }
 }
 
@@ -55,12 +82,18 @@ parsed_items! {
         CommandStderr = "std::process::Command::stderr",
         CommandStatus = "std::process::Command::status",
         CommandOutput = "std::process::Command::output",
+        CommandSpawn = "std::process::Command::spawn",
         CommandGetProgram = "std::process::Command::get_program",
         CommandGetCurrentDir = "std::process::Command::get_current_dir",
         CommandGetEnvClear = "std::process::Command::get_env_clear",
         StdioInherit = "std::process::Stdio::inherit",
         StdioPiped = "std::process::Stdio::piped",
         StdioNull = "std::process::Stdio::null",
+        ChildId = "std::process::Child::id",
+        ChildKill = "std::process::Child::kill",
+        ChildWait = "std::process::Child::wait",
+        ChildTryWait = "std::process::Child::try_wait",
+        ChildWaitWithOutput = "std::process::Child::wait_with_output",
         ExitStatusSuccess = "std::process::ExitStatus::success",
         ExitStatusCode = "std::process::ExitStatus::code",
         ExitStatusSignal = "std::os::unix::process::ExitStatusExt::signal",
@@ -88,9 +121,15 @@ impl ProcessFunction {
             | Self::CommandStderr
             | Self::CommandStatus
             | Self::CommandOutput
+            | Self::CommandSpawn
             | Self::CommandGetProgram
             | Self::CommandGetCurrentDir
             | Self::CommandGetEnvClear
+            | Self::ChildId
+            | Self::ChildKill
+            | Self::ChildWait
+            | Self::ChildTryWait
+            | Self::ChildWaitWithOutput
             | Self::StdioInherit
             | Self::StdioPiped
             | Self::StdioNull
@@ -105,7 +144,8 @@ impl ProcessFunction {
         }
     }
 
-    /// Whether its first operand is a command it builds up, by a mutable reference.
+    /// Whether its first operand is a command it builds up or a child it asks of, which it views
+    /// by no `AsRef`.
     pub const fn has_receiver(self) -> bool {
         !matches!(
             self,
@@ -132,11 +172,19 @@ impl ProcessFunction {
     }
 
     /// Whether it takes, after the command, a stream it converts into a `Stdio` by `Into`.
-    pub const fn takes_stream(self) -> bool {
-        matches!(
-            self,
-            Self::CommandStdin | Self::CommandStdout | Self::CommandStderr
-        )
+    pub fn takes_stream(self) -> bool {
+        self.stream_site().is_some()
+    }
+
+    /// Where a function that takes a stream calls the stream's `into`, which tracks its caller.
+    pub fn stream_site(self) -> Option<LibrarySite> {
+        [
+            (Self::CommandStdin, LibrarySite::CommandStdinInto),
+            (Self::CommandStdout, LibrarySite::CommandStdoutInto),
+            (Self::CommandStderr, LibrarySite::CommandStderrInto),
+        ]
+        .into_iter()
+        .find_map(|(taking, site)| (taking == self).then_some(site))
     }
 
     /// Whether it takes an iterator whose items it views: the arguments `args` adds, or the
@@ -145,10 +193,10 @@ impl ProcessFunction {
         matches!(self, Self::CommandArgs | Self::CommandEnvs)
     }
 
-    /// Whether it takes a value it drops once it returns: text or a path it views, an iterator
-    /// of them, or a stream it converts.
+    /// Whether it takes a value it drops once it returns: text or a path it views, or an
+    /// iterator of them. The stream a command takes it keeps.
     pub const fn takes_values(self) -> bool {
-        !self.viewed().is_empty() || self.takes_iterator() || self.takes_stream()
+        !self.viewed().is_empty() || self.takes_iterator()
     }
 
     /// The name of the runtime's function that makes the call, the same in each back end's
@@ -168,12 +216,18 @@ impl ProcessFunction {
             Self::CommandStderr => "commandStderr",
             Self::CommandStatus => "commandStatus",
             Self::CommandOutput => "commandOutput",
+            Self::CommandSpawn => "commandSpawn",
             Self::CommandGetProgram => "commandGetProgram",
             Self::CommandGetCurrentDir => "commandGetCurrentDir",
             Self::CommandGetEnvClear => "commandGetEnvClear",
             Self::StdioInherit => "stdioInherit",
             Self::StdioPiped => "stdioPiped",
             Self::StdioNull => "stdioNull",
+            Self::ChildId => "childId",
+            Self::ChildKill => "childKill",
+            Self::ChildWait => "childWait",
+            Self::ChildTryWait => "childTryWait",
+            Self::ChildWaitWithOutput => "childWaitWithOutput",
             Self::ExitStatusSuccess => "exitStatusSuccess",
             Self::ExitStatusCode => "exitStatusCode",
             Self::ExitStatusSignal => "exitStatusSignal",

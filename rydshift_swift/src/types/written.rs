@@ -22,7 +22,7 @@ mod system;
 
 pub(crate) use pointers::Addressing;
 
-use system::{c_text_type, env_type, fs_type, path_type, proc_macro_type, process_type};
+use system::{c_text_type, env_type, fs_type, path_type, proc_macro_type};
 
 impl SwiftCodegen<'_> {
     /// The Swift type of a slice of `element`.
@@ -122,7 +122,9 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::CStr(text), _) => c_text_type(*text),
             Type::Std(StdType::Fs(fs), _) => fs_type(*fs),
             Type::Std(StdType::Env(env), _) => env_type(*env),
-            Type::Std(StdType::Process(process), _) => process_type(*process),
+            Type::Std(StdType::Process(process), _) => {
+                Runtime::ProcessHeld(*process).ty(Vec::new())
+            }
             Type::Std(StdType::ProcMacro(held), _) => proc_macro_type(*held),
             // A buffer of vectored io is the slice of bytes it views.
             Type::Std(standard @ (StdType::IoSlice | StdType::IoSliceMut), _) => self.swift_type(

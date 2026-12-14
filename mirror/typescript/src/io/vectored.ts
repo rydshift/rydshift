@@ -146,6 +146,30 @@ export function eachWrittenWhole<W>(
 	return OK;
 }
 
+/** The most buffers one `writev` or `readv` takes, as the system's `IOV_MAX` bounds them. */
+const IOV_MAX = 1024;
+
+/** What one `writev` of `buffers` writes: the bytes of each, one after another. */
+export function gathered(buffers: Slice<Slice<number>>): number[] {
+	return arrayOf(buffers).slice(0, IOV_MAX).flatMap((buffer) => arrayOf(buffer));
+}
+
+/** One `readv` into `buffers`: each filled before the next, by one `read` of as many bytes as they hold. */
+export function scattered(
+	buffers: MutSlice<MutSlice<number>>,
+	read: (into: number[]) => Result<number, IoError>,
+): Result<number, IoError> {
+	const filled = arrayOf(buffers).slice(0, IOV_MAX);
+	const bytes = new Array<number>(filled.reduce((total, buffer) => total + length(buffer), 0)).fill(0);
+	const count = read(bytes);
+	if (!count.ok) return count;
+	let at = 0;
+	for (const buffer of filled) {
+		for (let index = 0; index < length(buffer) && at < count.value; index += 1, at += 1) set(buffer, index, bytes[at] ?? 0);
+	}
+	return count;
+}
+
 /** The bytes every buffer holds, which a writer that takes them all counts. */
 export function totalLength(buffers: Slice<Slice<number>>): number {
 	return arrayOf(buffers).reduce((total, buffer) => total + length(buffer), 0);

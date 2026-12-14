@@ -261,6 +261,10 @@ runtime_names! {
         ProcessStdio => "ProcessStdio",
         ProcessExitStatus => "ProcessExitStatus",
         ProcessOutput => "ProcessOutput",
+        ProcessChild => "ProcessChild",
+        ProcessChildStdin => "ProcessChildStdin",
+        ProcessChildStdout => "ProcessChildStdout",
+        ProcessChildStderr => "ProcessChildStderr",
     }
 }
 

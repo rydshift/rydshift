@@ -26,6 +26,11 @@ public final class ProcessCommand {
         argv = [cString(program)]
     }
 
+    /// The drop: each stream it was given closes what it owns.
+    public func drop() throws(Panic) {
+        for stream in [stdin, stdout, stderr] { stream?.closed() }
+    }
+
     /// `os2c`: the bytes as a C string keeps them, or a stand-in where they hold a NUL byte.
     func cString(_ bytes: [UInt8]) -> [UInt8] {
         if !bytes.contains(0) { return bytes }
@@ -157,16 +162,19 @@ extension Process {
     }
 
     public static func commandStdin(_ command: MutRef<ProcessCommand>, _ stdio: ProcessStdio) -> MutRef<ProcessCommand> {
+        command.value.stdin?.closed()
         command.value.stdin = stdio
         return command
     }
 
     public static func commandStdout(_ command: MutRef<ProcessCommand>, _ stdio: ProcessStdio) -> MutRef<ProcessCommand> {
+        command.value.stdout?.closed()
         command.value.stdout = stdio
         return command
     }
 
     public static func commandStderr(_ command: MutRef<ProcessCommand>, _ stdio: ProcessStdio) -> MutRef<ProcessCommand> {
+        command.value.stderr?.closed()
         command.value.stderr = stdio
         return command
     }

@@ -266,9 +266,14 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // The runtime closes what the system holds for it.
             StdDrop::Closes => {
-                vec![js.expr_stmt(
-                    js.call(self.runtime_member(RuntimeValue::Fs, "dropFile"), [read()]),
-                )]
+                let dropped = if let StdType::Process(held) = std_type
+                    && let Some(name) = held.drop_name()
+                {
+                    self.runtime_member(RuntimeValue::Process, name)
+                } else {
+                    self.runtime_member(RuntimeValue::Fs, "dropFile")
+                };
+                vec![js.expr_stmt(js.call(dropped, [read()]))]
             }
             StdDrop::Wakes => {
                 vec![

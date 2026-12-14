@@ -5,6 +5,7 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::c_str::holds_c_text;
 use rydshift_ir::std_item::non_zero::{held_integer, integer_of};
+use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -58,6 +59,18 @@ impl Lowering<'_, '_> {
         }
         // A C string, and what holds one, converts by the runtime's witness of the impl.
         if (holds_c_text(source) || holds_c_text(target))
+            && let Some(from) = from_proof(proofs)
+        {
+            return Some(
+                SwiftExpression::TypeName(self.module.witness_type(from, span)?)
+                    .member("from")
+                    .call(vec![value])
+                    .tried(),
+            );
+        }
+        // A child's stream is made of a descriptor the program holds, by the runtime's witness.
+        if matches!(target, Type::Std(StdType::Process(ProcessType::Stdio), _))
+            && source != target
             && let Some(from) = from_proof(proofs)
         {
             return Some(

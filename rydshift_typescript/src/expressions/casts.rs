@@ -3,6 +3,8 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::constructor::TaggedVariant;
+use rydshift_ir::std_item::fs::FsType;
+use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{FloatType, IntType, Type};
@@ -150,6 +152,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     [value],
                 );
             }
+        }
+        // A child's stream is made of a descriptor the program holds.
+        if matches!(target, Type::Std(StdType::Process(ProcessType::Stdio), _))
+            && let Some(member) = stream_maker(source)
+        {
+            return self
+                .js
+                .call(self.runtime_member(RuntimeValue::Process, member), [value]);
         }
         // An error of a writer given back is its error, the writer dropped.
         if matches!(target, Type::Std(StdType::IoError, _))
@@ -423,4 +433,20 @@ impl<'a> TsCodegen<'_, 'a> {
 pub(crate) fn signed_number(magnitude: u128, negative: bool) -> f64 {
     let value = magnitude.to_string().parse::<f64>().unwrap_or_default();
     if negative { -value } else { value }
+}
+
+/// The runtime's function that makes a child's stream of a value of type `source`, where one does.
+fn stream_maker(source: &Type) -> Option<&'static str> {
+    let Type::Std(held, _) = source else {
+        return None;
+    };
+    match held {
+        StdType::Fs(FsType::File) => Some("stdioFromFile"),
+        StdType::Process(
+            ProcessType::ChildStdin | ProcessType::ChildStdout | ProcessType::ChildStderr,
+        ) => Some("stdioFromChildStream"),
+        StdType::Stdout => Some("stdioFromStdout"),
+        StdType::Stderr => Some("stdioFromStderr"),
+        _ => None,
+    }
 }

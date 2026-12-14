@@ -7,18 +7,22 @@ import {
 	debugList,
 	debugMap,
 	debugStruct,
+	debugTuple,
 	entriesDebugList,
 	entryDebugMap,
 	fieldDebugStruct,
+	fieldDebugTuple,
 	finishDebugList,
 	finishDebugMap,
 	finishDebugStruct,
+	finishDebugTuple,
 } from "../fmt/builders.ts";
 import { alternate, type FmtResult, type Formatter, writeStrFormatter } from "../fmt/fmt.ts";
 import { render } from "../fmt/text.ts";
 import { debugCStr } from "../ffi/debug.ts";
 import { HOST_OS } from "../fs/host.ts";
 import type { Debug } from "../lang/traits.ts";
+import { Debug as DebugI32 } from "../num/integer/namespaces/i32.ts";
 import { Debug as DebugOption, type Option } from "../option/option.ts";
 import { debugOsStr, DebugOsStr } from "../path/display.ts";
 import { type OsBytes, toStringLossy } from "../path/os-str.ts";
@@ -27,10 +31,27 @@ import type { Stdio } from "./stdio.ts";
 
 const DebugCString: Debug<OsBytes> = { fmt: (bytes, formatter) => debugCStr(bytes, formatter) };
 
+/** A descriptor as `OwnedFd` and `BorrowedFd` show it, by `name`. */
+const debugDescriptor = (name: string): Debug<number> => ({
+	fmt: (fd, formatter) => finishDebugStruct(fieldDebugStruct(debugStruct(formatter, name), "fd", fd, DebugI32)),
+});
+
+const DebugFileDesc: Debug<number> = {
+	fmt: (fd, formatter) => finishDebugTuple(fieldDebugTuple(debugTuple(formatter, "FileDesc"), fd, debugDescriptor("OwnedFd"))),
+};
+
 /** What the platform's `Stdio` derives its `Debug` as, by the stream it stands for. */
 const DebugPlatformStdio: Debug<Stdio> = {
-	fmt: (stdio, formatter) =>
-		writeStrFormatter(formatter, stdio === "inherit" ? "Inherit" : stdio === "ignore" ? "Null" : "MakePipe"),
+	fmt(stdio, formatter) {
+		if (typeof stdio === "string") {
+			return writeStrFormatter(formatter, stdio === "inherit" ? "Inherit" : stdio === "ignore" ? "Null" : "MakePipe");
+		}
+		if (stdio.kind === "standard") {
+			return finishDebugTuple(fieldDebugTuple(debugTuple(formatter, "StaticFd"), stdio.fd, debugDescriptor("BorrowedFd")));
+		}
+		const fd = stdio.kind === "file" ? stdio.file.fd : stdio.pipe.fd;
+		return finishDebugTuple(fieldDebugTuple(debugTuple(formatter, "Fd"), fd, DebugFileDesc));
+	},
 };
 
 /** The changes to the environment, in the order of their names, as the `BTreeMap` holds them. */

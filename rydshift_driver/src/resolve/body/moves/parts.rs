@@ -84,16 +84,17 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
             fields,
             ..
         } => {
-            // `Output`'s fields are each a part of their own, which a pattern may move apart.
-            if *constructor == StdConstructor::ProcessOutput {
-                return fields
-                    .iter()
-                    .all(|(field, pattern)| match StdField::of_output(*field) {
+            // The fields of an `Output` or a `Child` are each a part of their own, which a
+            // pattern may move apart.
+            if let StdConstructor::Process(held) = constructor {
+                return fields.iter().all(|(field, pattern)| {
+                    match StdField::of_process(*held, *field) {
                         Some(field) => {
                             collect_through(PartStep::StdField(field), pattern, path, parts)
                         }
                         None => false,
-                    });
+                    }
+                });
             }
             let step = match constructor {
                 StdConstructor::OptionSome => Some(PartStep::Payload(StdPayload::Some)),
@@ -128,7 +129,7 @@ fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
                 | StdConstructor::FpCategory(_)
                 | StdConstructor::Delimiter(_)
                 | StdConstructor::Spacing(_)
-                | StdConstructor::ProcessOutput => None,
+                | StdConstructor::Process(_) => None,
             };
             match step {
                 Some(step) => fields

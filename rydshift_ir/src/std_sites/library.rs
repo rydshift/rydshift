@@ -235,6 +235,10 @@ sites! {
         /// `env::set_var` and `env::remove_var` of a name or value the system refuses.
         EnvSetVar,
         EnvRemoveVar,
+        /// `Command::stdin`, `stdout` and `stderr` making a `Stdio` of what they take.
+        CommandStdinInto,
+        CommandStdoutInto,
+        CommandStderrInto,
         /// `proc_macro`'s bridge, which every constructor of a span or a token asks and which a
         /// program that is no procedural macro does not have.
         ProcMacroBridge,

@@ -63,21 +63,35 @@ enum Spawning {
         return .ok((ends[0], ends[1]))
     }
 
-    /// The descriptor the child is given for a stream, and the one the parent keeps of a pipe:
-    /// `/dev/null` opened to read where the stream is read, and to write otherwise.
-    static func opened(_ stdio: ProcessStdio, readable: Swift.Bool)
-        -> RustResult<(child: Int32?, parent: Int32?), IoError>
-    {
+    /// What a stream opens: the descriptor the child is given, whether it was opened for the child
+    /// alone and closes once it is started, and the one the parent keeps of a pipe.
+    struct Opened {
+        var child: Int32?
+        var childs = true
+        var parent: Int32?
+    }
+
+    /// The descriptors of a stream: `/dev/null` opened to read where the stream is read, and to
+    /// write otherwise. One of the process's own standard numbers is duplicated, as another
+    /// stream of the child's may take its place before it is read.
+    static func opened(_ stdio: ProcessStdio, readable: Swift.Bool) -> RustResult<Opened, IoError> {
         switch stdio {
         case .inherit:
-            return .ok((nil, nil))
+            return .ok(Opened())
         case .null:
             let descriptor = open("/dev/null", (readable ? O_RDONLY : O_WRONLY) | O_CLOEXEC)
             if descriptor < 0 { return .err(IoError(code: errno)) }
-            return .ok((descriptor, nil))
+            return .ok(Opened(child: descriptor))
         case .piped:
             switch anonPipe() {
-            case .ok(let ends): return .ok(readable ? (ends.read, ends.write) : (ends.write, ends.read))
+            case .ok(let ends):
+                return .ok(readable ? Opened(child: ends.read, parent: ends.write) : Opened(child: ends.write, parent: ends.read))
+            case .err(let error): return .err(error)
+            }
+        case .owned(let descriptor), .standard(let descriptor):
+            if descriptor > STDERR_FILENO { return .ok(Opened(child: descriptor, childs: false)) }
+            switch FsCalls.retried({ fcntl(descriptor, F_DUPFD_CLOEXEC, STDERR_FILENO + 1) }) {
+            case .ok(let duplicate): return .ok(Opened(child: duplicate))
             case .err(let error): return .err(error)
             }
         }
@@ -105,8 +119,8 @@ enum Spawning {
             environment = pairs.map { (key, value) in key + [UInt8(ascii: "=")] + value }
         }
         if command.sawNul { return .err(sawNul()) }
-        var opened: [(child: Int32?, parent: Int32?)] = []
-        defer { for descriptor in opened { if let child = descriptor.child { _ = close(child) } } }
+        var opened: [Opened] = []
+        defer { for stream in opened where stream.childs { if let child = stream.child { _ = close(child) } } }
         let streams = [command.stdin ?? stdin, command.stdout ?? fallback, command.stderr ?? fallback]
         for (index, stream) in streams.enumerated() {
             switch Self.opened(stream, readable: index == 0) {

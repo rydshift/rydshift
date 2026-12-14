@@ -142,6 +142,7 @@ impl Held {
             | StdType::StdinLock => Held::Guard,
             StdType::PeekMut => Held::Sifting,
             StdType::Fs(FsType::File | FsType::DirEntry) | StdType::Waker => Held::Closes,
+            StdType::Process(held) if held.drop_name().is_some() => Held::Closes,
             StdType::Fs(FsType::TryLockError) => Held::IoError,
             StdType::Future => Held::Suspended,
             StdType::JoinHandle | StdType::ScopedJoinHandle => Held::Joined,

@@ -4,6 +4,7 @@
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::iterator_type::{Drainer, Lender, Owner, StdIterator};
+use rydshift_ir::std_item::process::ProcessType;
 
 /// What of a standard type a message is made of: nothing beyond its own bytes, the values of
 /// its type arguments, or what does not cross.
@@ -131,7 +132,12 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::Fs(FsType::TryLockError)
         // A command holds text and what each stream is, a status its number, and an output
         // those and the bytes the child wrote.
-        | StdType::Process(_)
+        | StdType::Process(
+            ProcessType::Command
+            | ProcessType::Stdio
+            | ProcessType::ExitStatus
+            | ProcessType::Output,
+        )
         // What of `proc_macro` holds a variant, or is the empty stream, or of which no value
         // exists.
         | StdType::ProcMacro(_)
@@ -372,8 +378,14 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::VecSplice
         | StdType::SliceIterMut
         | StdType::PanicHookInfo
-        // A file is a descriptor in this side's own table of them.
+        // A file is a descriptor in this side's own table of them, and so is a child's pipe.
         | StdType::Fs(FsType::File)
+        | StdType::Process(
+            ProcessType::Child
+            | ProcessType::ChildStdin
+            | ProcessType::ChildStdout
+            | ProcessType::ChildStderr,
+        )
         // A future that has run is the suspended frame of its body, which a generator of this
         // side's holds and no copy can be made of.
         | StdType::Future => Parts::Place,

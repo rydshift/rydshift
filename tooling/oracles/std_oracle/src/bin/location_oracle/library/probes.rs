@@ -2,6 +2,7 @@
 //! its number, so the panic reports where the library called it.
 use std::cmp::Ordering;
 use std::io;
+use std::process::Stdio;
 use std::sync::atomic::{AtomicU8, AtomicUsize, Ordering as AtomicOrdering};
 
 static PANIC_METHOD: AtomicU8 = AtomicU8::new(0);
@@ -151,6 +152,14 @@ impl From<Probe> for Converted {
     fn from(_probe: Probe) -> Self {
         trip(10);
         Self
+    }
+}
+
+impl From<Probe> for Stdio {
+    #[track_caller]
+    fn from(_probe: Probe) -> Self {
+        trip(13);
+        Self::null()
     }
 }
 

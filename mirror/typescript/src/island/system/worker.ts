@@ -7,7 +7,7 @@ import { type Answer, refused } from "./answer.ts";
 import { closeDatagram, connectDatagram, bindDatagram, datagramLocalAddress, datagramPeerAddress, receiveDatagram, sendDatagram } from "./datagrams.ts";
 import { AF_INET, AF_INET6, AF_UNIX, endpointOf, unixNameOf } from "./addresses.ts";
 import {
-	allocate, changeMode, changeOwner, changePathMode, changePathOwner, closeFile, fdstat, fileFilestat, link, makeDirectory, open, pathFilestat, pathSetTimes, prestat, readdir, readFile, readlink,
+	adopt, allocate, changeMode, changeOwner, changePathMode, changePathOwner, closeFile, fdstat, fileFilestat, link, makeDirectory, open, pathFilestat, pathSetTimes, prestat, readdir, readFile, readlink,
 	readUnseekable, removeDirectory, rename, rootDirectory, seek, setSize, setTimes, symlink, sync, unlink, writeFile, writeUnseekable,
 } from "./files.ts";
 import { lockEntry } from "./locks.ts";
@@ -16,6 +16,7 @@ import { getOption, setOption } from "./options.ts";
 import { closePair, makePair, pairAddress, receivePair, sendPair, shutdownPair } from "./pairs.ts";
 import { closePipe, makePipe, readPipe, writePipe } from "./pipes.ts";
 import { signal, spawn, wait } from "./processes.ts";
+import { settle } from "./pumps.ts";
 import { poll } from "./poll.ts";
 import { ANSWERED, asked, type Call, Channel, ERRNO, Errno, FAILED, FdFlags, LENGTH, STATE } from "./protocol.ts";
 import { resolve } from "./resolve.ts";
@@ -133,6 +134,8 @@ function handle(call: Call): Answer | Promise<Answer> {
 			const entry = table.get(call.fd);
 			return entry === undefined ? refused(Errno.BADF) : { errno: Errno.SUCCESS, numbers: [BigInt(table.add(entry, call.lowest))] };
 		}
+		case "adopt":
+			return adopt(table, call.fd, call.offset, call.reads, call.writes, call.append);
 		case "release":
 			table.released.add(call.fd);
 			return { errno: Errno.SUCCESS };
@@ -140,6 +143,8 @@ function handle(call: Call): Answer | Promise<Answer> {
 			return spawn(table, call.request, call.streams);
 		case "wait":
 			return wait(call.id, call.block);
+		case "settle":
+			return settle();
 		case "signal":
 			return signal(call.id, call.signal, call.group);
 		case "renumber": {
@@ -158,7 +163,7 @@ function handle(call: Call): Answer | Promise<Answer> {
 }
 
 /** A call on one descriptor, by what the descriptor is. */
-async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path_filestat" | "path_set_times" | "mkdir" | "chmod" | "chown" | "rmdir" | "unlink" | "rename" | "link" | "symlink" | "readlink" | "poll" | "socket" | "resolve" | "pipe" | "pair" | "renumber" | "duplicate" | "release" | "spawn" | "wait" | "signal" }>): Promise<Answer> {
+async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path_filestat" | "path_set_times" | "mkdir" | "chmod" | "chown" | "rmdir" | "unlink" | "rename" | "link" | "symlink" | "readlink" | "poll" | "socket" | "resolve" | "pipe" | "pair" | "renumber" | "duplicate" | "adopt" | "release" | "spawn" | "wait" | "settle" | "signal" }>): Promise<Answer> {
 	const entry = table.get(call.fd);
 	if (entry === undefined) return refused(Errno.BADF);
 	switch (call.op) {

@@ -11,6 +11,7 @@ use std::hint::black_box;
 use std::io;
 use std::num::{NonZero, Saturating, Wrapping};
 use std::pin::Pin;
+use std::process::Command;
 use std::task::{Context, Waker};
 
 use probes::{Converted, DefaultProbe, NonEqProbe, Probe, site, tracked_body, tracked_value};
@@ -130,6 +131,16 @@ fn non_zero_sites() -> io::Result<()> {
             reason = "the infallible `try_from` is the site whose location is recorded"
         )]
         let _converted = <Converted as TryFrom<Probe>>::try_from(Probe(0));
+    })?;
+    // A command makes its streams by the `into` of what it takes.
+    site("commandStdinInto", 13, 1, || {
+        Command::new("true").stdin(Probe(0));
+    })?;
+    site("commandStdoutInto", 13, 1, || {
+        Command::new("true").stdout(Probe(0));
+    })?;
+    site("commandStderrInto", 13, 1, || {
+        Command::new("true").stderr(Probe(0));
     })?;
     site("fnCall", 8, 1, || called_by_fn(tracked_value))?;
     site("fnMutCallMut", 8, 1, || called_by_fn_mut(tracked_value))?;
@@ -282,7 +293,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "lazyLockPoisoned", "onceWaitPoisoned", "onceCellCloneValue", "onceLockCloneValue", "cursorCloneInner",
         "cursorCloneFromInner",
         "cursorEqInner", "envArgsNext", "envArgsNextBack", "envVarsKey", "envVarsValue", "envSetVar",
-        "envRemoveVar", "procMacroBridge", "procMacroPunctNew", "procMacroLiteralF32Unsuffixed",
+        "envRemoveVar", "commandStdinInto", "commandStdoutInto", "commandStderrInto", "procMacroBridge", "procMacroPunctNew", "procMacroLiteralF32Unsuffixed",
         "procMacroLiteralF32Suffixed", "procMacroLiteralF64Unsuffixed",
         "procMacroLiteralF64Suffixed", "procMacroFromTreesSizeHint", "procMacroFromTreesForEach",
         "procMacroFromStreamsSizeHint", "procMacroFromStreamsForEach",

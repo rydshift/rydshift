@@ -64,6 +64,8 @@ parsed_items! {
         HardLink = "std::fs::hard_link",
         SoftLink = "std::fs::soft_link",
         Symlink = "std::os::unix::fs::symlink",
+        Chown = "std::os::unix::fs::chown",
+        Lchown = "std::os::unix::fs::lchown",
         ReadLink = "std::fs::read_link",
         Canonicalize = "std::fs::canonicalize",
         CreateDir = "std::fs::create_dir",
@@ -188,6 +190,8 @@ impl FsFunction {
             | Self::SetPermissions
             | Self::SetPermissionsNofollow
             | Self::Exists
+            | Self::Chown
+            | Self::Lchown
             | Self::FileOpen
             | Self::FileOpenBuffered
             | Self::FileCreate
@@ -305,6 +309,8 @@ impl FsFunction {
             Self::HardLink => "hardLink",
             Self::SoftLink => "softLink",
             Self::Symlink => "symlink",
+            Self::Chown => "chown",
+            Self::Lchown => "lchown",
             Self::ReadLink => "readLink",
             Self::Canonicalize => "canonicalize",
             Self::CreateDir => "createDir",

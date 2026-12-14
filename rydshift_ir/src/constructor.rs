@@ -36,8 +36,9 @@ pub enum StdConstructor {
     AssertUnwindSafe,
     /// `mpsc::SendError(value)`, what a send to a closed channel gives back.
     SendError,
-    /// `process::Output { status, stdout, stderr }`, its fields in that order.
-    ProcessOutput,
+    /// `process::Output { status, stdout, stderr }`, its fields in that order, or
+    /// `process::Child { stdin, stdout, stderr, .. }`, which only a pattern names.
+    Process(ProcessType),
     RangeFull,
     PhantomData,
     /// `fmt::Error`.
@@ -151,8 +152,8 @@ impl StdConstructor {
         if ty == StdType::SendError && variant == "SendError" {
             return Some(Self::SendError);
         }
-        if ty == StdType::Process(ProcessType::Output) && variant == "Output" {
-            return Some(Self::ProcessOutput);
+        if let StdType::Process(held @ (ProcessType::Output | ProcessType::Child)) = ty {
+            return Some(Self::Process(held));
         }
         if ty == StdType::RangeFull && variant == "RangeFull" {
             return Some(Self::RangeFull);

@@ -6,7 +6,6 @@ use rydshift_ir::std_item::env::EnvType;
 use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::proc_macro::ProcMacroType;
-use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::types::IntType;
 
 use super::super::integer;
@@ -56,17 +55,6 @@ pub(super) fn fs_type(fs: FsType) -> SwiftType {
         FsType::DirBuilder => Runtime::FsDirBuilder.ty(Vec::new()),
         FsType::FileTimes => Runtime::FsFileTimes.ty(Vec::new()),
         FsType::TryLockError => Runtime::FsTryLockError.ty(Vec::new()),
-    }
-}
-
-/// A command, a stream of a child, a wait status and a finished child's output are the
-/// runtime's.
-pub(super) fn process_type(process: ProcessType) -> SwiftType {
-    match process {
-        ProcessType::Command => Runtime::ProcessCommand.ty(Vec::new()),
-        ProcessType::Stdio => Runtime::ProcessStdio.ty(Vec::new()),
-        ProcessType::ExitStatus => Runtime::ProcessExitStatus.ty(Vec::new()),
-        ProcessType::Output => Runtime::ProcessOutput.ty(Vec::new()),
     }
 }
 

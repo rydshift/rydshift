@@ -338,8 +338,12 @@ program with a directory to change to is started from there, as Rust's `execvp` 
 inherits each stream it was not told of; `output` gives standard input `/dev/null`, polls both
 pipes to their end and then waits, its vectors grown as `read_to_end` grows one reading all of a
 pipe at once. `ExitStatus` is `ProcessExitStatus`, the raw wait status read by each system's
-macros and shown with the target's table of signal names, `Stdio` the enum `ProcessStdio` and
-`Output` the struct `ProcessOutput`.
+macros and shown with the target's table of signal names, `Stdio` the enum `ProcessStdio`, which
+owns the descriptor of the file or the child's pipe it was made of, and `Output` the struct
+`ProcessOutput`. `spawn` gives a `ProcessChild`, a struct of the program's ends of the child's pipes
+and its process, whose status `waitpid` gives once and the process keeps. A stream's descriptor
+below 3 is duplicated before the child starts, as Rust duplicates it, since another of the child's
+streams may take its place first.
 
 `proc_macro` is reached without its bridge, as a translated program is never a procedural macro
 (`proc_macro/`): a `TokenStream` is the empty struct, written as `TokenStream []` and as nothing,

@@ -276,7 +276,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::AssertMatch
                     | StdConstructor::Reverse
                     | StdConstructor::SendError
-                    | StdConstructor::ProcessOutput
+                    | StdConstructor::Process(_)
                     | StdConstructor::AssertUnwindSafe
                     | StdConstructor::Wrapping
                     | StdConstructor::Saturating
@@ -318,16 +318,13 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             StdConstructor::SendError => self.reject_untranslated(Untranslated::Channels, span),
             // An output is an object of its fields by their names.
-            StdConstructor::ProcessOutput => js.object(
-                [
-                    StdField::OutputStatus,
-                    StdField::OutputStdout,
-                    StdField::OutputStderr,
-                ]
-                .into_iter()
-                .filter_map(std_field_member)
-                .map(str::to_string)
-                .zip(values),
+            StdConstructor::Process(held) => js.object(
+                StdField::process_fields(*held)
+                    .iter()
+                    .copied()
+                    .filter_map(std_field_member)
+                    .map(str::to_string)
+                    .zip(values),
             ),
             StdConstructor::AssertUnwindSafe => self.js.call(
                 self.runtime_member(

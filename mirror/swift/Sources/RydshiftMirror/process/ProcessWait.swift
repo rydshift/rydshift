@@ -14,6 +14,15 @@ extension Spawning {
         return .ok(ProcessExitStatus(raw: status))
     }
 
+    /// `waitpid` of the child where it ended already: no status while it runs.
+    static func tryWait(_ pid: pid_t) -> RustResult<ProcessExitStatus?, IoError> {
+        var status: Int32 = 0
+        switch FsCalls.checked(waitpid(pid, &status, WNOHANG)) {
+        case .ok(let waited): return .ok(waited == 0 ? nil : ProcessExitStatus(raw: status))
+        case .err(let error): return .err(error)
+        }
+    }
+
     /// Reads each pipe to its end at once, polling for whichever has something, as `read2`
     /// does, so that a child that fills one is never left waiting on it.
     static func readBoth(_ out: Int32?, _ err: Int32?) -> RustResult<([UInt8], [UInt8]), IoError> {

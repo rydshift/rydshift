@@ -94,9 +94,22 @@ export function inProcess(): boolean {
 	return typeof Deno !== "undefined" || typeof process !== "undefined";
 }
 
+const endings: (() => void)[] = [];
+
+/** Runs `ending` as the process ends, however it does: what the system would hold past it, as
+ * what a pipe holds, is handed over then. */
+export function beforeProcessEnds(ending: () => void): undefined {
+	endings.push(ending);
+}
+
+function endProcess(): undefined {
+	for (let ending = endings.pop(); ending !== undefined; ending = endings.pop()) ending();
+}
+
 /** `std::process::exit`: flushes standard output and ends the process with `code`. */
 export function exit(code: number): never {
 	flushStdout();
+	endProcess();
 	if (typeof Deno !== "undefined") Deno.exit(code);
 	if (typeof process !== "undefined") process.exit(code);
 	ended = true;
@@ -119,6 +132,7 @@ export class ProcessAbort extends Error {
  */
 export function abort(): never {
 	discardStdout();
+	endProcess();
 	if (typeof Deno !== "undefined") Deno.kill(Deno.pid, "SIGABRT");
 	if (typeof process !== "undefined") process.abort();
 	ended = true;

@@ -5,6 +5,7 @@
 use oxc_ast::ast::{Expression as JsExpression, TSType};
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::fs::FsType;
+use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Ty, Type, Tys};
@@ -33,6 +34,8 @@ enum RuntimeWriter {
     Sink,
     /// A file, or a shared one.
     File,
+    /// A child's standard input, or a shared one.
+    ChildStdin,
 }
 
 /// Whether `ty` is `u8`.
@@ -66,6 +69,17 @@ impl RuntimeWriter {
                 mutable: false,
                 pointee,
             } if matches!(**pointee, Type::Std(StdType::Fs(FsType::File), _)) => Some(Self::File),
+            Type::Std(StdType::Process(ProcessType::ChildStdin), _) => Some(Self::ChildStdin),
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(
+                **pointee,
+                Type::Std(StdType::Process(ProcessType::ChildStdin), _)
+            ) =>
+            {
+                Some(Self::ChildStdin)
+            }
             Type::Std(StdType::Stdout | StdType::StdoutLock, _) => Some(Self::Stdout),
             Type::Std(StdType::Stderr | StdType::StderrLock, _) => Some(Self::Stderr),
             // `impl Write for &Stdout` and `&Stderr`: the stream's.
@@ -167,7 +181,7 @@ impl RuntimeWriter {
             Self::CursorVec => "CursorVecWrite",
             Self::CursorSlice => "CursorSliceWrite",
             Self::Sink => "SinkWrite",
-            Self::File => "IoWrite",
+            Self::File | Self::ChildStdin => "IoWrite",
         }
     }
 
@@ -175,6 +189,7 @@ impl RuntimeWriter {
     const fn namespace(self) -> RuntimeValue {
         match self {
             Self::File => RuntimeValue::FsFile,
+            Self::ChildStdin => RuntimeValue::ProcessChildStdin,
             Self::Vec
             | Self::VecDeque
             | Self::Slice

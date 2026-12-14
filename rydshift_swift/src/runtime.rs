@@ -15,6 +15,8 @@ pub(crate) mod thrown;
 mod tries;
 mod viewed;
 
+use rydshift_ir::std_item::process::ProcessType;
+
 pub(crate) use c_text::CText;
 pub(crate) use concurrency::Concurrency;
 pub(crate) use conversion::Conversion;
@@ -177,11 +179,9 @@ pub(crate) enum Runtime {
     FsDirBuilder,
     FsFileTimes,
     FsTryLockError,
-    /// `std::process`'s command, streams, wait status and finished output.
-    ProcessCommand,
-    ProcessStdio,
-    ProcessExitStatus,
-    ProcessOutput,
+    /// `std::process`'s command, streams, wait status and finished output, and a running child and
+    /// its streams.
+    ProcessHeld(ProcessType),
     NormalizeError,
     BytesSide,
     CowSide,

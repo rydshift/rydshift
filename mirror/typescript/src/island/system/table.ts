@@ -44,6 +44,10 @@ export class FileEntry extends Watched {
 	offset = 0n;
 	/** The handle the open file is locked through, once it is. */
 	lock: LockHandle | undefined = undefined;
+	/** What holds it open: its descriptors, and each child it is pumped to or from. */
+	holders = 1;
+	/** Whether the program moves its offset from outside too, which a child it is handed as it is would not. */
+	adopted = false;
 
 	constructor(
 		readonly fd: number,
@@ -135,6 +139,8 @@ export class Pipe extends Watched {
 	size = 0;
 	readers = 1;
 	writers = 1;
+	/** How many of the writers are children, whose output the worker moves into it. */
+	pumped = 0;
 }
 
 /** One end of a pipe. */

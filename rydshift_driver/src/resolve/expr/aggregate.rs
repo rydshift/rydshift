@@ -10,7 +10,6 @@ use rydshift_ir::expression::{Expression, ExpressionKind, Literal, RepeatedValue
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::collection::CollectionFunction;
 use rydshift_ir::std_item::item::StdItem;
-use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::types::{ArrayLength, ComputedLength};
 
@@ -110,8 +109,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 Some(StdField::AssertUnwindSafeValue)
             } else if field == 0 && std_type == Some(StdType::SendError) {
                 Some(StdField::SendErrorValue)
-            } else if std_type == Some(StdType::Process(ProcessType::Output)) {
-                StdField::of_output(field)
+            } else if let Some(StdType::Process(held)) = std_type {
+                StdField::of_process(held, field)
             } else {
                 None
             };

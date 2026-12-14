@@ -155,6 +155,27 @@ impl<'a> TsCodegen<'_, 'a> {
                 arguments,
                 place,
             ),
+            // An output and a child hold each public field by its name; the rest of a child is
+            // its process, which nothing drops.
+            Type::Std(StdType::Process(held), _) => {
+                let fields = StdField::process_fields(*held);
+                (!fields.is_empty())
+                    .then(|| Parts {
+                        when: None,
+                        parts: fields
+                            .iter()
+                            .filter_map(|field| {
+                                Some((
+                                    PartStep::StdField(*field),
+                                    place.clone().field(std_field_member(*field)?),
+                                    field.process_type()?,
+                                ))
+                            })
+                            .collect(),
+                    })
+                    .into_iter()
+                    .collect()
+            }
             // A box is the value it holds.
             Type::Std(StdType::Box, arguments) => arguments
                 .first()

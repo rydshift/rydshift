@@ -62,7 +62,8 @@ pub(super) enum StdDrop {
     TryLocked,
     /// A map's entry, which holds the key it was made with while it is vacant.
     VacantKey,
-    /// A file, whose descriptor the runtime closes as it drops.
+    /// A file, a child's pipes, or what a command holds of either, whose descriptors the runtime
+    /// closes as it drops.
     Closes,
     /// A waker, which lets go of the closure it calls.
     Wakes,
@@ -100,6 +101,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         StdType::IoChain => StdDrop::Members(&["first", "second"]),
         StdType::LazyCell | StdType::LazyLock => StdDrop::Lazy,
         StdType::Fs(FsType::File) => StdDrop::Closes,
+        StdType::Process(held) if held.drop_name().is_some() => StdDrop::Closes,
         StdType::Waker => StdDrop::Wakes,
         StdType::String
         | StdType::SliceIter
@@ -209,7 +211,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
             | FsType::FileTimes
             | FsType::TryLockError,
         )
-        // A command holds text and what each stream is, and an output a status and bytes.
+        // An output holds a status and bytes.
         | StdType::Process(_)
         // An empty stream, a variant, or what no value of exists.
         | StdType::ProcMacro(_)

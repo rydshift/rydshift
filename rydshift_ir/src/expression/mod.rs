@@ -10,8 +10,10 @@ use super::item::{ConstantRead, Param};
 use super::layout::LayoutSite;
 use super::operator::{BinaryOp, LogicalOp, UnaryOp};
 use super::pattern::Pattern;
+use super::std_item::StdType;
+use super::std_item::process::ProcessType;
 use super::symbol::{CallerLocation, LocalId, ScopeId, SpanId, SymbolId, TargetId};
-use super::types::{CallerTracking, Type};
+use super::types::{CallerTracking, IntType, Type, Tys};
 
 mod literal;
 mod places;
@@ -82,16 +84,74 @@ pub enum StdField {
     OutputStatus,
     OutputStdout,
     OutputStderr,
+    /// `process::Child`'s public fields: the pipe to its standard input, and those from its
+    /// standard output and error.
+    ChildStdin,
+    ChildStdout,
+    ChildStderr,
 }
 
 impl StdField {
-    /// The field of `process::Output` at `index`, in the order it declares them.
-    pub const fn of_output(index: usize) -> Option<Self> {
-        match index {
-            0 => Some(Self::OutputStatus),
-            1 => Some(Self::OutputStdout),
-            2 => Some(Self::OutputStderr),
-            _ => None,
+    /// The public field of the struct `held` of `std::process` at `index`, in the order it
+    /// declares them: a `Child` holds its process first.
+    pub const fn of_process(held: ProcessType, index: usize) -> Option<Self> {
+        match (held, index) {
+            (ProcessType::Output, 0) => Some(Self::OutputStatus),
+            (ProcessType::Output, 1) => Some(Self::OutputStdout),
+            (ProcessType::Output, 2) => Some(Self::OutputStderr),
+            (ProcessType::Child, 1) => Some(Self::ChildStdin),
+            (ProcessType::Child, 2) => Some(Self::ChildStdout),
+            (ProcessType::Child, 3) => Some(Self::ChildStderr),
+            (
+                ProcessType::Output
+                | ProcessType::Child
+                | ProcessType::Command
+                | ProcessType::Stdio
+                | ProcessType::ExitStatus
+                | ProcessType::ChildStdin
+                | ProcessType::ChildStdout
+                | ProcessType::ChildStderr,
+                _,
+            ) => None,
+        }
+    }
+
+    /// The public fields of the struct `held` of `std::process`.
+    pub const fn process_fields(held: ProcessType) -> &'static [Self] {
+        match held {
+            ProcessType::Output => &[Self::OutputStatus, Self::OutputStdout, Self::OutputStderr],
+            ProcessType::Child => &[Self::ChildStdin, Self::ChildStdout, Self::ChildStderr],
+            ProcessType::Command
+            | ProcessType::Stdio
+            | ProcessType::ExitStatus
+            | ProcessType::ChildStdin
+            | ProcessType::ChildStdout
+            | ProcessType::ChildStderr => &[],
+        }
+    }
+
+    /// The type of a field of a struct of `std::process`, which no argument says; none for a
+    /// field of another struct.
+    pub fn process_type(self) -> Option<Type> {
+        let process = |held| Type::Std(StdType::Process(held), Tys::new(Vec::new()));
+        let piped = |held| Some(Type::Std(StdType::Option, Tys::new(vec![process(held)])));
+        match self {
+            Self::OutputStatus => Some(process(ProcessType::ExitStatus)),
+            Self::OutputStdout | Self::OutputStderr => Some(Type::Std(
+                StdType::Vec,
+                Tys::new(vec![Type::Int(IntType::U8)]),
+            )),
+            Self::ChildStdin => piped(ProcessType::ChildStdin),
+            Self::ChildStdout => piped(ProcessType::ChildStdout),
+            Self::ChildStderr => piped(ProcessType::ChildStderr),
+            Self::RangeStart
+            | Self::RangeEnd
+            | Self::ReverseValue
+            | Self::WrappingValue
+            | Self::MaybeUninitValue
+            | Self::SaturatingValue
+            | Self::AssertUnwindSafeValue
+            | Self::SendErrorValue => None,
         }
     }
 }

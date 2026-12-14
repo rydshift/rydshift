@@ -99,7 +99,8 @@ export interface NodeWorker {
 
 /** What a child reads its standard input from. */
 export interface NodeWritable {
-	write(data: Uint8Array): boolean;
+	readonly writableLength: number;
+	write(data: Uint8Array, done?: (error?: Error | null) => void): boolean;
 	end(): void;
 	destroy(): void;
 	on(event: "drain" | "close", listener: () => void): void;

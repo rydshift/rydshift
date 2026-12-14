@@ -41,7 +41,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdConstructor::AssertMatch
             | StdConstructor::Reverse
             | StdConstructor::SendError
-            | StdConstructor::ProcessOutput
+            | StdConstructor::Process(_)
             | StdConstructor::AssertUnwindSafe
             | StdConstructor::Wrapping
             | StdConstructor::Saturating
@@ -88,9 +88,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdConstructor::Tagged(_) => place.clone().index(PatternIndex::Number(*index)),
                 // The entry a variant holds is the entry itself.
                 StdConstructor::EntryOccupied(_) | StdConstructor::EntryVacant(_) => place.clone(),
-                // An output holds each field by its name.
-                StdConstructor::ProcessOutput => {
-                    match StdField::of_output(*index).and_then(std_field_member) {
+                // An output and a child hold each field by its name.
+                StdConstructor::Process(held) => {
+                    match StdField::of_process(held, *index).and_then(std_field_member) {
                         Some(member) => place.clone().field(member),
                         None => continue,
                     }
@@ -153,7 +153,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdConstructor::AssertMatch
                     | StdConstructor::Reverse
                     | StdConstructor::SendError
-                    | StdConstructor::ProcessOutput
+                    | StdConstructor::Process(_)
                     | StdConstructor::AssertUnwindSafe
                     | StdConstructor::Wrapping
                     | StdConstructor::Saturating
@@ -199,7 +199,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             StdConstructor::Reverse
             | StdConstructor::SendError
-            | StdConstructor::ProcessOutput
+            | StdConstructor::Process(_)
             | StdConstructor::AssertUnwindSafe
             | StdConstructor::Wrapping
             | StdConstructor::Saturating => js.bool(true),

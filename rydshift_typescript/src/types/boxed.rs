@@ -149,7 +149,13 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                             | FsType::DirBuilder
                             | FsType::Permissions
                     )
-                    | StdType::Process(ProcessType::Command)
+                    | StdType::Process(
+                        ProcessType::Command
+                            | ProcessType::Child
+                            | ProcessType::ChildStdin
+                            | ProcessType::ChildStdout
+                            | ProcessType::ChildStderr
+                    )
                     | StdType::IoTake
                     | StdType::BufReader
                     | StdType::BufWriter

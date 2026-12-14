@@ -5,7 +5,9 @@ import { debugList, debugStruct, entriesDebugList, fieldDebugStruct, finishDebug
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Clone, Debug, PartialEq } from "../lang/traits.ts";
 import { Debug as DebugU8 } from "../num/integer/namespaces/u8.ts";
-import { toOsString } from "../path/os-str.ts";
+import { defaultReadToEnd } from "../io/read/defaults.ts";
+import { SliceRead } from "../io/read/readers.ts";
+import { newOsString, type OsBytes, toOsString } from "../path/os-str.ts";
 import { DebugStr } from "../str/records.ts";
 import { DebugExitStatus, type ExitStatus } from "./exit-status.ts";
 
@@ -41,6 +43,16 @@ export const DebugOutput: Debug<Output> = {
 		return finishDebugStruct(fieldDebugStruct(builder, "stderr", output.stderr, DebugWritten));
 	},
 };
+
+/** What the child wrote to a pipe, in a vector grown as `read_to_end` grows it reading a pipe
+ * that holds all of it; nothing where the stream was not piped. */
+export function written(data: Uint8Array | null): OsBytes {
+	const bytes = newOsString();
+	if (data === null) return bytes;
+	// A read of bytes held in memory never fails.
+	defaultReadToEnd(SliceRead, { v: Array.from(data) }, bytes);
+	return bytes;
+}
 
 function sameBytes(left: readonly number[], right: readonly number[]): boolean {
 	return left.length === right.length && left.every((byte, index) => byte === right[index]);

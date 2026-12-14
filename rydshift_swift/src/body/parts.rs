@@ -15,6 +15,7 @@ use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{ArrayLength, Type};
 
 use super::Lowering;
+use super::adts::standard::std_field_member;
 use super::expressions::tuple_field;
 use crate::drops::drop_each;
 use crate::items::adts::field_name;
@@ -341,6 +342,25 @@ impl Lowering<'_, '_> {
                     .into_iter()
                     .collect(),
             }]),
+            // The rest of a child is its process, which nothing drops.
+            Type::Std(StdType::Process(held), _) => {
+                let fields = StdField::process_fields(*held);
+                (!fields.is_empty()).then(|| {
+                    vec![Case {
+                        variant: None,
+                        fields: fields
+                            .iter()
+                            .filter_map(|field| {
+                                Some((
+                                    PartStep::StdField(*field),
+                                    field.process_type()?,
+                                    value.clone().member(std_field_member(*field)?),
+                                ))
+                            })
+                            .collect(),
+                    }]
+                })
+            }
             // A range's ends are its fields, in the order Rust declares them.
             Type::Std(StdType::Range, arguments) => Some(vec![std_fields(
                 &[StdField::RangeStart, StdField::RangeEnd],

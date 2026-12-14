@@ -202,6 +202,20 @@ public enum Fs {
         }
     }
 
+    /// `os::unix::fs::chown`, of what a link names: an owner or a group left out stays as it is.
+    public static func chown(_ path: Vec<UInt8>, _ uid: UInt32?, _ gid: UInt32?) -> RustResult<(), IoError> {
+        withPath(path) { (name: UnsafePointer<CChar>) in
+            FsCalls.unit(FsCalls.checked(fchownat(AT_FDCWD, name, uid ?? .max, gid ?? .max, 0)))
+        }
+    }
+
+    /// `os::unix::fs::lchown`, of a link itself.
+    public static func lchown(_ path: Vec<UInt8>, _ uid: UInt32?, _ gid: UInt32?) -> RustResult<(), IoError> {
+        withPath(path) { (name: UnsafePointer<CChar>) in
+            FsCalls.unit(FsCalls.checked(fchownat(AT_FDCWD, name, uid ?? .max, gid ?? .max, AT_SYMLINK_NOFOLLOW)))
+        }
+    }
+
     /// `set_permissions_nofollow`: `fchmodat` not following a link; where the system refuses it as
     /// unsupported, the path opened without following a link and its descriptor changed, a link
     /// refused with the first error.

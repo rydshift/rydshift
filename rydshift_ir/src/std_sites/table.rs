@@ -3384,6 +3384,15 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             822,
             12,
         ),
+        StdPanicSite::Library(LibrarySite::CommandStdinInto) => {
+            (SiteFile::Library("library/std/src/process.rs"), 1003, 30)
+        }
+        StdPanicSite::Library(LibrarySite::CommandStdoutInto) => {
+            (SiteFile::Library("library/std/src/process.rs"), 1030, 31)
+        }
+        StdPanicSite::Library(LibrarySite::CommandStderrInto) => {
+            (SiteFile::Library("library/std/src/process.rs"), 1057, 31)
+        }
         StdPanicSite::Library(LibrarySite::FnCall) => {
             (SiteFile::Library("library/core/src/ops/function.rs"), 79, 5)
         }

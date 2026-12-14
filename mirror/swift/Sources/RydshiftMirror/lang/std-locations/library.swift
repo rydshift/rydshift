@@ -214,6 +214,9 @@ public struct LibraryLocations: Sendable {
     public let envVarsValue: Location
     public let envSetVar: Location
     public let envRemoveVar: Location
+    public let commandStdinInto: Location
+    public let commandStdoutInto: Location
+    public let commandStderrInto: Location
     public let procMacroBridge: Location
     public let procMacroPunctNew: Location
     public let procMacroLiteralF32Unsuffixed: Location
@@ -442,6 +445,9 @@ public struct LibraryLocations: Sendable {
         envVarsValue: Location,
         envSetVar: Location,
         envRemoveVar: Location,
+        commandStdinInto: Location,
+        commandStdoutInto: Location,
+        commandStderrInto: Location,
         procMacroBridge: Location,
         procMacroPunctNew: Location,
         procMacroLiteralF32Unsuffixed: Location,
@@ -669,6 +675,9 @@ public struct LibraryLocations: Sendable {
         self.envVarsValue = envVarsValue
         self.envSetVar = envSetVar
         self.envRemoveVar = envRemoveVar
+        self.commandStdinInto = commandStdinInto
+        self.commandStdoutInto = commandStdoutInto
+        self.commandStderrInto = commandStderrInto
         self.procMacroBridge = procMacroBridge
         self.procMacroPunctNew = procMacroPunctNew
         self.procMacroLiteralF32Unsuffixed = procMacroLiteralF32Unsuffixed

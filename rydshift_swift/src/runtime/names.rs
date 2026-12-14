@@ -1,5 +1,7 @@
 //! The name in the runtime of each declaration generated code names.
 
+use rydshift_ir::std_item::process::ProcessType;
+
 use super::{MODULE, Runtime};
 use crate::swift::{Expression, Type};
 
@@ -148,10 +150,16 @@ impl Runtime {
             Runtime::FsDirBuilder => "FsDirBuilder",
             Runtime::FsFileTimes => "FsFileTimes",
             Runtime::FsTryLockError => "FsTryLockError",
-            Runtime::ProcessCommand => "ProcessCommand",
-            Runtime::ProcessStdio => "ProcessStdio",
-            Runtime::ProcessExitStatus => "ProcessExitStatus",
-            Runtime::ProcessOutput => "ProcessOutput",
+            Runtime::ProcessHeld(held) => match held {
+                ProcessType::Command => "ProcessCommand",
+                ProcessType::Stdio => "ProcessStdio",
+                ProcessType::ExitStatus => "ProcessExitStatus",
+                ProcessType::Output => "ProcessOutput",
+                ProcessType::Child => "ProcessChild",
+                ProcessType::ChildStdin => "ProcessChildStdin",
+                ProcessType::ChildStdout => "ProcessChildStdout",
+                ProcessType::ChildStderr => "ProcessChildStderr",
+            },
             Runtime::NormalizeError => "NormalizeError",
             Runtime::BytesSide => "BytesSide",
             Runtime::CowSide => "CowSide",

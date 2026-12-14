@@ -1,8 +1,8 @@
 // The `Fs` namespace: the functions of `std::fs`, of its types and of `Path` that ask the file
 // system, by the names the IR gives them.
 export {
-	copy, createDir, createDirAll, absolute, canonicalize, dirBuilderCreate, dirBuilderMode, dirBuilderNew, dirBuilderRecursive,
-	exists, hardLink, metadata, pathCanonicalize, pathExists, pathIsDir, pathIsFile, pathIsSymlink, pathMetadata,
+	chown, copy, createDir, createDirAll, absolute, canonicalize, dirBuilderCreate, dirBuilderMode, dirBuilderNew, dirBuilderRecursive,
+	exists, hardLink, lchown, metadata, pathCanonicalize, pathExists, pathIsDir, pathIsFile, pathIsSymlink, pathMetadata,
 	pathReadDir, pathReadLink, pathSymlinkMetadata, pathTryExists, read, readDir, readLink, readToString, removeDir,
 	removeFile, rename, renameNoreplace, setPermissions, setPermissionsNofollow, softLink, symlink,
 	symlinkMetadata, write,

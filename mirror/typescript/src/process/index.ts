@@ -1,3 +1,5 @@
+import type { Child as ChildObject } from "./child.ts";
+import type { ChildPipe } from "./child-pipe.ts";
 import type { Command as CommandObject } from "./command.ts";
 import type { ExitStatus as ExitStatusValue } from "./exit-status.ts";
 import type { Output as OutputObject } from "./output.ts";
@@ -12,3 +14,11 @@ export * as ProcessExitStatus from "./namespaces/exit-status.ts";
 export type ProcessExitStatusType = ExitStatusValue;
 export * as ProcessOutput from "./namespaces/output.ts";
 export type ProcessOutputType = OutputObject;
+export * as ProcessChild from "./namespaces/child.ts";
+export type ProcessChildType = ChildObject;
+export * as ProcessChildStdin from "./namespaces/child-stdin.ts";
+export type ProcessChildStdinType = ChildPipe;
+export * as ProcessChildStdout from "./namespaces/child-stdout.ts";
+export type ProcessChildStdoutType = ChildPipe;
+export * as ProcessChildStderr from "./namespaces/child-stderr.ts";
+export type ProcessChildStderrType = ChildPipe;

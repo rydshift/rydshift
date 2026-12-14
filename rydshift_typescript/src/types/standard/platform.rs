@@ -70,6 +70,10 @@ impl<'a> TsCodegen<'_, 'a> {
             ProcessType::Stdio => RuntimeType::ProcessStdio,
             ProcessType::ExitStatus => RuntimeType::ProcessExitStatus,
             ProcessType::Output => RuntimeType::ProcessOutput,
+            ProcessType::Child => RuntimeType::ProcessChild,
+            ProcessType::ChildStdin => RuntimeType::ProcessChildStdin,
+            ProcessType::ChildStdout => RuntimeType::ProcessChildStdout,
+            ProcessType::ChildStderr => RuntimeType::ProcessChildStderr,
         })
     }
 

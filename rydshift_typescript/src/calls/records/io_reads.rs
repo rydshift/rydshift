@@ -6,6 +6,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::fs::FsType;
+use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -52,6 +53,9 @@ enum RuntimeReader {
     StdinLock,
     /// A file, or a shared one.
     File,
+    /// A child's standard output, or its standard error.
+    ChildStdout,
+    ChildStderr,
 }
 
 impl RuntimeReader {
@@ -81,6 +85,8 @@ impl RuntimeReader {
                 mutable: false,
                 pointee,
             } if matches!(**pointee, Type::Std(StdType::Fs(FsType::File), _)) => Some(Self::File),
+            Type::Std(StdType::Process(ProcessType::ChildStdout), _) => Some(Self::ChildStdout),
+            Type::Std(StdType::Process(ProcessType::ChildStderr), _) => Some(Self::ChildStderr),
             Type::Reference { .. }
             | Type::RawPointer { .. }
             | Type::Std(..)
@@ -107,6 +113,8 @@ impl RuntimeReader {
     const fn namespace(self) -> RuntimeValue {
         match self {
             Self::File => RuntimeValue::FsFile,
+            Self::ChildStdout => RuntimeValue::ProcessChildStdout,
+            Self::ChildStderr => RuntimeValue::ProcessChildStderr,
             Self::Slice
             | Self::Deque
             | Self::Empty
@@ -129,13 +137,22 @@ impl RuntimeReader {
             (Self::Repeat, Reading::Read) => Some("RepeatRead"),
             (Self::Stdin | Self::StdinLock, Reading::Read) => Some("StdinRead"),
             (Self::StdinLock, Reading::BufRead) => Some("StdinBufRead"),
-            (Self::File, Reading::Read) => Some("IoRead"),
+            (Self::File | Self::ChildStdout | Self::ChildStderr, Reading::Read) => Some("IoRead"),
             (Self::File, Reading::Seek) => Some("Seek"),
             (
-                Self::Slice | Self::Deque | Self::Repeat | Self::Stdin | Self::StdinLock,
+                Self::Slice
+                | Self::Deque
+                | Self::Repeat
+                | Self::Stdin
+                | Self::StdinLock
+                | Self::ChildStdout
+                | Self::ChildStderr,
                 Reading::Seek,
             )
-            | (Self::Repeat | Self::Stdin | Self::File, Reading::BufRead) => None,
+            | (
+                Self::Repeat | Self::Stdin | Self::File | Self::ChildStdout | Self::ChildStderr,
+                Reading::BufRead,
+            ) => None,
         }
     }
 }

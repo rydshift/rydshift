@@ -35,6 +35,8 @@ function blocks(end: PipeEnd): boolean {
 /** Reads what the pipe holds, up to `capacity` bytes: none once every writer closed it. */
 export async function readPipe(end: PipeEnd, capacity: number): Promise<Answer> {
 	if (!end.reading) return refused(Errno.BADF);
+	// A read of no bytes asks nothing of the pipe.
+	if (capacity === 0) return gives([0n], new Uint8Array());
 	const pipe = end.pipe;
 	if (!pipeReadable(end)) {
 		if (!blocks(end)) return refused(Errno.AGAIN);

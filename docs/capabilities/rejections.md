@@ -10,7 +10,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::apple_deployment_text` | n/a | held | n/a | n/a |
 | `fail::apple_platform` | n/a | held | n/a | n/a |
 | `fail::apple_protocols` | n/a | held | n/a | n/a |
-| `fail::child_streams` | held | held | not held | not held |
 | `fail::chunks_mut_debug` | held | held | not held | not held |
 | `fail::config_unknown_key` | held | held | not held | not held |
 | `fail::dependency_reached` | held | held | not held | not held |

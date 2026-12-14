@@ -7,7 +7,7 @@ import type { Iter } from "../iter/iter.ts";
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { ofText, type OsBytes, toOsString } from "../path/os-str.ts";
-import type { Stdio } from "./stdio.ts";
+import { dropStdio, type Stdio } from "./stdio.ts";
 
 /** What `os2c` keeps of text that holds a NUL byte, which no C string can. */
 const WITH_NUL = ofText("<string-with-nul>");
@@ -129,18 +129,26 @@ export function commandCurrentDir(command: Command, directory: readonly number[]
 }
 
 export function commandStdin(command: Command, stdio: Stdio): Command {
+	if (command.stdin !== undefined) dropStdio(command.stdin);
 	command.stdin = stdio;
 	return command;
 }
 
 export function commandStdout(command: Command, stdio: Stdio): Command {
+	if (command.stdout !== undefined) dropStdio(command.stdout);
 	command.stdout = stdio;
 	return command;
 }
 
 export function commandStderr(command: Command, stdio: Stdio): Command {
+	if (command.stderr !== undefined) dropStdio(command.stderr);
 	command.stderr = stdio;
 	return command;
+}
+
+/** The drop: what each stream it was given is made of closes. */
+export function dropCommand(command: Command): undefined {
+	for (const stream of [command.stdin, command.stdout, command.stderr]) if (stream !== undefined) dropStdio(stream);
 }
 
 export function commandGetProgram(command: Command): OsBytes {

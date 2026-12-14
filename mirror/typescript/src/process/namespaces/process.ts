@@ -27,9 +27,14 @@ export {
 	commandStderr,
 	commandStdin,
 	commandStdout,
+	dropCommand,
 } from "../command.ts";
 export { commandOutput, commandStatus } from "../spawn.ts";
-export { stdioInherit, stdioNull, stdioPiped } from "../stdio.ts";
+export {
+	dropStdio, stdioFromChildStream, stdioFromFile, stdioFromStderr, stdioFromStdout, stdioInherit, stdioNull, stdioPiped,
+} from "../stdio.ts";
+export { childId, childKill, childTryWait, childWait, childWaitWithOutput, commandSpawn, dropChild } from "../child.ts";
+export { dropChildStream } from "../child-pipe.ts";
 export {
 	exitStatusCode,
 	exitStatusContinued,

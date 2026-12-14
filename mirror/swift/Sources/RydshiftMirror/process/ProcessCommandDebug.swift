@@ -79,7 +79,7 @@ extension ProcessCommand {
             DynDebug { (inner: Formatter) throws(Panic) in try Formatter.debugTuple(inner, Str("Some"), [shown]) }
         }
         func stream(_ stdio: ProcessStdio) -> DynDebug {
-            some(DynDebug { (inner: Formatter) throws(Panic) in try inner.written(stdio.platformName) })
+            some(DynDebug { (inner: Formatter) throws(Panic) in try stdio.platformDebug(inner) })
         }
         var fields: [(Str, DynDebug)] = [
             (Str("program"), cString(argv.first ?? [])),

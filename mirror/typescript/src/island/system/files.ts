@@ -453,7 +453,29 @@ export function changePathMode(table: Table, at: number, path: Uint8Array, mode:
 }
 
 /** Closes the host's descriptor of a file or a directory. */
+/**
+ * A file the program opened as the process's descriptor `fd`, opened again for the worker to pump
+ * a child's stream through at the program's `offset`, which it then keeps.
+ */
+export function adopt(table: Table, fd: number, offset: bigint, reads: boolean, writes: boolean, append: boolean): Answer {
+	return hosted(() => {
+		const fs = fileSystem();
+		const flag = (name: string): number => fs.constants[name] ?? 0;
+		const access = reads && writes ? flag("O_RDWR") : writes ? flag("O_WRONLY") : flag("O_RDONLY");
+		const opened = fs.openSync(`/dev/fd/${fd}`, access | (append ? flag("O_APPEND") : 0), 0);
+		const entry = new FileEntry(opened, append ? FdFlags.APPEND : 0, true, Filetype.REGULAR_FILE);
+		entry.offset = offset;
+		entry.adopted = true;
+		return gives([BigInt(table.add(entry))]);
+	});
+}
+
+/** Closes the file where nothing else holds it: a child it is pumped to or from holds it as long. */
 export function closeFile(entry: FileEntry | DirectoryEntry): Answer {
+	if (entry.kind === "file") {
+		entry.holders -= 1;
+		if (entry.holders > 0) return SUCCESS;
+	}
 	return hosted(() => {
 		// Its lock is the open file's, which ends with it.
 		entry.lock?.close();

@@ -7,7 +7,7 @@ import type { Formatter } from "../fmt/fmt.ts";
 import { DebugBool } from "../bool/bool.ts";
 import { fromKind, fromRawOsError, IoError } from "../io/error.ts";
 import { appendToString, defaultReadExact, defaultReadToEnd, type IoReadRecord, type SeekFrom, type SeekRecord } from "../io/read/defaults.ts";
-import { defaultReadVectored, defaultWriteAllVectored, defaultWriteVectored } from "../io/vectored.ts";
+import { defaultWriteAllVectored, gathered, scattered } from "../io/vectored.ts";
 import { placedReads, placedSeeks, placedWrites } from "../io/places.ts";
 import { defaultWriteAll, defaultWriteFmt, type IoWriteRecord } from "../io/write.ts";
 import type { Debug } from "../lang/traits.ts";
@@ -26,23 +26,20 @@ import { type BufReader, newBufReader } from "../io/buffered/reader.ts";
 import { type BufWriter, newBufWriter } from "../io/buffered/writer.ts";
 import { heldReach } from "../io/read/adapters.ts";
 import type { OsBytes } from "../path/os-str.ts";
-import { bytesOf, hostFs, hostPath, hostPosition, withPath } from "./host.ts";
+import { bytesOf, hostFs, hostPath, withPath } from "./host.ts";
 import { NARROW_MODE } from "./metadata.ts";
+import { moved, movedTo, offsetOf, position } from "./offsets.ts";
 
 const EINVAL = 22;
 const ESPIPE = 29;
 
-/** Where a read or write of `file` happens: its offset, or the kernel's for what cannot seek. */
-function position(file: File): number | bigint | null {
-	return file.description.seekable ? hostPosition(file.description.offset) : null;
-}
-
 function readInto(file: File, buf: MutSlice<number>): Result<number, IoError> {
 	const scratch = new Uint8Array(length(buf));
-	const read = onFile(file, (fs, fd) => fs.readSync(fd, scratch, 0, scratch.length, position(file)));
+	const at = position(file);
+	const read = onFile(file, (fs, fd) => fs.readSync(fd, scratch, 0, scratch.length, at));
 	if (!read.ok) return read;
 	for (let index = 0; index < read.value; index += 1) set(buf, index, scratch[index] ?? 0);
-	if (file.description.seekable) file.description.offset += BigInt(read.value);
+	moved(file, read.value, at);
 	return read;
 }
 
@@ -51,14 +48,13 @@ function readInto(file: File, buf: MutSlice<number>): Result<number, IoError> {
 function writeFrom(file: File, bytes: Slice<number>): Result<number, IoError> {
 	const data = Uint8Array.from(arrayOf(bytes));
 	const append = file.description.append;
-	const written = onFile(file, (fs, fd) => fs.writeSync(fd, data, 0, data.length, append ? null : position(file)));
+	const at = append ? null : position(file);
+	const written = onFile(file, (fs, fd) => fs.writeSync(fd, data, 0, data.length, at));
 	if (!written.ok) return written;
 	if (append) {
 		const metadata = fileMetadata(file);
-		if (metadata.ok) file.description.offset = metadata.value.stats.size;
-	} else if (file.description.seekable) {
-		file.description.offset += BigInt(written.value);
-	}
+		if (metadata.ok) movedTo(file, metadata.value.stats.size, true);
+	} else moved(file, written.value, at);
 	return written;
 }
 
@@ -66,14 +62,16 @@ function writeFrom(file: File, bytes: Slice<number>): Result<number, IoError> {
 function remaining(file: File): number | undefined {
 	const metadata = fileMetadata(file);
 	if (!metadata.ok) return undefined;
-	const left = metadata.value.stats.size - file.description.offset;
+	const offset = offsetOf(file);
+	if (!offset.ok) return undefined;
+	const left = metadata.value.stats.size - offset.value;
 	return Number(left > 0n ? left : 0n);
 }
 
 export const FileRead: IoReadRecord<File | Ref<File>, number> = placedReads<File, number>({
 	read: readInto,
 	readBuf: (file, buf) => readInto(file, buf),
-	readVectored: (file, buffers) => defaultReadVectored(FileRead, file, buffers),
+	readVectored: (file, buffers) => scattered(buffers, (into) => readInto(file, into)),
 	isReadVectored: () => true,
 	readExact: (file, buf) => defaultReadExact(FileRead, file, buf),
 	readToEnd(file, buf) {
@@ -93,7 +91,7 @@ export const FileRead: IoReadRecord<File | Ref<File>, number> = placedReads<File
 
 export const FileWrite: IoWriteRecord<File | Ref<File>, number> = placedWrites<File, number>({
 	write: writeFrom,
-	writeVectored: (file, buffers) => defaultWriteVectored(FileWrite, file, buffers),
+	writeVectored: (file, buffers) => writeFrom(file, gathered(buffers)),
 	isWriteVectored: () => true,
 	flush: () => ok(undefined),
 	writeAll: (file, bytes) => defaultWriteAll(FileWrite, file, bytes),
@@ -107,14 +105,19 @@ function seek(file: File, from: SeekFrom): Result<bigint, IoError> {
 	if (!file.description.seekable) return err(fromRawOsError(ESPIPE));
 	let target: bigint;
 	if (from.tag === "Start") target = from[0];
-	else if (from.tag === "Current") target = file.description.offset + from[0];
-	else {
+	else if (from.tag === "Current") {
+		const offset = offsetOf(file);
+		if (!offset.ok) return offset;
+		// A seek that moves nothing leaves the file where a child may be moving it.
+		if (from[0] === 0n) return offset;
+		target = offset.value + from[0];
+	} else {
 		const metadata = fileMetadata(file);
 		if (!metadata.ok) return metadata;
 		target = metadata.value.stats.size + from[0];
 	}
 	if (target < 0n) return err(fromRawOsError(EINVAL));
-	file.description.offset = target;
+	movedTo(file, target, false);
 	return ok(target);
 }
 

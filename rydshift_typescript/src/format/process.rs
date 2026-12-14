@@ -1,7 +1,7 @@
 //! A call of a function of `std::process` that runs a child, or of a method of one of its types:
 //! the runtime's function of the `Process` namespace, handed the bytes of each text and path it
-//! views by `AsRef`, and the stream it takes as the `Stdio` it is. What it takes by value to view
-//! is dropped as it returns.
+//! views by `AsRef`, and the stream it takes as the `Stdio` its `Into` makes of it. What it takes
+//! by value to view is dropped as it returns.
 
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
@@ -10,12 +10,14 @@ use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::process::{ProcessFunction, ProcessType, ProcessViewed};
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::std_item::{StdTrait, StdType};
-use rydshift_ir::symbol::SpanId;
+use rydshift_ir::std_sites::LibrarySite;
+use rydshift_ir::symbol::{CallerLocation, SpanId, StdPanicSite};
 use rydshift_ir::types::{Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
+use super::super::runtime::trait_records::TraitMethod;
 
 /// Whether `proof` is of `AsRef` of what `viewed` names.
 fn views_as(proof: &Proof, viewed: ProcessViewed) -> bool {
@@ -46,20 +48,8 @@ impl<'a> TsCodegen<'_, 'a> {
         if function.takes_iterator() {
             return self.process_iterated(function, impls, values, span);
         }
-        if function.takes_stream() {
-            // A stream made of anything but a `Stdio` holds a descriptor the command would own.
-            let streamed = arguments.get(1).map(|argument| &argument.ty);
-            if streamed
-                != Some(&Type::Std(
-                    StdType::Process(ProcessType::Stdio),
-                    Tys::new(Vec::new()),
-                ))
-            {
-                return self.rejected(
-                    span,
-                    "rydshift: a child's stream made of anything but a `Stdio`",
-                );
-            }
+        if let Some(site) = function.stream_site() {
+            return self.process_stream(function, site, impls, arguments, values, span);
         }
         let first = usize::from(function.has_receiver());
         let mut released = Vec::new();
@@ -93,6 +83,42 @@ impl<'a> TsCodegen<'_, 'a> {
             values,
         );
         self.closures_released(made, &released, output)
+    }
+
+    /// `stdin`, `stdout` or `stderr` of the command and the stream `values` hold: the stream made
+    /// a `Stdio` by the `Into` it is bound by, where it is not one.
+    fn process_stream(
+        &self,
+        function: ProcessFunction,
+        site: LibrarySite,
+        impls: &[Proof],
+        arguments: &[&Expression],
+        mut values: Vec<JsExpression<'a>>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let made = Type::Std(StdType::Process(ProcessType::Stdio), Tys::new(Vec::new()));
+        if arguments.get(1).map(|argument| &argument.ty) != Some(&made) {
+            let record = impls
+                .iter()
+                .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Into))
+                .and_then(|proof| self.trait_record(proof, span));
+            let (Some(record), Some(value)) = (record, values.pop()) else {
+                return self.rejected(
+                    span,
+                    "rydshift: a child's stream without the `Into<Stdio>` it is bound by",
+                );
+            };
+            let mut handed = vec![value];
+            handed.extend(
+                self.caller_location(CallerLocation::Std(StdPanicSite::Library(site)), span),
+            );
+            values.push(js.call(js.member(record, TraitMethod::Into.as_str()), handed));
+        }
+        js.call(
+            self.runtime_member(RuntimeValue::Process, function.runtime_name()),
+            values,
+        )
     }
 
     /// `args` and `envs` of the command and the iterator `values` begin with: each item viewed
