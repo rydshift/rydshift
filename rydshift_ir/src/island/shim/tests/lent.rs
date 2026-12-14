@@ -5,7 +5,7 @@ use super::super::codecs_module;
 use super::record;
 use crate::adt::Pointer;
 use crate::island::classification::records::{
-    Fields, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
+    Fields, KeptValue, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
 };
 
 #[test]
@@ -110,7 +110,7 @@ fn a_value_kept_of_a_type_generic_over_what_only_a_marker_names_crosses_at_any_o
     failure.bounds = vec!["S: crate::Style".to_owned()];
     failure.codec = RecordCodec::Kept {
         lifetimes: 0,
-        copied: false,
+        value: KeptValue::Changing,
         pointer: Pointer::Thin,
     };
     let written = codecs_module(&[&failure]);

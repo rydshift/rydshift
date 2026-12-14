@@ -69,6 +69,8 @@ pub enum Lend {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum HeldFor {
     Call,
+    /// For the call, whose answer may refer to the values the island keeps in what is lent.
+    Answer,
     /// As long as any value the island keeps that the call gives, which may borrow it.
     Values,
     /// For the rest of the run, as the parameter borrows for that long.

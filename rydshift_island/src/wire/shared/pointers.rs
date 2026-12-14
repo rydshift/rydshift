@@ -2,7 +2,9 @@
 
 use super::super::cells::{Reading, Walker};
 use super::super::forget::Forget;
+use super::super::handle::Address;
 use super::super::held::{Held, Parted};
+use super::super::homes::Leaving;
 use super::super::lend::{self, Lent};
 use super::super::{Decode, Encode, Give, Input, Malformed, TooLong};
 use super::{
@@ -17,9 +19,9 @@ macro_rules! shared {
 
             use super::link::$module::Link;
             use super::{
-                Decode, Encode, Entry, Forget, Give, Held, ISLAND_LINK, Input, Lent, Links,
-                Malformed, Parted, READ, Reading, TooLong, Walker, is_showing, lend, showing,
-                with_links, with_links_once,
+                Address, Decode, Encode, Entry, Forget, Give, Held, ISLAND_LINK, Input, Leaving,
+                Lent, Links, Malformed, Parted, READ, Reading, TooLong, Walker, is_showing, lend,
+                showing, with_links, with_links_once,
             };
 
             /// The link `number`, of an allocation of `Value`.
@@ -61,19 +63,25 @@ macro_rules! shared {
                 number: u64,
             ) -> Result<Pointer<Value>, Malformed> {
                 let reserved = with_links(|links| found::<Value>(links, number)?.reserved);
-                let reading = Reading::begin();
-                let read = Value::read(input)?;
-                let held = match reserved {
+                let (reading, leaving) = (Reading::begin(), Leaving::begin());
+                let held = match (reserved, Value::kept(input)) {
+                    (Some(at), Some(_)) => {
+                        Address::decode(input)?;
+                        // SAFETY: the program gives up the box the value is in, whose one
+                        // strong reference this is.
+                        unsafe { Pointer::from_raw(at) }
+                    }
                     // SAFETY: `at` is what was reserved for this value, filled here alone.
-                    Some(at) => unsafe { Value::$fill(at, read) },
-                    None => Value::$new(read),
+                    (Some(at), None) => unsafe { Value::$fill(at, input.sharing(Value::read)?) },
+                    (None, _) => Value::$new(input.sharing(Value::read)?),
                 };
-                let cells = reading.taken();
+                let (cells, homes) = (reading.taken(), leaving.left());
                 let at = address(Pointer::as_ptr(&held));
                 with_links(|links| {
                     links.addresses.insert(at, number);
                     if let Some(link) = found::<Value>(links, number) {
                         link.cells.clone_from(&cells);
+                        link.homes = homes;
                     }
                 });
                 Value::place(&held, cells);

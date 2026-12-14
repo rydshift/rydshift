@@ -183,10 +183,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
     }
 
     /// Checks that `ty`, a part of what a function gives back, crosses as bytes, with what the
-    /// island keeps in it by its handle where what holds it is moved.
+    /// island keeps in it by its handle where what holds it is moved or shown.
     pub(super) fn encoded(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<(), Refused> {
         let given = self.given(ty, walked)?;
-        let moved = self.behind == Behind::Moved
+        let moved = matches!(self.behind, Behind::Moved | Behind::Shown)
             && !given.any(&|part| !matches!(part, GivenPart::Encoded | GivenPart::Held));
         if given.is_encoded() || moved {
             Ok(())
@@ -210,7 +210,7 @@ impl<'tcx> Direction<'tcx> for Giving {
     ) -> Result<Option<Given>, Refused> {
         if crosser.handle(ty, walked) {
             // In a struct or an enum it is written by that one's codec, through its own.
-            if crosser.behind == Behind::Moved {
+            if matches!(crosser.behind, Behind::Moved | Behind::Shown) {
                 crosser.value(ty, walked, Ways::Given)?;
                 return Ok(Some(Shape::Part(GivenPart::Held)));
             }

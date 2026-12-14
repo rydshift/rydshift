@@ -14,17 +14,19 @@
 //! kind, then from the host the handle it holds the payload by, the identity of its type and its
 //! value as bytes, and from the island the identity and the value.
 
+use crate::__rydshift_extern_core::mem::{self, ManuallyDrop};
+use crate::__rydshift_extern_core::ptr;
 use crate::__rydshift_extern_std::io::{self, ErrorKind};
 use crate::__rydshift_extern_std::string::FromUtf8Error;
-use crate::__rydshift_extern_std::{borrow::ToOwned, cell::Cell, string::ToString};
-use crate::__rydshift_extern_std::{format, string::String, thread_local, vec::Vec};
+use crate::__rydshift_extern_std::{borrow::ToOwned, cell::RefCell, string::ToString};
+use crate::__rydshift_extern_std::{boxed::Box, format, string::String, thread_local, vec::Vec};
 
 use super::error::{self, HostError};
 use super::forget::Forget;
 use super::handle::Address;
 use super::messages::simple_message;
 use super::payload;
-use super::{Decode, Encode, Give, Input, Malformed, TooLong};
+use super::{Decode, Encode, Give, Handing, Input, Malformed, TooLong};
 
 /// Every kind, by its name.
 const KINDS: [(&str, ErrorKind); 44] = [
@@ -101,52 +103,50 @@ impl Decode for ErrorKind {
 }
 
 thread_local! {
-    /// Whether what is read is lent to the function for the call alone: a payload the island
-    /// keeps then stays where the host holds it.
-    static LENDING: Cell<bool> = const { Cell::new(false) };
+    /// Where the payload is of each error read as its bits, which is the host's to drop.
+    static COPIED: RefCell<Vec<*const ()>> = const { RefCell::new(Vec::new()) };
 }
 
-/// Reads what `read` reads as what is lent for the call alone.
-pub fn lending<Value>(read: impl FnOnce() -> Result<Value, Malformed>) -> Result<Value, Malformed> {
-    let outer = LENDING.replace(true);
-    let read = read();
-    LENDING.set(outer);
-    read
+/// Where `error`'s payload is, where it has one and that takes room.
+fn payload_at(error: &io::Error) -> Option<*const ()> {
+    let payload = error.get_ref()?;
+    (mem::size_of_val(payload) > 0).then(|| ptr::from_ref(payload).cast())
 }
 
-/// The payload the island keeps at `address`, lent for a call as an error of its own that
-/// formats and finds its source as that payload does.
-struct Shown(Address);
+/// Whether the payload at `at` was one the host drops, which it is noted as no longer.
+fn uncopied(at: *const ()) -> bool {
+    COPIED.with_borrow_mut(|copied| {
+        let found = copied.iter().rposition(|one| *one == at);
+        found.map(|index| copied.swap_remove(index)).is_some()
+    })
+}
 
-impl std::fmt::Debug for Shown {
-    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        // SAFETY: the host holds the payload for the call, which this lends.
-        unsafe { error::with(self.0, |error| std::fmt::Debug::fmt(error, formatter)) }
-            .unwrap_or(Err(std::fmt::Error))
+/// The error the island keeps at `address`, in what the host hands over as `handing` says but
+/// does not give up: the very error, whose payload the host goes on holding.
+fn lent(address: Address, handing: Handing) -> Result<io::Error, Malformed> {
+    // SAFETY: the host holds the error for as long as it lends it, or shares its allocation.
+    let bits = ManuallyDrop::new(unsafe { error::copied(address, handing) }?);
+    let Some(payload) = bits.get_ref() else {
+        return Err(Malformed::Moved);
+    };
+    let Some(at) = payload_at(&bits) else {
+        // SAFETY: a value that takes no room is in no allocation, so each box of it is as good.
+        let copy = unsafe { Box::from_raw(ptr::from_ref(payload).cast_mut()) };
+        return Ok(io::Error::new(bits.kind(), copy));
+    };
+    if handing != Handing::Shared {
+        COPIED.with_borrow_mut(|copied| copied.push(at));
     }
+    Ok(ManuallyDrop::into_inner(bits))
 }
 
-impl std::fmt::Display for Shown {
-    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        // SAFETY: as for `Debug`.
-        unsafe { error::with(self.0, |error| std::fmt::Display::fmt(error, formatter)) }
-            .unwrap_or(Err(std::fmt::Error))
-    }
+/// Whether what `input` reads stays the host's once the call is over.
+fn is_lent(input: &Input<'_>) -> bool {
+    matches!(
+        input.handing(),
+        Handing::Lent | Handing::Answered | Handing::Borrowed
+    )
 }
-
-impl std::error::Error for Shown {
-    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
-        // SAFETY: as for `Debug`; the source borrows from the payload, which outlives the call.
-        let source = unsafe { error::with(self.0, |error| error.source().map(std::ptr::from_ref)) };
-        // SAFETY: the payload, and so its source, outlives the call this lends it for.
-        source.ok().flatten().map(|source| unsafe { &*source })
-    }
-}
-
-// SAFETY: a payload the island keeps is `Send` and `Sync`, and this reaches nothing else.
-unsafe impl Send for Shown {}
-// SAFETY: as above.
-unsafe impl Sync for Shown {}
 
 impl Decode for io::Error {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
@@ -165,7 +165,7 @@ impl Decode for io::Error {
                 let kind = ErrorKind::decode(input)?;
                 let handle = u64::decode(input)?;
                 // Lent for a call, the host's error stays the host's.
-                let error = if LENDING.get() {
+                let error = if is_lent(input) {
                     HostError::lent(handle)
                 } else {
                     HostError::new(handle)
@@ -173,19 +173,19 @@ impl Decode for io::Error {
                 Ok(io::Error::new(kind, error))
             }
             5 => {
-                let kind = ErrorKind::decode(input)?;
+                let _kind = ErrorKind::decode(input)?;
                 let address = Address::decode(input)?;
-                if LENDING.get() {
-                    Ok(io::Error::new(kind, Shown(address)))
-                } else {
+                if input.gives_up() {
                     // SAFETY: the host hands back an address the island gave it for a payload,
                     // which it holds until it lets go of it.
                     unsafe { error::take(address) }
+                } else {
+                    lent(address, input.handing())
                 }
             }
             8 => {
                 let kind = ErrorKind::decode(input)?;
-                Ok(io::Error::new(kind, payload::read(input, LENDING.get())?))
+                Ok(io::Error::new(kind, payload::read(input, is_lent(input))?))
             }
             tag => Err(Malformed::Tag(tag)),
         }
@@ -224,8 +224,7 @@ fn plain(error: &io::Error, output: &mut Vec<u8>) -> Result<bool, TooLong> {
 }
 
 /// An error a function gives back a reference to keeps its payload where it is: the host reads
-/// one of its own by its handle, and holds a reference to one of the island's, which a payload
-/// lent for the call is to what the host keeps.
+/// one of its own by its handle, and holds a reference to one of the island's.
 impl Encode for io::Error {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
         if plain(self, output)? {
@@ -239,17 +238,10 @@ impl Encode for io::Error {
             self.kind().encode(output)?;
             return host.handle().encode(output);
         }
-        let payload: &(dyn std::error::Error + 'static) = payload;
-        // A payload lent for the call is one the host keeps, which outlives it.
-        let kept = payload.downcast_ref::<Shown>().and_then(|lent| {
-            // SAFETY: the host holds the payload for the call, which this lends.
-            unsafe { error::with(lent.0, std::ptr::from_ref) }.ok()
-        });
-        // SAFETY: what the host keeps outlives the reference, which borrows what lends it.
-        let shown = kept.map_or(payload, |kept| unsafe { &*kept });
+        let layout = (mem::size_of_val(payload), mem::align_of_val(payload));
         6_u8.encode(output)?;
         self.kind().encode(output)?;
-        error::show(shown).encode(output)
+        error::lend(self, layout).encode(output)
     }
 }
 
@@ -258,12 +250,10 @@ fn give(error: io::Error, output: &mut Vec<u8>) -> Result<(), TooLong> {
         return Ok(());
     }
     let kind = error.kind();
-    let Some(layout) = error.get_ref().map(|payload| {
-        (
-            std::mem::size_of_val(payload),
-            std::mem::align_of_val(payload),
-        )
-    }) else {
+    // One read as its bits out of a cell that kept it is the island's to give.
+    payload_at(&error).map(uncopied);
+    let layout = |payload: &_| (mem::size_of_val(payload), mem::align_of_val(payload));
+    let Some(layout) = error.get_ref().map(layout) else {
         return Ok(());
     };
     let kept = match error.downcast::<HostError>().map(HostError::into_handle) {
@@ -296,11 +286,18 @@ fn give(error: io::Error, output: &mut Vec<u8>) -> Result<(), TooLong> {
     error::keep(io::Error::new(kind, held), layout).encode(output)
 }
 
-/// A copy of an error lent for a call lets go of its payload: the program's copy without its
-/// destructors, a handle of the host's as the island lets go of one it was lent.
+/// An error lent for a call lets go of its payload: one the host holds by itself, one the island
+/// read a copy of without its destructors, and a handle of the host's as the island lets go of one
+/// it was lent.
 impl Forget for io::Error {
     fn forget(self) {
+        if payload_at(&self).is_some_and(uncopied) {
+            return mem::forget(self);
+        }
         if let Some(payload) = self.into_inner() {
+            if mem::size_of_val(&*payload) == 0 {
+                return mem::forget(payload);
+            }
             payload::forget(payload);
         }
     }

@@ -1,6 +1,7 @@
 //! What the island holds of each shared allocation for the program, of `Arc`'s and of `Rc`'s.
 
 use super::super::held::Held;
+use super::super::homes::Home;
 use super::{Change, Linked, Malformed, Released, Writing};
 
 macro_rules! link {
@@ -10,7 +11,7 @@ macro_rules! link {
             use crate::__rydshift_extern_std::$module::{Weak, $pointer as Pointer};
             use crate::__rydshift_extern_std::{boxed::Box, thread, vec::Vec};
 
-            use super::{Change, Held, Linked, Malformed, Released, Writing};
+            use super::{Change, Held, Home, Linked, Malformed, Released, Writing};
 
             /// The references the island holds for the program, and where the value lent to the
             /// calls running is, while any runs: a reference the program lent is the island's
@@ -37,6 +38,8 @@ macro_rules! link {
                 pub reading: Option<thread::ThreadId>,
                 /// The numbers of the cells in the value.
                 pub cells: Vec<u64>,
+                /// Where the program holds the values the island keeps that are in the value.
+                pub homes: Vec<Home>,
             }
 
             impl<Value: ?Sized> Default for Link<Value> {
@@ -53,6 +56,7 @@ macro_rules! link {
                         reserved: None,
                         reading: None,
                         cells: Vec::new(),
+                        homes: Vec::new(),
                     }
                 }
             }
@@ -238,6 +242,7 @@ macro_rules! link {
                 fn emptied(&mut self) -> Vec<u64> {
                     self.shown = None;
                     self.shown_weak = None;
+                    self.homes.clear();
                     mem::take(&mut self.cells)
                 }
             }

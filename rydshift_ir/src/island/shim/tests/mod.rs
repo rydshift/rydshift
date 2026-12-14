@@ -198,7 +198,7 @@ fn what_is_lent_is_held_for_as_long_as_it_may_be_borrowed() {
         &home("super::read", Safety::Safe),
     );
     for expected in [
-        "let held0 = unsafe { crate::__rydshift_wire::kept::keep_shared(crate::__rydshift_wire::lend::Held::new()) }; let lent0 = input.giving_up(|input| crate::__rydshift_wire::lend::Lent::lend(input, held0))?; ",
+        "let held0 = unsafe { crate::__rydshift_wire::kept::keep_shared(crate::__rydshift_wire::lend::Held::answered()) }; let lent0 = input.giving_up(|input| crate::__rydshift_wire::lend::Lent::lend(input, held0))?; ",
         "let held1 = crate::__rydshift_wire::lend::Held::for_the_run(); let lent1 = input.giving_up(|input| crate::__rydshift_wire::lend::Lent::lend(input, held1))?; ",
         "let answer = super::read(lent0, lent1); ",
     ] {
@@ -273,12 +273,15 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
             .map(|file| file.source.as_str())
             .unwrap_or_default()
     };
-    assert_eq!(files.len(), 37);
+    assert_eq!(files.len(), 42);
     for (name, named) in [
         ("mod.rs", "pub trait Encode"),
         ("mod.rs", "pub mod cells;"),
         ("cells.rs", "pub fn answer_cell("),
         ("cells/kinds.rs", "for RefCell<Value>"),
+        ("cells/walk.rs", "pub struct Walker"),
+        ("mod.rs", "pub mod homes;"),
+        ("homes.rs", "pub struct Home"),
         ("shared/link.rs", "struct Link<"),
         ("shared/weak.rs", "Decode for Weak<Value>"),
         ("mod.rs", "pub mod give;"),
@@ -300,8 +303,8 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("mod.rs", "pub mod island_values;"),
         ("island_values.rs", "pub fn type_entry<"),
         ("mod.rs", "pub trait Decode"),
-        ("mod.rs", "pub struct Input<"),
-        ("mod.rs", "pub fn finish("),
+        ("input.rs", "pub struct Input<"),
+        ("input.rs", "pub fn finish("),
         ("mod.rs", "pub enum Fault"),
         ("mod.rs", "pub struct TooLong"),
         ("mod.rs", "Variant(u32)"),

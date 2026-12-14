@@ -5,12 +5,11 @@ use std::io::{self, ErrorKind};
 use std::{borrow::ToOwned, collections::LinkedList, string::ToString};
 use std::{format, string::String, vec, vec::Vec};
 
-use super::io::{Payload, given, host, kept_at, released, tagged, text};
+use super::io::{Payload, given, host, kept_at, lent, released, tagged, text};
 use super::wire::{decoded, encoded};
 use crate::wire::error::{self, Kept};
 use crate::wire::handle;
-use crate::wire::io::lending;
-use crate::wire::{Give, Malformed};
+use crate::wire::{Forget, Give, Malformed};
 
 fn give(value: impl Give) -> Vec<u8> {
     let mut output = Vec::new();
@@ -51,13 +50,12 @@ fn a_reference_to_an_error_keeps_its_payload_where_it_is() -> Result<(), Malform
 fn a_reference_to_an_error_lent_for_the_call_is_to_what_the_host_keeps() -> Result<(), Malformed> {
     let kept = given(io::Error::new(ErrorKind::NotFound, Payload("kept")));
     let (kept, _, _) = kept_at(&kept);
-    let lent =
-        lending(|| decoded::<io::Error>(&tagged(5, &[&text("NotFound"), &kept.0.to_le_bytes()])))?;
+    let lent = lent(&tagged(5, &[&text("NotFound"), &kept.0.to_le_bytes()]))?;
     let (shown, size, _) = kept_at(&encoded(&lent).unwrap_or_default());
     assert_ne!(shown, kept);
     assert_eq!(size, size_of::<Payload>());
     // What was lent for the call is gone; what the reference is to is not.
-    drop(lent);
+    lent.forget();
     assert_eq!(
         // SAFETY: the host still keeps the payload the reference is to.
         unsafe { error::with(shown, |payload| format!("{payload:?}")) },

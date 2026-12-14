@@ -6,6 +6,7 @@
 //! island: imported from the module `rydshift` in WebAssembly, and linked by their `rydshift_`
 //! names natively.
 
+use crate::__rydshift_extern_core::mem::ManuallyDrop;
 use crate::__rydshift_extern_std::fmt::{self, Debug, Display, Formatter};
 use crate::__rydshift_extern_std::io;
 use crate::__rydshift_extern_std::sync::OnceLock;
@@ -13,9 +14,10 @@ use crate::__rydshift_extern_std::{borrow::ToOwned, error::Error};
 use crate::__rydshift_extern_std::{boxed::Box, convert::TryFrom, string::String, vec, vec::Vec};
 
 use super::format::Spec;
-use super::handle::{self, Address};
+use super::handle::{self, Address, Placed};
+use super::homes::{self, Home};
 use super::kept;
-use super::{Decode, Encode, Fault, Input, Malformed, TooLong};
+use super::{Decode, Encode, Fault, Handing, Input, Malformed, TooLong};
 
 /// An error trait object the island keeps for the host.
 pub enum Kept {
@@ -25,6 +27,9 @@ pub enum Kept {
     /// An error a function gave back a reference to: the host holds the reference no longer
     /// than it holds what it borrows from, as the program does.
     Shown(*const (dyn Error + 'static)),
+    /// The bits of an `io::Error` a function gave back a reference to, whose payload stays the
+    /// payload of the error they are of.
+    Lent(ManuallyDrop<io::Error>),
 }
 
 /// Where the island keeps an error for the host, and the size and alignment of the error, which
@@ -64,6 +69,42 @@ pub fn keep(error: io::Error, (size, align): (usize, usize)) -> KeptAt {
     }
 }
 
+/// Keeps `error`, an `io::Error` with a payload that stays where it is, for the host to read.
+pub fn lend(error: &io::Error, (size, align): (usize, usize)) -> KeptAt {
+    // SAFETY: the bits are never dropped, and are read only while the host holds the reference.
+    let bits = ManuallyDrop::new(unsafe { std::ptr::read(error) });
+    KeptAt {
+        address: handle::give(Kept::Lent(bits)),
+        size,
+        align,
+    }
+}
+
+/// The `io::Error` kept at `address` as its bits, inside what `handing` says the host hands over:
+/// its payload stays where it is for as long as the host holds it.
+///
+/// # Safety
+///
+/// As for [`take`], and what is given is never dropped while the host holds the error.
+pub unsafe fn copied(address: Address, handing: Handing) -> Result<io::Error, Malformed> {
+    // SAFETY: the caller's promise.
+    let error: &io::Error = match unsafe { handle::borrow::<Kept>(address) } {
+        Kept::Io(error) => error,
+        Kept::Lent(error) => error,
+        Kept::Shown(_) => return Err(Malformed::Moved),
+    };
+    // SAFETY: the caller's promise.
+    let bits = unsafe { std::ptr::read(error) };
+    match handing {
+        Handing::Taken | Handing::Lent | Handing::Answered => {}
+        Handing::Borrowed | Handing::Shared => {
+            // SAFETY: the caller's promise, and the error is dropped only as what is given is.
+            homes::leave(unsafe { Home::of(Placed::<Kept>::at(address)) });
+        }
+    }
+    Ok(bits)
+}
+
 /// Keeps a reference to `error` for the host.
 pub fn show(error: &(dyn Error + 'static)) -> KeptAt {
     KeptAt::of(handle::give(Kept::Shown(error)), error)
@@ -88,13 +129,13 @@ fn show_borrowed(error: &dyn Error) -> KeptAt {
 /// `address` was given by [`keep`] or [`show`], and the host has not let go of it.
 pub unsafe fn take(address: Address) -> Result<io::Error, Malformed> {
     // SAFETY: the caller's promise.
-    if let Kept::Shown(_) = unsafe { handle::borrow::<Kept>(address) } {
+    if let Kept::Shown(_) | Kept::Lent(_) = unsafe { handle::borrow::<Kept>(address) } {
         return Err(Malformed::Moved);
     }
     // SAFETY: the caller's promise, and the host hands over an error it was given by value.
     match unsafe { handle::take::<Kept>(address) } {
         Kept::Io(error) => Ok(error),
-        Kept::Shown(_) => Err(Malformed::Moved),
+        Kept::Shown(_) | Kept::Lent(_) => Err(Malformed::Moved),
     }
 }
 
@@ -109,14 +150,22 @@ pub unsafe fn with<Answer>(
 ) -> Result<Answer, Malformed> {
     // SAFETY: the caller's promise.
     match unsafe { handle::borrow::<Kept>(address) } {
-        Kept::Io(error) => error
-            .get_ref()
-            .map(|payload| body(payload))
-            .ok_or(Malformed::Moved),
+        Kept::Io(error) => with_payload(error, body),
+        Kept::Lent(error) => with_payload(error, body),
         // SAFETY: the host holds the reference no longer than the program would, while what
         // it borrows from is alive.
         Kept::Shown(error) => Ok(body(unsafe { &**error })),
     }
+}
+
+fn with_payload<Answer>(
+    error: &io::Error,
+    body: impl FnOnce(&(dyn Error + 'static)) -> Answer,
+) -> Result<Answer, Malformed> {
+    error
+        .get_ref()
+        .map(|payload| body(payload))
+        .ok_or(Malformed::Moved)
 }
 
 /// An error the program refers to in what it answers: one the island keeps, by the address it
@@ -146,16 +195,21 @@ pub unsafe fn shown<'shown>(shown: Shown) -> Result<&'shown (dyn Error + 'static
     match shown {
         // SAFETY: the caller's promise.
         Shown::Kept(address) => match unsafe { handle::borrow::<Kept>(address) } {
-            Kept::Io(error) => error
-                .get_ref()
-                .map(|payload| -> &(dyn Error + 'static) { payload })
-                .ok_or(Malformed::Moved),
+            Kept::Io(error) => payload_of(error),
+            Kept::Lent(error) => payload_of(error),
             // SAFETY: the host holds the reference no longer than the program would.
             Kept::Shown(error) => Ok(unsafe { &**error }),
         },
         // SAFETY: the export's call keeps what is kept until it returns.
         Shown::Host(handle) => Ok(unsafe { kept::keep(HostError::lent(handle)) }),
     }
+}
+
+fn payload_of(error: &io::Error) -> Result<&(dyn Error + 'static), Malformed> {
+    error
+        .get_ref()
+        .map(|payload| -> &(dyn Error + 'static) { payload })
+        .ok_or(Malformed::Moved)
 }
 
 /// What the support's export `error_format` writes: the error at `address` formatted with

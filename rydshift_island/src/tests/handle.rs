@@ -5,8 +5,8 @@ use std::rc::Rc;
 use std::{boxed::Box, vec, vec::Vec};
 
 use crate::wire::handle::{
-    Address, Elements, Placed, borrow, borrow_elements, borrow_elements_mut, borrow_mut,
-    borrow_placed, borrow_placed_mut, copied, give, give_boxed, release, release_placed, show,
+    Address, Elements, Inside, Placed, borrow, borrow_elements, borrow_elements_mut, borrow_mut,
+    borrow_placed, borrow_placed_mut, give, give_boxed, read, release, release_placed, show,
     show_elements, take,
 };
 use crate::wire::{Decode, Encode, Input, Malformed};
@@ -52,13 +52,7 @@ impl Decode for Counted {
         let address = Address::decode(input)?;
         // SAFETY: each test hands over an address given for a `Counted`, once where it is given
         // up, and forgets the copy of one that is not.
-        Ok(unsafe {
-            if input.gives_up() {
-                take(address)
-            } else {
-                copied(address)
-            }
-        })
+        Ok(unsafe { read(address, input, Inside::Frozen) })
     }
 }
 
@@ -68,13 +62,12 @@ fn a_value_inside_another_is_moved_where_the_host_gives_it_up_and_copied_where_i
     let mut bytes = Vec::new();
     assert_eq!(1_u8.encode(&mut bytes), Ok(()));
     assert_eq!(give(value).encode(&mut bytes), Ok(()));
-    let lent = Option::<Counted>::decode(&mut Input::new(&bytes));
+    let lent = Input::new(&bytes).lending(Option::<Counted>::decode);
     assert!(matches!(&lent, Ok(Some(lent)) if lent.value == 7));
     std::mem::forget(lent);
     let mut input = Input::new(&bytes);
-    let taken = input.giving_up(Option::<Counted>::decode);
+    let taken = Option::<Counted>::decode(&mut input);
     assert!(matches!(&taken, Ok(Some(taken)) if taken.value == 7));
-    assert!(!input.gives_up());
     assert_eq!(drops.get(), 0);
     drop(taken);
     assert_eq!(drops.get(), 1);
@@ -86,10 +79,8 @@ fn what_a_value_was_read_of_is_dropped_where_the_rest_of_it_is_malformed() {
     let mut bytes = Vec::new();
     assert_eq!(give(value).encode(&mut bytes), Ok(()));
     bytes.push(2);
-    let mut input = Input::new(&bytes);
-    let taken = input.giving_up(<(Counted, bool)>::decode);
+    let taken = <(Counted, bool)>::decode(&mut Input::new(&bytes));
     assert!(taken.is_err());
-    assert!(!input.gives_up());
     drop(taken);
     assert_eq!(drops.get(), 1);
 }

@@ -46,6 +46,21 @@ public struct IslandWriter {
         self.sharing = sharing
     }
 
+    /// A writer of bytes of their own that are part of what this one writes, handed over as it is.
+    func part() -> IslandWriter {
+        var part = IslandWriter()
+        (part.lending, part.sharing, part.handing) = (lending, sharing, handing)
+        part.inside = inside
+        return part
+    }
+
+    /// Takes over what `part`, whose bytes this one writes next, holds for them.
+    mutating func took(_ part: IslandWriter) {
+        inside = part.inside
+        kept += part.kept
+        settled = settled || part.settled
+    }
+
     /// Holds `value` as long as the bytes are.
     mutating func keep(_ value: IslandKept) {
         kept.append(value)

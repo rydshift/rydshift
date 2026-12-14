@@ -161,9 +161,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
             Some(RecordCrossing::Borrowing { .. }) | None => (None, false),
         };
         // One found to cross moved, with a value the island keeps in it, may not cross here.
-        let settled = covered
-            && !instantiated
-            && (local.is_some() || self.behind == Behind::Moved || !self.holds_kept(ty));
+        let settled =
+            covered && !instantiated && (self.behind == Behind::Moved || !self.holds_kept(ty));
         if settled || self.walked_for(&key, ways) {
             return Ok(());
         }

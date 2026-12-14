@@ -332,8 +332,8 @@ pub enum Why {
     /// It is lent to be changed for as long as the program runs, and what an export is lent to
     /// change is given back as the call ends.
     Static,
-    /// A value of it stays in an island and may change through a shared reference, which the
-    /// copy of it a value lent behind one holds would not.
+    /// A value of it stays in an island and may change through a shared reference from another
+    /// thread, which the copy of it a value lent behind one holds would not.
     Interior,
     /// It is a reference to a value whose address the crate may read, which a copy that
     /// crosses in its place does not have.
@@ -347,9 +347,6 @@ pub enum Why {
     /// It is a linked crate's type whose fields the crate cannot all name, or cannot build a
     /// value of from them.
     Sealed,
-    /// It is inside the value of an allocation the program and the island share, whose copy on
-    /// each side would hold it.
-    SharedWithin,
 }
 
 impl fmt::Display for Why {
@@ -380,9 +377,6 @@ impl fmt::Display for Why {
             Why::Sealed => {
                 formatter.write_str("is a type of another crate that this crate cannot build")
             }
-            Why::SharedWithin => formatter.write_str(
-                "is inside a value the program and the island share, whose copy on each side would hold it",
-            ),
         }
     }
 }

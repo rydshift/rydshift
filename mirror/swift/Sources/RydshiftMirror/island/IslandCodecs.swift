@@ -96,10 +96,12 @@ public enum IslandCodecs {
     public static var handle: IslandCodec<IslandHandle> {
         IslandCodec(
             encode: { (value: IslandHandle, writer: inout IslandWriter) throws(Panic) in
+                writer.parts += 1
                 writer.number(value.address)
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> IslandHandle in
-                IslandHandle(address: try reader.number(Swift.UInt.self))
+                reader.parts += 1
+                return IslandHandle(address: try reader.number(Swift.UInt.self))
             })
     }
 
@@ -108,10 +110,12 @@ public enum IslandCodecs {
     public static var wideHandle: IslandCodec<IslandWideHandle> {
         IslandCodec(
             encode: { (value: IslandWideHandle, writer: inout IslandWriter) throws(Panic) in
+                writer.parts += 1
                 writer.number(value.address)
                 writer.number(value.extent)
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> IslandWideHandle in
+                reader.parts += 1
                 let address = try reader.number(Swift.UInt.self)
                 return IslandWideHandle(address: address, extent: try reader.number(Swift.UInt.self))
             })

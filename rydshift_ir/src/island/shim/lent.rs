@@ -1,7 +1,7 @@
 //! The island's half of the lending of a struct or an enum, read field by field with what each
 //! borrows, and of a value it keeps inside one.
 
-use super::super::classification::records::{Record, RecordParameter, RecordShape};
+use super::super::classification::records::{KeptValue, Record, RecordParameter, RecordShape};
 use super::WIRE_MODULE;
 use super::records::{forgetting_body, generics, read};
 
@@ -166,11 +166,11 @@ pub(super) fn read_lending(record: &Record, (to, from): (&str, &str), keeps: boo
 }
 
 /// The island's half of the codec of a value it keeps, inside a value of another type: its
-/// handle. Read of what is lent behind a shared reference, or of a `copied` type, it is a copy of
+/// handle. Read of what is lent behind a shared reference, or of a `Copy` type, it is a copy of
 /// the value where it is kept, let go of without its destructor where it is lent; read of what the
 /// host gives up, it is moved out of there. One generic over types no field reads crosses at any
 /// of them.
-pub(super) fn kept_codec(record: &Record, lifetimes: usize, copied: bool) -> String {
+pub(super) fn kept_codec(record: &Record, lifetimes: usize, value: KeptValue) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
     let (declared, kept, required) = if record.parameters.is_empty() {
         // A lifetime is elided, not left out: a crate may deny paths that hide one.
@@ -183,13 +183,35 @@ pub(super) fn kept_codec(record: &Record, lifetimes: usize, copied: bool) -> Str
     } else {
         generics(record, "")
     };
-    let copy = format!("unsafe {{ {wire}::handle::copied(address) }}");
-    let read = if copied {
-        copy
-    } else {
+    let read_as = |inside: &str| {
         format!(
-            "if input.gives_up() {{ unsafe {{ {wire}::handle::take(address) }} }} else {{ {copy} }}"
+            "unsafe {{ {wire}::handle::read(address, input, {wire}::handle::Inside::{inside}) }}"
         )
+    };
+    // One of a `Copy` type is given as a value of its own whoever holds the one it is of.
+    let (encoded, read) = match value {
+        KeptValue::Copy => (
+            format!(
+                "{wire}::handle::give(unsafe {{ crate::__rydshift_extern_core::ptr::read(self) }})"
+            ),
+            format!("unsafe {{ {wire}::handle::copied(address) }}"),
+        ),
+        KeptValue::Frozen => (format!("{wire}::handle::show(self)"), read_as("Frozen")),
+        KeptValue::Changing => (format!("{wire}::handle::show(self)"), read_as("Changing")),
+    };
+    let kept_where = match value {
+        KeptValue::Copy => String::new(),
+        KeptValue::Frozen | KeptValue::Changing => format!(
+            " fn kept(input: &{wire}::Input<'_>) -> crate::__rydshift_extern_core::option::Option<*const Self> {{ {wire}::handle::shared(input) }}"
+        ),
+    };
+    let walking = |member: &str| {
+        format!(" fn walk(&self, walker: &mut {wire}::cells::Walker) {{ walker.{member}(self) }}")
+    };
+    let walked = match value {
+        KeptValue::Copy => String::new(),
+        KeptValue::Frozen => walking("named"),
+        KeptValue::Changing => walking("kept"),
     };
     let written = format!(
         "output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong>"
@@ -204,6 +226,6 @@ pub(super) fn kept_codec(record: &Record, lifetimes: usize, copied: bool) -> Str
         true,
     );
     format!(
-        "{lending} impl{declared} {wire}::Encode for {kept}{required} {{ fn encode(&self, {written} {{ {wire}::Encode::encode(&{wire}::handle::show(self), output) }} }} impl{declared} {wire}::Give for {kept}{required} {{ fn give(self, {written} {{ {wire}::Encode::encode(&{wire}::handle::give(self), output) }} }} impl{declared} {wire}::Decode for {kept}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ let address = <{wire}::handle::Address as {wire}::Decode>::decode(input)?; crate::__rydshift_extern_core::result::Result::Ok({read}) }} }} impl{declared} {wire}::Forget for {kept}{required} {{ fn forget(self) {{ crate::__rydshift_extern_core::mem::forget(self) }} }} "
+        "{lending} impl{declared} {wire}::Encode for {kept}{required} {{ fn encode(&self, {written} {{ {wire}::Encode::encode(&{encoded}, output) }} }} impl{declared} {wire}::Give for {kept}{required} {{ fn give(self, {written} {{ {wire}::Encode::encode(&{wire}::handle::give(self), output) }} }} impl{declared} {wire}::Decode for {kept}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ let address = <{wire}::handle::Address as {wire}::Decode>::decode(input)?; crate::__rydshift_extern_core::result::Result::Ok({read}) }}{kept_where} }} impl{declared} {wire}::Forget for {kept}{required} {{ fn forget(self) {{ crate::__rydshift_extern_core::mem::forget(self) }}{walked} }} "
     )
 }

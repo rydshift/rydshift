@@ -138,7 +138,17 @@ often in the island, by guards the program lets go of. Once the loan is over wha
 goes home among the news the host reads after the call (`cell_news`), so what an island changed
 before it panicked stays changed. A reference in a cell refers to a value the island keeps for the
 rest of the run, once for each value (`wire/interned.rs`), as nothing says how long the cell holds
-it. A value that holds a value the island keeps or an `io::Error` is not shared (`Why::SharedWithin`).
+it.
+
+A value the island keeps is in a box an `Arc` or an `Rc` of it is made of where it is, so one the
+program shares never moves (`handle::give`, `Held::kept`). One inside another value the program
+shares is read into the island's copy as its bits, and its box, its home, is freed as the
+allocation's value comes back or is let go of (`wire/homes.rs`). Where nothing changes it through a
+shared reference, the bits at home are the same value, which the program goes on reading there. One
+that may change has one place at a time, so the program's address leads to where it is from the
+moment it is read until it is home again (`Walker::kept`, `homes::moved`): in a shared allocation
+until the value comes back, and in what is lent for a call until the call is over. An `io::Error`
+whose payload the island keeps is read the same way, as the very error it is (`error::copied`).
 
 A shared allocation behind a shared
 reference the island gives back or hands a program's method is shown: written as one given is,
@@ -220,10 +230,11 @@ taken as a value, is refused there, and code of a module that reaches them where
 (`reject_linked_fields`). A value the island keeps that is found inside a value lent behind a shared reference, as syn's
 `Expr` is in a `&Punctuated<Expr, Comma>` or a `Cell` in an `Option<&Cell>`, is written as its
 handle, and the island reads a copy of the value where it keeps it and lets go of the copy
-without its destructor once the call is over (`RecordCodec::Kept`, `handle::copied`): the copy
+without its destructor once the call is over (`RecordCodec::Kept`, `handle::read`): the copy
 is never given back, kept for a handle, nor dropped. One that may change through a shared
-reference, which is not `Freeze`, is refused there, since the copy would not change with it
-(`Why::Interior`). A
+reference, which is not `Freeze`, changes where it is lent and goes home changed. One that is
+`Sync` besides, or of another crate, is refused there: another thread may reach it at home
+meanwhile (`Why::Interior`). A
 handle crosses as `T`, `&T` or `&mut T`, or a shared reference to a `&T` through any number of
 them, which the export lends as a borrow of its own (`Lend::HandleReferenced`), borrowed for as
 long as the program likes, `'static` among it, since what it reaches is kept by the island until the program lets go of it,
@@ -242,9 +253,9 @@ linked crate's, holds such values too, at any depth: each is written as its hand
 written beside its type (`RecordCodec::Kept`), so the codec of what holds it moves it into a box of
 its own as it is given back (`GivenPart::Held`), and out of where it is kept as it is taken or lent
 to change (`TakenPart::Held`). The same codec reads a copy of one lent, so the bytes being read say
-whether the host gives up what is in them (`Input::giving_up`). What a reference given back refers
-to is copied to the program, which would hold the same value as the island, so no such value may be
-in it (`Why::Held`). A value whose size only a pointer to it knows, which ends in a slice, in
+how the host hands over what is in them (`Handing`). What a reference given back refers to is
+copied to the program with the address of each such value where the island holds it, or where the
+program does if it lent the value for the call (`HeldFor::Answer`, `Walker::named`). A value whose size only a pointer to it knows, which ends in a slice, in
 text or in a trait object, as winnow's `BStr` does, is held by its address and that pointer's
 metadata, the length or the vtable as one of the island's words (`Pointer::Wide`,
 `handle::Placed`, `Island.wideHandle`, `IslandWideHandle`); its drop export takes both. The

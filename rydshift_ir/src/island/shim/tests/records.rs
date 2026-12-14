@@ -8,7 +8,7 @@ use super::{place, record};
 use crate::adt::Pointer;
 use crate::island::classification::homes::Place;
 use crate::island::classification::records::{
-    Fields, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
+    Fields, KeptValue, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
 };
 use crate::island::manifest::Position;
 
@@ -322,7 +322,7 @@ fn the_codecs_of_one_module_are_written_together_before_its_end() {
 
 #[test]
 fn a_value_the_island_keeps_inside_another_crosses_by_its_handle() {
-    let kept = |copied: bool, pointer: Pointer| Record {
+    let kept = |value: KeptValue, pointer: Pointer| Record {
         name: "super::Words".to_owned(),
         parameters: Vec::new(),
         bounds: Vec::new(),
@@ -333,24 +333,24 @@ fn a_value_the_island_keeps_inside_another_crosses_by_its_handle() {
         place: place(),
         codec: RecordCodec::Kept {
             lifetimes: 1,
-            copied,
+            value,
             pointer,
         },
         uses: BTreeSet::new(),
     };
     let wire = "crate::__rydshift_wire";
     let copy = format!("unsafe {{ {wire}::handle::copied(address) }}");
-    let moved = codecs_module(&[&kept(false, Pointer::Thin)]);
+    let moved = codecs_module(&[&kept(KeptValue::Frozen, Pointer::Thin)]);
     for expected in [
         format!("impl {wire}::Encode for super::Words<'_> {{"),
         format!("{wire}::Encode::encode(&{wire}::handle::show(self), output)"),
         format!("impl {wire}::Give for super::Words<'_> {{"),
         format!("{wire}::Encode::encode(&{wire}::handle::give(self), output)"),
         format!(
-            "Result::Ok(if input.gives_up() {{ unsafe {{ {wire}::handle::take(address) }} }} else {{ {copy} }})"
+            "Result::Ok(unsafe {{ {wire}::handle::read(address, input, {wire}::handle::Inside::Frozen) }})"
         ),
         format!(
-            "impl {wire}::Forget for super::Words<'_> {{ fn forget(self) {{ crate::__rydshift_extern_core::mem::forget(self) }} }}"
+            "impl {wire}::Forget for super::Words<'_> {{ fn forget(self) {{ crate::__rydshift_extern_core::mem::forget(self) }} fn walk(&self, walker: &mut {wire}::cells::Walker) {{ walker.named(self) }} }}"
         ),
         // Behind a reference it is lent where it is kept, and so is a slice of it.
         format!("Ok(unsafe {{ {wire}::handle::borrow_placed(placed) }})"),
@@ -360,11 +360,19 @@ fn a_value_the_island_keeps_inside_another_crosses_by_its_handle() {
     ] {
         assert!(moved.contains(&expected), "{expected} in {moved}");
     }
+    // One that may change is found where what holds it is.
+    let changing = codecs_module(&[&kept(KeptValue::Changing, Pointer::Thin)]);
+    for expected in [
+        format!("handle::read(address, input, {wire}::handle::Inside::Changing)"),
+        format!("fn walk(&self, walker: &mut {wire}::cells::Walker) {{ walker.kept(self) }}"),
+    ] {
+        assert!(changing.contains(&expected), "{expected} in {changing}");
+    }
     // One of a `Copy` type stays the host's however it is read.
-    let copied = codecs_module(&[&kept(true, Pointer::Thin)]);
+    let copied = codecs_module(&[&kept(KeptValue::Copy, Pointer::Thin)]);
     assert!(copied.contains(&format!("Result::Ok({copy})")), "{copied}");
     // One only a pointer knows the size of is in no value but behind a reference or a box.
-    let wide = codecs_module(&[&kept(false, Pointer::Wide)]);
+    let wide = codecs_module(&[&kept(KeptValue::Frozen, Pointer::Wide)]);
     for expected in [
         format!("impl<'held> {wire}::lend::Lent<'held> for &'held super::Words<'held> {{"),
         format!("impl<'held> {wire}::lend::Lent<'held> for &'held mut super::Words<'held> {{"),

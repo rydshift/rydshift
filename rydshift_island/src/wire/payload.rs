@@ -79,7 +79,7 @@ pub(super) fn read(input: &mut Input<'_>, lending: bool) -> Result<Boxed, Malfor
             Box::new(HostError::new(handle))
         });
     };
-    let mut value = Input::new(bytes);
+    let mut value = Input::continued(bytes, input.handed());
     let read = (payload.decode)(&mut value)?;
     value.finish()?;
     drop(HostError::lent(handle));

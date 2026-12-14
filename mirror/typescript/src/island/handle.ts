@@ -20,9 +20,13 @@ export class Handle extends Placed {
 /** A value that stays in the island, which crosses as the address it is held by. */
 export const handle: Wire<Handle> = {
 	encode(writer, value) {
+		writer.parts += 1;
 		writeU64(writer, value.address);
 	},
-	decode: (reader) => new Handle(readU64(reader)),
+	decode(reader) {
+		reader.parts += 1;
+		return new Handle(readU64(reader));
+	},
 };
 
 /**
@@ -42,10 +46,14 @@ export class WideHandle extends Placed {
 /** A value that stays in the island whose size only a pointer knows, which crosses as its address and metadata. */
 export const wideHandle: Wire<WideHandle> = {
 	encode(writer, value) {
+		writer.parts += 1;
 		writeU64(writer, value.address);
 		writeU64(writer, value.extent);
 	},
-	decode: (reader) => new WideHandle(readU64(reader), readU64(reader)),
+	decode(reader) {
+		reader.parts += 1;
+		return new WideHandle(readU64(reader), readU64(reader));
+	},
 };
 
 /**

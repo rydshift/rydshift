@@ -3,12 +3,14 @@
 //! a copy of the value and the island holding a phantom reference for each the program holds
 //! (`wire/shared.rs` of the island's codec). A value changes only through its one strong reference,
 //! so a side that holds one holds the value as it is. The cells in it are the island's copy's, and
-//! so are the references it holds.
+//! so are the references it holds. Of a value the island keeps by itself, the allocation is made
+//! where the value is kept.
 
-use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
+use rustc_middle::ty::{GenericArg, GenericArgsRef, Ty, TyKind, TypingEnv};
 use rydshift_ir::island::classification::records::Ways;
 use rydshift_ir::island::classification::refusals::Why;
 
+use super::lending::Behind;
 use super::{Crosser, Refused, Walked, is_global_allocator};
 
 impl<'tcx> Crosser<'_, 'tcx> {
@@ -31,16 +33,25 @@ impl<'tcx> Crosser<'_, 'tcx> {
         {
             return Err(Refused::of(ty, None));
         }
-        // What stays in the island, or keeps a part of itself there, has no copy to share.
-        if self.holds_kept(held) || self.holds_io_error(held) {
-            return Err(Refused::of(held, Some(Why::SharedWithin)));
+        // What it borrows of one call's arguments is not kept for as long as the allocation.
+        let borrows = |part: GenericArg<'tcx>| part.as_region().is_some_and(|one| !one.is_static());
+        if self.holds_kept(held) && held.walk().any(borrows) {
+            return Err(Refused::of(held, Some(Why::BorrowsLent)));
+        }
+        if self.handle(held, &mut Walked::default()) {
+            return match held.kind() {
+                TyKind::Adt(adt, _) if held.is_sized(tcx, TypingEnv::fully_monomorphized()) => {
+                    self.kept_codec(held, *adt, walked)
+                }
+                _ => Err(Refused::of(ty, Some(Why::Held))),
+            };
         }
         // Each side reads the value as the other first shares it, so it crosses both ways,
         // whichever way the allocation does.
-        match held.kind() {
+        self.where_it_is(Behind::Shared, |crosser| match held.kind() {
             TyKind::Str => Ok(()),
-            TyKind::Slice(element) => self.value(*element, walked, Ways::Both),
-            _ => self.value(held, walked, Ways::Both),
-        }
+            TyKind::Slice(element) => crosser.value(*element, walked, Ways::Both),
+            _ => crosser.value(held, walked, Ways::Both),
+        })
     }
 }

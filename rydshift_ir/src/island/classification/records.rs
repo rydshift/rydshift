@@ -118,15 +118,15 @@ impl Record {
             (
                 RecordCodec::Kept {
                     lifetimes,
-                    copied,
+                    value,
                     pointer,
                 },
                 RecordCodec::Kept {
                     lifetimes: others,
-                    copied: others_copied,
+                    value: others_value,
                     pointer: others_pointer,
                 },
-            ) if lifetimes == others && copied == others_copied && pointer == others_pointer => {}
+            ) if lifetimes == others && value == others_value && pointer == others_pointer => {}
             (
                 RecordCodec::Fields { .. } | RecordCodec::Bridged { .. } | RecordCodec::Kept { .. },
                 _,
@@ -153,14 +153,25 @@ pub enum RecordCodec {
     Bridged { host: String, ways: Ways },
     /// A value the island keeps, generic over `lifetimes` lifetimes, inside a value of another
     /// type, written as its handle. Lent behind a shared reference, or of a type that is `Copy`,
-    /// which is `copied`, it is read as a copy of the value where it is kept; taken with what
-    /// holds it, it is moved out of there. One only a `pointer` with metadata reaches is in no
-    /// other value but behind a reference or a box.
+    /// it is read as a copy of the value where it is kept; taken with what holds it, it is moved
+    /// out of there. One only a `pointer` with metadata reaches is in no other value but behind a
+    /// reference or a box.
     Kept {
         lifetimes: usize,
-        copied: bool,
+        value: KeptValue,
         pointer: Pointer,
     },
+}
+
+/// What a copy of the bits of a value the island keeps is to it.
+#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum KeptValue {
+    /// A value of its own.
+    Copy,
+    /// The same value, which nothing changes through a shared reference.
+    Frozen,
+    /// Another, once something changes either through a shared reference.
+    Changing,
 }
 
 /// How a value of a record's type crosses.

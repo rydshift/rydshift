@@ -4,6 +4,7 @@ mod deprecated;
 mod format;
 mod given;
 mod handle;
+mod homes;
 mod io;
 mod kept;
 mod lend;

@@ -12,8 +12,7 @@ use super::wire::{decoded, encoded};
 use crate::wire::error::{self, Kept};
 use crate::wire::format::Spec;
 use crate::wire::handle::{self, Address};
-use crate::wire::io::lending;
-use crate::wire::{Decode, Give, Input, Malformed};
+use crate::wire::{Decode, Forget, Give, Input, Malformed};
 
 /// An error of the host's: its text with `Display` and with `Debug`, its source's handle, and
 /// its deprecated description and cause's handle, which are the trait's defaults unless a test
@@ -299,7 +298,7 @@ fn a_payload_made_from_text_is_made_again_from_it() {
 }
 
 #[test]
-fn an_error_of_the_hosts_formats_and_finds_its_source_through_the_host() {
+fn an_error_of_the_hosts_formats_and_finds_its_source_through_the_host() -> Result<(), Malformed> {
     host(41, "outer", "Outer", 42);
     host(42, "inner", "Inner", 0);
     let read = decoded::<io::Error>(&tagged(4, &[&text("InvalidData"), &41_u64.to_le_bytes()]));
@@ -343,8 +342,14 @@ fn an_error_of_the_hosts_formats_and_finds_its_source_through_the_host() {
     drop(decoded::<io::Error>(&bytes));
     assert_eq!(released(), vec![(43, true)]);
     // Lent for a call, the island owns it not, and says so as it lets go.
-    drop(lending(|| decoded::<io::Error>(&bytes)));
+    lent(&bytes)?.forget();
     assert_eq!(released(), vec![(43, false)]);
+    Ok(())
+}
+
+/// The error `bytes` are, as a value lent for a call holds it.
+pub(super) fn lent(bytes: &[u8]) -> Result<io::Error, Malformed> {
+    Input::new(bytes).lending(io::Error::decode)
 }
 
 #[derive(Debug)]
@@ -406,13 +411,17 @@ fn an_error_with_a_payload_of_the_islands_stays_there_for_the_host() -> Result<(
     );
     // SAFETY: the host lets go of the source it was given.
     unsafe { error::release(source) };
-    // Lent for a call, it stays where it is.
-    let lent = lending(|| decoded::<io::Error>(&bytes))?;
+    // Lent for a call, it stays where it is, the payload it is.
+    let lent = lent(&bytes)?;
+    assert!(
+        lent.get_ref()
+            .is_some_and(|payload| payload.is::<Payload>())
+    );
     assert_eq!(
         format!("{lent:?}"),
         "Custom { kind: NotFound, error: Payload(\"gone\") }"
     );
-    drop(lent);
+    lent.forget();
     // Given back to a function, it is moved out, the payload it was.
     let moved = decoded::<io::Error>(&bytes)?;
     assert!(

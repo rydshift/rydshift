@@ -331,8 +331,9 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         if self.handle(ty, &mut Walked::default()) {
             return match (self.behind, ty.kind()) {
                 (Behind::Shared, TyKind::Adt(adt, _)) => self.kept_copy(ty, *adt, walked),
-                // What holds it moves it through its codec, which names its size.
-                (Behind::Moved, TyKind::Adt(adt, _))
+                // What holds it moves it through its codec, which names its size, or shows where
+                // it is in what a reference given back refers to.
+                (Behind::Moved | Behind::Shown, TyKind::Adt(adt, _))
                     if ty.is_sized(tcx, TypingEnv::fully_monomorphized()) =>
                 {
                     self.kept_codec(ty, *adt, walked)

@@ -34,6 +34,7 @@ pub mod island_held_handles;
 pub mod island_helpers;
 pub mod island_hosted;
 pub mod island_impl_handles;
+pub mod island_kept_references;
 pub mod island_layouts;
 pub mod island_linked_records;
 pub mod island_methods;

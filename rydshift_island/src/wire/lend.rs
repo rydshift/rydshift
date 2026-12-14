@@ -9,13 +9,15 @@ use crate::__rydshift_extern_std::{borrow::ToOwned, boxed::Box, slice, string::S
 use super::cells::{self, Reading};
 use super::forget::Forget;
 use super::parts::take_elements;
-use super::{Decode, Give, Input, Malformed, TooLong, encode_length, io};
+use super::{Decode, Give, Input, Malformed, TooLong, encode_length};
 
 /// What an export holds of what one parameter borrows. Each value it holds is a copy of the
 /// program's, let go of without the program's destructors once the call is over.
 #[derive(Default)]
 pub struct Held {
     places: RefCell<Vec<Place>>,
+    /// Whether what the call gives may refer to what is held.
+    is_answered: bool,
     /// The numbers of the cells lent in those places, whose values go home with them.
     cells: RefCell<Vec<u64>>,
 }
@@ -47,9 +49,31 @@ impl Held {
         Held::default()
     }
 
+    /// A holder of what the call may answer with a reference to.
+    pub fn answered() -> Self {
+        Held {
+            places: RefCell::default(),
+            is_answered: true,
+            cells: RefCell::default(),
+        }
+    }
+
     /// A holder that holds what it lends for the rest of the run.
     pub fn for_the_run() -> &'static Held {
-        Box::leak(Box::new(Held::new()))
+        Box::leak(Box::new(Held::answered()))
+    }
+
+    /// What `read` reads of a value the host goes on holding, which this holder then holds.
+    fn lending<Value>(
+        &self,
+        input: &mut Input<'_>,
+        read: impl FnOnce(&mut Input<'_>) -> Result<Value, Malformed>,
+    ) -> Result<Value, Malformed> {
+        if self.is_answered {
+            input.answering(read)
+        } else {
+            input.lending(read)
+        }
     }
 
     fn place<Value: Forget>(&self, value: Value, changed: Option<Changed>) -> *mut Value {
@@ -183,7 +207,7 @@ pub trait Lent<'held>: Sized {
         Self: Forget + 'held,
     {
         let reading = Reading::begin();
-        let value = io::lending(|| input.lending(|input| Self::lend(input, held)))?;
+        let value = held.lending(input, |input| Self::lend(input, held))?;
         held.hold_shared(value, reading)
     }
 
@@ -204,17 +228,14 @@ pub trait Lent<'held>: Sized {
         let reading = Reading::begin();
         // How many elements come before the first that has a cell in it.
         let mut plain = 0_usize;
-        let LentVec(elements) = io::lending(|| {
-            input.lending(|input| {
-                let length = input.length()?;
-                take_elements(input, length, |input| {
-                    let element = Self::lend(input, held)?;
-                    if !reading.any() {
-                        plain = plain.saturating_add(1);
-                    }
-                    Ok(element)
-                })
-                .map(LentVec)
+        let elements = held.lending(input, |input| {
+            let length = input.length()?;
+            take_elements(input, length, |input| {
+                let element = Self::lend(input, held)?;
+                if !reading.any() {
+                    plain = plain.saturating_add(1);
+                }
+                Ok(element)
             })
         })?;
         held.hold_elements(elements, reading, plain)

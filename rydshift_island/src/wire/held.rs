@@ -58,6 +58,11 @@ pub trait Held {
 
     fn read(input: &mut Input<'_>) -> Result<Self::Read, Malformed>;
 
+    /// Where the value `input` has next is already, the only value of an allocation.
+    fn kept(_input: &Input<'_>) -> Option<*const Self> {
+        None
+    }
+
     fn write(&self, output: &mut Vec<u8>) -> Result<(), TooLong>;
 
     /// Gives the cells of `numbers` in the value, which is where it stays, their addresses, and
@@ -76,7 +81,10 @@ macro_rules! pointed {
             $module::$pointer::new(read)
         }
 
-        fn $reserve(_input: &Input<'_>) -> Option<*const Value> {
+        fn $reserve(input: &Input<'_>) -> Option<*const Value> {
+            if let Some(kept) = <Value as Decode>::kept(input) {
+                return Some(kept);
+            }
             Some($module::$pointer::into_raw($module::$pointer::<Value>::new_uninit()).cast())
         }
 
@@ -111,6 +119,10 @@ impl<Value: Decode + Encode + Give + Forget> Held for Value {
 
     fn read(input: &mut Input<'_>) -> Result<Value, Malformed> {
         Value::decode(input)
+    }
+
+    fn kept(input: &Input<'_>) -> Option<*const Value> {
+        <Value as Decode>::kept(input)
     }
 
     fn write(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {

@@ -21,8 +21,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
     /// a borrow in, may borrow of the parameters lent as bytes, as `lends` lends them, for as long
     /// as the value lives. What is lent shared is kept so (`HeldFor::Values`); what is changed and
     /// written back, and what holds an `io::Error`, whose payload is the host's for the call alone,
-    /// cannot be. Nor is what holds a value the island keeps kept so: it is lent as a copy, which
-    /// no handle may stand for.
+    /// cannot be. A value the island keeps in what is lent is what a reference to it given back
+    /// names, where the program holds it.
     pub(super) fn keep_lent(
         &self,
         def: LocalDefId,
@@ -76,6 +76,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     Some(Why::ShowsLent)
                 }
                 TyKind::Ref(_, borrowed, _) if self.kept_behind(*borrowed) => None,
+                // What it refers to is written with each such value as where the program holds it.
+                TyKind::Ref(_, borrowed, _) if self.holds_kept(*borrowed) => None,
                 _ if self.holds_unnamed_kept(part) => None,
                 _ => continue,
             };
@@ -86,7 +88,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 }
                 let why = match &never {
                     Some(why) => why.clone(),
-                    None if self.keep_parameter(*input, lend) => continue,
+                    None if self.keep_parameter(*input, part, lend) => continue,
                     None => Why::BorrowsLent,
                 };
                 return Err(Refused::of(
@@ -141,7 +143,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 }
                 stores = true;
                 if outlived.any(&lent_regions(*input, lend), &stored)
-                    && !self.keep_parameter(*input, lend)
+                    && !self.keep_parameter(*input, part, lend)
                 {
                     return Err(refused());
                 }
@@ -170,17 +172,22 @@ impl<'tcx> Crosser<'_, 'tcx> {
         Ok(())
     }
 
-    /// Keeps the parameter `input`, lent as `lend` says, for the values that may borrow it, and
-    /// whether it can be kept.
-    fn keep_parameter(&self, input: Ty<'tcx>, lend: &mut Lend) -> bool {
+    /// Keeps the parameter `input`, lent as `lend` says, for `part` of what is given, which may
+    /// borrow it, and whether it can be kept. A reference to what is written out again is done
+    /// with it once it is.
+    fn keep_parameter(&self, input: Ty<'tcx>, part: Ty<'tcx>, lend: &mut Lend) -> bool {
+        let is_written = matches!(part.kind(), TyKind::Ref(_, borrowed, _)
+            if !self.kept_behind(*borrowed));
         match lend {
             Lend::Lent {
                 changed: false,
                 held,
-            } if !self.holds_io_error(input) && !self.holds_kept(input) => {
-                if *held == HeldFor::Call {
-                    *held = HeldFor::Values;
-                }
+            } if !self.holds_io_error(input) => {
+                *held = match held {
+                    HeldFor::Call | HeldFor::Answer if is_written => HeldFor::Answer,
+                    HeldFor::Call | HeldFor::Answer | HeldFor::Values => HeldFor::Values,
+                    HeldFor::Run => HeldFor::Run,
+                };
                 true
             }
             Lend::Owned

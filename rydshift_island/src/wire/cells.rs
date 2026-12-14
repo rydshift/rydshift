@@ -15,22 +15,33 @@
 //!
 //! Once the loan of a cell is over, what it holds goes home: it is written among the news the host
 //! reads after the call (`answer_news`), and the cell is the program's own again.
+//!
+//! A value the island keeps that may change through a shared reference is numbered the same way,
+//! by its address: the host's address leads to where it is as long as what holds it is here
+//! (`homes.rs`), and it goes back home with what the function left of it.
 
 use crate::__rydshift_extern_core::{any::TypeId, marker::PhantomData, mem, ptr};
 use crate::__rydshift_extern_std::cell::{Cell, RefCell};
 use crate::__rydshift_extern_std::collections::BTreeMap;
 use crate::__rydshift_extern_std::{thread_local, vec::Vec};
 
+use super::handle::{self, Address, Placed};
+use super::homes::{Home, Leaving};
 use super::shared::is_showing;
 use super::{Decode, Encode, Fault, Forget, Give, Input, Malformed, TooLong};
 
 mod acts;
 mod kinds;
+mod walk;
 
 use self::acts::{Act, Celled, Guard};
+pub use self::walk::{Reading, Walker, place, place_elements};
 
 /// The numbers the program gives have this bit clear, and those the island gives have it set.
 const ISLAND_NUMBER: u64 = 1 << 63;
+
+/// The number of a value the island keeps is its address with this bit set.
+const KEPT_NUMBER: u64 = 1 << 62;
 
 /// A type by its name's identity, whatever it borrows: nothing is read through it.
 pub fn type_of<Named: ?Sized>() -> TypeId {
@@ -61,6 +72,17 @@ type Borrowing = unsafe fn(*const (), i32) -> Vec<Guard>;
 
 type Homing = unsafe fn(*const (), Vec<Guard>, &mut Vec<u8>) -> Result<(), TooLong>;
 
+/// What a number names.
+enum Numbered {
+    Cell {
+        act: Acting,
+        borrow: Borrowing,
+        go_home: Homing,
+    },
+    /// A value the island keeps, and the box it goes back to.
+    Kept(Home),
+}
+
 struct Entry {
     /// The borrows the program held as it lent the cell, until the guards that count them are made.
     borrows: i32,
@@ -68,12 +90,13 @@ struct Entry {
     /// and those numbers.
     inner: usize,
     holds: Vec<u64>,
+    /// Where the program holds the values the island keeps that are in it, which the program gives
+    /// up only once its borrow is over.
+    homes: Vec<Home>,
     /// Where the cell is, once the value it is in is where it stays.
     at: Option<usize>,
     kind: TypeId,
-    act: Acting,
-    borrow: Borrowing,
-    go_home: Homing,
+    numbered: Numbered,
     guards: Vec<Guard>,
     /// The values whose first cell this is, by type: the cell itself, and what holds it.
     holders: Vec<(TypeId, usize)>,
@@ -81,15 +104,25 @@ struct Entry {
 
 impl Entry {
     fn of<Kind: Celled>(at: Option<usize>) -> Self {
+        Entry::new::<Kind>(
+            at,
+            Numbered::Cell {
+                act: Kind::act,
+                borrow: Kind::borrowed,
+                go_home: Kind::go_home,
+            },
+        )
+    }
+
+    fn new<Kind>(at: Option<usize>, numbered: Numbered) -> Self {
         Entry {
             borrows: 0,
             inner: 0,
             holds: Vec::new(),
+            homes: Vec::new(),
             at,
             kind: type_of::<Kind>(),
-            act: Kind::act,
-            borrow: Kind::borrowed,
-            go_home: Kind::go_home,
+            numbered,
             guards: Vec::new(),
             holders: Vec::new(),
         }
@@ -157,11 +190,12 @@ fn take<Kind: Celled>(
     });
     let cell = match (is_new, known) {
         (true, None) => {
-            let reading = Reading::begin();
+            let (reading, leaving) = (Reading::begin(), Leaving::begin());
             let (cell, borrows) = read(input, Loan::Lent)?;
             with_cells(|cells| {
                 let mut entry = Entry::of::<Kind>(None);
                 entry.borrows = borrows;
+                entry.homes = leaving.left();
                 let inner = cells.read.get(reading.0..).unwrap_or_default();
                 entry.inner = inner.len();
                 entry.holds = inner.to_vec();
@@ -175,6 +209,51 @@ fn take<Kind: Celled>(
     };
     with_cells(|cells| cells.read.push(number));
     Ok(cell)
+}
+
+/// The value the host holds at `address`, as its bits, which may change where what holds it is
+/// until it goes back home.
+///
+/// # Safety
+///
+/// As for `handle::copied`.
+pub(super) unsafe fn read_kept<Value>(address: Address) -> Value {
+    // SAFETY: the caller's promise; a value lent already is where its entry says.
+    let (home, value) = unsafe {
+        (
+            Home::of(Placed::<Value>::at(address)),
+            handle::copied(address),
+        )
+    };
+    let number = wide(address.0) | KEPT_NUMBER;
+    with_cells(|cells| {
+        match cells.entries.get(&number) {
+            Some(_) => mem::forget(home),
+            None => {
+                let entry = Entry::new::<Value>(None, Numbered::Kept(home));
+                cells.entries.insert(number, entry);
+            }
+        }
+        cells.read.push(number);
+    });
+    value
+}
+
+fn wide(address: usize) -> u64 {
+    u64::try_from(address).unwrap_or(u64::MAX)
+}
+
+/// The address the host holds the value of `Value`'s type at `at` by, where it is not home.
+pub(super) fn home_at<Value: ?Sized>(at: usize) -> Option<usize> {
+    with_cells(|cells| {
+        if cells.numbers.is_empty() {
+            return None;
+        }
+        let number = cells.numbers.get(&(at, type_of::<Value>()))?;
+        usize::try_from(number ^ KEPT_NUMBER)
+            .ok()
+            .filter(|_| number & KEPT_NUMBER != 0 && number & ISLAND_NUMBER == 0)
+    })
 }
 
 /// Writes a cell the program goes on sharing as its number, and one that moves through `moved`.
@@ -204,119 +283,6 @@ fn give<Kind: Celled>(
     .encode(output)
 }
 
-/// Visits the parts of a value that is where it stays, in the order they were read, and gives
-/// each cell among them its address.
-pub struct Walker {
-    numbers: Vec<u64>,
-    next: usize,
-}
-
-impl Walker {
-    pub fn visit<Part: Forget + ?Sized>(&mut self, part: &Part) {
-        let from = self.next;
-        part.walk(self);
-        let Some(first) = (self.next > from).then(|| self.numbers.get(from)).flatten() else {
-            return;
-        };
-        let at = ptr::from_ref(part).cast::<()>().expose_provenance();
-        with_cells(|cells| {
-            if let Some(entry) = cells.entries.get_mut(first) {
-                entry.holders.push((type_of::<Part>(), at));
-            }
-        });
-    }
-
-    /// The cell that comes next, after those of what it holds that have numbers, which `inner`
-    /// visits.
-    fn cell<Kind>(&mut self, cell: &Kind, inner: impl FnOnce(&mut Self)) {
-        let holds_cells = with_cells(|cells| {
-            let own = self.numbers.iter().skip(self.next).enumerate();
-            own.filter_map(|(before, number)| Some((before, cells.entries.get(number)?)))
-                .find(|(before, entry)| entry.inner == *before && entry.kind == type_of::<Kind>())
-                .is_some_and(|(before, _)| before > 0)
-        });
-        if holds_cells {
-            inner(self);
-        }
-        let Some(number) = self.numbers.get(self.next).copied() else {
-            return;
-        };
-        self.next = self.next.saturating_add(1);
-        let at = ptr::from_ref(cell).expose_provenance();
-        let placed = with_cells(|cells| {
-            let entry = cells.entries.get_mut(&number)?;
-            entry.at = Some(at);
-            cells.numbers.insert((at, type_of::<Kind>()), number);
-            Some((entry.borrow, mem::take(&mut entry.borrows)))
-        });
-        let Some((borrow, borrows)) = placed else {
-            return;
-        };
-        // SAFETY: the cell is where it stays, of the type its entry was made for.
-        let guards = unsafe { borrow(ptr::from_ref(cell).cast(), borrows) };
-        with_cells(|cells| {
-            if let Some(entry) = cells.entries.get_mut(&number) {
-                entry.guards = guards;
-            }
-        });
-    }
-}
-
-/// The cells read since a value began to be read, which are its own.
-pub struct Reading(usize);
-
-impl Reading {
-    pub fn begin() -> Self {
-        Reading(with_cells(|cells| cells.read.len()))
-    }
-
-    /// Whether any cell was read.
-    pub fn any(&self) -> bool {
-        with_cells(|cells| cells.read.len() > self.0)
-    }
-
-    /// The numbers of the cells read.
-    pub fn taken(self) -> Vec<u64> {
-        with_cells(|cells| cells.read.split_off(self.0.min(cells.read.len())))
-    }
-
-    /// The numbers of the cells read, and what is lent already of type `Value` with them in it.
-    /// A cell lent alone before the value that holds it has no place in that value.
-    pub fn found<Value>(self) -> Result<(Vec<u64>, Option<*const Value>), Malformed> {
-        with_cells(|cells| {
-            let numbers = cells.read.split_off(self.0.min(cells.read.len()));
-            let placed = |number: &u64| cells.entries.get(number).is_some_and(|it| it.at.is_some());
-            let Some(first) = numbers.first() else {
-                return Ok((numbers, None));
-            };
-            if !numbers.iter().any(placed) {
-                return Ok((numbers, None));
-            }
-            if !numbers.iter().all(placed) {
-                return Err(Malformed::Cell);
-            }
-            let holder = cells.entries.get(first).and_then(|entry| {
-                let found =
-                    |(kind, at): &(TypeId, usize)| (*kind == type_of::<Value>()).then_some(*at);
-                entry.holders.iter().find_map(found)
-            });
-            let at = holder.ok_or(Malformed::Cell)?;
-            Ok((numbers, Some(ptr::with_exposed_provenance(at))))
-        })
-    }
-}
-
-/// Gives each cell of `value`, which is where it stays, its address.
-pub fn place<Value: Forget + ?Sized>(value: &Value, numbers: Vec<u64>) {
-    Walker { numbers, next: 0 }.visit(value);
-}
-
-/// Gives each cell of `elements`, which are where they stay, its address.
-pub fn place_elements<Element: Forget>(elements: &[Element], numbers: Vec<u64>) {
-    let mut walker = Walker { numbers, next: 0 };
-    elements.iter().for_each(|element| walker.visit(element));
-}
-
 /// Lets go of a value read again of one that is lent already, whose cells are not its own.
 pub fn discard<Value: Forget>(value: Value) {
     emptied(|| value.forget());
@@ -331,7 +297,17 @@ pub fn over<Answer>(numbers: Vec<u64>, body: impl FnOnce() -> Answer) -> Answer 
         let Some(entry) = forgotten(number) else {
             continue;
         };
-        let (Some(at), go_home) = (entry.at, entry.go_home) else {
+        // What the cell holds still is the program's, and goes on where the program holds it.
+        mem::forget(entry.homes);
+        let go_home = match entry.numbered {
+            Numbered::Cell { go_home, .. } => go_home,
+            // The loan is over, so nothing reads the value where it was.
+            Numbered::Kept(home) => {
+                home.settle();
+                continue;
+            }
+        };
+        let Some(at) = entry.at else {
             continue;
         };
         let mut written = Vec::new();
@@ -375,7 +351,10 @@ pub fn answer_cell(input: &[u8], output: &mut Vec<u8>) -> Result<(), Fault> {
     let act = Act::decode(&mut input)?;
     let found = with_cells(|cells| {
         let entry = cells.entries.get_mut(&number)?;
-        Some((entry.at?, entry.act, mem::take(&mut entry.guards)))
+        let Numbered::Cell { act, .. } = entry.numbered else {
+            return None;
+        };
+        Some((entry.at?, act, mem::take(&mut entry.guards)))
     });
     let Some((at, acting, mut guards)) = found else {
         false.encode(output)?;
@@ -409,9 +388,11 @@ fn kept_by(number: u64) {
     let inner = with_cells(|cells| {
         let entry = cells.entries.get_mut(&number)?;
         entry.inner = 0;
-        Some(mem::take(&mut entry.holds))
+        Some((mem::take(&mut entry.holds), mem::take(&mut entry.homes)))
     });
-    forget_all(&inner.unwrap_or_default());
+    let (inner, homes) = inner.unwrap_or_default();
+    forget_all(&inner);
+    drop(homes);
 }
 
 /// What the support's export `cell_news` answers: what went home since the host last asked.

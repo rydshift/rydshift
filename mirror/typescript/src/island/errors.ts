@@ -25,7 +25,7 @@ import { formatted, formatter } from "./format.ts";
 import { held, lend, takeBack } from "./host-errors.ts";
 import { begin, call, collected, entryName, type Island, send } from "./island.ts";
 import { errorCopy, payloadCopy } from "./registered.ts";
-import { finish, ownedVec, type Reader, readI32, readU64, readU8, text, type Wire, Writer, writeBytes, writeI32, writeLength, writeU64, writeU8, written } from "./wire.ts";
+import { finish, ownedVec, type Reader, readI32, readU64, readU8, text, type Wire, writeBytes, writeI32, writeLength, writeU64, writeU8, within, written } from "./wire.ts";
 
 /** A payload, or the source of one, that an island keeps and the program holds by its address. */
 class Kept {
@@ -189,6 +189,7 @@ export function islandIoError(island: Island): Wire<IoError> {
 					text.encode(writer, repr.message);
 					return;
 				case "Custom": {
+					writer.parts += 1;
 					const { data, vtable } = repr.error;
 					if (vtable === STRING_ERROR && typeof data === "string") {
 						writeU8(writer, 3);
@@ -215,7 +216,7 @@ export function islandIoError(island: Island): Wire<IoError> {
 					kinds.encode(writer, repr.kind);
 					writeU64(writer, lend(island.instance.host.errors, repr.error));
 					text.encode(writer, copied.identity);
-					const value = new Writer();
+					const value = within(writer);
 					copied.copy.wire.encode(value, data);
 					writeLength(writer, value.length);
 					writeBytes(writer, written(value));
@@ -225,6 +226,7 @@ export function islandIoError(island: Island): Wire<IoError> {
 		},
 		decode(reader) {
 			const tag = u8.decode(reader);
+			if (tag > 2) reader.parts += 1;
 			if (tag === 0) return new IoError({ tag: "Os", code: readI32(reader) });
 			if (tag === 1) return new IoError({ tag: "Kind", kind: kinds.decode(reader) });
 			if (tag === 2) return new IoError({ tag: "SimpleMessage", kind: kinds.decode(reader), message: text.decode(reader) });

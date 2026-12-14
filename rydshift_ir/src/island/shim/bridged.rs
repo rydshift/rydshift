@@ -15,6 +15,16 @@ pub(super) fn host_wire(krate: &str) -> String {
     format!("{}::{WIRE_MODULE}", extern_root(krate))
 }
 
+/// Has the codec `to` hold the homes `leaving` found left in what the codec `from` read.
+pub(super) fn homes_left((to, from): (&str, &str)) -> String {
+    if to == from {
+        return String::new();
+    }
+    format!(
+        "for home in leaving.left() {{ {to}::homes::leave(unsafe {{ {to}::homes::Home::from_parts({from}::homes::Home::into_parts(home)) }}); }}"
+    )
+}
+
 /// The impls of the codec `to` for a record's type, each written through the codec `from`: those
 /// that give a value where it `gives`, and those that read one, lend it and let go of it
 /// where it `lends`.
@@ -43,9 +53,10 @@ pub(super) fn bridged_impls(
         ));
     }
     if lends {
+        let homes = homes_left((to, from));
         let (decoding, decoded, required) = generics(record, &format!("{from}::Decode"));
         source.push_str(&format!(
-            "impl{decoding} {to}::Decode for {decoded}{required} {{ fn decode(input: &mut {to}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {to}::Malformed> {{ let mut bridged = {from}::Input::continued(input.rest(), input.gives_up()); let value = <Self as {from}::Decode>::decode(&mut bridged).map_err(|malformed| {{ let (kind, detail) = malformed.parts(); {to}::Malformed::from_parts(kind, detail) }})?; *input = {to}::Input::continued(bridged.rest(), input.gives_up()); crate::__rydshift_extern_core::result::Result::Ok(value) }} }} "
+            "impl{decoding} {to}::Decode for {decoded}{required} {{ fn decode(input: &mut {to}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {to}::Malformed> {{ let leaving = {from}::homes::Leaving::begin(); let mut bridged = {from}::Input::continued(input.rest(), input.handed()); let value = <Self as {from}::Decode>::decode(&mut bridged).map_err(|malformed| {{ let (kind, detail) = malformed.parts(); {to}::Malformed::from_parts(kind, detail) }})?; *input = {to}::Input::continued(bridged.rest(), input.handed()); {homes} crate::__rydshift_extern_core::result::Result::Ok(value) }} }} "
         ));
         let (forgetting, forgotten, required) = generics(record, &format!("{from}::Forget"));
         source.push_str(&format!(

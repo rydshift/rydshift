@@ -36,6 +36,8 @@ pub mod handle;
 #[cfg(rydshift_tables)]
 pub mod hashed;
 pub mod held;
+pub mod homes;
+pub mod input;
 pub mod interned;
 pub mod io;
 pub mod island_values;
@@ -57,13 +59,13 @@ pub mod shared;
 pub mod tuples;
 pub mod wrapped;
 
-use crate::__rydshift_extern_core::mem;
-use crate::__rydshift_extern_std::convert::{TryFrom, TryInto};
+use crate::__rydshift_extern_std::convert::TryFrom;
 use crate::__rydshift_extern_std::fmt;
 use crate::__rydshift_extern_std::{string::String, vec::Vec};
 
 pub use self::forget::Forget;
 pub use self::give::Give;
+pub use self::input::{Handing, Input};
 
 /// Why bytes are not the value they were read as. The host wrote them, so this is a fault
 /// between the two halves of the codec and never one of the program.
@@ -276,86 +278,6 @@ impl fmt::Display for Fault {
     }
 }
 
-/// The bytes a call was handed, read from the front.
-pub struct Input<'bytes> {
-    bytes: &'bytes [u8],
-    gives_up: bool,
-}
-
-impl<'bytes> Input<'bytes> {
-    pub fn new(bytes: &'bytes [u8]) -> Self {
-        Input::continued(bytes, false)
-    }
-
-    /// What another crate's codec left of a call's bytes, or leaves another's, read on as they
-    /// were.
-    pub fn continued(bytes: &'bytes [u8], gives_up: bool) -> Self {
-        Input { bytes, gives_up }
-    }
-
-    /// Whether the host gives up the values the island keeps in what is being read: each is
-    /// moved out of where it is kept, and is otherwise read as a copy of it there.
-    pub fn gives_up(&self) -> bool {
-        self.gives_up
-    }
-
-    /// What `read` reads of a value the host gives up, the values the island keeps in it among
-    /// it.
-    pub fn giving_up<Value>(
-        &mut self,
-        read: impl FnOnce(&mut Self) -> Result<Value, Malformed>,
-    ) -> Result<Value, Malformed> {
-        let outer = mem::replace(&mut self.gives_up, true);
-        let value = read(self);
-        self.gives_up = outer;
-        value
-    }
-
-    /// What `read` reads of a value the host goes on holding: the values the island keeps in it
-    /// stay where they are.
-    pub fn lending<Value>(
-        &mut self,
-        read: impl FnOnce(&mut Self) -> Result<Value, Malformed>,
-    ) -> Result<Value, Malformed> {
-        let outer = mem::replace(&mut self.gives_up, false);
-        let value = read(self);
-        self.gives_up = outer;
-        value
-    }
-
-    /// What is left to read, which a linked crate's codec reads on from.
-    pub fn rest(&self) -> &'bytes [u8] {
-        self.bytes
-    }
-
-    fn take(&mut self, length: usize) -> Result<&'bytes [u8], Malformed> {
-        let (taken, rest) = self
-            .bytes
-            .split_at_checked(length)
-            .ok_or(Malformed::Truncated)?;
-        self.bytes = rest;
-        Ok(taken)
-    }
-
-    fn array<const LENGTH: usize>(&mut self) -> Result<[u8; LENGTH], Malformed> {
-        self.take(LENGTH)?
-            .try_into()
-            .map_err(|_| Malformed::Truncated)
-    }
-
-    fn length(&mut self) -> Result<usize, Malformed> {
-        usize::try_from(u32::decode(self)?).map_err(|_| Malformed::Truncated)
-    }
-
-    /// That every byte was read: a call is handed its arguments and nothing more.
-    pub fn finish(self) -> Result<(), Malformed> {
-        match self.bytes.len() {
-            0 => Ok(()),
-            left => Err(Malformed::Trailing(left)),
-        }
-    }
-}
-
 /// A value that can be written as the bytes it crosses as.
 pub trait Encode {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong>;
@@ -364,6 +286,12 @@ pub trait Encode {
 /// A value that can be read from the bytes it crossed as.
 pub trait Decode: Sized {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed>;
+
+    /// Where the value `input` has next is, where the island keeps it by itself in a box an `Arc`
+    /// or an `Rc` is made of (`handle`): none of one that is read.
+    fn kept(_input: &Input<'_>) -> Option<*const Self> {
+        None
+    }
 }
 
 fn encode_length(length: usize, output: &mut Vec<u8>) -> Result<(), TooLong> {

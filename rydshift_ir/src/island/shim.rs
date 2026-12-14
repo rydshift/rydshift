@@ -219,8 +219,11 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
         let read = match lend {
             Lend::Lent { held, .. } => match held {
                 HeldFor::Call => format!("{wire}::lend::Held::new()"),
+                HeldFor::Answer => format!("{wire}::lend::Held::answered()"),
                 HeldFor::Values => {
-                    format!("unsafe {{ {wire}::kept::keep_shared({wire}::lend::Held::new()) }}")
+                    format!(
+                        "unsafe {{ {wire}::kept::keep_shared({wire}::lend::Held::answered()) }}"
+                    )
                 }
                 HeldFor::Run => format!("{wire}::lend::Held::for_the_run()"),
             },
@@ -237,7 +240,7 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
         // What is lent is held by what was made for it. What it owns is the function's.
         if let Lend::Lent { held: until, .. } = lend {
             let borrow = match until {
-                HeldFor::Call => "&",
+                HeldFor::Call | HeldFor::Answer => "&",
                 HeldFor::Values | HeldFor::Run => "",
             };
             held.push_str(&format!(

@@ -4,13 +4,22 @@
 //! keeps stays where it is, and the host is lent where its elements start and how many there
 //! are. A value whose size only a pointer to it knows is held by its address and that pointer's
 //! metadata.
+//!
+//! The box is one an `Arc` or an `Rc` of the value is made of where it is (`shared`): each is laid
+//! out as two counts, one while the host holds the value, and then the value.
 
-use crate::__rydshift_extern_core::mem;
-use crate::__rydshift_extern_core::ptr::{DynMetadata, Pointee};
-use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
+use crate::__rydshift_extern_core::alloc::Layout;
+use crate::__rydshift_extern_core::mem::ManuallyDrop;
+use crate::__rydshift_extern_core::ptr::Pointee;
+use crate::__rydshift_extern_std::{alloc, boxed::Box, sync::Arc, vec::Vec};
 use crate::__rydshift_extern_std::{ptr, slice};
 
-use super::{Decode, Encode, Input, Malformed, TooLong, kept};
+use super::homes::{self, Home};
+use super::{Decode, Encode, Handing, Input, Malformed, TooLong, cells, kept};
+
+mod extent;
+
+pub use self::extent::Extent;
 
 /// Where a value the host holds is in the island's memory.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -32,65 +41,9 @@ impl Decode for Address {
 /// Moves `value` into a box of its own, for the host to hold by the box's address. What the
 /// value may borrow of its call's arguments is kept as long.
 pub fn give<Value>(value: Value) -> Address {
-    let address = Box::into_raw(Box::new(value)).expose_provenance();
+    let address = Arc::into_raw(Arc::new(value)).expose_provenance();
     kept::handed(address);
     Address(address)
-}
-
-/// What a pointer to a value says of it beside its address: nothing for a sized value, the
-/// length of the slice or text a value ends in, or the vtable of the trait object it ends in.
-pub trait Extent: Copy {
-    /// Whether a pointer carries it, and so whether the host holds it beside the address.
-    const CARRIED: bool;
-
-    /// The metadata as one of the island's words.
-    fn word(self) -> usize;
-
-    /// The metadata `word` is.
-    ///
-    /// # Safety
-    ///
-    /// `word` was given by [`Extent::word`] for a pointer to a value of the same type.
-    unsafe fn of_word(word: usize) -> Self;
-}
-
-impl Extent for () {
-    const CARRIED: bool = false;
-
-    fn word(self) -> usize {
-        0
-    }
-
-    unsafe fn of_word(_word: usize) -> Self {}
-}
-
-impl Extent for usize {
-    const CARRIED: bool = true;
-
-    fn word(self) -> usize {
-        self
-    }
-
-    unsafe fn of_word(word: usize) -> Self {
-        word
-    }
-}
-
-impl<Dyn: ?Sized> Extent for DynMetadata<Dyn> {
-    const CARRIED: bool = true;
-
-    fn word(self) -> usize {
-        // SAFETY: the metadata of a trait object is a pointer to its vtable, which is as wide
-        // as a thin pointer and is read as one.
-        unsafe { mem::transmute_copy::<Self, *const ()>(&self) }.expose_provenance()
-    }
-
-    unsafe fn of_word(word: usize) -> Self {
-        let vtable = ptr::with_exposed_provenance::<()>(word);
-        // SAFETY: `word` is the exposed address of the vtable `word` was given for, as the
-        // caller promises, and the metadata is that pointer.
-        unsafe { mem::transmute_copy::<*const (), Self>(&vtable) }
-    }
 }
 
 /// Where a value the host holds is: its address, and what a pointer to it says beside that.
@@ -134,9 +87,18 @@ where
         }
     }
 
-    fn pointer(self) -> *mut Value {
+    /// The box the host holds the value by.
+    pub fn home(self) -> *mut Value {
         ptr::from_raw_parts_mut(
             ptr::with_exposed_provenance_mut::<()>(self.address.0),
+            self.extent,
+        )
+    }
+
+    /// Where the value is now.
+    fn pointer(self) -> *mut Value {
+        ptr::from_raw_parts_mut(
+            ptr::with_exposed_provenance_mut::<()>(homes::now(self.address.0)),
             self.extent,
         )
     }
@@ -176,7 +138,7 @@ where
 /// is borrowed from.
 pub fn show<Value: ?Sized>(value: &Value) -> Placed<Value> {
     let pointer = ptr::from_ref(value);
-    let address = pointer.cast::<()>().expose_provenance();
+    let address = homes::home_of::<Value>(pointer.cast::<()>().expose_provenance());
     kept::shown(address);
     Placed {
         address: Address(address),
@@ -184,10 +146,10 @@ pub fn show<Value: ?Sized>(value: &Value) -> Placed<Value> {
     }
 }
 
-/// Where the value in `value` is, a box the host holds from here on, as it holds what
+/// Where the value in `value` is, in a box the host holds from here on, as it holds what
 /// [`give`] boxes. What the value may borrow of its call's arguments is kept as long.
 pub fn give_boxed<Value: ?Sized>(value: Box<Value>) -> Placed<Value> {
-    let pointer = Box::into_raw(value);
+    let pointer: *const Value = Arc::into_raw(Arc::<Value>::from(value));
     let address = pointer.cast::<()>().expose_provenance();
     kept::handed(address);
     Placed {
@@ -204,9 +166,56 @@ pub fn give_boxed<Value: ?Sized>(value: Box<Value>) -> Placed<Value> {
 pub unsafe fn take<Value>(address: Address) -> Value {
     // The call goes on with the value, which may still borrow what it kept.
     kept::handed_back(address.0).adopt();
+    homes::come_home(address.0);
+    let at = ptr::with_exposed_provenance::<ManuallyDrop<Value>>(address.0);
     // SAFETY: the box at `address` was made for a `Value` by `give`, and the caller hands it
-    // over: nothing else holds it.
-    *unsafe { Box::from_raw(ptr::with_exposed_provenance_mut::<Value>(address.0)) }
+    // over: nothing else holds it, and its value is moved out before it is freed.
+    unsafe {
+        let value = ptr::read(at.cast::<Value>());
+        drop(Arc::from_raw(at));
+        value
+    }
+}
+
+/// Whether a value the host holds may change through a shared reference.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Inside {
+    Frozen,
+    Changing,
+}
+
+/// The value at `address`, inside what `input` reads: moved out of where it is kept where the host
+/// gives it up, and otherwise its bits, which stand for it as long as what holds them is the
+/// island's.
+///
+/// # Safety
+///
+/// As for [`take`] where the host gives the value up, and otherwise as for [`copied`].
+pub unsafe fn read<Value>(address: Address, input: &Input<'_>, inside: Inside) -> Value {
+    // SAFETY: each is what the caller promises of how `input` hands the value over.
+    unsafe {
+        match (input.handing(), inside) {
+            (Handing::Taken, _) => take(address),
+            (
+                Handing::Lent | Handing::Answered | Handing::Borrowed | Handing::Shared,
+                Inside::Changing,
+            )
+            | (Handing::Answered, Inside::Frozen) => cells::read_kept(address),
+            (Handing::Lent, Inside::Frozen) => copied(address),
+            (Handing::Borrowed | Handing::Shared, Inside::Frozen) => {
+                homes::leave(Home::of(Placed::<Value>::at(address)));
+                copied(address)
+            }
+        }
+    }
+}
+
+/// Where the value is whose address `input` has next, which the host first shares as the value of
+/// an `Arc` or an `Rc`: one strong reference is made of it there.
+pub fn shared<Value>(input: &Input<'_>) -> Option<*const Value> {
+    let address = Address::decode(&mut Input::new(input.rest())).ok()?;
+    homes::come_home(address.0);
+    Some(ptr::with_exposed_provenance(address.0))
 }
 
 /// The box `placed` is, which the host gives back to the island: a value whose size only a
@@ -220,9 +229,66 @@ where
     <Value as Pointee>::Metadata: Extent,
 {
     kept::handed_back(placed.address.0).adopt();
+    homes::come_home(placed.address.0);
     // SAFETY: the box at `placed` was made for a `Value`, and the caller hands it over: nothing
-    // else holds it.
-    unsafe { Box::from_raw(placed.pointer()) }
+    // else holds it, and its value is moved out before it is freed.
+    unsafe {
+        let moved = boxed_bits(placed);
+        drop(Arc::from_raw(placed.home() as *const ManuallyDrop<Value>));
+        moved
+    }
+}
+
+/// A box of its own of the bits of the value at `placed`.
+///
+/// # Safety
+///
+/// `placed` is a live value's, and only one of it and the box given is dropped.
+unsafe fn boxed_bits<Value: ?Sized>(placed: Placed<Value>) -> Box<Value>
+where
+    <Value as Pointee>::Metadata: Extent,
+{
+    let from = placed.pointer();
+    // SAFETY: the value is live, as the caller promises.
+    let layout = Layout::for_value(unsafe { &*from });
+    let into = if layout.size() == 0 {
+        ptr::without_provenance_mut(layout.align())
+    } else {
+        // SAFETY: the layout is of a size that is not zero.
+        unsafe { alloc::alloc(layout) }
+    };
+    if into.is_null() {
+        alloc::handle_alloc_error(layout);
+    }
+    // SAFETY: `into` has room for the value, and is what a box of it is made of.
+    unsafe {
+        ptr::copy_nonoverlapping(from.cast::<u8>(), into, layout.size());
+        Box::from_raw(ptr::from_raw_parts_mut(into.cast::<()>(), placed.extent))
+    }
+}
+
+/// The box of the value at `placed`, inside what `input` reads, as [`read`] reads a value.
+///
+/// # Safety
+///
+/// As for [`take_boxed`] where the host gives the value up, and otherwise the box is never dropped
+/// while the host holds the value.
+pub unsafe fn read_boxed<Value: ?Sized>(placed: Placed<Value>, input: &Input<'_>) -> Box<Value>
+where
+    <Value as Pointee>::Metadata: Extent,
+{
+    // SAFETY: each is what the caller promises of how `input` hands the value over.
+    unsafe {
+        match input.handing() {
+            Handing::Taken => take_boxed(placed),
+            // Nothing lets go of the box but by forgetting it.
+            Handing::Lent | Handing::Answered => Box::from_raw(placed.pointer()),
+            Handing::Borrowed | Handing::Shared => {
+                homes::leave(Home::of(placed));
+                boxed_bits(placed)
+            }
+        }
+    }
 }
 
 /// The value at `address`, lent.
@@ -340,9 +406,10 @@ where
     <Value as Pointee>::Metadata: Extent,
 {
     let keeps = kept::handed_back(placed.address.0);
+    homes::come_home(placed.address.0);
     // SAFETY: the box at `placed` was made for a `Value` by `give` or `give_boxed`, and the
     // caller hands it over: nothing else holds it.
-    drop(unsafe { Box::from_raw(placed.pointer()) });
+    drop(unsafe { Arc::from_raw(placed.home()) });
     // What the value borrowed outlives it.
     drop(keeps);
 }

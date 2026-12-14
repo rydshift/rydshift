@@ -41,7 +41,7 @@ export class Writer {
    */
   handing = false;
   /** Lent references to each allocation whose value is being written that the value holds, by link. */
-  readonly inside = new Map<bigint, { strong: number; weak: number }>();
+  inside = new Map<bigint, { strong: number; weak: number }>();
   /** Whether the news was read since the writing began. */
   settled = false;
   /** What reads back each place the parameter being written lends to be changed. */
@@ -76,6 +76,16 @@ export function moved(writer: Writer, write: () => void): undefined {
   write();
   writer.lending = lending;
   writer.sharing = sharing;
+}
+
+/** A writer of bytes of their own that are part of what `writer` writes, handed over as it is. */
+export function within(writer: Writer): Writer {
+  const part = new Writer();
+  part.lending = writer.lending;
+  part.sharing = writer.sharing;
+  part.handing = writer.handing;
+  part.inside = writer.inside;
+  return part;
 }
 
 /** What has been written so far. */

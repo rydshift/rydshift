@@ -5,18 +5,21 @@
 use std::collections::BTreeSet;
 
 use rustc_middle::ty::print::{with_crate_prefix, with_no_trimmed_paths};
-use rustc_middle::ty::{AdtDef, GenericParamDefKind, Ty, TyKind, TypingEnv};
+use rustc_middle::ty::{AdtDef, GenericParamDefKind, TraitRef, Ty, TyKind, TypingEnv, Upcast};
 use rydshift_ir::adt::Pointer;
 use rydshift_ir::island::classification::crossing::{Access, Borrowed, HeldFor, Lend};
-use rydshift_ir::island::classification::records::{Record, RecordCodec, RecordKey, Ways, Writer};
+use rydshift_ir::island::classification::records::{
+    KeptValue, Record, RecordCodec, RecordKey, Ways, Writer,
+};
 use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::island::classification::shape::Shape;
 use rydshift_ir::island::shim::rooted::rooted;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::lived::{lives_for_the_run, run_lived};
 use super::records::named::generic_parts;
 use super::{Crosser, Refused, Walked, is_global_allocator, is_marker, os_text};
+use crate::resolve::selection::{holds, std_trait_def};
 
 impl<'tcx> Crosser<'_, 'tcx> {
     /// Checks that a value of type `ty` is one an export can lend: what a reference refers to is
@@ -244,15 +247,25 @@ impl<'tcx> Crosser<'_, 'tcx> {
     }
 
     /// Checks that `adt`, whose values the island keeps, is read as a copy of the value the
-    /// handle the host writes reaches, inside what is lent behind a shared reference: one that
-    /// changes through a shared reference is not, as the copy would not change with it.
+    /// handle the host writes reaches, inside what is lent behind a shared reference or shared.
+    /// One that changes through a shared reference has its handle lead to the copy meanwhile,
+    /// which another thread that reaches the value where it was would not know.
     pub(super) fn kept_copy(
         &mut self,
         ty: Ty<'tcx>,
         adt: AdtDef<'tcx>,
         walked: &mut Walked,
     ) -> Result<(), Refused> {
-        if !ty.is_freeze(self.tcx(), TypingEnv::fully_monomorphized()) {
+        let env = TypingEnv::fully_monomorphized();
+        let follows = || {
+            adt.did().is_local()
+                && self.writer == Writer::Own
+                && std_trait_def(self.tcx(), StdTrait::Sync).is_some_and(|sync| {
+                    let bound = TraitRef::new(self.tcx(), sync, [ty]).upcast(self.tcx());
+                    !holds(self.tcx(), env, bound)
+                })
+        };
+        if !ty.is_freeze(self.tcx(), env) && !follows() {
             return Err(Refused::of(ty, Some(Why::Interior)));
         }
         self.kept_codec(ty, adt, walked)
@@ -331,7 +344,18 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 place,
                 codec: RecordCodec::Kept {
                     lifetimes,
-                    copied: self.copied(ty),
+                    value: if self.copied(ty) {
+                        KeptValue::Copy
+                    } else if tcx
+                        .type_of(adt.did())
+                        .instantiate_identity()
+                        .skip_normalization()
+                        .is_freeze(tcx, TypingEnv::non_body_analysis(tcx, adt.did()))
+                    {
+                        KeptValue::Frozen
+                    } else {
+                        KeptValue::Changing
+                    },
                     pointer: if ty.is_sized(tcx, TypingEnv::fully_monomorphized()) {
                         Pointer::Thin
                     } else {

@@ -107,10 +107,10 @@ fn read<Value>(
         }
         Loan::Lent => {
             let borrows = i32::decode(input)?;
-            let cell = if borrows < 0 {
-                taken_out()
-            } else {
-                RefCell::new(value(input)?)
+            let cell = match borrows {
+                ..0 => taken_out(),
+                0 => RefCell::new(input.giving_up(value)?),
+                1.. => RefCell::new(input.borrowing(value)?),
             };
             Ok((cell, borrows))
         }
@@ -234,7 +234,13 @@ impl<Value: Encode + Decode + Give + Forget> Encode for RefCell<Value> {
 
 impl<Value: Encode + Decode + Give> Decode for Cell<Value> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        take(input, |input, _| Ok((Cell::new(Value::decode(input)?), 0)))
+        take(input, |input, loan| {
+            let value = match loan {
+                Loan::Moved => Value::decode(input)?,
+                Loan::Lent => input.giving_up(Value::decode)?,
+            };
+            Ok((Cell::new(value), 0))
+        })
     }
 }
 
@@ -246,7 +252,7 @@ impl<Value: Encode + Decode + Give + Forget> Decode for RefCell<Value> {
 
 impl<'held, Value: Lent<'held> + Encode + Decode + Give> Lent<'held> for Cell<Value> {
     fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
-        take(input, |input, _| {
+        take(input, |input, _loan| {
             let value = input.giving_up(|input| Value::lend(input, held))?;
             Ok((Cell::new(value), 0))
         })
@@ -256,9 +262,7 @@ impl<'held, Value: Lent<'held> + Encode + Decode + Give> Lent<'held> for Cell<Va
 impl<'held, Value: Lent<'held> + Encode + Decode + Give + Forget> Lent<'held> for RefCell<Value> {
     fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
         take(input, |input, loan| {
-            read(input, loan, |input| {
-                input.giving_up(|input| Value::lend(input, held))
-            })
+            read(input, loan, |input| Value::lend(input, held))
         })
     }
 }
