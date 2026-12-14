@@ -91,49 +91,38 @@ impl<'tcx> Crosser<'_, 'tcx> {
         Ok(())
     }
 
-    /// The path the export calls `def` by, `function` as its module names it, with the
-    /// function's own type parameters named where none is an `impl Trait` in an argument's
-    /// place, which rustc then infers, and those of the impl of a method: each is named by its
-    /// proxy. Refused where the impl names an item its module cannot.
+    /// The path the export calls `def` by, `function` as its module names it, with each of the
+    /// function's own type parameters named by its proxy, but the type of an `impl Trait` in an
+    /// argument's place, and those of the impl of a method. Refused where the impl names an item its module cannot.
     fn instantiated_path(
         &self,
         def: LocalDefId,
         function: &str,
         slots: &Slots<'tcx>,
     ) -> Result<String, CannotCross> {
-        let own: Vec<&ty::GenericParamDef> = self
-            .tcx()
+        let tcx = self.tcx();
+        // The island writes the function of an island value's method at its proxies itself.
+        let of_value = tcx
+            .opt_local_parent(def)
+            .is_some_and(|parent| is_values_module(tcx, parent));
+        // The type of an `impl Trait` in an argument's place is inferred from the argument.
+        let names: Vec<String> = tcx
             .generics_of(def)
             .own_params
             .iter()
-            .filter(|parameter| !matches!(parameter.kind, ty::GenericParamDefKind::Lifetime))
+            .filter(|parameter| {
+                matches!(
+                    parameter.kind,
+                    ty::GenericParamDefKind::Type {
+                        synthetic: false,
+                        ..
+                    }
+                )
+            })
+            .map(|parameter| Ty::new_param(tcx, parameter.index, parameter.name))
+            .filter(|ty| slots.place(tcx, *ty).is_some() || slots.fixed_parameter(*ty).is_some())
+            .map(|ty| slots.inferred(tcx, ty))
             .collect();
-        let named = own.iter().all(|parameter| {
-            matches!(
-                parameter.kind,
-                ty::GenericParamDefKind::Type {
-                    synthetic: false,
-                    ..
-                }
-            )
-        });
-        // The island writes the function of an island value's method at its proxies itself.
-        let of_value = self
-            .tcx()
-            .opt_local_parent(def)
-            .is_some_and(|parent| is_values_module(self.tcx(), parent));
-        let tcx = self.tcx();
-        let names: Vec<String> = if named {
-            own.iter()
-                .map(|parameter| Ty::new_param(tcx, parameter.index, parameter.name))
-                .filter(|ty| {
-                    slots.place(tcx, *ty).is_some() || slots.fixed_parameter(*ty).is_some()
-                })
-                .map(|ty| slots.inferred(tcx, ty))
-                .collect()
-        } else {
-            Vec::new()
-        };
         let name = tcx.item_ident(def);
         // A method a trait provides is called as the proxy of the type that implements the
         // trait has it.

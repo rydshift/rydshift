@@ -31,10 +31,19 @@ const DEPENDENCY_BASE: Published = Published {
     name: "@fixtures/dependency-base",
 };
 
+/// A crate with island functions, which the island of what uses it holds.
+const ISLANDS_COUNTED: Published = Published {
+    package: "fixtures_islands_counted_dependency",
+    directory: "tooling/fixtures/islands_counted_dependency",
+    name: "@fixtures/islands-counted",
+};
+
 /// The dependencies of each suite that it is built against a second time, published.
 const PUBLISHED: &[(&str, &[Published])] = &[
     ("testground_dependent", &[DEPENDENCY_BASE]),
     ("fixtures_dependent", &[DEPENDENCY_BASE]),
+    ("testground_islands_released", &[ISLANDS_COUNTED]),
+    ("fixtures_islands_released", &[ISLANDS_COUNTED]),
 ];
 
 /// How a reject package of `tooling/fixtures/fail/` is compiled, when it is not built as it is.
@@ -50,10 +59,6 @@ const REJECTED: &[(&str, Rejected)] = &[
     (
         "package_unpublished",
         Rejected::Packaged("@fixtures/package-unpublished"),
-    ),
-    (
-        "package_island",
-        Rejected::Packaged("@fixtures/package-island"),
     ),
 ];
 

@@ -36,14 +36,63 @@ pub(super) struct Generated {
 pub(super) struct DependencyIslands {
     /// How each such dependency's island functions are compiled.
     pub manifests: Vec<Manifest>,
-    /// For each crate of the package, the dependencies its island holds, by crate name.
+    /// For each crate of the package, the dependencies its island holds, by the identity of each.
     pub held: BTreeMap<(Unit, String), BTreeSet<String>>,
+}
+
+/// How the island functions of each published translation the package's crates link are compiled
+/// into their islands, by its key.
+fn published_islands(
+    links: &Path,
+    reaches: &[Reach],
+) -> Result<BTreeMap<CrateKey, Manifest>, String> {
+    let keys: BTreeSet<CrateKey> = reaches
+        .iter()
+        .flat_map(|reach| reach.published_islands.iter().copied())
+        .collect();
+    let mut manifests = BTreeMap::new();
+    for key in keys {
+        let library = read_library(links, key)?.ok_or_else(|| not_kept(key))?;
+        if let Some(build) = library.island_build()? {
+            let identity = library.origin.identity(&library.name);
+            manifests.insert(
+                key,
+                build.manifest(
+                    library.name,
+                    identity,
+                    Unit::Library,
+                    PathBuf::new(),
+                    Vec::new(),
+                ),
+            );
+        }
+    }
+    Ok(manifests)
+}
+
+/// What the islands of a package hold of the published translations it links, where nothing is
+/// generated of its dependencies.
+pub(super) fn published(links: &Path, reach: &Path) -> Result<DependencyIslands, String> {
+    let reaches = read_reach(reach)?;
+    let manifests = published_islands(links, &reaches)?;
+    let mut islands = DependencyIslands::default();
+    for reach in reaches {
+        let held = reach
+            .published_islands
+            .iter()
+            .filter_map(|key| manifests.get(key))
+            .map(|manifest| manifest.identity.clone())
+            .collect();
+        islands.held.insert((reach.unit, reach.crate_name), held);
+    }
+    islands.manifests = manifests.into_values().collect();
+    Ok(islands)
 }
 
 /// The outcome of generating one reached dependency crate.
 struct DependencyOutcome {
     key: CrateKey,
-    name: String,
+    identity: String,
     failed: bool,
     diagnostics: Vec<String>,
     manifest: Option<Manifest>,
@@ -74,7 +123,10 @@ pub(super) fn generate(
         crates_of.push((
             crate_reach.unit,
             crate_reach.crate_name.clone(),
-            own.keys().copied().collect(),
+            own.keys()
+                .copied()
+                .chain(crate_reach.published_islands.iter().copied())
+                .collect(),
         ));
         for (key, items) in own {
             reached.entry(key).or_default().extend(items);
@@ -93,6 +145,10 @@ pub(super) fn generate(
     let mut failed = false;
     let mut islands = DependencyIslands::default();
     let mut with_islands: BTreeMap<CrateKey, String> = BTreeMap::new();
+    for (key, manifest) in published_islands(links, &reaches)? {
+        with_islands.insert(key, manifest.identity.clone());
+        islands.manifests.push(manifest);
+    }
     for outcome in outcomes {
         for line in outcome.diagnostics {
             eprint!("{line}");
@@ -102,7 +158,7 @@ pub(super) fn generate(
             continue;
         }
         if let Some(manifest) = outcome.manifest {
-            with_islands.insert(outcome.key, outcome.name);
+            with_islands.insert(outcome.key, outcome.identity);
             islands.manifests.push(manifest);
         }
     }
@@ -235,6 +291,7 @@ fn generate_one(
         krate.island = IslandHome::Program(program.clone());
     }
     let name = krate.name.clone();
+    let identity = krate.origin.identity(&name);
     let linked = krate.take_linked_locations();
     let reporter = Buffered {
         key,
@@ -261,7 +318,7 @@ fn generate_one(
     if failed {
         return Ok(DependencyOutcome {
             key,
-            name,
+            identity,
             failed: true,
             diagnostics,
             manifest: None,
@@ -269,13 +326,19 @@ fn generate_one(
     }
     let output: Vec<PathBuf> = files.into_iter().map(|file| file.path).collect();
     let manifest = if let (true, Some(build)) = (reaches_island, built) {
-        Some(build.manifest(name.clone(), Unit::Library, PathBuf::new(), output))
+        Some(build.manifest(
+            name,
+            identity.clone(),
+            Unit::Library,
+            PathBuf::new(),
+            output,
+        ))
     } else {
         None
     };
     Ok(DependencyOutcome {
         key,
-        name,
+        identity,
         failed: false,
         diagnostics,
         manifest,

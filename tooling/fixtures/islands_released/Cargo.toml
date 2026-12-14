@@ -1,0 +1,16 @@
+[package]
+name = "fixtures_islands_released"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+[dependencies]
+fixtures_islands_counted_dependency = { path = "../islands_counted_dependency" }
+islands_counted_two = { package = "fixtures_islands_counted_dependency", path = "../../fixture_releases/islands_counted_dependency" }
+
+# A fixture is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
+[lints.clippy]
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"

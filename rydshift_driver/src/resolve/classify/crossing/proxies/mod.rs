@@ -335,7 +335,6 @@ impl<'tcx> Crosser<'_, 'tcx> {
     ) -> Result<(Slots<'tcx>, Proxies), CannotCross> {
         let tcx = self.tcx();
         let found = slots(tcx, def)?;
-        self.inferred(def, &found)?;
         let methods = found.methods(tcx);
         let mut index = 0_u32;
         let mut proxied = Vec::new();
@@ -358,29 +357,6 @@ impl<'tcx> Crosser<'_, 'tcx> {
             mentions: values::mention_slots(tcx, def, &found),
         };
         Ok((found, proxies))
-    }
-
-    /// Refuses a parameter of `def` that the export can neither name nor have rustc infer: one
-    /// no argument names, where another is an `impl Trait`, which keeps the export from naming
-    /// any.
-    fn inferred(&self, def: LocalDefId, found: &Slots<'tcx>) -> Result<(), CannotCross> {
-        let tcx = self.tcx();
-        if !found.has_unnamed() {
-            return Ok(());
-        }
-        let inputs = tcx
-            .fn_sig(def)
-            .instantiate_identity()
-            .skip_normalization()
-            .skip_binder()
-            .inputs();
-        // The parameters are the first slots, in the order they are declared.
-        for (place, index) in found.indices().into_iter().enumerate() {
-            if !inputs.iter().any(|input| names(*input, &[index])) {
-                return Err(found.refused(place, Unproxied::Uninferred));
-            }
-        }
-        Ok(())
     }
 
     /// The impls of the proxy of the slot at `forwarding.place`: one for each trait its bounds

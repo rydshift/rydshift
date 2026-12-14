@@ -144,7 +144,7 @@ impl<'build> Own<'build> {
         let held = self.program.dependencies.held.get(&(unit, name.to_owned()));
         self.dependencies
             .iter()
-            .filter(|manifest| held.is_some_and(|held| held.contains(&manifest.crate_name)))
+            .filter(|manifest| held.is_some_and(|held| held.contains(&manifest.identity)))
             .collect()
     }
 

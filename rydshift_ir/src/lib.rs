@@ -384,16 +384,49 @@ pub struct Linked {
     pub digests: Vec<(SymbolId, host::swift::isolation::BodyDigest)>,
 }
 
+impl Linked {
+    /// Whether it is a published translation whose island functions are in the island of the
+    /// program that uses it, which has one copy of each static.
+    pub fn holds_published_island(&self) -> bool {
+        matches!(self.origin, Origin::Published(_)) && !self.island_symbols.is_empty()
+    }
+}
+
 /// Where the generated code of a linked crate is.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub enum Origin {
     /// The package being built, at the root of the output, and what it is published as where a
-    /// build packages it: the specifier generated code imports it by, or its registry name.
-    Package { published: Option<String> },
+    /// build packages it.
+    Package { published: Option<Release> },
     /// A dependency generated in the build, in a directory of its own in the output.
     Dependency { directory: String },
-    /// A dependency published as a package of the output language, imported by its name.
-    Published { specifier: String },
+    /// A dependency published as a package of the output language.
+    Published(Release),
+}
+
+/// A translation of a crate published as a package of the output language.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct Release {
+    /// What generated code imports it by, or its registry name.
+    pub specifier: String,
+    /// The version of the crate.
+    pub version: String,
+}
+
+impl Origin {
+    /// What tells the crate `name` from every other of a program: its own name for the package's,
+    /// its directory for one generated in the build, and for a published one its name and version,
+    /// which the build that packaged it and each that uses it know it by.
+    pub fn identity(&self, name: &str) -> String {
+        match self {
+            Origin::Package { published: None } => name.to_owned(),
+            Origin::Package {
+                published: Some(release),
+            }
+            | Origin::Published(release) => format!("{name}@{}", release.version),
+            Origin::Dependency { directory } => directory.clone(),
+        }
+    }
 }
 
 /// Where the standard library's source is, below which the file of each of its panics is.

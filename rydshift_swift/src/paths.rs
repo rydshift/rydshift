@@ -29,10 +29,10 @@ pub(crate) fn swift_module(name: &str, origin: &Origin) -> Result<String, String
     match origin {
         Origin::Package { published: None } => Ok(name.to_owned()),
         Origin::Dependency { directory } => Ok(dependency_module(directory)),
-        Origin::Published { specifier }
+        Origin::Published(release)
         | Origin::Package {
-            published: Some(specifier),
-        } => Ok(package_module(specifier)),
+            published: Some(release),
+        } => Ok(package_module(&release.specifier)),
     }
 }
 
@@ -72,8 +72,8 @@ pub(crate) fn dependency_module(directory: &str) -> String {
 pub(crate) fn module_file(krate: &Crate, module: &Module) -> PathBuf {
     let directory = match (&krate.origin, &krate.kind) {
         (Origin::Dependency { directory }, _) => PathBuf::from(DEPS).join(directory),
-        (Origin::Package { .. } | Origin::Published { .. }, CrateKind::Library) => PathBuf::new(),
-        (Origin::Package { .. } | Origin::Published { .. }, CrateKind::Binary { .. }) => {
+        (Origin::Package { .. } | Origin::Published(_), CrateKind::Library) => PathBuf::new(),
+        (Origin::Package { .. } | Origin::Published(_), CrateKind::Binary { .. }) => {
             PathBuf::from("bin").join(&krate.name)
         }
     };
@@ -92,7 +92,7 @@ fn root_file(krate: &Crate) -> PathBuf {
             Origin::Dependency { directory } => PathBuf::from(DEPS)
                 .join(directory)
                 .join(format!("lib.{EXTENSION}")),
-            Origin::Package { .. } | Origin::Published { .. } => {
+            Origin::Package { .. } | Origin::Published(_) => {
                 PathBuf::from(format!("lib.{EXTENSION}"))
             }
         },
@@ -124,10 +124,12 @@ pub(crate) fn island_header_directory(krate: &Crate) -> PathBuf {
 
 /// The C module a crate's generated code imports the exports of its island from.
 pub(crate) fn island_module(krate: &Crate) -> Result<String, String> {
-    Ok(format!(
-        "RydshiftIsland_{}",
-        swift_module(&krate.name, &krate.origin)?
-    ))
+    swift_module(&krate.name, &krate.origin).map(|module| island_module_of(&module))
+}
+
+/// The C module of the island of the crate whose Swift module is `module`.
+pub(crate) fn island_module_of(module: &str) -> String {
+    format!("RydshiftIsland_{module}")
 }
 
 /// The Swift path of a module's namespace: `crate.a.b`.

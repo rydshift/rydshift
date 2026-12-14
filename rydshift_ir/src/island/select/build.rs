@@ -163,7 +163,7 @@ pub(super) fn build<'selection>(
             });
         }
     }
-    let key = crate_key(session.unit, &session.crate_name);
+    let key = crate_key(session.unit, &session.identity);
     for source in [
         support_module(),
         wire_module(),

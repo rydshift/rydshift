@@ -40,7 +40,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::island_target_cfg` | held | n/a | n/a | n/a |
 | `fail::island_unproxied` | held | held | not held | not held |
 | `fail::link_opaque_fields` | held | held | not held | not held |
-| `fail::package_island` | held | held | not held | not held |
 | `fail::package_unpublished` | held | held | not held | not held |
 | `fail::pointer_addresses` | held | held | not held | not held |
 | `fail::pointer_replaced_place` | held | n/a | n/a | n/a |

@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::symbol::{ModuleId, SpanId};
-use rydshift_ir::{CrateKind, Entry, Termination};
+use rydshift_ir::{CrateKind, Entry, Linked, Termination};
 
 use super::TsCodegen;
 use super::island::has_island;
@@ -51,7 +51,13 @@ impl<'a> TsCodegen<'_, 'a> {
         // runs: before a library it imports loads an island of its own.
         let is_binary_root =
             matches!(self.krate.kind, CrateKind::Binary { .. }) && self.module.path.is_empty();
-        if is_binary_root && has_island(self.krate) && self.island_local.borrow().is_none() {
+        // So is a library's before a package it imports, whose island functions it holds, loads
+        // an island of its own.
+        let holds = self.krate.linked.iter().any(Linked::holds_published_island);
+        if (is_binary_root || holds)
+            && has_island(self.krate)
+            && !(is_binary_root && self.island_local.borrow().is_some())
+        {
             statements.push(js.import_for_effect(&styled(
                 relative_specifier(&own_file, &island_loader_file(self.krate)),
                 self.program.imports,

@@ -95,6 +95,16 @@ pub const SUITES: &[Suite] = &[
         needs: &[],
         facilities: &[],
     },
+    // A crate with island functions at two versions, built again with one of them published.
+    Suite {
+        package: "testground_islands_released",
+        directory: "tooling/testground/islands_released",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+        facilities: &[],
+    },
     // Atomics of 128 bits, whose crate's island is compiled for a target without them.
     Suite {
         package: "testground_wide_atomics",
@@ -262,6 +272,16 @@ pub const SUITES: &[Suite] = &[
         package: "fixtures_abort",
         directory: "tooling/fixtures/abort",
         run: Run::Binaries,
+        platform: None,
+        decides: &[],
+        needs: &[],
+        facilities: &[],
+    },
+    // A crate with island functions at two versions, built again with one of them published.
+    Suite {
+        package: "fixtures_islands_released",
+        directory: "tooling/fixtures/islands_released",
+        run: Run::Compared,
         platform: None,
         decides: &[],
         needs: &[],

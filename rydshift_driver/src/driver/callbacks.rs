@@ -10,7 +10,6 @@ use rustc_hir::def_id::LOCAL_CRATE;
 use rustc_interface::interface::{Compiler, Config};
 use rustc_middle::ty::TyCtxt;
 use rustc_session::config::NextSolverConfig;
-use rydshift_ir::Origin;
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::island::manifest::{Manifest, Unit};
 use rydshift_ir::island::path::Forced;
@@ -19,6 +18,7 @@ use rydshift_ir::island::shim::values::{Families, program_module};
 use rydshift_ir::link::{BodyWriter, ItemPath, write_library};
 use rydshift_ir::symbol::CrateKey;
 use rydshift_ir::translation::Translation;
+use rydshift_ir::{Origin, Release};
 
 use super::back_end::Plugin;
 use super::injected::Appending;
@@ -65,7 +65,7 @@ pub(super) struct Packaging {
     /// The features the library is built with.
     pub(super) features: Vec<String>,
     /// What it is published as.
-    pub(super) published: String,
+    pub(super) published: Release,
 }
 
 pub(super) struct Callbacks {
@@ -281,14 +281,8 @@ impl Callbacks {
                         .map_err(|message| format!("rydshift: {message}"))?;
                 }
                 let reached = resolved.reached_dependencies();
-                // A program that uses a published package holds the package's island beside its
-                // own, which would hold the statics the package's island functions share again.
-                if packaging.is_some() && resolved.has_island() {
-                    return Err(format!(
-                        "rydshift: `{}` has functions set aside for an island, and cannot be packaged: a program that uses the package would hold their statics both in the package's island and in its own, so it is translated in each build that uses it",
-                        tcx.crate_name(LOCAL_CRATE)
-                    ));
-                }
+                let published_islands = resolved.published_islands();
+                let has_island = resolved.has_island();
                 let kept = packaging.as_ref().map(|packaging| {
                     (
                         &packaging.kept,
@@ -318,6 +312,7 @@ impl Callbacks {
                         crate_name: tcx.crate_name(LOCAL_CRATE).to_string(),
                         unit,
                         symbols: reached,
+                        published_islands,
                         island_file: generation.island_file.clone(),
                         string_capacity: generation.string_capacity,
                         read_capacity: generation.read_capacity,
@@ -327,6 +322,8 @@ impl Callbacks {
                 }
                 if let Some((path, mut kept)) = kept {
                     kept.files = generation.files;
+                    kept.files
+                        .extend(generation.island_file.filter(|_| has_island));
                     let text = serde_json::to_string(&kept).map_err(|error| {
                         format!("rydshift: cannot keep what was packaged: {error}")
                     })?;
@@ -350,9 +347,7 @@ fn identified_dependency(origin: &Origin, key: CrateKey) -> Origin {
         Origin::Package { published } => Origin::Package {
             published: published.clone(),
         },
-        Origin::Published { specifier } => Origin::Published {
-            specifier: specifier.clone(),
-        },
+        Origin::Published(release) => Origin::Published(release.clone()),
     }
 }
 

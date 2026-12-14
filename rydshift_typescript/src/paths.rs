@@ -39,7 +39,7 @@ fn crate_root(origin: &Origin) -> Option<PathBuf> {
     match origin {
         Origin::Package { .. } => Some(PathBuf::new()),
         Origin::Dependency { directory } => Some(PathBuf::from("deps").join(directory)),
-        Origin::Published { .. } => None,
+        Origin::Published(_) => None,
     }
 }
 
@@ -81,8 +81,8 @@ pub fn module_location(krate: &Crate, module: &Module) -> ModuleLocation {
     let path = module_path(binary, module);
     match (crate_root(origin), origin) {
         (Some(root), _) => ModuleLocation::File(root.join(path)),
-        (None, Origin::Published { specifier }) => ModuleLocation::Published {
-            specifier: specifier.clone(),
+        (None, Origin::Published(release)) => ModuleLocation::Published {
+            specifier: release.specifier.clone(),
             path: (!module.path.is_empty())
                 .then(|| path.with_extension("").to_string_lossy().into_owned()),
         },
@@ -206,7 +206,7 @@ pub fn linked_crate_specifier(
             relative_specifier(from, &root.join(format!("{name}.ts"))),
             imports,
         ),
-        (None, Origin::Published { specifier }) => format!("{specifier}/{name}"),
+        (None, Origin::Published(release)) => format!("{}/{name}", release.specifier),
         (None, Origin::Package { .. } | Origin::Dependency { .. }) => styled(
             relative_specifier(from, Path::new(&format!("{name}.ts"))),
             imports,

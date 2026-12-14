@@ -5,7 +5,6 @@ use std::path::{Path, PathBuf};
 use std::process::{Command as Process, ExitCode};
 
 use rustc_driver::Compilation;
-use rydshift_ir::Origin;
 use rydshift_ir::backend::Capabilities;
 use rydshift_ir::capacity::StringCapacity;
 use rydshift_ir::decisions::Chosen;
@@ -15,6 +14,7 @@ use rydshift_ir::island::shim::values::Families;
 use rydshift_ir::link::ItemPath;
 use rydshift_ir::plugin::{Islands, Options};
 use rydshift_ir::translation::{Declared, Translation};
+use rydshift_ir::{Origin, Release};
 
 use super::back_end::{self, Plugin};
 use super::callbacks::{Callbacks, Packaging, Role, is_binary_crate_args, run_rustc};
@@ -161,8 +161,13 @@ fn packaging(rustc_args: &[String]) -> Result<Option<Packaging>, String> {
     Ok(Some(Packaging {
         kept: PathBuf::from(kept),
         features: features(rustc_args),
-        published: std::env::var(PUBLISHED_ENV)
-            .map_err(|error| format!("rydshift: cannot read {PUBLISHED_ENV}: {error}"))?,
+        published: Release {
+            specifier: std::env::var(PUBLISHED_ENV)
+                .map_err(|error| format!("rydshift: cannot read {PUBLISHED_ENV}: {error}"))?,
+            version: std::env::var("CARGO_PKG_VERSION").map_err(|error| {
+                format!("rydshift: cargo compiles the library without its version: {error}")
+            })?,
+        },
     }))
 }
 
@@ -335,9 +340,10 @@ fn dependency_origin(
         generator,
     ) {
         Some(entry) => Ok((
-            Origin::Published {
+            Origin::Published(Release {
                 specifier: entry.specifier.clone(),
-            },
+                version,
+            }),
             entry.absent()?,
         )),
         None => Ok((

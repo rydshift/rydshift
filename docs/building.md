@@ -250,9 +250,17 @@ every item of it that can be, into a package with what its back end describes it
 registry with (`Codegen::package`: for TypeScript a `jsr.json`, with the crate's license and the runtime's JSR
 package among its imports, and `jsr:<name>@<version>` as the specifier by default; everything a
 package exports has its type written out, as JSR takes nothing by inference) and its registry entry, and
-refuses a library that uses a dependency with no published translation, and one with an island:
-a program that uses it would hold the statics its island functions share both in the package's
-island and in its own.
+refuses a library that uses a dependency with no published translation.
+
+A package of a library with island functions has the library's island beside its code, for a
+program with no island of its own. A package rydshift builds that links one holds all of its island
+functions in its own island, whatever it calls of them, as the package's code calls any: a program
+has one copy of each static. The exports of an island are named by their crate's identity
+(`Origin::identity`), which for a published crate is its name and version, so the package's code
+finds them in either island. In TypeScript the island of a library tells the runtime which packages
+it holds before their modules load, and a binary's island is every package's
+(`mirror/typescript/src/island/island.ts`). In Swift a program links its own island in place of the
+package's archive.
 
 With the opt-in, a dependency's functions set aside are compiled into the island of the
 package's crate that reaches them, which is the program's island: a crate that links a

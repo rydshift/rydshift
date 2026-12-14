@@ -19,11 +19,13 @@ members = [
 	"tooling/fixtures/edition2021",
 	"tooling/fixtures/either_two",
 	"tooling/fixtures/islands",
+	"tooling/fixtures/islands_counted_dependency",
 	"tooling/fixtures/islands_dependency",
 	"tooling/fixtures/islands_edition_dependency",
 	"tooling/fixtures/islands_hosted_base",
 	"tooling/fixtures/islands_hosted_dependency",
 	"tooling/fixtures/islands_handle_dependency",
+	"tooling/fixtures/islands_released",
 	"tooling/fixtures/islands_sealed_dependency",
 	"tooling/fixtures/islands_no_std_dependency",
 	"tooling/fixtures/islands_plain_dependency",
@@ -51,6 +53,7 @@ members = [
 	"tooling/testground/decided",
 	"tooling/testground/dependent",
 	"tooling/testground/islands",
+	"tooling/testground/islands_released",
 	"tooling/testground/wide_atomics",
 	"tooling/testground/numbers",
 	"tooling/testground/file_locks",
@@ -62,6 +65,8 @@ resolver = "3"
 exclude = [
 	# The toolchain's own libm, copied as it is: its manifest and lints are its own.
 	"tooling/oracles/libm",
+	# Other versions of members, whose names they have: no path under a member can be excluded.
+	"tooling/fixture_releases",
 ]
 
 [workspace.package]

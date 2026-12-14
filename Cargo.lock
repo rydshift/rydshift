@@ -117,6 +117,7 @@ dependencies = [
  "fixtures_dependent",
  "fixtures_edition2021",
  "fixtures_islands",
+ "fixtures_islands_released",
  "fixtures_numbers",
  "fixtures_strings",
  "fixtures_threads",
@@ -136,6 +137,7 @@ dependencies = [
  "testground_dependent",
  "testground_file_locks",
  "testground_islands",
+ "testground_islands_released",
  "testground_numbers",
  "testground_wide_atomics",
  "testground_wrapping",
@@ -351,6 +353,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "fixtures_islands_counted_dependency"
+version = "0.1.0"
+
+[[package]]
+name = "fixtures_islands_counted_dependency"
+version = "0.2.0"
+
+[[package]]
 name = "fixtures_islands_dependency"
 version = "0.1.0"
 dependencies = [
@@ -384,6 +394,14 @@ version = "0.1.0"
 [[package]]
 name = "fixtures_islands_plain_dependency"
 version = "0.1.0"
+
+[[package]]
+name = "fixtures_islands_released"
+version = "0.1.0"
+dependencies = [
+ "fixtures_islands_counted_dependency 0.1.0",
+ "fixtures_islands_counted_dependency 0.2.0",
+]
 
 [[package]]
 name = "fixtures_islands_sealed_dependency"
@@ -1399,6 +1417,14 @@ dependencies = [
  "getrandom 0.3.4",
  "getrandom 0.4.3",
  "tokio",
+]
+
+[[package]]
+name = "testground_islands_released"
+version = "0.1.0"
+dependencies = [
+ "fixtures_islands_counted_dependency 0.1.0",
+ "fixtures_islands_counted_dependency 0.2.0",
 ]
 
 [[package]]

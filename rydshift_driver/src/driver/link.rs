@@ -32,6 +32,8 @@ pub(super) struct Reach {
     /// Whether it is the package's library or one of its binaries.
     pub unit: Unit,
     pub symbols: BTreeSet<SymbolId>,
+    /// The published translations it links whose island functions its island holds.
+    pub published_islands: Vec<CrateKey>,
     /// Where the back end puts the crate's island, which holds its dependencies' island
     /// functions too.
     pub island_file: Option<PathBuf>,

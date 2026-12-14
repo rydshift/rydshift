@@ -27,6 +27,8 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `fixtures_dependent::sorted_callbacks` | held | held | not held | not held |
 | `fixtures_dependent::tracked_impl` | held | held | not held | not held |
 | `fixtures_edition2021::edition_tail_temporaries` | held | held | not held | not held |
+| `fixtures_islands_released::island_releases` | held | held | not held | not held |
+| `fixtures_islands_released::published` | held | held | not held | not held |
 | `testground_dependent::associated_beside` | held | held | not held | not held |
 | `testground_dependent::bin::reaching_tool` | held | held | not held | not held |
 | `testground_dependent::deps_beside` | held | held | not held | not held |
@@ -35,3 +37,5 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `testground_dependent::reached` | held | held | not held | not held |
 | `testground_dependent::reexports_beside` | held | held | not held | not held |
 | `testground_dependent::relays_beside` | held | held | not held | not held |
+| `testground_islands_released::published` | held | held | not held | not held |
+| `testground_islands_released::released_beside` | held | held | not held | not held |

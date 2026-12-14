@@ -150,6 +150,7 @@ pub(super) fn enabled() -> Capabilities {
 pub(super) fn analysed() -> Session {
     Session {
         crate_name: "fixture".to_owned(),
+        identity: "fixture".to_owned(),
         unit: Unit::Library,
         root: Some(PathBuf::from("lib.rs")),
         pointer_width: 64,

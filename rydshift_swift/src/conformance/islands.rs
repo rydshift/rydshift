@@ -31,11 +31,15 @@ fn module_directories(directory: &Path, found: &mut Vec<PathBuf>) -> Result<(), 
 }
 
 impl Islands {
-    /// The C modules the output in `out` has, each crate's that calls into an island.
-    pub(super) fn of(out: &Path) -> Result<Islands, String> {
+    /// The C modules the output in `out` and the published packages `packages` have, each crate's
+    /// that calls into an island.
+    pub(super) fn of(out: &Path, packages: &[(String, PathBuf)]) -> Result<Islands, String> {
         let mut modules = Vec::new();
         if out.is_dir() {
             module_directories(out, &mut modules)?;
+        }
+        for (_, package) in packages {
+            module_directories(package, &mut modules)?;
         }
         modules.sort();
         Ok(Islands { modules })

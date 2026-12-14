@@ -153,6 +153,8 @@ pub struct PlatformCall {
 #[derive(Default, Clone, PartialEq, Eq, Debug)]
 pub struct Session {
     pub crate_name: String,
+    /// What tells the crate from every other of the program (`Origin::identity`).
+    pub identity: String,
     /// Whether the crate is a package's library or one of its binaries.
     pub unit: Unit,
     /// The source file of the crate's root module, when it is a file that can be found.

@@ -15,7 +15,6 @@ use std::rc::Rc;
 
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::TyCtxt;
-use rydshift_ir::Origin;
 use rydshift_ir::backend::Capabilities;
 use rydshift_ir::island::classification::{Classification, Hosting};
 use rydshift_ir::island::home::{IslandHome, has_island_functions};
@@ -26,6 +25,7 @@ use rydshift_ir::island::shim::values::Families;
 use rydshift_ir::link::{BodyWriter, ItemPath, LinkedParts};
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::translation::Translation;
+use rydshift_ir::{Origin, Release};
 
 use crate::resolve::Resolver;
 use crate::resolve::classify::{ScannedCrate, scan_crate};
@@ -78,7 +78,7 @@ impl<'tcx> Analyzed<'tcx> {
 
     /// A library packaged to publish as `published`: what cannot be translated in it is kept with its items,
     /// which the package does not have, and the rest is generated.
-    pub fn packaged(tcx: TyCtxt<'tcx>, published: String) -> Self {
+    pub fn packaged(tcx: TyCtxt<'tcx>, published: Release) -> Self {
         Analyzed {
             tcx,
             linked: Vec::new(),
@@ -166,7 +166,7 @@ impl<'tcx> Analyzed<'tcx> {
             resolver.writing_bodies(bodies);
         }
         let spans_after_declare = resolver.span_count();
-        let scanned = scan_crate(&resolver, &modules, forced, capabilities);
+        let scanned = scan_crate(&resolver, &modules, forced, capabilities, &self.origin);
         let classification = scanned.finalize(&resolver, &BTreeSet::new());
         Classified {
             resolver,

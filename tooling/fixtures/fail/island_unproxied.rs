@@ -3,8 +3,7 @@
 // slots: its type parameters, and each associated type a slot's bounds leave to the program's
 // impl. Where none can, its need is reported with why, at the parameter the slot belongs to: an
 // associated type whose bounds ask for it again, which no finite set of proxies stands for, an
-// associated type bounded as no proxy can be, an async function trait, a parameter no argument
-// names beside an `impl Trait`, which the export can neither name nor have inferred, and a trait
+// associated type bounded as no proxy can be, an async function trait, and a trait
 // whose method returns an `impl Trait`, whose type no proxy's impl states.
 
 pub trait Chain {
@@ -36,12 +35,6 @@ pub fn awaited<Waiting: AsyncFn() -> u32>(waiting: &Waiting) -> u32 {
     let _ = waiting;
     std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
     //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `awaited` cannot be one: it is generic, and its type parameter `Waiting` is bound by the function trait `std::ops::AsyncFn`
-}
-
-pub fn defaulted<Fresh: Default + PartialEq>(scale: impl Into<u32>) -> bool {
-    let _ = scale.into();
-    Fresh::default() == Fresh::default() && std::ptr::null::<u8>().wrapping_add(0).is_null()
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `defaulted` cannot be one: it is generic, and its type parameter `Fresh` is named by none of its arguments, and another is an `impl Trait` in an argument's place, so the export can neither name it nor infer it
 }
 
 pub trait Rings {

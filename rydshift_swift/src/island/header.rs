@@ -81,7 +81,7 @@ pub(crate) fn island_key(krate: &Crate) -> String {
         CrateKind::Library => Unit::Library,
         CrateKind::Binary { .. } => Unit::Binary,
     };
-    crate_key(unit, &krate.name)
+    crate_key(unit, &krate.origin.identity(&krate.name))
 }
 
 /// The files of the crate's C module, where its generated code calls into an island. A

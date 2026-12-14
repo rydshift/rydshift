@@ -137,8 +137,9 @@
   graph the crate is built in.
 - A dependency's functions that need an island are compiled into the island of the
   package that reaches them: a program has one island, and one copy of each static.
-  A crate with an island is therefore never published: the program's island would
-  hold its statics a second time.
+  A published package has the island of its crate, for a program with none; a program
+  with an island holds the crate's island functions in its own in place of that one, so
+  its statics are never in two.
 - Procedural macros and build scripts run natively during analysis and are never
   translated.
 

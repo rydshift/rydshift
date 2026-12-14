@@ -35,7 +35,7 @@ fn check(held: &[&Manifest], triple: &str, defined: &BTreeSet<String>) -> Result
         )
     })?;
     for manifest in held {
-        let entries = entry_exports(&crate_key(manifest.unit, &manifest.crate_name));
+        let entries = entry_exports(&crate_key(manifest.unit, &manifest.identity));
         let missing = manifest
             .exports
             .iter()
@@ -69,6 +69,7 @@ mod tests {
         Manifest {
             features: Vec::new(),
             crate_name: "codec".to_owned(),
+            identity: "codec".to_owned(),
             unit: Unit::Library,
             target: Native::MacArm.target(),
             threads: false,
@@ -161,6 +162,7 @@ mod tests {
     fn a_binary_s_island_holds_its_library_s_island_functions_too() {
         let binary = Manifest {
             crate_name: "tool".to_owned(),
+            identity: "tool".to_owned(),
             unit: Unit::Binary,
             exports: vec!["rydshift:bin:tool:island:2".to_owned()],
             ..manifest()

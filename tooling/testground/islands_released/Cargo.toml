@@ -1,0 +1,19 @@
+[package]
+name = "testground_islands_released"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+
+[dependencies]
+fixtures_islands_counted_dependency = { path = "../../fixtures/islands_counted_dependency" }
+islands_counted_two = { package = "fixtures_islands_counted_dependency", path = "../../fixture_releases/islands_counted_dependency" }
+
+# A case is a program whose panics, indexing, unwrapping and `dbg!` are what it tests.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(rydshift)"] }
+
+[lints.clippy]
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"

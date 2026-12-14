@@ -186,6 +186,9 @@ async function fetched(location: URL): Promise<Instance> {
 /** The instance of the program that is running, once a binary has claimed it. */
 let program: Promise<Instance> | undefined;
 
+/** The islands that hold the island functions of a crate published as a package, by its key. */
+const held = new Map<string, Promise<Instance>>();
+
 /** The islands loaded so far, by their address: the crates that load one at one address share it. */
 const loaded = new Map<string, Promise<Instance>>();
 
@@ -194,14 +197,20 @@ const loaded = new Map<string, Promise<Instance>>();
  * program's island, which holds the library's island functions too, it is that one: a
  * program has one of each static and of each thread's state, as it does natively. A
  * dependency's island functions are in its package's island, which it loads where the
- * package does.
+ * package does. `holds` are the keys of the crates published as packages whose island functions
+ * this island holds too: each package's module asks for its own after this has begun, and gets
+ * this one.
  */
-export async function load(location: URL, key: string): Promise<Island> {
-	if (program !== undefined) return endingWithMainThread(new Island(await program, key));
+export async function load(location: URL, key: string, holds: string[] = []): Promise<Island> {
+	const given = program ?? held.get(key);
+	if (given !== undefined) return endingWithMainThread(new Island(await given, key));
 	let instance = loaded.get(location.href);
 	if (instance === undefined) {
 		instance = fetched(location);
 		loaded.set(location.href, instance);
+	}
+	for (const crate of holds) {
+		if (!held.has(crate)) held.set(crate, instance);
 	}
 	return endingWithMainThread(new Island(await instance, key));
 }

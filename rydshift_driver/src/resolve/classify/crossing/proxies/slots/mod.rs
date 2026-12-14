@@ -323,11 +323,6 @@ impl<'tcx> Slots<'tcx> {
         self.declared.iter().map(|(index, _)| *index).collect()
     }
 
-    /// Whether the function has an `impl Trait` in an argument's place.
-    pub(in crate::resolve) fn has_unnamed(&self) -> bool {
-        self.declared.iter().any(|(_, name)| name.is_none())
-    }
-
     /// Each type parameter a bound fixes, by rustc's index, and the type it fixes it to.
     pub(in crate::resolve) fn fixed_parameters(&self) -> impl Iterator<Item = (u32, Ty<'tcx>)> {
         self.fixed_parameters

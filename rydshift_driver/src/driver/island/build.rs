@@ -152,7 +152,7 @@ fn command(
     }
     let held_keys: Vec<String> = held
         .iter()
-        .map(|manifest| crate_key(manifest.unit, &manifest.crate_name))
+        .map(|manifest| crate_key(manifest.unit, &manifest.identity))
         .collect();
     let held_keys = serde_json::to_string(&held_keys)
         .map_err(|error| format!("cannot pass on what the island of `{name}` holds: {error}"))?;

@@ -297,7 +297,7 @@ impl Build<'_> {
                     interface: settings.translation.interface(),
                     generator: Generator::of(&settings.capabilities),
                 })?;
-                Ok(Some(DependencyIslands::default()))
+                dependencies::published(links, &files.reach()).map(Some)
             }
         }
     }

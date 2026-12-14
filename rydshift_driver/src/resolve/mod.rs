@@ -396,7 +396,7 @@ impl<'tcx> Resolver<'tcx> {
         let hosts = self
             .linked_crates
             .iter()
-            .filter(|linked| matches!(linked.origin, Origin::Dependency { .. }))
+            .filter(|linked| !matches!(linked.origin, Origin::Package { .. }))
             .any(|linked| !linked.island_symbols.is_empty());
         if hosts {
             Hosting::Dependencies

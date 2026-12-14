@@ -197,7 +197,7 @@ pub(super) fn check(arguments: &Arguments, platform: Checked) -> Result<CheckRep
     let mut report = CheckReport::default();
     // Each crate's C module, which its code imports its island's functions from: a type-check
     // reads the declarations alone, and nothing is linked.
-    let islands = Islands::of(out)?;
+    let islands = Islands::of(out, &arguments.packages)?;
     // Each dependency's module, which the library is checked against.
     let dependency_modules =
         super::build_directory(out).join(format!("Modules-{}", platform.name()));

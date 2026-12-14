@@ -49,7 +49,8 @@ pub(super) fn has_island(krate: &Crate) -> bool {
 /// module, and is there before anything that imports the module runs. A binary's island is
 /// the program's, and holds the island functions of its library and its dependencies too: the
 /// binary claims it, and every other crate's module loads that in place of its own. A
-/// dependency has no island of its own: its island functions are the program's.
+/// dependency has no island of its own: its island functions are the program's, and so are those
+/// of a published translation, whose own island only a program with none loads.
 pub(super) fn island_loader(krate: &Crate, program: &TsProgram) -> OutputFile {
     let namespace = RuntimeValue::Island.as_str();
     let (unit, load) = match krate.kind {
@@ -64,11 +65,37 @@ pub(super) fn island_loader(krate: &Crate, program: &TsProgram) -> OutputFile {
     OutputFile {
         path: loader,
         code: format!(
-            "import {{ {namespace} }} from \"{runtime}\";\n\nexport const {ISLAND_BINDING} = await {namespace}.{load}(new URL(\"{file}\", import.meta.url), \"{key}\");\n",
+            "import {{ {namespace} }} from \"{runtime}\";\n\nexport const {ISLAND_BINDING} = await {namespace}.{load}(new URL(\"{file}\", import.meta.url), \"{key}\"{holds});\n",
             runtime = program.runtime.as_deref().unwrap_or(RUNTIME_MODULE),
             load = load.as_str(),
-            key = crate_key(unit, &krate.name),
+            key = crate_key(unit, &krate.origin.identity(&krate.name)),
+            holds = held_islands(krate),
         ),
+    }
+}
+
+/// The keys of the published translations the crate links whose island functions its own island
+/// holds, which the runtime hands those packages in place of theirs: nothing for a binary, whose
+/// island every package of the program takes.
+fn held_islands(krate: &Crate) -> String {
+    if matches!(krate.kind, CrateKind::Binary { .. }) {
+        return String::new();
+    }
+    let keys: Vec<String> = krate
+        .linked
+        .iter()
+        .filter(|linked| linked.holds_published_island())
+        .map(|linked| {
+            format!(
+                "\"{}\"",
+                crate_key(Unit::Library, &linked.origin.identity(&linked.name))
+            )
+        })
+        .collect();
+    if keys.is_empty() {
+        String::new()
+    } else {
+        format!(", [{}]", keys.join(", "))
     }
 }
 

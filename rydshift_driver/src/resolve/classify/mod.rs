@@ -24,6 +24,7 @@ mod type_needs;
 use std::collections::{BTreeMap, BTreeSet};
 
 use rustc_hir::def_id::{LOCAL_CRATE, LocalDefId};
+use rydshift_ir::Origin;
 use rydshift_ir::backend::Capabilities;
 use rydshift_ir::island::classification::{Owner, PlatformCall, Session};
 use rydshift_ir::island::manifest::{LayoutFact, Unit};
@@ -54,6 +55,7 @@ pub fn scan_crate<'tcx>(
     modules: &[LocalDefId],
     forced: &Forced,
     capabilities: &Capabilities,
+    origin: &Origin,
 ) -> ScannedCrate<'tcx> {
     let crossing = capabilities.islands.crossing();
     let tcx = resolver.tcx;
@@ -199,6 +201,7 @@ pub fn scan_crate<'tcx>(
         .collect();
     let session = Session {
         crate_name: tcx.crate_name(LOCAL_CRATE).to_string(),
+        identity: origin.identity(tcx.crate_name(LOCAL_CRATE).as_str()),
         unit: if tcx.entry_fn(()).is_some() {
             Unit::Binary
         } else {

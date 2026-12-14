@@ -83,7 +83,8 @@ place of a native run, which lists its entries too. With no modules named, it al
 that has no `rydshift.toml` again with `--islands` and has the back end judge the two builds
 (`test_runner/identity.rs`; for TypeScript the same files, but for the kernels they call in place of
 the port), and builds `fixtures_dependent` again with `fixtures_dependency_base` packaged by
-`rydshift package` and named by a registry (`test_runner/published.rs`): the TypeScript check finds
+`rydshift package` and named by a registry, as it does `fixtures_islands_released` with a crate that
+has an island (`test_runner/published.rs`): the TypeScript check finds
 the package through tsconfig `paths` and Deno through an import map, and every entry and binary is
 run again.
 
@@ -185,7 +186,8 @@ Beside it, a package per setting that cannot be scoped to a module, each holding
 that setting: `islands/` (islands, threads in the island's memory, and the translation decisions set by
 table, attribute and item), `wide_atomics/` (atomics of 128 bits, apart since the island is
 compiled for a target whose atomics are as wide as the analysed target's, which may have none
-of 128 bits), `dependent/` (crates from paths,
+of 128 bits), `islands_released/` (two versions of a crate with island functions, one of them also built
+published), `dependent/` (crates from paths,
 crates.io and two sources of one name, also built against a published dependency), `decided/`
 (UTF-16 strings, and TypeScript's `formatting` and `f32` set by module), `numbers/` (the number
 holding with unchecked integers), `wrapping/` (edition 2021 without overflow checks),
@@ -273,7 +275,9 @@ crates.io `fixtures_dependent` also uses: two crates of one name in one build. `
 set aside for an island, and `islands_sealed_dependency/` one with none, whose types only it can
 build, so that the codecs a crate's island writes into it are its only island source.
 `islands_plain_dependency/` has nothing written into it, so the island compiles it as cargo asks,
-and its generic code holds only where traits are proved as stable Rust proves them. `threads/` (`fixtures_threads`) opts in to islands and runs
+and its generic code holds only where traits are proved as stable Rust proves them. `islands_released/` (`fixtures_islands_released`) uses `islands_counted_dependency/`
+beside a later version of it, in `tooling/fixture_releases/` as a workspace has one member of a
+name, each with statics of its own. `threads/` (`fixtures_threads`) opts in to islands and runs
 threads: a back end that expresses them (Swift) translates them, and for one that does not
 (TypeScript) its island is compiled for threads, apart from `fixtures_islands`, whose island
 is not.

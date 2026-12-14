@@ -3,14 +3,18 @@
 //! `@rydshift/mirror`, or, translated for a program that aborts on a panic, on the runtime
 //! written for one, `mirror-swift-aborting`, which its output names; and on both
 //! of its libraries, since a binding imports `RydshiftApple`, which the runtime has only on Apple's
-//! platforms.
+//! platforms. Where the library has an island, the C module that declares it is a target of the
+//! package's, and the archive beside the code is what a program links: its own island, where rydshift
+//! builds it one, holds the package's island functions, and the package's archive is then left out.
 
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::backend::{Described, OutputFile, Package, REGISTRY_ENTRY};
 use rydshift_ir::host::swift::ApplePlatform;
 
-use crate::paths::{ABORTING_RUNTIME, RUNTIME_FILE, package_module};
+use crate::paths::{
+    ABORTING_RUNTIME, ISLAND_MODULE_MAP, RUNTIME_FILE, island_module_of, package_module,
+};
 
 /// The package of the runtime in which a panic unwinds, which is named for its repository.
 const RUNTIME: &str = "mirror-swift";
@@ -43,9 +47,32 @@ pub(crate) fn package(package: &Package<'_>) -> Result<Described, String> {
         .map(|file| format!("        {},", swift_string(&file.to_string_lossy())))
         .collect::<Vec<_>>()
         .join("\n");
+    // The C module of what the code calls of the island is a target of its own.
+    let headers = kept.iter().find_map(|file| {
+        file.file_name()
+            .is_some_and(|name| name == ISLAND_MODULE_MAP)
+            .then(|| file.parent())
+            .flatten()
+    });
+    let (island, linked) = headers.map_or_else(
+        || (String::new(), "runtime".to_owned()),
+        |headers| {
+            let name = island_module_of(&module);
+            (
+                format!(
+                    "        .systemLibrary(name: {name:?}, path: {}),\n",
+                    swift_string(&headers.to_string_lossy())
+                ),
+                format!("runtime + [{name:?}]"),
+            )
+        },
+    );
     // SwiftPM warns of a file of the target it is told nothing of.
     let excluded = kept
         .iter()
+        .filter(|file| headers.is_none_or(|headers| !file.starts_with(headers)))
+        .map(|file| file.as_path())
+        .chain(headers)
         .map(|file| swift_string(&file.to_string_lossy()))
         .chain([swift_string(REGISTRY_ENTRY)])
         .collect::<Vec<_>>()
@@ -95,9 +122,10 @@ pub(crate) fn package(package: &Package<'_>) -> Result<Described, String> {
                  .package(url: \"{REPOSITORIES}/{runtime}.git\", from: \"{RUNTIME_VERSION}\"),\n\
              ],\n\
              targets: [\n\
+         {island}\
                  .target(\n\
                      name: {module:?},\n\
-                     dependencies: runtime,\n\
+                     dependencies: {linked},\n\
                      path: \".\",\n\
                      exclude: [{excluded}],\n\
                      sources: [\n\

@@ -258,7 +258,7 @@ pub(super) fn check(arguments: &Arguments) -> Result<CheckReport, String> {
     std::fs::create_dir_all(&modules_directory)
         .map_err(|error| format!("cannot make {}: {error}", modules_directory.display()))?;
     let mut report = CheckReport::default();
-    let islands = Islands::of(out)?;
+    let islands = Islands::of(out, &arguments.packages)?;
     // Each dependency is a module of its own, which the library imports and its programs link.
     let mut linked = Vec::new();
     for dependency in dependencies(out, &arguments.packages)? {

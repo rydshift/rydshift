@@ -14,7 +14,7 @@ use rydshift_ir::link::{
     BodyWriter, Failure, ItemKey, ItemPath, LibraryRef, PortableNeed, PortableTemplate,
     PortableType,
 };
-use rydshift_ir::symbol::{SpanLocations, SymbolId};
+use rydshift_ir::symbol::{CrateKey, SpanLocations, SymbolId};
 use rydshift_ir::{Crate, CrateKind};
 
 use super::reach::dependency_roots;
@@ -124,6 +124,16 @@ impl Resolved<'_> {
         dependency_roots(&self.krate)
     }
 
+    /// The published translations with island functions the crate links, which its island holds.
+    pub fn published_islands(&self) -> Vec<CrateKey> {
+        self.krate
+            .linked
+            .iter()
+            .filter(|linked| linked.holds_published_island())
+            .map(|linked| linked.key)
+            .collect()
+    }
+
     /// Runs a back end over the crate. Strings' capacity is what `program` decided, where the
     /// build decided it for the whole program, and otherwise what the crate's code and the
     /// crates it links read.
@@ -151,6 +161,7 @@ impl Resolved<'_> {
         let string_capacity = program.map_or(read, |decided| decided.with(read));
         krate.program.string_capacity = string_capacity;
         let name = krate.name.clone();
+        let identity = krate.origin.identity(&name);
         let linked = krate.take_linked_locations();
         let reporter = Reporter {
             tcx,
@@ -170,7 +181,7 @@ impl Resolved<'_> {
         Generated {
             island: island
                 .zip(island_file.clone())
-                .map(|(build, artifact)| build.manifest(name, unit, artifact, output)),
+                .map(|(build, artifact)| build.manifest(name, identity, unit, artifact, output)),
             island_file,
             files,
             failure,

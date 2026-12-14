@@ -112,9 +112,6 @@ pub enum Unproxied {
     FunctionTrait { trait_name: String },
     /// A trait only the compiler implements.
     Builtin { trait_name: String },
-    /// A parameter none of the function's arguments names, where another is an `impl Trait`
-    /// in an argument's place, so the export can neither name it nor have rustc infer it.
-    Uninferred,
 }
 
 /// What keeps a method of a trait from being forwarded by a host proxy.
@@ -230,16 +227,12 @@ impl fmt::Display for Unproxied {
             Unproxied::Copy => formatter.write_str(
                 "is bound by `Copy`, and a value of the program's is dropped by the program",
             ),
-            Unproxied::FunctionTrait { trait_name } => write!(
-                formatter,
-                "is bound by the function trait `{trait_name}`"
-            ),
+            Unproxied::FunctionTrait { trait_name } => {
+                write!(formatter, "is bound by the function trait `{trait_name}`")
+            }
             Unproxied::Builtin { trait_name } => write!(
                 formatter,
                 "is bound by `{trait_name}`, which only the compiler implements"
-            ),
-            Unproxied::Uninferred => formatter.write_str(
-                "is named by none of its arguments, and another is an `impl Trait` in an argument's place, so the export can neither name it nor infer it",
             ),
         }
     }

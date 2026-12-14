@@ -22,14 +22,15 @@ pub enum Unit {
     Binary,
 }
 
-/// The name the island of a program knows a crate of it by. A package's library and one of
-/// its binaries may share a crate name, and are two crates of one program.
-pub fn crate_key(unit: Unit, crate_name: &str) -> String {
+/// The name the island of a program knows a crate of it by, whose identity is `identity`
+/// (`Origin::identity`). A package's library and one of its binaries may share a crate name, and
+/// are two crates of one program.
+pub fn crate_key(unit: Unit, identity: &str) -> String {
     let unit = match unit {
         Unit::Library => "lib",
         Unit::Binary => "bin",
     };
-    format!("{unit}:{crate_name}")
+    format!("{unit}:{identity}")
 }
 
 /// The name the files of a build have for a crate of a package: its library and a binary of the
@@ -268,11 +269,12 @@ pub struct IslandBuild {
 }
 
 impl IslandBuild {
-    /// The manifest of the crate `crate_name`, whose island goes to `artifact` and whose
+    /// The manifest of the crate `crate_name`, told from others by `identity`, whose island goes to `artifact` and whose
     /// generated code is the files of `output`.
     pub fn manifest(
         self,
         crate_name: String,
+        identity: String,
         unit: Unit,
         artifact: PathBuf,
         output: Vec<PathBuf>,
@@ -280,6 +282,7 @@ impl IslandBuild {
         Manifest {
             features: self.features,
             crate_name,
+            identity,
             unit,
             target: self.target,
             threads: self.threads,
@@ -310,6 +313,8 @@ pub struct Manifest {
     /// which the island compiles it with.
     pub features: Vec<String>,
     pub crate_name: String,
+    /// What tells the crate from every other of the program, which its exports are named by.
+    pub identity: String,
     pub unit: Unit,
     pub target: IslandTarget,
     /// Whether anything set aside runs threads.
