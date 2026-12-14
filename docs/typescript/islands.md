@@ -108,9 +108,9 @@ four bytes after the file's kind, which its layout leaves unused, and keeps the 
 thread, which `stat_rest` reads into `st_uid`, `st_gid`, `st_rdev`, `st_blksize` and `st_blocks`.
 `nice` of the module `rydshift` runs on the calling thread, a worker of its own, through Node's
 `os.setPriority`, as musl's `nice` moves a priority. `duplicate` of the module `rydshift` is
-`F_DUPFD`: a duplicate is the same entry under another
-number of the worker's table, and a duplicate of a standard stream is one the worker reads or
-writes as the process's own. Which standard streams are open is a bit each in what the threads
+`F_DUPFD`: a duplicate is the same entry under another number of the worker's table, which holds
+each standard stream the island has not closed, so a duplicate of one is the process's own and a
+path under one is refused as under no directory. Which standard streams are open is a bit each in what the threads
 share, and a closed one's number is the worker's to give the next descriptor. The worker starts
 the children of the module `rydshift_process` with Node's `child_process` and keeps each until the
 island has its wait status, made as the host's system makes one. A child is handed a file,

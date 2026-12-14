@@ -184,7 +184,6 @@ export type Call =
 	| { op: "pipe"; flags: number }
 	| { op: "pair"; family: number; type: number; protocol: number }
 	| { op: "duplicate"; fd: number; lowest: number }
-	| { op: "duplicate_stream"; stream: number; lowest: number }
 	| { op: "release"; fd: number }
 	| { op: "spawn"; request: Uint8Array; streams: number[] }
 	| { op: "wait"; id: number; block: boolean }
@@ -218,7 +217,7 @@ const OPS = new Set([
 	"write", "seek", "tell", "readdir", "prestat", "open", "path_filestat", "path_set_times", "mkdir", "rmdir",
 	"unlink", "rename", "link", "symlink", "readlink", "poll", "socket", "connect", "bind", "listen", "accept",
 	"local_address", "peer_address", "send", "receive", "shutdown", "get_option", "set_option", "resolve", "pipe", "pair",
-	"duplicate", "duplicate_stream", "release", "spawn", "wait", "signal",
+	"duplicate", "release", "spawn", "wait", "signal",
 ]);
 
 /** A call by its operation: the worker is sent only what `SystemClient` builds from a `Call`. */

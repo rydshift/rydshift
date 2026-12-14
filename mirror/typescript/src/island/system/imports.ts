@@ -38,6 +38,8 @@ const REST_FROM = 9;
 export interface Reach {
 	readonly memory: () => WebAssembly.Memory;
 	readonly client: () => SystemClient | undefined;
+	/** Whether a descriptor is one of the standard streams, open. */
+	readonly isStream: (descriptor: number) => boolean;
 	readonly fail: (cause: unknown) => undefined;
 }
 
@@ -96,13 +98,15 @@ export function pathAt(memory: WebAssembly.Memory, at: bigint, length: bigint): 
 
 /**
  * Asks the worker `call`, whose answer has at most `room` bytes. With no worker, no descriptor past
- * the standard streams is open but the root, which every call on fails as unsupported.
+ * the standard streams is open but the root. Every call on one of them fails as unsupported, but
+ * for one that needs a directory, which no stream is.
  */
 export function ask(reach: Reach, call: Call, room = 0): Answered {
 	const client = reach.client();
 	if (client !== undefined) return client.call(call, room);
 	if (call.op === "prestat") return call.fd === FIRST ? { errno: Errno.SUCCESS, numbers: [0n, 1n], bytes: ROOT } : { errno: Errno.BADF, numbers: [], bytes: new Uint8Array() };
 	const named = "fd" in call ? call.fd : "at" in call ? call.at : FIRST;
+	if (reach.isStream(named)) return { errno: "at" in call || call.op === "readdir" ? Errno.NOTDIR : Errno.NOTSUP, numbers: [], bytes: new Uint8Array() };
 	return { errno: named === FIRST || call.op === "socket" || call.op === "pipe" || call.op === "resolve" || call.op === "poll" ? Errno.NOTSUP : Errno.BADF, numbers: [], bytes: new Uint8Array() };
 }
 

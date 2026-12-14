@@ -77,8 +77,9 @@ describe("standard input and files in an island", () => {
 			expect(called(host, name, 1)).toBe(NOT_A_DIRECTORY);
 			expect(called(host, name, 9)).toBe(BAD_DESCRIPTOR);
 		}
-		// A rename names a directory on each side, and both must be descriptors the island holds.
+		// A rename names a directory on each side, the first of which is looked at first.
 		expect(called(host, "path_rename", 1, 0n, 0n, 2)).toBe(NOT_A_DIRECTORY);
-		expect(called(host, "path_rename", 1, 0n, 0n, 9)).toBe(BAD_DESCRIPTOR);
+		expect(called(host, "path_rename", 1, 0n, 0n, 9)).toBe(NOT_A_DIRECTORY);
+		expect(called(host, "path_rename", 9, 0n, 0n, 1)).toBe(BAD_DESCRIPTOR);
 	});
 });

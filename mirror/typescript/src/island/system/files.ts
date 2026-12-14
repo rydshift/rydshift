@@ -60,10 +60,10 @@ export function filestat(stats: HostStats): Answer {
 
 /** The path `path` names under the directory at `at`, as bytes. */
 function under(table: Table, at: number, path: Uint8Array): Uint8Array | number {
+	if (path.length === 0) return Errno.NOENT;
 	const entry = table.get(at);
 	if (entry === undefined) return Errno.BADF;
 	if (entry.kind !== "directory") return Errno.NOTDIR;
-	if (path.length === 0) return Errno.NOENT;
 	const base = entry.path;
 	const separated = base.length > 0 && base[base.length - 1] === SLASH;
 	const joined = new Uint8Array(base.length + (separated ? 0 : 1) + path.length);

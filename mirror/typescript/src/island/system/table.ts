@@ -189,7 +189,7 @@ export class PairEnd {
 	) {}
 }
 
-/** A duplicate of one of the process's standard streams, which the worker reads or writes as it is. */
+/** One of the process's standard streams, under its own number or a duplicate's, which the worker reads or writes as it is. */
 export class StdioEntry extends Watched {
 	readonly kind = "stdio";
 
@@ -220,6 +220,8 @@ export class Table {
 	readonly entries = new Map<number, Entry>();
 	/** The standard streams' numbers the island closed, which another descriptor may take. */
 	readonly released = new Set<number>();
+	/** The standard streams, each what its number holds until the island closes it. */
+	readonly standard: readonly StdioEntry[] = [new StdioEntry(0, 0), new StdioEntry(1, 0), new StdioEntry(2, 0)];
 
 	/** Places `entry` at the lowest free number from `lowest`, and gives it. */
 	add(entry: Entry, lowest = 0): number {
@@ -230,7 +232,7 @@ export class Table {
 	}
 
 	get(fd: number): Entry | undefined {
-		return this.entries.get(fd);
+		return this.entries.get(fd) ?? (this.released.has(fd) ? undefined : this.standard[fd]);
 	}
 
 	/** Takes `fd` away, and gives its entry where no other number holds it, which is then to be closed. */

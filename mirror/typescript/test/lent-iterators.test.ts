@@ -23,7 +23,7 @@ const phases: IteratorRecord<Phase, number> = {
 				place.v = "Done";
 				return some(2);
 			case "Done":
-				return undefined;
+				return null;
 		}
 	},
 };
@@ -62,7 +62,7 @@ describe("what generic code lends of an iterator or a hasher", () => {
 		iterator.next();
 		const copy = cloneRecord<Phase, number>({ clone: (phase) => phase }).clone(iterator);
 		expect(iterator.next()).toBe(2);
-		expect(iterator.next()).toBe(undefined);
+		expect(iterator.next()).toBe(null);
 		expect(copy.next()).toBe(2);
 	});
 

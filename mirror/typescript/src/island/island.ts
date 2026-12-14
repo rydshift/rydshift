@@ -99,7 +99,7 @@ const SYSTEM_HOST_CALLS = new Set(["duplicate"]);
  * The worker that holds the descriptors of the island `module`, where the island makes any and
  * the program runs in a process.
  */
-async function systemOf(module: WebAssembly.Module): Promise<System | undefined> {
+function systemOf(module: WebAssembly.Module): Promise<System | undefined> | undefined {
 	const needed = WebAssembly.Module.imports(module).some((imported) =>
 		imported.module === "rydshift_sockets"
 		|| (imported.module === "rydshift_process" && (imported.name === "spawn" || imported.name === "wait" || imported.name === "signal"))

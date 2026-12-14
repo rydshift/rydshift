@@ -74,12 +74,12 @@ describe("a hash set of the default hasher as an island reads it", () => {
 	const wire = hashSet(u8, NumberHash, NumberEq, WIDE);
 
 	it("is the map of its elements, whose values are nothing", () => {
-		const set = new HashSet(withCapacityAndHasher<number, true, RandomState>(7, new RandomState(1n, 2n), NumberHash, NumberEq, BuildHasherRandomState, undefined, WIDE));
+		const set = new HashSet(withCapacityAndHasher<number, true, RandomState>(14, new RandomState(1n, 2n), NumberHash, NumberEq, BuildHasherRandomState, undefined, WIDE));
 		insert(set.map, 4, true);
 		insert(set.map, 2, true);
-		expect(encoded(wire, set)).toBe(`${STATE}0700000000000000` + "02000000" + "04" + "02");
-		const read = decoded(wire, `${STATE}0700000000000000` + "0100000000000000" + "02000000" + "04" + "02");
+		expect(encoded(wire, set)).toBe(`${STATE}0e00000000000000` + "02000000" + "04" + "02");
+		const read = decoded(wire, `${STATE}0e00000000000000` + "0100000000000000" + "02000000" + "04" + "02");
 		expect([...read]).toStrictEqual([4, 2]);
-		expect(capacity(read.map)).toBe(7);
+		expect(capacity(read.map)).toBe(14);
 	});
 });

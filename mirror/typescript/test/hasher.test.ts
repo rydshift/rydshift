@@ -6,15 +6,16 @@ import type { Hash } from "../src/lang/traits.ts";
 import { CloneRandomState, newRandomState } from "../src/hash/random.ts";
 import { cloneDefaultHasher, DebugDefaultHasher, DefaultHasher, keyedDefaultHasher } from "../src/hash/sip.ts";
 import { shown } from "../src/fmt/text.ts";
+import { deref } from "../src/lang/ref.ts";
 import { arrayOf } from "../src/vec/indexing.ts";
 
 /** A hasher that records each `write` and each `write_u32`, as the fixtures' `Recorder` does. */
 function recorder(): { calls: string[]; hasher: Hasher } {
 	const calls: string[] = [];
 	const hasher = of(calls, {
-		write: (target, bytes) => { target.push(`[${arrayOf(bytes).join(", ")}]`); return undefined; },
-		finish: (target) => BigInt(target.length),
-		writeU32: (target, value) => { target.push(`u32 ${value}`); return undefined; },
+		write: (target, bytes) => { deref(target).push(`[${arrayOf(bytes).join(", ")}]`); return undefined; },
+		finish: (target) => BigInt(deref(target).length),
+		writeU32: (target, value) => { deref(target).push(`u32 ${value}`); return undefined; },
 	});
 	return { calls, hasher };
 }

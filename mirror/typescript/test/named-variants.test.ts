@@ -4,6 +4,7 @@ import { Formatter, toString as toStringFormatter } from "../src/fmt/fmt.ts";
 import { shown } from "../src/fmt/text.ts";
 import { of } from "../src/hash/forwarding.ts";
 import { ErrorKindHash, ErrorKindOrd, ErrorKindPartialOrd } from "../src/io/error.ts";
+import { deref } from "../src/lang/ref.ts";
 import { arrayOf } from "../src/vec/indexing.ts";
 
 function padded(name: string, width: number): string {
@@ -30,8 +31,8 @@ describe("io::ErrorKind", () => {
 	it("hashes a kind as its discriminant, an isize", () => {
 		const calls: string[] = [];
 		const hasher = of(calls, {
-			write: (target, bytes) => { target.push(`[${arrayOf(bytes).join(", ")}]`); return undefined; },
-			finish: (target) => BigInt(target.length),
+			write: (target, bytes) => { deref(target).push(`[${arrayOf(bytes).join(", ")}]`); return undefined; },
+			finish: (target) => BigInt(deref(target).length),
 		});
 		ErrorKindHash.hash("NotFound", hasher);
 		ErrorKindHash.hash("Other", hasher);

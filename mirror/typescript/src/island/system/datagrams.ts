@@ -57,7 +57,7 @@ export async function bindDatagram(entry: DatagramEntry, endpoint: Endpoint): Pr
 }
 
 /** Binds `entry` to any address of its family where the island did not, as the system does. */
-async function bound(entry: DatagramEntry): Promise<Answer> {
+function bound(entry: DatagramEntry): Answer | Promise<Answer> {
 	if (entry.socket !== undefined) return SUCCESS;
 	return bindDatagram(entry, { family: entry.family, host: anyHost(entry.family), port: 0 });
 }

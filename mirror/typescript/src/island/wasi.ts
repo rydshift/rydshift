@@ -159,7 +159,10 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 	]);
 	// Which standard streams are open, one bit each, which every thread of the island shares.
 	const open = threaded?.streams ?? Int32Array.of(OPEN_STREAMS);
-	const isOpen = (descriptor: number): boolean => (Atomics.load(open, 0) & (1 << descriptor)) !== 0;
+	/** Whether `descriptor` is one of the standard streams, open, which this host holds. Once one
+	 * is closed, its number is the worker's, which another descriptor may take. */
+	const isStream = (descriptor: number): boolean =>
+		descriptor >= STDIN && descriptor <= STDERR && (Atomics.load(open, 0) & (1 << descriptor)) !== 0;
 	/** The memory up to `end`, which another thread may have grown. */
 	const view = (end: number): DataView => new DataView(buffer(memory(), end));
 
@@ -168,6 +171,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 	const reach: Reach = {
 		memory,
 		client: system,
+		isStream,
 		fail: (cause) => {
 			host.failure = { cause };
 			return undefined;
@@ -175,9 +179,6 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 	};
 	const files = new ThreadFiles();
 	const descriptors = systemImports(reach, files);
-	/** Whether `descriptor` is one of the standard streams, open, which this host holds. Once one
-	 * is closed, its number is the worker's, which another descriptor may take. */
-	const isStream = (descriptor: number): boolean => descriptor >= STDIN && descriptor <= STDERR && isOpen(descriptor);
 	const host = new Host({
 		[MODULE]: {
 			...descriptors,
@@ -373,7 +374,7 @@ export function wasiHost(memory: () => WebAssembly.Memory, threaded?: Threaded, 
 			...priorityImports(reach),
 			/** `F_DUPFD`: `fd` again at the lowest free descriptor from `lowest`. */
 			duplicate: (fd: number, lowest: number, at: bigint): number => guarded(reach, () => {
-				const answered = ask(reach, isStream(fd) ? { op: "duplicate_stream", stream: fd, lowest } : { op: "duplicate", fd, lowest });
+				const answered = ask(reach, { op: "duplicate", fd, lowest });
 				if (answered.errno === SUCCESS) view(place(at) + 4).setInt32(place(at), Number(answered.numbers[0] ?? 0n), true);
 				return answered.errno;
 			}),

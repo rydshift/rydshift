@@ -59,8 +59,9 @@ describe("a function reached through a borrow", () => {
 	});
 
 	it("calls through a borrow of a borrow", () => {
-		const place = cell(double);
-		expect(Reflect.apply(borrowed(cell(place)), undefined, [5])).toBe(10);
+		const call = borrowed<unknown>(cell(cell(double)));
+		expect(call).toBeTypeOf("function");
+		if (typeof call === "function") expect(Reflect.apply(call, undefined, [5])).toBe(10);
 	});
 
 	it("refuses a borrow of anything else", () => {

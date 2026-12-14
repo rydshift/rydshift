@@ -20,7 +20,7 @@ import { poll } from "./poll.ts";
 import { ANSWERED, asked, type Call, Channel, ERRNO, Errno, FAILED, FdFlags, LENGTH, STATE } from "./protocol.ts";
 import { resolve } from "./resolve.ts";
 import { accept, bind, bindUnix, closeStream, connect, connectUnix, listen, receive, send, shutdown, streamLocalAddress, streamPeerAddress } from "./streams.ts";
-import { DatagramEntry, type Entry, FIRST, type PairEnd, StdioEntry, StreamEntry, Table } from "./table.ts";
+import { DatagramEntry, type Entry, FIRST, type PairEnd, StreamEntry, Table } from "./table.ts";
 
 const SOCK_DGRAM = 5;
 const SOCK_STREAM = 6;
@@ -91,7 +91,7 @@ function textOf(bytes: Uint8Array | null): string | undefined {
 	return bytes === null ? undefined : decoder.decode(bytes);
 }
 
-async function handle(call: Call): Promise<Answer> {
+function handle(call: Call): Answer | Promise<Answer> {
 	switch (call.op) {
 		case "prestat":
 			return prestat(table.get(call.fd));
@@ -133,8 +133,6 @@ async function handle(call: Call): Promise<Answer> {
 			const entry = table.get(call.fd);
 			return entry === undefined ? refused(Errno.BADF) : { errno: Errno.SUCCESS, numbers: [BigInt(table.add(entry, call.lowest))] };
 		}
-		case "duplicate_stream":
-			return { errno: Errno.SUCCESS, numbers: [BigInt(table.add(new StdioEntry(call.stream, 0), call.lowest))] };
 		case "release":
 			table.released.add(call.fd);
 			return { errno: Errno.SUCCESS };
@@ -145,7 +143,7 @@ async function handle(call: Call): Promise<Answer> {
 		case "signal":
 			return signal(call.id, call.signal, call.group);
 		case "renumber": {
-			const moved = table.get(call.from);
+			const moved = table.entries.get(call.from);
 			if (moved === undefined || !table.entries.has(call.to)) return refused(Errno.BADF);
 			if (call.from === call.to) return { errno: Errno.SUCCESS };
 			const replaced = table.remove(call.to);
@@ -160,7 +158,7 @@ async function handle(call: Call): Promise<Answer> {
 }
 
 /** A call on one descriptor, by what the descriptor is. */
-async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path_filestat" | "path_set_times" | "mkdir" | "chmod" | "chown" | "rmdir" | "unlink" | "rename" | "link" | "symlink" | "readlink" | "poll" | "socket" | "resolve" | "pipe" | "pair" | "renumber" | "duplicate" | "duplicate_stream" | "release" | "spawn" | "wait" | "signal" }>): Promise<Answer> {
+async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path_filestat" | "path_set_times" | "mkdir" | "chmod" | "chown" | "rmdir" | "unlink" | "rename" | "link" | "symlink" | "readlink" | "poll" | "socket" | "resolve" | "pipe" | "pair" | "renumber" | "duplicate" | "release" | "spawn" | "wait" | "signal" }>): Promise<Answer> {
 	const entry = table.get(call.fd);
 	if (entry === undefined) return refused(Errno.BADF);
 	switch (call.op) {
@@ -222,7 +220,7 @@ async function onDescriptor(call: Exclude<Call, { op: "prestat" | "open" | "path
 type SocketOp = "connect" | "bind" | "listen" | "accept" | "local_address" | "peer_address" | "send" | "receive" | "shutdown" | "get_option" | "set_option";
 
 /** A call on a socket. */
-async function onSocket(entry: Entry, call: Extract<Call, { op: SocketOp }>): Promise<Answer> {
+function onSocket(entry: Entry, call: Extract<Call, { op: SocketOp }>): Answer | Promise<Answer> {
 	if (entry.kind === "pair") return onPair(entry, call);
 	if (entry.kind !== "stream" && entry.kind !== "datagram") return refused(Errno.NOTSOCK);
 	switch (call.op) {
@@ -269,7 +267,7 @@ async function onSocket(entry: Entry, call: Extract<Call, { op: SocketOp }>): Pr
  * A call on an end of a socket pair, which is connected and stays so: it takes no address of its
  * own, connects to no other, and listens for none.
  */
-async function onPair(entry: PairEnd, call: Extract<Call, { op: SocketOp }>): Promise<Answer> {
+function onPair(entry: PairEnd, call: Extract<Call, { op: SocketOp }>): Answer | Promise<Answer> {
 	switch (call.op) {
 		case "connect":
 			return refused(Errno.ISCONN);
@@ -323,7 +321,9 @@ function fail(buffer: SharedArrayBuffer, error: unknown): undefined {
 
 function serve(data: unknown): undefined {
 	const question = asked(data);
-	handle(question.call)
+	// A call that throws as it starts fails as one that rejects does.
+	Promise.resolve(question.call)
+		.then(handle)
 		.then((answer) => respond(question.channel, answer))
 		.catch((error: unknown) => fail(question.channel, error));
 	return undefined;

@@ -131,7 +131,7 @@ export function bindUnix(entry: StreamEntry, name: UnixName | undefined): Answer
 }
 
 /** `listen`: a server on the address or name bound, or on any, which is listening once this returns. */
-export async function listen(entry: StreamEntry, backlog: number): Promise<Answer> {
+export function listen(entry: StreamEntry, backlog: number): Answer | Promise<Answer> {
 	if (entry.server !== undefined) return SUCCESS;
 	if (entry.socket !== undefined) return refused(Errno.INVAL);
 	const queued = Math.max(backlog, 1);
