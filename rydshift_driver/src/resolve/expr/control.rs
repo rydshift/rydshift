@@ -2,19 +2,41 @@
 
 use rustc_hir::MatchSource;
 use rustc_middle::mir::BinOp;
-use rustc_middle::thir::{ArmId, ExprId, ExprKind};
+use rustc_middle::thir::{ArmId, ExprId, ExprKind, StmtKind};
+use rustc_middle::ty::TyKind;
 use rydshift_ir::expression::{Expression, ExpressionKind, MatchArm};
 
 use super::super::body::BodyResolver;
+use super::super::classify::crossing::proxies::adapters::takes_original;
 use super::super::for_loops::for_loop_parts;
 use super::helpers::{binary_op, binary_panics};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// Whether the block `then` first hands over the body an adapted function has in the crate.
+    fn keeps_original(&self, then: ExprId) -> bool {
+        let ExprKind::Block { block } = &self.thir[self.strip_scopes(then)].kind else {
+            return false;
+        };
+        let first = self.thir[*block].stmts.first();
+        let Some(StmtKind::Expr { expr, .. }) = first.map(|first| &self.thir[*first].kind) else {
+            return false;
+        };
+        let ExprKind::Call { fun, .. } = &self.thir[self.strip_scopes(*expr)].kind else {
+            return false;
+        };
+        matches!(self.thir[*fun].ty.kind(), TyKind::FnDef(taking, _)
+            if takes_original(self.resolver.tcx, *taking))
+    }
+
     pub(super) fn control_expression(&mut self, id: ExprId, copied_place: bool) -> Expression {
         let thir = self.thir;
         let expr = &thir[id];
         let span = expr.span;
         let kind = match &expr.kind {
+            // The body an adapted function has in the crate, which the island alone runs.
+            ExprKind::If { then, .. } if self.keeps_original(*then) => {
+                ExpressionKind::Tuple(Vec::new())
+            }
             ExprKind::If {
                 if_then_scope,
                 cond,

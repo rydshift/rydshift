@@ -23,7 +23,7 @@ use super::crossing::proxies::values::visible::Visible;
 use crate::resolve::paths::std_path;
 
 /// The file `span` is written in, as it is found on disk.
-pub(super) fn file_of(tcx: TyCtxt<'_>, span: Span) -> Option<PathBuf> {
+pub(in crate::resolve) fn file_of(tcx: TyCtxt<'_>, span: Span) -> Option<PathBuf> {
     let file = tcx.sess.source_map().lookup_source_file(span.lo());
     let FileName::Real(name) = &file.name else {
         return None;

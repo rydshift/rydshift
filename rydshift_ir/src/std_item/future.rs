@@ -8,9 +8,14 @@ pub enum FutureFunction {
     PinNewUnchecked,
     GetContext,
     WakerNoop,
+    /// `waker_fn`: a waker that calls a closure, which its clones share.
+    WakerFn,
     ContextFromWaker,
     ContextWaker,
+    /// `Waker::wake_by_ref`.
     WakerWake,
+    /// `Waker::wake`, which takes the waker.
+    WakerWakeOwned,
     BoxPin,
     /// `Pin::into_inner` and `into_inner_unchecked`: the pointer the pin holds.
     PinIntoInner,
@@ -40,9 +45,9 @@ impl FutureFunction {
             "core::task::wake::Waker::noop" => Some(Self::WakerNoop),
             "core::task::wake::Context::from_waker" => Some(Self::ContextFromWaker),
             "core::task::wake::Context::waker" => Some(Self::ContextWaker),
-            "core::task::wake::Waker::wake" | "core::task::wake::Waker::wake_by_ref" => {
-                Some(Self::WakerWake)
-            }
+            "core::task::wake::Waker::wake_by_ref" => Some(Self::WakerWake),
+            "core::task::wake::Waker::wake" => Some(Self::WakerWakeOwned),
+            "alloc::task::waker_fn" => Some(Self::WakerFn),
             "alloc::boxed::Box::pin" => Some(Self::BoxPin),
             "core::pin::Pin::into_inner" | "core::pin::Pin::into_inner_unchecked" => {
                 Some(Self::PinIntoInner)

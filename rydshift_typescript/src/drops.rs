@@ -94,6 +94,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdDrop::Releases
                 | StdDrop::Splices
                 | StdDrop::Closes
+                | StdDrop::Wakes
                 | StdDrop::Erased
                 | StdDrop::Shared
                 | StdDrop::Flushes(_) => DropSupport::Plain,

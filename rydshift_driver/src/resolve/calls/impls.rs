@@ -66,9 +66,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | FutureFunction::PinNewUnchecked
                 | FutureFunction::GetContext
                 | FutureFunction::WakerNoop
+                | FutureFunction::WakerFn
                 | FutureFunction::ContextFromWaker
                 | FutureFunction::ContextWaker
                 | FutureFunction::WakerWake
+                | FutureFunction::WakerWakeOwned
                 | FutureFunction::BoxPin
                 | FutureFunction::PinIntoInner
                 | FutureFunction::PinAsMut

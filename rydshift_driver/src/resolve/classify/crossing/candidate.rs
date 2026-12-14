@@ -7,6 +7,7 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::print::PrintTraitRefExt;
 use rustc_middle::ty::{self, GenericArgs, GenericArgsRef, Ty, TypingEnv};
+use rydshift_ir::island::adapters::Adapter;
 use rydshift_ir::island::classification::Candidate;
 use rydshift_ir::island::classification::crossing::{Access, Crossing, Given, GivenPart, Lend};
 use rydshift_ir::island::classification::refusals::CannotCross;
@@ -15,6 +16,7 @@ use rydshift_ir::symbol::SymbolId;
 
 use super::super::home::{home, instantiated_function};
 use super::kept_lent::Declared;
+use super::proxies::adapters::adapts;
 use super::proxies::slots::Slots;
 use super::proxies::values::is_values_module;
 use super::{Crosser, Walked, direct_param, is_generic, normalized, scalar};
@@ -73,6 +75,15 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     || tcx.defaultness(def).has_value() => {}
             DefKind::AssocFn => return Err(CannotCross::RequiredMethod),
             _ => return Err(CannotCross::NotAFunction),
+        }
+        if adapts(self.resolver, def) {
+            return Err(match self.resolver.written_adapter(def) {
+                Some(Adapter::Refused(reason)) => reason,
+                Some(Adapter::Written(_)) | None => {
+                    home(tcx, def, self.shared)?;
+                    CannotCross::Adapts
+                }
+            });
         }
         if tcx.asyncness(def).is_async() {
             return Err(CannotCross::Async);

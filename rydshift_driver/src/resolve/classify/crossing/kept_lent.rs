@@ -9,6 +9,7 @@ use rustc_middle::ty::{
 use rydshift_ir::island::classification::crossing::{Access, Borrowed, HeldFor, Lend};
 use rydshift_ir::island::classification::refusals::{CannotCross, Why};
 
+use super::proxies::values::is_values_module_of_any;
 use super::{Crosser, Refused, Walked};
 
 /// The parameters of a function and what it gives back, as their types cross.
@@ -59,7 +60,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
         Ok(())
     }
 
-    /// Keeps what the parts of `output` may borrow. A reference to an error trait object, which
+    /// Keeps what the parts of `output` may borrow. An island value keeps what its lifetimes say
+    /// the value of the island's it stands for may borrow. A reference to an error trait object, which
     /// stays in the island, or to what holds an `io::Error`, may borrow nothing lent as bytes. A
     /// reference to a value the island keeps, or to a slice of them, borrows through the
     /// reference, which may point into bytes it was lent, as a value made of them by a cast of its
@@ -72,8 +74,16 @@ impl<'tcx> Crosser<'_, 'tcx> {
         outlived: &Outlived<'tcx>,
         lends: &mut [Lend],
     ) -> Result<(), Refused> {
+        let tcx = self.tcx();
         for part in output.walk().filter_map(|part| part.as_type()) {
             let never = match part.kind() {
+                TyKind::Adt(adt, _)
+                    if tcx
+                        .opt_parent(adt.did())
+                        .is_some_and(|parent| is_values_module_of_any(tcx, parent)) =>
+                {
+                    None
+                }
                 TyKind::Ref(_, borrowed, _) if self.error_object(*borrowed) => {
                     Some(Why::BorrowsLent)
                 }
@@ -97,7 +107,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                     None => Why::BorrowsLent,
                 };
                 return Err(Refused::of(
-                    self.tcx().erase_and_anonymize_regions(part),
+                    tcx.erase_and_anonymize_regions(part),
                     Some(why),
                 ));
             }

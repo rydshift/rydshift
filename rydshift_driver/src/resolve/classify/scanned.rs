@@ -22,6 +22,7 @@ use super::crossing::Crosser;
 use super::crossing::proxies::values::anchored;
 use super::found::Found;
 use super::handles::{dependency_kept, destructors, handle_types, holding_types, trait_impls};
+use super::home::place;
 use super::island_run::{Known, find_island_run};
 use super::scan::Built;
 use crate::resolve::Resolver;
@@ -95,6 +96,23 @@ fn collect_needs(
 }
 
 impl<'tcx> ScannedCrate<'tcx> {
+    /// Writes an adapter of each function among `adapts` that the crate is analysed without one
+    /// of, and has none of those whose island function is among `unadapted`. Whether the crate has
+    /// to be analysed again for them.
+    pub fn adapt(
+        &self,
+        resolver: &Resolver<'tcx>,
+        adapts: &BTreeSet<SymbolId>,
+        unadapted: &BTreeMap<SymbolId, CannotCross>,
+    ) -> bool {
+        let Some(island) = &self.island else {
+            return false;
+        };
+        resolver.adapt(adapts, unadapted, &|module| {
+            place(resolver.tcx, module, &island.shared)
+        })
+    }
+
     /// Builds a `Classification` from this scan for `seeded`.
     pub fn finalize(
         &self,
@@ -129,6 +147,8 @@ impl<'tcx> ScannedCrate<'tcx> {
                 foreign: Vec::new(),
                 platform: BTreeMap::new(),
                 island_values: None,
+                adapting: BTreeSet::new(),
+                adapters: Vec::new(),
                 renamed: Default::default(),
                 layouts: Vec::new(),
                 session: self.session.clone(),
@@ -323,6 +343,8 @@ impl<'tcx> ScannedCrate<'tcx> {
             foreign: island.foreign.clone(),
             platform: island.platform.clone(),
             island_values: super::crossing::proxies::values::island::island_module(resolver),
+            adapting: resolver.halves(),
+            adapters: resolver.adapter_injections(),
             renamed: island.renamed.clone(),
             layouts: island.layouts.clone(),
             session: self.session.clone(),

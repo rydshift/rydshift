@@ -19,10 +19,17 @@ export class Waker {
 	readonly wakeup: (() => void) | undefined;
 	/** What stands for the waker's vtable, whose address is the vtable's. */
 	readonly vtable: object;
+	/** How many wakers share the closure a program's waker calls, and what drops it with the last. */
+	readonly shared: { count: number; readonly release: () => void } | undefined;
 
-	constructor(wakeup?: () => void, vtable: object = wakeup === undefined ? NOOP_VTABLE : WAKING_VTABLE) {
+	constructor(
+		wakeup?: () => void,
+		vtable: object = wakeup === undefined ? NOOP_VTABLE : WAKING_VTABLE,
+		release?: () => void,
+	) {
 		this.wakeup = wakeup;
 		this.vtable = vtable;
+		this.shared = release === undefined ? undefined : { count: 1, release };
 	}
 }
 
@@ -38,6 +45,28 @@ export function wake(waker: Waker): undefined {
 	waker.wakeup?.();
 }
 
+/** `Waker::wake`, which takes the waker: it is dropped once it has woken its task, or panicked. */
+export function wakeOwned(waker: Waker): undefined {
+	try {
+		waker.wakeup?.();
+	} finally {
+		dropWaker(waker);
+	}
+}
+
+/** `waker_fn`: a waker that calls `wakeup`, which `dropWakeup` drops with the last of its clones. */
+export function calling<F extends () => void>(wakeup: F, dropWakeup?: (wakeup: F) => void): Waker {
+	return new Waker(wakeup, WAKING_VTABLE, dropWakeup === undefined ? undefined : () => dropWakeup(wakeup));
+}
+
+/** Drops the waker, and what it calls where no other shares it. */
+export function dropWaker(waker: Waker): undefined {
+	const { shared } = waker;
+	if (shared === undefined) return;
+	shared.count -= 1;
+	if (shared.count === 0) shared.release();
+}
+
 const NOOP_WAKER = new Waker();
 const NOOP_CLONE = new Waker(undefined, NOOP_CLONE_VTABLE);
 
@@ -46,7 +75,12 @@ const NOOP_CLONE = new Waker(undefined, NOOP_CLONE_VTABLE);
  * no-op waker's clone function returns a waker whose vtable is the library's own promoted
  * constant, another allocation than the one `Waker::noop` gives a program built as cargo builds it.
  */
-export const CloneWaker: Clone<Waker> = { clone: (value) => value.wakeup === undefined ? NOOP_CLONE : value };
+export const CloneWaker: Clone<Waker> = {
+	clone: (value) => {
+		if (value.shared !== undefined) value.shared.count += 1;
+		return value.wakeup === undefined ? NOOP_CLONE : value;
+	},
+};
 
 /** Rust's `Debug`, the addresses of its data and its vtable: no data for a waker that does nothing. */
 export const DebugWaker: Debug<Waker> = {

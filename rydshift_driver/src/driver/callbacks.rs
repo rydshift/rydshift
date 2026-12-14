@@ -139,7 +139,7 @@ pub(super) fn stable_solver(config: &mut Config) {
 impl rustc_driver::Callbacks for Callbacks {
     fn config(&mut self, config: &mut Config) {
         stable_solver(config);
-        if self.island_values.code.is_empty() {
+        if self.island_values.is_empty() {
             return;
         }
         // The island values implement the unstable methods of the traits they implement.
@@ -150,8 +150,10 @@ impl rustc_driver::Callbacks for Callbacks {
                 .map(|feature| format!("feature({feature})")),
         );
         let values = program_module(&self.island_values);
-        let module = format!("\n{}{values}", standard_names([values.as_str()]));
-        if let Some(loader) = Appending::new(&config.input, module) {
+        let written = std::iter::once(values.as_str()).chain(self.island_values.adapters.texts());
+        let module = format!("\n{}{values}", standard_names(written));
+        let adapters = self.island_values.adapters.clone();
+        if let Some(loader) = Appending::new(&config.input, module, adapters) {
             config.file_loader = Some(Box::new(loader));
         }
     }

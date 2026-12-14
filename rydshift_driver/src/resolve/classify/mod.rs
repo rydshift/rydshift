@@ -9,7 +9,7 @@ mod forced;
 mod foreign;
 mod found;
 mod handles;
-mod home;
+pub(in crate::resolve) mod home;
 mod implied;
 mod island_run;
 pub(crate) mod layout;
@@ -26,7 +26,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use rustc_hir::def_id::{LOCAL_CRATE, LocalDefId};
 use rydshift_ir::backend::Capabilities;
 use rydshift_ir::island::classification::{Owner, PlatformCall, Session};
-use rydshift_ir::island::manifest::Unit;
+use rydshift_ir::island::manifest::{LayoutFact, Unit};
 use rydshift_ir::island::path::Forced;
 use rydshift_ir::symbol::SymbolId;
 
@@ -38,7 +38,7 @@ use forced::forced_items;
 use foreign::foreign_imports;
 use found::Found;
 use handles::{destroyed_types, implemented, sealed_types};
-use home::{root_file, shared_files};
+use home::{place, root_file, shared_files};
 use layout::layout_facts;
 use scan::scan_body;
 pub use scanned::ScannedCrate;
@@ -249,6 +249,7 @@ pub fn scan_crate<'tcx>(
             })
             .collect();
         let shared = shared_files(tcx, modules);
+        resolver.adapters_found(&|module| place(tcx, module, &shared));
         let implemented = implemented(resolver);
         let destroyed = destroyed_types(resolver, &sharing);
         IslandScan {
@@ -260,12 +261,15 @@ pub fn scan_crate<'tcx>(
             implemented,
             destroyed,
             sealed: sealed_types(resolver),
-            foreign: foreign_imports(tcx),
+            foreign: foreign_imports(resolver),
             platform,
             renamed: crossing::proxies::values::visible::Visible::of(tcx).renaming(),
             layouts: layout_facts(tcx)
                 .into_iter()
-                .map(|(fact, _)| fact)
+                .map(|(fact, span)| LayoutFact {
+                    column: resolver.column_on_disk(span.lo()).saturating_add(1),
+                    ..fact
+                })
                 .collect(),
         }
     });

@@ -1,17 +1,18 @@
 //! What the crate declares in `extern` blocks, as an island asks its host for it.
 
 use rustc_hir::def_id::LOCAL_CRATE;
-use rustc_middle::ty::TyCtxt;
 use rydshift_ir::island::manifest::ForeignImport;
 
 use super::home::file_of;
+use crate::resolve::Resolver;
 
 /// The module a WebAssembly import comes from when its declaration names none.
 const DEFAULT_IMPORT_MODULE: &str = "env";
 
 /// Every function and static the crate declares in an `extern` block that has a place in a
 /// source file: the module and name an island imports it by.
-pub(super) fn foreign_imports(tcx: TyCtxt<'_>) -> Vec<ForeignImport> {
+pub(super) fn foreign_imports(resolver: &Resolver<'_>) -> Vec<ForeignImport> {
+    let tcx = resolver.tcx;
     let modules = tcx.wasm_import_module_map(LOCAL_CRATE);
     tcx.hir_crate_items(())
         .foreign_items()
@@ -31,7 +32,7 @@ pub(super) fn foreign_imports(tcx: TyCtxt<'_>) -> Vec<ForeignImport> {
                 file: file_of(tcx, span)?,
                 line: place.line,
                 // Counted from one, as a column of text is.
-                column: place.col.0.saturating_add(1),
+                column: resolver.column_on_disk(span.lo()).saturating_add(1),
             })
         })
         .collect()

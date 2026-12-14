@@ -52,7 +52,7 @@ private func islandCorpus() throws -> [IslandCorpusLine] {
 }
 
 /// `bytes` in hexadecimal, or `-` for none, as the corpus writes them.
-private func islandHexOf(_ bytes: [UInt8]) -> Swift.String {
+func islandHexOf(_ bytes: [UInt8]) -> Swift.String {
     if bytes.isEmpty { return "-" }
     return bytes.map { (byte: UInt8) in
         let digits = Swift.String(byte, radix: 16)
@@ -73,14 +73,14 @@ private func islandBytesOf(_ hex: Swift.String) -> [UInt8]? {
     return bytes
 }
 
-private func islandEncoded<Value>(_ codec: IslandCodec<Value>, _ value: Value) throws(Panic) -> [UInt8] {
+func islandEncoded<Value>(_ codec: IslandCodec<Value>, _ value: Value) throws(Panic) -> [UInt8] {
     var writer = IslandWriter()
     try codec.encode(value, &writer)
     return writer.bytes
 }
 
 /// The one value `bytes` are, with none left over.
-private func islandDecoded<Value>(_ codec: IslandCodec<Value>, _ bytes: [UInt8]) throws(Panic) -> Value {
+func islandDecoded<Value>(_ codec: IslandCodec<Value>, _ bytes: [UInt8]) throws(Panic) -> Value {
     var reader = IslandReader(bytes: bytes)
     let value = try codec.decode(&reader)
     try reader.finish()
@@ -471,44 +471,4 @@ func endedWith(_ result: ExitTest.Result?, _ message: Swift.String) -> Swift.Boo
         }
         #expect(endedWith(ended, "an array of 2 elements crosses where one of 3 does"))
     }
-}
-
-@Test(.stdLocations) func islandFormattersCrossAsTheirOptions() async throws {
-    #expect(islandHexOf(try islandEncoded(Island.formatter, Formatter(ByteSink()))) == "20000000" + "00000000000000")
-    let formatter = Formatter(ByteSink())
-    formatter.fill = "*"
-    formatter.align = .center
-    formatter.signPlus = true
-    formatter.alternate = true
-    formatter.zeroPad = true
-    formatter.width = 5
-    formatter.precision = 0x0102
-    formatter.debugHex = .upper
-    #expect(
-        islandHexOf(try islandEncoded(Island.formatter, formatter))
-            == "2a000000" + "03" + "01" + "01" + "01" + "010500" + "010201" + "02")
-    do {
-        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
-            let wide = Formatter(ByteSink())
-            wide.width = 70_000
-            _ = try islandEncoded(Island.formatter, wide)
-        }
-        #expect(endedWith(ended, "a width or a precision of 70000 is more than a formatter can be told"))
-    }
-    do {
-        let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
-            _ = try islandDecoded(Island.formatter, [])
-        }
-        #expect(endedWith(ended, "a formatter lent to an island does not come back from it"))
-    }
-}
-
-@Test(.stdLocations) func islandFormattedTextIsWrittenWhereTheFormatterWrites() throws {
-    let sink = ByteSink()
-    try Island.formatted(Formatter(sink), str("value"))
-    #expect(sink.bytes == Array("value".utf8))
-    // Inside `{:#?}` each line is indented as a nested value's.
-    let padded = ByteSink()
-    try Island.formatted(Formatter(PadAdapter(padded)), str("x {\n    y\n}"))
-    #expect(Swift.String(decoding: padded.bytes, as: UTF8.self) == "    x {\n        y\n    }")
 }

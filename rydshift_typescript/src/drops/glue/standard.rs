@@ -270,6 +270,13 @@ impl<'a> TsCodegen<'_, 'a> {
                     js.call(self.runtime_member(RuntimeValue::Fs, "dropFile"), [read()]),
                 )]
             }
+            StdDrop::Wakes => {
+                vec![
+                    js.expr_stmt(
+                        js.call(self.runtime_member(RuntimeValue::Waker, "drop"), [read()]),
+                    ),
+                ]
+            }
             StdDrop::VacantKey => first
                 .and_then(|key| {
                     let held = "key";

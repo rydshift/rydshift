@@ -45,7 +45,7 @@ pub(in crate::resolve) struct Signature<'tcx> {
 /// The signature of `method` of `trait_ref`, whose `Self` is an island value of `family`, with
 /// each island value written by its type, `bound` the lifetimes `trait_ref` names that a bound
 /// for every lifetime binds.
-pub(super) fn signature<'tcx>(
+pub(in crate::resolve) fn signature<'tcx>(
     tcx: TyCtxt<'tcx>,
     family: &Family<'tcx>,
     trait_ref: ty::TraitRef<'tcx>,
@@ -265,7 +265,7 @@ pub(in crate::resolve) fn stated_by_generics(tcx: TyCtxt<'_>, clause: ty::Clause
 
 /// A reference to a trait object as it is written, split into the reference, its lifetime and
 /// mutability with it, and the object's traits as a bound writes them.
-fn object(written: &str) -> Option<(String, String)> {
+pub(in crate::resolve) fn object(written: &str) -> Option<(String, String)> {
     let rest = written.strip_prefix('&')?;
     let mut reference = String::from("&");
     let rest = match rest.strip_prefix('\'') {

@@ -1,8 +1,10 @@
 //! Selection: which items a back end cannot translate, given what it expresses.
 
+mod adapting;
 mod build;
 mod choose;
 mod kept;
+mod names;
 mod platform;
 mod promote;
 mod report;
@@ -12,16 +14,18 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use super::classification::handles::HandleHosting;
 use super::classification::refusals::CannotCross;
-use super::classification::{Classification, Hosting, ItemNeeds, Owner, Reach, Session};
-use super::manifest::{IslandBuild, crate_key, export_name};
+use super::classification::{Classification, Hosting, ItemNeeds, Owner, Reach};
+use super::manifest::IslandBuild;
 use crate::adt::{Opaque, Pointer};
 use crate::backend::{Capabilities, IslandSupport};
 use crate::island::home::Convention;
 use crate::need::NeedSite;
 use crate::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
+use adapting::adapting;
 use build::{Exporting, build};
 use choose::choose;
 use kept::{internal_methods, keep_pointing, visible_types};
+use names::{copy_export, instance_export, island_export, release_export};
 use platform::platform_calls;
 use promote::{instantiated, island_callers_refused, promote_callers, row_callers};
 use report::{Refused, reported};
@@ -59,6 +63,11 @@ pub struct Selection {
     /// whose values do not stay in the island yet: a handle holds any value, so they stay there,
     /// and the crate is classified again with them seeded, until there are none.
     pub seeds: BTreeSet<SymbolId>,
+    /// The functions set aside that cross by an adapter the crate was not analysed with, and why
+    /// each island function an adapter calls that cannot be one cannot: the crate is analysed
+    /// again with the first adapted, and the functions of the others not.
+    pub adapts: BTreeSet<SymbolId>,
+    pub unadapted: BTreeMap<SymbolId, CannotCross>,
     /// How the island those are exports of is built, when there are any.
     pub build: Option<IslandBuild>,
     pub rejections: Vec<Rejection>,
@@ -92,38 +101,6 @@ pub struct Entry {
     pub name: String,
     pub convention: Convention,
     pub params: Vec<String>,
-}
-
-/// The export an island function is reached through.
-fn island_export(session: &Session, symbol: SymbolId) -> String {
-    export_name(
-        &crate_key(session.unit, &session.crate_name),
-        &format!("island:{}", symbol.index),
-    )
-}
-
-/// The export the instance at `place` of an island function is reached through.
-fn instance_export(session: &Session, symbol: SymbolId, place: usize) -> String {
-    export_name(
-        &crate_key(session.unit, &session.crate_name),
-        &format!("island:{}:{place}", symbol.index),
-    )
-}
-
-/// The export that drops a value of the type `symbol` whose values stay in the island.
-fn release_export(session: &Session, symbol: SymbolId) -> String {
-    export_name(
-        &crate_key(session.unit, &session.crate_name),
-        &format!("drop:{}", symbol.index),
-    )
-}
-
-/// The export that copies a value of the type `symbol`, which is `Copy`.
-fn copy_export(session: &Session, symbol: SymbolId) -> String {
-    export_name(
-        &crate_key(session.unit, &session.crate_name),
-        &format!("copy:{}", symbol.index),
-    )
 }
 
 /// Whether anything that is translated can reach the set-aside item `symbol`: code outside
@@ -387,6 +364,7 @@ pub fn select(
             )
             .collect();
         selection.instantiated = island_only.into_keys().collect();
+        (selection.adapts, selection.unadapted) = adapting(classification, &refused);
         let exported: Vec<Exporting<'_>> = chosen
             .candidates
             .iter()

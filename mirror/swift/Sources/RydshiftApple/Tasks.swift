@@ -33,12 +33,15 @@ private final class Awaited<Output>: @unchecked Sendable {
     func polled(
         _ waker: Waker, _ operation: @escaping @MainActor () async throws(Panic) -> Output
     ) throws(Panic) -> Poll<Output> {
+        let kept = try Waker.Clone.clone(waker, at: .libraryCall)
         lock.lock()
         if let given {
             lock.unlock()
+            try kept.drop()
             return .ready(try given.get())
         }
-        self.waker = waker
+        let last = self.waker
+        self.waker = kept
         if task == nil {
             task = Task { @MainActor in
                 let outcome: Result<Output, Panic>
@@ -51,6 +54,7 @@ private final class Awaited<Output>: @unchecked Sendable {
             }
         }
         lock.unlock()
+        try last?.drop()
         return .pending
     }
 
@@ -59,8 +63,10 @@ private final class Awaited<Output>: @unchecked Sendable {
         lock.lock()
         given = outcome
         let woken = waker
+        waker = nil
         lock.unlock()
-        woken?.wake()
+        // A panic of what a waker calls has no Rust above it here.
+        Boundary.entered { () throws(Panic) in try woken?.wakeOwned() }
     }
 
     /// Cancels the task, where it was started.

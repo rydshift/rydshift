@@ -4,7 +4,7 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::Clause;
 use rustc_middle::ty::print::PrintTraitRefExt;
-use rustc_middle::ty::{self, Ty, TyCtxt};
+use rustc_middle::ty::{self, Region, Ty, TyCtxt};
 use rydshift_ir::island::classification::refusals::UnproxiedMethod;
 
 use super::super::{path_named, printed};
@@ -12,9 +12,28 @@ use super::mentions::Mentions;
 use super::{Family, key_of, mention_name, value_name};
 
 impl<'tcx> Family<'tcx> {
+    /// Has each island value of the family borrow for `lifetimes` too, which its bounds may not
+    /// name: one that borrows for more is another type.
+    pub(in super::super) fn borrowing(&mut self, lifetimes: Vec<Region<'tcx>>) {
+        for lifetime in lifetimes {
+            if !self.lifetimes.contains(&lifetime) {
+                self.lifetimes.push(lifetime);
+            }
+        }
+        let count = self.lifetimes.len();
+        self.told_apart(&format!("for {count}"));
+    }
+
+    /// Names each island value of the family by `what` too, which its bounds do not tell.
+    pub(in super::super) fn told_apart(&mut self, what: &str) {
+        for node in &mut self.nodes {
+            node.name = value_name(&format!("{} {what}", node.name));
+        }
+    }
+
     /// What the function asks of each slot type the family names, as the program's code of the
     /// family writes it.
-    pub(super) fn mention_where(&self, tcx: TyCtxt<'tcx>) -> Vec<String> {
+    pub(in super::super) fn mention_where(&self, tcx: TyCtxt<'tcx>) -> Vec<String> {
         self.mention_bounds
             .iter()
             .enumerate()

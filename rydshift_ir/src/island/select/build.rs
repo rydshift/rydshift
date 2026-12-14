@@ -147,6 +147,7 @@ pub(super) fn build<'selection>(
             source,
         });
     }
+    injections.extend(classification.adapters.iter().cloned());
     // Each payload of an `io::Error` that crosses as its value is read, given back and let go of
     // beside its type's codec, and the crate's table names each.
     let mut payloads = Vec::new();

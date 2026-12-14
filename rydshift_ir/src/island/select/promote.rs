@@ -38,7 +38,9 @@ pub(super) fn promote_callers(
                                 .iter()
                                 .any(|(_, candidate)| candidate.pointer_sized.is_some())
                     }
-                    Err(_) => true,
+                    // What an adapter calls, or will, is one or refuses the adapter.
+                    Err(CannotCross::Adapts) => false,
+                    Err(_) => !classification.adapting.contains(symbol),
                 },
             )
             .filter_map(|symbol| match classification.reach.get(symbol) {

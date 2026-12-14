@@ -110,7 +110,32 @@ impl<'ir> Lowering<'ir, '_> {
                 }])
             }
             FutureFunction::ContextWaker => operand()?.member("waker"),
-            FutureFunction::WakerWake => operand()?.member("wake").call(Vec::new()),
+            FutureFunction::WakerWake => operand()?.member("wake").call(Vec::new()).tried(),
+            FutureFunction::WakerWakeOwned => {
+                operand()?.member("wakeOwned").call(Vec::new()).tried()
+            }
+            // What the closure holds is dropped with the last waker that calls it.
+            FutureFunction::WakerFn => {
+                let wakeup = operand()?;
+                let dropping = match arguments.first() {
+                    Some(held) => self.glue_drop(&held.ty, span)?,
+                    None => None,
+                };
+                let calling = Argument {
+                    label: Some("calling".to_owned()),
+                    value: wakeup,
+                };
+                Runtime::Waker.value().call_with(match dropping {
+                    Some(dropping) => vec![
+                        calling,
+                        Argument {
+                            label: Some("dropping".to_owned()),
+                            value: dropping,
+                        },
+                    ],
+                    None => vec![calling],
+                })
+            }
             // A pinned box is the box, which of a function is the function's `Owning`, as
             // `Box::new` makes it.
             FutureFunction::BoxPin => {

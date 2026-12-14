@@ -3,6 +3,7 @@
 //! knows neither rustc nor any output language: what classification reports, and what is
 //! selected from it.
 
+pub mod adapters;
 pub mod classification;
 pub mod home;
 pub mod manifest;

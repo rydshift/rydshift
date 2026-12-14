@@ -64,6 +64,8 @@ pub(super) enum StdDrop {
     VacantKey,
     /// A file, whose descriptor the runtime closes as it drops.
     Closes,
+    /// A waker, which lets go of the closure it calls.
+    Wakes,
 }
 
 pub(super) fn std_drop(std_type: StdType) -> StdDrop {
@@ -98,6 +100,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         StdType::IoChain => StdDrop::Members(&["first", "second"]),
         StdType::LazyCell | StdType::LazyLock => StdDrop::Lazy,
         StdType::Fs(FsType::File) => StdDrop::Closes,
+        StdType::Waker => StdDrop::Wakes,
         StdType::String
         | StdType::SliceIter
         | StdType::SliceIterMut
@@ -141,7 +144,6 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::RangeFull
         | StdType::PhantomData
         | StdType::Context
-        | StdType::Waker
         | StdType::RangeView
         | StdType::Windows
         | StdType::Chunks

@@ -7,7 +7,7 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::slice_bounds;
+use super::super::ranges::slice_bounds;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;

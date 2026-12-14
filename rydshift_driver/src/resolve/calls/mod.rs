@@ -47,8 +47,8 @@ mod zeroed;
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
-use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind};
-use rustc_span::{Span, sym};
+use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, TyKind};
+use rustc_span::Span;
 use rydshift_ir::call::std_methods::StdTraitMethod;
 use rydshift_ir::call::{Call, CallItem, TraitId, TraitMethodId};
 use rydshift_ir::expression::{CallReceiver, Expression, ExpressionKind};
@@ -60,9 +60,10 @@ use rydshift_ir::std_item::special::SpecialCall;
 use rydshift_ir::types::Type;
 
 use super::body::{BodyResolver, FnTrait};
+use super::classify::crossing::proxies::adapters::makes_function_pointer;
 use super::host::{AppleItem, HostItem, WebItem};
 use super::layouts::DemandKind;
-use super::paths::{std_key, std_path};
+use super::paths::std_key;
 pub(in crate::resolve) use function_uses::called_kind;
 pub(in crate::resolve) use site::{CallOperands, CallSite};
 
@@ -102,29 +103,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
         if !self.resolver.is_user(*def_id) {
             self.note_std_called(*def_id, args);
+        } else if makes_function_pointer(self.resolver.tcx, *def_id)
+            && let Some(closure) = args.first().copied()
+        {
+            return self.function_pointer(id, closure);
         }
         let site = self.thir_call_site(id, args, fn_span);
         self.call_item(&site, *def_id, generic_args, CallOperands::Thir(args))
-    }
-
-    /// Where `def_id` is `Iterator::try_collect`, the `collect` it is and the arguments it is
-    /// called at: of `&mut` the iterator, into what the call gives.
-    fn collected_by_try_collect(
-        &self,
-        site: &CallSite<'tcx>,
-        def_id: DefId,
-        generic_args: GenericArgsRef<'tcx>,
-    ) -> Option<(DefId, GenericArgsRef<'tcx>)> {
-        let tcx = self.resolver.tcx;
-        if self.resolver.is_user(def_id)
-            || std_path(tcx, def_id) != "core::iter::traits::iterator::Iterator::try_collect"
-        {
-            return None;
-        }
-        let collect = tcx.get_diagnostic_item(sym::iterator_collect_fn)?;
-        let iterator = generic_args.types().next()?;
-        let borrowed = Ty::new_mut_ref(tcx, tcx.lifetimes.re_erased, iterator);
-        Some((collect, tcx.mk_args(&[borrowed.into(), site.output.into()])))
     }
 
     /// The call of `def_id` at `generic_args` made at `site` with `operands`.

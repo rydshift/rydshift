@@ -19,6 +19,7 @@ use rydshift_ir::island::classification::refusals::{CannotCross, Unproxied, Unpr
 
 use super::{Crosser, Walked};
 
+pub(in crate::resolve) mod adapters;
 mod answers;
 mod clauses;
 mod methods;

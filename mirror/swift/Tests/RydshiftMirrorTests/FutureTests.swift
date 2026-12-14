@@ -78,15 +78,28 @@ final class Stepped {
     #expect(throws: Panic.self) { try ready.poll(Context(fromWaker: Waker.noop)) }
 }
 
-@Test(.stdLocations) func aWakerWakesWhoeverPollsItsTask() {
+@Test(.stdLocations) func aWakerWakesWhoeverPollsItsTask() throws {
     final class Woken: Sendable {
         let count = Atomic<Int>(0)
     }
     let woken = Woken()
     let waker = Waker { woken.count.add(1, ordering: .relaxed) }
-    Context(fromWaker: waker).waker.wake()
-    Waker.noop.wake()
+    try Context(fromWaker: waker).waker.wake()
+    try Waker.noop.wake()
     #expect(woken.count.load(ordering: .relaxed) == 1)
+}
+
+@Test(.stdLocations) func aWakerOfAClosureDropsItWithItsLastClone() throws {
+    var events: [String] = []
+    let waker = Waker(
+        calling: { () throws(Panic) in events.append("woken") },
+        dropping: { _ throws(Panic) in events.append("dropped") })
+    let clone = try Waker.Clone.clone(waker, at: testPanicLocation)
+    try waker.wake()
+    try waker.wakeOwned()
+    #expect(events == ["woken", "woken"])
+    try clone.drop()
+    #expect(events == ["woken", "woken", "dropped"])
 }
 
 /// A stepped body that suspends once, recording when what it took is dropped.

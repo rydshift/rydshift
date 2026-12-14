@@ -30,6 +30,8 @@ impl FutureMethod {
             Self::FromWaker => "fromWaker",
             Self::Waker => "waker",
             Self::Wake => "wake",
+            Self::WakeOwned => "wakeOwned",
+            Self::Calling => "calling",
             Self::Promise => "promise",
             Self::Caller => "caller",
         }
@@ -212,6 +214,9 @@ pub enum FutureMethod {
     FromWaker,
     Waker,
     Wake,
+    WakeOwned,
+    /// A waker that calls a closure.
+    Calling,
     /// What drives a future to the promise a JavaScript caller gets.
     Promise,
     /// The caller's location of a `#[track_caller]` async body: the poll's resuming it.

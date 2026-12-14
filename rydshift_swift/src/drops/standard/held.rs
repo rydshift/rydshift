@@ -77,7 +77,8 @@ pub(super) enum Held {
     Borrowed,
     /// An `io::Error` drops the custom error it owns, where it has one.
     IoError,
-    /// A file closes its descriptor, and a directory's entry lets go of the stream it holds.
+    /// A file closes its descriptor, a directory's entry lets go of the stream it holds, and a
+    /// waker of the closure it calls.
     Closes,
     /// The pattern a split searches by, a closure that may own values, which its searcher holds.
     Pattern,
@@ -140,7 +141,7 @@ impl Held {
             | StdType::StderrLock
             | StdType::StdinLock => Held::Guard,
             StdType::PeekMut => Held::Sifting,
-            StdType::Fs(FsType::File | FsType::DirEntry) => Held::Closes,
+            StdType::Fs(FsType::File | FsType::DirEntry) | StdType::Waker => Held::Closes,
             StdType::Fs(FsType::TryLockError) => Held::IoError,
             StdType::Future => Held::Suspended,
             StdType::JoinHandle | StdType::ScopedJoinHandle => Held::Joined,
@@ -227,7 +228,6 @@ impl Held {
             | StdType::RangeFull
             | StdType::PhantomData
             | StdType::Context
-            | StdType::Waker
             | StdType::RangeView
             | StdType::Windows
             | StdType::Chunks

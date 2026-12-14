@@ -10,6 +10,7 @@ use rustc_middle::ty::{
     AdtDef, ClosureKind, GenericArgs, TraitRef as RustTraitRef, Ty, TyCtxt, TyKind,
 };
 use rustc_span::Span;
+use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::host::web::workers::WorkerEntry;
 use rydshift_ir::symbol::CallerLocation;
@@ -54,8 +55,28 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
-    /// Notes the function value `source` reifies to a function pointer, whose shim reports the
-    /// function's definition.
+    /// The function pointer the module of island values makes of `closure`, which may hold a
+    /// function of the island's: no function pointer of Rust's does, and one of either output
+    /// language does.
+    pub(in crate::resolve) fn function_pointer(
+        &mut self,
+        id: ExprId,
+        closure: ExprId,
+    ) -> Expression {
+        let (pointer, span) = (self.thir[id].ty, self.thir[id].span);
+        let kind = CoercionKind::ClosureFunctionPointer {
+            worker: self.reified_worker(pointer, closure, span),
+        };
+        Expression {
+            kind: ExpressionKind::Coerce {
+                kind,
+                operand: Box::new(self.closure_pointer_operand(closure, pointer, span)),
+            },
+            ty: self.ty(pointer, span),
+            span: self.resolver.span(span),
+        }
+    }
+
     /// The closure `source` is, made the function pointer `pointer`: where it is one a worker
     /// is spawned with and `source` reads a binding of a closure, that closure, which takes
     /// nothing, so the module written for the worker is written of it.

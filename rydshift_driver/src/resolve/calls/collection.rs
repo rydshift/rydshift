@@ -1,5 +1,6 @@
 //! Trait implementations required by collection calls.
 
+use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
 use rustc_span::{Span, sym};
 use rydshift_ir::call::Proof;
@@ -15,6 +16,26 @@ use super::site::CallSite;
 use crate::resolve::paths::std_path;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// Where `def_id` is `Iterator::try_collect`, the `collect` it is and the arguments it is
+    /// called at: of `&mut` the iterator, into what the call gives.
+    pub(super) fn collected_by_try_collect(
+        &self,
+        site: &CallSite<'tcx>,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+    ) -> Option<(DefId, GenericArgsRef<'tcx>)> {
+        let tcx = self.resolver.tcx;
+        if self.resolver.is_user(def_id)
+            || std_path(tcx, def_id) != "core::iter::traits::iterator::Iterator::try_collect"
+        {
+            return None;
+        }
+        let collect = tcx.get_diagnostic_item(sym::iterator_collect_fn)?;
+        let iterator = generic_args.types().next()?;
+        let borrowed = Ty::new_mut_ref(tcx, tcx.lifetimes.re_erased, iterator);
+        Some((collect, tcx.mk_args(&[borrowed.into(), site.output.into()])))
+    }
+
     /// The records of a collection function whose result is `ty`: for one that builds a
     /// collection, `ty` is that collection.
     pub(super) fn collection_impls(

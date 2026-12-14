@@ -17,7 +17,12 @@ impl Found<'_, '_> {
     pub(super) fn owner(&self, def: LocalDefId) -> Owner {
         let mut current = def;
         loop {
-            if let Some(symbol) = self.resolver.symbol_of(current.to_def_id()) {
+            // The body an adapted function has in the crate is its island function's.
+            if let Some(symbol) = self
+                .resolver
+                .original_of(current)
+                .or_else(|| self.resolver.symbol_of(current.to_def_id()))
+            {
                 return Owner::Item(symbol);
             }
             if let Some(module) = self.resolver.module_of(current) {
@@ -58,7 +63,11 @@ impl Found<'_, '_> {
             if at_item_level {
                 return None;
             }
-            if let Some(symbol) = self.resolver.symbol_of(current.to_def_id()) {
+            if let Some(symbol) = self
+                .resolver
+                .original_of(current)
+                .or_else(|| self.resolver.symbol_of(current.to_def_id()))
+            {
                 return Some(symbol);
             }
             current = tcx.opt_local_parent(current)?;

@@ -13,6 +13,18 @@ pub enum CannotCross {
     RequiredMethod,
     Generic,
     Async,
+    /// It takes or gives a value that crosses by an adapter, which the crate is analysed again
+    /// with.
+    Adapts,
+    /// It crosses by an adapter, and const code, which no island runs, may call it.
+    AdaptedConst,
+    /// It crosses by an adapter, and its body is written by a macro, so nothing can be written in
+    /// its place.
+    AdaptedBody,
+    /// A future it takes answers a value that crosses by an adapter itself.
+    FutureAdapts {
+        ty: String,
+    },
     /// It is declared in something that is not a module, where no export could name it. A
     /// function written in the body of an item goes with that item and never gets here, so
     /// this guards what the export is written as.
@@ -242,6 +254,10 @@ impl CannotCross {
             | CannotCross::RequiredMethod
             | CannotCross::Generic
             | CannotCross::Async
+            | CannotCross::Adapts
+            | CannotCross::AdaptedConst
+            | CannotCross::AdaptedBody
+            | CannotCross::FutureAdapts { .. }
             | CannotCross::OutsideModule
             | CannotCross::ModuleFromMacro
             | CannotCross::ModuleWithoutFile
@@ -267,6 +283,17 @@ impl fmt::Display for CannotCross {
             }
             CannotCross::Generic => formatter.write_str("it is generic"),
             CannotCross::Async => formatter.write_str("it is `async`"),
+            CannotCross::Adapts => formatter.write_str("it crosses by an adapter"),
+            CannotCross::AdaptedConst => formatter.write_str(
+                "it is a `const fn` that takes or gives a trait object, a future or a function pointer",
+            ),
+            CannotCross::AdaptedBody => formatter.write_str(
+                "it takes or gives a trait object, a future or a function pointer, and its body is written by a macro",
+            ),
+            CannotCross::FutureAdapts { ty } => write!(
+                formatter,
+                "it takes a `{ty}`, whose answer is or holds a trait object, a future or a function pointer"
+            ),
             CannotCross::OutsideModule => {
                 formatter.write_str("it is not declared directly in a module")
             }

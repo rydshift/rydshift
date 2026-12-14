@@ -9,7 +9,7 @@ use rydshift_ir::operator::Overflow;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::range::RangeFunction;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{IntType, Type};
 
 use crate::SwiftCodegen;
 use crate::body::Lowering;
@@ -17,6 +17,24 @@ use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 use crate::types::iterators::yielded;
 use crate::types::stepped;
+
+/// Whether a value of `ty` is a range of `usize` the runtime's `SliceBounds` reads, as a `drain`
+/// takes one: any range of the standard library's, `..` among them.
+pub(super) fn slice_bounds(ty: &Type) -> bool {
+    matches!(ty, Type::Std(StdType::RangeFull, _))
+        || matches!(
+            ty,
+            Type::Std(
+                StdType::Range
+                    | StdType::RangeInclusive
+                    | StdType::RangeFrom
+                    | StdType::RangeTo
+                    | StdType::RangeToInclusive
+                    | StdType::RangeView,
+                bounds
+            ) if matches!(bounds.as_slice(), [Type::Int(IntType::Usize)])
+        )
+}
 
 impl SwiftCodegen<'_> {
     /// The runtime's witness of `RangeBounds<bounded>` of `range`, a range of the standard

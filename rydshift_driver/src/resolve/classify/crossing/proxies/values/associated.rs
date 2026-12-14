@@ -17,7 +17,11 @@ pub(in crate::resolve) struct Associated<'tcx> {
 
 impl<'tcx> Associated<'tcx> {
     /// Lifetimes tell no two apart: the arguments are kept without them.
-    pub(super) fn new(tcx: TyCtxt<'tcx>, item: DefId, args: GenericArgsRef<'tcx>) -> Self {
+    pub(in crate::resolve) fn new(
+        tcx: TyCtxt<'tcx>,
+        item: DefId,
+        args: GenericArgsRef<'tcx>,
+    ) -> Self {
         Associated {
             item,
             args: fold_regions(tcx, args, |_, _| tcx.lifetimes.re_erased),
@@ -46,7 +50,7 @@ impl<'tcx> Associated<'tcx> {
 impl<'tcx> Node<'tcx> {
     /// What the node's bounds fix `associated` to. Where they name it at arguments written
     /// otherwise, as a fixed type settled, the one of its item is the one it is.
-    pub(super) fn fixed_at(&self, associated: &Associated<'tcx>) -> Option<Ty<'tcx>> {
+    pub(in crate::resolve) fn fixed_at(&self, associated: &Associated<'tcx>) -> Option<Ty<'tcx>> {
         self.fixed
             .get(associated)
             .or_else(|| alone(self.fixed.iter(), associated.item))

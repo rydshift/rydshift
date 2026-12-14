@@ -3,12 +3,23 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use super::super::adapters::Adapters;
+
 /// The program's code of a crate's island values, by the family it is of, and the unstable
 /// features of the standard library it uses, which the crate is analysed with.
 #[derive(Clone, Default, Debug, PartialEq, Eq)]
 pub struct Families {
     pub code: BTreeMap<String, String>,
     pub features: BTreeSet<String>,
+    /// The functions that cross by an adapter, which the crate is analysed with too.
+    pub adapters: Adapters,
+}
+
+impl Families {
+    /// Whether the crate is analysed as it is on disk.
+    pub fn is_empty(&self) -> bool {
+        self.code.is_empty() && self.adapters.is_empty()
+    }
 }
 
 /// The island's module of a crate's island values, and the unstable features of the standard
@@ -25,6 +36,31 @@ pub const MODULE: &str = "__rydshift_island_values";
 /// The island function that drops what the island holds of an island value the program let go
 /// of.
 pub const RELEASE: &str = "__rydshift_island_value_release";
+
+/// What the name of every island function an adapter calls starts with, before the number of the
+/// function adapted.
+pub const ADAPTED_PREFIX: &str = "__rydshift_adapted_";
+
+/// The functions of the module of island values that take the body an adapted function has in the
+/// crate, which the island alone runs: a closure's, or that of an `async fn`.
+pub const ORIGINAL: &str = "__rydshift_original";
+pub const ORIGINAL_ASYNC: &str = "__rydshift_original_async";
+
+/// What the name of each function of that module that makes a function pointer of a closure,
+/// whatever it holds, starts with, before the key of the pointer's type.
+pub const FUNCTION_POINTER: &str = "__rydshift_function_pointer";
+
+/// The trait of that module that polls a future with what wakes its task in place of a context,
+/// and its output.
+pub const POLLS: &str = "__RydshiftPolls";
+pub const POLLED_OUTPUT: &str = "__RydshiftOutput";
+
+/// The future that trait polls, and the future of what the trait polls.
+pub const POLLED: &str = "__RydshiftPolled";
+pub const AWAITED: &str = "__RydshiftAwaited";
+
+/// The future of what a closure makes of what another gives.
+pub const MAPPED: &str = "__RydshiftMapped";
 
 /// The name the module of island values gives the `alloc` crate, which a crate without `std`
 /// reaches its boxes by.

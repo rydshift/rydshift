@@ -5,10 +5,11 @@ use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::vec::VecFunction;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{IntType, Type};
+use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
 use crate::calls::iterators::owning::Called;
+use crate::calls::ranges::slice_bounds;
 use crate::runtime::Runtime;
 use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
@@ -18,24 +19,6 @@ use spliced::Splicing;
 
 mod boxes;
 mod spliced;
-
-/// Whether a value of `ty` is a range of `usize` the runtime's `SliceBounds` reads, as a `drain`
-/// takes one: any range of the standard library's, `..` among them.
-pub(super) fn slice_bounds(ty: &Type) -> bool {
-    matches!(ty, Type::Std(StdType::RangeFull, _))
-        || matches!(
-            ty,
-            Type::Std(
-                StdType::Range
-                    | StdType::RangeInclusive
-                    | StdType::RangeFrom
-                    | StdType::RangeTo
-                    | StdType::RangeToInclusive
-                    | StdType::RangeView,
-                bounds
-            ) if matches!(bounds.as_slice(), [Type::Int(IntType::Usize)])
-        )
-}
 
 impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn vec_call(

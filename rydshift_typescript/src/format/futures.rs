@@ -183,6 +183,20 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Waker, FutureMethod::Wake.as_str()),
                 values.map(|waker| self.js.call(self.runtime(RuntimeValue::Deref), [waker])),
             ),
+            FutureFunction::WakerWakeOwned => self.js.call(
+                self.runtime_member(RuntimeValue::Waker, FutureMethod::WakeOwned.as_str()),
+                values,
+            ),
+            // What the closure holds is dropped with the last waker that calls it.
+            FutureFunction::WakerFn => {
+                let glue = arguments
+                    .first()
+                    .and_then(|value| self.drop_function(&value.ty));
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Waker, FutureMethod::Calling.as_str()),
+                    values.chain(glue),
+                )
+            }
             FutureFunction::ThreadYield => self.js.undefined(),
             // What it holds is dropped with it when it is dropped unpolled.
             FutureFunction::Ready => {

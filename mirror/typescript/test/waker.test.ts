@@ -27,4 +27,20 @@ describe("Waker and Context", () => {
 		expect(cloned).not.toBe(text);
 		expect(written((formatter) => Context.Debug.fmt(Context.fromWaker(waker), formatter))).toBe(`Context { waker: ${text} }`);
 	});
+
+	it("call a closure, which the last clone drops", () => {
+		const events: string[] = [];
+		const waker = Waker.calling(
+			() => {
+				events.push("woken");
+			},
+			() => events.push("dropped"),
+		);
+		const clone = Waker.Clone.clone(waker);
+		Waker.wake(waker);
+		Waker.wakeOwned(waker);
+		expect(events).toEqual(["woken", "woken"]);
+		Waker.drop(clone);
+		expect(events).toEqual(["woken", "woken", "dropped"]);
+	});
 });

@@ -7,16 +7,15 @@ use std::collections::BTreeMap;
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, LocalDefId};
-use rustc_middle::ty::print::PrintTraitRefExt;
 use rustc_middle::ty::{self, Ty, TyCtxt, TypeFoldable, TypeVisitableExt};
 use rydshift_ir::island::shim::values::{
     IslandModule, MODULE, RELEASE, support_path, table, wire_path,
 };
 
+use super::super::printed;
 use super::super::slots::lifetime_name;
-use super::super::{bound_lifetimes_named, printed};
 use super::written::ValueReceiver;
-use super::{Associated, Family, is_values_module, key_of, mention_name};
+use super::{Associated, Family, is_values_module, mention_name};
 use crate::resolve::Resolver;
 use crossing::mention_of;
 use functions::{Named, function_items};
@@ -217,94 +216,6 @@ impl<'family, 'tcx> Writer<'family, 'tcx> {
             _ => false,
         }
     }
-
-    /// The bounds the island's type meets as the island value at `place` and each island value
-    /// of its associated types, each as a `where` clause writes it.
-    fn bounds(&self, place: usize) -> Vec<String> {
-        let tcx = self.tcx;
-        let Some(at) = self.family.nodes.get(place) else {
-            return Vec::new();
-        };
-        // The nodes the table writes the bounds of: its own and those below it, and each one an
-        // associated type its bounds fix is, with those below it, as `Iterator::Item` is
-        // `IntoIterator::Item`, whose bounds a value the table makes of an item needs.
-        let roots: Vec<&[Associated<'tcx>]> = std::iter::once(at.path.as_slice())
-            .chain(self.family.nodes.iter().filter_map(|node| {
-                let fixed = at.fixed.values().any(|fixed| {
-                    key_of(tcx, *fixed).is_some() && key_of(tcx, *fixed) == key_of(tcx, node.ty)
-                });
-                (fixed && !node.path.starts_with(&at.path) && self.names(place, node.ty))
-                    .then_some(node.path.as_slice())
-            }))
-            .collect();
-        let mut bounds = Vec::new();
-        for node in &self.family.nodes {
-            if !roots.iter().any(|root| node.path.starts_with(root)) {
-                continue;
-            }
-            let subject = self.relative(place, node.ty);
-            let mut traits: Vec<String> = Vec::new();
-            for bounded in &node.traits {
-                // A bound for every lifetime names each, as the program's impl does.
-                let (bound, trait_ref) =
-                    bound_lifetimes_named(tcx, *bounded).unwrap_or_else(|| {
-                        (
-                            Vec::new(),
-                            tcx.instantiate_bound_regions_with_erased(*bounded),
-                        )
-                    });
-                let mut written = self.relative(place, trait_ref.print_only_trait_path());
-                for (associated, fixed) in &node.fixed {
-                    // What an associated type is fixed to through a type the family does not
-                    // hold, as `Serializer::SerializeSeq`'s `Error` is `Self::Error`, has no name
-                    // in its tables, which name it from the island's type alone.
-                    if associated.of(tcx, trait_ref)
-                        && self.names(place, *fixed)
-                        && !self.is_own(place, associated, *fixed)
-                    {
-                        let constraint = format!(
-                            "{} = {}",
-                            tcx.item_name(associated.item),
-                            self.relative(place, *fixed)
-                        );
-                        written = match written.strip_suffix('>') {
-                            Some(open) => format!("{open}, {constraint}>"),
-                            None => format!("{written}<{constraint}>"),
-                        };
-                    }
-                }
-                traits.push(if bound.is_empty() {
-                    written
-                } else {
-                    format!("for<{}> {written}", bound.join(", "))
-                });
-            }
-            if node.ty == at.ty && !at.sized {
-                traits.push("?Sized".to_owned());
-            }
-            if !traits.is_empty() {
-                bounds.push(format!("{subject}: {}", traits.join(" + ")));
-            }
-        }
-        // Each slot type's proxy meets what the function whose call gave the island value asks
-        // of it.
-        for (index, asked) in self.family.mention_bounds.iter().enumerate() {
-            let traits: Vec<String> = asked
-                .iter()
-                .map(|trait_ref| self.relative(place, trait_ref.print_only_trait_path()))
-                .collect();
-            if let (Some(name), false) = (self.naming.mentioned.get(index), traits.is_empty()) {
-                bounds.push(format!("{name}: {}", traits.join(" + ")));
-            }
-        }
-        // Each sibling's island type meets what its family's bounds ask of it.
-        for index in 0..self.family.siblings.len() {
-            if let Some(sibling) = self.sibling(index) {
-                bounds.extend(sibling.bounds(0));
-            }
-        }
-        bounds
-    }
 }
 
 /// The functions of the module of island values, by their names.
@@ -325,13 +236,19 @@ fn functions(tcx: TyCtxt<'_>) -> BTreeMap<String, LocalDefId> {
 pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<IslandModule> {
     let tcx = resolver.tcx;
     let values = resolver.island_values.borrow();
-    values.injected_families().next()?;
+    if values.injected_families().next().is_none() && values.adapting.helpers.is_empty() {
+        return None;
+    }
     let defs = functions(tcx);
     let wire = wire_path();
     let mut text = format!(
         "#[doc(hidden)] pub mod {MODULE} {{ #[doc(hidden)] pub fn {RELEASE}(entry: u64) {{ {wire}::island_values::release(entry) }}\n"
     );
     let mut counter = 0_usize;
+    for helper in values.adapting.helpers.values() {
+        text.push_str(&helper.island);
+        text.push('\n');
+    }
     for (name, family) in values.injected_families() {
         let declared: Vec<String> = (0..family.lifetimes.len()).map(lifetime_name).collect();
         let lifetimes = if declared.is_empty() {
@@ -464,7 +381,7 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
                  #[doc(hidden)] #[derive(Clone, Copy)] pub struct {table}{lifetimes} {{ {fields} }} \
                  impl{lifetimes} {wire}::island_values::Table for {table}{lifetimes} {{ fn same(&self, other: &Self) -> bool {{ {same} }} {kept}}} \
                  impl{lifetimes} {table}{lifetimes} {{ pub fn of<{VALUE}{made_at}>({types_parameter}) -> Self where {bounds} {{ {table} {{ {filled} }} }} \
-                 pub fn bind<{VALUE}{made_at}>({types_parameter}) -> {wire}::island_values::Bound where {bounds} {{ {wire}::island_values::bind(&[{bound}]) }} }} ",
+                 pub fn bind<{VALUE}{made_at}>({types_parameter}) -> {wire}::island_values::Bound where {bounds} {{ {wire}::island_values::bind(&[{bound}]) }} {given}}} ",
                 node.name,
                 table = table(&node.name),
                 // A trait of no method the island calls has a table of the slots' types alone.
@@ -484,6 +401,7 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
                     .collect::<Vec<_>>()
                     .join(", "),
                 bound = bound.join(", "),
+                given = writer.given_whole(place, node.sized),
             ));
             text.push('\n');
         }

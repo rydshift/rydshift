@@ -1,4 +1,4 @@
-import { Context, type Poll } from "../future/future.ts";
+import { CloneWaker, Context, dropWaker, type Poll, wakeOwned } from "../future/future.ts";
 import { panic } from "../lang/panic.ts";
 import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/result.ts";
@@ -20,7 +20,7 @@ function settle<T>(future: PromiseFuture<T>, settled: () => T): undefined {
 	future.settled = settled;
 	const waker = future.waker;
 	future.waker = null;
-	waker?.wakeup?.();
+	if (waker !== null) wakeOwned(waker);
 }
 
 /**
@@ -79,7 +79,9 @@ export function optionalPromise<P, F>(operation: () => PromiseLike<P> | undefine
 export function pollPromise<T>(future: PromiseFuture<T>, context: Context): Poll<T> {
 	const settled = future.settled;
 	if (settled === null) {
-		future.waker = context.waker;
+		const last = future.waker;
+		future.waker = CloneWaker.clone(context.waker);
+		if (last !== null) dropWaker(last);
 		return { tag: "Pending" };
 	}
 	if (future.taken) return panic("a promise's future was polled after it was ready");

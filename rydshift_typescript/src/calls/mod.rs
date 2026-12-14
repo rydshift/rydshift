@@ -2,6 +2,7 @@
 
 mod accumulation;
 mod any;
+mod arrays;
 mod atomics;
 mod bound_members;
 mod cells;

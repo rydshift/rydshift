@@ -449,6 +449,7 @@ impl Resolver<'_> {
         let mut values = self.island_values.borrow_mut();
         values.injected = injected.code.into_keys().collect();
         values.injected_features = injected.features;
+        values.adapting.analysed = injected.adapters;
     }
 
     /// Each item's bodies are written out with `bodies` once it is resolved.
@@ -485,9 +486,14 @@ impl Resolver<'_> {
                 .contains(feature.as_str())
     }
 
-    /// The program's code of every family of island values a generic function among `exported`
-    /// found, where the crate was not analysed with that of each, which it is analysed again with.
-    pub fn unsettled_island_values(&self, exported: &BTreeSet<SymbolId>) -> Option<Families> {
-        self.island_values.borrow().unsettled(exported)
+    /// Whether the crate was analysed with the program's code of every family of island values a
+    /// generic function among `exported` found, and with what its adapters stand on.
+    pub fn settled_island_values(&self, exported: &BTreeSet<SymbolId>) -> bool {
+        self.island_values.borrow().settled(exported)
+    }
+
+    /// What the crate is analysed again with.
+    pub fn analysed_next(&self, exported: &BTreeSet<SymbolId>) -> Families {
+        self.island_values.borrow().analysed_next(exported)
     }
 }

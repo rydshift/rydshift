@@ -3,7 +3,7 @@
 //! type the driver writes into the crate, which holds a value of the island's by its entry and
 //! implements each trait its bounds require by calling an island function written beside it.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 use std::hash::{DefaultHasher, Hash, Hasher};
 
 use rustc_data_structures::fx::FxHashMap;
@@ -14,8 +14,7 @@ use rustc_middle::ty::{
 };
 use rustc_type_ir::elaborate::elaborate;
 use rydshift_ir::island::classification::refusals::{Unproxied, UnproxiedMethod};
-use rydshift_ir::island::shim::values::{Families, MODULE};
-use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::island::shim::values::MODULE;
 
 use super::{
     bound_lifetimes_named, is_bound_lifetime, opaque_refused, opaque_return, path_named,
@@ -24,127 +23,24 @@ use super::{
 
 mod associated;
 mod folding;
+mod found;
 pub(in crate::resolve) mod island;
 mod mentions;
 mod named;
 pub(in crate::resolve) mod parameters;
 mod siblings;
-pub(super) mod signature;
+pub(in crate::resolve) mod signature;
 pub(in crate::resolve) mod visible;
-pub(super) mod written;
+pub(in crate::resolve) mod written;
 
 use crate::resolve::Resolver;
 pub(in crate::resolve) use associated::Associated;
 use folding::{Fixing, Writing};
+pub(in crate::resolve) use found::IslandValues;
 pub(super) use mentions::{MENTION_PREFIX, mention_name, mention_slots};
 pub(in crate::resolve) use parameters::OwnParameter;
 pub(in crate::resolve) use siblings::Sibling;
 pub(super) use siblings::sibling_name;
-use visible::Visible;
-use written::ValueFunction;
-
-/// The island values the crate is analysed with, and those its classification found.
-#[derive(Default)]
-pub(in crate::resolve) struct IslandValues<'tcx> {
-    /// The name of each family whose code the analysis was run with.
-    pub(in crate::resolve) injected: BTreeSet<String>,
-    /// The unstable features the analysis enabled for that code.
-    pub(in crate::resolve) injected_features: BTreeSet<String>,
-    /// The program's code of each family the classification found, by the name of its
-    /// parameter's island value.
-    pub(in crate::resolve) written: BTreeMap<String, String>,
-    /// Each family found, by the same name.
-    pub(in crate::resolve) families: BTreeMap<String, Family<'tcx>>,
-    /// Each island function of a method of an island value, by its name: the family's name, and
-    /// what it calls.
-    pub(in crate::resolve) functions: BTreeMap<String, (String, ValueFunction<'tcx>)>,
-    /// The unstable features of the standard library the code of each family uses.
-    pub(in crate::resolve) features: BTreeMap<String, BTreeSet<String>>,
-    /// The generic functions whose proxies found each family: the program needs a family's
-    /// code only where one of them is an export of the island.
-    pub(in crate::resolve) finders: BTreeMap<String, BTreeSet<SymbolId>>,
-    /// The paths the code names items by, found as the first family is.
-    pub(in crate::resolve) visible: Option<Visible>,
-}
-
-impl<'tcx> IslandValues<'tcx> {
-    /// Keeps `family` and its code, or why it has none.
-    pub(super) fn found(
-        &mut self,
-        resolver: &Resolver<'tcx>,
-        family: Family<'tcx>,
-        finder: Option<SymbolId>,
-    ) -> Result<(), UnproxiedMethod> {
-        let name = family.root().to_owned();
-        self.finders.entry(name.clone()).or_default().extend(finder);
-        if self.families.contains_key(&name) {
-            return Ok(());
-        }
-        let visible = self
-            .visible
-            .get_or_insert_with(|| Visible::of(resolver.tcx));
-        let (text, functions, features) =
-            written::program(resolver, &family, visible, &self.injected_features)?;
-        let text = visible.renamed(&text);
-        self.features.insert(name.clone(), features);
-        for function in functions {
-            self.functions
-                .insert(function.name.clone(), (name.clone(), function));
-        }
-        self.written.insert(name.clone(), text);
-        self.families.insert(name, family);
-        Ok(())
-    }
-
-    /// The program's code of every family a generic function among `exported` found, and of
-    /// those it was analysed with, where the crate was not analysed with that of each.
-    pub(in crate::resolve) fn unsettled(&self, exported: &BTreeSet<SymbolId>) -> Option<Families> {
-        let needed: BTreeSet<&String> = self
-            .written
-            .keys()
-            .filter(|name| {
-                self.injected.contains(*name)
-                    || self
-                        .finders
-                        .get(*name)
-                        .is_some_and(|finders| !finders.is_disjoint(exported))
-            })
-            .collect();
-        let settled = needed.iter().all(|name| self.injected.contains(*name));
-        (!settled).then(|| Families {
-            code: self
-                .written
-                .iter()
-                .filter(|(name, _)| needed.contains(name))
-                .map(|(name, text)| (name.clone(), text.clone()))
-                .collect(),
-            features: needed
-                .iter()
-                .filter_map(|name| self.features.get(*name))
-                .flatten()
-                .cloned()
-                .collect(),
-        })
-    }
-
-    /// The families the crate was analysed with, whose code the island writes too.
-    pub(in crate::resolve) fn injected_families(
-        &self,
-    ) -> impl Iterator<Item = (&String, &Family<'tcx>)> {
-        self.families
-            .iter()
-            .filter(|(name, _)| self.injected.contains(*name))
-    }
-
-    /// The unstable features the code of the families the crate was analysed with uses.
-    pub(in crate::resolve) fn kept_features(&self) -> BTreeSet<String> {
-        self.injected_families()
-            .filter_map(|(name, _)| self.features.get(name))
-            .flatten()
-            .cloned()
-            .collect()
-    }
-}
 
 /// An island value: a type parameter of the method's own, or an associated type of one.
 #[derive(Clone)]

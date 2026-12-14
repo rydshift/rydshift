@@ -9,7 +9,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::vecs::slice_bounds;
+use super::ranges::slice_bounds;
 use crate::body::Lowering;
 use crate::calls::iterators::owning::Called;
 use crate::swift::{Expression as SwiftExpression, Statement};

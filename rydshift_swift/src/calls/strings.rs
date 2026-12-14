@@ -13,7 +13,7 @@ use rydshift_ir::types::Type;
 use self::searched::Searched;
 use super::indexing::text::TextSlice;
 use super::iterators::owning::Called;
-use super::vecs::slice_bounds;
+use super::ranges::slice_bounds;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};

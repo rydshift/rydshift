@@ -118,6 +118,10 @@ pub struct Classification {
     /// The island's module of the crate's island values, where it has any
     /// (`docs/whitepaper/generic-islands.md`).
     pub island_values: Option<crate::island::shim::values::IslandModule>,
+    /// The island functions the adapters of the crate's functions call, and the island's half of
+    /// each (`adapters`).
+    pub adapting: BTreeSet<SymbolId>,
+    pub adapters: Vec<crate::island::manifest::Injection>,
     /// The paths of the crate's items the code written into each module names them by.
     pub renamed: crate::island::renamed::Renamed,
     pub session: Session,

@@ -58,7 +58,7 @@ pub(in crate::resolve) struct Reference {
 
 /// The lifetimes and the slot types every island value of the family is generic over, `bound`,
 /// those a bound for every lifetime binds, among the lifetimes, as an impl declares them.
-fn declared(family: &Family<'_>, bound: &[String]) -> String {
+pub(in super::super) fn declared(family: &Family<'_>, bound: &[String]) -> String {
     let names: Vec<String> = (0..family.lifetimes.len())
         .map(lifetime_name)
         .chain(bound.iter().cloned())
@@ -71,7 +71,7 @@ fn declared(family: &Family<'_>, bound: &[String]) -> String {
 }
 
 /// What the name of every island function of an island value's method starts with.
-pub(super) const FUNCTION_PREFIX: &str = "__rydshift_island_value_";
+pub(in crate::resolve) const FUNCTION_PREFIX: &str = "__rydshift_island_value_";
 
 /// The name of the family's lifetime at `index`.
 pub(super) fn lifetime_name(index: usize) -> String {
@@ -79,7 +79,7 @@ pub(super) fn lifetime_name(index: usize) -> String {
 }
 
 /// The island value at `node` as a type is written.
-pub(super) fn value_type(family: &Family<'_>, node: usize) -> String {
+pub(in super::super) fn value_type(family: &Family<'_>, node: usize) -> String {
     let name = family.nodes.get(node).map_or("", |node| node.name.as_str());
     format!("{name}{}", declared(family, &[]))
 }
