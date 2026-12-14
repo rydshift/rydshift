@@ -63,16 +63,7 @@ impl<'ir> Lowering<'ir, '_> {
         reached: Reached,
         span: SpanId,
     ) -> Option<SwiftExpression> {
-        // A borrow of a borrow is stepped as the innermost one is.
-        let (mut value, mut ty) = (value, ty);
-        while let Type::Reference { mutable, pointee } = ty
-            && matches!(**pointee, Type::Reference { .. })
-        {
-            if *mutable && !mutable_reference_is_object(pointee) {
-                value = value.member("value");
-            }
-            ty = pointee;
-        }
+        let (value, ty) = boxed::innermost_borrow(value, ty);
         let (borrowed, iterator) = match ty {
             Type::Reference {
                 mutable: true,

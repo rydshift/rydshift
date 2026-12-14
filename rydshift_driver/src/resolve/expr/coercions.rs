@@ -1,7 +1,6 @@
 //! Coercions to trait objects.
 
 use crate::resolve::layouts::DemandKind;
-use rustc_middle::thir::{ExprId, ExprKind};
 use rustc_middle::ty::{self, TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::Span;
 use rustc_span::sym;
@@ -15,36 +14,6 @@ use super::super::paths::std_path;
 use super::super::selection::std_trait_def;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
-    /// Whether `id` is an element of an array: a macro that hands objects of a standard trait
-    /// as a slice of them, as the derived `Debug` of more than five fields does, keeps them.
-    pub(super) fn array_element(&self, id: ExprId) -> bool {
-        self.thir.exprs.iter().any(|expr| {
-            let ExprKind::Array { fields } = &expr.kind else {
-                return false;
-            };
-            fields.iter().any(|field| {
-                let mut element = *field;
-                while let ExprKind::Scope { value, .. } = &self.thir[element].kind {
-                    element = *value;
-                }
-                element == id
-            })
-        })
-    }
-
-    pub(super) fn standard_trait_object_target(&self, ty: Ty<'tcx>) -> bool {
-        match ty.kind() {
-            TyKind::Dynamic(predicates, ..) => predicates
-                .principal_def_id()
-                .is_some_and(|trait_id| !self.resolver.is_user(trait_id)),
-            TyKind::Ref(_, pointee, _) => self.standard_trait_object_target(*pointee),
-            TyKind::Adt(_, arguments) => arguments
-                .types()
-                .any(|argument| self.standard_trait_object_target(argument)),
-            _ => false,
-        }
-    }
-
     /// The type that is unsized, the trait object it becomes, and whether the object is one that
     /// drops it: the pointer that is coerced owns it, or an `Rc` that does can be made of the
     /// pointer, as of a `Weak` and of what `into_raw` gave. The two types name the same pointers and wrappers down to that point.

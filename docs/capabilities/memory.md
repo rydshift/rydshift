@@ -4,6 +4,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 
 | Fixture | TypeScript | Swift | Kotlin | C# |
 | --- | --- | --- | --- | --- |
+| `fixtures::borrowed_wrappers` | held | held | not held | not held |
 | `fixtures::composed_layouts` | held | held | not held | not held |
 | `fixtures::fat_pointers` | held | held | not held | not held |
 | `fixtures::float_bits` | held | held | not held | not held |

@@ -75,7 +75,9 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // One that takes the locations a call hands is handed those the library's does.
             let owning = self.module.is_owning(&argument.ty);
-            if !owning && !self.module.takes_locations(&argument.ty) {
+            // A shared borrow of an `Owning` is the `Owning`, which stays its owner's.
+            let lent = self.lends_owning(&argument.ty);
+            if !owning && !lent && !self.module.takes_locations(&argument.ty) {
                 continue;
             }
             let Some((earlier, rest)) = values.split_at_mut_checked(position) else {
@@ -178,8 +180,15 @@ impl<'ir> Lowering<'ir, '_> {
         })
     }
 
-    /// `value`, a function value of `ty` that owns nothing with glue and takes the locations a
-    /// call hands, as a closure of what it takes that hands it those the library's call does.
+    /// Whether `ty` is a shared borrow of a callable held as the runtime's `Owning`.
+    fn lends_owning(&self, ty: &Type) -> bool {
+        matches!(ty, Type::Reference { mutable: false, pointee }
+            if self.module.is_owning(pointee.peel_references()))
+    }
+
+    /// `value`, a function value of `ty` that the call owns nothing with glue of, as a closure of
+    /// what it takes that calls it, and hands it the locations the library's call does where it
+    /// takes them.
     fn library_called(
         &mut self,
         value: SwiftExpression,
@@ -189,7 +198,7 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let Some((params, output)) = self.module.callable_signature(ty) else {
+        let Some((params, output)) = self.module.called_signature(ty) else {
             self.module.error(
                 span,
                 "rydshift: a function value handed to the library without what it takes",
@@ -209,12 +218,10 @@ impl<'ir> Lowering<'ir, '_> {
             .iter()
             .map(|(name, _)| SwiftExpression::Name(name.clone()))
             .collect();
-        handed.extend(self.library_locations(library_function, called, &mut taken));
-        // A shared borrow of an `Owning` is the `Owning`, called through its `call`; a `&mut` of
-        // a closure is called through already (`called_through`).
-        let shared_owning = matches!(ty, Type::Reference { mutable: false, pointee }
-            if self.module.is_owning(pointee.peel_references()));
-        let function = if shared_owning {
+        if self.module.takes_locations(ty) {
+            handed.extend(self.library_locations(library_function, called, &mut taken));
+        }
+        let function = if self.lends_owning(ty) {
             function.member("call")
         } else {
             function

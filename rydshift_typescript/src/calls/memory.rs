@@ -16,7 +16,7 @@ use super::super::runtime::RuntimeValue;
 use super::super::runtime::methods::DiscriminantMember;
 use super::super::runtime::methods::MemMethod;
 use super::super::runtime::trait_records::TraitMethod;
-use super::super::types::boxed::boxed_mutable_reference;
+use super::super::types::boxed::{boxed_mutable_reference, held_value};
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn memory_call(
@@ -119,7 +119,8 @@ impl<'a> TsCodegen<'_, 'a> {
         }) else {
             return self.rejected(span, "rydshift: memory operation without a place");
         };
-        let generic = matches!(place_type, Type::Parameter(_) | Type::Projection { .. });
+        let held = held_value(place_type);
+        let generic = matches!(held, Type::Parameter(_) | Type::Projection { .. });
         let method = match function {
             MemFunction::Swap if generic => MemMethod::SwapThrough,
             MemFunction::Replace | MemFunction::Take if generic => MemMethod::ReplaceThrough,
@@ -134,7 +135,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 if boxed_mutable_reference(place_type, self.index) {
                     MemMethod::Replace
                 } else if matches!(
-                    place_type.peel_references(),
+                    held.peel_references(),
                     Type::Array { .. } | Type::Slice(_) | Type::Std(StdType::Vec, _)
                 ) {
                     MemMethod::ReplaceArray

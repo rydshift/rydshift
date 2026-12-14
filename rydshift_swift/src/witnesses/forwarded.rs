@@ -1,5 +1,6 @@
 //! The witness of `Iterator` of a box or a `&mut` of another iterator, which Rust's impls step
-//! by the impl of what they reach: the runtime's `Box.Iterator` and `MutRef.Iterator`.
+//! by the impl of what they reach: the runtime's `Box.Iterator` and `MutRef.Iterator`, and
+//! `LentIterator` where the `&mut` is the object it borrows.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
@@ -7,35 +8,45 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
+use super::runtime_type;
 use crate::SwiftCodegen;
+use crate::runtime::{LendingName, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types;
 
-/// The proof that what `proof`'s box or `&mut` reaches is an iterator, where `proof` is of
-/// `Iterator` of one, whose impl Rust's hands its steps to. A `&mut` of an object of the
-/// runtime's is the object, whose impl is the object's own.
-pub(super) fn forwarding_iterator(proof: &Proof) -> Option<&Proof> {
-    if proof.trait_ref.trait_id != TraitId::Std(StdTrait::Iterator) {
-        return None;
-    }
-    forwarded_impl(proof)
+/// How the runtime writes Rust's impls of the iterator traits for a box or a `&mut`.
+#[derive(Clone, Copy)]
+enum Forwarding {
+    /// As a member of what holds the iterator, `Box` or `MutRef`.
+    Held,
+    /// Over the object the `&mut` is.
+    Lent,
 }
 
-/// The proof of the impl of `proof`'s trait of what `proof`'s box or `&mut` reaches, which
-/// Rust's impls of the iterator traits for one hand their calls to.
-pub(super) fn forwarded_impl(proof: &Proof) -> Option<&Proof> {
-    let reached = if let Type::Std(StdType::Box, held) = &proof.trait_ref.self_ty {
-        held.first()?
-    } else if let Type::Reference {
+fn forwarding(ty: &Type) -> Option<(Forwarding, &Type)> {
+    if let Type::Std(StdType::Box, held) = ty {
+        return Some((Forwarding::Held, held.first()?));
+    }
+    let Type::Reference {
         mutable: true,
         pointee,
-    } = &proof.trait_ref.self_ty
-        && !types::mutable_reference_is_object(pointee)
-    {
-        &**pointee
-    } else {
+    } = ty
+    else {
         return None;
     };
+    if !types::mutable_reference_is_object(pointee) {
+        return Some((Forwarding::Held, pointee));
+    }
+    // An iterator of the runtime's is stepped as the class it is, behind a `&mut` too.
+    types::iterators::yielded(pointee)
+        .is_none()
+        .then_some((Forwarding::Lent, pointee))
+}
+
+/// The proof of the impl of `proof`'s trait, an iterator trait, of what `proof`'s box or `&mut`
+/// reaches, which Rust's impls of those traits for one hand their calls to.
+pub(super) fn forwarded_impl(proof: &Proof) -> Option<&Proof> {
+    let (_, reached) = forwarding(&proof.trait_ref.self_ty)?;
     proof.nested.iter().find(|nested| {
         nested.trait_ref.trait_id == proof.trait_ref.trait_id
             && nested.trait_ref.self_ty == *reached
@@ -43,40 +54,11 @@ pub(super) fn forwarded_impl(proof: &Proof) -> Option<&Proof> {
 }
 
 impl SwiftCodegen<'_> {
-    /// The witness of `Iterator` of a box or a `&mut`, `proof`, whose reached iterator's impl
-    /// `inner` proves: the runtime's `Box.Iterator` or `MutRef.Iterator`, at that impl and the
-    /// glue of the items.
+    /// The witness of `Iterator`, `DoubleEndedIterator` or `ExactSizeIterator` of a box or a
+    /// `&mut`, `proof`, whose reached iterator's impl `inner` proves: the runtime's at that impl
+    /// and the glue of the items.
     pub(super) fn forwarding_iterator_witness(
         &self,
-        proof: &Proof,
-        inner: &Proof,
-        span: SpanId,
-    ) -> Option<SwiftType> {
-        let iterator = &inner.trait_ref.self_ty;
-        let item = self
-            .reached_item(iterator)
-            .unwrap_or_else(|| Type::Projection {
-                trait_ref: Box::new(inner.trait_ref.clone()),
-                associated: AssociatedTypeId::Std(StdAssociatedType::Item),
-            });
-        Some(
-            self.swift_type(&proof.trait_ref.self_ty, Some(span))?
-                .member(
-                    "Iterator",
-                    vec![
-                        self.witness_type(inner, span)?,
-                        self.drop_glue_type(&item, span)?,
-                    ],
-                ),
-        )
-    }
-
-    /// The witness of `DoubleEndedIterator` or `ExactSizeIterator`, `name`, of a box or a
-    /// `&mut`, `proof`, whose reached iterator's impl `inner` proves: the runtime's of the box
-    /// or the borrow, at that impl and the glue of the items.
-    pub(super) fn forwarding_extension_witness(
-        &self,
-        name: &str,
         proof: &Proof,
         inner: &Proof,
         span: SpanId,
@@ -92,16 +74,24 @@ impl SwiftCodegen<'_> {
                 }),
                 associated: AssociatedTypeId::Std(StdAssociatedType::Item),
             });
-        Some(
-            self.swift_type(&proof.trait_ref.self_ty, Some(span))?
-                .member(
-                    name,
-                    vec![
-                        self.witness_type(inner, span)?,
-                        self.drop_glue_type(&item, span)?,
-                    ],
-                ),
-        )
+        let arguments = vec![
+            self.witness_type(inner, span)?,
+            self.drop_glue_type(&item, span)?,
+        ];
+        let (member, lent) = if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator) {
+            ("Iterator", LendingName::Iterator)
+        } else if proof.trait_ref.trait_id == TraitId::Std(StdTrait::DoubleEndedIterator) {
+            ("DoubleEndedIterator", LendingName::DoubleEndedIterator)
+        } else {
+            ("ExactSizeIterator", LendingName::ExactSizeIterator)
+        };
+        let (forwarding, _) = forwarding(&proof.trait_ref.self_ty)?;
+        Some(match forwarding {
+            Forwarding::Held => self
+                .swift_type(&proof.trait_ref.self_ty, Some(span))?
+                .member(member, arguments),
+            Forwarding::Lent => runtime_type(Runtime::Lending(lent), arguments),
+        })
     }
 
     /// What the iterator `ty` gives where it is known without a bound: a standard iterator's
@@ -112,7 +102,7 @@ impl SwiftCodegen<'_> {
             Type::Reference {
                 mutable: true,
                 pointee,
-            } if !types::mutable_reference_is_object(pointee) => self.reached_item(pointee),
+            } => self.reached_item(pointee),
             Type::Unit
             | Type::Never
             | Type::Bool

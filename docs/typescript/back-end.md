@@ -33,7 +33,8 @@ The standard `Deref` and `DerefMut` records for a mutable reference preserve its
 when the pointee is value-like: `Deref` reads it, while `DerefMut` lends it. For an object pointee,
 both use the object directly (`calls/places.rs`). A callable type parameter is value-like here:
 `&mut F` remains a reference object so assigning through it replaces the callable in its Rust place,
-and calling through it reads the current callable from that object.
+and calling through it reads the current callable from that object, each borrow of a borrow in turn
+(`borrowed_function`, `expressions/program_callables/borrows.rs`).
 
 Standard `Index` and `IndexMut` records similarly preserve mutable range views for sequences and
 UTF-8 text, including writes through a generic `&mut str` range and in-place ASCII case conversion.
@@ -130,6 +131,14 @@ items of an iterator stepped through a record (`Iter.turnedRecord`). `derefPlace
 what is lent to generic code turned is turned back as the call ends. Whether a type can hold one is
 asked of the type once (`holds.rs`), so a program whose generic code gives no mutable reference
 writes nothing for it.
+
+A box, a `MaybeUninit`, a `ManuallyDrop` and an `UnsafeCell` are the value they hold, so a `&mut` of
+one of a type parameter is the same `T | Ref<T>` as a `&mut T`, read by `deref` and written by
+`assignThrough` (`types/lending.rs`). A `&mut` of a boxed trait object is the object, and a `&mut` of
+a reference to one is a `Ref` of the place that holds the reference.
+
+An `if` whose condition is a boolean literal, as `cfg!` makes one, is written as the branch it takes:
+TypeScript narrows nothing in code it knows is never reached, and would refuse the other branch.
 
 ## Raw pointers
 

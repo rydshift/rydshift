@@ -67,10 +67,12 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.mutable_borrow_with_holding(base, span, boxed);
         }
         // A box is the value it holds, so what it holds is borrowed where the box is.
-        if let ExpressionKind::Deref(boxed) = &place.kind
-            && matches!(boxed.ty, Type::Std(StdType::Box, _))
+        // A trait object is that object, which nothing replaces.
+        if let ExpressionKind::Deref(holder) = &place.kind
+            && matches!(holder.ty, Type::Std(StdType::Box, _))
+            && !matches!(place.ty, Type::TraitObject(_))
         {
-            return self.mutable_borrow_with_holding(boxed, span, true);
+            return self.mutable_borrow_with_holding(holder, span, true);
         }
         if !boxed && !self.reference_is_boxed(&place.ty) {
             return if self.lent_itself(&place.ty) {
@@ -234,9 +236,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.assign_dropping(target, value, span);
             return;
         }
-        if let ExpressionKind::Deref(reference) = &target.kind
-            && self.either_reference(&reference.ty)
-        {
+        if let Some(reference) = self.written_reference(target) {
             let store = js.call(
                 self.runtime(RuntimeValue::AssignThrough),
                 [self.compile_expr(reference), value],
@@ -353,9 +353,7 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> Option<(JsExpression<'a>, AssignmentTarget<'a>)> {
         let js = &self.js;
         let value = ReferenceField::Value.as_str();
-        if let ExpressionKind::Deref(reference) = &target.kind
-            && self.either_reference(&reference.ty)
-        {
+        if let Some(reference) = self.written_reference(target) {
             let reference = js.call(
                 self.runtime(RuntimeValue::AsRef),
                 [self.compile_expr(reference)],

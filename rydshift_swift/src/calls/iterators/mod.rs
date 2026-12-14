@@ -10,7 +10,6 @@ mod methods;
 pub(in crate::calls) mod owning;
 pub(in crate::calls) mod receivers;
 mod sources;
-mod through;
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
@@ -56,7 +55,6 @@ impl<'ir> Lowering<'ir, '_> {
             return fused;
         }
         let mut values = self.operands(arguments.iter(), out)?;
-        self.called_through(function, &mut values, arguments, span, out)?;
         let mut owned = self.owned_closures(
             &mut values,
             arguments,

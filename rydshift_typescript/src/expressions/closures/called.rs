@@ -6,8 +6,6 @@ use rydshift_ir::symbol::{CallerLocation, SpanId};
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
-use super::super::super::runtime::RuntimeValue;
-use super::super::super::runtime::javascript::ReferenceField;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// A call of a callable value. One that consumes a closure which owns captured values
@@ -43,16 +41,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // itself or a `Ref` when the caller's place must be replaceable, and one to any other
         // boxed place is its `Ref`. Each borrow is read through before the call, so a preceding
         // `*function = other` is observed.
-        let mut called = self.compile_expr(callee);
-        let mut reached = &callee.ty;
-        while let Type::Reference { mutable, pointee } = reached {
-            if self.generic_reference(reached) {
-                called = js.call(self.runtime(RuntimeValue::Deref), [called]);
-            } else if *mutable && self.reference_is_boxed(pointee) {
-                called = js.member(called, ReferenceField::Value.as_str());
-            }
-            reached = pointee;
-        }
+        let called = self.borrowed_function(self.compile_expr(callee), &callee.ty);
         // An object whose trait has a function supertrait is called as the function it holds,
         // and dropped, where the call consumes it, as the object.
         let function = |object: JsExpression<'a>| {

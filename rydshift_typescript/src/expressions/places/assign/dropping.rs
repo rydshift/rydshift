@@ -81,9 +81,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 method: replaced.method,
             });
         }
-        if let ExpressionKind::Deref(reference) = &target.kind
-            && self.either_reference(&reference.ty)
-        {
+        if let Some(reference) = self.written_reference(target) {
             let reference = self.held_base(self.compile_expr(reference), &reference.ty);
             return Some(Replaced::Through(reference));
         }

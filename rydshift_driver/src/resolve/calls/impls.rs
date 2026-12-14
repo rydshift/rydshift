@@ -172,10 +172,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .collect(),
             StdItem::Hint(HintFunction::BlackBox | HintFunction::SpinLoop) => Vec::new(),
             StdItem::Library(function) => self.library_impls(function, generic_args, span),
-            // `Argument::new_debug<T: Debug>(&T)`: the bound is on `T`, which a
-            // coercion to a trait object can hide behind the argument type.
             StdItem::Fmt(FmtFunction::ArgumentNew(_)) => {
-                self.argument_new_proofs(def_id, generic_args, site, span)
+                self.argument_new_proofs(def_id, generic_args, span)
             }
             StdItem::Fmt(
                 FmtFunction::ArgumentsFromStr

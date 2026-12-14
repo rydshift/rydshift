@@ -8,7 +8,7 @@ use rydshift_ir::expression::ExpressionKind;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::Trait;
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -327,20 +327,7 @@ impl<'a> TsCodegen<'_, 'a> {
         trait_id: TraitId,
         borrowed: bool,
     ) -> JsExpression<'a> {
-        if !borrowed {
-            return record;
-        }
-        let method = match trait_id {
-            TraitId::Std(StdTrait::Iterator) => Some(IteratorMethod::BorrowedRecord),
-            TraitId::Std(StdTrait::DoubleEndedIterator) => {
-                Some(IteratorMethod::BorrowedDoubleEndedRecord)
-            }
-            TraitId::Std(StdTrait::ExactSizeIterator) => {
-                Some(IteratorMethod::BorrowedExactSizeRecord)
-            }
-            TraitId::Std(_) | TraitId::User(_) => None,
-        };
-        match method {
+        match IteratorMethod::of_held(trait_id).filter(|_| borrowed) {
             Some(method) => self.js.call(
                 self.runtime_member(RuntimeValue::Iter, method.as_str()),
                 [record],

@@ -135,7 +135,10 @@ wrapper compiles without the compiler's callbacks is compiled by rustc in the wr
     types and THIR. Selection tells the resolver which needs the back end expresses
     (`host::Reach`, from its `Capabilities`), and a call of the standard library with one of
     those is resolved as any other is (`calls/mod.rs`). A function pointer handed to the standard
-    library where it takes a callable is marked as the function it holds (`calls/pointers.rs`), and
+    library where it takes a callable is marked as the function it holds (`calls/pointers.rs`), one
+    behind any number of borrows too. A `&mut` of any other callable, or of another borrow of one,
+    is handed there as a shared borrow of the callable itself, which the library only calls
+    (`calls/struct_callables.rs`), and
     a call of a method of a trait of the crate's on a trait object is handed, after the method's
     own proofs, those of its trait's function-trait bounds (`calls/proofs.rs`). A standard
     `FromIterator` proof keeps

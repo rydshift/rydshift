@@ -7,6 +7,7 @@ use rydshift_ir::std_item::layout::LayoutFunction;
 use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;
+use super::super::expressions::properties::is_inert;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::DynRecord;
 use super::super::runtime::vec::SortLayoutField;
@@ -178,10 +179,12 @@ impl<'a> TsCodegen<'_, 'a> {
                             return self
                                 .rejected(span, "rydshift: `type_name_of_val` without its value");
                         };
-                        self.js.sequence([
-                            value,
-                            self.js.member(layout, SortLayoutField::Name.as_str()),
-                        ])
+                        let name = self.js.member(layout, SortLayoutField::Name.as_str());
+                        if is_inert(&value) {
+                            name
+                        } else {
+                            self.js.sequence([value, name])
+                        }
                     }
                     LayoutFunction::Size | LayoutFunction::Align => {
                         self.rejected(span, "rydshift: a mismatched type layout query")

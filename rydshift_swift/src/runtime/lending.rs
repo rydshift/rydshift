@@ -1,5 +1,6 @@
 //! The runtime's witnesses of what lends a `&mut`, and the place generic code holds what one
-//! lends as (`borrow/LentObjects.swift`, `borrow/GenericPlaces.swift`, `borrow/Views.swift`).
+//! lends as (`borrow/LentObjects.swift`, `borrow/GenericPlaces.swift`, `borrow/Views.swift`,
+//! `iter/LentIterator.swift`).
 
 /// A declaration of the runtime's of what is lent.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -16,6 +17,10 @@ pub(crate) enum LendingName {
     SliceLent,
     IndexedObjectLent,
     IndexedSliceLent,
+    /// `impl Iterator for &mut I` where the `&mut` is the object it borrows, and the two beside it.
+    Iterator,
+    DoubleEndedIterator,
+    ExactSizeIterator,
 }
 
 impl LendingName {
@@ -31,6 +36,9 @@ impl LendingName {
             Self::SliceLent => "SliceLent",
             Self::IndexedObjectLent => "IndexedObjectLent",
             Self::IndexedSliceLent => "IndexedSliceLent",
+            Self::Iterator => "LentIterator",
+            Self::DoubleEndedIterator => "LentDoubleEndedIterator",
+            Self::ExactSizeIterator => "LentExactSizeIterator",
         }
     }
 }

@@ -32,6 +32,7 @@ The standard library's iterators and adapters, the program's own, and what each 
 | `fixtures::iterator_splices` | held | held | not held | not held |
 | `fixtures::iterator_steps` | held | held | not held | not held |
 | `fixtures::iterator_try_fold` | held | held | not held | not held |
+| `fixtures::iterators_through_borrows` | held | held | not held | not held |
 | `fixtures::iterators` | held | held | not held | not held |
 | `fixtures::marker_adapter_impls` | held | held | not held | not held |
 | `fixtures::option_from_witness` | held | held | not held | not held |

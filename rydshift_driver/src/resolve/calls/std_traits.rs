@@ -1,15 +1,16 @@
 //! Proofs required by selected standard trait implementations.
 
 use rustc_hir::def_id::DefId;
-use rustc_middle::thir::{ExprId, ExprKind, LocalVarId, Pat, PatKind, StmtKind, Thir};
-use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, Ty, TyCtxt, TyKind};
+use rustc_middle::thir::{ExprId, ExprKind, LocalVarId, Pat, PatKind, StmtKind};
+use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
 use rustc_span::Span;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::fmt::{FmtFunction, FmtTrait};
+use rydshift_ir::std_item::item::StdItem;
 
 use super::super::body::BodyResolver;
-use super::super::paths::std_path;
+use super::super::paths::{std_key, std_path};
 use super::site::CallSite;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -55,6 +56,19 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             .collect()
     }
 
+    /// The coercion to a trait object that `id`, an argument of such a call, is or reborrows.
+    fn format_argument_coercion(&self, mut id: ExprId) -> Option<ExprId> {
+        loop {
+            match &self.thir[id].kind {
+                ExprKind::Scope { value, .. }
+                | ExprKind::Borrow { arg: value, .. }
+                | ExprKind::Deref { arg: value } => id = *value,
+                ExprKind::PointerCoercion { .. } => return Some(id),
+                _ => return None,
+            }
+        }
+    }
+
     fn format_argument_type(&self, mut id: ExprId) -> Ty<'tcx> {
         loop {
             match &self.thir[id].kind {
@@ -67,42 +81,34 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
     }
 
-    /// Proofs for `Argument::new_*`. A coercion to a trait object is not part of
-    /// the value, so a bound on that object is proved for the type before it.
+    /// Whether `id` is a field a derived `Debug` hands `debug_struct_field1_finish` or one of the
+    /// calls beside it as a trait object, which is the field itself: each field's own impl writes
+    /// it.
+    pub(in crate::resolve) fn derived_debug_field(&self, id: ExprId) -> bool {
+        let tcx = self.resolver.tcx;
+        self.thir.exprs.iter().any(|expr| {
+            let ExprKind::Call { fun, args, .. } = &expr.kind else {
+                return false;
+            };
+            args.iter()
+                .any(|argument| self.format_argument_coercion(*argument) == Some(id))
+                && matches!(self.thir[*fun].ty.kind(), TyKind::FnDef(callee, _)
+                if matches!(
+                    StdItem::parse(&std_key(tcx, *callee)),
+                    Some(StdItem::Fmt(
+                        FmtFunction::DebugStructFinish(_) | FmtFunction::DebugTupleFinish(_)
+                    ))
+                ))
+        })
+    }
+
+    /// Proofs for `Argument::new_*`, of the traits it is bound by that are no markers.
     pub(super) fn argument_new_proofs(
         &self,
         def_id: DefId,
         generic_args: GenericArgsRef<'tcx>,
-        site: &CallSite<'tcx>,
         span: Span,
     ) -> Vec<Proof> {
-        let clauses = self.argument_trait_clauses(def_id, generic_args);
-        let object_bound = clauses.iter().any(|trait_ref| {
-            formatting_trait(self.resolver.tcx, *trait_ref)
-                && type_contains_trait_object(trait_ref.self_ty())
-        });
-        let concrete = object_bound
-            .then(|| site.thir.and_then(|id| self.concrete_format_operand(id)))
-            .flatten()
-            .filter(|ty| !type_contains_trait_object(*ty));
-        clauses
-            .into_iter()
-            .filter_map(|trait_ref| {
-                let trait_ref = self.operand_trait_ref(trait_ref, concrete)?;
-                let resolved = self.resolver.resolve_trait_ref(trait_ref, span)?;
-                if matches!(resolved.trait_id, TraitId::Std(trait_id) if trait_id.is_marker()) {
-                    return None;
-                }
-                Some(self.selected_proof(trait_ref, span))
-            })
-            .collect()
-    }
-
-    fn argument_trait_clauses(
-        &self,
-        def_id: DefId,
-        generic_args: GenericArgsRef<'tcx>,
-    ) -> Vec<RustTraitRef<'tcx>> {
         let tcx = self.resolver.tcx;
         self.resolver
             .clauses(def_id, generic_args)
@@ -113,92 +119,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 self.resolver.is_user(trait_ref.def_id)
                     || StdTrait::parse(&std_path(tcx, trait_ref.def_id)).is_some()
             })
+            .filter_map(|trait_ref| {
+                let resolved = self.resolver.resolve_trait_ref(trait_ref, span)?;
+                if matches!(resolved.trait_id, TraitId::Std(trait_id) if trait_id.is_marker()) {
+                    return None;
+                }
+                Some(self.selected_proof(trait_ref, span))
+            })
             .collect()
-    }
-
-    /// Uses the concrete operand before a compiler-internal trait-object coercion when present.
-    fn operand_trait_ref(
-        &self,
-        trait_ref: RustTraitRef<'tcx>,
-        concrete: Option<Ty<'tcx>>,
-    ) -> Option<RustTraitRef<'tcx>> {
-        if !formatting_trait(self.resolver.tcx, trait_ref)
-            || !type_contains_trait_object(trait_ref.self_ty())
-        {
-            return Some(trait_ref);
-        }
-        Some(concrete.map_or(trait_ref, |concrete| {
-            RustTraitRef::new(self.resolver.tcx, trait_ref.def_id, [concrete])
-        }))
-    }
-
-    /// The call operand's type with coercions to a trait object removed.
-    fn concrete_format_operand(&self, id: ExprId) -> Option<Ty<'tcx>> {
-        let ExprKind::Call { args, .. } = &self.thir[id].kind else {
-            return None;
-        };
-        let mut current = *args.first()?;
-        let mut seen = Vec::new();
-        loop {
-            if seen.contains(&current) {
-                return None;
-            }
-            seen.push(current);
-            let step = {
-                let expr = &self.thir[current];
-                let dynamic = type_contains_trait_object(expr.ty);
-                match &expr.kind {
-                    ExprKind::Scope { value, .. }
-                    | ExprKind::ValueExpr { source: value }
-                    | ExprKind::NeverToAny { source: value }
-                    | ExprKind::ValueTypeAscription { source: value, .. }
-                    | ExprKind::PlaceTypeAscription { source: value, .. }
-                    | ExprKind::ByUse { expr: value, .. } => OperandStep::Continue(*value),
-                    ExprKind::Borrow { arg, .. }
-                    | ExprKind::Deref { arg }
-                    | ExprKind::Cast { source: arg }
-                    | ExprKind::PointerCoercion { source: arg, .. }
-                    | ExprKind::Reborrow { source: arg, .. }
-                        if dynamic =>
-                    {
-                        OperandStep::Continue(*arg)
-                    }
-                    ExprKind::Field { lhs, name, .. } if dynamic => OperandStep::Field {
-                        base: *lhs,
-                        index: name.as_usize(),
-                    },
-                    _ if dynamic => return None,
-                    _ => OperandStep::Done(expr.ty),
-                }
-            };
-            match step {
-                OperandStep::Continue(next) => current = next,
-                OperandStep::Field { base, index } => {
-                    current = self.tuple_field_operand(base, index, &mut seen)?;
-                }
-                OperandStep::Done(ty) => return Some(ty),
-            }
-        }
-    }
-
-    fn tuple_field_operand(
-        &self,
-        base: ExprId,
-        index: usize,
-        seen: &mut Vec<ExprId>,
-    ) -> Option<ExprId> {
-        let base = unwrap_operand(self.thir, base, seen)?;
-        let var = match &self.thir[base].kind {
-            ExprKind::Tuple { fields } => return fields.get(index).copied(),
-            ExprKind::VarRef { id } => *id,
-            _ => return None,
-        };
-        let initializer = self.binding_initializer(var)?;
-        let tuple = unwrap_operand(self.thir, initializer, seen)?;
-        match &self.thir[tuple].kind {
-            ExprKind::Tuple { fields } => fields.get(index).copied(),
-            _ => None,
-        }
     }
 
     pub(crate) fn binding_initializer(&self, var: LocalVarId) -> Option<ExprId> {
@@ -215,53 +143,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 .then_some(*initializer)
                 .flatten()
         })
-    }
-}
-
-enum OperandStep<'tcx> {
-    Continue(ExprId),
-    Field { base: ExprId, index: usize },
-    Done(Ty<'tcx>),
-}
-
-fn formatting_trait(tcx: TyCtxt<'_>, trait_ref: RustTraitRef<'_>) -> bool {
-    matches!(
-        StdTrait::parse(&std_path(tcx, trait_ref.def_id)),
-        Some(StdTrait::Fmt(_))
-    )
-}
-
-/// A trait object, or a reference to one. Other type constructors are not a
-/// formatting bound's self type.
-/// Whether `ty` is a trait object behind references and boxes: a box of one is no concrete
-/// operand, as the value it holds is reached through it.
-fn type_contains_trait_object(ty: Ty<'_>) -> bool {
-    match ty.kind() {
-        TyKind::Dynamic(..) => true,
-        TyKind::Ref(_, pointee, _) => type_contains_trait_object(*pointee),
-        _ => ty.boxed_ty().is_some_and(type_contains_trait_object),
-    }
-}
-
-fn unwrap_operand<'tcx>(
-    thir: &Thir<'tcx>,
-    mut id: ExprId,
-    seen: &mut Vec<ExprId>,
-) -> Option<ExprId> {
-    loop {
-        if seen.contains(&id) {
-            return None;
-        }
-        seen.push(id);
-        match &thir[id].kind {
-            ExprKind::Scope { value, .. }
-            | ExprKind::ValueExpr { source: value }
-            | ExprKind::NeverToAny { source: value }
-            | ExprKind::ValueTypeAscription { source: value, .. }
-            | ExprKind::PlaceTypeAscription { source: value, .. }
-            | ExprKind::ByUse { expr: value, .. } => id = *value,
-            _ => return Some(id),
-        }
     }
 }
 

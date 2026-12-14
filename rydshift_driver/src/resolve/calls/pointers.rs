@@ -70,7 +70,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
 }
 
 /// `operand`, a function pointer, as the function it holds.
-fn pointer_function(operand: Expression) -> Expression {
+pub(super) fn pointer_function(operand: Expression) -> Expression {
     let Type::Function {
         params,
         output,

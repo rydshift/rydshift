@@ -44,7 +44,7 @@ pub(crate) mod passed;
 mod paths;
 mod proc_macro;
 mod process;
-mod provided;
+pub(crate) mod provided;
 mod ranges;
 mod reads;
 mod slices;

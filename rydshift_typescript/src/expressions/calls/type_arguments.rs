@@ -131,8 +131,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     .callable_parameter_type(&parameter, parent, &function.generics)
                     .is_some();
                 match argument {
-                    Type::Reference { pointee, .. } if callable => {
-                        self.generic_argument_type(pointee)
+                    Type::Reference { .. } if callable => {
+                        self.generic_argument_type(argument.peel_references())
                     }
                     _ => self.generic_argument_type(argument),
                 }

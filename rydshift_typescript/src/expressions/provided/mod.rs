@@ -6,7 +6,7 @@ mod fallbacks;
 mod links;
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
-use rydshift_ir::call::{Call, ProofSource, ProvidedCall};
+use rydshift_ir::call::{Call, ProvidedCall};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::provided::ProvidedMethod;
@@ -39,12 +39,7 @@ impl<'a> TsCodegen<'_, 'a> {
         output: &Type,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        if RUNTIME_CARRIED.contains(&provided.method)
-            || !matches!(
-                provided.receiver.source,
-                ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
-            )
-        {
+        if RUNTIME_CARRIED.contains(&provided.method) {
             return None;
         }
         let site = Site {

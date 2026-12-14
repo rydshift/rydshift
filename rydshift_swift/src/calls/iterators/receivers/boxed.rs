@@ -44,6 +44,7 @@ impl Lowering<'_, '_> {
     /// is handed, and the type of the iterator it steps: a box forwards these to what it holds,
     /// whose place the first two step and the last reads; and `size_hint` takes a shared
     /// borrow, which is the iterator, unless it borrows a `&mut` of one, whose referent it reads.
+    /// A borrow of a borrow is stepped as the innermost one is.
     pub(in crate::calls::iterators) fn unboxed_receiver<'ty>(
         &mut self,
         value: SwiftExpression,
@@ -51,8 +52,8 @@ impl Lowering<'_, '_> {
         read: bool,
         span: SpanId,
     ) -> Option<(SwiftExpression, &'ty Type)> {
+        let (mut held, innermost) = innermost_borrow(value, ty);
         let mut held_type = ty.peel_references();
-        let mut held = value;
         let mut boxed = false;
         while let Type::Std(StdType::Box, parts) = held_type
             && let Some(inner) = parts.first()
@@ -66,17 +67,29 @@ impl Lowering<'_, '_> {
         }
         if read
             && let Type::Reference {
-                mutable: false,
-                pointee,
-            } = ty
-            && let Type::Reference {
                 mutable: true,
-                pointee: lent,
-            } = &**pointee
-            && !mutable_reference_is_object(lent)
+                pointee,
+            } = innermost
+            && !mutable_reference_is_object(pointee)
         {
             held = held.member("value");
         }
         Some((held, held_type))
     }
+}
+
+/// `value`, of `ty`, through every borrow of another borrow: the innermost one, and its type.
+pub(super) fn innermost_borrow(
+    mut value: SwiftExpression,
+    mut ty: &Type,
+) -> (SwiftExpression, &Type) {
+    while let Type::Reference { mutable, pointee } = ty
+        && matches!(**pointee, Type::Reference { .. })
+    {
+        if *mutable && !mutable_reference_is_object(pointee) {
+            value = value.member("value");
+        }
+        ty = pointee;
+    }
+    (value, ty)
 }

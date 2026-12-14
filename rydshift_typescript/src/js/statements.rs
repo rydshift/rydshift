@@ -31,6 +31,13 @@ impl<'a> Js<'a> {
         consequent: Vec<Statement<'a>>,
         alternate: Option<Vec<Statement<'a>>>,
     ) -> Statement<'a> {
+        // TypeScript narrows nothing in code it finds unreachable, which then does not type-check:
+        // the branch a literal never takes is left out.
+        let alternate = match &test {
+            Expression::BooleanLiteral(taken) if taken.value => None,
+            Expression::BooleanLiteral(_) => return self.block(alternate.unwrap_or_default()),
+            _ => alternate,
+        };
         let alternate = alternate.map(|body| self.block_or_if(body));
         Statement::new_if_statement(SPAN, test, self.block(consequent), alternate, self)
     }

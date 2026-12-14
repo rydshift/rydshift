@@ -4,7 +4,6 @@ use super::super::TsCodegen;
 use super::super::format::StdCall;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::iterator::{FuseEnd, IterMethod};
-use super::super::runtime::javascript::ReferenceField;
 use super::iterator_functions::{
     compares_iterators, consumes_iterator, hands_item_glue, is_source, iter_method,
 };
@@ -211,17 +210,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.adapter_type_arguments(function, output),
                 std::iter::once(receiver).chain(arguments),
             );
-        }
-        if function == IterFunction::Map
-            && let Some(Type::Reference {
-                mutable: true,
-                pointee,
-            }) = source_arguments.get(1).map(|argument| &argument.ty)
-            && self.reference_is_boxed(pointee)
-            && let Some(callback) = arguments.first_mut()
-        {
-            let reference = std::mem::replace(callback, self.js.null());
-            *callback = self.js.member(reference, ReferenceField::Value.as_str());
         }
         // A `String` held as an object is collected as `FromIterator` of what the items are
         // grows it.

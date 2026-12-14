@@ -161,7 +161,12 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             let (held, inner) = Self::opened(held, made, origin);
             let value = if self.turned_reference(declared, actual, origin) {
-                js.call(self.runtime(RuntimeValue::DerefPlace), [value])
+                // A guard has the shape of a reference object, and is no place.
+                js.call_typed(
+                    self.runtime(RuntimeValue::DerefPlace),
+                    vec![self.compile_type(actual)],
+                    [value],
+                )
             } else {
                 value
             };

@@ -233,18 +233,22 @@ export function objectRecord<O extends IteratorObject<T, P>, T, P extends number
   };
 }
 
-/** A shared or mutable cell guard, both of which expose what they guard as `v`. */
+/** A shared or mutable cell guard or the place of a borrow, which expose what they hold as `v`. */
 export interface BorrowGuard<I> {
   readonly v: I;
 }
 
-/** An iterator record called with the mutable guard that guards its iterator. */
+/** An iterator record called with what holds its iterator: a mutable guard, or the place of a `&mut`. */
 export function borrowedRecord<I, T, P extends number | bigint>(
   record: IteratorRecord<I, T, P>,
 ): IteratorRecord<BorrowGuard<I>, T, P> {
-  const { sizeHint, nextBack, len, count, last, nth, fold, rfold, tryFold, tryRfold } = record;
+  const { sizeHint, nextBack, len, isEmpty, count, last, nth, nthBack, advanceBy, advanceBackBy, fold, rfold, tryFold, tryRfold } = record;
   return {
     next: (guard, at) => record.next(guard.v, at),
+    isEmpty: isEmpty === undefined ? undefined : (guard, at) => isEmpty(guard.v, at),
+    ...(nthBack === undefined ? {} : { nthBack: (guard: BorrowGuard<I>, index: P, at?: Location) => nthBack(guard.v, index, at) }),
+    ...(advanceBy === undefined ? {} : { advanceBy: (guard: BorrowGuard<I>, count: P, at?: Location) => advanceBy(guard.v, count, at) }),
+    ...(advanceBackBy === undefined ? {} : { advanceBackBy: (guard: BorrowGuard<I>, count: P, at?: Location) => advanceBackBy(guard.v, count, at) }),
     sizeHint: sizeHint === undefined ? undefined : (guard, at) => sizeHint(guard.v, at),
     nextBack: nextBack === undefined ? undefined : (guard, at) => nextBack(guard.v, at),
     len: len === undefined ? undefined : (guard, at) => len(guard.v, at),
@@ -279,28 +283,31 @@ export function borrowedRecord<I, T, P extends number | bigint>(
   };
 }
 
-export interface DoubleEndedRecord<I, T> {
-  readonly nextBack?: ((iterator: I) => Option<T>) | undefined;
+export type DoubleEndedRecord<I, T, P extends number | bigint> = Pick<IteratorRecord<I, T, P>, "nextBack" | "nthBack" | "advanceBackBy">;
+
+/** A double-ended iterator extension called with what holds its iterator. */
+export function borrowedDoubleEndedRecord<I, T, P extends number | bigint>(
+  record: DoubleEndedRecord<I, T, P>,
+): DoubleEndedRecord<BorrowGuard<I>, T, P> {
+  const { nextBack, nthBack, advanceBackBy } = record;
+  return {
+    nextBack: nextBack === undefined ? undefined : (guard, at) => nextBack(guard.v, at),
+    ...(nthBack === undefined ? {} : { nthBack: (guard: BorrowGuard<I>, index: P, at?: Location) => nthBack(guard.v, index, at) }),
+    ...(advanceBackBy === undefined ? {} : { advanceBackBy: (guard: BorrowGuard<I>, count: P, at?: Location) => advanceBackBy(guard.v, count, at) }),
+  };
 }
 
-/** A double-ended iterator extension called with its iterator's mutable guard. */
-export function borrowedDoubleEndedRecord<I, T>(
-  record: DoubleEndedRecord<I, T>,
-): DoubleEndedRecord<BorrowGuard<I>, T> {
-  const { nextBack } = record;
-  return { nextBack: nextBack === undefined ? undefined : (guard) => nextBack(guard.v) };
-}
+export type ExactSizeRecord<I, P extends number | bigint> = Pick<IteratorRecord<I, unknown, P>, "len" | "isEmpty">;
 
-export interface ExactSizeRecord<I, P extends number | bigint> {
-  readonly len?: ((iterator: I, at?: Location) => P) | undefined;
-}
-
-/** An exact-size iterator extension called with its iterator's mutable guard. */
+/** An exact-size iterator extension called with what holds its iterator. */
 export function borrowedExactSizeRecord<I, P extends number | bigint>(
   record: ExactSizeRecord<I, P>,
 ): ExactSizeRecord<BorrowGuard<I>, P> {
-  const { len } = record;
-  return { len: len === undefined ? undefined : (guard, at) => len(guard.v, at) };
+  const { len, isEmpty } = record;
+  return {
+    len: len === undefined ? undefined : (guard, at) => len(guard.v, at),
+    isEmpty: isEmpty === undefined ? undefined : (guard, at) => isEmpty(guard.v, at),
+  };
 }
 
 export function fromRecord<I, T>(iterator: I, record: IteratorRecord<I, T>, dropIterator?: (iterator: I) => void): RecordIter<I, T> {

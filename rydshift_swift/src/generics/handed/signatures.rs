@@ -11,7 +11,7 @@ use crate::swift::Type as SwiftType;
 impl SwiftCodegen<'_> {
     /// What a value of `ty` takes and gives, where it is a function value or a box of or a
     /// reference to one, as Rust's impls of the function traits for each reach the function.
-    pub(in crate::generics) fn called_signature(&self, ty: &Type) -> Option<(Tys, Type)> {
+    pub(crate) fn called_signature(&self, ty: &Type) -> Option<(Tys, Type)> {
         match ty {
             Type::Std(StdType::Box, held) => {
                 held.first().and_then(|inner| self.called_signature(inner))

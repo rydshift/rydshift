@@ -1,5 +1,5 @@
-//! Bitflags computed once per interned type node so parameter, projection, function, and
-//! trait-object queries run in O(1) without walking concrete subtrees.
+//! Bitflags computed once per interned type node so parameter, projection and
+//! function queries run in O(1) without walking concrete subtrees.
 
 use crate::call::ConstArgument;
 use crate::generics::{GenericArgument, TraitRef};
@@ -15,8 +15,7 @@ impl TypeFlags {
     pub const HAS_TYPE_PARAM: Self = Self(1 << 0);
     pub const HAS_CONST_PARAM: Self = Self(1 << 1);
     pub const HAS_PROJECTION: Self = Self(1 << 2);
-    pub const HAS_TRAIT_OBJECT: Self = Self(1 << 3);
-    pub const HAS_FUNCTION: Self = Self(1 << 4);
+    pub const HAS_FUNCTION: Self = Self(1 << 3);
 
     pub const fn union(self, other: Self) -> Self {
         Self(self.0 | other.0)
@@ -40,10 +39,6 @@ impl TypeFlags {
 
     pub const fn has_projection(self) -> bool {
         self.intersects(Self::HAS_PROJECTION)
-    }
-
-    pub const fn has_trait_object(self) -> bool {
-        self.intersects(Self::HAS_TRAIT_OBJECT)
     }
 
     pub const fn has_function(self) -> bool {
@@ -80,16 +75,12 @@ impl TypeFlags {
                     .union(params.flags())
                     .union(output.flags());
                 if let Captures::Owned(owned) = captures {
-                    // Preserve `Type::contains_trait_object`'s semantics: `captures` contributes
-                    // parameter/projection/function flags, not `HAS_TRAIT_OBJECT`.
-                    let owned_flags = Self(owned.flags().0 & !Self::HAS_TRAIT_OBJECT.0);
-                    flags = flags.union(owned_flags);
+                    flags = flags.union(owned.flags());
                 }
                 flags
             }
             Type::TraitObject(object) => {
-                let mut flags =
-                    Self::HAS_TRAIT_OBJECT.union(Self::of_generic_arguments(&object.arguments));
+                let mut flags = Self::of_generic_arguments(&object.arguments);
                 for (_, associated) in &object.associated {
                     flags = flags.union(Self::of_type(associated));
                 }

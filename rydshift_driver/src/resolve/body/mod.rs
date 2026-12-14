@@ -375,7 +375,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                     let value = initializer.map(|initializer| self.expr(initializer));
                     let consumed = self.pattern_consumes(pattern);
                     let declared = pattern;
-                    let pattern = self.pattern_for_initializer(pattern, value.as_ref());
+                    let pattern = self.pattern(pattern);
                     self.extend_local(declared, *remainder_scope);
                     let initializer = match (*initializer, value) {
                         (Some(id), Some(value)) => {

@@ -65,7 +65,8 @@ nothing to drop that calls it (`generics/handed.rs`). Where generic code calls t
 bound, an ordinary callable is wrapped at that boundary to accept and ignore the two caller
 locations; a tracked callable keeps them and observes the function-trait location. Clone and copy
 witnesses handed for the bound are adapted to that same located wrapper. A borrow of a callable
-parameter already carrying those locations is handed on without a second adaptation.
+parameter already carrying those locations is handed on without a second adaptation. A call through a
+borrow of a borrow opens each in turn (`body/closures/called.rs`).
 
 A `&mut` of a function handed where the callee holds an `Owning`, which it may keep or give back, is
 an `Owning` that reads the borrow at each call and keeps it (`generics/crossed/lent_functions.rs`,

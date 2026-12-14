@@ -4,7 +4,7 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, TypeFlags, TypeVisitableExt};
 use rustc_span::Span;
-use rydshift_ir::call::{MethodArguments, ProvidedCall};
+use rydshift_ir::call::{MethodArguments, ProofSource, ProvidedCall};
 use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 
@@ -12,8 +12,8 @@ use crate::resolve::body::BodyResolver;
 use crate::resolve::layouts::DemandKind;
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
-    /// What a call of `def_id` at `generic_args` with `operands` hands an impl's own of it, where it is a provided
-    /// method of an iterator trait whose `Self` only a bound knows: a receiver of a known type
+    /// What a call of `def_id` at `generic_args` with `operands` hands an impl's own of it, where
+    /// it is a provided method of an iterator trait whose `Self` only a bound knows: a receiver of a known type
     /// reaches the impl it has, which the call names itself.
     pub(super) fn provided_call(
         &self,
@@ -41,6 +41,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             RustTraitRef::from_assoc(self.resolver.tcx, trait_def, generic_args),
             span,
         );
+        // Only a bound's impl is one the call cannot name.
+        if !matches!(
+            receiver.source,
+            ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
+        ) {
+            return None;
+        }
         let arguments = MethodArguments {
             type_arguments: generic_args.types().map(|ty| self.ty(ty, span)).collect(),
             const_arguments: self

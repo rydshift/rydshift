@@ -6,7 +6,7 @@
 
 mod fallbacks;
 
-use rydshift_ir::call::{Call, ProofSource, ProvidedCall, TraitId};
+use rydshift_ir::call::{Call, ProvidedCall, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::provided::ProvidedMethod;
@@ -22,13 +22,9 @@ use crate::provided::CARRIED;
 use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
 
 /// Whether a call of `provided` reaches an impl's own of it by its witness's requirement: one the
-/// runtime does not carry, through a bound, whose impl only the caller knows.
-pub(super) fn reaches_own(provided: &ProvidedCall) -> bool {
+/// runtime does not carry.
+pub(crate) fn reaches_own(provided: &ProvidedCall) -> bool {
     !CARRIED.contains(&provided.method)
-        && matches!(
-            provided.receiver.source,
-            ProofSource::EnclosingBound { .. } | ProofSource::AssociatedTypeBound { .. }
-        )
 }
 
 /// A call through a bound of a provided method, as each branch of it lowers it.

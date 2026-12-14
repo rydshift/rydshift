@@ -4,6 +4,7 @@ Closures, what they capture, function pointers, and closures handed through gene
 
 | Fixture | TypeScript | Swift | Kotlin | C# |
 | --- | --- | --- | --- | --- |
+| `fixtures::borrowed_callables` | held | held | not held | not held |
 | `fixtures::bounded_crossings` | held | held | not held | not held |
 | `fixtures::callable_bound_steps` | held | held | not held | not held |
 | `fixtures::callable_supertraits` | held | held | not held | not held |

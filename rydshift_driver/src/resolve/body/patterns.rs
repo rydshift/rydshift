@@ -7,7 +7,7 @@ use rustc_middle::thir::{Pat, PatKind, PatRangeBoundary};
 use rustc_middle::ty::{Ty, TyKind, Value};
 use rustc_span::Span;
 use rydshift_ir::constructor::StdConstructor;
-use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
+use rydshift_ir::expression::Literal;
 use rydshift_ir::pattern::{
     BindingRead, Pattern, ReferenceMutability, SliceKind, SliceRest, SliceRestView,
 };
@@ -369,43 +369,6 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             rest,
             suffix: suffix.iter().map(|pattern| self.pattern(pattern)).collect(),
         }
-    }
-
-    pub(super) fn pattern_for_initializer(
-        &mut self,
-        pattern: &Pat<'tcx>,
-        initializer: Option<&Expression>,
-    ) -> Pattern {
-        if let (
-            PatKind::Binding {
-                var,
-                name,
-                mode,
-                subpattern: None,
-                ..
-            },
-            Some(initializer),
-        ) = (&pattern.kind, initializer)
-            && initializer.ty.contains_trait_object()
-        {
-            let concrete_ty = if let ExpressionKind::Tuple(fields) = &initializer.kind {
-                Type::Tuple(fields.iter().map(|field| field.ty.clone()).collect())
-            } else {
-                initializer.ty.clone()
-            };
-            let local = self.declare(
-                Some(*var),
-                name.as_str(),
-                concrete_ty,
-                mode.1.is_mut(),
-                pattern.span,
-            );
-            return Pattern::Binding {
-                local,
-                read: self.binding_read(mode.0, pattern.ty, pattern.span),
-            };
-        }
-        self.pattern(pattern)
     }
 
     fn constant_pattern(&self, value: Value<'tcx>, span: Span) -> Option<Pattern> {

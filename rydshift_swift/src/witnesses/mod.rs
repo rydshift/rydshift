@@ -215,10 +215,9 @@ impl SwiftCodegen<'_> {
             // A standard iterator is stepped by its own `next`.
             ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
-                    && let Some(item) =
-                        types::iterators::yielded(proof.trait_ref.self_ty.peel_references()) =>
+                    && let iterator = iterables::held_iterator(&proof.trait_ref.self_ty)
+                    && let Some(item) = types::iterators::yielded(iterator) =>
             {
-                let iterator = proof.trait_ref.self_ty.peel_references();
                 // One behind a `&mut` is Rust's `impl Iterator for &mut I`, whose consumers leave
                 // it to its owner.
                 if matches!(
@@ -237,7 +236,10 @@ impl SwiftCodegen<'_> {
                 }
             }
             // A box or a `&mut` is an iterator by the impl of what it reaches.
-            ProofSource::Standard if let Some(inner) = forwarded::forwarding_iterator(proof) => {
+            ProofSource::Standard
+                if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Iterator)
+                    && let Some(inner) = forwarded::forwarded_impl(proof) =>
+            {
                 self.forwarding_iterator_witness(proof, inner, span)
             }
             ProofSource::Standard

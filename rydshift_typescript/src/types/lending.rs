@@ -1,11 +1,12 @@
 //! How a mutable borrow is held: as a reference object, or as what it refers to.
 
 use rydshift_ir::call::TraitId;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::TsCodegen;
-use super::boxed::boxed_mutable_reference;
+use super::boxed::{boxed_mutable_reference, held_value};
 use super::held_as_runtime_hasher;
 
 /// Whether a bound by `trait_id` says the type is stepped or hashed into.
@@ -53,6 +54,23 @@ impl TsCodegen<'_, '_> {
     pub(crate) fn either_reference(&self, ty: &Type) -> bool {
         self.generic_reference(ty)
             || matches!(ty, Type::Reference { mutable: true, pointee } if self.lent_itself(pointee))
+    }
+
+    /// The reference generic code writes `target` through, a place or an object: the one it
+    /// dereferences, or that of a box or another wrapper that is the value it holds.
+    pub(crate) fn written_reference<'target>(
+        &self,
+        target: &'target Expression,
+    ) -> Option<&'target Expression> {
+        let ExpressionKind::Deref(reference) = &target.kind else {
+            return None;
+        };
+        if self.either_reference(&reference.ty) {
+            return Some(reference);
+        }
+        (held_value(&reference.ty) != &reference.ty)
+            .then(|| self.written_reference(reference))
+            .flatten()
     }
 
     /// Whether `ty` is a type parameter or an associated type that stands for an iterator or a

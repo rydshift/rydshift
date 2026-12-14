@@ -312,7 +312,7 @@ impl SwiftCodegen<'_> {
         let ty = held_iterator(&proof.trait_ref.self_ty);
         // A box or a `&mut` of an iterator steps it from the back by what it reaches.
         if let Some(inner) = super::forwarded::forwarded_impl(proof) {
-            return self.forwarding_extension_witness("DoubleEndedIterator", proof, inner, span);
+            return self.forwarding_iterator_witness(proof, inner, span);
         }
         let Some(item) = yielded(ty) else {
             self.error(
@@ -345,7 +345,7 @@ impl SwiftCodegen<'_> {
         let ty = held_iterator(&proof.trait_ref.self_ty);
         // A box or a `&mut` of an iterator asks what it reaches its length.
         if let Some(inner) = super::forwarded::forwarded_impl(proof) {
-            return self.forwarding_extension_witness("ExactSizeIterator", proof, inner, span);
+            return self.forwarding_iterator_witness(proof, inner, span);
         }
         let Some(item) = yielded(ty) else {
             self.error(
@@ -465,7 +465,7 @@ impl SwiftCodegen<'_> {
 }
 
 /// The iterator `ty` is: a `&mut` of an iterator of the runtime's is the iterator object.
-fn held_iterator(ty: &Type) -> &Type {
+pub(super) fn held_iterator(ty: &Type) -> &Type {
     match ty {
         Type::Reference {
             mutable: true,

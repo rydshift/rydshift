@@ -47,6 +47,7 @@ impl<'a> TsCodegen<'_, 'a> {
             })
         {
             let record = self.iterator_record(inner, span)?;
+            let record = self.record_through_place(pointee, bound.trait_ref.trait_id, record);
             // Of an unsized iterator, Rust's folds of the borrow run over its `next`.
             let sized = self.js.bool(!matches!(**pointee, Type::TraitObject(_)));
             return Some(self.js.call(

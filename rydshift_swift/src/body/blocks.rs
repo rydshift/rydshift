@@ -28,6 +28,16 @@ impl Bound {
     }
 }
 
+/// Whether `place` is a place of its own, which a borrow of it may be named as: a borrow of a value
+/// made there holds it.
+fn borrows_place(place: &Expression) -> bool {
+    place.place_step().is_some()
+        || matches!(
+            place.kind,
+            ExpressionKind::Static(_) | ExpressionKind::StaticMut(_)
+        )
+}
+
 impl<'ir> Lowering<'ir, '_> {
     /// The statements of `block`, then its value where `dest` says.
     pub(crate) fn block(
@@ -339,6 +349,7 @@ impl<'ir> Lowering<'ir, '_> {
                 mutable: true,
                 place,
             } = &initializer.kind
+            && borrows_place(place)
         {
             let target = self.place(place, out)?;
             self.declare_inout_alias(local, target);

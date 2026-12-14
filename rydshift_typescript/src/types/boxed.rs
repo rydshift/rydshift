@@ -9,6 +9,20 @@ use rydshift_ir::types::Type;
 
 use super::super::index::CrateIndex;
 
+/// The value `ty` is at run time: what a box, a `MaybeUninit`, a `ManuallyDrop` or an `UnsafeCell`
+/// holds, through any number of them.
+pub fn held_value(ty: &Type) -> &Type {
+    if let Type::Std(
+        StdType::Box | StdType::MaybeUninit | StdType::ManuallyDrop | StdType::UnsafeCell,
+        held,
+    ) = ty
+        && let Some(held) = held.first()
+    {
+        return held_value(held);
+    }
+    ty
+}
+
 pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
     // A borrow is of what another place holds: writing through a `&mut` of one makes it borrow
     // another, and leaves what it borrowed as it is. One of what only the runtime steps or

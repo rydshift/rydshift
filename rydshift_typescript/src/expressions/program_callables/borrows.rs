@@ -2,12 +2,15 @@
 //! calls what the borrow's place holds, which carries the borrow. One handed alone to a call that
 //! keeps nothing of it is the function itself, which its place cannot hold another of meanwhile.
 
+use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::types::Type;
 
 use super::super::super::TsCodegen;
 use super::{Called, Turning};
 use crate::index::FunctionDeclaration;
+use crate::runtime::RuntimeValue;
+use crate::runtime::javascript::ReferenceField;
 
 /// What generic code does with a value it takes as a function.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -17,7 +20,24 @@ pub(in crate::expressions) enum Keeping {
     CallsOnly,
 }
 
-impl TsCodegen<'_, '_> {
+impl<'a> TsCodegen<'_, 'a> {
+    /// The function `value`, a borrow of one of `ty`, reaches through each borrow.
+    pub(in crate::expressions) fn borrowed_function(
+        &self,
+        mut value: JsExpression<'a>,
+        mut ty: &Type,
+    ) -> JsExpression<'a> {
+        while let Type::Reference { mutable, pointee } = ty {
+            if self.generic_reference(ty) {
+                value = self.js.call(self.runtime(RuntimeValue::Deref), [value]);
+            } else if *mutable && self.reference_is_boxed(pointee) {
+                value = self.js.member(value, ReferenceField::Value.as_str());
+            }
+            ty = pointee;
+        }
+        value
+    }
+
     /// Whether `ty` is a `&mut` whose place holds a function, through any number of borrows.
     pub(in crate::expressions) fn callable_borrow(&self, ty: &Type) -> bool {
         matches!(ty, Type::Reference { mutable: true, pointee }

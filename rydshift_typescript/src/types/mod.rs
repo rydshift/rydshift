@@ -21,7 +21,7 @@ use rydshift_ir::types::{AssociatedTypeId, Cloning, IntType, StdAssociatedType, 
 use super::TsCodegen;
 use super::runtime::types::RuntimeType;
 use crate::decisions::IntegerHolding;
-use boxed::written_by_runtime;
+use boxed::{held_value, written_by_runtime};
 use known::Computed;
 
 /// `(usize, Option<usize>)`, what `Iterator::size_hint` gives.
@@ -127,12 +127,12 @@ impl<'a> TsCodegen<'_, 'a> {
     /// Whether `ty` is a mutable reference to a type parameter or an associated type. Generic
     /// code cannot know whether its caller holds such a value behind a reference object or as
     /// an object in place, so the reference is either, and is read and written through the
-    /// runtime.
+    /// runtime. A borrow of a wrapper that is the value it holds is one of that value.
     pub(crate) fn generic_reference(&self, ty: &Type) -> bool {
         matches!(
             ty,
             Type::Reference { mutable: true, pointee }
-                if matches!(pointee.as_ref(), Type::Parameter(_) | Type::Projection { .. })
+                if matches!(held_value(pointee), Type::Parameter(_) | Type::Projection { .. })
                     && self.reference_is_boxed(pointee)
         )
     }

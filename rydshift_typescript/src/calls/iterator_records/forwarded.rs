@@ -2,7 +2,7 @@
 //! `&mut I` to `I`'s, and a trait object through its vtable.
 
 use oxc_ast::ast::Expression as JsExpression;
-use rydshift_ir::call::{Proof, ProofSource};
+use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -21,24 +21,52 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn borrowed_local_iterator(
         &self,
         bound: &Proof,
-        mut record: JsExpression<'a>,
+        record: JsExpression<'a>,
     ) -> JsExpression<'a> {
         if !matches!(bound.source, ProofSource::Local(_)) {
             return record;
         }
-        let mut borrowed = &bound.trait_ref.self_ty;
-        while let Type::Reference {
+        self.borrowed_record(&bound.trait_ref.self_ty, bound.trait_ref.trait_id, record)
+    }
+
+    fn borrowed_record(
+        &self,
+        borrowed: &Type,
+        trait_id: TraitId,
+        record: JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        let Type::Reference {
             mutable: true,
             pointee,
         } = borrowed
-        {
-            record = self.js.call(
-                self.runtime_member(RuntimeValue::Iter, IteratorMethod::MutRefRecord.as_str()),
-                [record, self.js.bool(true)],
-            );
-            borrowed = pointee;
-        }
-        record
+        else {
+            return record;
+        };
+        let record = self.borrowed_record(pointee, trait_id, record);
+        let record = self.record_through_place(pointee, trait_id, record);
+        self.js.call(
+            self.runtime_member(RuntimeValue::Iter, IteratorMethod::MutRefRecord.as_str()),
+            [record, self.js.bool(true)],
+        )
+    }
+
+    /// `record`, of `pointee`, as a `&mut` of it reaches it: through the place that holds a borrow,
+    /// which a borrow of one is.
+    pub(super) fn record_through_place(
+        &self,
+        pointee: &Type,
+        trait_id: TraitId,
+        record: JsExpression<'a>,
+    ) -> JsExpression<'a> {
+        let placed = matches!(pointee, Type::Reference { mutable: true, .. })
+            && self.reference_is_boxed(pointee);
+        let Some(method) = IteratorMethod::of_held(trait_id).filter(|_| placed) else {
+            return record;
+        };
+        self.js.call(
+            self.runtime_member(RuntimeValue::Iter, method.as_str()),
+            [record],
+        )
     }
 
     /// The record of a standard impl of `DoubleEndedIterator` or `ExactSizeIterator` for an
@@ -69,7 +97,11 @@ impl<'a> TsCodegen<'_, 'a> {
                     && nested.trait_ref.self_ty == *held
             })
         {
-            return self.trait_record(inner, span);
+            let record = self.trait_record(inner, span)?;
+            if !matches!(bound.trait_ref.self_ty, Type::Reference { .. }) {
+                return Some(record);
+            }
+            return Some(self.record_through_place(held, bound.trait_ref.trait_id, record));
         }
         // A double-ended or exact-size object steps what it holds through its vtable, which
         // holds that trait's own method by its name.

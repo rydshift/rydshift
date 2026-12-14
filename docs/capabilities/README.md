@@ -40,7 +40,7 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | --- | --- | --- | --- | --- |
 | [Async](async.md) | 16 of 16 | 16 of 16 | 0 of 16 | 0 of 16 |
 | [Boxes, cells and copy-on-write](cells.md) | 9 of 9 | 9 of 9 | 0 of 9 | 0 of 9 |
-| [Closures and function values](closures.md) | 37 of 37 | 37 of 37 | 0 of 37 | 0 of 37 |
+| [Closures and function values](closures.md) | 38 of 38 | 38 of 38 | 0 of 38 | 0 of 38 |
 | [Collections and slices](collections.md) | 62 of 62 | 62 of 62 | 0 of 62 | 0 of 62 |
 | [Crates, dependencies and layouts](crates.md) | 31 of 31 | 31 of 31 | 0 of 31 | 0 of 31 |
 | [Drops and ownership](drops.md) | 62 of 62 | 62 of 62 | 0 of 62 | 0 of 62 |
@@ -49,16 +49,16 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Formatting](formatting.md) | 22 of 22 | 22 of 22 | 0 of 22 | 0 of 22 |
 | [Integers and floats](numbers.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Islands](islands.md) | 118 of 118 | 118 of 118 | 0 of 118 | 0 of 118 |
-| [Iterators](iterators.md) | 66 of 66 | 66 of 66 | 0 of 66 | 0 of 66 |
-| [Memory, layouts and pointers](memory.md) | 37 of 37 | 37 of 37 | 0 of 37 | 0 of 37 |
+| [Iterators](iterators.md) | 67 of 67 | 67 of 67 | 0 of 67 | 0 of 67 |
+| [Memory, layouts and pointers](memory.md) | 38 of 38 | 38 of 38 | 0 of 38 | 0 of 38 |
 | [Panics, binaries and exit status](panics.md) | 72 of 72 | 72 of 72 | 0 of 72 | 0 of 72 |
 | [Patterns](patterns.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Platforms and projects](platforms.md) | 18 of 18 | 39 of 39 | n/a | n/a |
 | [Rejections](rejections.md) | 55 of 55 | 47 of 47 | 0 of 30 | 0 of 30 |
 | [Text](text.md) | 17 of 17 | 17 of 17 | 0 of 17 | 0 of 17 |
 | [Threads and atomics](threads.md) | 20 of 20 | 20 of 20 | 0 of 20 | 0 of 20 |
-| [Traits, generics and trait objects](traits.md) | 152 of 152 | 152 of 152 | 0 of 152 | 0 of 152 |
+| [Traits, generics and trait objects](traits.md) | 154 of 154 | 154 of 154 | 0 of 154 | 0 of 154 |
 | [Translation settings and decisions](settings.md) | 36 of 36 | 21 of 21 | 0 of 20 | 0 of 20 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
-| Total | 1013 of 1013 | 1011 of 1011 | 0 of 954 | 0 of 954 |
+| Total | 1018 of 1018 | 1016 of 1016 | 0 of 959 | 0 of 959 |
 <!-- capabilities: end -->

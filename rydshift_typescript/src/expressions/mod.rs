@@ -58,7 +58,8 @@ use values::AdtParts;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub fn expression(&self, expression: &Expression) -> JsExpression<'a> {
-        if self.reject_unsupported_move(expression) {
+        // What is computed of a place may stand at the place's span, and moves nothing out of it.
+        if expression.place_step().is_some() && self.reject_unsupported_move(expression) {
             return self.js.undefined();
         }
         // Each expression hands on its own caller's location, so one among a call's operands

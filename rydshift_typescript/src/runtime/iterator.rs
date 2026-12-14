@@ -1,5 +1,8 @@
 //! Runtime iterator static members and record fields.
 
+use rydshift_ir::call::TraitId;
+use rydshift_ir::std_item::StdTrait;
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum IteratorMethod {
     FromRecord,
@@ -15,7 +18,8 @@ pub enum IteratorMethod {
     ObjectMembers,
     /// The record of `impl Iterator for &mut I`, made of `I`'s.
     MutRefRecord,
-    /// An iterator record called through a `RefMut` of its iterator.
+    /// An iterator record called through what holds its iterator: a `RefMut`, or the place of a
+    /// borrow of a borrow.
     BorrowedRecord,
     /// A record whose items are made what code that names their type holds.
     TurnedRecord,
@@ -53,6 +57,22 @@ impl IteratorMethod {
             Self::AsSlice => "asSlice",
             Self::AsPlacesSlice => "asPlacesSlice",
         }
+    }
+
+    /// The function that makes of a record of `trait_id` one called with what holds its iterator as
+    /// `v`: a guard, or the place of a borrow.
+    pub fn of_held(trait_id: TraitId) -> Option<Self> {
+        [
+            (StdTrait::Iterator, Self::BorrowedRecord),
+            (
+                StdTrait::DoubleEndedIterator,
+                Self::BorrowedDoubleEndedRecord,
+            ),
+            (StdTrait::ExactSizeIterator, Self::BorrowedExactSizeRecord),
+        ]
+        .into_iter()
+        .find(|(candidate, _)| trait_id == TraitId::Std(*candidate))
+        .map(|(_, method)| method)
     }
 
     /// The function that makes an iterator of a record, as the crate holds a `usize`.

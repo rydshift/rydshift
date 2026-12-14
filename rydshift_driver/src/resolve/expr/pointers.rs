@@ -8,7 +8,7 @@ use rustc_middle::ty::{Ty, TyKind};
 use rustc_span::Span;
 use rydshift_ir::coercion::{CoercionKind, NullCheck, NullMade};
 use rydshift_ir::expression::{Expression, ExpressionKind};
-use rydshift_ir::types::{Ty as IrTy, Type};
+use rydshift_ir::types::Type;
 
 use super::super::body::BodyResolver;
 use super::super::for_loops::strip_scopes;
@@ -153,29 +153,58 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         place
     }
 
-    /// The reference a raw borrow of `place` makes its pointer of, as `ExprKind::Borrow` borrows:
-    /// a trait object borrowed is the trait object.
+    /// The reference a raw borrow of `place` makes its pointer of, as `ExprKind::Borrow` borrows.
     pub(super) fn raw_borrowed(&mut self, place: ExprId, mutable: bool, span: Span) -> Expression {
-        let thir = self.thir;
-        if dynamic_behind_references(thir[place].ty) {
-            if let ExprKind::Deref { arg: reference } = &thir[strip_scopes(thir, place)].kind
-                && let TyKind::Ref(_, _, mutability) = thir[*reference].ty.kind()
-                && mutability.is_mut() == mutable
-            {
-                return self.expr(*reference);
-            }
-            return self.expr(place);
+        let place_ty = self.thir[place].ty;
+        let tcx = self.resolver.tcx;
+        let region = tcx.lifetimes.re_erased;
+        let borrow = if mutable {
+            Ty::new_mut_ref(tcx, region, place_ty)
+        } else {
+            Ty::new_imm_ref(tcx, region, place_ty)
+        };
+        if dynamic_behind_references(place_ty) {
+            return self.object_borrowed(place, mutable, borrow, span);
         }
-        let pointee = self.ty(thir[place].ty, span);
+        self.borrow_of(place, mutable, borrow, span)
+    }
+
+    /// The borrow, a `&mut` where `mutable`, of `place`, a trait object or a reference that leads
+    /// to one.
+    pub(super) fn object_borrowed(
+        &mut self,
+        place: ExprId,
+        mutable: bool,
+        borrow: Ty<'tcx>,
+        span: Span,
+    ) -> Expression {
+        let thir = self.thir;
+        if let ExprKind::Deref { arg: reference } = &thir[strip_scopes(thir, place)].kind
+            && let TyKind::Ref(_, _, mutability) = thir[*reference].ty.kind()
+            && mutability.is_mut() == mutable
+        {
+            return self.expr(*reference);
+        }
+        if mutable {
+            self.borrow_of(place, mutable, borrow, span)
+        } else {
+            self.expr(place)
+        }
+    }
+
+    fn borrow_of(
+        &mut self,
+        place: ExprId,
+        mutable: bool,
+        borrow: Ty<'tcx>,
+        span: Span,
+    ) -> Expression {
         Expression {
             kind: ExpressionKind::Borrow {
                 mutable,
                 place: Box::new(self.place_operand(place)),
             },
-            ty: Type::Reference {
-                mutable,
-                pointee: IrTy::new(pointee),
-            },
+            ty: self.ty(borrow, span),
             span: self.resolver.span(span),
         }
     }

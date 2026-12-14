@@ -114,14 +114,15 @@ flow, and so is `?` on the fold's result.
 
 A `&mut` of a standard one that a method takes by value is the runtime's `ByRef`, as Rust's `impl
 Iterator for &mut I`; a box or a `&mut` of another iterator handed to generic code is witnessed by
-`Box.Iterator` or `MutRef.Iterator`, which hand what Rust's impls forward to the reached iterator's
-impl and run Rust's defaults for the rest (`witnesses/iterators.rs`), and a `dyn Iterator`'s own
-impl is the runtime's `IteratingAs` of its `Iter`; and what is only `IntoIterator` is made one as
-its impl makes it (`receivers.rs`); `collect` gathers into the standard library's types
-(`collect.rs`), and `sum` and `product` into numbers, durations and options and results of any type
-that is `Sum` or `Product`, nested or of the crate's, whose own impl the innermost is made by
-(`accumulated.rs`); each drops its iterator as its fold ends or unwinds, and the total a `None` or
-an `Err` ended, as Rust's do.
+`Box.Iterator` or `MutRef.Iterator`, or by `LentIterator` where the `&mut` is the object it borrows,
+as that of a box is, which hand what Rust's impls forward to the reached iterator's impl and run
+Rust's defaults for the rest (`witnesses/forwarded.rs`), and a `dyn Iterator`'s own impl is the
+runtime's `IteratingAs` of its `Iter`; and what is only `IntoIterator` is made one as its impl makes
+it (`receivers.rs`); `collect` gathers into the standard library's types (`collect.rs`), and `sum`
+and `product` into numbers, durations and options and results of any type that is `Sum` or
+`Product`, nested or of the crate's, whose own impl the innermost is made by (`accumulated.rs`);
+each drops its iterator as its fold ends or unwinds, and the total a `None` or an `Err` ended, as
+Rust's do.
 
 A standard iterator's `Clone` is the runtime's witness of the class its Rust type makes it
 (`witnesses/iterators.rs`, the runtime's `iter/Clones.swift`), at the witnesses of what its impl's

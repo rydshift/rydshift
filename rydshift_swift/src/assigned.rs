@@ -12,25 +12,27 @@ use rydshift_ir::backend::Items;
 use rydshift_ir::body::Statement;
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::item::{Code, Function, Item};
+use rydshift_ir::pattern::Pattern;
 use rydshift_ir::symbol::{LocalId, SymbolId};
 use rydshift_ir::walk::{visit_expression_shallow, visit_function};
 
 use crate::body::patterns::{binds_in_place, writes_through};
+use crate::calls::provided::reaches_own;
 use crate::types::mutable_reference_is_object;
 
 /// What a body does to one local.
 #[derive(Clone, Copy, Default)]
 struct Counts {
     /// Assignments to it as itself.
-    assigned: usize,
+    assigned: i64,
     /// Assignments to it as itself or through a part.
-    written: usize,
+    written: i64,
     /// Mutable borrows of it.
-    borrowed: usize,
+    borrowed: i64,
     /// Mutable borrows of it to call it.
-    called: usize,
+    called: i64,
     /// Expressions that name it, however they use it.
-    mentioned: usize,
+    mentioned: i64,
 }
 
 impl Counts {
@@ -165,80 +167,27 @@ fn analyze_function(function: &Function) -> Changes {
             .map_or(0, |proxied| proxied.body.locals.len()),
         Code::Declared { .. } => 0,
     };
-    let mut found = Changes::with_locals(locals_len);
-    let writing = writing(function);
-    let mut capture_depth = vec![0usize; locals_len];
+    let mut counting = Counting {
+        writing: writing(function),
+        capture_depth: vec![0; locals_len],
+        found: Changes::with_locals(locals_len),
+        by: 1,
+    };
     match &function.code {
-        Code::Body { body, .. } => {
-            walk_body(
-                &body.value,
-                &writing,
-                &mut capture_depth,
-                &mut found.all,
-                &mut found.copies,
-            );
-        }
+        Code::Body { body, .. } => counting.walk(&body.value),
         Code::Island(island) => {
             if let Some(proxied) = &island.proxied {
-                walk_body(
-                    &proxied.body.value,
-                    &writing,
-                    &mut capture_depth,
-                    &mut found.all,
-                    &mut found.copies,
-                );
+                counting.walk(&proxied.body.value);
                 for method in &proxied.methods {
-                    walk_body(
-                        &method.call,
-                        &writing,
-                        &mut capture_depth,
-                        &mut found.all,
-                        &mut found.copies,
-                    );
+                    counting.walk(&method.call);
                 }
             }
         }
         Code::Declared { .. } => {
-            visit_function(function, &mut |expression| {
-                note(
-                    &expression.kind,
-                    &writing,
-                    &capture_depth,
-                    &mut found.all,
-                    &mut found.copies,
-                );
-            });
+            visit_function(function, &mut |expression| counting.note(&expression.kind));
         }
     }
-    found
-}
-
-fn walk_body(
-    expression: &Expression,
-    writing: &[bool],
-    capture_depth: &mut Vec<usize>,
-    all: &mut Vec<Counts>,
-    copies: &mut Vec<Counts>,
-) {
-    visit_expression_shallow(expression, &mut |expr| {
-        if let ExpressionKind::Closure { captures, body, .. } = &expr.kind {
-            for capture in captures {
-                if capture.local.0 >= capture_depth.len() {
-                    capture_depth.resize(capture.local.0.saturating_add(1), 0);
-                }
-                if let Some(depth) = capture_depth.get_mut(capture.local.0) {
-                    *depth = depth.saturating_add(1);
-                }
-            }
-            walk_body(body, writing, capture_depth, all, copies);
-            for capture in captures {
-                if let Some(depth) = capture_depth.get_mut(capture.local.0) {
-                    *depth = depth.saturating_sub(1);
-                }
-            }
-        }
-        note(&expr.kind, writing, capture_depth, all, copies);
-    });
+    counting.found
 }
 
 /// The locals of `function` that bind a place to write it.
@@ -257,105 +206,140 @@ fn writing(function: &Function) -> Vec<bool> {
         .collect()
 }
 
-fn bump(
-    local: LocalId,
-    capture_depth: &[usize],
-    all: &mut Vec<Counts>,
-    copies: &mut Vec<Counts>,
-    update: impl Fn(&mut Counts),
-) {
-    Changes::update_slot(all, local, &update);
-    if capture_depth.get(local.0).copied().unwrap_or(0) > 0 {
-        Changes::update_slot(copies, local, update);
-    }
+/// A count of what a function does to its locals, as its body is walked.
+struct Counting {
+    /// The locals that bind a place to write it.
+    writing: Vec<bool>,
+    /// How many closures around what is walked took each local.
+    capture_depth: Vec<usize>,
+    found: Changes,
+    /// What each use found adds: one, or minus one where the code is never lowered.
+    by: i64,
 }
 
-/// A mutable borrow of the local `place` is a part of.
-fn borrow(
-    place: &Expression,
-    capture_depth: &[usize],
-    all: &mut Vec<Counts>,
-    copies: &mut Vec<Counts>,
-) {
-    if let Some(local) = root(place) {
-        bump(local, capture_depth, all, copies, |entry| {
-            entry.borrowed = entry.borrowed.saturating_add(1);
-        });
-    }
-}
-
-/// What `kind` does to the locals.
-fn note(
-    kind: &ExpressionKind,
-    writing: &[bool],
-    capture_depth: &[usize],
-    all: &mut Vec<Counts>,
-    copies: &mut Vec<Counts>,
-) {
-    let writes = |local: LocalId| writing.get(local.0).copied().unwrap_or(false);
-    if let ExpressionKind::Local(local) = kind {
-        bump(*local, capture_depth, all, copies, |entry| {
-            entry.mentioned = entry.mentioned.saturating_add(1);
-        });
-    }
-    if let ExpressionKind::Assign { target, .. } | ExpressionKind::AssignOp { target, .. } = kind {
-        if let ExpressionKind::Local(local) = target.kind {
-            bump(local, capture_depth, all, copies, |entry| {
-                entry.assigned = entry.assigned.saturating_add(1);
-            });
-        }
-        if let Some(local) = root(target) {
-            bump(local, capture_depth, all, copies, |entry| {
-                entry.written = entry.written.saturating_add(1);
-            });
-        }
-    }
-    // A `&mut` of an object of the runtime's is the object, which changes through itself and
-    // leaves the place it is in as it was.
-    if let ExpressionKind::Borrow {
-        mutable: true,
-        place,
-    } = kind
-        && !mutable_reference_is_object(&place.ty)
-        && let Some(local) = root(place)
-    {
-        bump(local, capture_depth, all, copies, |entry| {
-            entry.borrowed = entry.borrowed.saturating_add(1);
-        });
-    }
-    // A pattern that binds a part of a place by mutable reference borrows the place so.
-    if let ExpressionKind::Match { scrutinee, arms } = kind
-        && arms.iter().any(|arm| binds_in_place(&arm.pattern, &writes))
-    {
-        borrow(scrutinee, capture_depth, all, copies);
-    }
-    if let ExpressionKind::Let { scrutinee, pattern } = kind
-        && binds_in_place(pattern, &writes)
-    {
-        borrow(scrutinee, capture_depth, all, copies);
-    }
-    if let ExpressionKind::Block(block) = kind {
-        for statement in &block.statements {
-            if let Statement::Let {
-                pattern,
-                initializer: Some(initializer),
-                ..
-            } = statement
-                && binds_in_place(pattern, &writes)
+impl Counting {
+    fn walk(&mut self, expression: &Expression) {
+        visit_expression_shallow(expression, &mut |expr| {
+            if let ExpressionKind::Closure { captures, body, .. } = &expr.kind {
+                for capture in captures {
+                    if capture.local.0 >= self.capture_depth.len() {
+                        self.capture_depth
+                            .resize(capture.local.0.saturating_add(1), 0);
+                    }
+                    if let Some(depth) = self.capture_depth.get_mut(capture.local.0) {
+                        *depth = depth.saturating_add(1);
+                    }
+                }
+                self.walk(body);
+                for capture in captures {
+                    if let Some(depth) = self.capture_depth.get_mut(capture.local.0) {
+                        *depth = depth.saturating_sub(1);
+                    }
+                }
+            }
+            // What a call would hand an impl's own of its method is walked as code of the call.
+            if let ExpressionKind::Call { call, .. } = &expr.kind
+                && let Some(provided) = &call.provided
+                && !reaches_own(provided)
             {
-                borrow(initializer, capture_depth, all, copies);
+                self.by = self.by.saturating_neg();
+                for operand in &provided.operands {
+                    self.walk(operand);
+                }
+                self.by = self.by.saturating_neg();
+            }
+            self.note(&expr.kind);
+        });
+    }
+
+    fn bump(&mut self, local: LocalId, update: impl Fn(&mut Counts, i64)) {
+        let by = self.by;
+        Changes::update_slot(&mut self.found.all, local, |entry| update(entry, by));
+        if self.capture_depth.get(local.0).copied().unwrap_or(0) > 0 {
+            Changes::update_slot(&mut self.found.copies, local, |entry| update(entry, by));
+        }
+    }
+
+    /// A mutable borrow of the local `place` is a part of.
+    fn borrow(&mut self, place: &Expression) {
+        if let Some(local) = root(place) {
+            self.bump(local, |entry, by| {
+                entry.borrowed = entry.borrowed.saturating_add(by);
+            });
+        }
+    }
+
+    fn binds_in_place(&self, pattern: &Pattern) -> bool {
+        binds_in_place(pattern, &|local: LocalId| {
+            self.writing.get(local.0).copied().unwrap_or(false)
+        })
+    }
+
+    /// What `kind` does to the locals.
+    fn note(&mut self, kind: &ExpressionKind) {
+        if let ExpressionKind::Local(local) = kind {
+            self.bump(*local, |entry, by| {
+                entry.mentioned = entry.mentioned.saturating_add(by);
+            });
+        }
+        if let ExpressionKind::Assign { target, .. } | ExpressionKind::AssignOp { target, .. } =
+            kind
+        {
+            if let ExpressionKind::Local(local) = target.kind {
+                self.bump(local, |entry, by| {
+                    entry.assigned = entry.assigned.saturating_add(by);
+                });
+            }
+            if let Some(local) = root(target) {
+                self.bump(local, |entry, by| {
+                    entry.written = entry.written.saturating_add(by);
+                });
             }
         }
-    }
-    if let ExpressionKind::CallValue { callee, .. } = kind
-        && let ExpressionKind::Borrow {
+        // A `&mut` of an object of the runtime's is the object, which changes through itself and
+        // leaves the place it is in as it was.
+        if let ExpressionKind::Borrow {
             mutable: true,
             place,
-        } = &callee.kind
-        && let Some(local) = root(place)
-    {
-        bump(local, capture_depth, all, copies, |entry| {
-            entry.called = entry.called.saturating_add(1);
-        });
+        } = kind
+            && !mutable_reference_is_object(&place.ty)
+        {
+            self.borrow(place);
+        }
+        // A pattern that binds a part of a place by mutable reference borrows the place so.
+        if let ExpressionKind::Match { scrutinee, arms } = kind
+            && arms.iter().any(|arm| self.binds_in_place(&arm.pattern))
+        {
+            self.borrow(scrutinee);
+        }
+        if let ExpressionKind::Let { scrutinee, pattern } = kind
+            && self.binds_in_place(pattern)
+        {
+            self.borrow(scrutinee);
+        }
+        if let ExpressionKind::Block(block) = kind {
+            for statement in &block.statements {
+                if let Statement::Let {
+                    pattern,
+                    initializer: Some(initializer),
+                    ..
+                } = statement
+                    && self.binds_in_place(pattern)
+                {
+                    self.borrow(initializer);
+                }
+            }
+        }
+        if let ExpressionKind::CallValue { callee, .. } = kind
+            && let ExpressionKind::Borrow {
+                mutable: true,
+                place,
+            } = &callee.kind
+            && let Some(local) = root(place)
+        {
+            self.bump(local, |entry, by| {
+                entry.called = entry.called.saturating_add(by);
+            });
+        }
     }
 }

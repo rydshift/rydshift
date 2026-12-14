@@ -71,6 +71,7 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `fixtures::object_placed_shelves` | held | held | not held | not held |
 | `fixtures::object_placed_wrappers` | held | held | not held | not held |
 | `fixtures::object_reaches` | held | held | not held | not held |
+| `fixtures::object_slots` | held | held | not held | not held |
 | `fixtures::object_traits` | held | held | not held | not held |
 | `fixtures::opaque_trait_returns` | held | held | not held | not held |
 | `fixtures::operator_supertraits` | held | held | not held | not held |
@@ -134,6 +135,7 @@ Traits, impls and how a call selects one, generic code, associated types and tra
 | `testground::interlinked_records` | held | held | not held | not held |
 | `testground::lent_objects` | held | held | not held | not held |
 | `testground::lent_targets` | held | held | not held | not held |
+| `testground::nested_borrows` | held | held | not held | not held |
 | `testground::objects` | held | held | not held | not held |
 | `testground::opaque_returns` | held | held | not held | not held |
 | `testground::operator_objects` | held | held | not held | not held |

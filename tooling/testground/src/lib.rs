@@ -172,6 +172,7 @@ pub mod matching;
 pub mod modules;
 pub mod moves;
 pub mod named_states;
+pub mod nested_borrows;
 pub mod nested_operators;
 pub mod net;
 pub mod nonzero;

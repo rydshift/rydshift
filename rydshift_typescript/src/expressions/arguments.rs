@@ -10,7 +10,6 @@ use rydshift_ir::types::Type;
 use super::super::TsCodegen;
 use super::super::index::FunctionDeclaration;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::javascript::ReferenceField;
 use super::super::runtime::vec::VecMethod;
 use super::construction::mutable_slice_source;
 use super::program_callables::borrows::Keeping;
@@ -53,14 +52,11 @@ impl<'a> TsCodegen<'_, 'a> {
             {
                 self.program_callable(value, ty, call.callable_proofs(), span)
             }
-            ty if callable && self.generic_reference(ty) => {
-                self.js.call(self.runtime(RuntimeValue::Deref), [value])
-            }
             Type::Reference {
                 mutable: true,
                 pointee,
             } if callable && self.reference_is_boxed(pointee) => {
-                self.js.member(value, ReferenceField::Value.as_str())
+                self.borrowed_function(value, &argument.ty)
             }
             // An object whose trait has a function supertrait is the function it holds, and a
             // borrow of one the function, which generic code calls through the borrow.

@@ -100,17 +100,15 @@ impl<'ir> Lowering<'ir, '_> {
             };
             (function, values)
         };
-        // A `&mut` of a function is its place.
-        let function = if let Type::Reference {
-            mutable: true,
-            pointee,
-        } = &called.ty
-            && !mutable_reference_is_object(pointee)
-        {
-            function.member("value")
-        } else {
-            function
-        };
+        // A `&mut` of a function is its place, and one of another borrow the place of that.
+        let mut function = function;
+        let mut reached = &called.ty;
+        while let Type::Reference { mutable, pointee } = reached {
+            if *mutable && !mutable_reference_is_object(pointee) {
+                function = function.member("value");
+            }
+            reached = pointee;
+        }
         // A function pointer calls the function it holds beside its address.
         let function = if matches!(
             called.ty.peel_references(),

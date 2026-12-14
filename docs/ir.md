@@ -96,6 +96,10 @@ the text of `rydshift_island`'s sources.
     method's own bounds, the proof at the call's types of each function-trait bound the trait
     declares on one of its parameters (`Call::proofs`): what a back end that holds a value of the
     program's as the function made of it, where generic code made the object, reads the value by.
+    A shared borrow of a trait object, or of a reference to one, is the object's own expression.
+    A `&mut` of a trait object a box or a variable holds is a `Borrow` of that place, and one of a
+    place that holds a reference to an object borrows the reference, which another may replace. A
+    reborrow of a `&mut dyn` is the `&mut` it reborrows. A local is typed as Rust types it.
     A function type says what a value of it owns (`Captures`). A function pointer's is
     `Captures::Pointer`, apart from a function item's and a closure's, as a back end may hold a
     pointer beside the address Rust compares and casts it by; a pointer handed where the standard

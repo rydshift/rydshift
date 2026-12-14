@@ -374,10 +374,6 @@ impl Type {
         }
     }
 
-    pub fn contains_trait_object(&self) -> bool {
-        self.flags().has_trait_object()
-    }
-
     /// Whether a poll of a future of this type reaches the future it forwards to through
     /// `Pin<P>`'s impl of `Future`, which polls what it pins from a line of the library's. The
     /// impls of `&mut F` and `Box<F>` need `F: Unpin`, which no async body is, so only a pin
