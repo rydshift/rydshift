@@ -72,6 +72,8 @@ pub enum StdField {
     WrappingValue,
     /// `num::Saturating`'s one field.
     SaturatingValue,
+    /// What a `MaybeUninit` holds, once it is written.
+    MaybeUninitValue,
     /// `panic::AssertUnwindSafe`'s one field.
     AssertUnwindSafeValue,
     /// `mpsc::SendError`'s one field, what the failed send was handed.
@@ -416,6 +418,9 @@ pub enum ClosureKind {
     /// A function of the standard library made a value: it captures nothing, and is the same
     /// function wherever a program evaluates it, which a worker's message can name.
     StandardFunction,
+    /// An async closure: a function that gives the future its body makes. What a call that consumes
+    /// it leaves it holding goes to that future, which may borrow it.
+    AsyncFunction,
     /// An async body. A `#[track_caller]` one reports, at each step, the location the poll that
     /// resumed it was handed.
     Coroutine {

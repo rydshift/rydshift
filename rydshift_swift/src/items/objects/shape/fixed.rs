@@ -5,32 +5,44 @@ use rydshift_ir::generics::GenericArgument;
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::{TraitObject, Type};
 
-use super::{ObjectAssociated, ObjectMember};
+use super::{ObjectAssociated, ObjectMember, ObjectShape};
 
 fn is_self(ty: &Type) -> bool {
     matches!(ty, Type::Parameter(id) if id.is_self)
 }
 
 /// `ty`, of the trait the object is of, at what `object` fixes the trait's parameters and the
-/// associated types of `Self` at.
-pub(crate) fn fixing(ty: &Type, members: &[ObjectAssociated], object: &TraitObject) -> Type {
+/// associated types of `Self` at. An object does not say whose an associated type of the standard
+/// library's is, so one that several supertraits have is what the trait binds that supertrait's to.
+pub(crate) fn fixing(ty: &Type, shape: &ObjectShape<'_>, object: &TraitObject) -> Type {
     ty.replaced(&|part| match part {
         Type::Projection {
             trait_ref,
             associated,
         } if is_self(&trait_ref.self_ty) => {
+            let bound = shape
+                .bound
+                .iter()
+                .find(|equality| equality.projection == *part);
+            let shared = shape.bound.iter().any(|equality| {
+                equality.projection != *part
+                    && matches!(
+                        &equality.projection,
+                        Type::Projection { associated: other, .. } if other == associated
+                    )
+            });
             let mut fixed = object
                 .associated
                 .iter()
                 .filter(|(id, _)| id == associated)
                 .map(|(_, value)| value);
-            // An object of two supertraits that each give an `Output` does not say whose is whose.
-            match (fixed.next(), fixed.next()) {
-                (Some(value), None) => Some(value.clone()),
-                (Some(_) | None, _) => None,
+            match (fixed.next(), fixed.next(), bound) {
+                (Some(value), None, _) if !shared => Some(value.clone()),
+                (_, _, Some(equality)) => Some(fixing(&equality.value, shape, object)),
+                (Some(_) | None, _, None) => None,
             }
         }
-        Type::Parameter(parameter) => members.iter().find_map(|member| match &member.id {
+        Type::Parameter(parameter) => shape.associated.iter().find_map(|member| match &member.id {
             ObjectMember::Parameter(_, id) if id == parameter => member.fixed(object),
             ObjectMember::Parameter(..)
             | ObjectMember::Associated(_)

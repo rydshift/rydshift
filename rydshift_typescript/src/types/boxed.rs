@@ -25,21 +25,26 @@ pub fn held_value(ty: &Type) -> &Type {
 
 pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
     // A borrow is of what another place holds: writing through a `&mut` of one makes it borrow
-    // another, and leaves what it borrowed as it is. One of what only the runtime steps or
-    // writes to is never made another, and the runtime takes it through any number of borrows.
+    // another, and leaves what it borrowed as it is. What the runtime lends to a call is taken
+    // through any number of borrows.
     if let Type::Reference {
         mutable,
         pointee: viewed,
     } = pointee
     {
-        return !mutable || !runtime_stepped(viewed.peel_references());
+        return !mutable || !written_by_runtime(viewed.peel_references());
     }
-    // A box, `MaybeUninit`, `ManuallyDrop` and `UnsafeCell` are the value they hold, so a borrow
-    // of one is a borrow of that value.
-    if let Type::Std(
-        StdType::Box | StdType::MaybeUninit | StdType::ManuallyDrop | StdType::UnsafeCell,
-        held,
-    ) = pointee.peel_references()
+    // A `MaybeUninit` may hold no object to write to, so a borrow of one is of its place.
+    if matches!(
+        pointee.peel_references(),
+        Type::Std(StdType::MaybeUninit, _)
+    ) {
+        return true;
+    }
+    // A box, a `ManuallyDrop` and an `UnsafeCell` are the value they hold, so a borrow of one is a
+    // borrow of that value.
+    if let Type::Std(StdType::Box | StdType::ManuallyDrop | StdType::UnsafeCell, held) =
+        pointee.peel_references()
         && let Some(held) = held.first()
     {
         return boxed_mutable_reference(held, index);
@@ -158,47 +163,6 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                 _,
             )
     )
-}
-
-/// Whether `ty` is an iterator of the runtime's, or what it writes formatted text to or polls
-/// with.
-fn runtime_stepped(ty: &Type) -> bool {
-    written_by_runtime(ty)
-        || matches!(
-            ty,
-            Type::Std(
-                StdType::Waker
-                    | StdType::DefaultHasher
-                    | StdType::SliceIter
-                    | StdType::SliceIterMut
-                    | StdType::Range
-                    | StdType::RangeInclusive
-                    | StdType::RangeFrom
-                    | StdType::VecSplice
-                    | StdType::Windows
-                    | StdType::Chunks
-                    | StdType::Chars
-                    | StdType::CharIndices
-                    | StdType::Bytes
-                    | StdType::StrSplit
-                    | StdType::SplitWhitespace
-                    | StdType::Lines
-                    | StdType::Peekable
-                    | StdType::Iterator
-                    | StdType::OptionIter
-                    | StdType::HashMapIter
-                    | StdType::HashMapIntoIter
-                    | StdType::MapValues
-                    | StdType::MapKeys
-                    | StdType::MapIntoKeys
-                    | StdType::MapIntoValues
-                    | StdType::Iterated(_)
-                    | StdType::BTreeMapRange
-                    | StdType::CharToLowercase
-                    | StdType::CharToUppercase,
-                _,
-            )
-        )
 }
 
 /// Whether `ty` is what the runtime lends to a call and no place of the program's holds, so a

@@ -7,6 +7,7 @@ import { hasElement } from "./element.ts";
 import { FORMATTED, LITERAL, panic } from "../lang/panic.ts";
 import type { Location } from "../lang/location.ts";
 import { type Access, type ArrayIter, Iter } from "../iter/iter.ts";
+import { SliceIterMut } from "./slice-iter-mut.ts";
 import { SliceMut } from "./slice-mut.ts";
 import { bufferOf } from "./capacity.ts";
 import { of } from "../iter/sources.ts";
@@ -218,20 +219,25 @@ export function iter<T>(values: Slice<T>): ArrayIter<T> {
 }
 
 export function iterMut<T>(values: T[] | SliceMut<T>): ArrayIter<Ref<T>> {
-  return of(
+  return new SliceIterMut(
     Array.from(
       { length: length(values) },
       (_unused, index) => values instanceof SliceMut ? indexRef(values.array, values.start + index) : indexRef(values, index),
     ),
-    undefined,
-    "coercible",
+    values,
   );
 }
 
 export function iterMutObjects<T extends object>(
-  values: Slice<T>,
+  values: T[] | SliceMut<T>,
 ): ArrayIter<T> {
-  return of(arrayOf(values), undefined, "coercible");
+  return new SliceIterMut(arrayOf(values), values);
+}
+
+/** `slice::IterMut::into_slice`: what the iterator has not given, lent as its slice was. */
+export function iterMutIntoSlice<T>(iterator: ArrayIter<T> | ArrayIter<Ref<T>>): SliceMut<T> {
+  if (!(iterator instanceof SliceIterMut)) throw new Error("rydshift: a slice's `IterMut` that no slice made");
+  return sliceMut<T>(iterator.slice, iterator.front, iterator.back);
 }
 
 /** What a vector or an array gives up, which the standard library reads by position, uncoerced, where its elements are `Copy`. */

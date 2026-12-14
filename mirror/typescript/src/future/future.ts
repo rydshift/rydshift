@@ -120,8 +120,8 @@ const PENDING: Poll<never> = { tag: "Pending" };
 
 /** A Rust future: lazy until polled, stepping its coroutine once per `poll`. */
 export class Future<T> {
-	readonly body: Coroutine<T>;
-	readonly dropUnstarted: (() => void) | undefined;
+	body: Coroutine<T>;
+	dropUnstarted: (() => void) | undefined;
 	/** What a poll after the future was ready panics with. */
 	readonly afterCompletion: string;
 	stage: Stage<T> = UNSTARTED;
@@ -139,6 +139,31 @@ export class Future<T> {
  */
 export function fromCoroutine<T>(body: Coroutine<T>, dropUnstarted?: () => void): Future<T> {
 	return new Future(body, dropUnstarted);
+}
+
+/**
+ * Gives `future` what `drop` drops, once its body ends, however it ends, or after what it took
+ * where it is dropped before then. Says whether the future is not yet polled, as one that is
+ * takes nothing more.
+ */
+export function holdUnpolled<T>(future: Future<T>, drop: () => void): boolean {
+	if (future.stage.kind !== "unstarted") return false;
+	const { body, dropUnstarted } = future;
+	future.body = function* (context: Context): Generator<undefined, T, Context> {
+		try {
+			return yield* body(context);
+		} finally {
+			drop();
+		}
+	};
+	future.dropUnstarted = () => {
+		try {
+			dropUnstarted?.();
+		} finally {
+			drop();
+		}
+	};
+	return true;
 }
 
 /** `future::ready`: ready with `value` when first polled, which a later poll panics at. */

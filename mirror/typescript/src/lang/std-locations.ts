@@ -23,6 +23,7 @@ export const BTREE_MAP_CLONE_INTERNAL_VALUE: StdSite = /* @__PURE__ */ librarySi
 export const BTREE_SET_FROM_ITER_LT: StdSite = /* @__PURE__ */ librarySite("library/core/src/ops/function.rs", 166, 5);
 export const BTREE_SET_GET_OR_INSERT_WITH_EQ: StdSite = /* @__PURE__ */ librarySite("library/alloc/src/collections/btree/map.rs", 357, 25);
 export const HASH_MAP_EQUIVALENT_KEY: StdSite = /* @__PURE__ */ librarySite("library/core/src/cmp.rs", 2431, 13);
+export const HASH_MAP_DISJOINT_DUPLICATE: StdSite = /* @__PURE__ */ compiledSite("/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/raw.rs", 1289, 21);
 export const HASH_MAP_EQ_VALUE: StdSite = /* @__PURE__ */ librarySite("library/std/src/collections/hash/map.rs", 1460, 71);
 export const HASH_MAP_CLONE_STATE: StdSite = /* @__PURE__ */ compiledSite("/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/map.rs", 190, 45);
 export const HASH_MAP_CLONE_ENTRY: StdSite = /* @__PURE__ */ librarySite("library/core/src/clone.rs", 236, 5);

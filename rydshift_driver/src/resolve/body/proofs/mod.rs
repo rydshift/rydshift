@@ -36,6 +36,7 @@ use super::super::Resolver;
 use super::super::paths::std_path;
 use super::super::selection::{SelectedImpl, obligation_arguments, revealed_obligation};
 use crate::resolve::calls::addressed::{ADDRESSED, addressed};
+use crate::resolve::calls::called_kind;
 use crate::resolve::layouts::DemandKind;
 
 struct ProofCx<'r, 'tcx> {
@@ -214,7 +215,9 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 // trait per part, in order. Selection reports none once the parts hold.
                 nested = if self.builtin_product(selected) {
                     self.product_part_proofs(selected, span)
-                } else if self.builtin_closure(selected) {
+                } else if self.builtin_closure(selected)
+                    || called_kind(tcx, selected.def_id).is_some()
+                {
                     Vec::new()
                 } else {
                     obligations
@@ -348,8 +351,12 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 .self_ty()
                 .walk()
                 .filter_map(|part| part.as_type())
-                .any(|part| matches!(part.kind(), TyKind::Closure(..)))
-        {
+                .any(|part| {
+                    matches!(
+                        part.kind(),
+                        TyKind::Closure(..) | TyKind::CoroutineClosure(..)
+                    )
+                }) {
             self.requirement_objects(selected, span)
         } else {
             Vec::new()
@@ -388,7 +395,10 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
         matches!(
             StdTrait::parse(&std_path(self.resolver.tcx, selected.def_id)),
             Some(StdTrait::Copy | StdTrait::Clone)
-        ) && matches!(selected.self_ty().kind(), TyKind::Closure(..))
+        ) && matches!(
+            selected.self_ty().kind(),
+            TyKind::Closure(..) | TyKind::CoroutineClosure(..)
+        )
     }
 
     fn product_part_proofs(&self, selected: RustTraitRef<'tcx>, span: Span) -> Vec<Proof> {

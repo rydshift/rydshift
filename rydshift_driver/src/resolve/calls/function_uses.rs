@@ -6,7 +6,9 @@
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::{ExprId, ExprKind};
-use rustc_middle::ty::{AdtDef, GenericArgs, TraitRef as RustTraitRef, Ty, TyKind};
+use rustc_middle::ty::{
+    AdtDef, ClosureKind, GenericArgs, TraitRef as RustTraitRef, Ty, TyCtxt, TyKind,
+};
 use rustc_span::Span;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::host::web::workers::WorkerEntry;
@@ -16,19 +18,21 @@ use rydshift_ir::types::{CallerTracking, Type};
 use super::super::Resolver;
 use super::super::body::{BodyResolver, FnTrait};
 
+/// How a call through `trait_id` takes what it calls, where it is one of the function traits or
+/// of the async ones.
+pub(in crate::resolve) fn called_kind(tcx: TyCtxt<'_>, trait_id: DefId) -> Option<ClosureKind> {
+    tcx.fn_trait_kind_from_def_id(trait_id)
+        .or_else(|| tcx.async_fn_trait_kind_from_def_id(trait_id))
+}
+
 impl Resolver<'_> {
     /// Which of the three function traits `trait_id` is, where it is one.
     pub(in crate::resolve) fn fn_trait(&self, trait_id: DefId) -> Option<FnTrait> {
-        let lang = self.tcx.lang_items();
-        if lang.fn_trait() == Some(trait_id) {
-            Some(FnTrait::Fn)
-        } else if lang.fn_mut_trait() == Some(trait_id) {
-            Some(FnTrait::FnMut)
-        } else if lang.fn_once_trait() == Some(trait_id) {
-            Some(FnTrait::FnOnce)
-        } else {
-            None
-        }
+        called_kind(self.tcx, trait_id).map(|kind| match kind {
+            ClosureKind::Fn => FnTrait::Fn,
+            ClosureKind::FnMut => FnTrait::FnMut,
+            ClosureKind::FnOnce => FnTrait::FnOnce,
+        })
     }
 }
 

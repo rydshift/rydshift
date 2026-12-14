@@ -180,14 +180,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     .enumerate()
                     .map(|(index, ty)| JsParam {
                         name: format!("arg{index}"),
-                        // One the trait lends as itself is the object, or the place of a value.
-                        ty: Some(
-                            if self.lends_itself(&[&trait_item.generics, &method.generics], ty) {
-                                self.lent_parameter_type(&known(ty))
-                            } else {
-                                erased(ty)
-                            },
-                        ),
+                        ty: Some(erased(ty)),
                         optional: false,
                     })
                     .collect();

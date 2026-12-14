@@ -23,6 +23,7 @@ sites! {
         BtreeSetFromIterLt,
         BtreeSetGetOrInsertWithEq,
         HashMapEquivalentKey,
+        HashMapDisjointDuplicate,
         HashMapEqValue,
         HashMapCloneState,
         HashMapCloneEntry,

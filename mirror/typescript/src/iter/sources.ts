@@ -238,33 +238,44 @@ export interface BorrowGuard<I> {
   readonly v: I;
 }
 
-/** An iterator record called with what holds its iterator: a mutable guard, or the place of a `&mut`. */
+const guarded = <I>(guard: BorrowGuard<I>): I => guard.v;
+
+/**
+ * An iterator record called with what holds its iterator, which `reach` reads: a mutable guard,
+ * the place of a `&mut`, or what generic code holds of a borrow.
+ */
+export function borrowedRecord<I, T, P extends number | bigint>(record: IteratorRecord<I, T, P>): IteratorRecord<BorrowGuard<I>, T, P>;
+export function borrowedRecord<Held, I, T, P extends number | bigint>(
+  record: IteratorRecord<I, T, P>,
+  reach: (held: Held) => I,
+): IteratorRecord<Held, T, P>;
 export function borrowedRecord<I, T, P extends number | bigint>(
   record: IteratorRecord<I, T, P>,
+  reach: (guard: BorrowGuard<I>) => I = guarded,
 ): IteratorRecord<BorrowGuard<I>, T, P> {
   const { sizeHint, nextBack, len, isEmpty, count, last, nth, nthBack, advanceBy, advanceBackBy, fold, rfold, tryFold, tryRfold } = record;
   return {
-    next: (guard, at) => record.next(guard.v, at),
-    isEmpty: isEmpty === undefined ? undefined : (guard, at) => isEmpty(guard.v, at),
-    ...(nthBack === undefined ? {} : { nthBack: (guard: BorrowGuard<I>, index: P, at?: Location) => nthBack(guard.v, index, at) }),
-    ...(advanceBy === undefined ? {} : { advanceBy: (guard: BorrowGuard<I>, count: P, at?: Location) => advanceBy(guard.v, count, at) }),
-    ...(advanceBackBy === undefined ? {} : { advanceBackBy: (guard: BorrowGuard<I>, count: P, at?: Location) => advanceBackBy(guard.v, count, at) }),
-    sizeHint: sizeHint === undefined ? undefined : (guard, at) => sizeHint(guard.v, at),
-    nextBack: nextBack === undefined ? undefined : (guard, at) => nextBack(guard.v, at),
-    len: len === undefined ? undefined : (guard, at) => len(guard.v, at),
-    count: count === undefined ? undefined : (guard, at) => count(guard.v, at),
-    last: last === undefined ? undefined : (guard, at) => last(guard.v, at),
-    nth: nth === undefined ? undefined : (guard, index, at) => nth(guard.v, index, at),
+    next: (guard, at) => record.next(reach(guard), at),
+    isEmpty: isEmpty === undefined ? undefined : (guard, at) => isEmpty(reach(guard), at),
+    ...(nthBack === undefined ? {} : { nthBack: (guard: BorrowGuard<I>, index: P, at?: Location) => nthBack(reach(guard), index, at) }),
+    ...(advanceBy === undefined ? {} : { advanceBy: (guard: BorrowGuard<I>, count: P, at?: Location) => advanceBy(reach(guard), count, at) }),
+    ...(advanceBackBy === undefined ? {} : { advanceBackBy: (guard: BorrowGuard<I>, count: P, at?: Location) => advanceBackBy(reach(guard), count, at) }),
+    sizeHint: sizeHint === undefined ? undefined : (guard, at) => sizeHint(reach(guard), at),
+    nextBack: nextBack === undefined ? undefined : (guard, at) => nextBack(reach(guard), at),
+    len: len === undefined ? undefined : (guard, at) => len(reach(guard), at),
+    count: count === undefined ? undefined : (guard, at) => count(reach(guard), at),
+    last: last === undefined ? undefined : (guard, at) => last(reach(guard), at),
+    nth: nth === undefined ? undefined : (guard, index, at) => nth(reach(guard), index, at),
     ...(fold === undefined
       ? {}
       : {
         fold: <A>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => A, codecs?: FoldCodecs, at?: Location): A =>
-          fold(guard.v, initial, folder, codecs, at),
+          fold(reach(guard), initial, folder, codecs, at),
       }),
     ...(rfold === undefined
       ? {}
       : {
-        rfold: <A>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => A, at?: Location): A => rfold(guard.v, initial, folder, at),
+        rfold: <A>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => A, at?: Location): A => rfold(reach(guard), initial, folder, at),
       }),
     tryFold: tryFold === undefined
       ? undefined
@@ -274,11 +285,11 @@ export function borrowedRecord<I, T, P extends number | bigint>(
         folder: (accumulated: A, value: T) => ControlFlow<B, A>,
         codecs?: FoldCodecs,
         at?: Location,
-      ): ControlFlow<B, A> => tryFold(guard.v, initial, folder, codecs, at),
+      ): ControlFlow<B, A> => tryFold(reach(guard), initial, folder, codecs, at),
     tryRfold: tryRfold === undefined
       ? undefined
       : <A, B>(guard: BorrowGuard<I>, initial: A, folder: (accumulated: A, value: T) => ControlFlow<B, A>, at?: Location): ControlFlow<B, A> =>
-        tryRfold(guard.v, initial, folder, at),
+        tryRfold(reach(guard), initial, folder, at),
     Item_drop: record.Item_drop,
   };
 }
@@ -286,27 +297,39 @@ export function borrowedRecord<I, T, P extends number | bigint>(
 export type DoubleEndedRecord<I, T, P extends number | bigint> = Pick<IteratorRecord<I, T, P>, "nextBack" | "nthBack" | "advanceBackBy">;
 
 /** A double-ended iterator extension called with what holds its iterator. */
+export function borrowedDoubleEndedRecord<I, T, P extends number | bigint>(record: DoubleEndedRecord<I, T, P>): DoubleEndedRecord<BorrowGuard<I>, T, P>;
+export function borrowedDoubleEndedRecord<Held, I, T, P extends number | bigint>(
+  record: DoubleEndedRecord<I, T, P>,
+  reach: (held: Held) => I,
+): DoubleEndedRecord<Held, T, P>;
 export function borrowedDoubleEndedRecord<I, T, P extends number | bigint>(
   record: DoubleEndedRecord<I, T, P>,
+  reach: (guard: BorrowGuard<I>) => I = guarded,
 ): DoubleEndedRecord<BorrowGuard<I>, T, P> {
   const { nextBack, nthBack, advanceBackBy } = record;
   return {
-    nextBack: nextBack === undefined ? undefined : (guard, at) => nextBack(guard.v, at),
-    ...(nthBack === undefined ? {} : { nthBack: (guard: BorrowGuard<I>, index: P, at?: Location) => nthBack(guard.v, index, at) }),
-    ...(advanceBackBy === undefined ? {} : { advanceBackBy: (guard: BorrowGuard<I>, count: P, at?: Location) => advanceBackBy(guard.v, count, at) }),
+    nextBack: nextBack === undefined ? undefined : (guard, at) => nextBack(reach(guard), at),
+    ...(nthBack === undefined ? {} : { nthBack: (guard: BorrowGuard<I>, index: P, at?: Location) => nthBack(reach(guard), index, at) }),
+    ...(advanceBackBy === undefined ? {} : { advanceBackBy: (guard: BorrowGuard<I>, count: P, at?: Location) => advanceBackBy(reach(guard), count, at) }),
   };
 }
 
 export type ExactSizeRecord<I, P extends number | bigint> = Pick<IteratorRecord<I, unknown, P>, "len" | "isEmpty">;
 
 /** An exact-size iterator extension called with what holds its iterator. */
+export function borrowedExactSizeRecord<I, P extends number | bigint>(record: ExactSizeRecord<I, P>): ExactSizeRecord<BorrowGuard<I>, P>;
+export function borrowedExactSizeRecord<Held, I, P extends number | bigint>(
+  record: ExactSizeRecord<I, P>,
+  reach: (held: Held) => I,
+): ExactSizeRecord<Held, P>;
 export function borrowedExactSizeRecord<I, P extends number | bigint>(
   record: ExactSizeRecord<I, P>,
+  reach: (guard: BorrowGuard<I>) => I = guarded,
 ): ExactSizeRecord<BorrowGuard<I>, P> {
   const { len, isEmpty } = record;
   return {
-    len: len === undefined ? undefined : (guard, at) => len(guard.v, at),
-    isEmpty: isEmpty === undefined ? undefined : (guard, at) => isEmpty(guard.v, at),
+    len: len === undefined ? undefined : (guard, at) => len(reach(guard), at),
+    isEmpty: isEmpty === undefined ? undefined : (guard, at) => isEmpty(reach(guard), at),
   };
 }
 

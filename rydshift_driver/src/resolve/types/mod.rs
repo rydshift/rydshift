@@ -18,7 +18,7 @@ use super::Resolver;
 use super::items::associated_type_id;
 use computed::const_key;
 
-mod closure;
+pub(super) mod closure;
 pub(in crate::resolve) mod computed;
 mod consts;
 pub(super) mod coroutine;
@@ -199,29 +199,19 @@ impl<'tcx> Resolver<'tcx> {
                     .first()
                     .and_then(|tuple| tuple.opt_tuple_fields())
                     .map_or(signature.inputs(), |fields| fields.as_slice());
-                // What it captured by value and that has a destructor is its own to drop.
-                let typing_env = self.typing_env();
-                let owned: Vec<Type> = closure_args
-                    .as_closure()
-                    .upvar_tys()
-                    .iter()
-                    .filter(|captured| captured.needs_drop(self.tcx, typing_env))
-                    .map(|captured| self.resolve_type(captured, span))
-                    .collect();
                 Type::Function {
                     params: inputs
                         .iter()
                         .map(|input| self.resolve_type(*input, span))
                         .collect(),
                     output: IrTy::new(self.resolve_type(signature.output(), span)),
-                    captures: if owned.is_empty() {
-                        Captures::None
-                    } else {
-                        Captures::Owned(Tys::new(owned))
-                    },
+                    captures: self.owned_captures(closure_args.as_closure().upvar_tys(), span),
                     cloning: self.closure_cloning(*definition, span),
                     caller: self.caller_tracking(*definition),
                 }
+            }
+            TyKind::CoroutineClosure(definition, closure_args) => {
+                self.async_closure_type(*definition, closure_args, span)
             }
             TyKind::Coroutine(definition, coroutine_args) => {
                 self.coroutine_type(ty, *definition, coroutine_args, span)
@@ -355,6 +345,7 @@ impl<'tcx> Resolver<'tcx> {
             {
                 self.resolve_type(normalized, span)
             }
+            TyKind::Alias(_, alias) if let Some(future) = self.called_future(alias, span) => future,
             TyKind::Alias(_, alias) => {
                 let Some(associated_def) = alias.kind.try_to_projection() else {
                     return self.unresolved_type(ty, span);

@@ -368,6 +368,7 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::ShrinkToFit
                 | CollectionOperation::Hasher
                 | CollectionOperation::From
+                | CollectionOperation::GetDisjointMut
                 | CollectionOperation::GetOrInsertWith
                 | CollectionOperation::Drain
                 | CollectionOperation::Range

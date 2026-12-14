@@ -57,8 +57,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// function of the module's in code of no type parameters, and by one of its own in
     /// generic code the driver found the instances of.
     pub(super) fn crossing(&self, closure: &Closure<'_>, span: SpanId) -> Option<Crossing<'ir>> {
-        let crosses = closure.kind == ClosureKind::Function
-            && self.krate.crossing_closures.contains(&span)
+        let crosses = matches!(
+            closure.kind,
+            ClosureKind::Function | ClosureKind::AsyncFunction
+        ) && self.krate.crossing_closures.contains(&span)
             && self
                 .closure_supply
                 .borrow()

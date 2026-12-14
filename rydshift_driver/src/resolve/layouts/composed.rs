@@ -19,6 +19,7 @@ use rydshift_ir::link::NeedKind;
 
 use super::{LayoutNeed, Needs};
 use crate::resolve::Resolver;
+use crate::resolve::types::closure::upvars;
 
 /// What of a composed type follows from its parts by its impls: `Copy` or `Freeze`.
 #[derive(Clone, Copy)]
@@ -134,20 +135,22 @@ impl<'tcx> Resolver<'tcx> {
                     hides_niche: def.is_unsafe_cell() || def.is_unsafe_pinned(),
                 }
             }
-            TyKind::Closure(_, arguments) => Shape::Aggregate {
-                variants: vec![arguments.as_closure().upvar_tys().iter().collect()],
-                discriminants: Vec::new(),
-                kind: AggregateKind::Struct {
-                    maybe_unsized: false,
-                },
-                repr: AggregateRepr {
-                    repr_c: false,
-                    int: None,
-                    pack: None,
-                    align: None,
-                },
-                hides_niche: false,
-            },
+            TyKind::Closure(_, arguments) | TyKind::CoroutineClosure(_, arguments) => {
+                Shape::Aggregate {
+                    variants: vec![upvars(ty, arguments)],
+                    discriminants: Vec::new(),
+                    kind: AggregateKind::Struct {
+                        maybe_unsized: false,
+                    },
+                    repr: AggregateRepr {
+                        repr_c: false,
+                        int: None,
+                        pack: None,
+                        align: None,
+                    },
+                    hides_niche: false,
+                }
+            }
             _ => Shape::Atom,
         }
     }

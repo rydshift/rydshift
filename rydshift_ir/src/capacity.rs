@@ -106,7 +106,7 @@ impl CapacityReads {
             CallItem::Std(StdItem::Path(
                 PathFunction::OsStringCapacity | PathFunction::PathBufCapacity,
             )) => self.buffers = true,
-            CallItem::Std(StdItem::Vec(VecFunction::Capacity)) => {
+            CallItem::Std(StdItem::Vec(VecFunction::Capacity | VecFunction::SpareCapacityMut)) => {
                 self.buffers |= arguments.first().is_some_and(|buffer| of_bytes(&buffer.ty));
             }
             CallItem::Std(StdItem::CollectionMethod(collection))

@@ -167,6 +167,10 @@ impl<'ir> Lowering<'ir, '_> {
                     self.function_address(right, &right_ty.ty, span)?,
                 ))
             }
+            // Reading what was never written is what Rust's code makes sure it never does.
+            MemFunction::MaybeUninitAssume => Some(SwiftExpression::Forced(Box::new(
+                self.one(arguments, span, out)?,
+            ))),
             // A `ManuallyDrop` is the value it holds, whose glue its type keeps from running, and
             // an `UnsafeCell` and a borrow of one are the value and the borrow of it.
             MemFunction::ManuallyDrop | MemFunction::UnsafeCell | MemFunction::MaybeUninitNew => {

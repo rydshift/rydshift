@@ -23,6 +23,8 @@ public final class Elements<Item>: Iter<Item> {
     /// second's, which `next` swaps to the back once the first runs out and `next_back` to the
     /// front once the second does, as Rust's swaps them; a fold steps through both unswapped.
     var dequeSplit: Swift.Int? { didSet { mirror?(false) } }
+    /// The vector or the `MutSlice` it lends the elements of, where it is a slice's `IterMut`.
+    var slice: Any?
 
     public init(_ elements: ArraySlice<Item>, _ reading: Access) {
         self.elements = elements

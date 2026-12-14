@@ -32,6 +32,8 @@ pub(crate) enum Standard {
     IndexMut,
     /// A compound assignment, which changes the place it was made from.
     Assign(BinaryOp),
+    /// A future, whose object is the runtime's, polling the value where it is.
+    Future,
     Any,
     /// An object no call reaches into: of auto traits alone, which Rust names by the first of
     /// them, or of an operator that takes its operands by value, which an unsized value cannot be.
@@ -76,6 +78,8 @@ impl Standard {
             Some(Standard::IndexMut)
         } else if trait_id == StdTrait::Any {
             Some(Standard::Any)
+        } else if trait_id == StdTrait::Future {
+            Some(Standard::Future)
         } else if let StdTrait::Assign(op) = trait_id {
             Some(Standard::Assign(op))
         } else if trait_id.object_only_holds() {
@@ -102,14 +106,12 @@ impl Standard {
             | Standard::PartialEq
             | Standard::PartialOrd
             | Standard::Deref
-            | Standard::DerefMut => true,
-            Standard::Error
-            | Standard::BuildHasher
+            | Standard::DerefMut
             | Standard::Index
             | Standard::IndexMut
             | Standard::Assign(_)
-            | Standard::Any
-            | Standard::Auto => false,
+            | Standard::Future => true,
+            Standard::Error | Standard::BuildHasher | Standard::Any | Standard::Auto => false,
         }
     }
 
@@ -145,6 +147,7 @@ impl Standard {
             Standard::Index => Runtime::DynIndex,
             Standard::IndexMut => Runtime::DynIndexMut,
             Standard::Assign(_) => Runtime::DynAssign,
+            Standard::Future => Runtime::Future,
             Standard::Any => Runtime::DynAny,
             Standard::Auto => Runtime::DynAuto,
         }
@@ -171,6 +174,7 @@ impl Standard {
             | Standard::Index
             | Standard::IndexMut
             | Standard::Assign(_)
+            | Standard::Future
             | Standard::Any => true,
             Standard::Auto => false,
         }
@@ -208,6 +212,7 @@ impl Standard {
             | Standard::Index
             | Standard::IndexMut
             | Standard::Assign(_)
+            | Standard::Future
             | Standard::Any
             | Standard::Auto => &[],
         }
@@ -238,6 +243,7 @@ impl Standard {
             | Standard::View(_)
             | Standard::ToString
             | Standard::Assign(_)
+            | Standard::Future
             | Standard::Any
             | Standard::Auto => &[],
         };

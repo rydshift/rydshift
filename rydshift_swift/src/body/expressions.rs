@@ -226,19 +226,31 @@ impl<'ir> Lowering<'ir, '_> {
             ExpressionKind::CallValue { .. } => self.call_value(expression, span, out),
             // One a clone makes again is made by a function of what it takes.
             ExpressionKind::Closure {
-                kind: ClosureKind::Function | ClosureKind::StandardFunction,
+                kind:
+                    ClosureKind::Function | ClosureKind::StandardFunction | ClosureKind::AsyncFunction,
                 clone: Some(_),
                 ..
             } => self.remade_closure(expression, out),
             ExpressionKind::Closure {
-                kind: ClosureKind::Function | ClosureKind::StandardFunction,
+                kind:
+                    kind @ (ClosureKind::Function
+                    | ClosureKind::StandardFunction
+                    | ClosureKind::AsyncFunction),
                 params,
                 body,
                 captures,
                 lent,
                 clone: None,
                 ..
-            } => self.closure(params, body, (captures, lent), &expression.ty, span, out),
+            } => self.closure(
+                *kind,
+                params,
+                body,
+                (captures, lent),
+                &expression.ty,
+                span,
+                out,
+            ),
             ExpressionKind::Closure {
                 kind: ClosureKind::Coroutine { .. },
                 ..

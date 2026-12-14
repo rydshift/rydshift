@@ -154,7 +154,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // locals. One that is never polled drops it when the future is dropped.
         let tracks = matches!(ty, Type::Function { caller, .. } if caller.tracks());
         let function = match kind {
-            ClosureKind::Function | ClosureKind::StandardFunction => {
+            ClosureKind::Function | ClosureKind::StandardFunction | ClosureKind::AsyncFunction => {
                 self.closure_function(kind, params, body, Vec::new(), tracks, span)
             }
             ClosureKind::Coroutine { .. } => {
@@ -173,8 +173,13 @@ impl<'a> TsCodegen<'_, 'a> {
         let function = if owned.is_empty() || matches!(kind, ClosureKind::Coroutine { .. }) {
             function
         } else {
+            let owning = if kind == ClosureKind::AsyncFunction {
+                ClosureMethod::OwningAsync
+            } else {
+                ClosureMethod::Owning
+            };
             js.call(
-                self.runtime_member(RuntimeValue::Closure, ClosureMethod::Owning.as_str()),
+                self.runtime_member(RuntimeValue::Closure, owning.as_str()),
                 [
                     function,
                     js.arrow(Vec::new(), Some(js.ty_void()), owned_drops()),
@@ -323,7 +328,7 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) -> JsExpression<'a> {
         // A callable only the standard library calls is handed references as they are held here.
-        let handed_by_any = matches!(kind, ClosureKind::Function)
+        let handed_by_any = matches!(kind, ClosureKind::Function | ClosureKind::AsyncFunction)
             && !self.standard_callables.borrow().contains(&span);
         let mut taken = Vec::new();
         let mut emitted: Vec<JsParam<'a>> = params
@@ -392,7 +397,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ty => self.compile_type(ty),
         };
         match kind {
-            ClosureKind::Function | ClosureKind::StandardFunction => {
+            ClosureKind::Function | ClosureKind::StandardFunction | ClosureKind::AsyncFunction => {
                 self.js.arrow(emitted, Some(output), statements)
             }
             ClosureKind::Coroutine { .. } => {

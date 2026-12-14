@@ -213,6 +213,8 @@ impl<'a> TsCodegen<'_, 'a> {
             VecFunction::Capacity => VecMethod::Capacity,
             VecFunction::ShrinkToFit => VecMethod::ShrinkToFit,
             VecFunction::ShrinkTo => VecMethod::ShrinkTo,
+            VecFunction::SpareCapacityMut => VecMethod::SpareCapacityMut,
+            VecFunction::SetLen => VecMethod::SetLen,
             VecFunction::Reserve
             | VecFunction::ReserveExact
             | VecFunction::TryReserve
@@ -454,7 +456,9 @@ pub(crate) fn hands_element_glue(function: VecFunction) -> bool {
         | VecFunction::TryReserve
         | VecFunction::TryReserveExact
         | VecFunction::ShrinkToFit
-        | VecFunction::ShrinkTo => false,
+        | VecFunction::ShrinkTo
+        | VecFunction::SpareCapacityMut
+        | VecFunction::SetLen => false,
     }
 }
 

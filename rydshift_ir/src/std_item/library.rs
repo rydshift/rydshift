@@ -144,6 +144,8 @@ parsed_items! {
         SliceEqIgnoreAsciiCase = "core::slice::slice::eq_ignore_ascii_case",
         CharsAsStr = "core::str::iter::Chars::as_str",
         SliceIterAsSlice = "core::slice::iter::Iter::as_slice",
+        /// What a slice's `IterMut` has not given, lent as the slice was.
+        SliceIterMutIntoSlice = "core::slice::iter::IterMut::into_slice",
         SliceUtf8Chunks = "core::slice::slice::utf8_chunks",
         Utf8ChunkValid = "core::str::lossy::Utf8Chunk::valid",
         Utf8ChunkInvalid = "core::str::lossy::Utf8Chunk::invalid",

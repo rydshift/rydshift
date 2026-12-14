@@ -6,6 +6,8 @@
 //! otherwise, through the caller's impl (`iter/ConvertedWitnesses.swift`), and the slices
 //! iterators that hold their elements view (`iter/ElementsViewed.swift`).
 
+use super::programs::Arithmetic;
+
 /// A declaration of the runtime's object views.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(crate) enum Viewed {
@@ -36,6 +38,11 @@ pub(crate) enum Viewed {
     IoBufRead,
     IoSeek,
     FmtWrite,
+    Index,
+    IndexMut,
+    /// A compound assignment's, by its operator.
+    Assign(Arithmetic),
+    Future,
     CrossedClone,
     CrossedDebug,
     CrossedDefault,
@@ -81,6 +88,21 @@ impl Viewed {
             Self::IoBufRead => "ViewedIoBufRead",
             Self::IoSeek => "ViewedIoSeek",
             Self::FmtWrite => "ViewedFmtWrite",
+            Self::Index => "ViewedIndex",
+            Self::IndexMut => "ViewedIndexMut",
+            Self::Future => "ViewedFuture",
+            Self::Assign(op) => match op {
+                Arithmetic::Add => "ViewedAddAssign",
+                Arithmetic::Sub => "ViewedSubAssign",
+                Arithmetic::Mul => "ViewedMulAssign",
+                Arithmetic::Div => "ViewedDivAssign",
+                Arithmetic::Rem => "ViewedRemAssign",
+                Arithmetic::BitAnd => "ViewedBitAndAssign",
+                Arithmetic::BitOr => "ViewedBitOrAssign",
+                Arithmetic::BitXor => "ViewedBitXorAssign",
+                Arithmetic::Shl => "ViewedShlAssign",
+                Arithmetic::Shr => "ViewedShrAssign",
+            },
             Self::CrossedClone => "CrossedClone",
             Self::CrossedDebug => "CrossedDebug",
             Self::CrossedDefault => "CrossedDefault",

@@ -29,6 +29,7 @@ pub(in crate::body) fn output_field_type(field: StdField) -> Option<Type> {
         | StdField::RangeEnd
         | StdField::ReverseValue
         | StdField::WrappingValue
+        | StdField::MaybeUninitValue
         | StdField::SaturatingValue
         | StdField::AssertUnwindSafeValue
         | StdField::SendErrorValue => None,

@@ -339,6 +339,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | MemFunction::UnsafeCell
             | MemFunction::MaybeUninitNew
             | MemFunction::MaybeUninitUninit
+            | MemFunction::MaybeUninitAssume
             | MemFunction::Discriminant
             | MemFunction::FunctionAddressEq => {
                 self.rejected(span, "rydshift: this is not an operation on a raw pointer")

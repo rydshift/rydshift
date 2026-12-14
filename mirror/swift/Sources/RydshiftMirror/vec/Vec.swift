@@ -12,6 +12,8 @@ public final class Vec<Held> {
     /// Where the vector is the source of views (`placed`): what makes each hold its elements again
     /// as a change of it ends.
     @usableFromInline var viewers: Viewers? = nil
+    /// The slots past its length, once code reached them (`Spare.swift`).
+    var spare: AnyObject? = nil
 
     @inlinable public var elements: [Held] {
         _read { yield storedElements }

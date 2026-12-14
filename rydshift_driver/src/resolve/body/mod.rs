@@ -64,6 +64,9 @@ pub struct BodyResolver<'r, 'tcx> {
     /// The proofs of the bounds of associated types generic over parameters of their own whose
     /// associated types the values of the closures in this body are of (`erased.rs`).
     pub(in crate::resolve) erased: Vec<Proof>,
+    /// What each parameter of the item this body is written in stands for, where the item that
+    /// reads it resolves it as its own (`types/computed.rs`).
+    pub(in crate::resolve) given: Option<rustc_middle::ty::GenericArgsRef<'tcx>>,
 }
 
 /// The trait of the `Fn` family a function value is called through.
@@ -117,6 +120,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             assigned: FxHashSet::default(),
             objects: Vec::new(),
             erased: Vec::new(),
+            given: None,
         }
     }
 

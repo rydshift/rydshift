@@ -88,6 +88,7 @@ impl<'a> TsCodegen<'_, 'a> {
             operation,
             CollectionOperation::Get
                 | CollectionOperation::GetMut
+                | CollectionOperation::GetDisjointMut
                 | CollectionOperation::Remove
                 | CollectionOperation::RemoveEntry
                 | CollectionOperation::Contains
@@ -126,6 +127,8 @@ impl<'a> TsCodegen<'_, 'a> {
             .is_some_and(|value| !boxed_mutable_reference(value, self.index));
         let value_member = if map && operation == CollectionOperation::GetMut {
             Some(ValueMember::Get)
+        } else if map && operation == CollectionOperation::GetDisjointMut {
+            Some(ValueMember::GetDisjoint)
         } else if map && operation == CollectionOperation::GetOrInsertWith {
             Some(ValueMember::GetOrInsertWith)
         } else if map && operation == CollectionOperation::ValuesMut {
@@ -161,6 +164,8 @@ impl<'a> TsCodegen<'_, 'a> {
             match member {
                 "get" => "getBorrowed",
                 "getMut" => "getMutBorrowed",
+                "getDisjointMut" => "getDisjointMutBorrowed",
+                "getDisjointMutValue" => "getDisjointBorrowed",
                 "remove" => "removeBorrowed",
                 "removeEntry" => "removeEntryBorrowed",
                 "contains" => "containsBorrowed",

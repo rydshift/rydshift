@@ -42,8 +42,12 @@ public struct MutSlice<Subject> {
         self.init(.array(array), 0, array.value.count)
     }
 
-    /// A mutable slice stored in a generic place.
+    /// A mutable slice stored in a generic place: the window the place was made of, where it was.
     public init(slice: MutRef<ArraySlice<Subject>>) {
+        if let held = slice.window as? HeldWindow<Subject> {
+            self = held.window
+            return
+        }
         self.init(.slice(slice), 0, slice.value.count)
     }
 
@@ -132,6 +136,11 @@ public struct MutSlice<Subject> {
         get { elements[start + position] }
         nonmutating set {
             let index = start + position
+            if case .boxed(let boxed) = storage {
+                return SharedElements.guarded { () -> Void in
+                    boxed.value[boxed.value.startIndex + index] = newValue
+                }
+            }
             update { (held: inout [Subject]) in held[index] = newValue }
         }
     }
@@ -141,29 +150,21 @@ public struct MutSlice<Subject> {
         elements[start..<(start + count)]
     }
 
-    /// This window as the generic mutable place a trait requirement lends.
+    /// This window as the place generic code holds, which a trait requirement lends and a generic
+    /// `&mut U` parameter takes where `U` is `[T]`.
     public var lent: MutRef<ArraySlice<Subject>> {
         MutRef(
-            get: { self.shared },
-            set: { (written: ArraySlice<Subject>) in
+            read: { self.shared },
+            write: { (written: ArraySlice<Subject>) in
                 let bounds = self.start..<(self.start + self.count)
                 self.update { (all: inout [Subject]) in
                     all.replaceSubrange(bounds, with: written)
                 }
-            }
-        )
+            },
+            exchange: nil, placeAddress: nil, window: HeldWindow(self))
     }
 
-    /// This slice as the place a generic `&mut U` parameter takes when `U` is `[T]`.
-    public var genericPlace: MutRef<ArraySlice<Subject>> {
-        MutRef(
-            get: { shared },
-            set: { (written: ArraySlice<Subject>) in
-                let bounds = start..<(start + count)
-                update { (all: inout [Subject]) in all.replaceSubrange(bounds, with: written) }
-            }
-        )
-    }
+    public var genericPlace: MutRef<ArraySlice<Subject>> { lent }
 
     /// The elements at `bounds`, positions of this slice.
     func window(_ bounds: Swift.Range<Swift.Int>) -> MutSlice<Subject> {
@@ -261,6 +262,12 @@ public struct MutSlice<Subject> {
     public func swap(_ first: Swift.UInt, _ second: Swift.UInt, at location: Location) throws(Panic) {
         let left = try start + Bounds.checked(first, count, at: location)
         let right = try start + Bounds.checked(second, count, at: location)
+        if case .boxed(let boxed) = storage {
+            return SharedElements.guarded { () -> Void in
+                let first = boxed.value.startIndex
+                boxed.value.swapAt(first + left, first + right)
+            }
+        }
         update { (held: inout [Subject]) in held.swapAt(left, right) }
     }
 
@@ -311,5 +318,14 @@ public struct MutSlice<Subject> {
                 array.value.replaceSubrange(prefix..<(length - suffix), with: written)
             }
         )
+    }
+}
+
+/// A window a place was made of, which a `MutRef` holds.
+final class HeldWindow<Subject> {
+    let window: MutSlice<Subject>
+
+    init(_ window: MutSlice<Subject>) {
+        self.window = window
     }
 }

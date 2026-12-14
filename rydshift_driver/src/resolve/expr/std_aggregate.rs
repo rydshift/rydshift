@@ -49,7 +49,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let mut held: Vec<Option<Expression>> = vec![None; declared];
         for field in adt.fields.iter() {
             let value = self.expr(field.expr);
-            let read = self.bound(value, span, &mut statements);
+            let read = self.bound("field", value, span, &mut statements);
             if let Some(slot) = held.get_mut(field.name.as_usize()) {
                 *slot = Some(read);
             }
@@ -105,17 +105,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         Ok(Ordered { statements, fields })
     }
 
-    /// `value` bound to a local of its own, by a statement pushed onto `statements`, and the
-    /// local read back.
-    fn bound(
+    /// `value` bound to a local of its own called `name`, by a statement pushed onto `statements`,
+    /// and the local read back.
+    pub(in crate::resolve) fn bound(
         &mut self,
+        name: &str,
         value: Expression,
         span: Span,
         statements: &mut Vec<Statement>,
     ) -> Expression {
         let ty = value.ty.clone();
         let at = value.span;
-        let local = self.declare(None, "field", ty.clone(), false, span);
+        let local = self.declare(None, name, ty.clone(), false, span);
         statements.push(Statement::Let {
             pattern: Pattern::Binding {
                 local,
@@ -144,7 +145,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return self.place_operand(base);
         }
         let value = self.expr(base);
-        self.bound(value, span, statements)
+        self.bound("field", value, span, statements)
     }
 
     /// Whether `id` is a local, a captured one, or a field of one, which reading has no effect.

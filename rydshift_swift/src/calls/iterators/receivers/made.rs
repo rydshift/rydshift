@@ -1,7 +1,7 @@
 //! The iterator a value of a type is made into: its own, a borrow's, or the runtime's of a collection.
 
 use super::types::iterable_item;
-use super::{Borrow, Reached, Reading, elements};
+use super::{Borrow, Reached, Reading, elements, lent_places};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
 use crate::swift::Expression as SwiftExpression;
@@ -99,21 +99,14 @@ impl<'ir> Lowering<'ir, '_> {
             // What a `&mut` of a vector lends is the place of each element, or the element
             // itself where it is an object of the runtime's.
             (Type::Std(StdType::Vec, arguments), Borrow::Mutable) => {
-                if arguments.first().is_some_and(changed_in_place) {
-                    elements(value.member("elements"), Reading::Coercible)
-                } else {
-                    elements(value.member("places").call(Vec::new()), Reading::Coercible)
-                }
+                let objects = arguments.first().is_some_and(changed_in_place);
+                lent_places(value, objects)
             }
             // What a `&mut` of a slice or an array lends is the place of each element, through
             // the runtime's `MutSlice` of them.
             (Type::Slice(element) | Type::Array { element, .. }, Borrow::Mutable) => {
                 let slice = self.mutable_slice(value, held, span)?;
-                if changed_in_place(element) {
-                    elements(slice.member("shared"), Reading::Coercible)
-                } else {
-                    elements(slice.member("places").call(Vec::new()), Reading::Coercible)
-                }
+                lent_places(slice, changed_in_place(element))
             }
             (Type::Std(StdType::Vec, _), Borrow::Shared) => {
                 elements(value.member("elements"), Reading::Coercible)

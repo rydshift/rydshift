@@ -223,7 +223,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | VecFunction::TryReserve
                 | VecFunction::TryReserveExact
                 | VecFunction::ShrinkToFit
-                | VecFunction::ShrinkTo,
+                | VecFunction::ShrinkTo
+                | VecFunction::SpareCapacityMut
+                | VecFunction::SetLen,
             ) => Vec::new(),
             StdItem::Vec(
                 VecFunction::Insert
@@ -303,6 +305,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | MemFunction::UnsafeCell
                 | MemFunction::MaybeUninitNew
                 | MemFunction::MaybeUninitUninit
+                | MemFunction::MaybeUninitAssume
                 | MemFunction::Discriminant
                 | MemFunction::FunctionAddressEq
                 | MemFunction::PointerNull

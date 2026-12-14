@@ -24,6 +24,7 @@ public struct CollectionsLocations: Sendable {
     public let btreeSetFromIterLt: Location
     public let btreeSetGetOrInsertWithEq: Location
     public let hashMapEquivalentKey: Location
+    public let hashMapDisjointDuplicate: Location
     public let hashMapEqValue: Location
     public let hashMapCloneState: Location
     public let hashMapCloneEntry: Location
@@ -76,6 +77,7 @@ public struct CollectionsLocations: Sendable {
         btreeSetFromIterLt: Location,
         btreeSetGetOrInsertWithEq: Location,
         hashMapEquivalentKey: Location,
+        hashMapDisjointDuplicate: Location,
         hashMapEqValue: Location,
         hashMapCloneState: Location,
         hashMapCloneEntry: Location,
@@ -127,6 +129,7 @@ public struct CollectionsLocations: Sendable {
         self.btreeSetFromIterLt = btreeSetFromIterLt
         self.btreeSetGetOrInsertWithEq = btreeSetGetOrInsertWithEq
         self.hashMapEquivalentKey = hashMapEquivalentKey
+        self.hashMapDisjointDuplicate = hashMapDisjointDuplicate
         self.hashMapEqValue = hashMapEqValue
         self.hashMapCloneState = hashMapCloneState
         self.hashMapCloneEntry = hashMapCloneEntry

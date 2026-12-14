@@ -4,13 +4,14 @@
 
 use rydshift_ir::call::TraitId;
 use rydshift_ir::call::supertraits::SupertraitStep;
-use rydshift_ir::generics::{GenericParam, TraitRef};
+use rydshift_ir::generics::{GenericParam, ProjectionEquality, TraitRef};
 use rydshift_ir::item::Trait;
 use rydshift_ir::std_item::StdTrait;
-use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
+use rydshift_ir::types::{StdAssociatedType, Type};
 
 use super::super::callables::{ObjectCallable, object_callable};
 use super::super::standard_kinds::Standard;
+use super::std_members::{StdMember, given_member, held_members};
 use super::{
     Formatted, Inherited, ObjectAssociated, ObjectMember, ObjectSupertrait, ShapeRefusal, is_self,
 };
@@ -31,66 +32,8 @@ pub(super) struct HeldSupertraits {
     pub(super) formats: Vec<Formatted>,
     /// Whether `Error` is a supertrait, directly or through one of the crate's.
     pub(super) errors: bool,
-}
-
-/// An associated type of a supertrait of the standard library's that a trait object names: the
-/// item of an `Iterator`, what a `Deref` dereferences to.
-struct StdMember {
-    kind: StdAssociatedType,
-    name: &'static str,
-    /// What the name is prefixed with until it is apart from the trait's own types.
-    prefix: &'static str,
-    needs_drop: bool,
-    /// The members of the supertrait's impl that reach it.
-    through: &'static [&'static str],
-}
-
-impl StdMember {
-    /// What `trait_item` binds it to of `supertrait`, where it does.
-    fn bound(&self, trait_item: &Trait, supertrait: &TraitRef) -> Option<Type> {
-        let projection = Type::Projection {
-            trait_ref: Box::new(supertrait.clone()),
-            associated: AssociatedTypeId::Std(self.kind),
-        };
-        trait_item
-            .generics
-            .projections
-            .iter()
-            .find(|equality| equality.projection == projection)
-            .map(|equality| equality.value.clone())
-    }
-
-    /// Adds it to `associated` once, of `supertrait`, the bound of `trait_item` at `index`, with
-    /// what the trait binds it to where it does.
-    fn add(
-        &self,
-        associated: &mut Vec<ObjectAssociated>,
-        trait_item: &Trait,
-        supertrait: &TraitRef,
-        index: usize,
-    ) {
-        let id = AssociatedTypeId::Std(self.kind);
-        if associated
-            .iter()
-            .any(|member| member.id == ObjectMember::Associated(id.clone()))
-        {
-            return;
-        }
-        let mut name = self.name.to_owned();
-        while associated.iter().any(|member| member.name == name) {
-            name.insert_str(0, self.prefix);
-        }
-        let bound = self.bound(trait_item, supertrait);
-        associated.push(ObjectAssociated {
-            id: ObjectMember::Associated(id),
-            name,
-            needs_drop: self.needs_drop,
-            witness_path: std::iter::once(bound_member(index))
-                .chain(self.through.iter().map(|member| (*member).to_owned()))
-                .collect(),
-            bound,
-        });
-    }
+    /// What the trait and its supertraits of the crate's bind each associated type of `Self` to.
+    pub(super) bound: Vec<ProjectionEquality>,
 }
 
 /// Adds to `associated` each associated type the object of `supertrait` names, `inherited`, where
@@ -142,100 +85,17 @@ fn add_inherited(
     }
 }
 
-/// What a supertrait whose object only holds its value names of its associated types: what an
-/// operator or an index gives, and what an `IntoIterator` yields and makes.
-fn held_members(std_trait: StdTrait) -> &'static [StdMember] {
-    const OUTPUT: StdMember = StdMember {
-        kind: StdAssociatedType::Output,
-        name: "Output",
-        prefix: "Held",
-        needs_drop: false,
-        through: &["Output"],
+/// The trait that declares the associated types of `supertrait`: the `Index` an `IndexMut` stands
+/// on and the `Deref` a `DerefMut` does, or itself.
+pub(crate) fn declaring(supertrait: &TraitRef) -> TraitRef {
+    let trait_id = match supertrait.trait_id {
+        TraitId::Std(StdTrait::IndexMut) => TraitId::Std(StdTrait::Index),
+        TraitId::Std(StdTrait::DerefMut) => TraitId::Std(StdTrait::Deref),
+        own @ (TraitId::Std(_) | TraitId::User(_)) => own,
     };
-    const ITERATED: [StdMember; 2] = [
-        StdMember {
-            kind: StdAssociatedType::Item,
-            name: "Item",
-            prefix: "IntoIterator",
-            needs_drop: false,
-            through: &["Item"],
-        },
-        StdMember {
-            kind: StdAssociatedType::IntoIter,
-            name: "IntoIter",
-            prefix: "IntoIterator",
-            needs_drop: false,
-            through: &["IntoIter"],
-        },
-    ];
-    match std_trait {
-        StdTrait::Binary(_) | StdTrait::Unary(_) | StdTrait::SliceIndex => &[OUTPUT],
-        StdTrait::IntoIterator => &ITERATED,
-        StdTrait::Fmt(_)
-        | StdTrait::Clone
-        | StdTrait::Copy
-        | StdTrait::PartialEq
-        | StdTrait::Eq
-        | StdTrait::PartialOrd
-        | StdTrait::Ord
-        | StdTrait::Hash
-        | StdTrait::Hasher
-        | StdTrait::FmtWrite
-        | StdTrait::IoWrite
-        | StdTrait::IoRead
-        | StdTrait::BufRead
-        | StdTrait::Seek
-        | StdTrait::BuildHasher
-        | StdTrait::Default
-        | StdTrait::StructuralPartialEq
-        | StdTrait::TrivialClone
-        | StdTrait::Iterator
-        | StdTrait::Freeze
-        | StdTrait::Tuple
-        | StdTrait::FusedIterator
-        | StdTrait::TrustedLen
-        | StdTrait::Sized
-        | StdTrait::MetaSized
-        | StdTrait::Assign(_)
-        | StdTrait::Deref
-        | StdTrait::DerefMut
-        | StdTrait::Index
-        | StdTrait::IndexMut
-        | StdTrait::From
-        | StdTrait::FromStr
-        | StdTrait::TryFrom
-        | StdTrait::Into
-        | StdTrait::TryInto
-        | StdTrait::FromIterator
-        | StdTrait::Drop
-        | StdTrait::Future
-        | StdTrait::Try
-        | StdTrait::FromResidual
-        | StdTrait::Residual
-        | StdTrait::Fn
-        | StdTrait::FnMut
-        | StdTrait::FnOnce
-        | StdTrait::Error
-        | StdTrait::Destruct
-        | StdTrait::Send
-        | StdTrait::Sync
-        | StdTrait::UnwindSafe
-        | StdTrait::RefUnwindSafe
-        | StdTrait::Unpin
-        | StdTrait::ConstParamTy
-        | StdTrait::DerefPure
-        | StdTrait::Any
-        | StdTrait::View(_)
-        | StdTrait::ToString
-        | StdTrait::ToOwned
-        | StdTrait::DoubleEndedIterator
-        | StdTrait::ExactSizeIterator
-        | StdTrait::Sum
-        | StdTrait::Product
-        | StdTrait::Extend
-        | StdTrait::RangeBounds
-        | StdTrait::Termination
-        | StdTrait::AtomicPrimitive => &[],
+    TraitRef {
+        trait_id,
+        ..supertrait.clone()
     }
 }
 
@@ -262,6 +122,18 @@ impl SwiftCodegen<'_> {
             callables: Vec::new(),
             formats: Vec::new(),
             errors: false,
+            bound: trait_item
+                .generics
+                .projections
+                .iter()
+                .filter(|equality| {
+                    matches!(
+                        &equality.projection,
+                        Type::Projection { trait_ref, .. } if is_self(&trait_ref.self_ty)
+                    )
+                })
+                .cloned()
+                .collect(),
         };
         // A function supertrait holds no record, so it is a bound of `Self` the trait declares
         // rather than one of the supertraits whose records an impl's holds.
@@ -362,6 +234,16 @@ impl SwiftCodegen<'_> {
                         (inherited_trait, &inherited_shape.associated),
                         index,
                     );
+                    for equality in &inherited_shape.bound {
+                        let at = |ty: &Type| at_arguments(ty, inherited_trait, supertrait);
+                        let equality = ProjectionEquality {
+                            projection: at(&equality.projection),
+                            value: at(&equality.value),
+                        };
+                        if !held.bound.contains(&equality) {
+                            held.bound.push(equality);
+                        }
+                    }
                     let reached: Vec<TraitRef> = std::iter::once(supertrait.clone())
                         .chain(
                             inherited_shape
@@ -428,6 +310,13 @@ impl SwiftCodegen<'_> {
                             through,
                         };
                         target.add(associated, trait_item, supertrait, index);
+                    }
+                    // What an index or a future gives is the object's where the trait leaves it
+                    // open; one the trait binds is named where it is bound.
+                    if let Some(output) = given_member(standard)
+                        && output.bound(trait_item, &declaring(supertrait)).is_none()
+                    {
+                        output.add(associated, trait_item, supertrait, index);
                     }
                     Inherited::Standard(standard)
                 }

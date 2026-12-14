@@ -4,8 +4,8 @@
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
-use rustc_middle::thir::Thir;
-use rustc_middle::ty::{self, TyKind};
+use rustc_middle::thir::{ExprKind, Thir};
+use rustc_middle::ty::{self, Ty, TyCtxt, TyKind};
 use rustc_span::Span;
 use rydshift_ir::expression::{Expression, ExpressionKind, GivenConstant};
 use rydshift_ir::generics::GenericArgument;
@@ -22,6 +22,35 @@ fn reads_type(thir: &Thir<'_>, index: u32) -> bool {
                 .is_some_and(|ty| matches!(ty.kind(), TyKind::Param(param) if param.index == index))
         })
     })
+}
+
+/// `thir`, the body of a constant, with `arguments` for the parameters of the item it is written
+/// in. What rustc lets such a constant compute is calls, operators, casts, and constants: a
+/// constant parameter in one is read as what `BodyResolver::given` says.
+fn instantiated<'tcx>(
+    tcx: TyCtxt<'tcx>,
+    thir: &Thir<'tcx>,
+    arguments: ty::GenericArgsRef<'tcx>,
+) -> Thir<'tcx> {
+    let mut thir = thir.clone();
+    let at = |ty: Ty<'tcx>| {
+        ty::EarlyBinder::bind(tcx, ty)
+            .instantiate(tcx, arguments)
+            .skip_norm_wip()
+    };
+    for expression in &mut thir.exprs.raw {
+        expression.ty = at(expression.ty);
+        match &mut expression.kind {
+            ExprKind::Call { ty, .. } => *ty = at(*ty),
+            ExprKind::ConstBlock { args, .. } | ExprKind::NamedConst { args, .. } => {
+                *args = ty::EarlyBinder::bind(tcx, *args)
+                    .instantiate(tcx, arguments)
+                    .skip_norm_wip();
+            }
+            _ => {}
+        }
+    }
+    thir
 }
 
 /// What tells `constant`, resolved as `expression`, apart from every other.
@@ -72,9 +101,10 @@ impl<'tcx> Resolver<'tcx> {
             self.tcx.crate_name(def_id.krate),
             self.tcx.def_path(def_id).to_string_no_crate_verbose(),
         );
-        let _owner = self.enter(item);
+        let within = self.enter(item);
         let generics = self.tcx.generics_of(def_id);
         let mut constants = Vec::new();
+        let mut elsewhere = false;
         for (index, argument) in (0_u32..).zip(given) {
             let Some(argument) = argument else {
                 continue;
@@ -94,17 +124,22 @@ impl<'tcx> Resolver<'tcx> {
                     argument,
                 }),
                 GenericArgument::Type(ty) => {
-                    if ty != Type::Parameter(id) && reads_type(&thir, index) {
-                        self.error(
-                            span,
-                            "rydshift: a constant computed of a type parameter, named at another type than its own item's",
-                        );
-                        return None;
-                    }
+                    elsewhere |= ty != Type::Parameter(id) && reads_type(&thir, index);
                 }
             }
         }
-        let mut body = BodyResolver::new(self, &thir, item);
+        drop(within);
+        // At another type than its item's, the item that names the constant computes it as its
+        // own, with the layouts and the bounds it is handed of its own types.
+        let naming = self.owner.get().filter(|_| elsewhere);
+        let instantiated = naming.map(|_| instantiated(self.tcx, &thir, arguments));
+        let item = naming.unwrap_or(item);
+        let _owner = self.enter(item);
+        let mut body = BodyResolver::new(self, instantiated.as_ref().unwrap_or(&thir), item);
+        if naming.is_some() {
+            body.given = Some(arguments);
+            constants.clear();
+        }
         let value = body.expr(root);
         let ty = value.ty.clone();
         let span = value.span;

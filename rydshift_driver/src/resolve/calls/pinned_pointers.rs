@@ -1,5 +1,6 @@
 //! A dereference of a pin, and the pin of what its pointer reaches: each the pointer's own
-//! `Deref` or `DerefMut`, as the standard library writes it; and a shared pointer made pinned,
+//! `Deref` or `DerefMut`, as the standard library writes it, called from the line the library
+//! calls it from; a pin's `set`, which assigns through one; and a shared pointer made pinned,
 //! which is the pointer's `new`. The back ends hold a pin as its pointer, and know what one of a
 //! reference or of a box reaches.
 
@@ -7,8 +8,12 @@ use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, Mutability, Ty, TyKind};
 use rustc_span::sym;
 
-use rydshift_ir::expression::Expression;
+use rydshift_ir::body::{Block, Statement};
+use rydshift_ir::call::CallItem;
+use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::future::FutureFunction;
+use rydshift_ir::std_item::item::StdItem;
+use rydshift_ir::types::Type;
 
 use super::super::body::BodyResolver;
 use super::super::paths::std_key;
@@ -47,7 +52,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return Err(operands);
         }
         if let Some(dereferenced) = self.pinned_deref(site, def_id, generic_args) {
-            return Ok(self.pinned_deref_call(site, &dereferenced, operands));
+            let mut made = self.pinned_deref_call(site, &dereferenced, operands);
+            self.dereferenced_at(site, (def_id, generic_args), &dereferenced, &mut made);
+            return Ok(made);
+        }
+        match std_key(self.resolver.tcx, def_id).as_str() {
+            "core::pin::Pin::as_deref_mut" => {
+                return self.nested_pin(site, def_id, generic_args, operands);
+            }
+            "core::pin::Pin::set" => return self.pinned_set(site, def_id, generic_args, operands),
+            _ => {}
         }
         let Some(pointer) = self.pinned_pointer(site.output) else {
             return Err(operands);
@@ -63,6 +77,172 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         Ok(Expression {
             ty: self.ty(site.output, site.span),
             ..made
+        })
+    }
+
+    /// `made`, the call of the pointer's own `deref` or `deref_mut` that the standard library's
+    /// `called` makes, located where the library makes it.
+    fn dereferenced_at(
+        &self,
+        site: &CallSite<'tcx>,
+        called: (DefId, GenericArgsRef<'tcx>),
+        dereferenced: &PinnedDeref<'tcx>,
+        made: &mut Expression,
+    ) {
+        let call = match &mut made.kind {
+            ExpressionKind::Call { call, arguments } => match (&call.item, arguments.first_mut()) {
+                // The pin made of what the pointer gives.
+                (
+                    CallItem::Std(StdItem::Future(FutureFunction::PinNewUnchecked)),
+                    Some(Expression {
+                        kind: ExpressionKind::Call { call, .. },
+                        ..
+                    }),
+                ) => call,
+                _ => call,
+            },
+            _ => return,
+        };
+        let places = self.resolver.library_calls_of(
+            dereferenced.pointer,
+            called,
+            self.caller(site.fn_span),
+            self.typing_env,
+            &|method| method == dereferenced.method,
+        );
+        if let [place] = places.as_slice() {
+            call.caller = call.caller.map(|_| *place);
+            call.site = Some(*place);
+        }
+    }
+
+    /// `Pin::as_deref_mut`: `as_mut` of the pin the pin at `site` holds a `&mut` of.
+    fn nested_pin<'operands>(
+        &mut self,
+        site: &CallSite<'tcx>,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        operands: CallOperands<'operands>,
+    ) -> Result<Expression, CallOperands<'operands>> {
+        let tcx = self.resolver.tcx;
+        let as_mut = tcx
+            .associated_items(tcx.parent(def_id))
+            .in_definition_order()
+            .find(|item| std_key(tcx, item.def_id) == "core::pin::Pin::as_mut");
+        let pin = site
+            .operands
+            .first()
+            .and_then(|pin| self.pinned_pointer(*pin));
+        let (Some(as_mut), Some(pin)) = (as_mut, pin) else {
+            return Err(operands);
+        };
+        let ty = self.ty(pin, site.span);
+        let operands = self
+            .resolved_operands(operands)
+            .into_iter()
+            .map(|operand| Expression {
+                ty: ty.clone(),
+                ..operand
+            })
+            .collect();
+        let nested = CallSite {
+            operands: vec![pin],
+            underlying: vec![pin.peel_refs()],
+            thir: None,
+            ..site.clone()
+        };
+        Ok(self.call_item(
+            &nested,
+            as_mut.def_id,
+            generic_args,
+            CallOperands::Resolved(operands),
+        ))
+    }
+
+    /// `Pin::set`: the value assigned to the place the pinned pointer's `deref_mut` gives, once
+    /// the pin and the value are evaluated in turn.
+    fn pinned_set<'operands>(
+        &mut self,
+        site: &CallSite<'tcx>,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        operands: CallOperands<'operands>,
+    ) -> Result<Expression, CallOperands<'operands>> {
+        let tcx = self.resolver.tcx;
+        let (Some(borrowed), Some(target)) = (
+            site.operands.first().copied(),
+            site.operands.get(1).copied(),
+        ) else {
+            return Err(operands);
+        };
+        let pointer = generic_args.type_at(0);
+        let Some(method) = tcx.lang_items().deref_mut_trait().and_then(|deref_mut| {
+            tcx.associated_items(deref_mut)
+                .in_definition_order()
+                .find(|item| item.is_fn())
+        }) else {
+            return Err(operands);
+        };
+        let mut values = self.resolved_operands(operands).into_iter();
+        let (Some(mut pin), Some(mut value)) = (values.next(), values.next()) else {
+            self.resolver.error(
+                site.span,
+                "rydshift: a pin's `set` without its pin and value",
+            );
+            return Ok(self.unsupported_value(site));
+        };
+        let span = self.resolver.span(site.span);
+        let mut statements = Vec::new();
+        if !plain(&pin) {
+            pin = self.bound("pin", pin, site.span, &mut statements);
+            value = self.bound("value", value, site.span, &mut statements);
+        }
+        let lent = Ty::new_mut_ref(tcx, tcx.lifetimes.re_erased, target);
+        let lent_ty = self.ty(lent, site.span);
+        let place = if pointer.is_ref() || pointer.is_box() {
+            pin_call(FutureFunction::PinAsMut, pin, lent_ty, span)
+        } else {
+            let dereferenced = PinnedDeref {
+                method: method.def_id,
+                pointer,
+                mutability: Mutability::Mut,
+            };
+            let reached = CallSite {
+                output: lent,
+                operands: vec![borrowed],
+                underlying: vec![borrowed.peel_refs()],
+                thir: None,
+                ..site.clone()
+            };
+            let mut made =
+                self.pinned_deref_call(&reached, &dereferenced, CallOperands::Resolved(vec![pin]));
+            self.dereferenced_at(site, (def_id, generic_args), &dereferenced, &mut made);
+            made
+        };
+        let target = Expression {
+            kind: ExpressionKind::Deref(Box::new(place)),
+            ty: self.ty(target, site.span),
+            span,
+        };
+        let assigned = Expression {
+            kind: ExpressionKind::Assign {
+                target: Box::new(target),
+                value: Box::new(value),
+            },
+            ty: Type::Unit,
+            span,
+        };
+        if statements.is_empty() {
+            return Ok(assigned);
+        }
+        statements.push(Statement::Expression(assigned));
+        Ok(Expression {
+            kind: ExpressionKind::Block(Block {
+                statements,
+                tail: None,
+            }),
+            ty: Type::Unit,
+            span,
         })
     }
 
@@ -171,5 +351,16 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             self.ty(site.output, site.span),
             self.resolver.span(site.span),
         )
+    }
+}
+
+/// Whether evaluating `expression` before or after another value's code is the same: a local, what
+/// one reaches, and a borrow of either.
+fn plain(expression: &Expression) -> bool {
+    match &expression.kind {
+        ExpressionKind::Local(_) => true,
+        ExpressionKind::Borrow { place, .. } => plain(place),
+        ExpressionKind::Deref(reached) => plain(reached),
+        _ => false,
     }
 }

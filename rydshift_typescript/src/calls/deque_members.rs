@@ -28,6 +28,7 @@ pub(super) fn deque_object_member(operation: CollectionOperation) -> Option<&'st
         | CollectionOperation::From
         | CollectionOperation::Insert
         | CollectionOperation::Get
+        | CollectionOperation::GetDisjointMut
         | CollectionOperation::GetOrInsertWith
         | CollectionOperation::Remove
         | CollectionOperation::RemoveEntry

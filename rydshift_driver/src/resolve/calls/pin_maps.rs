@@ -70,7 +70,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let made = matches!(mapper_ty.kind(), TyKind::FnDef(..))
             && !matches!(&mapper.ty, Type::Function { caller, .. } if caller.tracks());
         let caller = match mapper_ty.kind() {
-            TyKind::Closure(definition, _) if self.resolver.tracks(*definition) => {
+            TyKind::Closure(definition, _) | TyKind::CoroutineClosure(definition, _)
+                if self.resolver.tracks(*definition) =>
+            {
                 Some(CallerLocation::Std(StdPanicSite::Library(line)))
             }
             TyKind::FnDef(definition, arguments)

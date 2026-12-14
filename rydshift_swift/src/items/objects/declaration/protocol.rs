@@ -172,7 +172,7 @@ impl<'ir> SwiftCodegen<'ir> {
             members.extend(error_requirements().map(Declaration::Function));
         }
         for callable in &shape.callables {
-            let function = fixing(&callable.function, &shape.associated, opened);
+            let function = fixing(&callable.function, shape, opened);
             members.push(Declaration::Function(SwiftFunction {
                 name: callable_requirement(trait_name, &callable.witness),
                 is_static: false,

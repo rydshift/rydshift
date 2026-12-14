@@ -1,7 +1,6 @@
 //! Stores, compound assignment and mutable borrows.
 
 mod dropping;
-mod lent;
 
 use oxc_ast::ast::{AssignmentTarget, Expression as JsExpression};
 use rydshift_ir::adt::AdtKind;
@@ -75,11 +74,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.mutable_borrow_with_holding(holder, span, true);
         }
         if !boxed && !self.reference_is_boxed(&place.ty) {
-            return if self.lent_itself(&place.ty) {
-                self.lent_borrow(place, span)
-            } else {
-                self.compile_expr(place)
-            };
+            return self.compile_expr(place);
         }
         if let ExpressionKind::Deref(inner) = &place.kind
             && matches!(

@@ -156,6 +156,15 @@ impl<'a> TsCodegen<'_, 'a> {
                 [data, record],
             );
         }
+        let receiver = if let Type::Reference {
+            mutable: true,
+            pointee,
+        } = ty
+        {
+            self.stepped_through(receiver, pointee)
+        } else {
+            receiver
+        };
         let Some(bound) = self.program_iterator(impls, ty) else {
             return receiver;
         };
@@ -184,7 +193,6 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(record) = self.iterator_record(bound, span) else {
             return receiver;
         };
-        let receiver = self.reached_iterator(receiver, ty);
         let extensions: Vec<_> = impls
             .iter()
             .filter(|proof| {
@@ -220,22 +228,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 [stepped],
             )
         }
-    }
-
-    /// The iterator that `receiver`, of type `ty`, borrows through any number of borrows: what each
-    /// place that holds a borrow holds, down to the borrow of the iterator itself.
-    fn reached_iterator(&self, receiver: JsExpression<'a>, ty: &Type) -> JsExpression<'a> {
-        if let Type::Reference {
-            mutable: true,
-            pointee,
-        } = ty
-            && matches!(**pointee, Type::Reference { mutable: true, .. })
-            && self.reference_is_boxed(pointee)
-        {
-            let held = self.js.call(self.runtime(RuntimeValue::Deref), [receiver]);
-            return self.reached_iterator(held, pointee);
-        }
-        receiver
     }
 
     /// `value`, of type `ty`, the second `IntoIterator` a method takes, as an `Iter`: an option

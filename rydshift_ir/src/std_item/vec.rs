@@ -51,6 +51,8 @@ pub enum VecFunction {
     TryReserveExact,
     ShrinkToFit,
     ShrinkTo,
+    SpareCapacityMut,
+    SetLen,
 }
 
 impl VecFunction {
@@ -109,6 +111,8 @@ impl VecFunction {
             "alloc::vec::Vec::try_reserve_exact" => Self::TryReserveExact,
             "alloc::vec::Vec::shrink_to_fit" => Self::ShrinkToFit,
             "alloc::vec::Vec::shrink_to" => Self::ShrinkTo,
+            "alloc::vec::Vec::spare_capacity_mut" => Self::SpareCapacityMut,
+            "alloc::vec::Vec::set_len" => Self::SetLen,
             _ => return None,
         })
     }

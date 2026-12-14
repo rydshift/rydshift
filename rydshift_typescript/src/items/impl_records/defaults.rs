@@ -16,10 +16,7 @@ use crate::calls::records::members::runtime_bound;
 use crate::items::substitutions::{mentions_self, substitute_trait_ref, substitute_trait_type};
 use crate::js::Param as JsParam;
 use crate::names::{Positional, value_case};
-use crate::runtime::RuntimeValue;
 use crate::runtime::types::RuntimeType;
-
-use super::value::lent::Lent;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Each default method of the trait the impl does not write, as a member of its record that
@@ -183,27 +180,14 @@ impl<'a> TsCodegen<'_, 'a> {
             at_impl,
             bound_at_impl,
         } = scope;
-        let lent: Vec<bool> = method
+        let mut params: Vec<_> = method
             .params
             .iter()
             .enumerate()
             .map(|(index, ty)| {
-                let declared = Some((declaration, method));
-                self.lent_parameter(trait_ref.trait_id, declared, index, &at_impl(ty))
-                    .is_some()
-            })
-            .collect();
-        let mut params: Vec<_> = method
-            .params
-            .iter()
-            .zip(&lent)
-            .enumerate()
-            .map(|(index, (ty, lent))| {
                 let concrete = at_impl(ty);
                 let compiled = self.compile_type(&concrete);
-                let param_ty = if *lent {
-                    self.lent_parameter_type(&concrete)
-                } else if super::value::object_reference(ty, &concrete, self.index) {
+                let param_ty = if super::value::object_reference(ty, &concrete, self.index) {
                     self.js.ty_union(vec![
                         compiled.clone_in(self.js.allocator()),
                         self.runtime_type_with_arguments(RuntimeType::Ref, vec![compiled]),
@@ -218,25 +202,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
             })
             .collect();
-        let generics = [&declaration.generics, &method.generics];
         let mut arguments: Vec<_> = params
             .iter()
-            .zip(lent)
-            .zip(&method.params)
-            .map(|((param, lent), declared)| {
-                let argument = self.js.ident(&param.name);
-                if lent {
-                    // The default is generic code, which holds the place as what it lends.
-                    self.js.call(
-                        self.runtime(RuntimeValue::Lent),
-                        [self.lent_argument(Lent::Place, argument)],
-                    )
-                } else if self.lends_itself(&generics, declared) {
-                    self.js.call(self.runtime(RuntimeValue::Lent), [argument])
-                } else {
-                    argument
-                }
-            })
+            .map(|param| self.js.ident(&param.name))
             .collect();
         let own = self
             .member_generics(

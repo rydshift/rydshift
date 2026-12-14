@@ -189,6 +189,13 @@ impl<'ir> Lowering<'ir, '_> {
                 let vector = receiver()?;
                 vector.member("shrinkTo").call(values.collect())
             }
+            VecFunction::SpareCapacityMut => {
+                receiver()?.member("spareCapacityMut").call(Vec::new())
+            }
+            VecFunction::SetLen => {
+                let vector = receiver()?;
+                vector.member("setLen").call(values.collect())
+            }
             VecFunction::Pop => receiver()?.member("pop").call(Vec::new()),
             VecFunction::Clear => match element_drop {
                 Some(dropping) => receiver()?.member("clear").call(vec![dropping]).tried(),

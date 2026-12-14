@@ -16,6 +16,8 @@ pub enum MemFunction {
     MaybeUninitNew,
     /// `MaybeUninit::uninit`: a value no code reads before it is written.
     MaybeUninitUninit,
+    /// `MaybeUninit::assume_init` and `assume_init_read`: the value in the slot, taken.
+    MaybeUninitAssume,
     /// `UnsafeCell::new`, `into_inner`, `get_mut` and `from_mut`: the same value, or the same
     /// place, with or without the cell around it.
     UnsafeCell,

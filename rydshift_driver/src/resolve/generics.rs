@@ -103,6 +103,7 @@ impl<'tcx> Resolver<'tcx> {
                     return None;
                 }
                 let value = projection.term.as_type()?;
+                let projected = projection.def_id();
                 let ty = ty::Ty::new_projection(
                     self.tcx,
                     ty::IsRigid::No,
@@ -116,7 +117,7 @@ impl<'tcx> Resolver<'tcx> {
                 self.pinning.set(outer);
                 Some(ProjectionEquality {
                     projection,
-                    value: self.resolve_type(value, span),
+                    value: self.equal_value(projected, value, span),
                 })
             })
             .collect();

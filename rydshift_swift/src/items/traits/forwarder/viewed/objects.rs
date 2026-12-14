@@ -195,7 +195,7 @@ impl SwiftCodegen<'_> {
                 if let Ok(shape) = self.object_shape(symbol) {
                     for method in &shape.methods {
                         for taken in method.method.params.iter().chain([&method.method.output]) {
-                            pending.push(fixing(taken, &shape.associated, &object));
+                            pending.push(fixing(taken, &shape, &object));
                         }
                     }
                 }

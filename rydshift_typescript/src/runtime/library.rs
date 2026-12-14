@@ -159,6 +159,7 @@ pub fn library_member(function: LibraryFunction) -> (RuntimeValue, &'static str)
         LibraryFunction::SliceEqIgnoreAsciiCase => (RuntimeValue::Vec, "eqIgnoreAsciiCase"),
         LibraryFunction::CharsAsStr => (RuntimeValue::Str, "charsAsStr"),
         LibraryFunction::SliceIterAsSlice => (RuntimeValue::Vec, "iterAsSlice"),
+        LibraryFunction::SliceIterMutIntoSlice => (RuntimeValue::Vec, "iterMutIntoSlice"),
         LibraryFunction::AsciiEscapeDefault => (RuntimeValue::Vec, "asciiEscapeDefault"),
         LibraryFunction::CharFromU32Unchecked => (RuntimeValue::Char, "fromU32Unchecked"),
         LibraryFunction::SliceUtf8Chunks => (RuntimeValue::Vec, "utf8Chunks"),

@@ -166,7 +166,7 @@ pub struct Generics {
     pub projections: Vec<ProjectionEquality>,
 }
 
-#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct ProjectionEquality {
     pub projection: Type,
     pub value: Type,

@@ -89,10 +89,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 .iter()
                 .enumerate()
                 .map(|(index, ty)| {
-                    self.lent_parameter(trait_ref.trait_id, trait_item.zip(declared), index, ty)
-                        .or_else(|| {
-                            self.held_itself(&[&implementation.generics, &function.generics], ty)
-                        })
+                    (index == 0)
+                        .then(|| self.lent_receiver(trait_ref.trait_id, ty))
+                        .flatten()
                 })
                 .collect();
             let made_by_generic =

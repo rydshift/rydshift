@@ -4,7 +4,7 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::generics::{
-    GenericArgument, GenericParam, GenericParamId, GenericParamKind, TraitRef,
+    GenericArgument, GenericParam, GenericParamId, GenericParamKind, ProjectionEquality, TraitRef,
 };
 use rydshift_ir::item::TraitMethod;
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -31,8 +31,10 @@ mod fixed;
 mod parameter_bounds;
 pub(crate) use parameter_bounds::ParameterBound;
 mod reached;
+mod std_members;
 mod supertraits;
 pub(crate) use fixed::{fixing, opened_object};
+pub(crate) use supertraits::declaring;
 
 /// How a method in a vtable takes the value the object was made of.
 #[derive(Clone, Copy)]
@@ -191,6 +193,9 @@ pub(crate) struct ObjectShape<'ir> {
     /// members names its constants by.
     pub(crate) parameters: Vec<GenericArgument>,
     pub(crate) associated: Vec<ObjectAssociated>,
+    /// What the trait and its supertraits bind each associated type of `Self` to, by the
+    /// supertrait whose it is.
+    pub(crate) bound: Vec<ProjectionEquality>,
     pub(crate) methods: Vec<ObjectMethod<'ir>>,
     /// Methods Rust excludes from the vtable because they require `Self: Sized`.
     pub(crate) omitted_methods: Vec<&'ir TraitMethod>,
@@ -267,7 +272,7 @@ impl<'ir> SwiftCodegen<'ir> {
     fn object_receiver(
         &self,
         method: &TraitMethod,
-        members: &[ObjectAssociated],
+        shape: &ObjectShape<'_>,
         opened: &TraitObject,
     ) -> Option<(Receiver, bool)> {
         let generic = method.generics.params.iter().any(|param| !param.id.is_self);
@@ -291,7 +296,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let (receiver, rest) = method.params.split_first()?;
         let mut mentioned = Vec::new();
         for ty in rest.iter().chain(std::iter::once(&method.output)) {
-            fixing(ty, members, opened).collect_parameters(&mut mentioned);
+            fixing(ty, shape, opened).collect_parameters(&mut mentioned);
         }
         if generic || of_self || !mentioned.is_empty() {
             return None;
@@ -413,6 +418,7 @@ impl<'ir> SwiftCodegen<'ir> {
             callables,
             formats,
             errors,
+            bound,
         } = self.held_supertraits(trait_item, &mut associated)?;
         // What a method names of the associated types, its supertraits' among them, is the
         // object's: no `Self` is left in it.
@@ -453,32 +459,13 @@ impl<'ir> SwiftCodegen<'ir> {
                         // One of other than `Self` the vtable proof carries the impl of.
                         || !is_self(&bound.self_ty)
                 });
-        let mut methods = Vec::new();
-        let mut omitted_methods = Vec::new();
-        for method in &trait_item.methods {
-            let Some((receiver, bounded)) = self.object_receiver(method, &associated, &opened)
-            else {
-                omitted_methods.push(method);
-                continue;
-            };
-            let Some(name) = self.symbol_name(method.symbol) else {
-                return Err(Internal(
-                    "rydshift: a method of a trait object's trait the symbol table does not name",
-                ));
-            };
-            methods.push(ObjectMethod {
-                method,
-                name,
-                receiver,
-                bounded,
-            });
-        }
         let mut shape = ObjectShape {
             symbol,
             parameters,
             associated,
-            methods,
-            omitted_methods,
+            bound,
+            methods: Vec::new(),
+            omitted_methods: Vec::new(),
             supertraits,
             refined,
             formats,
@@ -486,6 +473,23 @@ impl<'ir> SwiftCodegen<'ir> {
             complete,
             callables,
         };
+        for method in &trait_item.methods {
+            let Some((receiver, bounded)) = self.object_receiver(method, &shape, &opened) else {
+                shape.omitted_methods.push(method);
+                continue;
+            };
+            let Some(name) = self.symbol_name(method.symbol) else {
+                return Err(Internal(
+                    "rydshift: a method of a trait object's trait the symbol table does not name",
+                ));
+            };
+            shape.methods.push(ObjectMethod {
+                method,
+                name,
+                receiver,
+                bounded,
+            });
+        }
         let items = self.bound_items(&shape).ok_or(Internal(
             "rydshift: an associated type of a bound a trait object's method names, without its bound",
         ))?;

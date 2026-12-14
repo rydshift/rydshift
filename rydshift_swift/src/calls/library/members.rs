@@ -52,6 +52,9 @@ pub(super) fn library_member(function: LibraryFunction) -> LibraryMember {
         LibraryFunction::SliceIterAsSlice => {
             LibraryMember::Called(Called::Method("asSlice"), Panics::Never)
         }
+        LibraryFunction::SliceIterMutIntoSlice => {
+            LibraryMember::Called(Called::Method("intoSlice"), Panics::Never)
+        }
         LibraryFunction::AsciiEscapeDefault => LibraryMember::Called(
             Called::Made(Runtime::AsciiEscape, "escapeDefault"),
             Panics::Never,

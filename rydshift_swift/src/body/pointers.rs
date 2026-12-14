@@ -403,6 +403,7 @@ impl<'ir> Lowering<'ir, '_> {
             | MemFunction::UnsafeCell
             | MemFunction::MaybeUninitNew
             | MemFunction::MaybeUninitUninit
+            | MemFunction::MaybeUninitAssume
             | MemFunction::Discriminant
             | MemFunction::FunctionAddressEq => {
                 self.module

@@ -52,9 +52,10 @@ impl<'a> TsCodegen<'_, 'a> {
     ) -> (JsParam<'a>, JsExpression<'a>) {
         let iterator = RecordParameter::Iterator.as_str();
         let stepped = self.js.ident(iterator);
-        let lent = function.parameter_types().first().and_then(|receiver| {
-            self.lent_parameter(TraitId::Std(StdTrait::Iterator), None, 0, receiver)
-        });
+        let lent = function
+            .parameter_types()
+            .first()
+            .and_then(|receiver| self.lent_receiver(TraitId::Std(StdTrait::Iterator), receiver));
         let (ty, stepped) = match lent {
             Some(how) => (
                 self.lent_parameter_type(self_ty),

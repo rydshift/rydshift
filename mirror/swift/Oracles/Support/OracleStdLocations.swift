@@ -31,6 +31,7 @@ public func oracleStdLocationsTable() -> StdLocations {
             btreeSetFromIterLt: oraclePanicLocation,
             btreeSetGetOrInsertWithEq: oraclePanicLocation,
             hashMapEquivalentKey: oraclePanicLocation,
+            hashMapDisjointDuplicate: oraclePanicLocation,
             hashMapEqValue: oraclePanicLocation,
             hashMapCloneState: oraclePanicLocation,
             hashMapCloneEntry: oraclePanicLocation,

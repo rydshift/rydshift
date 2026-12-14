@@ -62,7 +62,7 @@ pub(crate) fn inherited_object(
                     .map_or(projection, |equality| equality.value.clone())
                 }
             };
-            fixing(&inherited_ty, &shape.associated, object)
+            fixing(&inherited_ty, shape, object)
         },
     )
 }

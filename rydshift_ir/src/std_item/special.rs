@@ -12,7 +12,10 @@ impl SpecialCall {
         Some(match path {
             "core::ops::function::Fn::call"
             | "core::ops::function::FnMut::call_mut"
-            | "core::ops::function::FnOnce::call_once" => Self::ClosureCall,
+            | "core::ops::function::FnOnce::call_once"
+            | "core::ops::async_function::AsyncFn::async_call"
+            | "core::ops::async_function::AsyncFnMut::async_call_mut"
+            | "core::ops::async_function::AsyncFnOnce::async_call_once" => Self::ClosureCall,
             "core::fmt::Arguments::new" => Self::FormatArguments,
             _ => return None,
         })

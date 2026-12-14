@@ -128,6 +128,7 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionOperation::Insert
             | CollectionOperation::Get
             | CollectionOperation::GetMut
+            | CollectionOperation::GetDisjointMut
             | CollectionOperation::GetOrInsertWith
             | CollectionOperation::RemoveEntry
             | CollectionOperation::ContainsKey

@@ -34,6 +34,8 @@ pub enum CollectionOperation {
     Insert,
     Get,
     GetMut,
+    /// `HashMap::get_disjoint_mut` and its unchecked form: a borrow of each key's value.
+    GetDisjointMut,
     GetOrInsertWith,
     Remove,
     RemoveEntry,
@@ -246,6 +248,7 @@ impl CollectionOperation {
             | Self::Insert
             | Self::Get
             | Self::GetMut
+            | Self::GetDisjointMut
             | Self::GetOrInsertWith
             | Self::Remove
             | Self::RemoveEntry
@@ -404,6 +407,7 @@ impl CollectionOperation {
             "insert" => Self::Insert,
             "get" => Self::Get,
             "get_mut" => Self::GetMut,
+            "get_disjoint_mut" | "get_disjoint_unchecked_mut" => Self::GetDisjointMut,
             "get_or_insert_with" => Self::GetOrInsertWith,
             "remove" => Self::Remove,
             "remove_entry" => Self::RemoveEntry,

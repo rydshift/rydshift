@@ -12,6 +12,8 @@ pub enum VecMethod {
     Capacity,
     ShrinkToFit,
     ShrinkTo,
+    SpareCapacityMut,
+    SetLen,
     /// A vector made with the layout it grows by.
     Made,
     IntoIter,
@@ -139,6 +141,8 @@ impl VecMethod {
             Self::Capacity => "capacity",
             Self::ShrinkToFit => "shrinkToFit",
             Self::ShrinkTo => "shrinkTo",
+            Self::SpareCapacityMut => "spareCapacityMut",
+            Self::SetLen => "setLen",
             Self::Made => "made",
             Self::IntoIter => "intoIter",
             Self::Push => "push",

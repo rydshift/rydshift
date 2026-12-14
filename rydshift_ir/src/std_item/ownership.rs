@@ -481,7 +481,9 @@ impl VecFunction {
             | Self::TryReserve
             | Self::TryReserveExact
             | Self::ShrinkToFit
-            | Self::ShrinkTo => true,
+            | Self::ShrinkTo
+            | Self::SpareCapacityMut
+            | Self::SetLen => true,
         }
     }
 }

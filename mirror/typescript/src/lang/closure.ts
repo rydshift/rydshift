@@ -1,6 +1,7 @@
 import type { Clone } from "./traits.ts";
 import { ArrayIter, Iter } from "../iter/iter.ts";
 import { map } from "../iter/adapters.ts";
+import { type Future, holdUnpolled } from "../future/future.ts";
 import type { Rc, Weak } from "../rc/rc.ts";
 import { isRef, ref, type Ref } from "./ref.ts";
 import type { LazyCell, OnceCell } from "../cell/once.ts";
@@ -19,6 +20,24 @@ const owned = new WeakMap<object, () => void>();
 export function owning<F extends object>(call: F, drop: () => void): F {
   owned.set(call, drop);
   return call;
+}
+
+/**
+ * `call`, an async closure that owns the values it captured by move, which its future may borrow.
+ * A call that consumes the closure drops it while the future it gave is not yet polled, and the
+ * values are that future's from then on; every other drop of the closure is after its futures'.
+ */
+export function owningAsync<Arguments extends unknown[], Output>(
+  call: (...values: Arguments) => Future<Output>,
+  drop: () => void,
+): (...values: Arguments) => Future<Output> {
+  let made: Future<Output> | undefined;
+  return owning(
+    (...values: Arguments) => (made = call(...values)),
+    () => {
+      if (made === undefined || !holdUnpolled(made, drop)) drop();
+    },
+  );
 }
 
 /** Drops what a callable owns. A function, or a closure that owns nothing, has nothing. */

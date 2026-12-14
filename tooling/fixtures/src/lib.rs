@@ -59,10 +59,19 @@
 extern crate proc_macro;
 
 // Basic features test modules
+pub mod async_closures;
+pub mod concrete_parses;
 pub mod console_test;
 pub mod constructor_fix_test;
+pub mod disjoint_borrows;
+pub mod lent_slices;
 pub mod mathematical_operations;
+pub mod parameter_bound_objects;
+pub mod pinned_slots;
+pub mod place_supertraits;
 pub mod program_callables;
+pub mod projection_glue;
+pub mod reassigned_iterators;
 pub mod simple_examples;
 pub mod static_vs_instance_methods;
 
@@ -74,6 +83,7 @@ pub mod const_destructor;
 pub mod debug_macro;
 pub mod simple_debug;
 pub mod simple_functions;
+pub mod supertrait_outputs;
 pub mod template_literal_issues;
 
 // Pattern matching test modules
@@ -85,6 +95,9 @@ pub mod parameter_destructuring;
 pub mod result_types;
 
 // Structs and enums test modules
+pub mod tracked_everywhere;
+pub mod uninit_slots;
+pub mod unwind_callables;
 pub mod user_management;
 
 // Demo showcase test modules

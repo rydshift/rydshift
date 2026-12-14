@@ -175,9 +175,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             .resolver
                             .caller_tracking(closure.closure_id.to_def_id()),
                     },
-                    UpvarArgs::CoroutineClosure(_) => {
-                        return self.unresolved(id, "an async closure");
-                    }
+                    UpvarArgs::CoroutineClosure(_) => ClosureKind::AsyncFunction,
                 },
                 params,
                 body: Box::new(body),

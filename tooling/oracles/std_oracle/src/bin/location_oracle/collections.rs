@@ -165,6 +165,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "btreeSetFromIterLt" => Some("collections.btreeSetFromIterLt"),
         "btreeSetGetOrInsertWithEq" => Some("collections.btreeSetGetOrInsertWithEq"),
         "hashMapEquivalentKey" => Some("collections.hashMapEquivalentKey"),
+        "hashMapDisjointDuplicate" => Some("collections.hashMapDisjointDuplicate"),
         "hashMapEqValue" => Some("collections.hashMapEqValue"),
         "hashMapCloneState" => Some("collections.hashMapCloneState"),
         "hashMapCloneEntry" => Some("collections.hashMapCloneEntry"),
@@ -295,6 +296,10 @@ pub(super) fn record() -> io::Result<()> {
         panicking(1, || {
             let _value = map.get(&OracleValue(1));
         });
+    })?;
+    super::record_caught("hashMapDisjointDuplicate", || {
+        let mut map = HashMap::from([(1, 0_u8)]);
+        let _values = map.get_disjoint_mut([&1, &1]);
     })?;
     super::record_caught("hashMapEqValue", || {
         let left = HashMap::from([(0_u8, OracleValue(1))]);

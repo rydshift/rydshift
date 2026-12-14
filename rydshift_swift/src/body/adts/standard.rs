@@ -457,6 +457,7 @@ fn field_of(
     ty: &Type,
 ) -> SwiftExpression {
     match field {
+        StdField::MaybeUninitValue => SwiftExpression::Forced(Box::new(value)),
         StdField::AssertUnwindSafeValue => codegen.asserted_field(value, ty.peel_references()),
         StdField::RangeStart
         | StdField::RangeEnd
@@ -474,7 +475,8 @@ fn field_of(
 }
 
 /// The member of the runtime's type that holds `field`: a wrapper's value, or a range's end. A
-/// `Wrapping` or a `Saturating` has none: Swift holds it as the integer it holds.
+/// `Wrapping` or a `Saturating` has none: Swift holds it as the integer it holds, and a
+/// `MaybeUninit` as an optional.
 pub(in crate::body) fn std_field_member(field: StdField) -> Option<&'static str> {
     match field {
         StdField::RangeStart => Some("start"),
@@ -482,7 +484,7 @@ pub(in crate::body) fn std_field_member(field: StdField) -> Option<&'static str>
         StdField::ReverseValue | StdField::AssertUnwindSafeValue | StdField::SendErrorValue => {
             Some("_0")
         }
-        StdField::WrappingValue | StdField::SaturatingValue => None,
+        StdField::WrappingValue | StdField::SaturatingValue | StdField::MaybeUninitValue => None,
         StdField::OutputStatus => Some("status"),
         StdField::OutputStdout => Some("stdout"),
         StdField::OutputStderr => Some("stderr"),

@@ -57,6 +57,7 @@ export {
 	iter,
 	iterMut,
 	iterMutObjects,
+	iterMutIntoSlice,
 	intoIter,
 	splitAt,
 	splitAtMut,
@@ -152,6 +153,7 @@ export {
 export { dropEach } from "../element.ts";
 export { extendReserve, reserve, reserveExact, shrinkTo, shrinkToFit, tryReserve, tryReserveExact, withCapacity } from "../room.ts";
 export { adopt, capacity, made } from "../capacity.ts";
+export { setLen, spareCapacityMut } from "../spare.ts";
 export { arrayMutOfSlice, arrayOfOwned, arrayOfSlice, arrayRefOfSlice, rcArrayOfSlice } from "../arrays.ts";
 export {
 	asArray,

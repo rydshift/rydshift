@@ -21,8 +21,20 @@ enum Read {
 }
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
+    /// The call at `site` of a method of a slot nothing drops, a `ManuallyDrop` or a
+    /// `MaybeUninit`.
+    pub(super) fn slot_call<'operands>(
+        &mut self,
+        site: &CallSite<'tcx>,
+        callee: DefId,
+        operands: CallOperands<'operands>,
+    ) -> Result<Expression, CallOperands<'operands>> {
+        self.manual_drop(site, callee, operands)
+            .or_else(|operands| self.uninit_slot(site, callee, operands))
+    }
+
     /// The call at `site` of `ManuallyDrop::drop` or `ManuallyDrop::take`.
-    pub(super) fn manual_drop<'operands>(
+    fn manual_drop<'operands>(
         &mut self,
         site: &CallSite<'tcx>,
         callee: DefId,

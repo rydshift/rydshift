@@ -9,7 +9,7 @@ mod functions;
 mod opaque;
 mod remade;
 
-use rydshift_ir::expression::{Capture, Expression};
+use rydshift_ir::expression::{Capture, ClosureKind, Expression};
 use rydshift_ir::item::Param;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::{Captures, Cloning, Type};
@@ -32,6 +32,17 @@ impl SwiftCodegen<'_> {
     /// holds, which a Swift closure cannot be.
     pub(crate) fn owning_closure(&self, captures: &Captures, cloning: Cloning) -> bool {
         self.owns(captures) || cloning == Cloning::Remakes
+    }
+}
+
+/// The label of what an `Owning` of `kind` drops. An async closure's future takes it over where a
+/// call consumes the closure.
+fn drop_label(kind: ClosureKind) -> &'static str {
+    match kind {
+        ClosureKind::AsyncFunction => "futureDrops",
+        ClosureKind::Function | ClosureKind::StandardFunction | ClosureKind::Coroutine { .. } => {
+            "drop"
+        }
     }
 }
 
@@ -76,6 +87,7 @@ impl<'ir> Lowering<'ir, '_> {
     /// flag that says so.
     pub(crate) fn closure(
         &mut self,
+        kind: ClosureKind,
         params: &'ir [Param],
         body: &'ir Expression,
         (captures, lent): (&'ir [Capture], &'ir [Capture]),
@@ -167,7 +179,7 @@ impl<'ir> Lowering<'ir, '_> {
                 value: function,
             },
             Argument {
-                label: Some("drop".to_owned()),
+                label: Some(drop_label(kind).to_owned()),
                 value: self.owned_drop(&taken, span)?,
             },
         ]))

@@ -8,6 +8,7 @@ use rustc_middle::ty::{self, ClauseKind, Ty, TyKind};
 use rydshift_ir::std_item::StdTrait;
 
 use super::super::Resolver;
+use super::super::calls::called_kind;
 use super::super::paths::std_path;
 
 impl<'tcx> Resolver<'tcx> {
@@ -66,9 +67,7 @@ impl<'tcx> Resolver<'tcx> {
                 .iter()
                 .any(|(clause, _)| match clause.kind().skip_binder() {
                     ClauseKind::Trait(bound) => {
-                        let called_or_marked = tcx
-                            .fn_trait_kind_from_def_id(bound.def_id())
-                            .is_some()
+                        let called_or_marked = called_kind(tcx, bound.def_id()).is_some()
                             || StdTrait::parse(&std_path(tcx, bound.def_id()))
                                 .is_some_and(|known| known.is_marker() || known == StdTrait::Clone);
                         let arguments_name = bound

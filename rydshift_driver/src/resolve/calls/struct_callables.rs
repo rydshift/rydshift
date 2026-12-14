@@ -78,7 +78,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             let revealed = normalized(held);
             let tracked = matches!(
                 revealed.kind(),
-                TyKind::Closure(definition, _) if self.resolver.tracks(*definition)
+                TyKind::Closure(definition, _) | TyKind::CoroutineClosure(definition, _)
+                    if self.resolver.tracks(*definition)
             );
             // A type parameter may stand for such a closure, by what the crate calls this with.
             let relayed = match revealed.kind() {

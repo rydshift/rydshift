@@ -14,18 +14,20 @@ use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject};
 
+use super::holding::{supertrait_binds, supertrait_gives};
 use super::shape::inherited_object;
-use super::shape::{Inherited, ObjectMember, ObjectShape, ObjectSupertrait, fixing};
+use super::shape::{Inherited, ObjectShape, ObjectSupertrait, fixing};
 use super::standard_kinds::Standard;
 use super::vtable_witness::view_witness;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
-use crate::runtime::{Runtime, Viewed};
+use crate::runtime::{Arithmetic, Runtime, Viewed};
 use crate::swift::Type as SwiftType;
+use crate::witnesses::operators::assign_name;
 
 /// The runtime's witness that views an object as each trait of the standard library's a viewed
 /// supertrait has an impl of.
-const VIEWED: [(StdTrait, Viewed); 22] = [
+const VIEWED: [(StdTrait, Viewed); 25] = [
     (StdTrait::Fmt(FmtTrait::Octal), Viewed::Octal),
     (StdTrait::Fmt(FmtTrait::LowerHex), Viewed::LowerHex),
     (StdTrait::Fmt(FmtTrait::UpperHex), Viewed::UpperHex),
@@ -48,10 +50,27 @@ const VIEWED: [(StdTrait, Viewed); 22] = [
     (StdTrait::BufRead, Viewed::IoBufRead),
     (StdTrait::Seek, Viewed::IoSeek),
     (StdTrait::FmtWrite, Viewed::FmtWrite),
+    (StdTrait::Index, Viewed::Index),
+    (StdTrait::IndexMut, Viewed::IndexMut),
+    (StdTrait::Future, Viewed::Future),
 ];
+
+/// The associated type the runtime's object of a viewed supertrait names.
+fn viewed_member(trait_id: TraitId) -> Option<StdAssociatedType> {
+    if let TraitId::Std(StdTrait::Deref | StdTrait::DerefMut) = trait_id {
+        Some(StdAssociatedType::Target)
+    } else if let TraitId::Std(StdTrait::Index | StdTrait::IndexMut | StdTrait::Future) = trait_id {
+        Some(StdAssociatedType::Output)
+    } else {
+        None
+    }
+}
 
 /// The runtime's viewed witness of `asked`, where it has one.
 fn viewed_of(asked: StdTrait) -> Option<Viewed> {
+    if let StdTrait::Assign(op) = asked {
+        return Arithmetic::of(op).map(Viewed::Assign);
+    }
     VIEWED
         .iter()
         .find(|(trait_id, _)| *trait_id == asked)
@@ -143,16 +162,13 @@ impl SwiftCodegen<'_> {
         object: &TraitObject,
     ) -> Option<TraitObject> {
         let fixed = self.standard_supertrait_object(shape, supertrait, object);
-        // A dereference's target the trait binds is what it binds it to, as its protocol writes.
+        // What the trait binds a supertrait's type to is what its protocol writes.
         let associated = fixed
             .associated
             .iter()
             .map(|(id, ty)| {
-                let bound = shape.associated.iter().find_map(|member| {
-                    (member.id == ObjectMember::Associated(id.clone()))
-                        .then_some(member.bound.as_ref())
-                        .flatten()
-                });
+                let bound = viewed_member(supertrait.trait_ref.trait_id)
+                    .and_then(|name| supertrait_binds(shape, supertrait, name));
                 let erased = bound.map_or_else(
                     || ty.clone(),
                     |bound| self.object_fixed(shape, bound, object),
@@ -204,18 +220,12 @@ impl SwiftCodegen<'_> {
         supertrait: &ObjectSupertrait,
         object: &TraitObject,
     ) -> TraitObject {
-        let target = AssociatedTypeId::Std(StdAssociatedType::Target);
-        let associated = shape
-            .associated
-            .iter()
-            .filter(|member| {
-                member.id == ObjectMember::Associated(target.clone())
-                    && matches!(
-                        supertrait.trait_ref.trait_id,
-                        TraitId::Std(StdTrait::Deref | StdTrait::DerefMut)
-                    )
+        let associated = viewed_member(supertrait.trait_ref.trait_id)
+            .and_then(|name| {
+                let given = supertrait_gives(shape, supertrait, name, object)?;
+                Some((AssociatedTypeId::Std(name), given))
             })
-            .filter_map(|member| Some((target.clone(), member.fixed(object)?.clone())))
+            .into_iter()
             .collect();
         TraitObject {
             trait_id: supertrait.trait_ref.trait_id,
@@ -223,9 +233,7 @@ impl SwiftCodegen<'_> {
                 .trait_ref
                 .arguments
                 .iter()
-                .map(|argument| {
-                    argument.map_type(|argument| fixing(argument, &shape.associated, object))
-                })
+                .map(|argument| argument.map_type(|argument| fixing(argument, shape, object)))
                 .collect(),
             associated,
         }
@@ -323,8 +331,29 @@ impl SwiftCodegen<'_> {
                     None
                 }
             }
-            Standard::PartialEq | Standard::PartialOrd | Standard::Deref | Standard::DerefMut => {
-                standard.own_witness(asked)
+            Standard::PartialEq
+            | Standard::PartialOrd
+            | Standard::Deref
+            | Standard::DerefMut
+            | Standard::Index
+            | Standard::IndexMut => standard.own_witness(asked),
+            Standard::Assign(op) => {
+                let Some(member) = assign_name(op).filter(|_| asked == StdTrait::Assign(op)) else {
+                    self.error(
+                        span,
+                        "rydshift: a trait object's view of a supertrait of the standard library's asked for an impl it does not have",
+                    );
+                    return None;
+                };
+                return Some(object.member(&member, Vec::new()));
+            }
+            // The runtime's future polls itself.
+            Standard::Future => {
+                let SwiftType::Named { arguments, .. } = object else {
+                    self.error(span, "rydshift: a future's object of no runtime future");
+                    return None;
+                };
+                return Some(Runtime::Polled.ty(arguments));
             }
             Standard::ToString => (asked == StdTrait::ToString).then_some("ToString"),
             Standard::Hasher => (asked == StdTrait::Hasher).then_some("Hasher"),
@@ -339,13 +368,7 @@ impl SwiftCodegen<'_> {
                 }
             }
             Standard::Seek => (asked == StdTrait::Seek).then_some("Seek"),
-            Standard::Error
-            | Standard::BuildHasher
-            | Standard::Index
-            | Standard::IndexMut
-            | Standard::Assign(_)
-            | Standard::Any
-            | Standard::Auto => None,
+            Standard::Error | Standard::BuildHasher | Standard::Any | Standard::Auto => None,
         };
         let Some(member) = member else {
             self.error(

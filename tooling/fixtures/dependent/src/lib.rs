@@ -6,6 +6,7 @@ pub mod across_associated;
 pub mod across_crates;
 pub mod awaited;
 pub mod deps;
+pub mod held_across;
 pub mod portable_layouts;
 pub mod private_glue;
 pub mod projected_across;

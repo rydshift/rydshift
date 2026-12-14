@@ -368,3 +368,10 @@ fn elements(of: SwiftExpression, reading: Reading) -> SwiftExpression {
         SwiftExpression::Implicit(reading.case().to_owned()),
     ])
 }
+
+/// The runtime's iterator over what a `&mut` of `of`, a vector or a `MutSlice`, lends: the place
+/// of each element, or the element where `objects` says a `&mut` of one is the object it is.
+fn lent_places(of: SwiftExpression, objects: bool) -> SwiftExpression {
+    of.member(if objects { "iterObjects" } else { "iterMut" })
+        .call(Vec::new())
+}

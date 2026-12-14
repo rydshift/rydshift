@@ -70,6 +70,19 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
             None => compiled,
         };
+        let compiled = if let Type::Reference {
+            mutable: true,
+            pointee,
+        } = &iterable.ty
+            && self
+                .dyn_tail(&iterable.ty)
+                .is_none_or(|(object, _)| object.iterator_item().is_none())
+            && iterator.is_some()
+        {
+            self.stepped_through(compiled, pointee)
+        } else {
+            compiled
+        };
         // An iterator of this crate is held by the loop, which steps it through its record.
         // A box of one is the iterator it holds, which it forwards what Rust's box forwards.
         let boxed = iterator.and_then(|proof| boxed_iterator(proof, &iterable.ty));

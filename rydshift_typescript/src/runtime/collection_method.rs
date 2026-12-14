@@ -20,6 +20,7 @@ pub fn collection_member(operation: CollectionOperation) -> &'static str {
         CollectionOperation::Insert => "insert",
         CollectionOperation::Get => "get",
         CollectionOperation::GetMut => "getMut",
+        CollectionOperation::GetDisjointMut => "getDisjointMut",
         CollectionOperation::GetOrInsertWith => "getOrInsertWith",
         CollectionOperation::Remove => "remove",
         CollectionOperation::RemoveEntry => "removeEntry",
@@ -96,6 +97,7 @@ pub fn collection_member(operation: CollectionOperation) -> &'static str {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ValueMember {
     Get,
+    GetDisjoint,
     GetOrInsertWith,
     ValuesMut,
     IterMut,
@@ -107,6 +109,7 @@ impl ValueMember {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Get => "get",
+            Self::GetDisjoint => "getDisjointMutValue",
             Self::GetOrInsertWith => "getOrInsertWithValue",
             Self::ValuesMut => "valuesMutValue",
             Self::IterMut => "iterMutValue",

@@ -9,7 +9,7 @@ use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
 
-use super::{Holder, Taken};
+use super::{Holder, Taken, drop_label};
 use crate::body::Lowering;
 use crate::body::locations::std_location;
 use crate::drops::drop_each;
@@ -31,7 +31,7 @@ impl<'ir> Lowering<'ir, '_> {
         let span = closure.span;
         let (
             ExpressionKind::Closure {
-                kind: ClosureKind::Function,
+                kind: kind @ (ClosureKind::Function | ClosureKind::AsyncFunction),
                 params,
                 body,
                 captures,
@@ -119,7 +119,7 @@ impl<'ir> Lowering<'ir, '_> {
                     value: function,
                 },
                 Argument {
-                    label: Some("drop".to_owned()),
+                    label: Some(drop_label(*kind).to_owned()),
                     value: glue,
                 },
                 Argument {

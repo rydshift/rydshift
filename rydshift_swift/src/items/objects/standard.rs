@@ -130,6 +130,7 @@ impl SwiftCodegen<'_> {
             | Standard::ToString
             | Standard::Any
             | Standard::Auto => Vec::new(),
+            Standard::Future => vec![bound(StdAssociatedType::Output)?.clone()],
             // What the assignment's right side is, the trait's argument.
             Standard::Assign(_) => vec![viewed()?.clone()],
         };

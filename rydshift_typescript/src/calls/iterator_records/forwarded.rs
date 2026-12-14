@@ -58,14 +58,22 @@ impl<'a> TsCodegen<'_, 'a> {
         trait_id: TraitId,
         record: JsExpression<'a>,
     ) -> JsExpression<'a> {
-        let placed = matches!(pointee, Type::Reference { mutable: true, .. })
-            && self.reference_is_boxed(pointee);
+        let placed = self.reference_is_boxed(pointee)
+            && matches!(
+                pointee,
+                Type::Reference { mutable: true, .. }
+                    | Type::Parameter(_)
+                    | Type::Projection { .. }
+            );
         let Some(method) = IteratorMethod::of_held(trait_id).filter(|_| placed) else {
             return record;
         };
         self.js.call(
             self.runtime_member(RuntimeValue::Iter, method.as_str()),
-            [record],
+            std::iter::once(record).chain(
+                (!matches!(pointee, Type::Reference { .. }))
+                    .then(|| self.runtime(RuntimeValue::Lent)),
+            ),
         )
     }
 

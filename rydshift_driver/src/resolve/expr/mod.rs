@@ -84,6 +84,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 }
             }
             ExprKind::ConstParam { param, .. } => {
+                if let Some(given) = self
+                    .given
+                    .and_then(|given| given.get(usize::try_from(param.index).ok()?))
+                    .and_then(|argument| argument.as_const())
+                    .and_then(|constant| self.resolver.const_expression(constant, span))
+                {
+                    return given;
+                }
                 match self.resolver.param_id(param.index, param.name, span) {
                     Some(param) => ExpressionKind::Literal(Literal::ConstParameter(param)),
                     // Reported as a defect where it was looked up.

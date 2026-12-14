@@ -10,6 +10,7 @@ use super::super::layout::LAYOUT_FIELD;
 use super::support::{mutable_box_reference, receiver};
 use super::{Conformer, GLUE, Holder, VALUE_FIELD, param, witness_value};
 use crate::SwiftCodegen;
+use crate::body::operators::assign_method;
 use crate::drops::glues::VALUE;
 use crate::items::objects::shape::{ObjectShape, ObjectSupertrait, Receiver};
 use crate::items::objects::standard_kinds::Standard;
@@ -106,14 +107,11 @@ impl SwiftCodegen<'_> {
         let runtime = standard.runtime().value();
         // An object of a writer, a reader or a mutable view lends through the place the value is
         // in, and only reads it behind a shared reference.
-        let lending = |extra: Vec<Expression>| {
+        let lending = |(made, shared): (Expression, Expression), extra: Vec<Expression>| {
             let (constructor, held) = match holder {
-                Holder::Boxed => (
-                    runtime.clone(),
-                    mutable_box_reference(witness_value(&witness)),
-                ),
-                Holder::Placed => (runtime.clone(), value.clone()),
-                Holder::Lent => (runtime.clone().member("shared"), value.clone()),
+                Holder::Boxed => (made, mutable_box_reference(witness_value(&witness))),
+                Holder::Placed => (made, value.clone()),
+                Holder::Lent => (shared, value.clone()),
             };
             constructor.call(
                 [held, metatype.clone()]
@@ -123,6 +121,7 @@ impl SwiftCodegen<'_> {
                     .collect(),
             )
         };
+        let makers = (runtime.clone(), runtime.clone().member("shared"));
         let made = match standard {
             Standard::Format(_) => {
                 let formatter = "formatter".to_owned();
@@ -139,7 +138,7 @@ impl SwiftCodegen<'_> {
                 };
                 runtime.call(vec![render, glue, layout])
             }
-            Standard::PartialEq | Standard::ToString | Standard::Deref => {
+            Standard::PartialEq | Standard::ToString | Standard::Deref | Standard::Index => {
                 runtime.call(vec![shared, metatype, glue, layout])
             }
             Standard::View(view) if !view.mutable() => {
@@ -151,11 +150,29 @@ impl SwiftCodegen<'_> {
             | Standard::IoRead
             | Standard::Seek
             | Standard::FmtWrite
-            | Standard::DerefMut => lending(Vec::new()),
+            | Standard::DerefMut
+            | Standard::IndexMut => lending(makers, Vec::new()),
+            // A compound assignment's object is made by the maker of its operator.
+            Standard::Assign(op) => {
+                let method = assign_method(op);
+                let shared = runtime.clone().member(&format!("{method}Shared"));
+                lending((runtime.member(&method), shared), Vec::new())
+            }
+            Standard::Future => {
+                let future = Expression::TypeName(Runtime::Future.ty(Vec::new()));
+                let makers = (
+                    future.clone().member("viewing"),
+                    future.member("viewingShared"),
+                );
+                lending(makers, Vec::new())
+            }
             // A buffered reader reads by the impl of `Read` its impl of `BufRead` stands on.
-            Standard::BufRead => lending(vec![Expression::Metatype(
-                witness.clone().member(&bound_member(0), Vec::new()),
-            )]),
+            Standard::BufRead => lending(
+                makers,
+                vec![Expression::Metatype(
+                    witness.clone().member(&bound_member(0), Vec::new()),
+                )],
+            ),
             // An order compares for equality by the value's impl of the `PartialEq` it stands on,
             // which the conformer is generic at.
             Standard::PartialOrd => {
@@ -177,13 +194,7 @@ impl SwiftCodegen<'_> {
                     layout,
                 ])
             }
-            Standard::Error
-            | Standard::BuildHasher
-            | Standard::Index
-            | Standard::IndexMut
-            | Standard::Assign(_)
-            | Standard::Any
-            | Standard::Auto => {
+            Standard::Error | Standard::BuildHasher | Standard::Any | Standard::Auto => {
                 self.error(
                     conformer.place,
                     "rydshift: a trait object views its value as a supertrait it has no view of",

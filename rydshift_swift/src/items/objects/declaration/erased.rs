@@ -59,7 +59,7 @@ impl<'ir> SwiftCodegen<'ir> {
     ) -> Type {
         let erased_parameters = self.erased_trait_parameters(shape);
         if erased_parameters.is_empty() {
-            return fixing(ty, &shape.associated, object);
+            return fixing(ty, shape, object);
         }
         ty.replaced(&|part| {
             if let Type::Parameter(parameter) = part
@@ -68,7 +68,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 return Some(part.clone());
             }
             if matches!(part, Type::Parameter(_) | Type::Projection { .. }) {
-                let replaced = fixing(part, &shape.associated, object);
+                let replaced = fixing(part, shape, object);
                 return (replaced != *part).then_some(replaced);
             }
             None

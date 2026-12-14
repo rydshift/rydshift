@@ -74,6 +74,7 @@ impl<'a> TsCodegen<'_, 'a> {
         proof: &Proof,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        let hasher = self.stepped_through(hasher, &proof.trait_ref.self_ty);
         if self.held_hasher(&proof.trait_ref.self_ty) {
             return Some(hasher);
         }

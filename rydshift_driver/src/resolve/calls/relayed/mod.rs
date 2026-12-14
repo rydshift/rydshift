@@ -114,7 +114,7 @@ impl<'tcx> Resolver<'tcx> {
             let mut tracked: Vec<Ty<'tcx>> = Vec::new();
             for part in arguments.types().flat_map(|ty| ty.walk()) {
                 if let Some(ty) = part.as_type()
-                    && matches!(ty.kind(), TyKind::Closure(definition, _) if self.tracks(*definition))
+                    && matches!(ty.kind(), TyKind::Closure(definition, _) | TyKind::CoroutineClosure(definition, _) if self.tracks(*definition))
                     && !tracked.contains(&ty)
                 {
                     tracked.push(ty);

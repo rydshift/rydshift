@@ -11,12 +11,17 @@ public struct MutRef<Element> {
     /// Where the place lies, which a raw pointer made of the reference has as its address: given
     /// where the place is one a pointer is made of.
     public let placeAddress: PlaceAddress?
+    /// Where the place is a window of elements, the `MutSlice` it was made of, in a class of its
+    /// own (`HeldWindow`): taken as a window again, it is that one, whose writes change an element
+    /// where it is.
+    @usableFromInline let window: AnyObject?
 
     @inlinable public init(get read: @escaping () -> Element, set write: @escaping (Element) -> Void) {
         self.read = read
         self.write = write
         self.exchange = nil
         self.placeAddress = nil
+        self.window = nil
     }
 
     /// The reference to a place of its own that holds `value`.
@@ -34,21 +39,23 @@ public struct MutRef<Element> {
         self.write = write
         self.exchange = exchange
         self.placeAddress = nil
+        self.window = nil
     }
 
     @inlinable init(
         read: @escaping () -> Element, write: @escaping (Element) -> Void,
-        exchange: ((Element) -> Element)?, placeAddress: PlaceAddress?
+        exchange: ((Element) -> Element)?, placeAddress: PlaceAddress?, window: AnyObject? = nil
     ) {
         self.read = read
         self.write = write
         self.exchange = exchange
         self.placeAddress = placeAddress
+        self.window = window
     }
 
     /// The reference to the same place, which lies at `address`.
     @inlinable public func placed(at address: PlaceAddress?) -> MutRef<Element> {
-        MutRef(read: read, write: write, exchange: exchange, placeAddress: address)
+        MutRef(read: read, write: write, exchange: exchange, placeAddress: address, window: window)
     }
 
     /// The value in the place, which assigning to replaces.

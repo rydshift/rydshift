@@ -5,3 +5,4 @@
 #![expect(incomplete_features, reason = "computed constants are the case")]
 
 pub mod computed_constants;
+pub mod computed_elsewhere;

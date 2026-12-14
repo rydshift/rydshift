@@ -255,6 +255,7 @@ impl<'ir> Lowering<'ir, '_> {
             | CollectionOperation::WithCapacityAndHasher
             | CollectionOperation::Hasher
             | CollectionOperation::From
+            | CollectionOperation::GetDisjointMut
             | CollectionOperation::GetOrInsertWith
             | CollectionOperation::RemoveEntry
             | CollectionOperation::ContainsKey

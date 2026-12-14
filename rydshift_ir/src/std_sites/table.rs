@@ -738,6 +738,11 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
         StdPanicSite::Collections(CollectionsSite::HashMapEquivalentKey) => {
             (SiteFile::Library("library/core/src/cmp.rs"), 2431, 13)
         }
+        StdPanicSite::Collections(CollectionsSite::HashMapDisjointDuplicate) => (
+            SiteFile::Compiled("/cargo/registry/25cdd57fae9f0462/hashbrown-0.17.1/src/raw.rs"),
+            1289,
+            21,
+        ),
         StdPanicSite::Collections(CollectionsSite::HashMapEqValue) => (
             SiteFile::Library("library/std/src/collections/hash/map.rs"),
             1460,

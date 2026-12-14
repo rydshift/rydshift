@@ -14,7 +14,6 @@ use super::super::runtime::vec::VecMethod;
 use super::construction::mutable_slice_source;
 use super::program_callables::borrows::Keeping;
 use super::program_callables::{Called, Turning};
-use crate::types::lending::stepped;
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `value`, the argument at `index` of a call of `callee`: a hasher of the crate's as the
@@ -69,9 +68,6 @@ impl<'a> TsCodegen<'_, 'a> {
             ty if self.holds_turned(&declared, ty, turning) => {
                 self.program_callables_in(value, &declared, ty, turning, span)
             }
-            ty if self.lent_to_stepped(&declared, ty, callee) => {
-                self.js.call(self.runtime(RuntimeValue::Lent), [value])
-            }
             ty => self.lent_references(value, Some(&declared), ty, span),
         };
         if !matches!(
@@ -94,36 +90,6 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Vec, VecMethod::SliceMut.as_str()),
             [self.js.ident(&name), self.js.number(0.0), length],
         )
-    }
-
-    /// Whether `handed`, a `&mut` the caller holds as a reference object, is of what `callee`
-    /// declares an iterator or a hasher, which is lent as itself (`lent_itself`).
-    fn lent_to_stepped(
-        &self,
-        declared: &Type,
-        handed: &Type,
-        callee: &FunctionDeclaration<'_>,
-    ) -> bool {
-        let (
-            Type::Reference {
-                mutable: true,
-                pointee: referent,
-            },
-            Type::Reference {
-                mutable: true,
-                pointee: held,
-            },
-        ) = (declared, handed)
-        else {
-            return false;
-        };
-        self.reference_is_boxed(held)
-            && callee
-                .parent_generics
-                .into_iter()
-                .chain([&callee.function.generics])
-                .flat_map(|generics| &generics.bounds)
-                .any(|bound| stepped(bound.trait_id) && bound.self_ty == **referent)
     }
 
     /// `value`, the pair of a struct of the crate's that holds a trait object in its last field

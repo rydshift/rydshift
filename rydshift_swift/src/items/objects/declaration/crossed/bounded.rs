@@ -291,7 +291,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let trait_item = self.context.index.trait_item(met.shape.symbol)?;
         let offset = trait_item.generics.bounds.len();
         let own = &met.method.method.generics;
-        let fixed = |ty: &Type| fixing(ty, &met.shape.associated, met.opened);
+        let fixed = |ty: &Type| fixing(ty, met.shape, met.opened);
         if let Some((position, bound)) =
             own.bounds.iter().enumerate().find(|(position, _)| {
                 witness_parameter(offset.saturating_add(*position)) == generic

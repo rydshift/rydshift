@@ -38,9 +38,11 @@ mod tried;
 mod type_names;
 mod unchecked_casts;
 mod unchecked_gets;
+mod uninit_slots;
 pub(in crate::resolve) mod unmade;
 mod values;
 mod wrapped;
+mod zeroed;
 
 use rustc_hir::def_id::DefId;
 use rustc_middle::thir::ExprId;
@@ -56,10 +58,11 @@ use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::special::SpecialCall;
 use rydshift_ir::types::Type;
 
-use super::body::BodyResolver;
+use super::body::{BodyResolver, FnTrait};
 use super::host::{AppleItem, HostItem, WebItem};
 use super::layouts::DemandKind;
 use super::paths::{std_key, std_path};
+pub(in crate::resolve) use function_uses::called_kind;
 pub(in crate::resolve) use site::{CallOperands, CallSite};
 
 impl<'tcx> BodyResolver<'_, 'tcx> {
@@ -85,18 +88,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 == Some(SpecialCall::ClosureCall)
             && !self.calls_program_impl(*def_id, generic_args)
         {
-            let receiver = if self.resolver.tcx.lang_items().fn_once_trait()
-                == self.resolver.tcx.trait_of_assoc(*def_id)
-            {
-                CallReceiver::Consumed
-            } else {
-                CallReceiver::Borrowed
-            };
             let through = self
                 .resolver
                 .tcx
                 .trait_of_assoc(*def_id)
                 .and_then(|trait_id| self.fn_trait(trait_id));
+            let receiver = match through {
+                Some(FnTrait::FnOnce) => CallReceiver::Consumed,
+                Some(FnTrait::Fn | FnTrait::FnMut) | None => CallReceiver::Borrowed,
+            };
             return self.call_function_value(id, args, receiver, through);
         }
         if !self.resolver.is_user(*def_id) {
@@ -186,8 +186,8 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             Ok(mapped) => return mapped,
             Err(operands) => operands,
         };
-        let operands = match self.manual_drop(site, callee, operands) {
-            Ok(read) => return read,
+        let operands = match self.slot_call(site, callee, operands) {
+            Ok(made) => return made,
             Err(operands) => operands,
         };
         match self.resolver.host_item(callee) {

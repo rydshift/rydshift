@@ -172,9 +172,12 @@ impl StdTrait {
             "core::ops::try_trait::Try" => Self::Try,
             "core::ops::try_trait::FromResidual" => Self::FromResidual,
             "core::ops::try_trait::Residual" => Self::Residual,
-            "core::ops::function::Fn" => Self::Fn,
-            "core::ops::function::FnMut" => Self::FnMut,
-            "core::ops::function::FnOnce" => Self::FnOnce,
+            // An async function trait is the function trait of functions that give a future.
+            "core::ops::function::Fn" | "core::ops::async_function::AsyncFn" => Self::Fn,
+            "core::ops::function::FnMut" | "core::ops::async_function::AsyncFnMut" => Self::FnMut,
+            "core::ops::function::FnOnce" | "core::ops::async_function::AsyncFnOnce" => {
+                Self::FnOnce
+            }
             "core::error::Error" => Self::Error,
             "core::marker::Destruct" => Self::Destruct,
             "core::marker::Send" => Self::Send,

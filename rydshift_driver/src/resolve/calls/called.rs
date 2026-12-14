@@ -40,7 +40,9 @@ impl BodyResolver<'_, '_> {
         let callee_ty = self.thir[*callee].ty.peel_refs();
         let held = callee_ty.boxed_ty().unwrap_or(callee_ty);
         let caller = match held.kind() {
-            TyKind::Closure(definition, _) if self.resolver.tracks(*definition) => {
+            TyKind::Closure(definition, _) | TyKind::CoroutineClosure(definition, _)
+                if self.resolver.tracks(*definition) =>
+            {
                 Some(self.caller(span))
             }
             TyKind::FnDef(definition, arguments)

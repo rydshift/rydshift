@@ -13,7 +13,7 @@ use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Ty, Type};
 
 use super::shape::{
-    Inherited, ObjectMember, ObjectShape, ObjectSupertrait, fixing, inherited_object,
+    Inherited, ObjectMember, ObjectShape, ObjectSupertrait, declaring, fixing, inherited_object,
 };
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
@@ -72,6 +72,41 @@ pub(crate) fn held_iterator_generic(declaring: &str, bound: &str) -> String {
     format!("ObjectHeldIterator_{declaring}_{bound}")
 }
 
+/// What `supertrait`, one of `shape`'s trait, has as its associated type `name` at the types
+/// `object` fixes: what the trait binds it to, or the object's own where it is left open.
+pub(super) fn supertrait_gives(
+    shape: &ObjectShape<'_>,
+    supertrait: &ObjectSupertrait,
+    name: StdAssociatedType,
+    object: &TraitObject,
+) -> Option<Type> {
+    match supertrait_binds(shape, supertrait, name) {
+        Some(bound) => Some(fixing(bound, shape, object)),
+        None => shape
+            .associated
+            .iter()
+            .find(|member| member.id == ObjectMember::Associated(AssociatedTypeId::Std(name)))
+            .and_then(|member| member.fixed(object)),
+    }
+}
+
+/// What `shape`'s trait binds the associated type `name` of `supertrait`, one of its own, to.
+pub(super) fn supertrait_binds<'shape>(
+    shape: &'shape ObjectShape<'_>,
+    supertrait: &ObjectSupertrait,
+    name: StdAssociatedType,
+) -> Option<&'shape Type> {
+    let projection = Type::Projection {
+        trait_ref: Box::new(declaring(&supertrait.trait_ref)),
+        associated: AssociatedTypeId::Std(name),
+    };
+    shape
+        .bound
+        .iter()
+        .find(|equality| equality.projection == projection)
+        .map(|equality| &equality.value)
+}
+
 impl SwiftCodegen<'_> {
     /// What `held`, a supertrait of `shape`'s trait its object holds, names at the types `object`
     /// fixes: each type the trait binds, at those, and each it leaves open, the object's.
@@ -81,29 +116,8 @@ impl SwiftCodegen<'_> {
         held: &ObjectSupertrait,
         object: &TraitObject,
     ) -> Option<HeldTypes> {
-        let trait_item = self.context.index.trait_item(shape.symbol)?;
-        let fixed = |ty: &Type| fixing(ty, &shape.associated, object);
-        let named = |name: StdAssociatedType| {
-            let projection = Type::Projection {
-                trait_ref: Box::new(held.trait_ref.clone()),
-                associated: AssociatedTypeId::Std(name),
-            };
-            let bound = trait_item
-                .generics
-                .projections
-                .iter()
-                .find(|equality| equality.projection == projection);
-            match bound {
-                Some(equality) => Some(fixed(&equality.value)),
-                None => shape
-                    .associated
-                    .iter()
-                    .find(|member| {
-                        member.id == ObjectMember::Associated(AssociatedTypeId::Std(name))
-                    })
-                    .and_then(|member| member.fixed(object)),
-            }
-        };
+        let fixed = |ty: &Type| fixing(ty, shape, object);
+        let named = |name: StdAssociatedType| supertrait_gives(shape, held, name, object);
         Some(HeldTypes {
             argument: held.trait_ref.types().next().map(fixed),
             output: named(StdAssociatedType::Output),

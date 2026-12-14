@@ -17,6 +17,7 @@ mod parts;
 use crate::resolve::Resolver;
 use crate::resolve::paths::{is_erased_runtime_type, std_path};
 use crate::resolve::selection::reveal_opaque;
+use crate::resolve::types::closure::upvars;
 use parts::{Held, Parts, parts};
 
 /// Where a message's type is read: by the item `owner`, in its typing environment. Its type
@@ -155,18 +156,16 @@ impl<'tcx> MessageCx<'_, 'tcx> {
             }
             // A closure is code both sides load, and crosses as what it captured: a capture by
             // a shared borrow as a copy of what it borrows.
-            TyKind::Closure(closure, args) => {
+            TyKind::Closure(closure, args) | TyKind::CoroutineClosure(closure, args) => {
                 self.resolver
                     .record_crossing_closure(*closure, Some(self.owner));
-                args.as_closure()
-                    .upvar_tys()
-                    .iter()
+                upvars(ty, args)
+                    .into_iter()
                     .find_map(|capture| self.uncopied(capture, messages, span))
             }
             TyKind::Foreign(_)
             | TyKind::RawPtr(..)
             | TyKind::Ref(_, _, ty::Mutability::Mut)
-            | TyKind::CoroutineClosure(..)
             | TyKind::Coroutine(..)
             | TyKind::CoroutineWitness(..) => Some(Uncopied::Place(ty)),
             // A type parameter, and a projection of one, crosses by the codec its item is handed.

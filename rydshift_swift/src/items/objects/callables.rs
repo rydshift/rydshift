@@ -139,7 +139,7 @@ impl SwiftCodegen<'_> {
                 trait_name: trait_name.clone(),
                 witness: held.witness.clone(),
                 kind: held.kind,
-                function: fixing(&held.function, &shape.associated, object),
+                function: fixing(&held.function, shape, object),
             });
         }
         let trait_item = self.context.index.trait_item(shape.symbol)?;

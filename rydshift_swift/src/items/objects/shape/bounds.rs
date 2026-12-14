@@ -108,7 +108,7 @@ pub(crate) fn fixed_trait_ref(
 /// `ty`, which `shape`'s trait names, at the types `object` fixes, the trait object itself where
 /// it names `Self`.
 pub(super) fn fixed_at_object(shape: &ObjectShape<'_>, object: &TraitObject, ty: &Type) -> Type {
-    fixing(ty, &shape.associated, object).replaced(&|part| match part {
+    fixing(ty, shape, object).replaced(&|part| match part {
         Type::Parameter(parameter) if parameter.is_self => {
             Some(Type::TraitObject(Box::new(object.clone())))
         }

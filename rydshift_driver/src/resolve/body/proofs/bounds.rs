@@ -16,6 +16,7 @@ use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::ProofCx;
 use crate::resolve::Resolver;
+use crate::resolve::calls::called_kind;
 use crate::resolve::items::{associated_type_id, generic_over_values};
 use crate::resolve::layouts::DemandKind;
 use crate::resolve::paths::{std_key, std_path};
@@ -185,8 +186,8 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         // A callable bound implies the weaker ones of the same signature, `Fn` an `FnMut` and an
         // `FnOnce`, which hold no record a step could name: the bound is the step.
         if let (Some(root_kind), Some(target_kind)) = (
-            tcx.fn_trait_kind_from_def_id(root.def_id),
-            tcx.fn_trait_kind_from_def_id(target.def_id),
+            called_kind(tcx, root.def_id),
+            called_kind(tcx, target.def_id),
         ) && root_kind.extends(target_kind)
             && root.args.iter().eq(target.args.iter())
         {
@@ -377,7 +378,7 @@ pub(in crate::resolve) fn associated_item_projections(
             );
             Some(ProjectionEquality {
                 projection: resolver.resolve_type(projected, span),
-                value: resolver.resolve_type(value, span),
+                value: resolver.equal_value(projection.def_id(), value, span),
             })
         })
         .collect()

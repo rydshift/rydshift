@@ -91,8 +91,31 @@ impl<'tcx> Resolver<'tcx> {
         from: CallerLocation,
         typing_env: TypingEnv<'tcx>,
     ) -> Vec<CallerLocation> {
+        self.library_calls_of(
+            closure,
+            (def_id, generic_args),
+            from,
+            typing_env,
+            &|called| {
+                self.tcx
+                    .trait_of_assoc(called)
+                    .is_some_and(|trait_id| self.fn_trait(trait_id).is_some())
+            },
+        )
+    }
+
+    /// The places the call of the standard library's `def_id` at `generic_args`, made at `from`,
+    /// calls a method `is` names of `receiver` from before it returns.
+    pub(super) fn library_calls_of(
+        &self,
+        receiver: Ty<'tcx>,
+        (def_id, generic_args): (DefId, GenericArgsRef<'tcx>),
+        from: CallerLocation,
+        typing_env: TypingEnv<'tcx>,
+        is: &dyn Fn(DefId) -> bool,
+    ) -> Vec<CallerLocation> {
         let tcx = self.tcx;
-        let closure = tcx.erase_and_anonymize_regions(closure);
+        let receiver = tcx.erase_and_anonymize_regions(receiver);
         let mut places: Vec<CallerLocation> = Vec::new();
         let mut seen: FxHashSet<Instance<'tcx>> = FxHashSet::default();
         let mut pending: Vec<Reached<'tcx>> = self
@@ -119,7 +142,7 @@ impl<'tcx> Resolver<'tcx> {
                         && let AggregateKind::Closure(made, arguments) = **kind
                         && let TyKind::Closure(_, arguments) =
                             written(Ty::new_closure(tcx, made, arguments)).kind()
-                        && holds(arguments, closure)
+                        && holds(arguments, receiver)
                     {
                         pending.push((Instance::new_raw(made, arguments), None));
                     }
@@ -134,7 +157,7 @@ impl<'tcx> Resolver<'tcx> {
                     continue;
                 };
                 let arguments = arguments.skip_binder();
-                if !holds(arguments, closure) {
+                if !holds(arguments, receiver) {
                     continue;
                 }
                 let place = body.caller_location_span(
@@ -146,11 +169,7 @@ impl<'tcx> Resolver<'tcx> {
                     tcx,
                     |span| CallerLocation::At(self.caller_location(span)),
                 );
-                let calls = tcx
-                    .trait_of_assoc(*called)
-                    .is_some_and(|trait_id| self.fn_trait(trait_id).is_some())
-                    && arguments.type_at(0) == closure;
-                if calls {
+                if is(*called) && arguments.type_at(0) == receiver {
                     if !places.contains(&place) {
                         places.push(place);
                     }

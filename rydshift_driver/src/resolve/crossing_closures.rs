@@ -77,7 +77,9 @@ impl Resolver<'_> {
                 .instantiate_identity()
                 .skip_normalization();
             for part in hidden.walk().filter_map(|part| part.as_type()) {
-                if let TyKind::Closure(closure, _) = part.kind() {
+                if let TyKind::Closure(closure, _) | TyKind::CoroutineClosure(closure, _) =
+                    part.kind()
+                {
                     self.record_crossing_closure(*closure, None);
                 }
             }

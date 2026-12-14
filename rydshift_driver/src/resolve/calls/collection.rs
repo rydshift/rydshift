@@ -176,7 +176,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
     ) -> Vec<Proof> {
         let receiver = site.operands.first().copied().map(Ty::peel_refs);
         let key = receiver.and_then(|collection| self.container_element(collection));
-        let query = site.underlying.get(1).copied().map(Ty::peel_refs);
+        // `get_disjoint_mut` takes an array of the keys it seeks.
+        let query = site.underlying.get(1).map(|sought| match sought.kind() {
+            TyKind::Array(sought, _) => sought.peel_refs(),
+            _ => sought.peel_refs(),
+        });
         let (Some(key), Some(query)) = (key, query) else {
             return Vec::new();
         };
@@ -250,6 +254,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             call.operation,
             CollectionOperation::Get
                 | CollectionOperation::GetMut
+                | CollectionOperation::GetDisjointMut
                 | CollectionOperation::Remove
                 | CollectionOperation::RemoveEntry
                 | CollectionOperation::Contains

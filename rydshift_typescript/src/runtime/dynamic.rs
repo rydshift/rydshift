@@ -65,6 +65,9 @@ impl DestructorMember {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ClosureMethod {
     Owning,
+    /// An async closure that owns what it captured, which the future of a call that consumes it
+    /// takes over.
+    OwningAsync,
     /// A function that calls a closure with integers converted between the runtime's holding and
     /// the crate's, which drops and clones as the closure does.
     Crossed,
@@ -126,6 +129,7 @@ impl ClosureMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Owning => "owning",
+            Self::OwningAsync => "owningAsync",
             Self::Crossed => "crossed",
             Self::Drop => "drop",
             Self::Remade => "remade",

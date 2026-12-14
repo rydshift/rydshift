@@ -206,6 +206,15 @@ impl<'ir> Lowering<'ir, '_> {
                 borrowed(self, values.next())?,
             )
             .tried(),
+            (Hashed::Map, CollectionOperation::GetDisjointMut) => called(
+                if objects {
+                    "getDisjointBorrowed"
+                } else {
+                    "getDisjointMutBorrowed"
+                },
+                borrowed(self, values.next())?,
+            )
+            .tried(),
             (Hashed::Map, CollectionOperation::ContainsKey) => {
                 called("containsKeyBorrowed", borrowed(self, values.next())?).tried()
             }
@@ -258,6 +267,7 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::IntoValues
                 | CollectionOperation::IterMut
                 | CollectionOperation::GetMut
+                | CollectionOperation::GetDisjointMut
                 | CollectionOperation::ContainsKey
                 | CollectionOperation::RemoveEntry
                 | CollectionOperation::Entry,

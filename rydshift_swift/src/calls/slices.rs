@@ -195,16 +195,14 @@ impl<'ir> Lowering<'ir, '_> {
             // an object of the runtime's.
             SliceFunction::IterMut => {
                 let slice = self.one(arguments, span, out)?;
-                let lent = if mutable_reference_is_object(element) {
-                    slice.member("shared")
-                } else {
-                    slice.member("places").call(Vec::new())
-                };
                 Some(
-                    SwiftExpression::TypeName(Runtime::Elements.ty(Vec::new())).call(vec![
-                        lent,
-                        SwiftExpression::Implicit("coercible".to_owned()),
-                    ]),
+                    slice
+                        .member(if mutable_reference_is_object(element) {
+                            "iterObjects"
+                        } else {
+                            "iterMut"
+                        })
+                        .call(Vec::new()),
                 )
             }
             // The place of the end element, or the element where it is an object of the
